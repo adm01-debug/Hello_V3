@@ -43,9 +43,9 @@ serve(async (req) => {
 
     const bodyParsed = await validateBody(req, TranscribeRecordingBodySchema, buildCorsHeaders(req), { endpoint: 'transcribe-recording' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const { recordingId, filePath } = bodyParsed.data!;
+    const { recordingId } = bodyParsed.data!;
     
-    if (!recordingId || !filePath || typeof recordingId !== 'string' || typeof filePath !== 'string') {
+    if (!recordingId || typeof recordingId !== 'string') {
       return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
@@ -64,9 +64,33 @@ serve(async (req) => {
 
     const supabaseAdmin = createClient(supabaseUrl, SUPABASE_SERVICE_ROLE_KEY!);
 
+    // Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo
+    // registro. O caminho do arquivo vem do banco; o `filePath` do cliente e ignorado.
+    const { data: decisao, error: decisaoError } = await supabase.rpc('gravacao_registrar_escuta', {
+      p_gravacao: recordingId,
+      p_finalidade: 'transcrever',
+    });
+    if (decisaoError) throw decisaoError;
+    if (decisao?.permitido !== true) {
+      const naoExiste = decisao?.motivo === 'NAO_ENCONTRADA';
+      return new Response(JSON.stringify({
+        code: naoExiste ? 'NAO_ENCONTRADA' : 'SEM_PERMISSAO',
+        error: naoExiste ? 'Gravação não encontrada' : 'Seu acesso não inclui esta gravação',
+      }), {
+        status: naoExiste ? 404 : 403,
+        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    }
+    const { data: gravacao, error: gravacaoError } = await supabaseAdmin
+      .from('call_recordings')
+      .select('file_path')
+      .eq('id', recordingId)
+      .single();
+    if (gravacaoError) throw gravacaoError;
+
     const { data: fileData, error: downloadError } = await supabaseAdmin.storage
       .from('call-recordings')
-      .download(filePath);
+      .download(gravacao.file_path);
 
     if (downloadError || !fileData) {
       console.error('Failed to download file:', downloadError);

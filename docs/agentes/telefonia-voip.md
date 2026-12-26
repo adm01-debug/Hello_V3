@@ -58,6 +58,17 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
 | **"Criar Dados"** | `src/pages/AgentRanking.tsx:47`, rota `/ranking` | **Já corrigido**: envolvido em `{import.meta.env.DEV && (...)}` — não renderiza em produção. Só existe em build de desenvolvimento. |
 | **"Criar Testes"** | `components/alerts/CallAlertsList.tsx:63` → `useAlerts.ts:234-262`, rota `/alerts` | **Ainda visível em produção**, mas a rota já exige `roles: ["supervisor", "admin"]` (`protectedRoutes.tsx:122`) — não é mais acessível a agente comum. `createTestAlerts` já trata erro com `toast.error` em vez de fingir sucesso (`useAlerts.ts:251,261`). Só falta, se o dono quiser, um gate `import.meta.env.DEV` igual ao do ranking — não fiz essa mudança sozinho porque altera comportamento visível ao supervisor/admin em produção sem pedido explícito. |
 
+## Gravação de ligação — quem ouve (26/12/2026)
+
+- Atendente ouve as próprias, gestor (`supervisor`) as da equipe, `admin` (diretoria e administrador) todas. Ninguém
+  baixa, nada se apaga. Quem decide é o banco; a tela não filtra por papel.
+- **Lista:** view `gravacoes_lista`. **Áudio:** só pela edge `ouvir-gravacao` (link de 60 s), que registra a escuta em
+  `gravacao_escutas`. `storage.from('call-recordings').createSignedUrl` não funciona para nenhum papel.
+- De quem é a ligação: `atendente_ref` (`agente:<id>` ou `bitrix:<id>`), preenchido pelo banco. Equipe: superior no
+  DP (`rh_colaboradores_espelho.supervisor_origem_id`), em qualquer nível abaixo.
+- Ligações antigas (`origem_sistema = 'bitrix'`): `scripts/carga-ligacoes-bitrix/README.md`. Não saem no barramento.
+- Prova: `supabase/tests/gravacoes_acesso_por_papel_rls_test.sql`.
+
 ## Painéis que eram número inventado — maioria já religada ou removida
 
 Verificação em 2026-12-11, arquivo por arquivo (não confie na lista antiga sem reconferir):

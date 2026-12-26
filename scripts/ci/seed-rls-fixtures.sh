@@ -164,7 +164,7 @@ begin
     'contacts', 'call_sessions', 'deals', 'user_profiles', 'user_roles', 'crm_sync_queue', 'dnc_list',
     'geo_settings', 'geo_restrictions', 'notifications', 'hold_events',
     'learning_completions', 'call_quality_metrics', 'meeting_summaries',
-    'agent_devices', 'call_recordings', 'redaction_log', 'webhook_secrets',
+    'agent_devices', 'redaction_log', 'webhook_secrets',
     'voip_quality_alerts', 'voip_recommendation_actions', 'contact_interactions', 'agents',
     'audit_logs'
   ] loop
