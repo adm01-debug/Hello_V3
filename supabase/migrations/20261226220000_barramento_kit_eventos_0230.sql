@@ -17,7 +17,7 @@
 -- ha nelas, os gatilhos que publicam e o agendamento do despachante. Nada e enviado aqui.
 --
 -- COPIA LITERAL de supabase/promo-tarefas/promo_eventos_modelo.sql (kit 0.23.0, commit
--- ca589910), mais o bloco final de prova. Nao editar aqui: mudanca no modelo vem do kit,
+-- ca589910), mais o limite de espera acima e o bloco final de prova. Nao editar aqui: mudanca no modelo vem do kit,
 -- em nova migration. Idempotente: `if not exists`, `create or replace`, `drop ... if exists`.
 -- Volta (ensaiada): `eventos_publicar` e `eventos_receber` mudam de assinatura, entao antes de
 -- reaplicar 20261219234500 e 20261221201000 rode:
@@ -31,6 +31,9 @@
 -- service_role alcanca; todas tem `set search_path = ''` e EXECUTE revogado do app.
 -- RLS: as duas tabelas novas (`evento_inbox_erros`, `contratos_produzidos`) nascem com RLS ligada e
 -- sem acesso do app. As visoes e as funcoes novas sao so de service_role.
+
+-- Espera no maximo 5 segundos por uma trava. Passando disso, nada e aplicado e o app segue.
+set local lock_timeout = '5s';
 
 -- =============================================================================
 -- promo-tarefas — kit de EVENTOS, migration-MODELO (RB-004 · Parte 7 §3)
