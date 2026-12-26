@@ -3,14 +3,24 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 
 import { useAuditLog } from '@/hooks/useAuditLog';
+import { useAuth } from '@/hooks/useAuth';
 import { logger } from '@/lib/logger';
 import { safeFormatDate } from "@/lib/safe-date";
+import { podeEscutar, type AtendenteGravacao, type IdentidadeEscuta } from '@/lib/recordings/escuta';
+
+/** Linha da ligação embutida na gravação; define os campos da tabela e o escopo da escuta. */
+type SessaoDaGravacao = {
+  caller_phone: string | null; caller_name: string | null; agent_name: string | null;
+  started_at: string; duration_seconds: number | null; direction: string | null; origem_sistema: string | null;
+};
 
 export interface Recording {
   id: string; file_path: string; conference_id: string | null;
   call_session_id: string | null; duration_seconds: number | null;
   file_size_bytes: number | null; participant_count: number | null;
   recorded_at: string; created_at: string;
+  /** Presente quando o `call_session_id` da gravação aponta para uma ligação existente. */
+  call_sessions?: SessaoDaGravacao | null;
 }
 
 export interface TranscriptionSegment {
@@ -27,7 +37,8 @@ export interface SentimentAnalysis {
 }
 
 export function useRecordings() {
-  const { logCallRecordingDownload, logCallTranscriptionAccess } = useAuditLog();
+  const { logCallRecordingListen, logCallTranscriptionAccess } = useAuditLog();
+  const { profile } = useAuth();
   const [recordings, setRecordings] = useState<Recording[]>([]);
   const [totalCount, setTotalCount] = useState<number | null>(null);
   const [hasMore, setHasMore] = useState(true);
@@ -49,6 +60,26 @@ export function useRecordings() {
   } | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  // Departamento do usuário: é `agents.department` do ramo de atendimento
+  // vinculado ao login (`user_profiles.agent_id`). Define a equipe do gestor.
+  const departamentoUsuario = useRef<string | null>(null);
+  useEffect(() => {
+    const agentId = profile?.agent_id;
+    if (!agentId) return;
+    void supabase
+      .from('agents')
+      .select('department')
+      .eq('id', agentId)
+      .maybeSingle()
+      .then(({ data }) => { departamentoUsuario.current = data?.department ?? null; });
+  }, [profile?.agent_id]);
+
+  const identidadeEscuta = (): IdentidadeEscuta => ({
+    role: profile?.role,
+    fullName: profile?.full_name,
+    department: departamentoUsuario.current,
+  });
+
   useEffect(() => { fetchRecordings(); }, []);
   useEffect(() => { if (audioRef.current) audioRef.current.volume = isMuted ? 0 : volume; }, [volume, isMuted]);
 
@@ -59,9 +90,12 @@ export function useRecordings() {
   const fetchRecordings = async (pageToFetch = 0) => {
     try {
       const from = pageToFetch * PAGE_SIZE;
+      // A ligação vem embutida na gravação para a tabela mostrar telefone, cliente,
+      // atendente, data, duração e origem sem quebrar quando a ligação antiga não
+      // tem linha em `call_sessions` (aí o embed vem nulo e a gravação continua).
       const { data, error, count } = await supabase
         .from('call_recordings')
-        .select('*', pageToFetch === 0 ? { count: 'exact' } : undefined)
+        .select('*, call_sessions(caller_phone, caller_name, agent_name, started_at, duration_seconds, direction, origem_sistema)', pageToFetch === 0 ? { count: 'exact' } : undefined)
         .order('recorded_at', { ascending: false })
         .range(from, from + PAGE_SIZE - 1);
       if (error) throw error;
@@ -81,7 +115,9 @@ export function useRecordings() {
   };
 
   const getSignedUrl = async (filePath: string): Promise<string | null> => {
-    const { data, error } = await supabase.storage.from('call-recordings').createSignedUrl(filePath, 3600);
+    // 60s: janela curta, só para o player começar a tocar; não serve para guardar
+    // nem baixar a gravação depois.
+    const { data, error } = await supabase.storage.from('call-recordings').createSignedUrl(filePath, 60);
     if (error) { logger.error('Error getting signed URL:', error); return null; }
     return data.signedUrl;
   };
@@ -91,9 +127,16 @@ export function useRecordings() {
       if (isPlaying) { audioRef.current?.pause(); setIsPlaying(false); } else { audioRef.current?.play(); setIsPlaying(true); }
       return;
     }
+    if (!podeEscutar(identidadeEscuta(), atendenteDa(recording))) {
+      toast.error('Sua função não dá acesso a esta gravação');
+      return;
+    }
     if (audioRef.current) { audioRef.current.pause(); audioRef.current = null; }
+    // Decisão do dono (26/12/2026): gravação se escuta, não se baixa. A URL curta
+    // (60s) só serve para o player e cada escuta deixa quem ouviu, qual e quando.
     const url = await getSignedUrl(recording.file_path);
     if (!url) { toast.error('Erro ao carregar áudio'); return; }
+    void logCallRecordingListen(recording.id, recording.call_session_id);
     setPlayingId(recording.id); setCurrentTime(0);
     const audio = new Audio(url);
     audioRef.current = audio;
@@ -106,16 +149,6 @@ export function useRecordings() {
 
   const handleSeek = (value: number[]) => { if (audioRef.current) { audioRef.current.currentTime = value[0]; setCurrentTime(value[0]); } };
   const handleSkip = (seconds: number) => { if (audioRef.current) audioRef.current.currentTime = Math.max(0, Math.min(duration, audioRef.current.currentTime + seconds)); };
-
-  const handleDownload = async (recording: Recording) => {
-    logCallRecordingDownload(recording.id, recording.file_path);
-    const url = await getSignedUrl(recording.file_path);
-    if (!url) { toast.error('Erro ao baixar gravação'); return; }
-    const link = document.createElement('a'); link.href = url;
-    link.download = `gravacao-${safeFormatDate(recording.recorded_at, 'yyyy-MM-dd-HH-mm')}.webm`;
-    document.body.appendChild(link); link.click(); document.body.removeChild(link);
-    toast.success('Download iniciado');
-  };
 
   const handleDelete = async (recording: Recording) => {
     if (!confirm('Tem certeza que deseja excluir esta gravação?')) return;
@@ -170,18 +203,35 @@ export function useRecordings() {
     finally { setAnalyzingSentiment(false); }
   };
 
-  const filteredRecordings = recordings.filter(r => {
+  // Decisão do dono (26/12/2026): atendente ouve as próprias, gestor as da equipe,
+  // diretoria e administrador todas. O que está fora do escopo nem aparece.
+  const visiveis = recordings.filter(r => podeEscutar(identidadeEscuta(), atendenteDa(r)));
+
+  const filteredRecordings = visiveis.filter(r => {
     const s = searchTerm.toLowerCase();
     return r.conference_id?.toLowerCase().includes(s) || r.call_session_id?.toLowerCase().includes(s) || safeFormatDate(r.recorded_at, 'dd/MM/yyyy HH:mm').includes(s);
   });
 
-  const currentRecording = recordings.find(r => r.id === playingId);
+  const currentRecording = visiveis.find(r => r.id === playingId);
 
   return {
-    recordings: filteredRecordings, allRecordingsCount: recordings.length, totalCount, hasMore, loadingMore, loadMore,
+    recordings: filteredRecordings, allRecordingsCount: visiveis.length, totalCount, hasMore, loadingMore, loadMore,
     loading, searchTerm, setSearchTerm,
     playingId, isPlaying, currentTime, duration, volume, setVolume, isMuted, setIsMuted, transcribing,
     analyzingSentiment, transcriptionDialog, setTranscriptionDialog, currentTranscription, currentRecording,
-    handlePlay, handleSeek, handleSkip, handleDownload, handleDelete, handleTranscribe, handleAnalyzeSentiment,
+    handlePlay, handleSeek, handleSkip, handleDelete, handleTranscribe, handleAnalyzeSentiment,
+  };
+}
+
+/**
+ * Quem atendeu a gravação. `agent_name` é o que o softphone grava (o nome do
+ * perfil); o departamento vem do ramo de atendimento com esse mesmo nome.
+ * Gravação antiga sem ligação registrada fica com os dois nulos e só aparece
+ * para diretoria/administração.
+ */
+export function atendenteDa(recording: Recording): AtendenteGravacao {
+  return {
+    agentName: recording.call_sessions?.agent_name ?? null,
+    department: null,
   };
 }
