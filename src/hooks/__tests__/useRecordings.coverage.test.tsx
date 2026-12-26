@@ -1,12 +1,14 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import type { ReactNode } from 'react';
 
-const { invokeMock, createSignedUrlMock, removeMock, rangeMock, deleteEqMock } = vi.hoisted(() => ({
+const { invokeMock, rangeMock, ouvirGravacaoMock, logTranscricaoMock, fetchMock } = vi.hoisted(() => ({
   invokeMock: vi.fn(),
-  createSignedUrlMock: vi.fn(),
-  removeMock: vi.fn(),
   rangeMock: vi.fn(),
-  deleteEqMock: vi.fn(),
+  ouvirGravacaoMock: vi.fn(),
+  logTranscricaoMock: vi.fn(),
+  fetchMock: vi.fn(),
 }));
 
 vi.mock('@/lib/logger', () => {
@@ -18,25 +20,21 @@ vi.mock('sonner', () => ({
   toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
 
+// A tela não registra a escuta: quem registra é a função `ouvir-gravacao`.
+// Por isso o único gancho de auditoria que o hook pode usar é o de transcrição.
 vi.mock('@/hooks/useAuditLog', () => ({
-  useAuditLog: () => ({
-    logCallRecordingDownload: vi.fn(),
-    logCallTranscriptionAccess: vi.fn(),
-  }),
+  useAuditLog: () => ({ logCallTranscriptionAccess: logTranscricaoMock }),
+}));
+
+vi.mock('@/lib/recordings/ouvirGravacao', () => ({
+  ouvirGravacao: ouvirGravacaoMock,
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn(() => ({
       select: vi.fn(() => ({ order: vi.fn(() => ({ range: rangeMock })) })),
-      delete: vi.fn(() => ({ eq: deleteEqMock })),
     })),
-    storage: {
-      from: vi.fn(() => ({
-        createSignedUrl: createSignedUrlMock,
-        remove: removeMock,
-      })),
-    },
     functions: { invoke: invokeMock },
   },
 }));
@@ -45,16 +43,31 @@ import { useRecordings } from '@/hooks/useRecordings';
 import { toast } from 'sonner';
 
 const rows = [
-  { id: 'r1', file_path: 'a/b.webm', conference_id: 'CONF1', call_session_id: 'cs1', duration_seconds: 60, file_size_bytes: 100, participant_count: 2, recorded_at: '2024-01-01T10:00:00Z', created_at: '2024-01-01T10:00:00Z' },
-  { id: 'r2', file_path: 'a/c.webm', conference_id: null, call_session_id: null, duration_seconds: null, file_size_bytes: null, participant_count: null, recorded_at: '2024-02-02T11:00:00Z', created_at: '2024-02-02T11:00:00Z' },
+  {
+    id: 'r1', ligacao_id: 'cs1', gravacao_id: 'g1', tem_audio: true, telefone: '11999999999',
+    cliente_nome: 'Maria', atendente_nome: 'João', iniciada_em: '2024-01-01T10:00:00Z',
+    duracao_segundos: 60, direcao: 'inbound', status: 'completed', origem: 'hello',
+  },
+  {
+    id: 'r2', ligacao_id: 'cs2', gravacao_id: null, tem_audio: false, telefone: '11888888888',
+    cliente_nome: null, atendente_nome: 'Ana', iniciada_em: '2024-02-02T11:00:00Z',
+    duracao_segundos: null, direcao: 'outbound', status: 'completed', origem: 'bitrix',
+  },
 ];
 
+const wrapper = ({ children }: { children: ReactNode }) => <MemoryRouter>{children}</MemoryRouter>;
+
+const render = () => renderHook(() => useRecordings(), { wrapper });
+
 beforeEach(() => {
+  vi.clearAllMocks();
   rangeMock.mockResolvedValue({ data: rows, error: null, count: rows.length });
-  createSignedUrlMock.mockResolvedValue({ data: { signedUrl: 'http://x/file' }, error: null });
-  removeMock.mockResolvedValue({ error: null });
-  deleteEqMock.mockResolvedValue({ error: null });
+  ouvirGravacaoMock.mockResolvedValue({ ok: true, url: 'https://x/curta', escutaId: 'e1' });
   invokeMock.mockResolvedValue({ data: { success: true, text: 'hello', words: [] }, error: null });
+  fetchMock.mockResolvedValue({ ok: true, blob: async () => new Blob(['a']) });
+  vi.stubGlobal('fetch', fetchMock);
+  URL.createObjectURL = vi.fn(() => 'blob:audio');
+  URL.revokeObjectURL = vi.fn();
   (globalThis as Record<string, unknown>).Audio = class {
     volume = 1; currentTime = 0; duration = 0;
     onloadedmetadata: (() => void) | null = null;
@@ -63,37 +76,48 @@ beforeEach(() => {
     play = vi.fn(); pause = vi.fn();
     constructor(public src: string) {}
   };
-  (globalThis as Record<string, unknown>).confirm = vi.fn(() => true);
 });
 
-describe('useRecordings', () => {
-  it('fetches recordings and filters', async () => {
-    const { result } = renderHook(() => useRecordings());
+describe('useRecordings (view gravacoes_lista)', () => {
+  it('lê a view, sem storage, e filtra localmente', async () => {
+    const { result } = render();
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(result.current.allRecordingsCount).toBe(2);
+    // O banco já devolve o que a pessoa pode ouvir: nada de filtro por papel aqui.
+    expect(result.current.recordings.map(r => r.id)).toEqual(['r1', 'r2']);
 
-    act(() => result.current.setSearchTerm('conf1'));
-    await waitFor(() => expect(result.current.recordings.length).toBe(1));
+    act(() => result.current.setSearchTerm('joão'));
+    await waitFor(() => expect(result.current.recordings.map(r => r.id)).toEqual(['r1']));
 
     act(() => result.current.setSearchTerm('01/01/2024'));
-    await waitFor(() => expect(result.current.recordings.length).toBeGreaterThanOrEqual(1));
+    await waitFor(() => expect(result.current.recordings.map(r => r.id)).toEqual(['r1']));
   });
 
-  it('handles fetch error', async () => {
+  it('traz telefone, cliente, atendente, data, duração e origem, inclusive sem áudio', async () => {
+    const { result } = render();
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    const [comAudio, semAudio] = result.current.recordings;
+    expect(comAudio).toMatchObject({
+      telefone: '11999999999', cliente_nome: 'Maria', atendente_nome: 'João',
+      iniciada_em: '2024-01-01T10:00:00Z', duracao_segundos: 60, origem: 'hello',
+    });
+    expect(semAudio.tem_audio).toBe(false);
+    expect(semAudio.gravacao_id).toBeNull();
+  });
+
+  it('erro ao carregar a lista avisa em vez de mostrar lista vazia', async () => {
     rangeMock.mockResolvedValueOnce({ data: null, error: { message: 'boom' } });
-    const { result } = renderHook(() => useRecordings());
+    const { result } = render();
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(toast.error).toHaveBeenCalledWith('Erro ao carregar gravações');
   });
 
-  it('pagina as gravacoes em blocos de 50 e carrega a proxima pagina', async () => {
+  it('pagina em blocos de 50 e para quando acaba', async () => {
     const page1 = Array.from({ length: 50 }, (_, i) => ({ ...rows[0], id: `p1-${i}` }));
     rangeMock.mockResolvedValueOnce({ data: page1, error: null, count: 120 });
-
-    const { result } = renderHook(() => useRecordings());
+    const { result } = render();
     await waitFor(() => expect(result.current.loading).toBe(false));
     expect(rangeMock).toHaveBeenCalledWith(0, 49);
-    expect(result.current.allRecordingsCount).toBe(50);
     expect(result.current.totalCount).toBe(120);
     expect(result.current.hasMore).toBe(true);
 
@@ -103,30 +127,37 @@ describe('useRecordings', () => {
     expect(result.current.allRecordingsCount).toBe(51);
     expect(result.current.hasMore).toBe(false);
 
-    // Sem mais paginas, loadMore nao volta a consultar o banco.
-    const calls = rangeMock.mock.calls.length;
+    const chamadas = rangeMock.mock.calls.length;
     await act(async () => { await result.current.loadMore(); });
-    expect(rangeMock.mock.calls.length).toBe(calls);
+    expect(rangeMock.mock.calls.length).toBe(chamadas);
   });
 
-  it('plays, toggles pause/play, seeks, skips', async () => {
-    const { result } = renderHook(() => useRecordings());
+  it('ligação sem áudio não chama a função e avisa', async () => {
+    const { result } = render();
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    await act(async () => { await result.current.handlePlay(result.current.recordings[1]); });
+    expect(ouvirGravacaoMock).not.toHaveBeenCalled();
+    expect(toast.error).toHaveBeenCalledWith('Esta ligação não tem áudio gravado.');
+  });
+
+  it('toca do blob; pausar e retomar pede a função uma vez só', async () => {
+    const { result } = render();
     await waitFor(() => expect(result.current.loading).toBe(false));
 
-    await act(async () => { await result.current.handlePlay(rows[0]); });
-    await waitFor(() => expect(result.current.playingId).toBe('r1'));
+    await act(async () => { await result.current.handlePlay(result.current.recordings[0]); });
+    expect(ouvirGravacaoMock).toHaveBeenCalledTimes(1);
+    expect(ouvirGravacaoMock).toHaveBeenCalledWith('g1');
+    expect(fetchMock).toHaveBeenCalledWith('https://x/curta');
+    // Gravação longa passa dos 60 s do link: o áudio veio para a memória.
+    expect(URL.createObjectURL).toHaveBeenCalled();
+    expect(result.current.playingId).toBe('r1');
     expect(result.current.isPlaying).toBe(true);
 
-    // toggle pause
-    await act(async () => { await result.current.handlePlay(rows[0]); });
+    await act(async () => { await result.current.handlePlay(result.current.recordings[0]); });
     expect(result.current.isPlaying).toBe(false);
-    // toggle play again
-    await act(async () => { await result.current.handlePlay(rows[0]); });
+    await act(async () => { await result.current.handlePlay(result.current.recordings[0]); });
     expect(result.current.isPlaying).toBe(true);
-
-    // play a different one (replaces audio)
-    await act(async () => { await result.current.handlePlay(rows[1]); });
-    await waitFor(() => expect(result.current.playingId).toBe('r2'));
+    expect(ouvirGravacaoMock).toHaveBeenCalledTimes(1);
 
     act(() => result.current.handleSeek([5]));
     act(() => result.current.handleSkip(10));
@@ -135,46 +166,31 @@ describe('useRecordings', () => {
     act(() => result.current.setIsMuted(true));
   });
 
-  it('handlePlay error when no signed url', async () => {
-    createSignedUrlMock.mockResolvedValueOnce({ data: null, error: { message: 'x' } });
-    const { result } = renderHook(() => useRecordings());
+  it('troca de gravação libera o blob anterior', async () => {
+    const outra = { ...rows[0], id: 'r3', gravacao_id: 'g3' };
+    rangeMock.mockResolvedValue({ data: [...rows, outra], error: null, count: 3 });
+    const { result } = render();
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await act(async () => { await result.current.handlePlay(rows[0]); });
-    expect(toast.error).toHaveBeenCalledWith('Erro ao carregar áudio');
+    await act(async () => { await result.current.handlePlay(result.current.recordings[0]); });
+    await act(async () => { await result.current.handlePlay(result.current.recordings[2]); });
+    expect(URL.revokeObjectURL).toHaveBeenCalled();
+    expect(ouvirGravacaoMock).toHaveBeenCalledTimes(2);
   });
 
-  it('downloads recording (success and error)', async () => {
-    const { result } = renderHook(() => useRecordings());
+  it.each([
+    ['UNAUTHORIZED', 'Sua sessão expirou. Entre de novo para ouvir a gravação.'],
+    ['SEM_PERMISSAO', 'Sua função não dá acesso a esta gravação.'],
+    ['NAO_ENCONTRADA', 'Gravação não encontrada.'],
+  ])('erro %s chega à tela como mensagem clara e não toca', async (codigo, mensagem) => {
+    ouvirGravacaoMock.mockResolvedValueOnce({ ok: false, erro: { codigo, mensagem } });
+    const { result } = render();
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await act(async () => { await result.current.handleDownload(rows[0]); });
-    expect(toast.success).toHaveBeenCalledWith('Download iniciado');
-
-    createSignedUrlMock.mockResolvedValueOnce({ data: null, error: { message: 'x' } });
-    await act(async () => { await result.current.handleDownload(rows[0]); });
-    expect(toast.error).toHaveBeenCalledWith('Erro ao baixar gravação');
+    await act(async () => { await result.current.handlePlay(result.current.recordings[0]); });
+    expect(toast.error).toHaveBeenCalledWith(mensagem);
+    expect(result.current.playingId).toBeNull();
   });
 
-  it('deletes recording (success, cancel and error)', async () => {
-    const { result } = renderHook(() => useRecordings());
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    // play then delete the playing one
-    await act(async () => { await result.current.handlePlay(rows[0]); });
-    await act(async () => { await result.current.handleDelete(rows[0]); });
-    expect(toast.success).toHaveBeenCalledWith('Gravação excluída');
-
-    // cancel
-    (globalThis as Record<string, unknown>).confirm = vi.fn(() => false);
-    await act(async () => { await result.current.handleDelete(rows[1]); });
-
-    // error path
-    (globalThis as Record<string, unknown>).confirm = vi.fn(() => true);
-    removeMock.mockResolvedValueOnce({ error: { message: 'storage err' } });
-    await act(async () => { await result.current.handleDelete(rows[1]); });
-    expect(toast.error).toHaveBeenCalledWith('Erro ao excluir gravação');
-  });
-
-  it('transcribes with words building segments + sentiment', async () => {
+  it('transcreve pelo id da gravação e abre o diálogo', async () => {
     invokeMock.mockResolvedValueOnce({
       data: {
         success: true,
@@ -187,14 +203,14 @@ describe('useRecordings', () => {
       },
       error: null,
     });
-    const { result } = renderHook(() => useRecordings());
+    const { result } = render();
     await waitFor(() => expect(result.current.loading).toBe(false));
-
-    await act(async () => { await result.current.handleTranscribe(rows[0]); });
+    await act(async () => { await result.current.handleTranscribe(result.current.recordings[0]); });
+    expect(invokeMock).toHaveBeenCalledWith('transcribe-recording', { body: { recordingId: 'g1' } });
     await waitFor(() => expect(result.current.transcriptionDialog).toBe(true));
     expect(result.current.currentTranscription?.segments.length).toBeGreaterThan(0);
+    expect(logTranscricaoMock).toHaveBeenCalledWith('cs1');
 
-    // analyze sentiment success
     invokeMock.mockResolvedValueOnce({
       data: {
         success: true, overall_sentiment: 'positive', sentiment_score: 0.8,
@@ -206,27 +222,33 @@ describe('useRecordings', () => {
     await waitFor(() => expect(result.current.currentTranscription?.sentiment).toBeTruthy());
   });
 
-  it('transcribe error and unsuccessful response', async () => {
+  it('erros de transcrição e de sentimento viram aviso', async () => {
     invokeMock.mockResolvedValueOnce({ data: null, error: { message: 'fail' } });
-    const { result } = renderHook(() => useRecordings());
+    const { result } = render();
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await act(async () => { await result.current.handleTranscribe(rows[0]); });
+    await act(async () => { await result.current.handleTranscribe(result.current.recordings[0]); });
     expect(toast.error).toHaveBeenCalledWith('Erro ao transcrever gravação');
 
     invokeMock.mockResolvedValueOnce({ data: { success: false, error: 'nope' }, error: null });
-    await act(async () => { await result.current.handleTranscribe(rows[0]); });
+    await act(async () => { await result.current.handleTranscribe(result.current.recordings[0]); });
 
-    // analyze sentiment with no transcription returns early
     await act(async () => { await result.current.handleAnalyzeSentiment(); });
 
-    // set a transcription then trigger sentiment error
     invokeMock.mockResolvedValueOnce({
       data: { success: true, text: 't', words: [{ speaker: 'A', text: 'x', start: 0, end: 1 }] },
       error: null,
     });
-    await act(async () => { await result.current.handleTranscribe(rows[0]); });
+    await act(async () => { await result.current.handleTranscribe(result.current.recordings[0]); });
     invokeMock.mockResolvedValueOnce({ data: null, error: { message: 'err' } });
     await act(async () => { await result.current.handleAnalyzeSentiment(); });
     expect(toast.error).toHaveBeenCalledWith('Erro ao analisar sentimento');
+  });
+
+  it('não expõe nada de baixar nem de excluir', async () => {
+    const { result } = render();
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    const api = result.current as unknown as Record<string, unknown>;
+    expect(api.handleDownload).toBeUndefined();
+    expect(api.handleDelete).toBeUndefined();
   });
 });
