@@ -44,7 +44,7 @@ const base = {
 };
 
 // Três papéis já filtrados pelo hook; a tela só recebe o que o papel pode escutar.
-const porPapel: Record<string, typeof daEquipe[]> = {
+const porPapel: Record<string, (typeof daEquipe | typeof antigaSemAudio)[]> = {
   atendente: [daEquipe],
   gestor: [daEquipe],
   diretoria: [daEquipe, antigaSemAudio],

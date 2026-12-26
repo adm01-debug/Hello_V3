@@ -225,9 +225,8 @@ export function useRecordings() {
 
 /**
  * Quem atendeu a gravação. `agent_name` é o que o softphone grava (o nome do
- * perfil); o departamento vem do ramo de atendimento com esse mesmo nome.
- * Gravação antiga sem ligação registrada fica com os dois nulos e só aparece
- * para diretoria/administração.
+ * perfil); a equipe é do departamento de quem ouve. Gravação antiga sem ligação
+ * registrada fica sem atendente e só aparece para diretoria/administração.
  */
 export function atendenteDa(recording: Recording): AtendenteGravacao {
   return {
