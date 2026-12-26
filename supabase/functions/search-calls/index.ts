@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, optional, number } from "../_shared/validator.ts";
+import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { type SearchCallsBody, SearchCallsBodySchema } from "./schema.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
 export async function handler(req: Request): Promise<Response> {
@@ -29,29 +30,27 @@ export async function handler(req: Request): Promise<Response> {
       });
     }
 
-    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400 do
-    // validador abaixo, nao no catch generico (500) do handler.
-    const body = await req.json().catch(() => null);
-    const parsed = validate(body, {
-      query: string({ min: 1, max: 200 }),
-      agentName: optional(string({ max: 100 })),
-      limit: optional(number({ min: 1, max: 100 })),
-      offset: optional(number({ min: 0, max: 10000 })),
-      dateFrom: optional(string({ max: 40 })),
-      dateTo: optional(string({ max: 40 })),
-      minDurationSeconds: optional(number({ min: 0, max: 36000 })),
-      momentType: optional(string({ max: 50 })),
-    });
-
-    if (!parsed.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid input', details: parsed.errors }), {
-        status: 400, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
+    // Corpo que nem chega a ser JSON tem resposta propria no contrato unico
+    // (400 INVALID_JSON); corpo JSON que desobedece ao schema cai no 422 unico,
+    // nao mais no `{ code: "BAD_REQUEST" }` so desta edge.
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return invalidJsonResponse(cors);
     }
 
-    const { query, agentName, dateFrom, dateTo, minDurationSeconds, momentType } = parsed.data;
-    const limit = parsed.data.limit ?? 20;
-    const offset = parsed.data.offset ?? 0;
+    const parsed = parseContract(SearchCallsBodySchema, body, cors);
+    if (!parsed.ok) return parsed.response;
+
+    // `parseContract` recebe `z.ZodType<T>`, cuja ENTRADA tambem e `T`; como este
+    // schema aceita string numerica e devolve numero (schema.ts), entrada != saida
+    // e a inferencia de `T` colapsa em `{}`. A anotacao devolve o tipo real do
+    // schema — o dado ja passou pelo `safeParse`, entao o formato esta garantido.
+    const dados: SearchCallsBody = parsed.data as SearchCallsBody;
+    const { query, agentName, dateFrom, dateTo, minDurationSeconds, momentType } = dados;
+    const limit = dados.limit ?? 20;
+    const offset = dados.offset ?? 0;
 
     const tsQuery = query
       .split(/\s+/)

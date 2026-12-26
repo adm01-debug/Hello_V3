@@ -3,7 +3,6 @@ import { buildCorsHeaders } from '../_shared/cors.ts';
 import { requireUser } from '../_shared/auth.ts';
 import { mesmaString } from '../_shared/constant-time.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
-import { createErrorResponse } from '../_shared/validator.ts';
 import { ChatbotRespondSchema } from './schema.ts';
 import { uuid } from '../_shared/validator.ts';
 
@@ -15,6 +14,7 @@ interface ChatbotPayload {
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { validationErrorResponse } from '../_shared/contract.ts';
 
 
  const DEFAULT_THRESHOLD = 0.7;
@@ -45,15 +45,12 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     // Tetos de tamanho e tipos: 422 com `fields` apontando o campo (A-129).
+    // A message vem do contrato (`VALIDATION_ERROR_MESSAGE`); era "Dados invalidos"
+    // so aqui e em chat-widget-session, e o front mostra essa string
+    // (`src/lib/edgeError.ts:113`).
     const schemaCheck = ChatbotRespondSchema.safeParse(raw);
     if (!schemaCheck.success) {
-      return createErrorResponse(
-        'Dados inválidos',
-        'VALIDATION_ERROR',
-        schemaCheck.error.errors.map((e) => ({ field: e.path.join('.'), error: e.message })),
-        422,
-        cors,
-      );
+      return validationErrorResponse(schemaCheck.error, cors);
     }
     const body = schemaCheck.data;
 

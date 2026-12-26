@@ -35,20 +35,28 @@ Deno.test("webauthn-challenge: OPTIONS devolve preflight CORS vazio", async () =
   assert(res.headers.get("access-control-allow-origin") !== null);
 });
 
-Deno.test("webauthn-challenge: sem e-mail responde 400", async () => {
+// E-mail ausente ou vazio e falha de validacao de corpo: vai no 422 do formato
+// unico, com a frase antiga na `message` do campo `email`.
+Deno.test("webauthn-challenge: sem e-mail responde 422 apontando email", async () => {
   const res = await handler(post({}));
-  assertEquals(res.status, 400);
-  assertEquals((await res.json()).error, "Informe o e-mail para entrar com passkey");
+  assertEquals(res.status, 422);
+  const corpo = await res.json();
+  assertEquals(corpo.code, "VALIDATION_ERROR");
+  assertEquals(corpo.fields[0].field, "email");
+  assertEquals(corpo.fields[0].message, "Informe o e-mail para entrar com passkey");
 });
 
-Deno.test("webauthn-challenge: e-mail vazio responde 400", async () => {
+Deno.test("webauthn-challenge: e-mail vazio responde 422", async () => {
   const res = await handler(post({ email: "   " }));
-  assertEquals(res.status, 400);
+  assertEquals(res.status, 422);
 });
 
-Deno.test("webauthn-challenge: payload invalido responde 400, nunca 500", async () => {
+// Tipo errado no corpo agora cai no formato unico de `_shared/contract.ts`
+// (422 VALIDATION_ERROR), nao mais no 400 { error: "Payload invalido" } so desta
+// edge. A matriz completa de casos esta em `__tests__/contrato.test.ts`.
+Deno.test("webauthn-challenge: payload invalido responde 422, nunca 500", async () => {
   const res = await handler(post({ email: 123 }));
-  assert([400, 404].includes(res.status));
+  assertEquals(res.status, 422);
 });
 
 Deno.test("webauthn-challenge: e-mail sem passkey responde 404", async () => {

@@ -2,22 +2,11 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { resilientFetch } from "../_shared/resilience.ts";
 import { requireRole } from "../_shared/auth.ts";
-import { string, optional, uuid, validate } from "../_shared/validator.ts";
 import { createErrorResponse } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-
-const MAX_TEXT = 20_000;
-
-type KbRecord = { id: string; title?: string; excerpt?: string; content?: string };
-
-/** Aceita o `record` vindo do webhook: so `record.id` e obrigatorio, e precisa ser UUID. */
-export function recordKb(value: unknown): { ok: true; data: KbRecord } | { ok: false; error: string } {
-  if (typeof value !== "object" || value === null) return { ok: false, error: "Expected object" };
-  const rec = value as Record<string, unknown>;
-  const id = uuid()(rec.id);
-  return id.ok ? { ok: true, data: rec as KbRecord } : { ok: false, error: `id: ${id.error}` };
-}
+import { campo, invalidJsonResponse, parseContract } from '../_shared/contract.ts';
+import { EmbedKbArticleBodySchema, MAX_TEXT } from "./schema.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -44,35 +33,32 @@ export async function handler(req: Request): Promise<Response> {
   );
 
   try {
-    const body = await req.json().catch(() => null);
-    const parsed = validate(body, {
-      text: optional(string({ max: MAX_TEXT })),
-      record: optional(recordKb),
-    });
-    if (!parsed.ok) {
-      return createErrorResponse(
-        "Validation failed",
-        "VALIDATION_ERROR",
-        Object.entries(parsed.errors).map(([field, error]) => ({ field, error })),
-        422,
-        cors,
-      );
+    // Corpo que nem chega a ser JSON tem resposta propria no contrato unico
+    // (400 INVALID_JSON); antes ele virava `null` e saia como 422 de campo.
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return invalidJsonResponse(cors);
     }
+
+    const parsed = parseContract(EmbedKbArticleBodySchema, body, cors);
+    if (!parsed.ok) return parsed.response;
 
     const { record, text } = parsed.data;
 
-    // Suporte a dois modos: trigger (record) ou busca direta (text)
-    const textToEmbed = text || (record ? `${record.title}\n\n${record.excerpt || ""}\n\n${record.content}` : null);
-
-    if (!textToEmbed) {
-      return json({ error: "Missing input" }, 400);
-    }
+    // Suporte a dois modos: trigger (record) ou busca direta (text). O schema ja
+    // garante que um dos dois veio, entao o ramo "Missing input" — que respondia
+    // 400 sem `code` — deixou de existir: agora e 422 em `_body`.
+    const textToEmbed = text
+      ? text
+      : `${record?.title}\n\n${record?.excerpt || ""}\n\n${record?.content}`;
 
     if (textToEmbed.length > MAX_TEXT) {
       return createErrorResponse(
         "Validation failed",
         "VALIDATION_ERROR",
-        [{ field: "text", error: `Max length ${MAX_TEXT}` }],
+        [campo("text", `Max length ${MAX_TEXT}`)],
         422,
         cors,
       );
