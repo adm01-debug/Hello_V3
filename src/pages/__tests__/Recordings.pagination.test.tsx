@@ -28,7 +28,7 @@ const base = {
   isMuted: false, setIsMuted: vi.fn(), transcribing: null, analyzingSentiment: false,
   transcriptionDialog: false, setTranscriptionDialog: vi.fn(), currentTranscription: null,
   currentRecording: undefined, handlePlay: vi.fn(), handleSeek: vi.fn(), handleSkip: vi.fn(),
-  handleDelete: vi.fn(), handleTranscribe: vi.fn(), handleAnalyzeSentiment: vi.fn(),
+  handleDownload: vi.fn(), handleDelete: vi.fn(), handleTranscribe: vi.fn(), handleAnalyzeSentiment: vi.fn(),
 };
 
 describe('Recordings (paginacao)', () => {

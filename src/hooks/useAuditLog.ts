@@ -67,18 +67,6 @@ export function useAuditLog() {
     return logEvent('download', 'call_recording', recordingId, { file_path: filePath || null });
   }, [logEvent]);
 
-  /**
-   * Escuta de gravação (não é download): fica em `audit_logs` com quem ouviu,
-   * qual gravação e quando, para a decisão de 26/12/2026 — ouve-se, não se baixa.
-   */
-  const logCallRecordingListen = useCallback((recordingId: string, callSessionId?: string | null) => {
-    return logEvent('view', 'call_recording', recordingId, {
-      event: 'gravacao_escutada',
-      call_session_id: callSessionId ?? null,
-      listened_at: new Date().toISOString(),
-    });
-  }, [logEvent]);
-
   const logAgentProfileAccess = useCallback((agentId: string, agentName?: string) => {
     return logEvent('view', 'agent', agentId, { agent_name: agentName || null });
   }, [logEvent]);
@@ -104,7 +92,6 @@ export function useAuditLog() {
     logContactAccess,
     logCallTranscriptionAccess,
     logCallRecordingDownload,
-    logCallRecordingListen,
     logAgentProfileAccess,
     logUserProfileAccess,
     logCallAnalysisAccess,
