@@ -2,6 +2,7 @@ import { useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { getUserMediaWithPreferredMicrophone } from '@/lib/audio/preferredDevices';
+import { ouvirGravacao } from '@/lib/recordings/ouvirGravacao';
 
 const log = logger.create('CallRecording');
 
@@ -134,9 +135,13 @@ export function useCallRecording() {
     return (data || []) as Recording[];
   }, []);
 
-  const getRecordingUrl = useCallback(async (filePath: string): Promise<string | null> => {
-    const { data } = await supabase.storage.from('call-recordings').createSignedUrl(filePath, 3600);
-    return data?.signedUrl || null;
+  // O storage não assina mais gravação para ninguém, nem administrador: o link
+  // curto sai da função `ouvir-gravacao`, que confere o papel e registra a
+  // escuta (tarefa 151). O caminho do arquivo vira o id da gravação.
+  const getRecordingUrl = useCallback(async (filePathOrRecordingId: string): Promise<string | null> => {
+    const escuta = await ouvirGravacao(filePathOrRecordingId);
+    if (!escuta.ok) { log.warn('Escuta recusada', { code: escuta.erro.codigo }); return null; }
+    return escuta.url;
   }, []);
 
   return { isRecording, isSaving, startRecording, stopAndSaveRecording, getRecordings, getRecordingUrl };

@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 
-const { invokeMock, createSignedUrlMock, removeMock, rangeMock, deleteEqMock, agentsMaybeSingleMock } = vi.hoisted(() => ({
-  agentsMaybeSingleMock: vi.fn(),
+const { invokeMock, createSignedUrlMock, removeMock, rangeMock, deleteEqMock } = vi.hoisted(() => ({
   invokeMock: vi.fn(),
   createSignedUrlMock: vi.fn(),
   removeMock: vi.fn(),
@@ -19,32 +18,19 @@ vi.mock('sonner', () => ({
   toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
 }));
 
-const { logCallRecordingListenMock } = vi.hoisted(() => ({ logCallRecordingListenMock: vi.fn() }));
-
 vi.mock('@/hooks/useAuditLog', () => ({
   useAuditLog: () => ({
-    logCallRecordingListen: logCallRecordingListenMock,
+    logCallRecordingDownload: vi.fn(),
     logCallTranscriptionAccess: vi.fn(),
   }),
 }));
 
-const { perfilMock } = vi.hoisted(() => ({
-  perfilMock: { current: { id: 'u1', email: 'ana@x.com', full_name: 'Ana Souza', role: 'admin' as string | null, agent_id: null as string | null } },
-}));
-
-vi.mock('@/hooks/useAuth', () => ({
-  useAuth: () => ({ profile: perfilMock.current }),
-}));
-
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    from: vi.fn((tabela: string) => tabela === 'agents'
-      // Departamento do usuário logado: definido por teste em `departamentoUsuarioMock`.
-      ? { select: vi.fn(() => ({ eq: vi.fn(() => ({ maybeSingle: agentsMaybeSingleMock })) })) }
-      : {
-        select: vi.fn(() => ({ order: vi.fn(() => ({ range: rangeMock })) })),
-        delete: vi.fn(() => ({ eq: deleteEqMock })),
-      }),
+    from: vi.fn(() => ({
+      select: vi.fn(() => ({ order: vi.fn(() => ({ range: rangeMock })) })),
+      delete: vi.fn(() => ({ eq: deleteEqMock })),
+    })),
     storage: {
       from: vi.fn(() => ({
         createSignedUrl: createSignedUrlMock,
@@ -64,9 +50,6 @@ const rows = [
 ];
 
 beforeEach(() => {
-  logCallRecordingListenMock.mockReset();
-  perfilMock.current = { id: 'u1', email: 'ana@x.com', full_name: 'Ana Souza', role: 'admin', agent_id: null };
-  agentsMaybeSingleMock.mockResolvedValue({ data: null, error: null });
   rangeMock.mockResolvedValue({ data: rows, error: null, count: rows.length });
   createSignedUrlMock.mockResolvedValue({ data: { signedUrl: 'http://x/file' }, error: null });
   removeMock.mockResolvedValue({ error: null });
@@ -160,41 +143,15 @@ describe('useRecordings', () => {
     expect(toast.error).toHaveBeenCalledWith('Erro ao carregar áudio');
   });
 
-
-  // Registro da escuta: quem ouviu, qual gravação e quando ficam em audit_logs.
-  it('registra a escuta com link curto, sem download', async () => {
+  it('downloads recording (success and error)', async () => {
     const { result } = renderHook(() => useRecordings());
     await waitFor(() => expect(result.current.loading).toBe(false));
+    await act(async () => { await result.current.handleDownload(rows[0]); });
+    expect(toast.success).toHaveBeenCalledWith('Download iniciado');
 
-    await act(async () => { await result.current.handlePlay(rows[0]); });
-
-    expect(createSignedUrlMock).toHaveBeenCalledWith('a/b.webm', 60);
-    expect(logCallRecordingListenMock).toHaveBeenCalledTimes(1);
-    expect(logCallRecordingListenMock).toHaveBeenCalledWith('r1', 'cs1');
-    // Não existe mais caminho de download na tela.
-    expect(result.current).not.toHaveProperty('handleDownload');
-  });
-
-  it('pausar e retomar a mesma gravação não conta como nova escuta', async () => {
-    const { result } = renderHook(() => useRecordings());
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    await act(async () => { await result.current.handlePlay(rows[0]); });
-    await act(async () => { await result.current.handlePlay(rows[0]); });
-    await act(async () => { await result.current.handlePlay(rows[0]); });
-
-    expect(logCallRecordingListenMock).toHaveBeenCalledTimes(1);
-  });
-
-  it('não registra escuta quando a gravação nem carrega', async () => {
     createSignedUrlMock.mockResolvedValueOnce({ data: null, error: { message: 'x' } });
-    const { result } = renderHook(() => useRecordings());
-    await waitFor(() => expect(result.current.loading).toBe(false));
-
-    await act(async () => { await result.current.handlePlay(rows[0]); });
-
-    expect(logCallRecordingListenMock).not.toHaveBeenCalled();
-    expect(toast.error).toHaveBeenCalledWith('Erro ao carregar áudio');
+    await act(async () => { await result.current.handleDownload(rows[0]); });
+    expect(toast.error).toHaveBeenCalledWith('Erro ao baixar gravação');
   });
 
   it('deletes recording (success, cancel and error)', async () => {
