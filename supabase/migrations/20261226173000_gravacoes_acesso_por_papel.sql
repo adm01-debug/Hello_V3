@@ -362,12 +362,15 @@ drop policy if exists storage_select_authenticated                      on stora
 drop policy if exists storage_insert_authenticated                      on storage.objects;
 drop policy if exists storage_delete_authenticated                      on storage.objects;
 
--- data-lake-exports segue a tabela de controle `data_lake_exports`: so admin.
+-- data-lake-exports segue a tabela de controle `data_lake_exports`: so admin. Documento de fax segue
+-- `virtual_fax`: quem enviou, gestor e admin.
 create policy storage_select_authenticated on storage.objects
   for select to authenticated
   using (
-    bucket_id in ('queue-audio', 'virtual-fax-docs')
+    bucket_id = 'queue-audio'
     or (bucket_id = 'data-lake-exports' and (select public.is_admin()))
+    or (bucket_id = 'virtual-fax-docs'
+        and ((select public.is_admin_or_supervisor()) or owner_id = (select auth.uid())::text))
   );
 
 create policy storage_insert_authenticated on storage.objects

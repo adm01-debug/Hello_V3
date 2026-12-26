@@ -82,12 +82,14 @@ declare
 begin
   foreach v_bucket in array array['call-recordings', 'queue-audio', 'data-lake-exports', 'virtual-fax-docs'] loop
     -- Desde 20261226173000 a gravacao so entra em recordings/, nao se le de volta pelo cliente
-    -- (sai pela edge ouvir-gravacao) e as exportacoes sao de admin. Antes dela, vale o de sempre.
+    -- (sai pela edge ouvir-gravacao), as exportacoes sao de admin e o fax e de quem enviou, gestor
+    -- ou admin (aqui a linha nasce sem dono). Antes dela, vale o de sempre.
     v_path := 'recordings/gate145/' || v_bucket || '/' || replace(gen_random_uuid()::text, '-', '') || '.txt';
     v_le_de_volta := case
       when to_regclass('public.gravacao_escutas') is null then 1
       when v_bucket = 'call-recordings' then 0
       when v_bucket = 'data-lake-exports' and not public.is_admin() then 0
+      when v_bucket = 'virtual-fax-docs' and not public.is_admin_or_supervisor() then 0
       else 1 end;
 
     begin

@@ -140,6 +140,8 @@ begin
          ('call-recordings', 'bitrix/gravtest/2.mp3', '{"size": 222}'),
          ('call-recordings', 'recordings/' || pg_temp.id('s_ana') || '/a.webm', '{"size": 1}'),
          ('data-lake-exports', 'gravtest.ndjson', '{"size": 1}');
+  insert into storage.objects (bucket_id, name, owner_id)
+  values ('virtual-fax-docs', 'gravtest-fax.pdf', pg_temp.id('ana')::text);
   v_json := jsonb_build_array(
     jsonb_build_object('ref','gravtest-1','caminho','bitrix/gravtest/1.mp3','bytes',111,'sha256','a','duracao_segundos',9),
     jsonb_build_object('ref','gravtest-2','caminho','bitrix/gravtest/2.mp3','bytes',999,'sha256','b','duracao_segundos',9),
@@ -177,6 +179,9 @@ begin
     perform pg_temp.cobrar('exportacoes so para admin: ' || v_pessoa,
       (select count(*) from storage.objects where bucket_id = 'data-lake-exports' and name = 'gravtest.ndjson'),
       case when v_pessoa = 'duda' then 1 else 0 end::bigint);
+    perform pg_temp.cobrar('fax da ana visto por ' || v_pessoa,
+      (select count(*) from storage.objects where bucket_id = 'virtual-fax-docs' and name = 'gravtest-fax.pdf'),
+      case when v_pessoa in ('ana', 'gil', 'duda') then 1 else 0 end::bigint);
     -- Ligacao antiga: telefone e cliente seguem a mesma regra da gravacao.
     perform pg_temp.cobrar('ligacoes antigas de ' || v_pessoa,
       (select count(*) from public.call_sessions where origem_ref like 'gravtest-%'),
