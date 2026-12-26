@@ -5,6 +5,7 @@ import { createErrorResponse } from '../_shared/validator.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ChatWidgetSessionSchema } from './schema.ts';
 import { loadAgentSkills, matchRoutingRules, pickAgent, recordRuleMatch } from '../_shared/routing-rules.ts';
+import { campo } from '../_shared/contract.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -32,7 +33,7 @@ Deno.serve(async (req) => {
       return createErrorResponse(
         'Dados inválidos',
         'VALIDATION_ERROR',
-        parsed.error.errors.map((e) => ({ field: e.path.join('.'), error: e.message })),
+        parsed.error.errors.map((e) => campo(e.path.join('.') || '_body', e.message)),
         422,
         cors,
       );

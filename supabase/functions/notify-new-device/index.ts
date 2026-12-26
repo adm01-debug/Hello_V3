@@ -6,6 +6,7 @@ import { escapeHtml } from "../_shared/html.ts";
 import { boolean, optional, string, uuid, validate } from "../_shared/validator.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 import { fetchComPrazo } from "../_shared/resilience.ts";
+import { campo } from "../_shared/contract.ts";
 
 /** Envio de e-mail nao deveria demorar: acima disso o provedor esta fora do ar. */
 const PRAZO_EMAIL_MS = 8_000;
@@ -102,7 +103,7 @@ export async function handler(req: Request): Promise<Response> {
       return createErrorResponse(
         "Dados inválidos",
         "VALIDATION_ERROR",
-        Object.entries(parsed.errors).map(([field, error]) => ({ field, error })),
+        Object.entries(parsed.errors).map(([field, erro]) => campo(field, erro)),
         422,
         cors
       );

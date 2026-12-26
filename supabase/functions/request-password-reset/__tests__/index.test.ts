@@ -91,17 +91,19 @@ Deno.test("request-password-reset: resposta generica nao revela existencia da co
 });
 
 Deno.test({
-  name: "request-password-reset: corpo ausente ou nao-JSON vira 400, nao 500",
+  name: "request-password-reset: corpo ausente, nao-JSON ou sem email nao vira 500",
   ignore: SEM_LOCAL,
   fn: async () => {
-    for (const init of [
-      { method: "POST", headers: { "Content-Type": "application/json" } },
-      { method: "POST", headers: { "Content-Type": "application/json" }, body: "{nao e json" },
-      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}) },
-    ]) {
+    // Desde o contrato unico (_shared/contract.ts): corpo que nem e JSON = 400
+    // INVALID_JSON; corpo JSON reprovado pelo schema = 422 VALIDATION_ERROR.
+    for (const [init, esperado] of [
+      [{ method: "POST", headers: { "Content-Type": "application/json" } }, 400],
+      [{ method: "POST", headers: { "Content-Type": "application/json" }, body: "{nao e json" }, 400],
+      [{ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({}) }, 422],
+    ] as const) {
       const res = await fetch(FN_URL, init);
       await res.text();
-      assertEquals(res.status, 400);
+      assertEquals(res.status, esperado);
     }
   },
 });
