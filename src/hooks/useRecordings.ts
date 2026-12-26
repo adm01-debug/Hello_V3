@@ -44,6 +44,18 @@ export interface SentimentAnalysis {
   customer_satisfaction_estimate: number;
 }
 
+// A view `gravacoes_lista` entra nos tipos gerados na PR do banco (tarefa 151);
+// até lá basta o formato das colunas que a tela lê.
+type SupabaseLike = {
+  from: (relacao: string) => {
+    select: (colunas: string, opcoes?: { count: 'exact' }) => {
+      order: (coluna: string, opcoes: { ascending: boolean }) => {
+        range: (de: number, ate: number) => PromiseLike<{ data: unknown[] | null; error: unknown; count: number | null }>;
+      };
+    };
+  };
+};
+
 // Paginas de 50: sem .range() o PostgREST corta em 1000 linhas e a tela mostra
 // "X gravacoes" mentindo sobre o que existe de fato.
 const PAGE_SIZE = 50;
@@ -100,7 +112,7 @@ export function useRecordings() {
   const fetchRecordings = async (pageToFetch = 0) => {
     try {
       const from = pageToFetch * PAGE_SIZE;
-      const { data, error, count } = await supabase
+      const { data, error, count } = await (supabase as unknown as SupabaseLike)
         .from('gravacoes_lista')
         .select('*', pageToFetch === 0 ? { count: 'exact' } : undefined)
         .order('iniciada_em', { ascending: false })
