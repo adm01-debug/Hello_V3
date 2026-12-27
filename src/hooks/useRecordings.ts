@@ -67,6 +67,15 @@ export function filtroDaBusca(busca: string): { dia: [string, string] } | { ou: 
   return { ou: ['telefone', 'cliente_nome', 'atendente_nome'].map((c) => `${c}.ilike."*${limpo}*"`).join(',') };
 }
 
+/**
+ * A lista ainda não foi criada no banco: PGRST205 é a API que não a conhece, 42P01 o próprio banco.
+ * Só isso é "em preparação"; sem permissão, rede ou qualquer outra falha continua sendo erro.
+ */
+const listaAindaNaoExiste = (error: unknown): boolean =>
+  ['PGRST205', '42P01'].includes((error as { code?: string } | null)?.code ?? '');
+
+const RECONFERIR_PREPARO_MS = 60_000;
+
 export function useRecordings() {
   const { logCallTranscriptionAccess } = useAuditLog();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -76,6 +85,7 @@ export function useRecordings() {
   const [loadingMore, setLoadingMore] = useState(false);
   const pageRef = useRef(0);
   const [loading, setLoading] = useState(true);
+  const [situacao, setSituacao] = useState<'ok' | 'em_preparo' | 'erro'>('ok');
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -115,6 +125,12 @@ export function useRecordings() {
   useEffect(() => { pageRef.current = 0; void fetchRecordings(); }, [searchTerm]);
   useEffect(() => { if (audioRef.current) audioRef.current.volume = isMuted ? 0 : volume; }, [volume, isMuted]);
   useEffect(() => pararAudio, []);
+  // Em preparação, a tela confere de novo sozinha: quando a lista existir, ela aparece.
+  useEffect(() => {
+    if (situacao !== 'em_preparo') return;
+    const relogio = window.setInterval(() => { pageRef.current = 0; void fetchRecordings(); }, RECONFERIR_PREPARO_MS);
+    return () => window.clearInterval(relogio);
+  }, [situacao, searchTerm]);
 
   const fetchRecordings = async (pageToFetch = 0) => {
     const consulta = ++consultaRef.current;
@@ -134,7 +150,14 @@ export function useRecordings() {
       if (pageToFetch === 0 && typeof count === 'number') setTotalCount(count);
       setHasMore(rows.length === PAGE_SIZE);
       setRecordings(prev => (pageToFetch === 0 ? rows : [...prev, ...rows]));
-    } catch (error) { logger.error('Error fetching recordings:', error); toast.error('Erro ao carregar gravações'); }
+      setSituacao('ok');
+    } catch (error) {
+      if (consulta !== consultaRef.current) return;
+      if (listaAindaNaoExiste(error)) { setSituacao('em_preparo'); return; }
+      if (pageToFetch === 0) setSituacao('erro');
+      logger.error('Error fetching recordings:', error);
+      toast.error('Erro ao carregar gravações');
+    }
     finally { if (pageToFetch === 0) setLoading(false); }
   };
 
@@ -227,7 +250,7 @@ export function useRecordings() {
 
   return {
     recordings, allRecordingsCount: recordings.length, totalCount, hasMore, loadingMore, loadMore,
-    loading, searchTerm, setSearchTerm,
+    loading, situacao, recarregar: () => { pageRef.current = 0; void fetchRecordings(); }, searchTerm, setSearchTerm,
     playingId, isPlaying, currentTime, duration, volume, setVolume, isMuted, setIsMuted, transcribing,
     analyzingSentiment, transcriptionDialog, setTranscriptionDialog, currentTranscription, currentRecording,
     handlePlay, handleSeek, handleSkip, handleTranscribe, handleAnalyzeSentiment,

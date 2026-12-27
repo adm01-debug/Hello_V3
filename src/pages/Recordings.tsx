@@ -31,7 +31,7 @@ export default function Recordings() {
   usePageTitle('Gravações');
 
   const {
-    recordings, allRecordingsCount, totalCount, hasMore, loadingMore, loadMore, loading, searchTerm, setSearchTerm,
+    recordings, allRecordingsCount, totalCount, hasMore, loadingMore, loadMore, loading, situacao, recarregar, searchTerm, setSearchTerm,
     playingId, isPlaying, currentTime, duration, volume, setVolume, isMuted, setIsMuted,
     transcribing, analyzingSentiment, transcriptionDialog, setTranscriptionDialog, currentTranscription,
     currentRecording, handlePlay, handleSeek, handleSkip, handleTranscribe, handleAnalyzeSentiment,
@@ -50,7 +50,7 @@ export default function Recordings() {
       <NeonPageHeader
         title="Gravações"
         description="Ouça as gravações das suas chamadas e da sua equipe"
-        actions={<Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} ligações</Badge>}
+        actions={situacao === 'ok' && <Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} ligações</Badge>}
       />
 
       {playingId && currentRecording && (
@@ -98,6 +98,22 @@ export default function Recordings() {
         <CardContent>
           {loading ? (
             <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>
+          ) : situacao === 'em_preparo' ? (
+            <EmptyState
+              icon={<Disc className="h-8 w-8" />}
+              title="Gravações em preparação"
+              description="A lista de gravações está sendo preparada e ainda não está disponível. Quando estiver pronta, ela aparece aqui sozinha."
+            />
+          ) : situacao === 'erro' ? (
+            <div role="alert">
+              <EmptyState
+                variant="error"
+                icon={<Disc className="h-8 w-8" />}
+                title="Não foi possível carregar as gravações"
+                description="Isto é uma falha, não uma lista vazia. Tente de novo; se repetir, avise o suporte."
+                action={{ label: 'Tentar de novo', onClick: recarregar, variant: 'outline' }}
+              />
+            </div>
           ) : recordings.length === 0 ? (
             <EmptyState
               icon={<Disc className="h-8 w-8" />}
@@ -155,7 +171,7 @@ export default function Recordings() {
               </TableBody>
             </Table>
           )}
-          {recordings.length > 0 && hasMore && (
+          {situacao === 'ok' && recordings.length > 0 && hasMore && (
             <div className="flex flex-col items-center gap-2 pt-4">
               <Button variant="outline" onClick={loadMore} disabled={loadingMore}>
                 {loadingMore ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : <ChevronDown className="mr-2 h-4 w-4" aria-hidden="true" />}
