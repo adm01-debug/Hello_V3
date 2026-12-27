@@ -1,14 +1,16 @@
 # Guard de contrato de corpo das edge functions
 
 Medido em 26/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
-**100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (32 delas com
-teste de contrato, 29 na allowlist de teste), 0 sem schema — a `ALLOWLIST` esta vazia.**
+**100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (60 delas com
+teste de contrato, 1 na allowlist de teste), 0 sem schema — a `ALLOWLIST` esta vazia.**
 
-> Em 25/12/2026 esta pagina media **37 com schema Zod consumido (4 com teste), 24 sem
-> schema (todas na allowlist)**. As 24 foram migradas para `_shared/contract.ts`: cada
-> uma ganhou `<edge>/schema.ts` com schema Zod consumido por `parseContract` e
-> `<edge>/__tests__/contrato.test.ts`. Dai os dois saltos — 37 -> 61 com schema e
-> 4 -> 28 com teste — e o zero na `ALLOWLIST`.
+> Historico das medicoes desta pagina. Em 25/12/2026: **37 com schema Zod consumido
+> (4 com teste), 24 sem schema (todas na allowlist)**. As 24 foram migradas para
+> `_shared/contract.ts` (schema Zod consumido por `parseContract` + teste de
+> contrato), o que levou a **61 com schema (32 com teste), 0 sem schema**. Em seguida,
+> na mesma data, as 28 edges que ainda estavam na `ALLOWLIST_TESTE` com schema e sem
+> teste ganharam `<edge>/__tests__/contrato.test.ts`: dai **32 -> 60 com teste** e
+> **29 -> 1** na allowlist de teste (so `whatsapp-inbound`).
 
 ## O que o guard cobre
 
@@ -123,24 +125,53 @@ O mapa continua no codigo, vazio: e o lugar onde uma divida nova se registra com
 motivo medido, e sem entrada o guard falha para qualquer edge que leia corpo sem
 schema de contrato.
 
-### `ALLOWLIST_TESTE` — 29 edges com schema, sem teste de contrato
+### `ALLOWLIST_TESTE` — 1 edge com schema, sem teste de contrato
 
 Edges que ja tem schema Zod consumido pelo codigo, mas ainda nao tem
 `__tests__/contrato.test.ts`. Elas **nao** voltam para a `ALLOWLIST`: o schema
 existe e vale. Cada entrada diz qual schema, de qual modulo, por qual chamada e em
-que linha, e de onde sai o 422 (quase sempre `_shared/validator.ts:88`, o
-`validateBody`). Afrouxar a regra do teste reabriria o buraco para edge nova; a
-lista mantem a conta a vista.
+que linha, e de onde sai o 422 — que e sempre o mesmo ponto:
+`_shared/validator.ts:110-118`, o `createErrorResponse(VALIDATION_ERROR_MESSAGE,
+VALIDATION_ERROR_CODE, fields, 422, ...)` dentro do `validateBody` (declarado em
+`_shared/validator.ts:88`). Afrouxar a regra do teste reabriria o buraco para edge
+nova; a lista mantem a conta a vista.
 
-Quem ja tem teste de contrato (32): os 24 da migracao listados acima mais
-`login-attempt`, `request-password-reset`, `teams-fetch-recordings`,
-`webhook-handler` e, desde 26/12/2026, `chat-widget-session`, `chatbot-respond`,
-`check-alerts` e `transcribe-recording` — as quatro que sairam da `ALLOWLIST_TESTE`
-ao receberem a matriz de casos do 422 do formato unico.
+Quem ja tem teste de contrato: **60 edges** — `ls -d supabase/functions/*/__tests__/contrato.test.ts | wc -l`
+devolve `60` em 26/12/2026, e o guard imprime o mesmo numero. Sao os 24 da migracao
+listados acima, mais `login-attempt`, `request-password-reset`,
+`teams-fetch-recordings`, `webhook-handler`, mais `chat-widget-session`,
+`chatbot-respond`, `check-alerts` e `transcribe-recording`, mais as 28 que sairam da
+`ALLOWLIST_TESTE` em 26/12/2026: `analyze-call`, `approve-password-reset`,
+`check-calling-hours`, `check-dnc`, `compute-account-health`, `compute-adherence`,
+`compute-deal-health`, `data-lake-flush`, `detect-churn-risk`,
+`elevenlabs-conversation-token`, `export-data-lake`, `forecast-deals`,
+`generate-coaching`, `generate-coaching-plan`, `generate-meeting-summary`,
+`generate-summary`, `ldap-sync`, `ocr-virtual-fax`, `score-call`, `send-survey`,
+`sip-config`, `translate-summary`, `translate-utterance`, `verify-voice`,
+`voice-command`, `voip-failover-notifier`, `voip-trunks-manage`,
+`webauthn-authenticate`.
 
-`whatsapp-inbound` fica na lista mesmo tendo `contract.test.ts` e `schema_test.ts`
-na pasta: os dois so exercitam o schema (zero assercao de status 422), entao nao
-provam o contrato da resposta.
+Onze dessas 28 pastas tambem passaram a ter `handler.ts` (o `index.ts` ficou so com
+`serve(handler)`), pelo mesmo motivo das oito da migracao — `serve(...)` do std nao
+da para testar com o `capturarHandler`: `analyze-call`,
+`elevenlabs-conversation-token`, `export-data-lake`, `generate-coaching`,
+`generate-summary`, `ldap-sync`, `ocr-virtual-fax`, `sip-config`, `verify-voice`,
+`voip-failover-notifier` e `voip-trunks-manage`. O catalogo
+`docs/edge-functions/README.md` ja le `index.ts` + `handler.ts` + `schema.ts`
+(`scripts/inventario/gerar-catalogo-edges.mjs:106`), entao nenhuma delas passou a
+aparecer com menos auth, menos `service_role`, menos Zod ou menos rate limit. A
+coluna `Linhas` cresceu — e uma outra coluna mudou: a linha de `generate-coaching`
+passou de `edge 0` para `edge 1` em Chamadores
+(`docs/edge-functions/README.md:72`, era `edge 0` na mesma linha 72 antes desta
+etapa). E chamador fantasma, nao chamada nova: a regex `functions/v1/<slug>\b` de
+`scripts/inventario/gerar-catalogo-edges.mjs:124` casa dentro de
+`functions/v1/generate-coaching-plan`, que e a URL do teste novo
+`supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts:37`.
+
+`whatsapp-inbound` e a unica que fica na lista, mesmo tendo `contract.test.ts` e
+`schema_test.ts` na pasta: os dois so exercitam o schema — `grep -c status` devolve
+`0` nos dois arquivos e nenhum `.ts` da pasta cita `422` (medido em 26/12/2026) —
+entao nao provam o contrato da resposta.
 
 ### Como tirar uma edge das allowlists
 
@@ -163,12 +194,14 @@ As tres exigencias acima nao alcancam ponto de falha de corpo que roda **depois*
 Reconferido em 26/12/2026, um a um, com `sed -n '<N>p' supabase/functions/<edge>/index.ts`,
 resta **um**:
 
-- **`generate-coaching/index.ts:57`** — ramo morto. O `if (!agentId || typeof agentId
+- **`generate-coaching/handler.ts:61`** (era `index.ts:57` antes de a edge ganhar
+  `handler.ts` em 26/12/2026; hoje `index.ts` tem 4 linhas, so `serve(handler)`) —
+  ramo morto. O `if (!agentId || typeof agentId
   !== 'string')` responde 400 `{ code: "BAD_REQUEST", error: "Dados inválidos" }`
-  (`index.ts:58`), mas nenhum payload o alcanca: `agentId` e `requiredId` =
+  (`handler.ts:62`), mas nenhum payload o alcanca: `agentId` e `requiredId` =
   `z.string().min(1).max(ID_MAX)` (`_shared/ai-body-schemas.ts:12,39`), entao corpo
   sem o campo, com texto vazio ou com tipo errado ja sai em 422 `VALIDATION_ERROR`
-  pelo `validateBody` (`_shared/validator.ts:88`), e corpo nao-JSON em 400
+  pelo `validateBody` (`_shared/validator.ts:110-118`), e corpo nao-JSON em 400
   `INVALID_JSON`. Codigo morto, nao divergencia alcancavel — por isso nao entra na
   `ALLOWLIST`, que e para edge que le corpo **sem** schema de contrato.
 
