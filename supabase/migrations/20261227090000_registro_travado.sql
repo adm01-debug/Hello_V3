@@ -8,7 +8,7 @@
 --
 -- O contador de pedidos (`rate_limit_logs`) entra na mesma trava. A limpeza da noite tirava dele, depois de 7 dias, o que
 -- nao tem copia em outro lugar. Sao cerca de 400 linhas por dia; a consulta do limite usa indice e olha so a janela atual.
--- A limpeza continua com o que e tecnico: as medidas de tela com mais de 30 dias.
+-- A rotina da limpeza segue pausada (20261227085000): esta migration nao a religa.
 --
 -- Nada e apagado. Idempotente. Volta: supabase/voltas/20261227_registro_travado.sql.
 
@@ -55,18 +55,3 @@ begin
   delete from public.performance_metrics where created_at < now() - interval '30 days';
 end;
 $$;
-
--- A limpeza da noite volta a rodar se a 20261227085000 a tiver pausado: agora ela so tira medida de tela.
-do $religa$
-declare
-  r record;
-begin
-  if to_regclass('cron.job') is null
-     or to_regprocedure('cron.alter_job(bigint,text,text,text,text,boolean)') is null then
-    return; -- banco sem pg_cron
-  end if;
-  for r in execute $q$ select jobid from cron.job where jobname = 'daily-cleanup-old-logs' and not active $q$ loop
-    perform cron.alter_job(r.jobid, active := true);
-  end loop;
-end
-$religa$;
