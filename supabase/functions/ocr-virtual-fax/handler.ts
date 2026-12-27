@@ -39,13 +39,14 @@ export async function handler(req: Request): Promise<Response> {
     if (!faxId) return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'fax_id obrigatório' }), { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
 
     // Busca fax
-    const { data: fax } = await admin.from('virtual_fax').select('id, file_path, subject').eq('id', faxId).single();
+    // Le com a sessao de quem pede: o fax tem de ser dela, ou ela gestora ou administradora.
+    const { data: fax } = await supabase.from('virtual_fax').select('id, file_path, subject').eq('id', faxId).single();
     if (!fax || !fax.file_path) {
       return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Fax ou arquivo não encontrado' }), { status: 404, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
     // Baixa arquivo
-    const { data: file, error: dlErr } = await admin.storage.from('virtual-fax-docs').download(fax.file_path);
+    const { data: file, error: dlErr } = await supabase.storage.from('virtual-fax-docs').download(fax.file_path);
     if (dlErr || !file) {
       return internalErrorResponse(dlErr, getCorrelationId(req), buildCorsHeaders(req), { edge: 'ocr-virtual-fax' });
     }

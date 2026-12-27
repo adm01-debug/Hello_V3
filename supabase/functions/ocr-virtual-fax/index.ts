@@ -1,4 +1,6 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+// `Deno.serve` no lugar do `serve` do std: o harness de teste (`capturarHandler`) so
+// enxerga o handler registrado por `Deno.serve`, e a main passou a usar isso aqui
+// (#946). Com o `serve` do std o import subiria porta de verdade.
 import { handler } from "./handler.ts";
 
-serve(handler);
+Deno.serve(handler);

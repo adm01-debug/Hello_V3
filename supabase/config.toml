@@ -199,6 +199,10 @@ verify_jwt = true
 [functions.ocr-virtual-fax]
 verify_jwt = true
 
+# Unico caminho ate o audio de uma ligacao: papel conferido no banco e escuta registrada.
+[functions.ouvir-gravacao]
+verify_jwt = true
+
 [functions.process-digest]
 verify_jwt = true
 

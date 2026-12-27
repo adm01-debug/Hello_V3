@@ -157,7 +157,7 @@ Extraídas de validações, CHECK constraints, nomes de status e cálculos. Onde
 | Regra | Implementada em | Deveria estar também em |
 |---|---|---|
 | Papel vale só se ativo e não expirado | `supabase/migrations/20261122250000_role_checks_honor_active_and_expiry.sql` | — (fechado) |
-| Retenção de gravações: 180 dias | edge `cleanup-recordings` + cron `cleanup-recordings-daily` | — (fechado, validado em prod em 22/11) |
+| Gravação de ligação **não se apaga** (regra do dono, 12/2026; substitui a retenção de 180 dias) | gatilho `gravacao_nao_apaga`; a edge `cleanup-recordings` responde 410 e o cron saiu em `20261215160000` | — |
 | Retenção de conflitos de lock: 90 dias | edge `cleanup-lock-conflicts` + cron semanal | — |
 | Coaching automático: mínimo 3 amostras, threshold 3.0 (escala 0–5), janela 14 d | `supabase/functions/generate-coaching-track/track-engine.ts` | UI não informa o mínimo ao supervisor |
 | Horário permitido de discagem + feriados | `20261122320000_calling_hours_honor_recurring_holidays.sql` | — |
