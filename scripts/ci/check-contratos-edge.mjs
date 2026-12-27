@@ -36,8 +36,14 @@
  * falha se uma edge NOVA aparecer fora delas e falha tambem se uma entrada ficar
  * suja (ja resolvida, ou edge que nem le mais corpo / nem existe mais).
  *
- * Estado medido em 26/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
- * 100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (61 com
+ * O schema pode vir de outro modulo (`<edge>/schema.ts`, `_shared/*-schemas.ts`)
+ * ou nascer no proprio modulo da edge (`const Corpo = z.object({...})`, como em
+ * `ouvir-gravacao/index.ts:20`): nos dois casos o que conta e chegar a um
+ * validador. Um `const` sem `export` em OUTRO modulo continua recusado — nao
+ * daria para importar.
+ *
+ * Estado medido em 27/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
+ * 101 edges com `index.ts`, 62 leem corpo, 62 com schema Zod consumido (62 com
  * teste de contrato, 0 na `ALLOWLIST_TESTE`), 0 sem schema. As DUAS allowlists
  * estao VAZIAS desde 26/12/2026: a de schema porque toda edge que le corpo tem
  * schema Zod consumido, e a de teste porque a ultima entrada (`whatsapp-inbound`)
@@ -61,8 +67,8 @@ const FUNCTIONS_DIR = 'supabase/functions';
  * `<edge>/__tests__/contrato.test.ts` provando o 422 `VALIDATION_ERROR` e o 400
  * `INVALID_JSON`.
  *
- * Medido em 26/12/2026: `node scripts/ci/check-contratos-edge.mjs --check` imprime
- * `61 leem corpo | 61 com schema Zod consumido | 0 sem schema (0 na allowlist)` e
+ * Medido em 27/12/2026: `node scripts/ci/check-contratos-edge.mjs --check` imprime
+ * `62 leem corpo | 62 com schema Zod consumido | 0 sem schema (0 na allowlist)` e
  * `deno test -A --no-check --no-lock supabase/functions/` fecha verde.
  *
  * O mapa fica aqui, vazio, de proposito: e onde uma divida nova se registra com o
@@ -183,15 +189,21 @@ function lerModulo(caminho) {
  * Segue alias (`export const A = B`) e derivacao (`B.extend({...})`), inclusive
  * atravessando modulos, com limite de profundidade contra ciclo.
  */
-function schemaZodDeVerdade(caminho, ident, profundidade = 0) {
+function schemaZodDeVerdade(caminho, ident, profundidade = 0, exigirExport = true) {
   if (profundidade > 6) return { ok: false, motivo: `cadeia de alias longa demais a partir de ${ident}` };
   const codigo = lerModulo(caminho);
   if (codigo === null) return { ok: false, motivo: `modulo do schema nao encontrado: ${caminho}` };
   if (!/from\s*['"][^'"]*\bzod\b[^'"]*['"]/.test(codigo)) {
     return { ok: false, motivo: `${caminho} nao importa zod` };
   }
-  const decl = codigo.match(new RegExp(`export\\s+const\\s+${ident}\\b[^=]*=\\s*([\\s\\S]{0,200})`));
-  if (!decl) return { ok: false, motivo: `${caminho} nao exporta const ${ident}` };
+  // `exigirExport` so cai para schema declarado NO PROPRIO modulo da edge
+  // (`ouvir-gravacao/index.ts:20`, `const Corpo = z.object(...)`): um const sem
+  // export em outro modulo nao poderia ser importado, entao continua recusado.
+  const prefixo = exigirExport ? 'export\\s+const' : '(?:export\\s+)?const';
+  const decl = codigo.match(new RegExp(`${prefixo}\\s+${ident}\\b[^=]*=\\s*([\\s\\S]{0,200})`));
+  if (!decl) {
+    return { ok: false, motivo: exigirExport ? `${caminho} nao exporta const ${ident}` : `${caminho} nao declara const ${ident}` };
+  }
   const expr = decl[1].trimStart();
 
   const zodCtor = expr.match(/^z\s*\.\s*([A-Za-z_$][\w$]*)/);
@@ -227,12 +239,21 @@ function schemasConsumidos(fontes) {
   for (const { caminho, codigo } of fontes) {
     const imports = importacoes(codigo);
     const importadosSchema = [...imports.keys()].filter((n) => /Schema$/.test(n));
-    if (importadosSchema.length === 0) continue;
 
     // `origens`: nome que carrega schema => schemas IMPORTADOS de onde ele veio.
     // Uma variavel local que recebe um schema importado passa a valer, mas quem
     // precisa ser verificado no modulo e sempre o importado de origem.
     const origens = new Map(importadosSchema.map((n) => [n, new Set([n])]));
+    // Schema declarado no proprio modulo (`const Corpo = z.object({...})`): vale
+    // como contrato se chegar a um validador. `locais` marca quem nao precisa de
+    // import resolvido — o schema esta no mesmo arquivo.
+    const locais = new Set();
+    for (const m of codigo.matchAll(/\b(?:export\s+)?const\s+([A-Za-z_$][\w$]*)\s*=\s*z\s*\.\s*([A-Za-z_$][\w$]*)/g)) {
+      if (!CONSTRUTORES.has(m[2])) continue;
+      locais.add(m[1]);
+      if (!origens.has(m[1])) origens.set(m[1], new Set([m[1]]));
+    }
+    if (origens.size === 0) continue;
     for (let passada = 0; passada < 3; passada++) {
       for (const m of codigo.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*([^;]*)/g)) {
         if (origens.has(m[1])) continue;
@@ -256,6 +277,7 @@ function schemasConsumidos(fontes) {
     }
 
     for (const nome of raizesUsadas) {
+      if (locais.has(nome)) { achados.push({ ident: nome, modulo: caminho, local: true }); continue; }
       const spec = imports.get(nome);
       if (spec === undefined || !relativo(spec)) continue;
       achados.push({ ident: nome, modulo: resolver(caminho, spec) });
@@ -283,8 +305,8 @@ for (const nome of edges) {
   const candidatos = schemasConsumidos(fontes);
   const recusas = [];
   let valido = null;
-  for (const { ident, modulo } of candidatos) {
-    const veredito = schemaZodDeVerdade(modulo, ident);
+  for (const { ident, modulo, local } of candidatos) {
+    const veredito = schemaZodDeVerdade(modulo, ident, 0, !local);
     if (veredito.ok) { valido = `${ident} (${veredito.como})`; break; }
     recusas.push(veredito.motivo);
   }
@@ -295,7 +317,7 @@ for (const nome of edges) {
   if (valido) comSchema.push({ nome, como: valido, temTeste });
   else {
     const detalhes = candidatos.length === 0
-      ? 'nenhum *Schema importado chega a validateBody/parseContract/parseNumericSafely nem a safeParse/parse'
+      ? 'nenhum schema Zod (importado `*Schema` ou declarado no modulo) chega a validateBody/parseContract/parseNumericSafely nem a safeParse/parse'
       : recusas.join('; ');
     semSchema.push({ nome, motivo, detalhes });
   }
