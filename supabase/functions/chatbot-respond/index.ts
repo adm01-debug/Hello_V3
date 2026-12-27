@@ -15,6 +15,7 @@ interface ChatbotPayload {
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { campo } from '../_shared/contract.ts';
 
 
  const DEFAULT_THRESHOLD = 0.7;
@@ -50,7 +51,7 @@ export async function handler(req: Request): Promise<Response> {
       return createErrorResponse(
         'Dados inválidos',
         'VALIDATION_ERROR',
-        schemaCheck.error.errors.map((e) => ({ field: e.path.join('.'), error: e.message })),
+        schemaCheck.error.errors.map((e) => campo(e.path.join('.') || '_body', e.message)),
         422,
         cors,
       );

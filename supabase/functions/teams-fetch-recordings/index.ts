@@ -2,6 +2,8 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { fetchComPrazo } from "../_shared/resilience.ts";
+import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { TeamsFetchRecordingsBodySchema } from "./schema.ts";
 
 const GRAPH_URL = "https://graph.microsoft.com/v1.0";
 
@@ -54,6 +56,28 @@ Deno.serve(async (req) => {
     corsHeaders,
   );
   if (negado) return negado;
+
+  // Corpo e opcional nesta edge (a tela chama com `{}` e nenhum campo e lido):
+  // corpo ausente ou em branco vale como `{}` para o 200 de hoje nao mudar; corpo
+  // presente precisa ser JSON de objeto, no formato unico de erro do contrato.
+  // `req.text()` tambem falha sozinho (conexao cortada no meio do envio): sem este
+  // try a excecao escaparia do handler em vez de virar o 500 padronizado.
+  let cru: string;
+  try {
+    cru = await req.text();
+  } catch {
+    return invalidJsonResponse(corsHeaders);
+  }
+  let payload: unknown = {};
+  if (cru.trim() !== "") {
+    try {
+      payload = JSON.parse(cru);
+    } catch {
+      return invalidJsonResponse(corsHeaders);
+    }
+  }
+  const validado = parseContract(TeamsFetchRecordingsBodySchema, payload, corsHeaders);
+  if (!validado.ok) return validado.response;
 
   try {
     let token: string | null;

@@ -6,6 +6,7 @@ import { string, optional, uuid, validate } from "../_shared/validator.ts";
 import { createErrorResponse } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { campo } from '../_shared/contract.ts';
 
 const MAX_TEXT = 20_000;
 
@@ -53,7 +54,7 @@ export async function handler(req: Request): Promise<Response> {
       return createErrorResponse(
         "Validation failed",
         "VALIDATION_ERROR",
-        Object.entries(parsed.errors).map(([field, error]) => ({ field, error })),
+        Object.entries(parsed.errors).map(([field, erro]) => campo(field, erro)),
         422,
         cors,
       );
@@ -72,7 +73,7 @@ export async function handler(req: Request): Promise<Response> {
       return createErrorResponse(
         "Validation failed",
         "VALIDATION_ERROR",
-        [{ field: "text", error: `Max length ${MAX_TEXT}` }],
+        [campo("text", `Max length ${MAX_TEXT}`)],
         422,
         cors,
       );
