@@ -1166,6 +1166,16 @@
         }
       ],
       "observacao": "Plano B da 20261227090000: pausa a limpeza da noite. A 20261227090000 religa."
+    },
+    {
+      "arquivo": "20261227090000_registro_travado.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "registro_recusa_apagar"
+        }
+      ],
+      "observacao": "Registro de login, bloqueio, auditoria e seguranca nao se apaga nem com a chave do servidor."
     }
   ],
   "medicao20261209": {
