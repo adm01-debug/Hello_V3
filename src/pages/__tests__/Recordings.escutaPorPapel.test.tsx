@@ -6,6 +6,7 @@ const { useRecordingsMock, handlePlayMock } = vi.hoisted(() => ({
   handlePlayMock: vi.fn(),
 }));
 
+vi.mock('@/components/recordings/TextoAntigo', () => ({ TextoAntigo: () => null, useLigacoesComTexto: () => new Set() }));
 vi.mock('@/hooks/useSituacaoDaTranscricao', () => ({ useSituacaoDaTranscricao: () => ({}) }));
 vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: vi.fn() }));
 vi.mock('@/hooks/useRecordings', () => ({

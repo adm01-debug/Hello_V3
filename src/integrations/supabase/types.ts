@@ -8533,6 +8533,7 @@ export type Database = {
       is_admin_or_supervisor: { Args: never; Returns: boolean }
       is_admin_user: { Args: { _user_id: string }; Returns: boolean }
       is_supervisor: { Args: never; Returns: boolean }
+      ligacoes_com_texto: { Args: { p_ligacoes: string[] }; Returns: string[] }
       log_audit_event: {
         Args: {
           p_action: string
@@ -8604,6 +8605,10 @@ export type Database = {
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
       snapshot_deals_daily: { Args: never; Returns: Json }
+      transcricao_antiga: {
+        Args: { p_ligacao: string }
+        Returns: { end_time: number; speaker: string; start_time: number; text: string }[]
+      }
       validate_audit_insert: { Args: never; Returns: boolean }
     }
     Enums: {

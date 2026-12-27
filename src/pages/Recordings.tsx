@@ -10,6 +10,7 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
 import { useRecordings, podeOuvir, type Recording } from '@/hooks/useRecordings';
 import { TranscriptionDialog } from '@/components/recordings/TranscriptionDialog';
 import { MarcaDaTranscricao } from '@/components/recordings/MarcaDaTranscricao';
+import { TextoAntigo, useLigacoesComTexto } from '@/components/recordings/TextoAntigo';
 import { useSituacaoDaTranscricao } from '@/hooks/useSituacaoDaTranscricao';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useEffect, useState } from 'react';
@@ -39,6 +40,7 @@ export default function Recordings() {
     currentRecording, handlePlay, handleSeek, handleSkip, handleTranscribe, handleAnalyzeSentiment,
   } = useRecordings();
   const situacoes = useSituacaoDaTranscricao(recordings.flatMap((r) => r.gravacao_id ?? []), transcribing);
+  const comTexto = useLigacoesComTexto(recordings);
 
   // A busca vai ao banco, com um respiro para não consultar a cada tecla.
   const [searchInput, setSearchInput] = useState(searchTerm);
@@ -148,6 +150,7 @@ export default function Recordings() {
                       <TableCell><div className="flex items-center gap-2"><Clock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />{duracaoDa(recording)}</div></TableCell>
                       <TableCell>
                         <div className="flex items-center justify-end gap-2">
+                          {recording.ligacao_id && comTexto.has(recording.ligacao_id) && <TextoAntigo recording={recording} quando={quando} />}
                           {podeOuvir(recording) ? (
                             <>
                               <MarcaDaTranscricao situacao={situacoes[recording.gravacao_id ?? '']} />
