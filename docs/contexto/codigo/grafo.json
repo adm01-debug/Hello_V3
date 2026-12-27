@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 100
+   "importado_por": 101
   },
   {
    "arquivo": "src/components/ui/select.tsx",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2fbae9842abe0973c39ce25448653de63baf71f9` (2026-12-27T14:55:08Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f2bf197305c202d8d2a9e89411d94fcc5e4f97cf` (2026-12-27T15:23:03Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1648), SQL (481), Markdown (152), JavaScript (44), JSON (15), YAML (10), Python (6), Shell (5)
+- linguagens: TypeScript (1649), SQL (481), Markdown (152), JavaScript (44), JSON (15), YAML (10), Python (6), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2376 |
-| arquivos_codigo | 1697 |
-| linhas_codigo | 231168 |
+| arquivos_total | 2377 |
+| arquivos_codigo | 1698 |
+| linhas_codigo | 231301 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 183 |
 | migrations | 384 |
 | cron_jobs | 35 |
-| testes | 704 |
+| testes | 705 |
 | workflows | 9 |
 | scripts | 49 |
 | docs_md | 152 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (320), src/pages (132), src/contexts (6)
 - hooks: src/hooks (197), src/components (11), src/contexts (6)
 - servicos_logica: src/lib (89), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (576), tests/ (18), co-localizado (*.test) (17)
+- testes: co-localizado (__tests__) (577), tests/ (18), co-localizado (*.test) (17)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (14), scripts/diagnostico (12), scripts/inventario (7)
@@ -374,7 +374,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, react-query, zod
-- hosts mais citados: test.invalid, hello-v3.vercel.app, cfmlmcdyjuotqobjapng.supabase.co, mock.supabase.co, lovable.dev, exemplo.test, api.deepseek.com, api.elevenlabs.io, api.resend.com, ex.com, exemplo.invalid, x.supabase.co, banco.invalid, exemplo.com, id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app
+- hosts mais citados: test.invalid, hello-v3.vercel.app, cfmlmcdyjuotqobjapng.supabase.co, mock.supabase.co, lovable.dev, exemplo.invalid, exemplo.test, api.deepseek.com, api.elevenlabs.io, api.resend.com, ex.com, x.supabase.co, banco.invalid, exemplo.com, id-preview--e326811c-e59a-4850-bf9e-cfc9d6748662.lovable.app
 - webhooks recebidos: approve-password-reset, auto-scorecard, chat-widget-session, check-queue-metrics, cleanup-lock-conflicts, cleanup-recordings, data-lake-flush, dialer-pacing-tick, eventos-despachante, fuzz-test-runner, generate-coaching-track, health-check, ldap-sync, login-attempt, request-password-reset, sync-colaboradores-dp, sync-crm-queue, webauthn-authenticate, webauthn-challenge, webhook-handler, whatsapp-inbound
 - env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DEEPSEEK_API_KEY, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, PROMO_EVENTOS_CRON_SECRET, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE, WEBHOOK_ENFORCE_WAVOIP_SIGNATURE
 
@@ -402,20 +402,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13949 nós · 35347 arestas · 1161 comunidades · grafo do commit `2fbae984`
-- comunidades maiores: supabase/client.ts (371), comBackendFalso (334), card.tsx (331), vitest (322), lucide-react (297), buildCorsHeaders (277), 5. Em uso por rota (240), usePageTitle (211), react (210), @tanstack/react-query (166), safeFormatDatePtBR (146), ref_https (143)
+- 13953 nós · 35362 arestas · 1162 comunidades · grafo do commit `f2bf1973`
+- comunidades maiores: comBackendFalso (329), vitest (291), buildCorsHeaders (252), lucide-react (248), supabase/client.ts (239), react (222), cn (218), badge.tsx (163), traceHeaders (158), @tanstack/react-query (150), voip-executive-summary/index.ts (124), ref_https (124)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), getCorrelationId() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (139)
+- docs/qa/05-PROGRESSO.md (138)
 - docs/edge-functions/README.md (60)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (21)
 - docs/qa/04-PLANO.md (18)
 - src/integrations/supabase/types.ts (12)
-- .github/workflows/ci.yml (11)
 - package.json (11)
+- .github/workflows/ci.yml (10)
 - bun.lock (10)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - docs/agentes/telefonia-voip.md (8)
@@ -468,6 +468,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `f2bf197` fix(ci): guard de contrato aceita schema Zod declarado no modulo da propria edge (#953)
 - 2026-12-27 `2fbae98` feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)
 - 2026-12-27 `59b07fe` test(edge): teste de contrato nas 28 edges restantes e allowlist de teste de 29 para 1 (#935)
 - 2026-12-27 `a7d8380` fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)
@@ -482,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `69a8ab0` fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)
 - 2026-12-23 `b24b4b1` chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)
 - 2026-12-23 `db82265` feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)
-- 2026-12-23 `bd4e052` fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

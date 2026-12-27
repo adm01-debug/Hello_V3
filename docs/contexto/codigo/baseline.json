@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2fbae9842abe0973c39ce25448653de63baf71f9",
+  "commit": "f2bf197305c202d8d2a9e89411d94fcc5e4f97cf",
   "branch": "main",
-  "data_commit": "2026-12-27T14:55:08Z",
+  "data_commit": "2026-12-27T15:23:03Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f2bf197",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): guard de contrato aceita schema Zod declarado no modulo da propria edge (#953)"
+   },
    {
     "sha": "2fbae98",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "739035d",
     "data": "2026-12-21",
     "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)"
-   },
-   {
-    "sha": "ba7b671",
-    "data": "2026-12-21",
-    "assunto": "feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)"
    }
   ],
-  "arquivos_mudados_7d": 405,
+  "arquivos_mudados_7d": 399,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 139
+    "mudancas": 138
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -222,12 +222,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "bun.lock",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2376,
-  "arquivos_codigo": 1697,
-  "linhas_codigo": 231168,
+  "arquivos_total": 2377,
+  "arquivos_codigo": 1698,
+  "linhas_codigo": 231301,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 183,
   "migrations": 384,
   "cron_jobs": 35,
-  "testes": 704,
+  "testes": 705,
   "workflows": 9,
   "scripts": 49,
   "docs_md": 152
@@ -372,7 +372,7 @@
   },
   "scripts/ci": {
    "arquivos": 14,
-   "linhas": 1572
+   "linhas": 1594
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -451,8 +451,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 415,
-   "linhas": 51977
+   "arquivos": 416,
+   "linhas": 52088
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -557,6 +557,10 @@
    "linhas": 401
   },
   {
+   "arquivo": "scripts/ci/check-contratos-edge.mjs",
+   "linhas": 400
+  },
+  {
    "arquivo": "supabase/functions/_shared/routing-rules.ts",
    "linhas": 400
   },
@@ -567,14 +571,10 @@
   {
    "arquivo": "src/components/calls/ActiveCallBar.tsx",
    "linhas": 398
-  },
-  {
-   "arquivo": "src/components/layout/AppSidebar.tsx",
-   "linhas": 398
   }
  ],
  "qualidade": {
-  "any": 146,
+  "any": 147,
   "console_log": 194,
   "ts_ignore": 0,
   "eslint_disable": 1,

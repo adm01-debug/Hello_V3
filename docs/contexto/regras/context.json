@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2fbae9842abe0973c39ce25448653de63baf71f9",
+  "sha": "f2bf197305c202d8d2a9e89411d94fcc5e4f97cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 15:10 UTC",
-  "files_total": 2426,
-  "code_files": 2179,
-  "code_lines": 279646
+  "generated_at": "2026-12-27 15:29 UTC",
+  "files_total": 2427,
+  "code_files": 2180,
+  "code_lines": 279779
  },
  "version": "1.3.2",
- "facts_hash": "85946d50f929f482",
+ "facts_hash": "ae47c2fb9e5c13fb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,7 +197,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 883,
+   ".ts": 884,
    ".tsx": 765,
    ".sql": 481,
    ".mjs": 42,
@@ -45640,7 +45640,7 @@
   {
    "module": "scripts",
    "files": 51,
-   "lines": 12662,
+   "lines": 12684,
    "tables": [
     "a",
     "contacts",
@@ -46812,8 +46812,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 415,
-   "lines": 51977,
+   "files": 416,
+   "lines": 52088,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -93154,6 +93154,38 @@
     "name": "ocr-virtual-fax: corpo ausente devolve 400 INVALID_JSON"
    },
    {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+    "name": "ouvir-gravacao: payload valido devolve 200 com link e validade"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+    "name": "ouvir-gravacao: corpo vazio devolve 422 apontando gravacao_id"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+    "name": "ouvir-gravacao: gravacao_id vazio ou fora de UUID devolve 422"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+    "name": "ouvir-gravacao: gravacao_id de tipo errado devolve 422 apontando o campo"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+    "name": "ouvir-gravacao: corpo nao-objeto devolve 422 apontando _body"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+    "name": "ouvir-gravacao: corpo nao-JSON devolve 400 INVALID_JSON sem fields"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+    "name": "ouvir-gravacao: campo extra e ignorado, nao vira 422"
+   },
+   {
+    "file": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+    "name": "ouvir-gravacao: GET devolve 405 METODO_INVALIDO"
+   },
+   {
     "file": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
     "name": "permitido: registra a escuta e so entao entrega o link de 60 s"
    },
@@ -121882,7 +121914,30 @@
   },
   "scripts/ci/check-contratos-edge.mjs": {
    "path": "scripts/ci/check-contratos-edge.mjs",
-   "lines": 378,
+   "lines": 400,
+   "zod": [
+    {
+     "name": "Corpo",
+     "kind": "object",
+     "body": "{...}",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "Corpo",
+     "kind": "object",
+     "body": "...",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "Corpo",
+     "kind": "object",
+     "body": "{...}",
+     "refines": [],
+     "chain": []
+    }
+   ],
    "params": [
     {
      "name": "FUNCTIONS_DIR",
@@ -158276,6 +158331,33 @@
    "doc": "Ouvir gravacao: unico caminho ate o audio de uma ligacao. Decisao do dono (26/12/2026): atendente ouve as proprias, gestor as da equipe, diretoria e administrador todas; ninguem baixa e cada escuta fica registrada. O bucket `call-recordings` nao tem leitura pelo cliente, entao o link so existe aqui. …",
    "uses_service_role": true
   },
+  "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts": {
+   "path": "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts",
+   "lines": 111,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LINK",
+     "value": "\"https://exemplo.invalid/arquivo?token=x\""
+    }
+   ],
+   "rule_comments": [
+    "(`index.ts:62-65`), que responde no formato unico de erro de validacao",
+    "6. Corpo que nem e JSON: 400 INVALID_JSON, antes da validacao de campo.",
+    "8. Metodo errado nao cai na validacao de corpo."
+   ],
+   "doc": "Contrato da ouvir-gravacao: o corpo e validado por `Corpo` (`index.ts:20`, `z.object({ gravacao_id: z.string().uuid() })`) dentro do `validateBody` (`index.ts:62-65`), que responde no formato unico de erro de validacao (`_shared/contract.ts`: code/message/fields). Cada status abaixo foi medido chama …",
+   "tests": [
+    "ouvir-gravacao: payload valido devolve 200 com link e validade",
+    "ouvir-gravacao: corpo vazio devolve 422 apontando gravacao_id",
+    "ouvir-gravacao: gravacao_id vazio ou fora de UUID devolve 422",
+    "ouvir-gravacao: gravacao_id de tipo errado devolve 422 apontando o campo",
+    "ouvir-gravacao: corpo nao-objeto devolve 422 apontando _body",
+    "ouvir-gravacao: corpo nao-JSON devolve 400 INVALID_JSON sem fields",
+    "ouvir-gravacao: campo extra e ignorado, nao vira 422",
+    "ouvir-gravacao: GET devolve 405 METODO_INVALIDO"
+   ]
+  },
   "supabase/functions/ouvir-gravacao/__tests__/index.test.ts": {
    "path": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
    "lines": 119,
@@ -165496,10 +165578,21 @@
   }
  },
  "git": {
-  "sha": "2fbae9842abe0973c39ce25448653de63baf71f9",
+  "sha": "f2bf197305c202d8d2a9e89411d94fcc5e4f97cf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f2bf197",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): guard de contrato aceita schema Zod declarado no modulo da propria edge (#953)",
+    "files": [
+     "scripts/ci/README-contratos-edge.md",
+     "scripts/ci/check-contratos-edge.mjs",
+     "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts"
+    ]
+   },
    {
     "sha": "2fbae98",
     "date": "2026-12-27",
@@ -166220,35 +166313,20 @@
     "files": [
      ".github/workflows/remover-edge-function.yml"
     ]
-   },
-   {
-    "sha": "221b397",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)",
-    "files": [
-     ".github/workflows/remover-edge-function.yml",
-     "docs/edge-functions/README.md",
-     "supabase/config.toml",
-     "supabase/functions/email-inbound/__tests__/index.test.ts",
-     "supabase/functions/email-inbound/index.ts",
-     "supabase/functions/email-inbound/schema.ts",
-     "supabase/functions/email-inbound/schema_test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    10
+    9
    ],
    [
     "scripts/ci/README-contratos-edge.md",
-    4
+    5
    ],
    [
     "scripts/ci/check-contratos-edge.mjs",
-    4
+    5
    ],
    [
     "package.json",
@@ -166272,10 +166350,6 @@
    ],
    [
     "src/pages/Recordings.tsx",
-    3
-   ],
-   [
-    "supabase/config.toml",
     3
    ],
    [
@@ -166316,6 +166390,10 @@
    ],
    [
     "supabase/functions/analyze-sentiment/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/auto-scorecard/index.ts",
     2
    ]
   ]

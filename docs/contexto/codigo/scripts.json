@@ -123,7 +123,7 @@
   {
    "arquivo": "scripts/ci/check-contratos-edge.mjs",
    "descricao": "* Guard de contrato de corpo das edge functions.",
-   "linhas": 378,
+   "linhas": 400,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

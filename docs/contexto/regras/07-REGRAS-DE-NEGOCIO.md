@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2fbae9842a` · branch `main` · 2026-12-27 15:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f2bf197305` · branch `main` · 2026-12-27 15:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3175,7 +3175,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5342 testes em 606 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5350 testes em 607 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3449,6 +3449,7 @@ _nenhum item encontrado_
 | `supabase/functions/chat-widget-session/__tests__/contrato.test.ts` | 8 | chat-widget-session: payload valido passa no schema · chat-widget-session: payload valido nao cai em 422 · chat-widget-session: corpo vazio segue sendo sessao nova · chat-widget-session: action desconhecida devolve 422 no formato unico … |
 | `supabase/functions/check-hold-alerts/__tests__/index.test.ts` | 8 | check-hold-alerts: abaixo do limiar de aviso nao gera alerta · check-hold-alerts: limiar de aviso gera warning · check-hold-alerts: limiar critico gera critical · check-hold-alerts: warning existente e promovido a critical … |
 | `supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts` | 8 | cron: aceita o bearer exato do Vault · cron: rejeita quando o secret nao esta configurado · cron: rejeita token errado de mesmo tamanho · cron: rejeita token com tamanho diferente … |
+| `supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts` | 8 | ouvir-gravacao: payload valido devolve 200 com link e validade · ouvir-gravacao: corpo vazio devolve 422 apontando gravacao_id · ouvir-gravacao: gravacao_id vazio ou fora de UUID devolve 422 · ouvir-gravacao: gravacao_id de tipo errado devolve 422 apontando o campo … |
 | `supabase/functions/ouvir-gravacao/__tests__/index.test.ts` | 8 | permitido: registra a escuta e so entao entrega o link de 60 s · sem permissao: 403 e nenhum link no corpo · falha ao registrar: 500 e nenhum link · resposta inesperada do banco nao vira permissao … |
 | `supabase/functions/transcribe-recording/__tests__/contrato.test.ts` | 8 | transcribe-recording: payload valido nao cai em 422 · transcribe-recording: recordingId ausente ou vazio devolve 422 apontando recordingId · transcribe-recording: so recordingId passa da validacao · transcribe-recording: filePath vazio passa no schema e na validacao … |
 | `supabase/functions/voip-recommendations/__tests__/index.test.ts` | 8 | buildRecommendations - sistema saudável retorna lista vazia · buildRecommendations - capacidade saturada gera crítico de prioridade máxima · buildRecommendations - múltiplos sinais ordenados por prioridade descendente · buildRecommendations - jitter alto gera ação de função (testar conexão) … |
@@ -3478,8 +3479,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
-| … +306 linhas — lista completa em `context.json` | | |
+| … +307 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
