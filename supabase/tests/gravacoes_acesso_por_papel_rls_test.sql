@@ -222,12 +222,12 @@ begin
       (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000001')) h
         where (h->>'id')::uuid in (select id from pg_temp.t_ids)),
       case v_pessoa when 'duda' then 4 when 'gil' then 4 when 'ana' then 1 when 'beto' then 1 when 'caio' then 1 when 'edu' then 1 else 0 end::bigint);
-    -- Transcricao: a de gravacao segue o audio; a feita ao vivo segue a ligacao, como ja era.
+    -- Transcricao: a de gravacao e a feita ao vivo seguem o audio (20261227030000). O texto ao vivo e do beto.
     perform pg_temp.cobrar('transcricoes de ' || v_pessoa,
       (select count(*) filter (where gravacao_id is not null) || ' de gravacao, ' || count(*) filter (where gravacao_id is null) || ' ao vivo'
          from public.call_transcriptions where text like 'gravtest%'),
       case v_pessoa when 'duda' then '4 de gravacao, 1 ao vivo' when 'ana' then '2 de gravacao, 0 ao vivo'
-        when 'gil' then '2 de gravacao, 1 ao vivo' when 'beto' then '1 de gravacao, 1 ao vivo' else '0 de gravacao, 0 ao vivo' end);
+        when 'gil' then '2 de gravacao, 0 ao vivo' when 'beto' then '1 de gravacao, 1 ao vivo' else '0 de gravacao, 0 ao vivo' end);
     perform pg_temp.cobrar('alterar transcricao de gravacao: ' || v_pessoa,
       pg_temp.tentar('update public.call_transcriptions set text = ''x'' where gravacao_id is not null and text = ''gravtest'''), 'linhas=0');
     perform pg_temp.cobrar('inventar transcricao de gravacao: ' || v_pessoa,
