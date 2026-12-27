@@ -49,15 +49,17 @@ python3 -I scripts/carga-ligacoes-bitrix/carga.py --fonte ~/projetos/_arquivos/b
 # 1. A conta: quantas faltam e quanto custa. Não abre rede.
 python3 -I scripts/carga-ligacoes-bitrix/transcrever.py --fonte ~/projetos/_arquivos/bitrix
 
-# 2. Amostra paga, para conferir a qualidade e o preço cobrado
+# 2. Amostra paga: envia 20, espalhadas pelo período, e para
 ELEVENLABS_API_KEY=... python3 -I scripts/carga-ligacoes-bitrix/transcrever.py \
-  --fonte ~/projetos/_arquivos/bitrix --gastar --teto-usd 1 --amostra 20
+  --fonte ~/projetos/_arquivos/bitrix --gastar --teto-usd 1
 
-# 3. Todas, da mais recente para a mais antiga, até o teto
-... --gastar --teto-usd <valor autorizado>
+# 3. Depois de o dono aprovar a qualidade: todas, da mais recente para a mais antiga
+... --gastar --teto-usd 130 --qualidade-aprovada
 ```
 
-- **O teto vale para a soma de todas as rodadas**, e o custo é contado antes do envio.
+- **O teto vale para a soma de todas as rodadas**, e o custo é contado antes do envio. O programa não aceita mais de
+  US$ 130, o valor autorizado pelo dono.
+- **Sem `--qualidade-aprovada` ele para em 20 áudios**, somando todas as rodadas.
 - **Nada é pago duas vezes:** o controle é pelo conteúdo do áudio. Pode interromper e rodar de novo.
 - **Falha sem cobrança certa** (queda ou erro do serviço depois do envio) fica `incerta`: conta no gasto e só repete com
   `--repetir-incertas`.

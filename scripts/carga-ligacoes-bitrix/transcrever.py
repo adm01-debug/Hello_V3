@@ -18,6 +18,8 @@ from carga import ler_origem  # noqa: E402
 URL = "https://api.elevenlabs.io/v1/speech-to-text"
 MODELO = "scribe_v3"  # o mesmo da edge transcribe-recording
 PRECO_HORA = 0.20     # US$, audio gravado, cobrado por segundo: elevenlabs.io/pricing/api em 27/12/2026
+TETO_MAXIMO = 130.0   # US$, autorizado pelo dono em 27/12/2026 para todas as antigas, uma vez so
+AMOSTRA_MAXIMA = 20   # ate o dono aprovar a qualidade
 FALHAS_SEGUIDAS = 10
 ESPERAS_429 = (5, 15, 45, 90)
 ESQUEMA = """
@@ -87,6 +89,10 @@ class Registro:
 
     def situacoes(self):
         return {s: (t, x) for s, x, t in self.db.execute("select sha256, situacao, tentativas from audio")}
+
+    def enviados(self):
+        """Quantos audios ja chegaram ao servico, com ou sem texto de volta."""
+        return self.db.execute("select count(*) from audio where custo_usd > 0").fetchone()[0]
 
     def gasto(self):
         return self.db.execute("select coalesce(sum(custo_usd), 0) from audio").fetchone()[0]
@@ -224,9 +230,12 @@ def escolher(linhas, feitos, amostra, repetir_incertas):
             continue
         vistos.add(a["sha256"])
         falta.append(a)
-    if amostra and amostra < len(falta):
-        falta = falta[::len(falta) // amostra][:amostra]
-    return falta
+    return espalhar(falta, amostra)
+
+
+def espalhar(falta, n):
+    """N audios ao longo do periodo; todos, se n for vazio ou maior que a lista."""
+    return falta[::len(falta) // n][:n] if n and n < len(falta) else falta
 
 
 def rodar(registro, chave, falta, paralelo):
@@ -272,6 +281,8 @@ def main(argv=None):
     p.add_argument("--teto-usd", type=float, help="maximo para a soma de todas as rodadas; obrigatorio com --gastar")
     p.add_argument("--preco-hora", type=float, default=PRECO_HORA, help=f"US$ por hora de audio (padrao {PRECO_HORA:.2f})")
     p.add_argument("--amostra", type=int, help="so N audios, espalhados pelo periodo")
+    p.add_argument("--qualidade-aprovada", action="store_true",
+                   help=f"o dono viu a amostra e aprovou; sem isto, para em {AMOSTRA_MAXIMA} audios somando todas as rodadas")
     p.add_argument("--repetir-incertas", action="store_true", help="reenvia as que podem ter sido cobradas sem texto")
     p.add_argument("--paralelo", type=int, default=4)
     p.add_argument("--saida", type=Path, help="padrao: <fonte>/transcricoes")
@@ -280,6 +291,8 @@ def main(argv=None):
         p.error("--preco-hora e --paralelo precisam ser maiores que zero")
     if a.gastar and (a.teto_usd is None or a.teto_usd <= 0):
         p.error("com --gastar, diga o maximo em --teto-usd")
+    if a.gastar and a.teto_usd > TETO_MAXIMO:
+        p.error(f"o dono autorizou no maximo US$ {TETO_MAXIMO:.2f}")
     chave = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if a.gastar and not chave:
         p.error("falta a variavel de ambiente ELEVENLABS_API_KEY")
@@ -295,6 +308,14 @@ def main(argv=None):
         if caidas := registro.recuperar():
             print(f"{caidas} envio(s) da rodada anterior ficaram sem resposta: contados no gasto, como 'incerta'")
         falta = escolher(linhas, registro.situacoes(), a.amostra, a.repetir_incertas)
+        if a.gastar and not a.qualidade_aprovada:
+            livres = max(0, AMOSTRA_MAXIMA - registro.enviados())
+            if livres == 0:
+                print(f"PARADO: a amostra de {AMOSTRA_MAXIMA} ja foi enviada. Mostre ao dono; aprovada, use --qualidade-aprovada.")
+                return 2
+            # Conversa de 1 a 10 minutos: toque sem fala nao mostra a qualidade.
+            conversas = [x for x in falta if 60 <= (x["duracao_segundos"] or 0) <= 600]
+            falta = espalhar(conversas or falta, min(livres, a.amostra or livres))
         previsto = sum(map(segundos_previstos, falta))
         print(f"ligacoes com som   {len(linhas)}")
         print(f"audios distintos   {len({l['audio']['sha256'] for l in linhas})}")

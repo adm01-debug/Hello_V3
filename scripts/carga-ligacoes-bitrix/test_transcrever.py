@@ -48,6 +48,8 @@ class Tratador(BaseHTTPRequestHandler):
 
 
 class Ensaio(unittest.TestCase):
+    so_amostra = False
+
     def setUp(self):
         self._dir = tempfile.TemporaryDirectory()
         self.addCleanup(self._dir.cleanup)
@@ -84,7 +86,7 @@ class Ensaio(unittest.TestCase):
     def rodar(self, *args):
         saida = io.StringIO()
         with contextlib.redirect_stdout(saida):
-            codigo = t.main(["--fonte", str(self.fonte), *args])
+            codigo = t.main(["--fonte", str(self.fonte), *([] if self.so_amostra else ["--qualidade-aprovada"]), *args])
         for segredo in (FONE, NOME, FALA, "chave-falsa", "som/"):
             self.assertNotIn(segredo, saida.getvalue())
         return codigo, saida.getvalue()
@@ -193,6 +195,26 @@ class Ensaio(unittest.TestCase):
         self.assertEqual(self.rodar("--gastar", "--teto-usd", "1")[0], 1)
         self.assertEqual(self.linhas(), {"1": ("sem_fala", self.custo(12), 1), "2": ("curta", 0, 0), "3": ("recusada", 0, 0)})
         self.assertEqual(len(self.servico.pedidos), 1)
+
+    def test_para_na_amostra_ate_o_dono_aprovar(self):
+        self.so_amostra = True
+        self.origem([mp3(12, n) for n in range(28)])
+        self.servico.respostas = [500]  # a que falhou depois do envio tambem conta
+        self.rodar("--gastar", "--teto-usd", "1", "--amostra", "8")
+        self.assertEqual(len(self.servico.pedidos), 8)
+        self.rodar("--gastar", "--teto-usd", "1")
+        self.assertEqual(len(self.servico.pedidos), 20)
+        codigo, saida = self.rodar("--gastar", "--teto-usd", "1")
+        self.assertEqual((codigo, len(self.servico.pedidos)), (2, 20))
+        self.assertIn("Mostre ao dono", saida)
+        self.rodar("--gastar", "--teto-usd", "1", "--qualidade-aprovada")
+        self.assertEqual(len(self.servico.pedidos), 28)
+
+    def test_nao_aceita_mais_do_que_o_dono_autorizou(self):
+        self.origem([mp3(12)])
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            self.rodar("--gastar", "--teto-usd", "130.01")
+        self.assertEqual(self.rodar("--gastar", "--teto-usd", "130")[0], 0)
 
     def test_uma_rodada_por_vez(self):
         self.origem([mp3(12)])
