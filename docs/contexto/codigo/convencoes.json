@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(metas): progresso das metas volta a carregar (#948)",
    "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)",
    "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)",
    "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)",
-   "docs: roteiro da migração de formato das chaves do Supabase (#928)",
-   "fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)"
+   "docs: roteiro da migração de formato das chaves do Supabase (#928)"
   ]
  },
  "pr_template": null,

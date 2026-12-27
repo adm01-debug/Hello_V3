@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `920e2b02c4602a88fc96b90447ba078dd9cd9187` (2026-12-27T01:17:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4364dc258195c7d5db86ed6231e0a0e7e4bf2d37` (2026-12-27T01:41:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2246 |
 | arquivos_codigo | 1571 |
-| linhas_codigo | 215109 |
+| linhas_codigo | 215102 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,13 +402,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13209 nós · 33237 arestas · 1131 comunidades · grafo do commit `920e2b02`
-- comunidades maiores: card.tsx (281), @tanstack/react-query (245), usePageTitle (237), vitest (230), cn (208), supabase/client.ts (199), react (175), cors.ts (151), badge.tsx (147), lucide-react (137), Tabela de funcionalidades (130), sonner (128)
+- 13209 nós · 33237 arestas · 1137 comunidades · grafo do commit `4364dc25`
+- comunidades maiores: lucide-react (335), supabase/client.ts (273), vitest (270), protectedRoutes.tsx (254), react (230), 5. Em uso por rota (212), supabase (200), @tanstack/react-query (166), buildCorsHeaders (164), usePageTitle (152), cn (134), 5.1 Achados por tela e por componente (112)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeToLocaleString() (src/lib/safe-date.ts), formatDuration() (src/lib/utils.ts), .collect() (scripts/supabase_snapshot/test_snapshot.py)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (144)
+- docs/qa/05-PROGRESSO.md (143)
 - docs/edge-functions/README.md (55)
 - docs/audits/auditoria-pendencias-2026-12-05.md (38)
 - supabase/migrations/manifest.json (20)
@@ -468,6 +468,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `4364dc2` fix(metas): progresso das metas volta a carregar (#948)
 - 2026-12-27 `920e2b0` fix(gravacoes): tela diz "em preparação" enquanto a lista não existe no banco (#947)
 - 2026-12-26 `9e3c090` feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)
 - 2026-12-26 `ddeb0c7` feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)
@@ -482,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `3d119cd` chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)
 - 2026-12-22 `473f1db` chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)
 - 2026-12-22 `41ad67f` feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)
-- 2026-12-22 `68f5f79` docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

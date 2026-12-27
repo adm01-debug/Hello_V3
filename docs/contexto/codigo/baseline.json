@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "920e2b02c4602a88fc96b90447ba078dd9cd9187",
+  "commit": "4364dc258195c7d5db86ed6231e0a0e7e4bf2d37",
   "branch": "main",
-  "data_commit": "2026-12-27T01:17:59-03:00",
+  "data_commit": "2026-12-27T01:41:39-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "4364dc2",
+    "data": "2026-12-27",
+    "assunto": "fix(metas): progresso das metas volta a carregar (#948)"
+   },
    {
     "sha": "920e2b0",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "77c18cc",
     "data": "2026-12-20",
     "assunto": "feat(barramento): Hello devolve a ligação ao sistema que a pediu (#906)"
-   },
-   {
-    "sha": "f0b658f",
-    "data": "2026-12-19",
-    "assunto": "feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)"
    }
   ],
-  "arquivos_mudados_7d": 243,
+  "arquivos_mudados_7d": 245,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 144
+    "mudancas": 143
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 144
+    "mudancas": 143
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2246,
   "arquivos_codigo": 1571,
-  "linhas_codigo": 215109,
+  "linhas_codigo": 215102,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -412,7 +412,7 @@
   },
   "src/components": {
    "arquivos": 411,
-   "linhas": 49335
+   "linhas": 49328
   },
   "src/contexts": {
    "arquivos": 7,

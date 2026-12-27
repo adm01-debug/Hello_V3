@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "920e2b02c4602a88fc96b90447ba078dd9cd9187",
+  "sha": "4364dc258195c7d5db86ed6231e0a0e7e4bf2d37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 04:19 UTC",
+  "generated_at": "2026-12-27 04:45 UTC",
   "files_total": 2296,
   "code_files": 2052,
-  "code_lines": 262662
+  "code_lines": 262655
  },
  "version": "1.3.2",
- "facts_hash": "65e3580a84883785",
+ "facts_hash": "b370d7b00edacf17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -45524,7 +45524,7 @@
   {
    "module": "src/components",
    "files": 411,
-   "lines": 49335,
+   "lines": 49328,
    "tables": [
     "accounts",
     "agent_goals",
@@ -49248,7 +49248,6 @@
     "status"
    ],
    "call_sessions": [
-    "agent_alias",
     "agent_name",
     "caller_name",
     "caller_phone",
@@ -51581,10 +51580,6 @@
    "webhook_inbox"
   ],
   "columns_unknown": [
-   {
-    "table": "call_sessions",
-    "column": "agent_alias"
-   },
    {
     "table": "agent_weekly_stats",
     "column": "adherence_percent"
@@ -74555,10 +74550,6 @@
    {
     "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
     "name": "conta as chamadas do agente no periodo em vez de mostrar zero fixo"
-   },
-   {
-    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
-    "name": "casa a meta pelo apelido do agente quando a sessao vem por apelido"
    },
    {
     "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
@@ -115809,11 +115800,6 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `agent_alias` usada no código não existe no schema de `call_sessions`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `adherence_percent` usada no código não existe no schema de `agent_weekly_stats`",
     "where": []
    },
@@ -121557,7 +121543,7 @@
   },
   "src/components/gamification/AgentGoalsProgress.tsx": {
    "path": "src/components/gamification/AgentGoalsProgress.tsx",
-   "lines": 178,
+   "lines": 169,
    "exports": [
     "function AgentGoalsProgress"
    ],
@@ -121577,7 +121563,6 @@
    ],
    "table_cols": {
     "call_sessions": [
-     "agent_alias",
      "agent_name",
      "id"
     ],
@@ -121642,12 +121627,11 @@
   },
   "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx": {
    "path": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
-   "lines": 90,
+   "lines": 92,
    "is_test": true,
    "tests": [
     "AgentGoalsProgress",
     "conta as chamadas do agente no periodo em vez de mostrar zero fixo",
-    "casa a meta pelo apelido do agente quando a sessao vem por apelido",
     "mostra as notas medias quando existe resumo da chamada",
     "avisa quando a leitura das metas falha em vez de dizer que nao ha meta"
    ]
@@ -157639,10 +157623,20 @@
   }
  },
  "git": {
-  "sha": "920e2b02c4602a88fc96b90447ba078dd9cd9187",
+  "sha": "4364dc258195c7d5db86ed6231e0a0e7e4bf2d37",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "4364dc2",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(metas): progresso das metas volta a carregar (#948)",
+    "files": [
+     "src/components/gamification/AgentGoalsProgress.tsx",
+     "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx"
+    ]
+   },
    {
     "sha": "920e2b0",
     "date": "2026-12-27",
@@ -158183,15 +158177,6 @@
      "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
      "src/hooks/useColaboradores.ts",
      "src/pages/Colaboradores.tsx"
-    ]
-   },
-   {
-    "sha": "c600aa6",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha o relatorio de orfaos com o estado depois dos fixes (#895)",
-    "files": [
-     "docs/audits/orfaos-src-2026-12-17.md"
     ]
    }
   ],

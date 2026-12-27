@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `920e2b02c4` · branch `main` · 2026-12-27 04:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4364dc2581` · branch `main` · 2026-12-27 04:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -363,7 +363,6 @@
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCriticalAlertNotifications.ts`<br>`compara:src/hooks/useHoldSoundAlert.ts`<br>`compara:src/lib/call-audio.ts`<br>`compara:src/lib/incoming-call-alert.ts` |
 | status | valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactInsights.ts` |
 | status | valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRecordings.ts`<br>`compara:src/pages/Recordings.tsx` |
-| coluna | coluna `agent_alias` usada no código não existe no schema de `call_sessions` |  |
 | coluna | coluna `adherence_percent` usada no código não existe no schema de `agent_weekly_stats` |  |
 | coluna | coluna `avg_call_score` usada no código não existe no schema de `agent_weekly_stats` |  |
 | coluna | coluna `agent_id` usada no código não existe no schema de `agent_shifts` |  |
