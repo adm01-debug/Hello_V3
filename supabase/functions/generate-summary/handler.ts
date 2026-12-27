@@ -8,7 +8,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { GenerateSummaryBodySchema } from '../_shared/ai-body-schemas.ts';
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -49,11 +49,6 @@ export async function handler(req: Request): Promise<Response> {
       }), { headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-    if (!DEEPSEEK_API_KEY) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço indisponível" }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
     const transcriptText = callInfo.transcripts
       .slice(0, 100)
       .map((t: { speaker: string; text: string }) => `${String(t.speaker).slice(0, 50)}: ${String(t.text).slice(0, 500)}`)
@@ -62,22 +57,17 @@ export async function handler(req: Request): Promise<Response> {
     const safeCallerName = String(callInfo.callerName || 'Cliente').slice(0, 100);
     const safeDuration = Math.max(0, Math.min(86400, callInfo.duration || 0));
 
-    const { resilientFetch } = await import('../_shared/resilience.ts');
-    const response = await resilientFetch('ai-gateway-summary', AI_CHAT_URL, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${DEEPSEEK_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    let response: Response;
+    try {
+      ({ resposta: response } = await conversarComIa('generate-summary', {
         messages: [
           { role: "system", content: "Você é um especialista em análise de chamadas. Retorne APENAS JSON válido." },
           { role: "user", content: `Analise chamada de ${safeCallerName} (${Math.floor(safeDuration / 60)}min):\n${transcriptText.slice(0, 8000)}\n\nJSON: {"summary":"","mainTopics":[],"overallSentiment":"positive|neutral|negative","customerSatisfaction":1-10,"agentPerformance":1-10,"nextSteps":[]}` }
         ],
-      }),
-    }, { retry: { retries: 2, baseDelayMs: 400 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } });
-
-    if (!response.ok) {
-      if (response.status === 429) return new Response(JSON.stringify({ code: "RATE_LIMITED", error: "Limite excedido" }), { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço indisponível" }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+      }, { insistir: true }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const data = await response.json();

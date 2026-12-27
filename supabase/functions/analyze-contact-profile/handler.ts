@@ -8,8 +8,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { AnalyzeContactProfileBodySchema } from "./schema.ts";
 
 export async function handler(req: Request): Promise<Response> {
@@ -51,11 +50,6 @@ export async function handler(req: Request): Promise<Response> {
 
     const contactId = parsed.data.contactId as string;
 
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!DEEPSEEK_API_KEY) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
     const supabaseAdmin = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
     const { data: contact, error: contactError } = await supabaseAdmin
@@ -78,20 +72,17 @@ export async function handler(req: Request): Promise<Response> {
       `${idx + 1}. ${i.interaction_type} - ${i.sentiment || 'neutro'} - ${i.summary || 'sem resumo'}`
     ).join('\n').slice(0, 4000);
 
-    const response = await fetchComPrazo(AI_CHAT_URL, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    let response: Response;
+    try {
+      ({ resposta: response } = await conversarComIa('analyze-contact-profile', {
         messages: [{
           role: 'user',
           content: `Analise o perfil do cliente ${contact.name} (${contact.company || ''}) com ${interactions.length} interações:\n${interactionsSummary}\n\nRetorne JSON: {"personality_traits":[],"communication_style":"","engagement_level":"baixo|médio|alto","sentiment_trend":"positivo|neutro|negativo","recommendations":[],"summary":""}`
         }],
-      }),
-    });
-
-    if (!response.ok) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const aiData = await response.json();
