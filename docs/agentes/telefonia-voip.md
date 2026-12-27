@@ -60,19 +60,26 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
 
 ## Gravação de ligação — quem ouve (26/12/2026)
 
-- Atendente ouve as próprias, gestor (`supervisor`) as da equipe, `admin` (diretoria e administrador) todas. Ninguém
-  baixa, nada se apaga. Quem decide é o banco; a tela não filtra por papel.
+- Atendente ouve as próprias, gestor (`supervisor`) as da equipe, `admin` (diretoria e administrador) todas. Desligado
+  no DP ou com papel desativado, nenhuma. Ninguém baixa nem copia, áudio ou texto; nada se apaga nem troca de dono.
+  Quem decide é o banco; a tela não filtra por papel.
 - **Lista:** view `gravacoes_lista`. **Áudio:** só pela edge `ouvir-gravacao` (link de 60 s), que registra a escuta em
   `gravacao_escutas`. `storage.from('call-recordings').createSignedUrl` não funciona para nenhum papel.
   Na tela, use `carregarGravacao` (`src/lib/recordings/ouvirGravacao.ts`), único arquivo que pede a escuta: traz o áudio
   para a memória e devolve `liberar()`. Chame só quando a pessoa clicar em ouvir; abrir a tela não é escuta.
 - **Transcrever** (edge `transcribe-recording`) envia o áudio à ElevenLabs, autorizado pelo dono em 26/12/2026. Só quem
   pode ouvir; o pedido fica em `gravacao_escutas` (`finalidade = 'transcrever'`). O texto fica em `call_transcriptions`
-  com `gravacao_id`, segue o acesso do áudio e não se apaga; repetir devolve o texto guardado, sem novo custo. Precisa
-  do secret `ELEVENLABS_API_KEY`. Transcrever o acervo antigo em massa tem custo: só com o dono.
+  com `gravacao_id`, segue o acesso do áudio e não se apaga; repetir devolve o texto guardado, e pedido simultâneo
+  recebe 409: um envio por gravação. Precisa do secret `ELEVENLABS_API_KEY`. Transcrever o acervo antigo em massa tem custo: só com o dono.
 - De quem é a ligação: `atendente_ref` (`agente:<id>` ou `bitrix:<id>`), preenchido pelo banco. Equipe: superior no
   DP (`rh_colaboradores_espelho.supervisor_origem_id`), em qualquer nível abaixo.
-- Ligações antigas (`origem_sistema = 'bitrix'`): `scripts/carga-ligacoes-bitrix/README.md`. Não saem no barramento.
+- Arquivo: `recordings/<ligação>/<nome>` ou `recordings/<nome>`, nome simples. O banco recusa outro formato e só aceita
+  registro de quem enviou o arquivo.
+- Ligações antigas (`origem_sistema = 'bitrix'`): `scripts/carga-ligacoes-bitrix/README.md`. Só aparecem em
+  `gravacoes_lista`: `call_sessions` não as devolve ao cliente, então ranking, metas e relatórios contam só o Hello.
+  Função nova que some `call_sessions` no banco precisa de `origem_sistema is distinct from 'bitrix'`. Não saem no
+  barramento.
+- Volta das duas migrations: `supabase/voltas/20261227_gravacoes.sql`.
 - Prova: `supabase/tests/gravacoes_acesso_por_papel_rls_test.sql`.
 
 ## Painéis que eram número inventado — maioria já religada ou removida

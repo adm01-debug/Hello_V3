@@ -30,7 +30,7 @@ const baseGravacao = {
 };
 
 const base = {
-  recordings: [baseGravacao], allRecordingsCount: 1, totalCount: 1, loading: false, loadingMore: false,
+  recordings: [baseGravacao], allRecordingsCount: 1, totalCount: 1, loading: false, situacao: 'ok', recarregar: vi.fn(), loadingMore: false,
   hasMore: false, loadMore: vi.fn(), searchTerm: '', setSearchTerm: vi.fn(),
   playingId: null as string | null, isPlaying: false, currentTime: 0, duration: 0, volume: 1,
   setVolume: vi.fn(), isMuted: false, setIsMuted: vi.fn(), transcribing: null, analyzingSentiment: false,
@@ -96,6 +96,26 @@ describe('Recordings — escutar por papel, sem baixar', () => {
     const pausar = screen.getByRole('button', { name: /pausar a gravação de 01\/01\/2024/i });
     fireEvent.click(pausar);
     expect(handlePlayMock).toHaveBeenCalledWith(baseGravacao);
+  });
+
+  it('lista ainda não criada: diz que está em preparação, sem número e sem culpar a pessoa', () => {
+    useRecordingsMock.mockReturnValue({ ...base, situacao: 'em_preparo', recordings: [], allRecordingsCount: 0, totalCount: null });
+    render(<Recordings />);
+    expect(screen.getByText('Gravações em preparação')).toBeTruthy();
+    expect(screen.queryByText(/ligações/)).toBeNull();
+    expect(screen.queryByText(/Nenhuma gravação/)).toBeNull();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('falha de verdade aparece como falha e deixa tentar de novo', () => {
+    const recarregar = vi.fn();
+    useRecordingsMock.mockReturnValue({ ...base, situacao: 'erro', recarregar, recordings: [], allRecordingsCount: 0, totalCount: null });
+    render(<Recordings />);
+    expect(screen.getByRole('alert').textContent).toContain('Não foi possível carregar as gravações');
+    expect(screen.queryByText('Gravações em preparação')).toBeNull();
+    expect(screen.queryByText(/Nenhuma gravação/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Tentar de novo' }));
+    expect(recarregar).toHaveBeenCalledTimes(1);
   });
 
   it('lista vazia diz que o banco não liberou nada, sem inventar número', () => {

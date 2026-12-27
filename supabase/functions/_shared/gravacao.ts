@@ -1,9 +1,8 @@
 /**
  * Caminho ate o arquivo de uma gravacao, para `ouvir-gravacao` e `transcribe-recording`.
  *
- * O banco ja recusa caminho fora do formato e so devolve o que existe com o nome exato
- * (`gravacao_arquivo`). A mesma regra vale aqui porque o armazenamento normaliza endereco: um
- * caminho que suba de pasta apontaria para outro arquivo.
+ * O banco recusa caminho fora do formato e so devolve o que existe com o nome exato
+ * (`gravacao_arquivo`). As funcoes conferem o mesmo formato antes de assinar ou baixar.
  */
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 

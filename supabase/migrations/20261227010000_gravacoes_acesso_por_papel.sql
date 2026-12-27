@@ -25,13 +25,18 @@
 -- 1. Colunas
 -- ---------------------------------------------------------------------------
 alter table public.call_sessions            add column if not exists atendente_ref text,
-                                            add column if not exists origem_detalhe jsonb;
+                                            add column if not exists origem_detalhe jsonb,
+                                            add column if not exists arquivada_em   timestamptz,
+                                            add column if not exists arquivada_por  uuid,
+                                            add column if not exists arquivo_motivo text;
 alter table public.call_recordings          add column if not exists atendente_ref text;
 alter table public.bitrix_users             add column if not exists colaborador_origem_id uuid;
 alter table public.rh_colaboradores_espelho add column if not exists supervisor_origem_id uuid;
 
 comment on column public.call_sessions.atendente_ref is
   'Quem atendeu, por identificador: agente:<agents.id> ou bitrix:<bitrix_users.id>. Preenchido pelo banco; o cliente nao altera.';
+comment on column public.call_sessions.arquivada_em is
+  'Ligacao fora das telas e dos relatorios. Ligacao nao se apaga: quem arquiva diz o motivo (ligacao_arquivar).';
 comment on column public.call_recordings.atendente_ref is
   'Quem atendeu a ligacao gravada, congelado na entrada. Decide quem pode ouvir. Nulo = so admin.';
 comment on column public.bitrix_users.colaborador_origem_id is
@@ -241,7 +246,7 @@ language plpgsql
 set search_path = ''
 as $fn$
 begin
-  raise exception '%.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)',
+  raise exception '%.%: % recusado, ligacao, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026)',
     tg_table_schema, tg_table_name, tg_op using errcode = '42501';
 end;
 $fn$;
@@ -324,11 +329,16 @@ create trigger gravacao_nao_trunca
   before truncate on public.call_recordings
   for each statement execute function public.gravacao_recusa_apagar();
 
+-- Nenhuma ligacao se apaga, com ou sem audio, por ninguem: sai das telas por `ligacao_arquivar`.
 drop trigger if exists ligacao_antiga_nao_apaga on public.call_sessions;
-create trigger ligacao_antiga_nao_apaga
+drop trigger if exists ligacao_nao_apaga on public.call_sessions;
+create trigger ligacao_nao_apaga
   before delete on public.call_sessions
-  for each row when (old.origem_sistema = 'bitrix')
-  execute function public.gravacao_recusa_apagar();
+  for each row execute function public.gravacao_recusa_apagar();
+drop trigger if exists ligacao_nao_trunca on public.call_sessions;
+create trigger ligacao_nao_trunca
+  before truncate on public.call_sessions
+  for each statement execute function public.gravacao_recusa_apagar();
 
 -- Apagar a ligacao deixava a gravacao sem telefone, data e atendente (SET NULL). Agora recusa.
 alter table public.call_recordings drop constraint if exists call_recordings_call_session_id_fkey;
@@ -371,8 +381,7 @@ begin
 end;
 $fn$;
 
--- O ramal e o dono da gravacao (agente:<id>): apagado ou com outro id, a gravacao fica sem dono ou
--- passa para quem ficar com aquele id.
+-- O id do ramal identifica o dono da gravacao (agente:<id>): com gravacao, nao se apaga nem troca.
 create or replace function public.guard_ramal_com_gravacao()
 returns trigger
 language plpgsql
@@ -477,14 +486,148 @@ create policy ligacoes_antigas_sem_update on public.call_sessions
   using (origem_sistema is distinct from 'bitrix')
   with check (origem_sistema is distinct from 'bitrix');
 
-create policy ligacoes_antigas_sem_delete on public.call_sessions
-  as restrictive for delete to authenticated
-  using (origem_sistema is distinct from 'bitrix');
-
 -- A tela de historico le por esta funcao: ela passa a seguir as mesmas regras das tabelas.
 alter function public.get_call_history_with_summaries(integer, integer, text, text, text) security invoker;
 -- Ja existe em producao; escrito aqui para a funcao nao depender do privilegio padrao do projeto.
 grant select on public.call_summaries to authenticated;
+
+-- Arquivar no lugar de apagar. A arquivada some das telas e relatorios para todos; gestor (da equipe) e
+-- administrador a encontram em `ligacoes_arquivadas()` e podem reabrir. Cada passo fica na auditoria.
+drop policy if exists "Admins can delete call_sessions" on public.call_sessions;
+revoke delete, truncate on public.call_sessions from anon, authenticated;
+-- Ja existe em producao; escrito aqui para nao depender do privilegio padrao do projeto.
+grant select, insert, update on public.call_sessions, public.meeting_summaries, public.tracker_matches to authenticated;
+drop policy if exists ligacoes_arquivadas_fora_das_telas on public.call_sessions;
+create policy ligacoes_arquivadas_fora_das_telas on public.call_sessions
+  as restrictive for select to authenticated using (arquivada_em is null);
+
+-- Quem pode ouvir a ligacao, tenha ela audio ou nao: administrador, o proprio atendente e o gestor dele.
+create or replace function public.ligacao_ouvivel(p_ligacao uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $fn$
+  select public.gravacao_ve_todas() or exists (
+    select 1 from public.call_sessions s
+     where s.id = p_ligacao and s.atendente_ref in (select public.gravacao_atendentes_visiveis()))
+$fn$;
+revoke all on function public.ligacao_ouvivel(uuid) from public, anon;
+grant execute on function public.ligacao_ouvivel(uuid) to authenticated, service_role;
+
+-- O arquivamento so muda pelas funcoes abaixo, nunca por gravacao direta do cliente.
+create or replace function public.ligacao_arquivo_fixo()
+returns trigger
+language plpgsql
+set search_path = ''
+as $fn$
+begin
+  if coalesce(current_setting('role', true), '') in ('authenticated', 'anon')
+     and coalesce(current_setting('app.arquivando_ligacao', true), '') <> new.id::text then
+    if tg_op = 'INSERT' then
+      new.arquivada_em := null; new.arquivada_por := null; new.arquivo_motivo := null;
+    else
+      new.arquivada_em := old.arquivada_em; new.arquivada_por := old.arquivada_por; new.arquivo_motivo := old.arquivo_motivo;
+    end if;
+  end if;
+  return new;
+end;
+$fn$;
+revoke all on function public.ligacao_arquivo_fixo() from public, anon, authenticated;
+drop trigger if exists ligacao_arquivo_fixo on public.call_sessions;
+create trigger ligacao_arquivo_fixo
+  before insert or update of arquivada_em, arquivada_por, arquivo_motivo on public.call_sessions
+  for each row execute function public.ligacao_arquivo_fixo();
+
+create or replace function public.ligacao_mudar_arquivo(p_ligacao uuid, p_motivo text, p_arquivar boolean)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $fn$
+declare
+  v_motivo text := btrim(coalesce(p_motivo, ''));
+  v_antes  public.call_sessions%rowtype;
+begin
+  if coalesce(public.gravacao_papel(), '') not in ('admin', 'supervisor') or not public.ligacao_ouvivel(p_ligacao) then
+    raise exception 'Seu acesso nao permite arquivar esta ligacao' using errcode = '42501';
+  end if;
+  if char_length(v_motivo) not between 5 and 500 then
+    raise exception 'Escreva o motivo (de 5 a 500 letras)' using errcode = '22023';
+  end if;
+  select * into v_antes from public.call_sessions where id = p_ligacao for update;
+  if not found then
+    raise exception 'Ligacao nao encontrada' using errcode = 'P0002';
+  end if;
+  if (v_antes.arquivada_em is not null) = p_arquivar then
+    raise exception 'A ligacao ja esta %', case when p_arquivar then 'arquivada' else 'aberta' end using errcode = '55000';
+  end if;
+  if p_arquivar and v_antes.status in ('active', 'ringing', 'on_hold') then
+    raise exception 'Ligacao em andamento nao se arquiva' using errcode = '55000';
+  end if;
+
+  perform set_config('app.arquivando_ligacao', p_ligacao::text, true);
+  update public.call_sessions
+     set arquivada_em   = case when p_arquivar then now() end,
+         arquivada_por  = case when p_arquivar then auth.uid() end,
+         arquivo_motivo = case when p_arquivar then v_motivo end
+   where id = p_ligacao;
+  perform set_config('app.arquivando_ligacao', '', true);
+
+  perform public.log_audit_event(
+    case when p_arquivar then 'ligacao_arquivada' else 'ligacao_reaberta' end, 'call_session', p_ligacao::text,
+    jsonb_build_object('motivo', v_motivo, 'arquivada_em', v_antes.arquivada_em,
+                       'arquivada_por', v_antes.arquivada_por, 'motivo_anterior', v_antes.arquivo_motivo));
+end;
+$fn$;
+
+create or replace function public.ligacao_arquivar(p_ligacao uuid, p_motivo text)
+returns void language sql security definer set search_path = ''
+as $fn$ select public.ligacao_mudar_arquivo(p_ligacao, p_motivo, true) $fn$;
+
+create or replace function public.ligacao_reabrir(p_ligacao uuid, p_motivo text)
+returns void language sql security definer set search_path = ''
+as $fn$ select public.ligacao_mudar_arquivo(p_ligacao, p_motivo, false) $fn$;
+
+create or replace function public.ligacoes_arquivadas()
+returns table (ligacao_id uuid, cliente_nome text, telefone text, atendente_nome text, iniciada_em timestamptz,
+               duracao_segundos integer, arquivada_em timestamptz, arquivada_por_nome text, motivo text)
+language sql
+stable
+security definer
+set search_path = ''
+as $fn$
+  select s.id, s.caller_name, s.caller_phone, s.agent_name, s.started_at, s.duration_seconds, s.arquivada_em,
+         (select coalesce(p.full_name, p.email) from public.user_profiles p where p.id = s.arquivada_por), s.arquivo_motivo
+    from public.call_sessions s
+   where s.arquivada_em is not null
+     and public.gravacao_papel() in ('admin', 'supervisor')
+     and (public.gravacao_ve_todas() or s.atendente_ref in (select public.gravacao_atendentes_visiveis()))
+   order by s.arquivada_em desc
+$fn$;
+
+revoke all on function public.ligacao_mudar_arquivo(uuid, text, boolean) from public, anon, authenticated;
+revoke all on function public.ligacao_arquivar(uuid, text), public.ligacao_reabrir(uuid, text),
+                       public.ligacoes_arquivadas() from public, anon;
+grant execute on function public.ligacao_arquivar(uuid, text), public.ligacao_reabrir(uuid, text),
+                          public.ligacoes_arquivadas() to authenticated;
+
+-- Resumo e alerta de palavra trazem o que foi dito: seguem a regra do audio, para ler e para mudar.
+drop policy if exists resumo_segue_o_audio on public.meeting_summaries;
+create policy resumo_segue_o_audio on public.meeting_summaries
+  as restrictive for all to authenticated
+  using (public.ligacao_ouvivel(call_session_id)) with check (public.ligacao_ouvivel(call_session_id));
+drop policy if exists resumo_de_quem_ouve on public.meeting_summaries;
+create policy resumo_de_quem_ouve on public.meeting_summaries
+  for select to authenticated using (public.ligacao_ouvivel(call_session_id));
+drop policy if exists alerta_de_quem_ouve on public.tracker_matches;
+create policy alerta_de_quem_ouve on public.tracker_matches
+  for select to authenticated using (public.ligacao_ouvivel(call_session_id));
+drop policy if exists alerta_segue_o_audio on public.tracker_matches;
+create policy alerta_segue_o_audio on public.tracker_matches
+  as restrictive for all to authenticated
+  using (public.ligacao_ouvivel(call_session_id)) with check (public.ligacao_ouvivel(call_session_id));
 
 -- Transcricao e a gravacao por escrito. A que nasce de uma gravacao (gravacao_id) segue exatamente
 -- o acesso do audio; a feita ao vivo segue a ligacao, como hoje. As subconsultas passam pela RLS de
@@ -828,7 +971,7 @@ as $fn$
          r.id is null and coalesce(s.origem_detalhe ? 'audio', false)
     from regra, public.call_sessions s
     left join public.call_recordings r on r.call_session_id = s.id
-   where s.status not in ('active', 'ringing', 'on_hold')
+   where s.status not in ('active', 'ringing', 'on_hold') and s.arquivada_em is null
      and (regra.todas or s.atendente_ref = any (regra.refs))
   union all
   select r.id, null, r.id, true, null, null, null, r.recorded_at, r.duration_seconds, null, null,

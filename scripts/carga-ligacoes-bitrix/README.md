@@ -63,5 +63,6 @@ python3 -I scripts/carga-ligacoes-bitrix/carga.py --fonte ~/projetos/_arquivos/b
 
 ## Voltar atrás
 
-Nada aqui se apaga pela aplicação, de propósito. Desfazer uma carga errada é uma migration própria, com o motivo
-escrito, que desliga os gatilhos `gravacao_nao_apaga` e `ligacao_antiga_nao_apaga` só durante a correção.
+As regras e funções voltam com `supabase/voltas/20261227_gravacoes.sql`, que não apaga dado. Desfazer uma carga errada
+é uma migration própria, com o motivo escrito, que desliga os gatilhos `gravacao_nao_apaga` e
+`ligacao_antiga_nao_apaga` só durante a correção.
