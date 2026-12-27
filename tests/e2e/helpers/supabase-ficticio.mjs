@@ -40,6 +40,10 @@ const TABELAS = {
 };
 const FUNCOES = {
   get_call_history_with_summaries: LIGACOES,
+  get_dashboard_stats: { totalCallsToday: 128, totalCallsChange: 12, avgCallDuration: 187, durationChange: -4, answeredRate: 86, rateChange: 3, activeAgents: 1, totalAgents: 2 },
+  get_agents_with_active_calls: TABELAS.agents,
+  get_call_volume_stats: Array.from({ length: 12 }, (_, n) => ({ hour: `${String(8 + n).padStart(2, '0')}:00`, incoming: (n * 7) % 13, outgoing: (n * 5) % 11 })),
+  get_queue_stats: { waiting: 3, avgWaitTime: 42, longestWait: 118, abandoned: 1, serviceLevelPercent: 91 },
   is_admin: true,
   is_admin_or_supervisor: true,
   check_login_lockout: { locked: false, attempts: 0 },
