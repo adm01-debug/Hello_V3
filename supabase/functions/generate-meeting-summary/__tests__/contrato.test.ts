@@ -41,6 +41,10 @@ const handler = await capturarHandler(() => import("../index.ts"));
 
 /** Banco falso com o minimo que index.ts:153-178 precisa para chegar ao 200. */
 const CENARIO: Cenario = {
+  // A edge so busca a ligacao quando o RPC `ligacao_ouvivel` devolve `true`
+  // (`index.ts:135-142`, regra de acesso que a main trouxe em #946); o corpo padrao
+  // do backend falso e um objeto, que cairia no 404 antes do contrato ser exercitado.
+  rpc: { ligacao_ouvivel: { body: true } },
   tabelas: {
     call_sessions: { body: { id: "sessao-1", caller_name: "Ana", agent_name: "Bob", duration_seconds: 120 } },
     call_transcriptions: { body: [{ speaker: "agent", text: "Bom dia.", start_time: 0 }] },

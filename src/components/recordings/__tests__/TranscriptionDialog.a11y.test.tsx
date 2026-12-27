@@ -41,3 +41,10 @@ describe('TranscriptionDialog - rótulos acessíveis na busca (A-123)', () => {
     expect(screen.getByText('Ocorrência 1 de 2')).toBeInTheDocument();
   });
 });
+
+describe('TranscriptionDialog - o texto não sai da tela', () => {
+  it('não oferece copiar, baixar nem exportar', () => {
+    setup();
+    expect(screen.queryByRole('button', { name: /copiar|baixar|exportar/i })).toBeNull();
+  });
+});

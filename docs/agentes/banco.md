@@ -172,6 +172,14 @@ asserta que a matriz contém os próprios valores (`contacts.test.ts:11-36`, `rl
 Não podem detectar regressão de RLS. Teste de RLS que vale lê a migration ou roda contra Postgres
 descartável — ao mexer em RLS, não aceite essas suítes como evidência.
 
+## Teste de banco nunca escreve na produção (27/12/2026)
+
+- Todo `supabase/tests/*_rls_test.sql` roda no banco descartável (`ci.yml`). Na produção (`migrations.yml`: PR que mexe em
+  migration ou teste, toda segunda e modo `verificar`) rodam só os de `scripts/ci/testes-em-producao.txt`, com a sessão em
+  somente leitura.
+- Transação revertida não é desculpa: `drop`, `delete` e `alter` travam tabela em uso, e `dblink` grava fora dela.
+- Teste novo não entra na lista sozinho. Só entra se não escreve; o CI reprova o que escrever.
+
 ## Placar semanal da gamificação — contrato medido em 2026-11-27
 
 O placar de `agent_weekly_stats` é escrito por **uma** RPC, `public.increment_weekly_stats(...)`

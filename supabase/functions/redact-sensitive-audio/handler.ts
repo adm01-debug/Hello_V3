@@ -62,7 +62,8 @@ export async function handler(req: Request): Promise<Response> {
     const adminClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
     // Busca transcrições da chamada (com timestamps)
-    const { data: transcripts, error: tErr } = await adminClient
+    // Le com a sessao de quem pede: so entra a transcricao que ela enxerga.
+    const { data: transcripts, error: tErr } = await supabase
       .from('call_transcriptions')
       .select('id, text, start_time, end_time, speaker')
       .eq('call_session_id', callSessionId)

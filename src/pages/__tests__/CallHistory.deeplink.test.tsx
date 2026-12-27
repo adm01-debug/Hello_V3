@@ -43,7 +43,6 @@ vi.mock("@/hooks/useCallHistory", () => ({
     activeFiltersCount: 0,
     clearFilters: vi.fn(),
     handleSessionClick: state.handleSessionClick,
-    exportTranscript: vi.fn(),
     fetchSessions: vi.fn(),
     loadMore: vi.fn(),
     hasMore: false,

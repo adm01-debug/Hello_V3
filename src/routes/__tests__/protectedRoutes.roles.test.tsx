@@ -25,7 +25,8 @@ describe('papel declarado em toda rota protegida (A-292)', () => {
     for (const path of criticas) {
       expect(routeRoles[path]).toEqual(['admin']);
     }
-    expect(routeRoles['/recordings']).toEqual(['supervisor', 'admin']);
+    // Atendente ouve as proprias (regra do dono, 26/12/2026); quais, o banco decide.
+    expect(routeRoles['/recordings']).toEqual(['agent', 'supervisor', 'admin']);
     expect(routeRoles['/call-library']).toEqual(['supervisor', 'admin']);
     expect(routeRoles['/hot-desking']).toEqual(['supervisor', 'admin']);
   });

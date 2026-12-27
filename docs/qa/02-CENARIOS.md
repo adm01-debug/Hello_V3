@@ -104,7 +104,7 @@ Nenhum cenário foi executado contra o banco de produção — ver §6 de `01-IN
 | 7.2 | agente | 0 chamadas | — | abre `/history` | estado vazio honesto | em produção há 0 chamadas em 7 d; não verifiquei a tela em navegador | RASTREADO | HIPÓTESE |
 | 7.3 | agente | — | — | clica "Exportar" | arquivo baixa | **botão sem handler** (`CallHistory.tsx:62`); `exportTranscript` existe no hook e só está ligado ao painel de detalhe (`:198`) | RASTREADO | A-09 |
 | 7.4 | agente de **outra conta** | chamadas de terceiro | id alheio | consulta direta | RLS nega | 448 policies e 0 tabelas sem RLS em produção; **a eficácia por papel é NÃO VERIFICADA** (sem acesso ao banco) e os 7 testes de `src/__tests__/rls/` **não tocam banco** | RASTREADO | A-22 |
-| 7.5 | qualquer | gravação com > 180 d | — | cron de retenção | apagada do bucket e da tabela | `cleanup-recordings` + cron diário, validado em produção em 22/11 (`docs/audits/pendencias-2026-07.md`, C2) | RASTREADO | — |
+| 7.5 | qualquer | gravação com > 180 d | — | pedido de exclusão, por tela, edge ou SQL | recusado: gravação não se apaga | `supabase/tests/gravacoes_acesso_por_papel_rls_test.sql` | RASTREADO | — |
 | 7.6 | qualquer | transcrição de qualquer chamada | termo de busca | chama a edge `search-calls` | só vê o que a RLS permite | `search-calls/index.ts:29-33` cria o cliente com `SUPABASE_SERVICE_ROLE_KEY` e `Authorization: authHeader \|\| ''`, **sem nenhum `getUser()` nem 401** nas 122 linhas | RASTREADO | A-03 |
 
 ## J8 — Operar fila (supervisor)
