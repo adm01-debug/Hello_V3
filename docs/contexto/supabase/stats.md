@@ -6,7 +6,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 162.8 MB |
+| tamanho | 163.2 MB |
 | schema public | 99.5 MB |
 
 
@@ -19,12 +19,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.audit_logs | ~5.8k | 9.5 MB | 7.2 MB | 2.3 MB | ~210 | ~1.5k | ~23.3k | 2026-12-23 |
 | public.client_errors | ~5.2k | 7.8 MB | 6.2 MB | 1.5 MB | ~110 | ~240 | ~2.1k | 2026-12-12 |
 | public.rate_limit_logs | ~1.8k | 6.9 MB | 1.6 MB | 5.2 MB | ~340 | ~50 | ~70.4k | 2026-12-24 |
-| public.notifications | ~2.9k | 2.7 MB | 1.9 MB | 776.0 KB | ~380 | ~11.8k | ~48.3k | 2026-12-13 |
+| public.notifications | ~2.9k | 2.7 MB | 1.9 MB | 776.0 KB | ~380 | ~11.8k | ~48.4k | 2026-12-13 |
 | public.login_attempts | ~4.9k | 2.4 MB | 1.1 MB | 1.2 MB | ~130 | ~50 | ~890 | 2026-12-12 |
-| public.voip_trunk_health_checks | ~5k | 1.5 MB | 752.0 KB | 728.0 KB | ~40 | ~2.5k | ~3k | 2026-12-22 |
+| public.voip_trunk_health_checks | ~5k | 1.5 MB | 760.0 KB | 736.0 KB | ~40 | ~2.5k | ~3k | 2026-12-22 |
 | public.account_lockouts | ~850 | 432.0 KB | 128.0 KB | 264.0 KB | ~90 | ~1.4k | ~15.2k | 2026-12-21 |
 | public.call_control_audit_logs | ~120 | 360.0 KB | 224.0 KB | 96.0 KB | ~70 | ~210 | ~30 | 2026-12-26 |
-| public.call_sessions | 0 | 352.0 KB | 8.0 KB | 320.0 KB | ~40 | ~39.3k | ~109.6k | 2026-12-26 |
+| public.call_sessions | 0 | 352.0 KB | 8.0 KB | 320.0 KB | ~40 | ~39.4k | ~109.6k | 2026-12-26 |
 | public.kb_articles | ~20 | 320.0 KB | 40.0 KB | 224.0 KB | ~40 | ~820 | ~400 | 2026-12-13 |
 | public.contacts | 1 | 256.0 KB | 16.0 KB | 200.0 KB | ~50 | ~83k | ~12.9k | 2026-12-20 |
 | public.voip_trunk_usage_metrics | 3 | 160.0 KB | 8.0 KB | 144.0 KB | 0 | ~1.9k | 0 |  |
@@ -59,7 +59,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.playlist_items | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 5 | ~50 | ~690 |  |
 | public.survey_responses | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | ~50 | ~890 |  |
 | public.voip_quality_alerts | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~10 | ~1.2k | ~200 | 2026-12-23 |
-| public.voip_trunks | 2 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~21.7k | ~80 | 2026-12-22 |
+| public.voip_trunks | 2 | 96.0 KB | 8.0 KB | 48.0 KB | 8 | ~21.7k | ~80 | 2026-12-22 |
 | public.webhook_inbox | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~50 | ~4.3k | ~930 | 2026-12-21 |
 | public.agent_weekly_stats | 4 | 88.0 KB | 8.0 KB | 48.0 KB | ~30 | ~2.7k | ~4.1k | 2026-12-26 |
 | public.call_scorecards | 0 | 88.0 KB | 8.0 KB | 72.0 KB | 3 | ~1.6k | ~1.1k |  |
@@ -90,11 +90,11 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.call_recordings | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~130 | ~700 |  |
 | public.calling_hours_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 4 | ~540 | ~51.6k |  |
 | public.churn_risk_signals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~240 | ~7.2k |  |
-| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~53.5k | ~10.8k | 2026-12-26 |
+| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~20 | ~53.6k | ~10.8k | 2026-12-26 |
 | public.geo_settings | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~10 | ~8.2k | ~20 | 2026-12-22 |
 | public.kb_categories | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~50 | ~130 |  |
 | public.meeting_summaries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~330 | ~4.3k |  |
-| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~10 | ~18.8k |  |
+| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~10 | ~19k |  |
 | public.permissions | 0 | 64.0 KB | 8.0 KB | 32.0 KB | 0 | ~2k | ~250 | 2026-12-12 |
 | public.rh_colaboradores_espelho | ~20 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~160 | ~5.6k |  |
 | public.rh_colaboradores_espelho_estado | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~50 | ~30 | ~360 | 2026-12-25 |
@@ -228,21 +228,21 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~160 | ~1M | 6317.57 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
-| postgres | ~160 | ~318.4k | 1929.95 | `SELECT public.check_cron_health()` |
-| postgres | ~14.8k | ~230.6k | 15.56 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
-| postgres | ~160 | ~226.1k | 1370.46 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~170 | ~1.1M | 6321.98 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
+| postgres | ~170 | ~323.3k | 1935.82 | `SELECT public.check_cron_health()` |
+| postgres | ~15k | ~233.2k | 15.58 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
+| postgres | ~170 | ~229.8k | 1376.17 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
 | postgres | ~20 | ~170.3k | 10641.48 | `insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at) select $1 \|\| (g % $2), ($3 + (g % $4) * $5)::numeric(3,2), $6, now() - (g % $7) * interval $8 from generate_series($9, $10) g` |
-| service_role | ~2k | ~141.6k | 71.67 | `WITH pgrst_source AS (UPDATE "public"."voip_trunks" SET "last_health_checked_at" = "pgrst_body"."last_health_checked_at", "last_health_latency_ms" = "pgrst_body"."last_health_latency_ms", "last_health_status" = "pgrst_bo` |
+| service_role | ~2k | ~143.1k | 71.64 | `WITH pgrst_source AS (UPDATE "public"."voip_trunks" SET "last_health_checked_at" = "pgrst_body"."last_health_checked_at", "last_health_latency_ms" = "pgrst_body"."last_health_latency_ms", "last_health_status" = "pgrst_bo` |
 | authenticated | ~50 | ~57.6k | 1129.36 | `WITH pgrst_source AS ( SELECT "public"."audit_logs".* FROM "public"."audit_logs" ORDER BY "public"."audit_logs"."created_at" DESC LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t)` |
-| postgres | ~160 | ~56k | 339.16 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| postgres | ~160 | ~52.8k | 319.83 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~170 | ~56.7k | 339.57 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| postgres | ~170 | ~53.4k | 319.61 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
 | authenticated | ~3.7k | ~42.8k | 11.55 | `WITH pgrst_source AS (INSERT INTO "public"."performance_metrics"("metric_name", "metric_value", "navigation_type", "rating", "url", "user_agent", "user_id") SELECT "pgrst_body"."metric_name", "pgrst_body"."metric_value",` |
-| service_role | ~2k | ~37.3k | 18.88 | `WITH pgrst_source AS (INSERT INTO "public"."voip_trunk_health_checks"("error_message", "latency_ms", "reachable", "trunk_id") SELECT "pgrst_body"."error_message", "pgrst_body"."latency_ms", "pgrst_body"."reachable", "pgr` |
-| service_role | ~14.8k | ~35.1k | 2.37 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_nome", "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_nome" text, "p_token" text) LIMIT` |
-| service_role | ~9.9k | ~35k | 3.55 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."apply_predictive_pacing"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_result_set, $4 AS page_total, coalesce(json_agg(_postgrest_t.pgr` |
-| postgres | ~160 | ~33.7k | 204.02 | `SELECT public.check_queue_health()` |
-| postgres | ~160 | ~32.8k | 198.63 | `SELECT public.rh_espelho_sincronizar()` |
+| service_role | ~2k | ~37.7k | 18.88 | `WITH pgrst_source AS (INSERT INTO "public"."voip_trunk_health_checks"("error_message", "latency_ms", "reachable", "trunk_id") SELECT "pgrst_body"."error_message", "pgrst_body"."latency_ms", "pgrst_body"."reachable", "pgr` |
+| service_role | ~15k | ~35.4k | 2.37 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_nome", "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_nome" text, "p_token" text) LIMIT` |
+| service_role | ~10k | ~35.4k | 3.54 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT "public"."apply_predictive_pacing"() pgrst_scalar) pgrst_call) SELECT $3::bigint AS total_result_set, $4 AS page_total, coalesce(json_agg(_postgrest_t.pgr` |
+| postgres | ~170 | ~34.1k | 204.32 | `SELECT public.check_queue_health()` |
+| postgres | ~170 | ~33k | 198.56 | `SELECT public.rh_espelho_sincronizar()` |
 
 
 ## Conexões
