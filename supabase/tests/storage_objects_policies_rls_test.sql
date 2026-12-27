@@ -81,7 +81,7 @@ declare
   v_gravados int := 0;
 begin
   foreach v_bucket in array array['call-recordings', 'queue-audio', 'data-lake-exports', 'virtual-fax-docs'] loop
-    -- Desde 20261226173000 a gravacao so entra em recordings/, nao se le de volta pelo cliente
+    -- Desde 20261227010000 a gravacao so entra em recordings/, nao se le de volta pelo cliente
     -- (sai pela edge ouvir-gravacao), as exportacoes sao de admin e o fax e de quem enviou, gestor
     -- ou admin (aqui a linha nasce sem dono). Antes dela, vale o de sempre.
     v_path := 'recordings/gate145/' || v_bucket || '/' || replace(gen_random_uuid()::text, '-', '') || '.txt';

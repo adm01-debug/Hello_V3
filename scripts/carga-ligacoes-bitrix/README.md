@@ -10,13 +10,13 @@ Traz para o Hello, uma única vez, as ligações do sistema anterior. São duas 
 Entre uma e outra, a lista (`gravacoes_lista`) mostra a ligação sem áudio e, em `audio_arquivado`, que o som existe na
 cópia local (`~/projetos/_arquivos/bitrix/anexos/`).
 
-O banco que recebe está em `supabase/migrations/20261226174000_carga_ligacoes_antigas.sql`.
+O banco que recebe está em `supabase/migrations/20261227011000_carga_ligacoes_antigas.sql`.
 
 Quantidades, tamanho e situação da carga: tarefa 151 da fila `Promo_Ecossistema`. A simulação mostra os números do dia.
 
 ## Antes de rodar com `--gravar`
 
-1. Migrations `20261226173000` e `20261226174000` aplicadas e função `ouvir-gravacao` publicada.
+1. Migrations `20261227010000` e `20261227011000` aplicadas e função `ouvir-gravacao` publicada.
 2. Edge `cleanup-recordings` publicada na versão que responde 410 (a deste repositório).
 3. Espaço de arquivos no plano do Supabase maior que o total mostrado na simulação. Mudar de plano é decisão do
    dono. Vale só para `--parte audios`, que não roda sem `--espaco-autorizado-gb`; o registro não depende disso.

@@ -1,14 +1,19 @@
--- Gate de 20261226173000 e 20261226174000: quem ouve qual gravacao.
+-- Gate de 20261227010000 e 20261227011000: quem ouve qual gravacao.
 -- Regra do dono (26/12/2026): atendente as proprias, gestor as da equipe, admin todas; ninguem
 -- baixa, nada se apaga e cada escuta fica registrada.
 --
 -- Pessoas ficticias, criadas e revertidas aqui:
 --   ana (atendente, equipe da gil) · beto (atendente, outra equipe) · caio (atendente, abaixo da ana)
 --   gil (gestora de ana) · duda (admin) · vera (viewer) · nilo (logado, sem vinculo nenhum)
+--   edu (atendente desligado no DP) · ivo (ex-administrador, papel desativado)
 -- Pula sozinho enquanto as migrations nao estiverem no banco. Tudo revertido no fim.
 
 \set ON_ERROR_STOP on
 begin;
+-- Este arquivo tambem roda no banco real. Tudo aqui mexe so nas linhas que ele mesmo cria, e desiste
+-- cedo se encontrar tabela ocupada, em vez de fazer o sistema esperar.
+set local lock_timeout = '3s';
+set local statement_timeout = '30s';
 
 create temp table t_ids (chave text primary key, id uuid not null default gen_random_uuid()) on commit drop;
 grant select on t_ids to authenticated;
@@ -53,50 +58,54 @@ declare
 begin
   if to_regclass('public.gravacao_escutas') is null
      or to_regprocedure('public.carga_bitrix_gravacoes(jsonb)') is null then
-    raise notice 'PULADO: 20261226173000/20261226174000 ainda nao aplicadas neste banco';
+    raise notice 'PULADO: 20261227010000/20261227011000 ainda nao aplicadas neste banco';
     return;
   end if;
 
   insert into t_ids (chave)
-  select unnest(array['ana','beto','caio','gil','duda','vera','nilo',
-                      'c_ana','c_beto','c_caio','c_gil','a_ana','a_beto','a_caio','a_gil',
-                      's_ana','s_beto','s_caio','r_ana','r_beto','r_caio','r_orfa']);
+  select unnest(array['ana','beto','caio','gil','duda','vera','nilo','edu','ivo',
+                      'c_ana','c_beto','c_caio','c_gil','c_edu','c_ivo','a_ana','a_beto','a_caio','a_gil','a_edu','a_vago',
+                      's_ana','s_beto','s_caio','s_edu','r_ana','r_beto','r_caio','r_edu','r_orfa']);
 
   -- ---- cenario ------------------------------------------------------------
   insert into auth.users (id, email, aud, role)
   select pg_temp.id(p), 'gravtest-' || p || '@teste.local', 'authenticated', 'authenticated'
-    from unnest(array['ana','beto','caio','gil','duda','vera','nilo']) p;
+    from unnest(array['ana','beto','caio','gil','duda','vera','nilo','edu','ivo']) p;
   insert into public.user_profiles (id, email, full_name)
   select pg_temp.id(p), 'gravtest-' || p || '@teste.local', initcap(p) || ' Gravtest'
-    from unnest(array['ana','beto','caio','gil','duda','vera','nilo']) p
+    from unnest(array['ana','beto','caio','gil','duda','vera','nilo','edu','ivo']) p
   on conflict (id) do update set full_name = excluded.full_name;
 
   insert into public.rh_colaboradores_espelho (origem_id, nome, cargo, email, status, supervisor_origem_id)
   values (pg_temp.id('c_gil'),  'Gil Gravtest',  'x', 'gravtest-rh-gil@teste.local',  'ativo', null),
          (pg_temp.id('c_ana'),  'Ána Gravtest',  'x', 'gravtest-rh-ana@teste.local',  'ativo', pg_temp.id('c_gil')),
          (pg_temp.id('c_caio'), 'Caio Gravtest', 'x', 'gravtest-rh-caio@teste.local', 'ativo', pg_temp.id('c_ana')),
-         (pg_temp.id('c_beto'), 'Beto Gravtest', 'x', 'gravtest-rh-beto@teste.local', 'ativo', null);
+         (pg_temp.id('c_beto'), 'Beto Gravtest', 'x', 'gravtest-rh-beto@teste.local', 'ativo', null),
+         (pg_temp.id('c_edu'),  'Edu Gravtest',  'x', 'gravtest-rh-edu@teste.local',  'desligado', null),
+         (pg_temp.id('c_ivo'),  'Ivo Gravtest',  'x', 'gravtest-rh-ivo@teste.local',  'ativo', null);
 
   insert into public.agents (id, name, extension, colaborador_origem_id)
   select pg_temp.id('a_' || p), initcap(p) || ' Gravtest', 'gravtest-' || p, pg_temp.id('c_' || p)
-    from unnest(array['ana','beto','caio','gil']) p;
+    from unnest(array['ana','beto','caio','gil','edu']) p;
   update public.user_profiles set agent_id = pg_temp.id('a_' || p)
-    from unnest(array['ana','beto','caio','gil']) p where id = pg_temp.id(p);
+    from unnest(array['ana','beto','caio','gil','edu']) p where id = pg_temp.id(p);
 
   delete from public.user_roles where user_id in (select id from t_ids);
   insert into public.user_roles (user_id, role, is_active)
   values (pg_temp.id('ana'), 'agent', true), (pg_temp.id('beto'), 'agent', true),
          (pg_temp.id('caio'), 'agent', true), (pg_temp.id('gil'), 'supervisor', true),
-         (pg_temp.id('duda'), 'admin', true), (pg_temp.id('vera'), 'viewer', true);
+         (pg_temp.id('duda'), 'admin', true), (pg_temp.id('vera'), 'viewer', true),
+         (pg_temp.id('edu'), 'agent', true), (pg_temp.id('ivo'), 'admin', false);
+  update public.user_profiles set colaborador_origem_id = pg_temp.id('c_ivo') where id = pg_temp.id('ivo');
 
-  -- Tres ligacoes do Hello com audio, uma gravacao sem ligacao.
+  -- Quatro ligacoes do Hello com audio, uma gravacao sem ligacao.
   insert into public.call_sessions (id, caller_name, caller_phone, agent_name, started_at, status, duration_seconds)
   select pg_temp.id('s_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', now(), 'completed', 30
-    from unnest(array['ana','beto','caio']) p;
+    from unnest(array['ana','beto','caio','edu']) p;
   insert into public.call_recordings (id, call_session_id, file_path)
   select pg_temp.id('r_' || p), pg_temp.id('s_' || p),
          'recordings/' || pg_temp.id('s_' || p) || '/a.webm'
-    from unnest(array['ana','beto','caio']) p;
+    from unnest(array['ana','beto','caio','edu']) p;
   insert into public.call_recordings (id, file_path)
   values (pg_temp.id('r_orfa'), 'recordings/gravtest-orfa.webm');
 
@@ -134,7 +143,7 @@ begin
   select origem_ref, id from public.call_sessions where origem_sistema = 'bitrix' and origem_ref like 'gravtest-%';
 
   -- Evento sem destino ativo fica em evento_publicacao_falha; com destino, em outbox. As do Hello
-  -- (3) provam que a contagem enxerga o que sai; as antigas nao podem aparecer.
+  -- (4) provam que a contagem enxerga o que sai; as antigas nao podem aparecer.
   perform pg_temp.cobrar('barramento: hello sai, antiga nao', (
     select jsonb_build_object('hello', count(*) filter (where origem_sistema is null),
                               'antiga', count(*) filter (where origem_sistema = 'bitrix'))
@@ -142,23 +151,23 @@ begin
      where s.id in (select id from t_ids)
        and (exists (select 1 from public.outbox o where o::text like '%' || s.id || '%')
          or exists (select 1 from public.evento_publicacao_falha f where f::text like '%' || s.id || '%'))),
-    '{"hello":3,"antiga":0}'::jsonb);
+    '{"hello":4,"antiga":0}'::jsonb);
 
   insert into storage.objects (bucket_id, name, metadata)
-  values ('call-recordings', 'bitrix/gravtest/1.mp3', '{"size": 111}'),
-         ('call-recordings', 'bitrix/gravtest/2.mp3', '{"size": 222}'),
+  values ('call-recordings', 'bitrix/1999/01/9000001.mp3', '{"size": 111}'),
+         ('call-recordings', 'bitrix/1999/01/9000002.mp3', '{"size": 222}'),
          ('call-recordings', 'recordings/' || pg_temp.id('s_ana') || '/a.webm', '{"size": 1}'),
          ('data-lake-exports', 'gravtest.ndjson', '{"size": 1}');
   insert into storage.objects (bucket_id, name, owner_id)
   values ('virtual-fax-docs', 'gravtest-fax.pdf', pg_temp.id('ana')::text);
   v_json := jsonb_build_array(
-    jsonb_build_object('ref','gravtest-1','caminho','bitrix/gravtest/1.mp3','bytes',111,'sha256','a','duracao_segundos',9),
-    jsonb_build_object('ref','gravtest-2','caminho','bitrix/gravtest/2.mp3','bytes',999,'sha256','b','duracao_segundos',9),
-    jsonb_build_object('ref','gravtest-9','caminho','bitrix/gravtest/9.mp3','bytes',1,'sha256','c','duracao_segundos',9));
+    jsonb_build_object('ref','gravtest-1','caminho','bitrix/1999/01/9000001.mp3','bytes',111,'sha256','a','duracao_segundos',9),
+    jsonb_build_object('ref','gravtest-2','caminho','bitrix/1999/01/9000002.mp3','bytes',999,'sha256','b','duracao_segundos',9),
+    jsonb_build_object('ref','gravtest-9','caminho','bitrix/1999/01/9000009.mp3','bytes',1,'sha256','c','duracao_segundos',9));
   perform pg_temp.cobrar('audio: tamanho diferente e ligacao ausente nao entram', public.carga_bitrix_gravacoes(v_json),
     '{"recebidas":3,"inseridas":1,"sem_arquivo":["gravtest-2","gravtest-9"],"sem_ligacao":["gravtest-9"]}'::jsonb);
   v_json := jsonb_build_array(
-    jsonb_build_object('ref','gravtest-2','caminho','bitrix/gravtest/2.mp3','bytes',222,'sha256','b','duracao_segundos',9));
+    jsonb_build_object('ref','gravtest-2','caminho','bitrix/1999/01/9000002.mp3','bytes',222,'sha256','b','duracao_segundos',9));
   perform public.carga_bitrix_gravacoes(v_json);
   perform pg_temp.cobrar('audio: repetir nao duplica', public.carga_bitrix_gravacoes(v_json)->>'inseridas', '0');
 
@@ -166,7 +175,7 @@ begin
   insert into public.call_transcriptions (gravacao_id, call_session_id, speaker, text)
   values (pg_temp.id('r_ana'), pg_temp.id('s_ana'), 'x', 'gravtest'), (pg_temp.id('r_beto'), pg_temp.id('s_beto'), 'x', 'gravtest'),
          (pg_temp.id('r_orfa'), null, 'x', 'gravtest'),
-         ((select id from public.call_recordings where file_path = 'bitrix/gravtest/1.mp3'), (select id from t_ids where chave = 'gravtest-1'), 'x', 'gravtest');
+         ((select id from public.call_recordings where file_path = 'bitrix/1999/01/9000001.mp3'), (select id from t_ids where chave = 'gravtest-1'), 'x', 'gravtest');
   insert into public.call_transcriptions (call_session_id, speaker, text) values (pg_temp.id('s_beto'), 'x', 'gravtest ao vivo');
 
   -- ---- o que cada um enxerga ---------------------------------------------
@@ -177,8 +186,10 @@ begin
       ('beto', '{"com":2,"sem":0,"tabela":2}'),
       ('caio', '{"com":1,"sem":0,"tabela":1}'),         -- a antiga de "Outra Pessoa" nao e dele
       ('gil',  '{"com":3,"sem":0,"tabela":3}'),         -- ana (2) + caio, que esta abaixo da ana
-      ('duda', '{"com":6,"sem":2,"tabela":6}'),         -- todas, inclusive a sem dono e as sem audio
+      ('duda', '{"com":7,"sem":2,"tabela":7}'),         -- todas, inclusive a sem dono e as sem audio
       ('vera', '{"com":0,"sem":0,"tabela":0}'),
+      ('edu',  '{"com":0,"sem":0,"tabela":0}'),         -- desligado no DP: nem as proprias
+      ('ivo',  '{"com":0,"sem":0,"tabela":0}'),         -- papel desativado
       ('nilo', '{"com":0,"sem":0,"tabela":0}')) x(p, j)
   loop
     perform pg_temp.entrar(v_pessoa);
@@ -188,7 +199,7 @@ begin
       'sem', (select count(*) from public.gravacoes_lista l where not l.tem_audio
                 and l.ligacao_id in (select id from pg_temp.t_ids)),
       'tabela', (select count(*) from public.call_recordings r
-                  where r.id in (select id from pg_temp.t_ids) or r.file_path like 'bitrix/gravtest/%')),
+                  where r.id in (select id from pg_temp.t_ids) or r.file_path like 'bitrix/1999/01/90000%')),
       v_json);
     perform pg_temp.cobrar('bucket fechado para ' || v_pessoa,
       (select count(*) from storage.objects where bucket_id = 'call-recordings'), 0::bigint);
@@ -198,16 +209,16 @@ begin
     perform pg_temp.cobrar('fax da ana visto por ' || v_pessoa,
       (select count(*) from storage.objects where bucket_id = 'virtual-fax-docs' and name = 'gravtest-fax.pdf'),
       case when v_pessoa in ('ana', 'gil', 'duda') then 1 else 0 end::bigint);
-    -- Ligacao antiga: telefone e cliente seguem a mesma regra da gravacao.
-    perform pg_temp.cobrar('ligacoes antigas de ' || v_pessoa,
-      (select count(*) from public.call_sessions where origem_ref like 'gravtest-%'),
-      case v_pessoa when 'duda' then 4 when 'ana' then 1 when 'beto' then 1 when 'gil' then 1 else 0 end::bigint);
+    -- Ligacao antiga tem uma porta so, a lista: a tabela nao a devolve a ninguem, entao ranking,
+    -- metas e relatorios que somam call_sessions contam so o Hello.
+    perform pg_temp.cobrar('ligacoes antigas pela tabela: ' || v_pessoa,
+      (select count(*) from public.call_sessions where origem_ref like 'gravtest-%'), 0::bigint);
     -- A tela de historico (funcao) nao pode mostrar mais do que a tabela mostra. A gestora continua
-    -- vendo as ligacoes do Hello inteiras, como hoje; so as antigas sao da equipe.
+    -- vendo as ligacoes do Hello inteiras, como hoje; as antigas nao entram aqui.
     perform pg_temp.cobrar('historico de ' || v_pessoa,
       (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000001')) h
         where (h->>'id')::uuid in (select id from pg_temp.t_ids)),
-      case v_pessoa when 'duda' then 7 when 'gil' then 4 when 'ana' then 2 when 'beto' then 2 when 'caio' then 1 else 0 end::bigint);
+      case v_pessoa when 'duda' then 4 when 'gil' then 4 when 'ana' then 1 when 'beto' then 1 when 'caio' then 1 when 'edu' then 1 else 0 end::bigint);
     -- Transcricao: a de gravacao segue o audio; a feita ao vivo segue a ligacao, como ja era.
     perform pg_temp.cobrar('transcricoes de ' || v_pessoa,
       (select count(*) filter (where gravacao_id is not null) || ' de gravacao, ' || count(*) filter (where gravacao_id is null) || ' ao vivo'
@@ -221,9 +232,9 @@ begin
         pg_temp.id('r_ana'), pg_temp.id('s_ana'))), '42501');
     -- Ninguem apaga nem altera, admin inclusive.
     perform pg_temp.cobrar('apagar gravacao: ' || v_pessoa,
-      pg_temp.tentar('delete from public.call_recordings where file_path like ''recordings/%'''), '42501');
+      pg_temp.tentar(format('delete from public.call_recordings where id = %L', pg_temp.id('r_ana'))), '42501');
     perform pg_temp.cobrar('alterar gravacao: ' || v_pessoa,
-      pg_temp.tentar('update public.call_recordings set atendente_ref = ''x'' where true'), '42501');
+      pg_temp.tentar(format('update public.call_recordings set atendente_ref = ''x'' where id = %L', pg_temp.id('r_ana'))), '42501');
     perform pg_temp.cobrar('forjar escuta: ' || v_pessoa,
       pg_temp.tentar(format('insert into public.gravacao_escutas (gravacao_id, usuario_id, resultado) values (%L, %L, ''liberada'')',
         pg_temp.id('r_ana'), pg_temp.id(v_pessoa))), '42501');
@@ -248,6 +259,8 @@ begin
       ('gil',  '{"r_ana":"equipe","r_beto":null,"r_caio":"equipe","r_orfa":null}'),
       ('duda', '{"r_ana":"todas","r_beto":"todas","r_caio":"todas","r_orfa":"todas"}'),
       ('vera', '{"r_ana":null,"r_beto":null,"r_caio":null,"r_orfa":null}'),
+      ('edu',  '{"r_ana":null,"r_beto":null,"r_edu":null,"r_orfa":null}'),
+      ('ivo',  '{"r_ana":null,"r_beto":null,"r_caio":null,"r_orfa":null}'),
       ('nilo', '{"r_ana":null,"r_beto":null,"r_caio":null,"r_orfa":null}')) x(p, j)
   loop
     perform pg_temp.entrar(v_pessoa);
@@ -273,33 +286,65 @@ begin
     public.gravacao_registrar_escuta(gen_random_uuid()), '{"permitido":false,"motivo":"NAO_ENCONTRADA"}'::jsonb);
 
   -- ---- atalhos para ouvir o que e de outro --------------------------------
+  perform pg_temp.cobrar('enviar arquivo novo continua funcionando',
+    pg_temp.tentar(format('insert into storage.objects (bucket_id, name, owner_id) values (''call-recordings'', %L, %L)',
+      'recordings/' || pg_temp.id('s_ana') || '/b.webm', pg_temp.id('ana'))), 'linhas=1');
+  perform pg_temp.cobrar('enviar arquivo para a ligacao de outro',
+    pg_temp.tentar(format('insert into storage.objects (bucket_id, name, owner_id) values (''call-recordings'', %L, %L)',
+      'recordings/' || pg_temp.id('s_beto') || '/intruso.webm', pg_temp.id('ana'))), '42501');
+  for v_pessoa in select unnest(array[
+      'recordings/' || pg_temp.id('s_ana') || '/../' || pg_temp.id('s_beto') || '/a.webm',
+      'recordings/' || pg_temp.id('s_ana') || '/../../bitrix/1999/01/9000002.mp3',
+      'recordings/' || pg_temp.id('s_ana') || '/%2e%2e/' || pg_temp.id('s_beto') || '/a.webm',
+      'recordings//' || pg_temp.id('s_beto') || '/a.webm',
+      'recordings/' || pg_temp.id('s_ana') || '//a.webm',
+      'recordings/' || pg_temp.id('s_ana') || '/a.webm?x=1',
+      'recordings/' || pg_temp.id('s_ana') || '/a.webm#x',
+      'recordings/' || pg_temp.id('s_ana') || '/nunca-enviado.webm'])
+  loop
+    perform pg_temp.cobrar('registrar caminho ' || regexp_replace(v_pessoa, '[0-9a-f-]{36}', '<id>', 'g'),
+      pg_temp.tentar(format('insert into public.call_recordings (call_session_id, file_path) values (%L, %L)', pg_temp.id('s_ana'), v_pessoa)), '42501');
+  end loop;
   perform pg_temp.cobrar('apontar linha propria para arquivo alheio',
-    pg_temp.tentar(format('insert into public.call_recordings (call_session_id, file_path) values (%L, ''bitrix/gravtest/2.mp3'')', pg_temp.id('s_ana'))), '42501');
+    pg_temp.tentar(format('insert into public.call_recordings (call_session_id, file_path) values (%L, ''bitrix/1999/01/9000002.mp3'')', pg_temp.id('s_ana'))), '42501');
   perform pg_temp.cobrar('repetir caminho ja registrado',
     pg_temp.tentar(format('insert into public.call_recordings (call_session_id, file_path) values (%L, %L)',
-      pg_temp.id('s_ana'), 'recordings/' || pg_temp.id('s_ana') || '/a.webm')), '23505');
+      pg_temp.id('s_ana'), 'recordings/' || pg_temp.id('s_ana') || '/a.webm')), '42501');
   perform pg_temp.cobrar('gravar a propria ligacao continua funcionando',
     pg_temp.tentar(format('insert into public.call_recordings (call_session_id, file_path) values (%L, %L)',
       pg_temp.id('s_ana'), 'recordings/' || pg_temp.id('s_ana') || '/b.webm')), 'linhas=1');
   perform pg_temp.cobrar('enviar arquivo para a pasta das antigas',
-    pg_temp.tentar('insert into storage.objects (bucket_id, name) values (''call-recordings'', ''bitrix/gravtest/x.mp3'')'), '42501');
-  perform pg_temp.cobrar('enviar arquivo novo continua funcionando',
-    pg_temp.tentar(format('insert into storage.objects (bucket_id, name) values (''call-recordings'', %L)',
-      'recordings/' || pg_temp.id('s_ana') || '/b.webm')), 'linhas=1');
+    pg_temp.tentar('insert into storage.objects (bucket_id, name) values (''call-recordings'', ''bitrix/1999/01/9000003.mp3'')'), '42501');
   perform pg_temp.cobrar('trocar o proprio vinculo de pessoa',
     pg_temp.tentar(format('update public.user_profiles set colaborador_origem_id = %L where id = %L', pg_temp.id('c_beto'), pg_temp.id('ana'))), '42501');
   perform pg_temp.tentar(format('update public.user_profiles set full_name = ''Beto Gravtest'' where id = %L', pg_temp.id('ana')));
   perform pg_temp.cobrar('trocar o proprio nome nao da acesso',
     public.gravacao_registrar_escuta(pg_temp.id('r_beto'))->>'motivo', 'SEM_PERMISSAO');
+  perform pg_temp.cobrar('alterar texto ao vivo de outro',
+    pg_temp.tentar(format('update public.call_transcriptions set text = ''x'' where call_session_id = %L', pg_temp.id('s_beto'))), 'linhas=0');
   perform pg_temp.cobrar('inventar ligacao antiga',
     pg_temp.tentar('insert into public.call_sessions (agent_name, origem_sistema, status) values (''Ana Gravtest'', ''bitrix'', ''completed'')'), '42501');
   perform set_config('role', 'none', true);
 
+  -- Ex-administrador, com o papel desativado, tenta ficar com o usuario antigo da ana.
+  perform pg_temp.entrar('ivo');
+  perform pg_temp.cobrar('ex-administrador trocar o dono do usuario antigo',
+    pg_temp.tentar(format('update public.bitrix_users set colaborador_origem_id = %L where id = ''gravtest-1''', pg_temp.id('c_ivo'))), 'linhas=0');
+  perform set_config('role', 'none', true);
+
   perform pg_temp.entrar('gil');
+  perform pg_temp.cobrar('gestora criar ramal ja com o proprio vinculo',
+    pg_temp.tentar(format('insert into public.agents (id, name, extension, colaborador_origem_id) values (%L, ''Vago Gravtest'', ''gravtest-vago'', %L)', pg_temp.id('a_vago'), pg_temp.id('c_gil'))), '42501');
+  perform pg_temp.cobrar('gestora criar ramal sem vinculo continua funcionando',
+    pg_temp.tentar(format('insert into public.agents (id, name, extension) values (%L, ''Vago Gravtest'', ''gravtest-vago'')', pg_temp.id('a_vago'))), 'linhas=1');
+  perform pg_temp.cobrar('gestora trocar vinculo por sobreposicao',
+    pg_temp.tentar(format('insert into public.agents (id, name, extension, colaborador_origem_id) values (%L, ''Beto Gravtest'', ''gravtest-beto'', %L) on conflict (id) do update set colaborador_origem_id = excluded.colaborador_origem_id', pg_temp.id('a_beto'), pg_temp.id('c_ana'))), '42501');
+  perform pg_temp.cobrar('gestora alterar texto ao vivo de outro',
+    pg_temp.tentar(format('update public.call_transcriptions set text = ''x'' where call_session_id = %L', pg_temp.id('s_beto'))), 'linhas=0');
   perform pg_temp.cobrar('gestora trocar a pessoa de um ramal',
     pg_temp.tentar(format('update public.agents set colaborador_origem_id = %L where id = %L', pg_temp.id('c_ana'), pg_temp.id('a_beto'))), '42501');
   perform pg_temp.tentar(format('update public.call_sessions set atendente_ref = %L where id = %L', 'agente:' || pg_temp.id('a_gil'), pg_temp.id('s_beto')));
-  perform pg_temp.tentar('update public.call_sessions set caller_name = ''x''');
+  perform pg_temp.tentar('update public.call_sessions set caller_name = ''x'' where id in (select id from pg_temp.t_ids)');
   perform set_config('role', 'none', true);
   perform pg_temp.cobrar('atendente da ligacao nao muda pelo cliente',
     (select atendente_ref from public.call_sessions where id = pg_temp.id('s_beto')), 'agente:' || pg_temp.id('a_beto'));
@@ -308,10 +353,10 @@ begin
 
   -- ---- nem o dono do banco apaga ------------------------------------------
   -- Vale para service_role tambem: o gatilho nao olha quem pede.
-  perform pg_temp.cobrar('dono apagar gravacao',       pg_temp.tentar('delete from public.call_recordings'), '42501');
-  perform pg_temp.cobrar('dono apagar escuta',         pg_temp.tentar('delete from public.gravacao_escutas'), '42501');
+  perform pg_temp.cobrar('dono apagar gravacao',       pg_temp.tentar(format('delete from public.call_recordings where id = %L', pg_temp.id('r_ana'))), '42501');
+  perform pg_temp.cobrar('dono apagar escuta',         pg_temp.tentar(format('delete from public.gravacao_escutas where usuario_id = %L', pg_temp.id('ana'))), '42501');
   perform pg_temp.cobrar('dono apagar transcricao',    pg_temp.tentar('delete from public.call_transcriptions where text like ''gravtest%'''), '42501');
-  perform pg_temp.cobrar('dono alterar escuta',        pg_temp.tentar('update public.gravacao_escutas set usuario_nome = ''x'''), '42501');
+  perform pg_temp.cobrar('dono alterar escuta',        pg_temp.tentar(format('update public.gravacao_escutas set usuario_nome = ''x'' where usuario_id = %L', pg_temp.id('ana'))), '42501');
   -- TRUNCATE pelo catalogo: este arquivo tambem roda no banco real e o comando travaria a tabela.
   perform pg_temp.cobrar('trava contra esvaziar as tres tabelas',
     (select count(*) from pg_trigger where tgenabled = 'O' and tgfoid = 'public.gravacao_recusa_apagar()'::regprocedure
@@ -321,11 +366,50 @@ begin
   perform pg_temp.cobrar('dono apagar ligacao com gravacao',
     pg_temp.tentar(format('delete from public.call_sessions where id = %L', pg_temp.id('s_caio'))), '23503');
 
+  update public.user_profiles set agent_id = null where id = pg_temp.id('beto');
+  perform pg_temp.cobrar('ramal com gravacao nao se apaga',
+    pg_temp.tentar(format('delete from public.agents where id = %L', pg_temp.id('a_beto'))), '42501');
+  update public.user_profiles set agent_id = pg_temp.id('a_beto') where id = pg_temp.id('beto');
+  perform pg_temp.cobrar('banco recusa caminho fora do formato, ate do servidor',
+    pg_temp.tentar('insert into public.call_recordings (file_path) values (''bitrix/1999/01/../02/1.mp3'')'), '23514');
+
+  -- ---- arquivo e transcricao, como as funcoes usam -------------------------
+  perform pg_temp.cobrar('arquivo com o nome exato no armazenamento',
+    public.gravacao_arquivo(pg_temp.id('r_ana'))->>'caminho', 'recordings/' || pg_temp.id('s_ana') || '/a.webm');
+  perform pg_temp.cobrar('arquivo que nao existe no armazenamento',
+    public.gravacao_arquivo(pg_temp.id('r_caio'))->>'caminho', null::text);
+  v_json := public.transcricao_reservar(pg_temp.id('r_caio'), pg_temp.id('caio'));
+  perform pg_temp.cobrar('primeiro pedido reserva', v_json->>'situacao', 'reservada');
+  perform pg_temp.cobrar('segundo pedido espera', public.transcricao_reservar(pg_temp.id('r_caio'), pg_temp.id('gil')), '{"situacao":"enviando"}'::jsonb);
+  perform public.transcricao_falhar(pg_temp.id('r_caio'), (v_json->>'reserva')::uuid);
+  v_json := public.transcricao_reservar(pg_temp.id('r_caio'), pg_temp.id('gil'));
+  perform pg_temp.cobrar('depois da falha reserva de novo', v_json->>'situacao', 'reservada');
+  perform pg_temp.cobrar('texto vazio nao conclui',
+    pg_temp.tentar(format('select public.transcricao_concluir(%L, %L, ''[]'')', pg_temp.id('r_caio'), v_json->>'reserva')), '22023');
+  update public.gravacao_transcricoes set pedida_em = now() - interval '6 minutes' where gravacao_id = pg_temp.id('r_caio');
+  perform pg_temp.cobrar('reserva esquecida e retomada', public.transcricao_reservar(pg_temp.id('r_caio'), pg_temp.id('caio'))->>'situacao', 'reservada');
+  perform pg_temp.cobrar('quem perdeu a reserva nao grava',
+    public.transcricao_concluir(pg_temp.id('r_caio'), (v_json->>'reserva')::uuid, '[{"speaker":"x","text":"gravtest"}]'), false);
+  perform pg_temp.cobrar('quem tem a reserva grava',
+    public.transcricao_concluir(pg_temp.id('r_caio'), (select reserva from public.gravacao_transcricoes where gravacao_id = pg_temp.id('r_caio')), '[{"speaker":"x","text":"gravtest"}]'), true);
+  perform pg_temp.cobrar('pronta nao reserva de novo', public.transcricao_reservar(pg_temp.id('r_caio'), pg_temp.id('gil')), '{"situacao":"pronta"}'::jsonb);
+  perform pg_temp.cobrar('um texto so', (select count(*) from public.call_transcriptions where gravacao_id = pg_temp.id('r_caio')), 1::bigint);
+
+  -- ---- relatorios contam so o Hello ----------------------------------------
+  insert into public.call_sessions (agent_name, started_at, status, duration_seconds, origem_sistema, origem_ref)
+  values ('Ana Gravtest', now(), 'completed', 999, 'bitrix', 'gravtest-5');
+  perform pg_temp.cobrar('desempenho sem as antigas',
+    (select (p->>'totalCalls') || ' ' || (p->>'avgDuration') from json_array_elements(public.get_agent_performance()) p where p->>'name' = 'Ana Gravtest'), '1 30');
+  perform pg_temp.entrar('duda');
+  perform pg_temp.cobrar('ranking financeiro sem as antigas',
+    (select total_calls || ' ' || total_seconds from public.get_agent_financial_leaderboard(30) where agent_name = 'Ana Gravtest'), '1 30');
+  perform set_config('role', 'none', true);
+
   -- ---- quem sai da equipe, sai da escuta ----------------------------------
   update public.rh_colaboradores_espelho set supervisor_origem_id = pg_temp.id('c_beto') where origem_id = pg_temp.id('c_ana');
   perform pg_temp.entrar('gil');
   perform pg_temp.cobrar('gestora perde a equipe quando o DP muda',
-    (select count(*) from public.call_recordings r where r.id in (select id from pg_temp.t_ids) or r.file_path like 'bitrix/gravtest/%'), 0::bigint);
+    (select count(*) from public.call_recordings r where r.id in (select id from pg_temp.t_ids) or r.file_path like 'bitrix/1999/01/90000%'), 0::bigint);
   perform set_config('role', 'none', true);
 
   -- ---- visitante ------------------------------------------------------------
@@ -335,6 +419,11 @@ begin
     (has_table_privilege('anon', 'public.gravacoes_lista', 'select')),
     (has_function_privilege('anon', 'public.gravacao_registrar_escuta(uuid,text)', 'execute')),
     (has_function_privilege('anon', 'public.gravacao_atendentes_visiveis()', 'execute')),
+    (has_table_privilege('authenticated', 'public.gravacao_transcricoes', 'select')),
+    (has_function_privilege('authenticated', 'public.gravacao_arquivo(uuid)', 'execute')),
+    (has_function_privilege('authenticated', 'public.transcricao_reservar(uuid,uuid)', 'execute')),
+    (has_function_privilege('authenticated', 'public.transcricao_concluir(uuid,uuid,jsonb)', 'execute')),
+    (has_function_privilege('anon', 'public.gravacoes_lista_linhas()', 'execute')),
     (has_function_privilege('authenticated', 'public.gravacao_colaboradores_visiveis()', 'execute')),
     (has_function_privilege('authenticated', 'public.dp_ler_superiores()', 'execute'))) x(pode) where pode;
   perform pg_temp.cobrar('privilegios sobrando', v_n, 0::bigint);

@@ -13,7 +13,12 @@ type Cenario = {
   decisao?: Record<string, unknown>;
   guardados?: unknown[];
   ligacao?: string | null;
+  vaga?: Record<string, unknown>;
+  caminho?: string | null;
+  servico?: () => Response;
+  gravou?: boolean;
 };
+const RESERVA = "33333333-3333-4333-8333-333333333333";
 
 async function transcrever(c: Cenario = {}) {
   const ambiente: Record<string, string | undefined> = {
@@ -27,6 +32,7 @@ async function transcrever(c: Cenario = {}) {
   aplicar(ambiente);
   const chamadas: string[] = [];
   let gravado: unknown = null;
+  let liberada: unknown = null;
   let pedido: unknown = null;
   let modelo: unknown = null;
   const original = globalThis.fetch;
@@ -37,6 +43,7 @@ async function transcrever(c: Cenario = {}) {
     chamadas.push(`${req.method} ${u.host === "banco.invalid" ? decodeURIComponent(u.pathname) : u.host}`);
     if (u.host === "api.elevenlabs.io") {
       modelo = (await req.formData()).get("model_id");
+      if (c.servico) return c.servico();
       return json({ text: "Bom dia. Oi.", words: [
         { text: "Bom", type: "word", start: 0, end: 0.4, speaker_id: "speaker_0" },
         { text: " ", type: "spacing", start: 0.4, end: 0.5, speaker_id: "speaker_0" },
@@ -48,16 +55,15 @@ async function transcrever(c: Cenario = {}) {
       pedido = await req.json();
       return json(c.decisao ?? { permitido: true, escuta_id: ID });
     }
-    if (u.pathname.endsWith("/call_transcriptions")) {
-      if (req.method === "GET") return json(c.guardados ?? []);
-      gravado = await req.json();
-      return new Response(null, { status: 201 });
-    }
+    if (u.pathname.endsWith("/rpc/transcricao_concluir")) { gravado = await req.json(); return json(c.gravou ?? true); }
+    if (u.pathname.endsWith("/rpc/transcricao_falhar")) { liberada = await req.json(); return new Response(null, { status: 204 }); }
     await req.body?.cancel();
-    if (u.pathname === "/auth/v1/user") return json({ id: ID, aud: "authenticated" });
-    if (u.pathname.endsWith("/call_recordings")) {
-      return json({ file_path: "recordings/do-banco.webm", call_session_id: "ligacao" in c ? c.ligacao : LIGACAO });
+    if (u.pathname.endsWith("/rpc/transcricao_reservar")) return json(c.vaga ?? { situacao: "reservada", reserva: RESERVA });
+    if (u.pathname.endsWith("/rpc/gravacao_arquivo")) {
+      return json({ caminho: "caminho" in c ? c.caminho : `recordings/${LIGACAO}/a.webm`, call_session_id: "ligacao" in c ? c.ligacao : LIGACAO });
     }
+    if (u.pathname.endsWith("/call_transcriptions")) return json(c.guardados ?? []);
+    if (u.pathname === "/auth/v1/user") return json({ id: ID, aud: "authenticated" });
     if (u.pathname.startsWith("/storage/")) return new Response("audio");
     return json([]);
   }) as typeof fetch;
@@ -67,7 +73,7 @@ async function transcrever(c: Cenario = {}) {
       headers: { "Content-Type": "application/json", Authorization: "Bearer t" },
       body: JSON.stringify({ recordingId: ID, filePath: "recordings/do-cliente.webm" }),
     }));
-    return { status: res.status, corpo: await res.json(), chamadas, gravado, pedido, modelo };
+    return { status: res.status, corpo: await res.json(), chamadas, gravado, liberada, pedido, modelo };
   } finally {
     globalThis.fetch = original;
     aplicar(antes);
@@ -84,19 +90,21 @@ Deno.test("com permissao: registra o pedido, usa o arquivo do banco e guarda o t
   assertEquals([r.status, r.corpo.success, r.corpo.text], [200, true, "Bom dia.\nOi."]);
   assertEquals(r.pedido, { p_gravacao: ID, p_finalidade: "transcrever" });
   assertEquals(r.modelo, "scribe_v3");
-  assertEquals(r.gravado, TRECHOS.map((t) => ({ ...t, call_session_id: LIGACAO, gravacao_id: ID })));
+  assertEquals(r.gravado, { p_gravacao: ID, p_reserva: RESERVA, p_trechos: TRECHOS });
+  assertEquals(r.liberada, null);
   assertEquals(r.chamadas.filter((c) => c.includes("/storage/")), [
-    "GET /storage/v1/object/call-recordings/recordings/do-banco.webm",
+    `GET /storage/v1/object/call-recordings/recordings/${LIGACAO}/a.webm`,
   ]);
   const ordem = (t: string) => r.chamadas.findIndex((c) => c.includes(t));
   assertEquals(ordem("gravacao_registrar_escuta") < ordem("/storage/"), true);
+  assertEquals(ordem("transcricao_reservar") < ordem("/storage/"), true);
   assertEquals(ordem("/storage/") < ordem("elevenlabs"), true);
 });
 
 Deno.test("gravacao sem ligacao tambem fica guardada", async () => {
   const r = await transcrever({ ligacao: null });
   assertEquals(r.status, 200);
-  assertEquals(r.gravado, TRECHOS.map((t) => ({ ...t, call_session_id: null, gravacao_id: ID })));
+  assertEquals(r.gravado, { p_gravacao: ID, p_reserva: RESERVA, p_trechos: TRECHOS });
 });
 
 Deno.test("sem permissao: 403, e o audio nao e baixado nem enviado", async () => {
@@ -111,7 +119,7 @@ Deno.test("gravacao inexistente: 404", async () => {
 });
 
 Deno.test("ja transcrita: devolve o texto guardado sem enviar nem pagar de novo", async () => {
-  const r = await transcrever({ guardados: TRECHOS });
+  const r = await transcrever({ vaga: { situacao: "pronta" }, guardados: TRECHOS });
   assertEquals([r.status, r.corpo.reaproveitada, r.corpo.text], [200, true, "Bom dia.\nOi."]);
   assertEquals(r.chamadas.some((c) => c.includes("elevenlabs") || c.includes("/storage/")), false);
   assertEquals(r.gravado, null);
@@ -131,4 +139,39 @@ Deno.test("montarTrechos: sem words guarda o texto inteiro; resposta vazia nao i
   assertEquals(montarTrechos({ words: [{ text: "a", start: 1, end: 2 }, { text: " " }, { text: "b", start: 3, end: 4 }] }), [
     { speaker: "Speaker", text: "a b", start_time: 1, end_time: 4 },
   ]);
+});
+
+Deno.test("pedido simultaneo: 409, sem ler nem enviar o audio e sem mexer na vaga de quem chegou antes", async () => {
+  const r = await transcrever({ vaga: { situacao: "enviando" } });
+  assertEquals([r.status, r.corpo.code], [409, "TRANSCRICAO_EM_ANDAMENTO"]);
+  assertEquals(r.chamadas.some((c) => c.includes("elevenlabs") || c.includes("/storage/")), false);
+  assertEquals([r.gravado, r.liberada], [null, null]);
+});
+
+Deno.test("resposta vazia do servico e falha: nada guardado e a vaga volta", async () => {
+  for (const corpo of [{ text: "", words: [] }, { text: "  " }, {}]) {
+    const r = await transcrever({ servico: () => Response.json(corpo) });
+    assertEquals([r.status, r.corpo.code, r.corpo.success], [502, "TRANSCRICAO_VAZIA", undefined]);
+    assertEquals(r.gravado, null);
+    assertEquals(r.liberada, { p_gravacao: ID, p_reserva: RESERVA });
+  }
+});
+
+Deno.test("servico recusa: 503 e a vaga volta para nova tentativa", async () => {
+  const r = await transcrever({ servico: () => new Response("x", { status: 401 }) });
+  assertEquals([r.status, r.corpo.code], [503, "UPSTREAM_UNAVAILABLE"]);
+  assertEquals(r.liberada, { p_gravacao: ID, p_reserva: RESERVA });
+});
+
+Deno.test("reserva perdida para outra chamada: nao diz que transcreveu", async () => {
+  const r = await transcrever({ gravou: false });
+  assertEquals([r.status, r.corpo.code], [409, "TRANSCRICAO_EM_ANDAMENTO"]);
+});
+
+Deno.test("caminho que sobe de pasta ou arquivo ausente: 404, sem reservar nem ler", async () => {
+  for (const caminho of [null, `recordings/${LIGACAO}/../../bitrix/2025/08/1.mp3`]) {
+    const r = await transcrever({ caminho });
+    assertEquals([r.status, r.corpo.code], [404, "SEM_AUDIO"]);
+    assertEquals(r.chamadas.some((c) => c.includes("reservar") || c.includes("/storage/")), false);
+  }
 });

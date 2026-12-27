@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
- import { Phone, MessageSquare, Brain, Download, Loader2, TrendingUp, TrendingDown, Minus, BarChart3, Sparkles, Lightbulb, Activity, PlayCircle, FileText, Search } from 'lucide-react';
+ import { Phone, MessageSquare, Brain, Loader2, TrendingUp, TrendingDown, Minus, BarChart3, Sparkles, Lightbulb, Activity, PlayCircle, FileText, Search } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
- import { Button } from '@/components/ui/button';
  import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
@@ -34,7 +33,6 @@ interface Props {
   sessionTranscripts: Transcription[];
   sessionAnalyses: Analysis[];
   sessionSummary: CallSummary | null;
-  onExportTranscript: () => void;
 }
 
 interface CoachingTs { id: string; timestamp_seconds: number; message: string; severity: string; }
@@ -54,7 +52,7 @@ const getSentimentBadge = (sentiment: string | null | undefined) => {
   );
 };
 
-export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, sessionTranscripts, sessionAnalyses, sessionSummary, onExportTranscript }: Props) {
+export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, sessionTranscripts, sessionAnalyses, sessionSummary }: Props) {
   const sessionId = selectedSession?.id;
   const { data: talkData, analyze, loading: talkLoading } = useTalkRatio();
   const { moments } = useKeyMoments(sessionId);
@@ -163,9 +161,6 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
                 <TabsTrigger value="coaching" className="gap-2"><Lightbulb className="h-4 w-4" /> Coaching</TabsTrigger>
                 <TabsTrigger value="sentiment" className="gap-2"><Activity className="h-4 w-4" /> Sentimento</TabsTrigger>
               </TabsList>
-              {sessionTranscripts.length > 0 && (
-                <Button variant="outline" size="sm" className="gap-2" onClick={onExportTranscript}><Download className="h-4 w-4" /> Exportar</Button>
-              )}
             </div>
 
             {sessionSummary && (
