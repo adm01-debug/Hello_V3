@@ -1118,6 +1118,16 @@
         }
       ],
       "observacao": "Entrada da carga unica das ligacoes antigas (scripts/carga-ligacoes-bitrix). Nao carrega dado. Substitui a 20261226174000, nunca aplicada."
+    },
+    {
+      "arquivo": "20261227012000_vinculo_login_ramal_pessoa.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "vincular_login_ramal_pessoa"
+        }
+      ],
+      "observacao": "Liga login, ramal e colaborador do DP numa transacao. Depende da 20261227010000."
     }
   ],
   "medicao20261209": {
