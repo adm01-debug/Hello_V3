@@ -839,6 +839,7 @@ fi
 
 total=0
 ok=0
+registradas=""
 falhas=()
 
 # A extensao pg_net da imagem cria o proprio schema `net`: `create extension`
@@ -876,6 +877,8 @@ while IFS= read -r f; do
   fi
   if saida=$("${PSQL[@]}" "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -f "$_arquivo" 2>&1); then
     ok=$((ok+1))
+    _nome=$(basename "$f")
+    registradas+="${registradas:+,}('${_nome%%_*}','${_nome}')"
   else
     # Sem filtro `error|erro`: "ERROR:  column X does not exist" traz o nome da
     # coluna so no DETAIL ("Failing row contains ..."), e filtrar por error/erro
@@ -889,6 +892,17 @@ while IFS= read -r f; do
     if [[ "$PARAR_EM" == "1" ]]; then break; fi
   fi
 done < <(ls -1 "$DIR_MIGRATIONS"/*.sql | sort)
+
+# Livro de migrations, como o migrations.yml faz na producao. Sem ele, teste que so vale depois de certa
+# migration se pulava aqui e so rodava de verdade contra a producao.
+if [[ -n "$registradas" ]] && ! saida=$("${PSQL[@]}" "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -c "
+      do \$livro\$ begin
+        if to_regclass('public.schema_migrations') is not null then
+          insert into public.schema_migrations (version, name) values $registradas on conflict do nothing;
+        end if;
+      end \$livro\$;" 2>&1); then
+  echo "AVISO livro de migrations: $(echo "$saida" | grep -iE 'erro|error' | head -1)" >&2
+fi
 
 # Segunda passada da fixture: user_profiles/accounts/user_roles so existem depois
 # de boa parte da fila (ver comentario em fixture_dados_1). Sem isto os testes de
