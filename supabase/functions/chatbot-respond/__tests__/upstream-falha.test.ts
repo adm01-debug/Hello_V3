@@ -84,7 +84,7 @@ Deno.test("chatbot-respond: caminho feliz responde ao visitante e grava a mensag
 Deno.test("chatbot-respond: IA sem prazo devolve 503 sem gravar nada", async () => {
   const { resp, body, registro } = await chamaComIa({ tipo: "timeout" });
   assertEquals(resp.status, 503);
-  assertEquals(body.error, "Serviço de IA indisponível");
+  assertEquals(body.error, "A inteligência artificial não respondeu agora. Tente de novo em alguns minutos.");
   assertEquals(escritasDeNegocio(registro).length, 0, "nao pode gravar pela metade");
   assertEquals(chamadasDe(registro, "api.deepseek.com").length, 1);
 });
@@ -96,7 +96,7 @@ Deno.test("chatbot-respond: 429 do provedor devolve 503 sem gravar nada", async 
     headers: { "Retry-After": "30" },
   });
   assertEquals(resp.status, 503);
-  assertEquals(body.error, "Serviço de IA indisponível");
+  assertEquals(body.error, "A inteligência artificial não respondeu agora. Tente de novo em alguns minutos.");
   assertEquals(escritasDeNegocio(registro).length, 0);
 });
 
