@@ -147,6 +147,8 @@ create trigger z_gestor_desligado_perde_papel
   execute function public.gestor_desligado_perde_papel();
 
 -- Unica regra que olhava o papel de gestor sem conferir se ele esta ativo.
+-- O privilegio ja existe em producao, como acima.
+grant select on public.call_control_audit_logs to authenticated;
 drop policy if exists "Admins can view call control audit" on public.call_control_audit_logs;
 create policy "Admins can view call control audit" on public.call_control_audit_logs
   for select to authenticated using ((select public.is_admin_or_supervisor()));
