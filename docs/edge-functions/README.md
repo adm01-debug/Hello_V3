@@ -11,8 +11,8 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 ## Resumo
 
 - **101** edge functions
-- **21** públicas (sem leitura de JWT no código)
-- **78** exigem usuário autenticado
+- **22** públicas (sem leitura de JWT no código)
+- **77** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
 - **1** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
@@ -47,7 +47,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `check-goals` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 300 |
 | `check-hold-alerts` | — | header-only | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 114 |
 | `check-queue-metrics` | — | autenticado | sim | — | — | src 1 / mig 1 / edge 0 / e2e 0 | — | 260 |
-| `cleanup-lock-conflicts` | — | header-only | sim | — | — | src 0 / mig 1 / edge 0 / e2e 0 | — | 100 |
+| `cleanup-lock-conflicts` | Desativada de proposito: conflito de edicao e registro e nao se apaga (regra do dono, 12/2026). | publico | — | — | — | src 0 / mig 1 / edge 0 / e2e 0 | — | 16 |
 | `cleanup-recordings` | Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026). | publico | — | — | — | src 0 / mig 1 / edge 0 / e2e 0 | — | 22 |
 | `compute-account-health` | Compute account health score 0-100 from deterministic signals | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 176 |
 | `compute-adherence` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 1 / e2e 0 | — | 101 |

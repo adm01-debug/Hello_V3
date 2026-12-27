@@ -68,12 +68,14 @@ begin
     end;
     raise exception 'FALHA 3: retencao_apagar_lote aceitou %', v_tabela;
   end loop;
-  begin
-    perform public.cleanup_old_data();
-    raise exception 'FALHA 3: cleanup_old_data rodou' using errcode = 'P0001';
-  exception when feature_not_supported then
-    null;
-  end;
+  foreach v_tabela in array array['cleanup_old_data()', 'purge_webhook_inbox(30)'] loop
+    begin
+      execute 'select public.' || v_tabela;
+      raise exception 'FALHA 3: % rodou', v_tabela using errcode = 'P0001';
+    exception when feature_not_supported then
+      null;
+    end;
+  end loop;
   raise notice 'OK 3: as rotinas recusam tabela de registro';
 
   if to_regclass('cron.job') is not null then
@@ -88,7 +90,12 @@ begin
     if v_sobra is not null then
       raise exception 'FALHA 4: agendamento apaga registro: %', v_sobra;
     end if;
-    raise notice 'OK 4: nenhum agendamento ligado apaga registro';
+    if exists (select 1 from cron.job where jobname = 'retencao_logs_diaria')
+       and not exists (select 1 from cron.job where jobname = 'retencao_logs_diaria' and active
+                          and command ~ 'purgar_logs_por_classe\(' and command ~ 'purgar_cron_job_run_details\(7\)') then
+      raise exception 'FALHA 4: historico do agendador fora dos 7 dias';
+    end if;
+    raise notice 'OK 4: nenhum agendamento ligado apaga registro; historico do agendador em 7 dias';
   end if;
 
   if has_function_privilege('authenticated', 'public.purgar_logs_por_classe(integer)', 'execute')
@@ -97,6 +104,24 @@ begin
     raise exception 'FALHA 5: rotina de limpeza exposta a cliente';
   end if;
   raise notice 'OK 5: so o servidor executa as rotinas';
+
+  -- Login certo solta a conta e guarda que ela existiu.
+  for i in 1..5 loop
+    perform public.record_failed_login('registro-bloqueio@teste.local');
+  end loop;
+  if (public.check_login_lockout('registro-bloqueio@teste.local')->>'locked')::boolean is not true then
+    raise exception 'FALHA 6: cinco falhas nao bloquearam';
+  end if;
+  perform public.record_successful_login('Registro-Bloqueio@teste.local');
+  if public.check_login_lockout('registro-bloqueio@teste.local') is distinct from '{"locked": false, "attempts": 0}'::jsonb
+     or not exists (select 1 from public.account_lockouts where email = 'registro-bloqueio@teste.local'
+                       and failed_attempts = 0 and locked_until is null and last_failed_at is not null) then
+    raise exception 'FALHA 6: login certo nao zerou, ou apagou o registro do bloqueio';
+  end if;
+  if (public.record_failed_login('registro-bloqueio@teste.local')->>'attempts')::int <> 1 then
+    raise exception 'FALHA 6: a contagem nao recomecou do 1';
+  end if;
+  raise notice 'OK 6: login certo zera a contagem sem apagar o registro';
 end
 $teste$;
 
