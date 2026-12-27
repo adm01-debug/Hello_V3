@@ -1824,14 +1824,17 @@
    "nome": "login-attempt",
    "entrada": "supabase/functions/login-attempt/index.ts",
    "arquivos": 2,
-   "linhas": 105,
+   "linhas": 154,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "login_attempts"
+   ],
    "rpcs": [],
    "env": [
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1851,7 +1854,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "notify-blocked-ip",
@@ -3754,7 +3757,7 @@
    "nome": "whatsapp-inbound",
    "entrada": "supabase/functions/whatsapp-inbound/index.ts",
    "arquivos": 6,
-   "linhas": 621,
+   "linhas": 601,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3770,8 +3773,7 @@
    "rpcs": [],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL",
-    "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+    "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],

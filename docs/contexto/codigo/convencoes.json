@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (581)",
+   "co-localizado (__tests__) (582)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)",
-   "fix(ci): testes de navegador usam banco fictício, e a foto da tela só sai na falha (#962)",
-   "fix(ci): publicação de funções parte da última que deu certo (#963)",
-   "fix(banco): pausa a limpeza diária enquanto a trava do registro não entra (#967)",
-   "fix(avaliacoes): servidor consegue gravar avaliação em rascunho (#960)"
+   "feat(login): a função de login confere a senha e registra o resultado (#971)",
+   "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)",
+   "fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)",
+   "ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)",
+   "fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)"
   ]
  },
  "pr_template": null,

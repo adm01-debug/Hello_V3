@@ -8,10 +8,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 388,
+ "migrations": 389,
  "seeds": [],
  "avisos": [
-  "50 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "51 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -200,6 +200,7 @@
   "record_trunk_usage",
   "registrar_indices_sem_uso",
   "registrar_mudanca_status_agente",
+  "registro_recusa_apagar",
   "reorder_dialer_favorites",
   "reset_public_index_stats",
   "retencao_apagar_lote",
@@ -870,6 +871,20 @@
    "evento": "update",
    "tabela": "playbooks",
    "funcao": "enforce_optimistic_lock"
+  },
+  {
+   "nome": "registro_nao_apaga",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "public",
+   "funcao": "registro_recusa_apagar"
+  },
+  {
+   "nome": "registro_nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "public",
+   "funcao": "registro_recusa_apagar"
   },
   {
    "nome": "update_queue_metrics_settings_updated_at",
@@ -14401,7 +14416,9 @@
    "fks": [],
    "criada_em": "20251231132751_524f6c03-6c9f-4b16-aae7-d38bb6903fda.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "login-attempt"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -16952,12 +16969,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can delete rate_limit_logs",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins can update rate_limit_logs",
      "comando": "update",
      "para": "authenticated",
@@ -18820,12 +18831,6 @@
    },
    "rls": true,
    "policies": [
-    {
-     "nome": "Admins can delete security_alerts",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
     {
      "nome": "Admins can update security_alerts",
      "comando": "update",

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3063acb649` · branch `main` · 2026-12-27 21:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `21bd382771` · branch `main` · 2026-12-27 21:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -160,7 +160,7 @@
 | `queue_metrics_settings` | enabled | public: is_admin_or_supervisor()<br>public: auth.uid() IS NOT NULL | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `queue_skill_requirements` | enabled | authenticated: auth.uid() IS NOT NULL<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `rate_limit_alerts` | enabled | public: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | public: public.has_role(auth.uid(), 'admin') | — |
-| `rate_limit_logs` | enabled | public: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: public.is_admin() | authenticated: public.is_admin() |
+| `rate_limit_logs` | enabled | public: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: public.is_admin() | — |
 | `rate_limit_settings` | enabled | public: public.has_role(auth.uid(), 'admin')<br>public: has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') | public: public.has_role(auth.uid(), 'admin') |
 | `redaction_log` | enabled | public: is_admin_user(auth.uid()) | — | — | — |
 | `regras_tarefa` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
@@ -179,7 +179,7 @@
 | `scorecard_criteria` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `scorecard_responses` | enabled | public: EXISTS (SELECT 1 FROM public.call_scorecards cs WHERE cs.id = scorecard_id AND (cs.agent_name = get_user_agent_name() OR is_admin_or<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
 | `scorecard_templates` | enabled | public: auth.uid() IS NOT NULL<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
-| `security_alerts` | enabled | public: get_user_role() = 'admin' | authenticated: get_user_role() = 'admin' | public: get_user_role() = 'admin' | public: get_user_role() = 'admin' |
+| `security_alerts` | enabled | public: get_user_role() = 'admin' | authenticated: get_user_role() = 'admin' | public: get_user_role() = 'admin' | — |
 | `shift_swap_suggestions` | enabled | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `shift_templates` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: auth.uid() IS NOT NULL | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() |
 | `skills` | enabled | authenticated: is_admin_or_supervisor()<br>authenticated: auth.uid() IS NOT NULL | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() | authenticated: is_admin_or_supervisor() |
@@ -244,7 +244,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 269 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 274 arquivo(s)
 
 - `docs/banco/aplicadas-sem-arquivo/20261127140000_create_geo_tables_retroativo.sql`
 - `docs/banco/aplicadas-sem-arquivo/20261205090000_hold_events_orfaos.sql`
@@ -345,6 +345,7 @@
 - `supabase/functions/ldap-sync/__tests__/contrato.test.ts`
 - `supabase/functions/ldap-sync/handler.ts`
 - `supabase/functions/login-attempt/__tests__/contrato.test.ts`
+- `supabase/functions/login-attempt/__tests__/login.test.ts`
 - `supabase/functions/login-attempt/index.ts`
 - `supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts`
 - `supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts`
@@ -395,8 +396,7 @@
 - `supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts`
 - `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts`
 - `supabase/functions/voip-failover-notifier/handler.ts`
-- `supabase/functions/voip-load-test/index.ts`
-- … +119 (lista completa em `context.json`)
+- … +124 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -707,7 +707,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public | all | `get_agent_financial_leaderboard`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar`, `tarefas_modelo_aviso_aprovar`, `tarefas_modelo_aviso_ligar` |
 | revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete`, `ldap_bind_password_upsert`, `ldap_bind_password_read`, `hold_events_orfaos`, `hold_events_marcar_orfaos`, `check_idle_indexes`, `get_index_usage`, `gravacao_papel`, `gravacao_ve_todas`, `gravacao_atendentes_visiveis`, `gravacao_caminho_valido` … +26 |
 | revoke | public, anon | execute | `increment_weekly_stats`, `is_own_call_session` |
-| revoke | public, anon, authenticated | all | `cadence_tick`, `voip_trunk_senha_pendente_total`, `exec_sql`, `registrar_mudanca_status_agente`, `recalc_hold_time_from_events`, `webhook_inbox_touch`, `reorder_dialer_favorites`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `eventos_republicar_sem_destino` … +91 |
+| revoke | public, anon, authenticated | all | `cadence_tick`, `voip_trunk_senha_pendente_total`, `exec_sql`, `registrar_mudanca_status_agente`, `recalc_hold_time_from_events`, `webhook_inbox_touch`, `reorder_dialer_favorites`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `eventos_republicar_sem_destino` … +92 |
 | revoke | public, anon, authenticated | execute | `dnc_track_removal`, `retencao_apagar_lote`, `retencao_limpar_cron_detalhes` |
 | revoke | public, anon, authenticated, service_role | all | `gravacao_escutas`, `ia_uso_diario` |
 

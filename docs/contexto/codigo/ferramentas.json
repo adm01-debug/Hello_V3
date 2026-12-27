@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1652)",
-   "SQL (496)",
+   "TypeScript (1653)",
+   "SQL (500)",
    "Markdown (153)",
    "JavaScript (49)",
    "JSON (16)",
@@ -575,8 +575,7 @@
    "WAVOIP_TOKEN",
    "WAVOIP_WEBHOOK_SECRET",
    "WEBAUTHN_ALLOWED_ORIGINS",
-   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE",
-   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
   ],
   "usadas_no_front": [
    "DEV",
@@ -615,8 +614,7 @@
    "TURN_URL",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
-   "WEBAUTHN_ALLOWED_ORIGINS",
-   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+   "WEBAUTHN_ALLOWED_ORIGINS"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",
@@ -713,6 +711,10 @@
     "arquivos": 4
    },
    {
+    "host": "banco.invalid",
+    "arquivos": 4
+   },
+   {
     "host": "exemplo.invalid",
     "arquivos": 4
    },
@@ -730,10 +732,6 @@
    },
    {
     "host": "api.resend.com",
-    "arquivos": 3
-   },
-   {
-    "host": "banco.invalid",
     "arquivos": 3
    },
    {
@@ -881,8 +879,7 @@
    "TURN_SHARED_SECRET",
    "WAVOIP_TOKEN",
    "WAVOIP_WEBHOOK_SECRET",
-   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE",
-   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+   "WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE"
   ],
   "webhooks_recebidos": [
    "approve-password-reset",

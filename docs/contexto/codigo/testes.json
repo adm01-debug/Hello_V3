@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 712,
+ "total": 715,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 2,
-  "unit": 599
+  "unit": 600
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 581
+   "arquivos": 582
   },
   {
    "padrao": "tests/",
@@ -4991,6 +4991,15 @@
    "casos": 16
   },
   {
+   "arquivo": "supabase/functions/login-attempt/__tests__/login.test.ts",
+   "tipo": "unit",
+   "linhas": 155,
+   "testa": [
+    "supabase/functions/login-attempt/index.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts",
    "tipo": "unit",
    "linhas": 205,
@@ -5713,10 +5722,11 @@
   {
    "arquivo": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 385,
+   "linhas": 389,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/_shared/webhook-signature.ts",
     "supabase/functions/whatsapp-inbound/index.ts"
    ],
    "casos": 22
@@ -5724,10 +5734,11 @@
   {
    "arquivo": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
    "tipo": "unit",
-   "linhas": 324,
+   "linhas": 328,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/_shared/webhook-signature.ts",
     "supabase/functions/whatsapp-inbound/index.ts"
    ],
    "casos": 9
@@ -5964,6 +5975,8 @@
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
   "supabase/tests/recurring_holidays_rls_test.sql",
   "supabase/tests/redaction_log_rls_test.sql",
+  "supabase/tests/registro_protegido_rls_test.sql",
+  "supabase/tests/registro_travado_rls_test.sql",
   "supabase/tests/registros_nao_se_apagam_rls_test.sql",
   "supabase/tests/retencao_logs_rls_test.sql",
   "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
@@ -6405,7 +6418,7 @@
   "supabase/functions/_shared/resilience.ts": 2,
   "supabase/functions/_shared/testing/backend-falso.ts": 70,
   "supabase/functions/_shared/validator.ts": 3,
-  "supabase/functions/_shared/webhook-signature.ts": 1,
+  "supabase/functions/_shared/webhook-signature.ts": 3,
   "supabase/functions/analyze-call/handler.ts": 2,
   "supabase/functions/analyze-call/schema.ts": 4,
   "supabase/functions/analyze-contact-profile/handler.ts": 1,
@@ -6460,7 +6473,7 @@
   "supabase/functions/health-check/slo-alerta.ts": 2,
   "supabase/functions/health-check/slo-budget.ts": 1,
   "supabase/functions/ldap-sync/handler.ts": 1,
-  "supabase/functions/login-attempt/index.ts": 1,
+  "supabase/functions/login-attempt/index.ts": 2,
   "supabase/functions/login-attempt/schema.ts": 1,
   "supabase/functions/notify-blocked-ip/index.ts": 3,
   "supabase/functions/notify-blocked-ip/schema.ts": 1,

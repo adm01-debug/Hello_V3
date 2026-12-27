@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3063acb649` · branch `main` · 2026-12-27 21:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `21bd382771` · branch `main` · 2026-12-27 21:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -131,7 +131,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `scheduled_callbacks` | Supervisors can insert scheduled_callbacks | INSERT | public | permissive |  | `is_admin_or_supervisor()` |
 | `security_alerts` | Admins can view security_alerts | SELECT | public | permissive | `get_user_role() = 'admin'` |  |
 | `security_alerts` | Admins can update security_alerts | UPDATE | public | permissive | `get_user_role() = 'admin'` |  |
-| `security_alerts` | Admins can delete security_alerts | DELETE | public | permissive | `get_user_role() = 'admin'` |  |
 | `ip_whitelist` | Admins can manage ip_whitelist | ALL | public | permissive | `get_user_role() = 'admin'` |  |
 | `user_ip_restrictions` | Admins can manage user_ip_restrictions | ALL | public | permissive | `get_user_role() = 'admin'` |  |
 | `user_ip_restrictions` | Users can view own ip_restriction | SELECT | public | permissive | `auth.uid() = user_id` |  |
@@ -311,7 +310,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `renewals` | CSM can update their renewals | UPDATE | authenticated | permissive | `owner_agent_name = get_user_agent_name()` | `owner_agent_name = get_user_agent_name()` |
 | `customer_journey_stages` | Admin/supervisor manage journey stages | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `account_journey_history` | Admin/supervisor view all journey history | SELECT | authenticated | permissive | `is_admin_or_supervisor()` |  |
-| … +286 linhas — lista completa em `context.json` | | | | | | |
+| `account_journey_history` | CSM views history for their accounts | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = account_journey_history.account_id AND a.csm_agent_name = get_user_agent_name() )` |  |
+| … +284 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -848,6 +848,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ligacao_mudar_arquivo` | Ligacao em andamento nao se arquiva | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `transcricao_concluir` | transcricao sem texto | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `gravacao_registrar_escuta` | sessao ausente | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `registro_recusa_apagar` | %.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026) | `supabase/migrations/20261227090000_registro_travado.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -1714,11 +1715,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { callSessionId: z.string({ required_error: "O campo 'callSessionId' e obrigatorio", invalid_type_error: "O campo 'callSessionId' deve ser texto", }) .min(1, "O campo 'callSessionId' e obrigatorio") .max(64, "O campo 'callSessionId' deve ter no maximo 64 caracteres"), transcript: z.string({ required_error: "O campo 'transcript' e obrigatorio", invalid_type_error: "O campo 'transcript' deve ser texto", }) .min(20, "O campo 'transcript' deve ter ao menos 20 caracteres") .max(50000, "O campo 'transcript' deve ter no maximo 50000 caracteres"), // `optional()` do validador legado aceitava `null` e o convertia em // `undefined` (`validate-schema.ts:48-53`). `.optional()` puro do Zod recusaria // `null` — apertaria o criterio —, por isso `.nullish()` + transform. contactId: z.string({ invalid_typ …
   ```
-- **LoginAttemptBodySchema** (`supabase/functions/login-attempt/schema.ts`, z.object):
+- **LoginAttemptBodySchema** (`supabase/functions/login-attempt/schema.ts`, z.object, encadeia refine):
   ```ts
-  { email: z.string({ required_error: "O campo 'email' e obrigatorio" }) .trim() .min(1, "O campo 'email' e obrigatorio") .max(255, "O campo 'email' deve ter no maximo 255 caracteres") .toLowerCase() .refine((valor) => valor.includes("@"), "O campo 'email' deve conter '@'"), action: z.enum(["check", "fail", "success"], { required_error: "O campo 'action' e obrigatorio", invalid_type_error: "O campo 'action' deve ser 'check', 'fail' ou 'success'", }), }
+  { email: z.string({ required_error: "O campo 'email' e obrigatorio" }) .trim() .min(1, "O campo 'email' e obrigatorio") .max(255, "O campo 'email' deve ter no maximo 255 caracteres") .toLowerCase() .refine((valor) => valor.includes("@"), "O campo 'email' deve conter '@'"), action: z.enum(["login", "check", "fail", "success"], { required_error: "O campo 'action' e obrigatorio", invalid_type_error: "O campo 'action' deve ser 'login' ou 'check'", }), // So a acao `login` usa. Vai direto ao Auth: nunca para log, banco ou resposta. password: z.string().min(1, "O campo 'password' e obrigatorio").max(256, "O campo 'password' deve ter no maximo 256 caracteres").optional(), }
   ```
-  - Regras cruzadas (refine): “O campo ”
+  - Regras cruzadas (refine): “O campo ” · “O campo ”
 - **NotifyBlockedIpBodySchema** (`supabase/functions/notify-blocked-ip/schema.ts`, z.object):
   ```ts
   { // `uuid()` do legado (`validate-schema.ts:18-20`) e um `string({ pattern })` com // hex puro em cada bloco. O `.uuid()` do Zod exige versao 1-5 e variante 8/9/a/b, // ou seja, recusaria id que hoje passa; por isso o regex e o mesmo do legado. user_id: z.string({ invalid_type_error: "O campo 'user_id' deve ser texto" }) .regex( /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "O campo 'user_id' deve ser um uuid", ) // `optional()` do legado aceitava `null` e o convertia em `undefined` // (`validate-schema.ts:48-53`). `.optional()` puro do Zod recusaria `null` — // apertaria o criterio —, por isso `.nullish()` + transform. .nullish() .transform((valor) => valor ?? undefined), ip: z.string({ required_error: "O campo 'ip' e obrigatorio", invalid_type_error: "O campo 'ip' d …
@@ -2483,6 +2484,8 @@ _nenhum item encontrado_
 | `MAX_ENTRIES` | `5000` | `supabase/functions/ldap-sync/handler.ts` |
 | `LDAP_TIMEOUT_MS` | `15000` | `supabase/functions/ldap-sync/handler.ts` |
 | `NOME_SEGREDO_LDAP` | `"ldap_bind_password"` | `supabase/functions/ldap-sync/handler.ts` |
+| `ERROS_POR_ENDERECO` | `30` | `supabase/functions/login-attempt/index.ts` |
+| `JANELA_MINUTOS` | `15` | `supabase/functions/login-attempt/index.ts` |
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-blocked-ip/index.ts` |
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-new-device/index.ts` |
 | `MAX_FAX_BYTES` | `20` | `supabase/functions/ocr-virtual-fax/handler.ts` |
@@ -2498,6 +2501,7 @@ _nenhum item encontrado_
 | `EFFECTIVENESS_WINDOW_MS` | `2` | `supabase/functions/voip-recommendation-insights/index.ts` |
 | `BASELINE_DAYS` | `7` | `supabase/functions/voip-recommendation-simulate/index.ts` |
 | `MOTIVO_SEM_UDP` | `"runtime sem UDP (Deno.listenDatagram indisponivel)"` | `supabase/functions/voip-trunks-healthcheck/index.ts` |
+| `SEGREDO` | `'segredo'` | `supabase/functions/whatsapp-inbound/hmac_test.ts` |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2679,6 +2683,7 @@ _nenhum item encontrado_
 | `or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')` | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `delete from public.performance_metrics where created_at < now() - interval '30 days';` | `supabase/migrations/20261227020000_registros_nao_se_apagam.sql` |
 | `delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;` | `supabase/migrations/20261227020000_registros_nao_se_apagam.sql` |
+| `delete from public.performance_metrics where created_at < now() - interval '30 days';` | `supabase/migrations/20261227090000_registro_travado.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -2691,6 +2696,8 @@ _nenhum item encontrado_
 | `return p_inicio + (p_horas * interval '1 hour');` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_resta := p_horas * interval '1 hour';` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `delete from public.performance_metrics where created_at < now() - interval '30 days';` | `supabase/voltas/20261227_registro_travado.sql` |
+| `delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;` | `supabase/voltas/20261227_registro_travado.sql` |
 | `DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';` | `supabase/voltas/20261227_registros.sql` |
 | `DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days';` | `supabase/voltas/20261227_registros.sql` |
 | `DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days';` | `supabase/voltas/20261227_registros.sql` |
@@ -3131,7 +3138,7 @@ _nenhum item encontrado_
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +298 linhas — lista completa em `context.json` | |
+| … +300 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3183,7 +3190,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5369 testes em 610 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5380 testes em 611 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3347,6 +3354,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts` | 11 | dialeto do kit: carimbo + corpo · dialeto do corpo só passa no modo transicao · aceita hex cru, sem o prefixo sha256= · recusa corpo alterado nos dois dialetos … |
 | `supabase/functions/health-check/__tests__/slo-alerta_test.ts` | 11 | bucketDe: mesma janela devolve a mesma chave · decidirAlerta: operational sem budget esgotado nao alerta · decidirAlerta: outage e critico e nomeia o componente · decidirAlerta: degraded e aviso, nao critico … |
 | `supabase/functions/health-check/__tests__/slo-budget_test.ts` | 11 | budget - sem falhas mantem o budget intacto · budget - falha igual a tolerancia zera o budget · budget - falha acima da tolerancia escala o burn rate · budget - metade da tolerancia entra em warning … |
+| `supabase/functions/login-attempt/__tests__/login.test.ts` | 11 | senha certa: devolve a sessao, sem guardar em cache, e zera a contagem · senha errada: 401 com quantas faltam, registrada com o endereco do pedido · conta inexistente, nao confirmada ou suspensa respondem igual a senha errada · conta bloqueada nao chega ao Auth nem conta de novo … |
 | `supabase/functions/realtime-analysis/__tests__/contrato.test.ts` | 11 | realtime-analysis: payload valido passa no schema · realtime-analysis: opcional ausente, null e chave extra seguem aceitos · realtime-analysis: speakerRole fora de  · realtime-analysis: payload valido nao cai em 422 … |
 | `supabase/functions/score-call-attempt/__tests__/contrato.test.ts` | 11 | score-call-attempt: payload valido passa no schema · score-call-attempt: opcional ausente, null e chave extra seguem aceitos · score-call-attempt: payload valido nao cai em 422 · score-call-attempt: phone ausente devolve 422 apontando phone … |
 | `supabase/functions/webauthn-challenge/__tests__/contrato.test.ts` | 11 | webauthn-challenge: payload valido passa no schema · webauthn-challenge: payload valido nao cai em 422 · webauthn-challenge: email ausente devolve 422 apontando email · webauthn-challenge: email ausente ou null passa no schema … |
@@ -3486,8 +3494,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHoldReminder.coverage.test.tsx` | 7 | useHoldReminder (coverage) · exposes settings and toggles · triggers warning then critical alerts as hold time crosses thresholds · requestBrowserNotifications resolves to granted … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| … +310 linhas — lista completa em `context.json` | | |
+| … +311 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3886,7 +3893,6 @@ _nenhum item encontrado_
 | * Lightweight input validation helpers for Edge Functions. | `supabase/functions/_shared/validate-schema.ts` |
 | Provides Zod-like schema validation without external dependencies. | `supabase/functions/_shared/validate-schema.ts` |
 | Um unico modulo de validacao para as edge functions. Os helpers declarativos | `supabase/functions/_shared/validator.ts` |
-| o resultado invalido apenas loga e o handler segue aceitando (modo observacao). | `supabase/functions/_shared/webhook-signature.ts` |
 | "patch": { "status": "doing", "prazo": "..." } } | `supabase/functions/_shared/promo-tarefas/api.ts` |
 | para coluna cheia ou além do limite por pessoa do quadro (A-05), cancelar sem | `supabase/functions/_shared/promo-tarefas/api.ts` |
 | `validacao.ts` (`erro`, `codigo`, `mensagem`, `campos`). | `supabase/functions/_shared/promo-tarefas/api.ts` |
@@ -3969,6 +3975,7 @@ _nenhum item encontrado_
 | Rate-limit: uma trilha aberta por agente (evita duplicar). | `supabase/functions/generate-coaching-track/index.ts` |
 | Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
 | que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
+| 1. limite de pedidos por endereco; | `supabase/functions/login-attempt/index.ts` |
 | O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts | `supabase/functions/login-attempt/schema.ts` |
 | // O criterio de "@" e proposital: NAO use `.email()` aqui. A regra do Zod recusa | `supabase/functions/login-attempt/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-blocked-ip/index.ts` |
@@ -3976,4 +3983,4 @@ _nenhum item encontrado_
 | Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-blocked-ip/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-new-device/index.ts` |
 | (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
-| … +70 linhas — lista completa em `context.json` | |
+| … +68 linhas — lista completa em `context.json` | |

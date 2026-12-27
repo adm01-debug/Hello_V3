@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3063acb6490e57505c73093a41cf3b1d9ca05fab",
+  "sha": "21bd3827714cc2622900a6386c2287a85934986c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 21:04 UTC",
-  "files_total": 2452,
-  "code_files": 2203,
-  "code_lines": 281475
+  "generated_at": "2026-12-27 21:47 UTC",
+  "files_total": 2457,
+  "code_files": 2208,
+  "code_lines": 281875
  },
  "version": "1.3.2",
- "facts_hash": "c39bee431f4f6591",
+ "facts_hash": "bc1f01855c86387c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,9 +197,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 887,
+   ".ts": 888,
    ".tsx": 765,
-   ".sql": 496,
+   ".sql": 500,
    ".mjs": 47,
    ".py": 6,
    ".js": 2
@@ -19623,16 +19623,6 @@
     "src": "supabase/migrations/20251225192806_31f73fb3-ef04-442d-b4bd-cc6cce94cdb8.sql"
    },
    {
-    "name": "Admins can delete security_alerts",
-    "table": "security_alerts",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "get_user_role() = 'admin'",
-    "check": "",
-    "src": "supabase/migrations/20251225192806_31f73fb3-ef04-442d-b4bd-cc6cce94cdb8.sql"
-   },
-   {
     "name": "Admins can manage ip_whitelist",
     "table": "ip_whitelist",
     "cmd": "ALL",
@@ -23540,16 +23530,6 @@
     "mode": "permissive",
     "using": "public.is_admin()",
     "check": "public.is_admin()",
-    "src": "supabase/migrations/20261126090000_rate_limit_logs_write_policies.sql"
-   },
-   {
-    "name": "Admins can delete rate_limit_logs",
-    "table": "rate_limit_logs",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin()",
-    "check": "",
     "src": "supabase/migrations/20261126090000_rate_limit_logs_write_policies.sql"
    },
    {
@@ -28214,6 +28194,19 @@
      "call_sessions",
      "storage"
     ]
+   },
+   "registro_recusa_apagar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227090000_registro_travado.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin raise exception '%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)', tg_table_schema, tg_table_name, tg_op using errcode = '42501'; end;",
+    "raises": [
+     "%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)"
+    ],
+    "tables": []
    },
    "chaves_mestras_aplicar": {
     "args": "",
@@ -34495,6 +34488,7 @@
    "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "supabase/migrations/20261227060000_avaliacao_nasce_rascunho.sql",
    "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
+   "supabase/migrations/20261227090000_registro_travado.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -34576,6 +34570,8 @@
    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
    "supabase/tests/recurring_holidays_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
+   "supabase/tests/registro_protegido_rls_test.sql",
+   "supabase/tests/registro_travado_rls_test.sql",
    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
    "supabase/tests/retencao_logs_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
@@ -34594,6 +34590,7 @@
    "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
    "supabase/voltas/20261227_gravacoes.sql",
    "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
+   "supabase/voltas/20261227_registro_travado.sql",
    "supabase/voltas/20261227_registros.sql",
    "supabase/voltas/20261227_teto_diario_ia.sql",
    "src/integrations/supabase/types.ts"
@@ -37954,6 +37951,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registro_recusa_apagar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227090000_registro_travado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -39837,6 +39842,11 @@
     "function": "gravacao_registrar_escuta",
     "msg": "sessao ausente",
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "function": "registro_recusa_apagar",
+    "msg": "%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)",
+    "src": "supabase/migrations/20261227090000_registro_travado.sql"
    },
    {
     "function": "acesso_pode",
@@ -43028,16 +43038,21 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "login_attempts",
      "rate_limit_logs"
     ],
     "env": [
+     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
     "invokes": [],
     "doc": "",
-    "errors": [],
+    "errors": [
+     "${nome}: ${error.message}",
+     "login_attempts: ${contagemErro.message}"
+    ],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -44313,8 +44328,7 @@
     ],
     "env": [
      "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL",
-     "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+     "SUPABASE_URL"
     ],
     "external": [],
     "invokes": [],
@@ -46943,8 +46957,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 418,
-   "lines": 52151,
+   "files": 419,
+   "lines": 52340,
    "tables": [
     "accounts",
     "agent_goals",
@@ -46997,6 +47011,7 @@
     "ip_whitelist",
     "kb_articles",
     "live_assist_signals",
+    "login_attempts",
     "meeting_summaries",
     "notification_preferences",
     "notifications",
@@ -47177,8 +47192,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 388,
-   "lines": 30258,
+   "files": 389,
+   "lines": 30316,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47286,8 +47301,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 91,
-   "lines": 11787,
+   "files": 93,
+   "lines": 11909,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47370,16 +47385,16 @@
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     "supabase/tests/recurring_holidays_rls_test.sql",
     "supabase/tests/redaction_log_rls_test.sql",
+    "supabase/tests/registro_protegido_rls_test.sql",
+    "supabase/tests/registro_travado_rls_test.sql",
     "supabase/tests/registros_nao_se_apagam_rls_test.sql",
-    "supabase/tests/retencao_logs_rls_test.sql",
-    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
-    "supabase/tests/role_helpers_stable_rls_test.sql"
+    "supabase/tests/retencao_logs_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 5,
-   "lines": 475,
+   "files": 6,
+   "lines": 506,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47389,6 +47404,7 @@
     "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
     "supabase/voltas/20261227_gravacoes.sql",
     "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
+    "supabase/voltas/20261227_registro_travado.sql",
     "supabase/voltas/20261227_registros.sql",
     "supabase/voltas/20261227_teto_diario_ia.sql"
    ]
@@ -48601,7 +48617,8 @@
    },
    "login_attempts": {
     "select": [
-     "src/pages/SecurityMonitoring.tsx"
+     "src/pages/SecurityMonitoring.tsx",
+     "supabase/functions/login-attempt/index.ts"
     ]
    },
    "manager_alerts": {
@@ -49985,6 +50002,11 @@
    "live_sentiment_snapshots": [
     "call_session_id"
    ],
+   "login_attempts": [
+    "id",
+    "ip_address",
+    "success"
+   ],
    "manager_alerts": [
     "id"
    ],
@@ -50664,6 +50686,7 @@
     "supabase/functions/generate-summary/handler.ts",
     "supabase/functions/global-load-test/index.ts",
     "supabase/functions/ldap-sync/handler.ts",
+    "supabase/functions/login-attempt/index.ts",
     "supabase/functions/ocr-virtual-fax/handler.ts",
     "supabase/functions/realtime-analysis/handler.ts",
     "supabase/functions/redact-sensitive-audio/handler.ts",
@@ -51005,9 +51028,6 @@
    ],
    "WEBAUTHN_ALLOWED_ORIGINS": [
     "supabase/functions/webauthn-authenticate/index.ts"
-   ],
-   "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE": [
-    "supabase/functions/whatsapp-inbound/index.ts"
    ]
   },
   "rpc": {
@@ -52760,11 +52780,14 @@
     "file": "supabase/functions/login-attempt/schema.ts",
     "name": "LoginAttemptBodySchema",
     "kind": "object",
-    "body": "{ email: z.string({ required_error: \"O campo 'email' e obrigatorio\" }) .trim() .min(1, \"O campo 'email' e obrigatorio\") .max(255, \"O campo 'email' deve ter no maximo 255 caracteres\") .toLowerCase() .refine((valor) => valor.includes(\"@\"), \"O campo 'email' deve conter '@'\"), action: z.enum([\"check\", \"fail\", \"success\"], { required_error: \"O campo 'action' e obrigatorio\", invalid_type_error: \"O campo 'action' deve ser 'check', 'fail' ou 'success'\", }), }",
+    "body": "{ email: z.string({ required_error: \"O campo 'email' e obrigatorio\" }) .trim() .min(1, \"O campo 'email' e obrigatorio\") .max(255, \"O campo 'email' deve ter no maximo 255 caracteres\") .toLowerCase() .refine((valor) => valor.includes(\"@\"), \"O campo 'email' deve conter '@'\"), action: z.enum([\"login\", \"check\", \"fail\", \"success\"], { required_error: \"O campo 'action' e obrigatorio\", invalid_type_error: \"O campo 'action' deve ser 'login' ou 'check'\", }), // So a acao `login` usa. Vai direto ao Auth: nunca para log, banco ou resposta. password: z.string().min(1, \"O campo 'password' e obrigatorio\").max(256, \"O campo 'password' deve ter no maximo 256 caracteres\").optional(), }",
     "refines": [
+     "O campo ",
      "O campo "
     ],
-    "chain": []
+    "chain": [
+     "refine"
+    ]
    },
    {
     "file": "supabase/functions/notify-blocked-ip/schema.ts",
@@ -56245,6 +56268,14 @@
     "msg": "vault: ${error.message ?? error}"
    },
    {
+    "file": "supabase/functions/login-attempt/index.ts",
+    "msg": "${nome}: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/login-attempt/index.ts",
+    "msg": "login_attempts: ${contagemErro.message}"
+   },
+   {
     "file": "supabase/functions/teams-fetch-recordings/index.ts",
     "msg": "Falha ao autenticar no Graph [${resp.status}]"
    },
@@ -57373,10 +57404,6 @@
     "text": "Um unico modulo de validacao para as edge functions. Os helpers declarativos"
    },
    {
-    "file": "supabase/functions/_shared/webhook-signature.ts",
-    "text": "o resultado invalido apenas loga e o handler segue aceitando (modo observacao)."
-   },
-   {
     "file": "supabase/functions/_shared/promo-tarefas/api.ts",
     "text": "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }"
    },
@@ -57705,6 +57732,10 @@
     "text": "que uma tendencia: burn_rate de 1 e o alvo, nao o limite."
    },
    {
+    "file": "supabase/functions/login-attempt/index.ts",
+    "text": "1. limite de pedidos por endereco;"
+   },
+   {
     "file": "supabase/functions/login-attempt/schema.ts",
     "text": "O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts"
    },
@@ -57961,16 +57992,8 @@
     "text": "false, error }`. Obrigar `email` aqui tiraria do handler a regra que distingue"
    },
    {
-    "file": "supabase/functions/whatsapp-inbound/hmac_test.ts",
-    "text": "Segue para validacao de schema/banco: nao e 401 de assinatura."
-   },
-   {
     "file": "supabase/functions/whatsapp-inbound/idempotency.ts",
     "text": "* Normaliza telefone para comparação (apenas dígitos). */"
-   },
-   {
-    "file": "supabase/functions/whatsapp-inbound/index.ts",
-    "text": "Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true,"
    },
    {
     "file": "supabase/functions/whatsapp-inbound/index.ts",
@@ -67477,6 +67500,16 @@
     "value": "\"ldap_bind_password\""
    },
    {
+    "file": "supabase/functions/login-attempt/index.ts",
+    "name": "ERROS_POR_ENDERECO",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/login-attempt/index.ts",
+    "name": "JANELA_MINUTOS",
+    "value": "15"
+   },
+   {
     "file": "supabase/functions/notify-blocked-ip/index.ts",
     "name": "PRAZO_EMAIL_MS",
     "value": "8"
@@ -67550,6 +67583,11 @@
     "file": "supabase/functions/voip-trunks-healthcheck/index.ts",
     "name": "MOTIVO_SEM_UDP",
     "value": "\"runtime sem UDP (Deno.listenDatagram indisponivel)\""
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/hmac_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo'"
    }
   ],
   "transition_maps": [],
@@ -74281,6 +74319,10 @@
     "line": "delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;"
    },
    {
+    "file": "supabase/migrations/20261227090000_registro_travado.sql",
+    "line": "delete from public.performance_metrics where created_at < now() - interval '30 days';"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -74327,6 +74369,14 @@
    {
     "file": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "line": "v_resta := p_horas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/voltas/20261227_registro_travado.sql",
+    "line": "delete from public.performance_metrics where created_at < now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/voltas/20261227_registro_travado.sql",
+    "line": "delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;"
    },
    {
     "file": "supabase/voltas/20261227_registros.sql",
@@ -93193,6 +93243,50 @@
     "name": "login-attempt (handler): e-mail chega normalizado na RPC de lockout"
    },
    {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "senha certa: devolve a sessao, sem guardar em cache, e zera a contagem"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "senha errada: 401 com quantas faltam, registrada com o endereco do pedido"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "conta inexistente, nao confirmada ou suspensa respondem igual a senha errada"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "conta bloqueada nao chega ao Auth nem conta de novo"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "muitas senhas erradas do mesmo endereco: 429, sem tentar a senha nem contar na conta"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "limite de pedidos do endereco: 429 antes de ler qualquer coisa"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "Auth no formato antigo, sem codigo: 400 conta como senha errada"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "Auth fora do ar ou mal configurado nao conta como senha errada"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "banco fora: sem saber do bloqueio, nao tenta a senha"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "sem senha, ou longa demais: 422 no campo, sem chegar ao banco"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "tela antiga: check, fail e success so dizem se a conta esta bloqueada"
+   },
+   {
     "file": "supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts",
     "name": "notify-blocked-ip: payload valido passa no schema"
    },
@@ -97954,16 +98048,6 @@
     "src": "supabase/migrations/20251225192806_31f73fb3-ef04-442d-b4bd-cc6cce94cdb8.sql"
    },
    {
-    "name": "Admins can delete security_alerts",
-    "table": "security_alerts",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "get_user_role() = 'admin'",
-    "check": "",
-    "src": "supabase/migrations/20251225192806_31f73fb3-ef04-442d-b4bd-cc6cce94cdb8.sql"
-   },
-   {
     "name": "Admins can manage ip_whitelist",
     "table": "ip_whitelist",
     "cmd": "ALL",
@@ -101871,16 +101955,6 @@
     "mode": "permissive",
     "using": "public.is_admin()",
     "check": "public.is_admin()",
-    "src": "supabase/migrations/20261126090000_rate_limit_logs_write_policies.sql"
-   },
-   {
-    "name": "Admins can delete rate_limit_logs",
-    "table": "rate_limit_logs",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin()",
-    "check": "",
     "src": "supabase/migrations/20261126090000_rate_limit_logs_write_policies.sql"
    },
    {
@@ -106546,6 +106620,19 @@
      "storage"
     ]
    },
+   "registro_recusa_apagar": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227090000_registro_travado.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin raise exception '%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)', tg_table_schema, tg_table_name, tg_op using errcode = '42501'; end;",
+    "raises": [
+     "%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)"
+    ],
+    "tables": []
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -108474,6 +108561,11 @@
     "function": "gravacao_registrar_escuta",
     "msg": "sessao ausente",
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "function": "registro_recusa_apagar",
+    "msg": "%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)",
+    "src": "supabase/migrations/20261227090000_registro_travado.sql"
    },
    {
     "function": "acesso_pode",
@@ -113203,9 +113295,7 @@
     "UPDATE": [
      "authenticated: public.is_admin()"
     ],
-    "DELETE": [
-     "authenticated: public.is_admin()"
-    ]
+    "DELETE": []
    },
    "rate_limit_settings": {
     "rls": "enabled",
@@ -113458,9 +113548,7 @@
     "UPDATE": [
      "public: get_user_role() = 'admin'"
     ],
-    "DELETE": [
-     "public: get_user_role() = 'admin'"
-    ]
+    "DELETE": []
    },
    "shift_swap_suggestions": {
     "rls": "enabled",
@@ -114462,6 +114550,7 @@
    "supabase/functions/ldap-sync/__tests__/contrato.test.ts",
    "supabase/functions/ldap-sync/handler.ts",
    "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+   "supabase/functions/login-attempt/__tests__/login.test.ts",
    "supabase/functions/login-attempt/index.ts",
    "supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts",
    "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
@@ -114530,6 +114619,7 @@
    "supabase/functions/webhook-handler/handler.ts",
    "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
    "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+   "supabase/functions/whatsapp-inbound/hmac_test.ts",
    "supabase/functions/whatsapp-inbound/index.ts",
    "supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts",
    "supabase/migrations/20260315143858_create_geo_tables_retroativo.sql",
@@ -114610,6 +114700,7 @@
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "supabase/migrations/20261227050000_teto_diario_ia.sql",
+   "supabase/migrations/20261227090000_registro_travado.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -114628,6 +114719,8 @@
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
+   "supabase/tests/registro_protegido_rls_test.sql",
+   "supabase/tests/registro_travado_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/teto_diario_ia_rls_test.sql",
@@ -118028,6 +118121,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registro_recusa_apagar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227090000_registro_travado.sql"
    },
    {
     "kind": "revoke",
@@ -152270,7 +152371,7 @@
   },
   "supabase/functions/_shared/webhook-signature.ts": {
    "path": "supabase/functions/_shared/webhook-signature.ts",
-   "lines": 52,
+   "lines": 49,
    "exports": [
     "type HmacResult",
     "function verifyHmac",
@@ -152281,9 +152382,6 @@
      "name": "HmacResult",
      "values": "valid | invalid | missing | not_configured"
     }
-   ],
-   "rule_comments": [
-    "o resultado invalido apenas loga e o handler segue aceitando (modo observacao)."
    ]
   },
   "supabase/functions/_shared/__tests__/allowed-hosts.test.ts": {
@@ -158365,16 +158463,47 @@
   },
   "supabase/functions/login-attempt/index.ts": {
    "path": "supabase/functions/login-attempt/index.ts",
-   "lines": 70,
+   "lines": 114,
+   "tables": [
+    {
+     "table": "login_attempts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "login_attempts": [
+     "id",
+     "ip_address",
+     "success"
+    ]
+   },
    "env": [
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "errors": [
+    "${nome}: ${error.message}",
+    "login_attempts: ${contagemErro.message}"
+   ],
+   "params": [
+    {
+     "name": "ERROS_POR_ENDERECO",
+     "value": "30"
+    },
+    {
+     "name": "JANELA_MINUTOS",
+     "value": "15"
+    }
+   ],
+   "rule_comments": [
+    "1. limite de pedidos por endereco;"
    ],
    "uses_service_role": true
   },
   "supabase/functions/login-attempt/schema.ts": {
    "path": "supabase/functions/login-attempt/schema.ts",
-   "lines": 35,
+   "lines": 40,
    "exports": [
     "const LoginAttemptBodySchema",
     "type LoginAttemptBody"
@@ -158383,11 +158512,14 @@
     {
      "name": "LoginAttemptBodySchema",
      "kind": "object",
-     "body": "{ email: z.string({ required_error: \"O campo 'email' e obrigatorio\" }) .trim() .min(1, \"O campo 'email' e obrigatorio\") .max(255, \"O campo 'email' deve ter no maximo 255 caracteres\") .toLowerCase() .refine((valor) => valor.includes(\"@\"), \"O campo 'email' deve conter '@'\"), action: z.enum([\"check\", \"fail\", \"success\"], { required_error: \"O campo 'action' e obrigatorio\", invalid_type_error: \"O campo 'action' deve ser 'check', 'fail' ou 'success'\", }), }",
+     "body": "{ email: z.string({ required_error: \"O campo 'email' e obrigatorio\" }) .trim() .min(1, \"O campo 'email' e obrigatorio\") .max(255, \"O campo 'email' deve ter no maximo 255 caracteres\") .toLowerCase() .refine((valor) => valor.includes(\"@\"), \"O campo 'email' deve conter '@'\"), action: z.enum([\"login\", \"check\", \"fail\", \"success\"], { required_error: \"O campo 'action' e obrigatorio\", invalid_type_error: \"O campo 'action' deve ser 'login' ou 'check'\", }), // So a acao `login` usa. Vai direto ao Auth: nunca para log, banco ou resposta. password: z.string().min(1, \"O campo 'password' e obrigatorio\").max(256, \"O campo 'password' deve ter no maximo 256 caracteres\").optional(), }",
      "refines": [
+      "O campo ",
       "O campo "
      ],
-     "chain": []
+     "chain": [
+      "refine"
+     ]
     }
    ],
    "rule_comments": [
@@ -158423,6 +158555,33 @@
     "login-attempt (handler): email numero e action invalida devolvem 422 nos dois campos",
     "login-attempt (handler): payload valido responde 200, nao 422 nem 400",
     "login-attempt (handler): e-mail chega normalizado na RPC de lockout"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/login-attempt/__tests__/login.test.ts": {
+   "path": "supabase/functions/login-attempt/__tests__/login.test.ts",
+   "lines": 155,
+   "is_test": true,
+   "errors": [
+    "Invalid API key",
+    "invalid_grant"
+   ],
+   "doc": "Login pelo servidor: quem confere a senha e registra o resultado e a funcao. Handler real, com banco e Auth falsos.",
+   "temporal": [
+    "const SESSAO = { access_[REDACTED], refresh_[REDACTED], expires_in: 3600, token_type: \"bearer\", user: { id: \"u1\", aud: \"authenticated\" } };"
+   ],
+   "tests": [
+    "senha certa: devolve a sessao, sem guardar em cache, e zera a contagem",
+    "senha errada: 401 com quantas faltam, registrada com o endereco do pedido",
+    "conta inexistente, nao confirmada ou suspensa respondem igual a senha errada",
+    "conta bloqueada nao chega ao Auth nem conta de novo",
+    "muitas senhas erradas do mesmo endereco: 429, sem tentar a senha nem contar na conta",
+    "limite de pedidos do endereco: 429 antes de ler qualquer coisa",
+    "Auth no formato antigo, sem codigo: 400 conta como senha errada",
+    "Auth fora do ar ou mal configurado nao conta como senha errada",
+    "banco fora: sem saber do bloqueio, nao tenta a senha",
+    "sem senha, ou longa demais: 422 no campo, sem chegar ao banco",
+    "tela antiga: check, fail e success so dizem se a conta esta bloqueada"
    ],
    "uses_service_role": true
   },
@@ -162964,10 +163123,14 @@
   },
   "supabase/functions/whatsapp-inbound/hmac_test.ts": {
    "path": "supabase/functions/whatsapp-inbound/hmac_test.ts",
-   "lines": 87,
-   "rule_comments": [
-    "Segue para validacao de schema/banco: nao e 401 de assinatura."
-   ]
+   "lines": 67,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo'"
+    }
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/whatsapp-inbound/idempotency.ts": {
    "path": "supabase/functions/whatsapp-inbound/idempotency.ts",
@@ -163076,8 +163239,7 @@
    },
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL",
-    "WEBHOOK_ENFORCE_WAVOIP_SIGNATURE"
+    "SUPABASE_URL"
    ],
    "status_values": [
     {
@@ -163102,7 +163264,6 @@
     }
    ],
    "rule_comments": [
-    "Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true,",
     "Erro de dedup não pode derrubar a entrega: registra e segue.",
     "carregado é só o fallback quando nenhuma regra casa."
    ],
@@ -163160,8 +163321,14 @@
   },
   "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts": {
    "path": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
-   "lines": 385,
+   "lines": 389,
    "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"segredo-de-teste\""
+    }
+   ],
    "rule_comments": [
     "* Payload minimo aceito pelo V1 (`message_id`/`timestamp` sao opcionais). */",
     "PostgREST em index.ts:101-105, entao string em branco nao pode passar."
@@ -163195,9 +163362,13 @@
   },
   "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts": {
    "path": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
-   "lines": 324,
+   "lines": 328,
    "is_test": true,
    "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"segredo-de-teste\""
+    },
     {
      "name": "DESDE",
      "value": "\"2026-02-01T00:00:00Z\""
@@ -165154,6 +165325,14 @@
    "path": "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
    "lines": 21
   },
+  "supabase/migrations/20261227090000_registro_travado.sql": {
+   "path": "supabase/migrations/20261227090000_registro_travado.sql",
+   "lines": 58,
+   "temporal": [
+    "delete from public.performance_metrics where created_at < now() - interval '30 days';"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -165678,10 +165857,9 @@
   },
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql": {
    "path": "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
-   "lines": 133,
+   "lines": 123,
    "is_test": true,
    "temporal": [
-    "delete from public.rate_limit_logs where endpoint = 'gate-etapa-029' and created_at < now() - interval '7 days';",
     "values ('203.0.113.90', 'gate-etapa-029', true, now() - interval '30 days'),"
    ]
   },
@@ -165699,6 +165877,24 @@
    "path": "supabase/tests/redaction_log_rls_test.sql",
    "lines": 167,
    "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/registro_protegido_rls_test.sql": {
+   "path": "supabase/tests/registro_protegido_rls_test.sql",
+   "lines": 41,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/registro_travado_rls_test.sql": {
+   "path": "supabase/tests/registro_travado_rls_test.sql",
+   "lines": 91,
+   "is_test": true,
+   "temporal": [
+    "('192.0.2.7', 'login-attempt', false, now() - interval '8 days'), ('192.0.2.7', 'trv-outra', false, now() - interval '8 days'),",
+    "('192.0.2.7', 'trv-bloqueado', true, now() - interval '8 days');",
+    "insert into public.login_attempts (email, ip_address, success, created_at) values ('trv@teste.local', '192.0.2.7', false, now() - interval '8 days');",
+    "insert into public.performance_metrics (metric_name, metric_value, created_at) values ('trv', 1, now() - interval '31 days'), ('trv', 2, now() - interval '29 da …"
+   ],
    "uses_service_role": true
   },
   "supabase/tests/registros_nao_se_apagam_rls_test.sql": {
@@ -165815,6 +166011,14 @@
   "supabase/voltas/20261227_limpeza_diaria_pausada.sql": {
    "path": "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
    "lines": 6
+  },
+  "supabase/voltas/20261227_registro_travado.sql": {
+   "path": "supabase/voltas/20261227_registro_travado.sql",
+   "lines": 31,
+   "temporal": [
+    "delete from public.performance_metrics where created_at < now() - interval '30 days';",
+    "delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;"
+   ]
   },
   "supabase/voltas/20261227_registros.sql": {
    "path": "supabase/voltas/20261227_registros.sql",
@@ -166135,10 +166339,65 @@
   }
  },
  "git": {
-  "sha": "3063acb6490e57505c73093a41cf3b1d9ca05fab",
+  "sha": "21bd3827714cc2622900a6386c2287a85934986c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "21bd382",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(login): a função de login confere a senha e registra o resultado (#971)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "supabase/functions/login-attempt/__tests__/login.test.ts",
+     "supabase/functions/login-attempt/index.ts",
+     "supabase/functions/login-attempt/schema.ts"
+    ]
+   },
+   {
+    "sha": "efcef52",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)",
+    "files": [
+     ".env.example",
+     "docs/edge-functions/README.md",
+     "supabase/functions/_shared/webhook-signature.ts",
+     "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+     "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+     "supabase/functions/whatsapp-inbound/hmac_test.ts",
+     "supabase/functions/whatsapp-inbound/index.ts"
+    ]
+   },
+   {
+    "sha": "b3de8a7",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)",
+    "files": [
+     "docs/agentes/banco.md",
+     "scripts/ci/seed-rls-fixtures.sh",
+     "scripts/ci/testes-em-producao.txt",
+     "supabase/migrations/20261227090000_registro_travado.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
+     "supabase/tests/registro_protegido_rls_test.sql",
+     "supabase/tests/registro_travado_rls_test.sql",
+     "supabase/tests/registros_nao_se_apagam_rls_test.sql",
+     "supabase/voltas/20261227_registro_travado.sql"
+    ]
+   },
+   {
+    "sha": "9451626",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)",
+    "files": [
+     ".github/workflows/cancel-runs-obsoletos.yml",
+     ".github/workflows/ci.yml"
+    ]
+   },
    {
     "sha": "3063acb",
     "date": "2026-12-27",
@@ -166835,55 +167094,20 @@
      "src/pages/SlaViolations.tsx",
      "src/pages/admin/DataExport.tsx"
     ]
-   },
-   {
-    "sha": "08d30fd",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(deploy): instala dependências com bun no Vercel (#926)",
-    "files": [
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "41ac9b6",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(inbox): prende altura da caixa de entrada para resposta ficar visível (#924)",
-    "files": [
-     "src/pages/Inbox.tsx"
-    ]
-   },
-   {
-    "sha": "9130066",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore(design): auditoria de design e plano de 150 etapas (#922)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/BRIEFING.md",
-     "docs/auditoria-design/PADRAO-ALVO.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
-   },
-   {
-    "sha": "3d119cd",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)",
-    "files": [
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    10
+    12
    ],
    [
     "supabase/migrations/manifest.json",
-    6
+    7
+   ],
+   [
+    ".github/workflows/ci.yml",
+    5
    ],
    [
     "docs/agentes/edge-functions.md",
@@ -166898,7 +167122,7 @@
     5
    ],
    [
-    ".github/workflows/ci.yml",
+    "docs/agentes/banco.md",
     4
    ],
    [
@@ -166906,7 +167130,7 @@
     4
    ],
    [
-    "docs/agentes/banco.md",
+    "scripts/ci/seed-rls-fixtures.sh",
     3
    ],
    [
@@ -166918,43 +167142,39 @@
     3
    ],
    [
+    "supabase/functions/login-attempt/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/login-attempt/schema.ts",
+    2
+   ],
+   [
+    ".env.example",
+    2
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/whatsapp-inbound/index.ts",
+    2
+   ],
+   [
+    "scripts/ci/testes-em-producao.txt",
+    2
+   ],
+   [
+    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
+    2
+   ],
+   [
     "src/components/settings/SystemMaintenancePanel.tsx",
-    2
-   ],
-   [
-    "src/pages/RateLimitDashboard.tsx",
-    2
-   ],
-   [
-    "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/database-cleanup/index.ts",
-    2
-   ],
-   [
-    ".github/workflows/migrations.yml",
-    2
-   ],
-   [
-    ".github/workflows/deploy-edge.yml",
-    2
-   ],
-   [
-    "scripts/inventario/gerar-catalogo-edges.mjs",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/ai-gateway_test.ts",
     2
    ]
   ]

@@ -229,7 +229,7 @@
   {
    "arquivo": "scripts/ci/seed-rls-fixtures.sh",
    "descricao": "Etapa 053 - dados de base para a suite de RLS rodar no banco descartavel. Dos 52 testes de RLS, 15 precisam de linhas em auth.users (identidade para",
-   "linhas": 215,
+   "linhas": 216,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

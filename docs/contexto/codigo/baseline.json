@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3063acb6490e57505c73093a41cf3b1d9ca05fab",
+  "commit": "21bd3827714cc2622900a6386c2287a85934986c",
   "branch": "main",
-  "data_commit": "2026-12-27T17:13:03-03:00",
+  "data_commit": "2026-12-27T21:35:56Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "21bd382",
+    "data": "2026-12-27",
+    "assunto": "feat(login): a função de login confere a senha e registra o resultado (#971)"
+   },
+   {
+    "sha": "efcef52",
+    "data": "2026-12-27",
+    "assunto": "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)"
+   },
+   {
+    "sha": "b3de8a7",
+    "data": "2026-12-27",
+    "assunto": "fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)"
+   },
+   {
+    "sha": "9451626",
+    "data": "2026-12-27",
+    "assunto": "ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)"
+   },
    {
     "sha": "3063acb",
     "data": "2026-12-27",
@@ -111,41 +131,21 @@
     "sha": "ddeb0c7",
     "data": "2026-12-26",
     "assunto": "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)"
-   },
-   {
-    "sha": "da38a04",
-    "data": "2026-12-25",
-    "assunto": "docs: roteiro da migração de formato das chaves do Supabase (#928)"
-   },
-   {
-    "sha": "69a8ab0",
-    "data": "2026-12-25",
-    "assunto": "fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)"
-   },
-   {
-    "sha": "b24b4b1",
-    "data": "2026-12-23",
-    "assunto": "chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)"
-   },
-   {
-    "sha": "db82265",
-    "data": "2026-12-23",
-    "assunto": "feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)"
    }
   ],
-  "arquivos_mudados_7d": 451,
+  "arquivos_mudados_7d": 460,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 275
+    "mudancas": 274
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 134
+    "mudancas": 131
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "pasta": "src/pages/__tests__",
@@ -177,33 +177,33 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "pasta": "src/components/network",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
-    "pasta": "src/components/compliance",
-    "mudancas": 25
+    "pasta": "supabase/migrations/manifest.json",
+    "mudancas": 26
    },
    {
     "pasta": "src/components/contacts",
     "mudancas": 25
    },
    {
-    "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 25
+    "pasta": "src/components/compliance",
+    "mudancas": 24
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 134
+    "mudancas": 131
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
@@ -227,7 +227,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "mudancas": 10
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 9
    },
    {
     "arquivo": "bun.lock",
@@ -238,15 +242,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/ci/apply-migrations.sh",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 8
    },
    {
@@ -254,11 +254,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/deploy-edge.yml",
-    "mudancas": 7
+    "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": ".github/workflows/deploy-edge.yml",
     "mudancas": 7
    },
    {
@@ -268,10 +268,6 @@
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
-    "mudancas": 6
    },
    {
     "arquivo": ".github/workflows/migrations.yml",
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/chatbot-respond/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2402,
-  "arquivos_codigo": 1706,
-  "linhas_codigo": 231821,
+  "arquivos_total": 2407,
+  "arquivos_codigo": 1707,
+  "linhas_codigo": 232010,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 217,
   "edge_functions": 101,
   "tabelas": 184,
-  "migrations": 388,
+  "migrations": 389,
   "cron_jobs": 35,
-  "testes": 712,
+  "testes": 715,
   "workflows": 9,
   "scripts": 51,
   "docs_md": 153
@@ -451,8 +451,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 418,
-   "linhas": 52151
+   "arquivos": 419,
+   "linhas": 52340
   },
   "tailwind.config.ts": {
    "arquivos": 1,
