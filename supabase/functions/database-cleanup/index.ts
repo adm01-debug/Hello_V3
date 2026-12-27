@@ -54,15 +54,9 @@ Deno.serve(async (req) => {
     const { error: challengeErr } = await supabase.rpc("cleanup_expired_challenges");
     results.webauthn_challenges = challengeErr ? `error: ${challengeErr.message}` : "cleaned";
 
-    // 2. Clean old rate limit logs (older than 7 days)
-    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-    const { error: rateErr } = await supabase
-      .from("rate_limit_logs")
-      .delete()
-      // O pedido bloqueado e registro de seguranca: fica.
-      .not("is_blocked", "is", true)
-      .lt("created_at", sevenDaysAgo);
-    results.rate_limit_logs = rateErr ? `error: ${rateErr.message}` : "cleaned";
+    // 2. A mesma limpeza da rotina da noite: quem decide o que pode sair e o banco.
+    const { error: limpezaErr } = await supabase.rpc("cleanup_old_logs");
+    results.medidas_tecnicas = limpezaErr ? `error: ${limpezaErr.message}` : "cleaned";
 
     // Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono).
 

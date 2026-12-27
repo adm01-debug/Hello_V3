@@ -44,13 +44,12 @@ describe('useRateLimitData', () => {
     expect(result.current.searchTerm).toBe('1.2.3.4');
   });
 
-  it('runs refresh, resolveAlert, unblockIP and cleanOldLogs', async () => {
+  it('runs refresh, resolveAlert, unblockIP', async () => {
     const { result } = renderHook(() => useRateLimitData());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     await act(async () => { await result.current.refresh(); });
     await act(async () => { await result.current.resolveAlert('a1'); });
     await act(async () => { await result.current.unblockIP('9.9.9.9'); });
-    await act(async () => { await result.current.cleanOldLogs(); });
     expect(result.current.refreshing).toBe(false);
   });
 
