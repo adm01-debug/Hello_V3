@@ -45,10 +45,9 @@ Deno.serve(async (req) => {
     let aiRes: Response;
     let modelo: string;
     try {
-      ({ resposta: aiRes, modelo } = await conversarComIa(
-        { messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }] },
-        { modeloDaReserva: 'google/gemini-2.5-flash-lite' },
-      ));
+      ({ resposta: aiRes, modelo } = await conversarComIa('translate-utterance', {
+        messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
+      }));
     } catch (err) {
       if (!(err instanceof IaIndisponivelError)) throw err;
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
