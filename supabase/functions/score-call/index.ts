@@ -30,13 +30,18 @@ function json(b: unknown, status = 200) {
     if (authError || !authData?.user) return json({ error: "Unauthorized" }, 401);
 
     const supabase = createClient(supabaseUrl, serviceKey);
+    // Ligacao, transcricao e resumo sao lidos com a sessao de quem pede: as regras das tabelas decidem
+    // o que ela enxerga. A chave de servico fica para a rubrica e para guardar a avaliacao.
+    const comoUsuario = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      global: { headers: { Authorization: authHeader } },
+    });
 
     const bodyParsed = await validateBody(req, ScoreCallBodySchema, corsHeaders, { endpoint: 'score-call' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
     const { callSessionId, templateId } = bodyParsed.data!;
     if (!callSessionId || !templateId) return json({ error: "callSessionId and templateId required" }, 400);
 
-    const { data: session } = await supabase
+    const { data: session } = await comoUsuario
       .from("call_sessions").select("id, agent_name").eq("id", callSessionId).maybeSingle();
     if (!session) return json({ error: "Call not found" }, 404);
 
@@ -44,9 +49,9 @@ function json(b: unknown, status = 200) {
       .from("scorecard_criteria").select("*").eq("template_id", templateId).order("display_order");
     if (!criteria?.length) return json({ error: "Template has no criteria" }, 400);
 
-    const { data: transcript } = await supabase
+    const { data: transcript } = await comoUsuario
       .from("call_transcripts_searchable").select("full_text").eq("call_session_id", callSessionId).maybeSingle();
-    const { data: summary } = await supabase
+    const { data: summary } = await comoUsuario
       .from("call_summaries").select("*").eq("call_session_id", callSessionId).maybeSingle();
 
     const text = (transcript?.full_text ?? "").slice(0, 8000);

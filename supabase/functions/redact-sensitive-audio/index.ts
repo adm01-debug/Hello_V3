@@ -1,4 +1,3 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
@@ -11,7 +10,7 @@ import { findSensitiveMatches, maskText } from "../_shared/voice-utils.ts";
  * Não re-encoda áudio (custo proibitivo em Deno edge); marca timestamps para
  * processamento posterior por pipeline de áudio (ex.: ffmpeg em job batch).
  */
-serve(async (req) => {
+Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
@@ -56,7 +55,8 @@ serve(async (req) => {
     const adminClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
     // Busca transcrições da chamada (com timestamps)
-    const { data: transcripts, error: tErr } = await adminClient
+    // Le com a sessao de quem pede: so entra a transcricao que ela enxerga.
+    const { data: transcripts, error: tErr } = await supabase
       .from('call_transcriptions')
       .select('id, text, start_time, end_time, speaker')
       .eq('call_session_id', callSessionId)
