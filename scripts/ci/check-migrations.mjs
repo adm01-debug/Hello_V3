@@ -8,7 +8,8 @@
  * CLI aplicar fora de ordem. Nome fora do padrao nao e reconhecido de jeito
  * nenhum. Os tres casos passam hoje despercebidos; este guard reprova.
  */
-import { readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIR = 'supabase/migrations';
@@ -16,6 +17,7 @@ const PADRAO = /^(\d{14})_[a-z0-9_-]+\.sql$/;
 
 const arquivos = readdirSync(DIR).filter((f) => f.endsWith('.sql')).sort();
 const erros = [];
+const FORA = 'docs/banco/aplicadas-sem-arquivo';
 const porTimestamp = new Map();
 const agora = new Date();
 
@@ -52,6 +54,19 @@ for (const arquivo of arquivos) {
 
 for (const [ts, lista] of porTimestamp) {
   if (lista.length > 1) erros.push(`timestamp duplicado ${ts}: ${lista.join(', ')}`);
+}
+
+// Aplicadas na producao com outro numero. A volta delas para a pasta destrava a integracao do Supabase no GitHub,
+// que reaplicaria na producao tudo o que o livro dela nao conhece (motivo em docs/banco/aplicadas-sem-arquivo).
+for (const { versao, arquivo, sha256, na_main_como: sucessores } of JSON.parse(readFileSync(join(FORA, 'indice.json'), 'utf8')).aplicadas) {
+  if (porTimestamp.has(versao)) {
+    erros.push(`${versao} nao pode voltar para ${DIR}: a integracao do Supabase reaplicaria migrations na producao. Veja ${FORA}/README.md`);
+  }
+  const original = join(FORA, arquivo);
+  if (!existsSync(original) || createHash('sha256').update(readFileSync(original)).digest('hex') !== sha256) {
+    erros.push(`${original} sumiu ou mudou: precisa ser igual ao que rodou na producao`);
+  }
+  for (const s of sucessores) if (!arquivos.includes(s)) erros.push(`${s} sumiu de ${DIR}: e ela que recria o efeito da ${versao}`);
 }
 
 if (erros.length) {
