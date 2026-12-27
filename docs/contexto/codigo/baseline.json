@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5318ba91e9c0d095e0b56eb016d6cc39ced7880c",
+  "commit": "0c958f3ca2bdf40a7cf66c67445ba01a77dbe320",
   "branch": "main",
-  "data_commit": "2026-12-27T14:49:58-03:00",
+  "data_commit": "2026-12-27T18:21:56Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0c958f3",
+    "data": "2026-12-27",
+    "assunto": "feat(ia): teto de chamadas de IA por função e por dia, com aviso ao administrador (#958)"
+   },
    {
     "sha": "5318ba9",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "473f1db",
     "data": "2026-12-22",
     "assunto": "chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)"
-   },
-   {
-    "sha": "41ad67f",
-    "data": "2026-12-22",
-    "assunto": "feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)"
    }
   ],
-  "arquivos_mudados_7d": 423,
+  "arquivos_mudados_7d": 427,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/components/calls",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
@@ -250,11 +250,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/banco.md",
+    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 7
    },
    {
@@ -274,7 +274,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/agentes/edge-functions.md",
+    "arquivo": "deno.lock",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2388,
+  "arquivos_total": 2391,
   "arquivos_codigo": 1700,
-  "linhas_codigo": 231303,
+  "linhas_codigo": 231287,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -325,10 +325,10 @@
   "componentes": 460,
   "hooks": 217,
   "edge_functions": 101,
-  "tabelas": 183,
-  "migrations": 385,
+  "tabelas": 184,
+  "migrations": 386,
   "cron_jobs": 35,
-  "testes": 707,
+  "testes": 708,
   "workflows": 9,
   "scripts": 50,
   "docs_md": 153
@@ -428,7 +428,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8883
+   "linhas": 8890
   },
   "src/lib": {
    "arquivos": 186,
@@ -460,7 +460,7 @@
   },
   "tests/e2e": {
    "arquivos": 18,
-   "linhas": 1647
+   "linhas": 1624
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -474,7 +474,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8749
+   "linhas": 8756
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

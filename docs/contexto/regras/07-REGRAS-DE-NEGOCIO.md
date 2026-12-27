@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5318ba91e9` · branch `main` · 2026-12-27 18:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c958f3ca2` · branch `main` · 2026-12-27 18:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `renewals` | CSM can update their renewals | UPDATE | authenticated | permissive | `owner_agent_name = get_user_agent_name()` | `owner_agent_name = get_user_agent_name()` |
 | `customer_journey_stages` | Admin/supervisor manage journey stages | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `account_journey_history` | Admin/supervisor view all journey history | SELECT | authenticated | permissive | `is_admin_or_supervisor()` |  |
-| … +285 linhas — lista completa em `context.json` | | | | | | |
+| … +286 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| … +1374 linhas — lista completa em `context.json` | | |
+| … +1380 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -909,7 +909,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_robo_acao` | ação de robô desconhecida: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_regras_semear` | sistema_sem_regra_na_semente: % | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `tarefas_regras_ligar` | chaves_obrigatorias | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
-| `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/gravacoes_acesso_por_papel_rls_test.sql` |
+| `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/teto_diario_ia_rls_test.sql` |
 | `get_agent_financial_leaderboard` | authentication_required | `supabase/voltas/20261227_gravacoes.sql` |
 | `get_agent_financial_leaderboard` | admin_or_supervisor_only | `supabase/voltas/20261227_gravacoes.sql` |
 | `retencao_apagar_lote` | retencao_apagar_lote: tabela nao permitida % | `supabase/voltas/20261227_registros.sql` |

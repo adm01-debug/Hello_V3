@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5318ba91e9c0d095e0b56eb016d6cc39ced7880c",
+  "sha": "0c958f3ca2bdf40a7cf66c67445ba01a77dbe320",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 18:30 UTC",
-  "files_total": 2438,
-  "code_files": 2189,
-  "code_lines": 280562
+  "generated_at": "2026-12-27 18:41 UTC",
+  "files_total": 2441,
+  "code_files": 2192,
+  "code_lines": 280776
  },
  "version": "1.3.2",
- "facts_hash": "febcea1e7601459e",
+ "facts_hash": "aac75f9d96de47d0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -199,7 +199,7 @@
   "languages": {
    ".ts": 884,
    ".tsx": 765,
-   ".sql": 488,
+   ".sql": 491,
    ".mjs": 44,
    ".py": 6,
    ".js": 2
@@ -15127,6 +15127,58 @@
     "comment": "Quem ouviu (ou tentou ouvir) qual gravacao e quando. So recebe linha nova; nada e alterado nem apagado.",
     "origin": "migration"
    },
+   "ia_uso_diario": {
+    "columns": [
+     {
+      "name": "funcao",
+      "type": "text not null check (funcao ~ '^[a-z0-9-]{3,60}$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+     },
+     {
+      "name": "dia",
+      "type": "date not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+     },
+     {
+      "name": "chamadas",
+      "type": "integer not null default 0 check (chamadas >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+     },
+     {
+      "name": "recusadas",
+      "type": "integer not null default 0 check (recusadas >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+     },
+     {
+      "name": "teto",
+      "type": "integer not null check (teto >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+     },
+     {
+      "name": "avisado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+     }
+    ],
+    "constraints": [
+     "primary key (funcao, dia)"
+    ],
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql",
+    "comment": "Chamadas de IA por funcao e dia (Sao Paulo). Quem escreve e so ia_reservar(). `teto` = o que valia na ultima chamada.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -23901,6 +23953,16 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "name": "ia_uso_so_admin_le",
+    "table": "ia_uso_diario",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(select public.is_admin())",
+    "check": "",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -29648,7 +29710,7 @@
     "args": "p_nome text, p_obtido anyelement, p_esperado anyelement",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin if p_obtido is distinct from p_esperado then raise exception 'FALHA %: esperado %, obtido %', p_nome, p_esperado, p_obtido; end if; raise notice 'OK %: %', p_nome, p_obtido; end",
@@ -29663,10 +29725,34 @@
     "args": "p_sql text",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "declare v_n bigint; begin execute p_sql; get diagnostics v_n = row_count; return 'linhas=' || v_n; exception when others then return sqlstate; end",
+    "raises": [],
+    "tables": []
+   },
+   "avisos": {
+    "args": "p_funcao text",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select count(distinct created_at) from public.notifications where source_id like 'ia\\_teto:' || p_funcao || ':%'",
+    "raises": [],
+    "tables": [
+     "notifications"
+    ]
+   },
+   "vagas": {
+    "args": "p_funcao text, p_vezes int",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text := ''; begin for i in 1..p_vezes loop v := v || case when (public.ia_reservar(p_funcao) ->> 'permitido')::boolean then 'S' else 'n' end; end loop; return v; end",
     "raises": [],
     "tables": []
    },
@@ -34408,6 +34494,7 @@
    "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+   "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -34496,6 +34583,7 @@
    "supabase/tests/search_path_helpers_valido_rls_test.sql",
    "supabase/tests/storage_objects_policies_rls_test.sql",
    "supabase/tests/sync_colaboradores_dp_rls_test.sql",
+   "supabase/tests/teto_diario_ia_rls_test.sql",
    "supabase/tests/unique_conversation_message_id_rls_test.sql",
    "supabase/tests/user_preferences_rls_test.sql",
    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
@@ -34504,6 +34592,7 @@
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_gravacoes.sql",
    "supabase/voltas/20261227_registros.sql",
+   "supabase/voltas/20261227_teto_diario_ia.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -34682,6 +34771,7 @@
    "call_recordings": "enabled",
    "gravacao_transcricoes": "enabled",
    "gravacao_escutas": "enabled",
+   "ia_uso_diario": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -37829,6 +37919,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ia_uso_diario",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "ia_uso_diario",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ia_reservar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ia_reservar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -40021,7 +40143,7 @@
    {
     "function": "cobrar",
     "msg": "FALHA %: esperado %, obtido %",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql"
    },
    {
     "function": "get_agent_financial_leaderboard",
@@ -40164,6 +40286,7 @@
    "column:call_sessions.cliente_singu_empresa_id": "Empresa no Singu (dono do cadastro de clientes), quando a origem ja trazia o vinculo.",
    "column:call_sessions.origem_detalhe": "Ligacao antiga: codigo de encerramento, ramal, atividade e cliente como estavam na origem; em \"audio\", a copia local do som.",
    "column:call_recordings.sha256": "Impressao digital do arquivo na origem, para conferir a carga.",
+   "table:ia_uso_diario": "Chamadas de IA por funcao e dia (Sao Paulo). Quem escreve e so ia_reservar(). `teto` = o que valia na ultima chamada.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -46381,7 +46504,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8883,
+   "lines": 8890,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -47051,8 +47174,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 385,
-   "lines": 30091,
+   "files": 386,
+   "lines": 30196,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47160,8 +47283,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 89,
-   "lines": 11602,
+   "files": 90,
+   "lines": 11717,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47252,8 +47375,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 2,
-   "lines": 432,
+   "files": 3,
+   "lines": 442,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47261,13 +47384,14 @@
    "imports_modules": [],
    "file_list": [
     "supabase/voltas/20261227_gravacoes.sql",
-    "supabase/voltas/20261227_registros.sql"
+    "supabase/voltas/20261227_registros.sql",
+    "supabase/voltas/20261227_teto_diario_ia.sql"
    ]
   },
   {
    "module": "tests",
    "files": 18,
-   "lines": 1647,
+   "lines": 1624,
    "tables": [],
    "exports": [
     "adminSession.ts: SeedAdminSessionOptions, seedAdminSession",
@@ -50367,13 +50491,11 @@
    ],
    "E2E_ADMIN_EMAIL": [
     "tests/e2e/helpers/adminSession.ts",
-    "tests/e2e/helpers/skipGuard.ts",
-    "tests/e2e/performance.spec.ts"
+    "tests/e2e/helpers/skipGuard.ts"
    ],
    "E2E_ADMIN_PASSWORD": [
     "tests/e2e/helpers/adminSession.ts",
-    "tests/e2e/helpers/skipGuard.ts",
-    "tests/e2e/performance.spec.ts"
+    "tests/e2e/helpers/skipGuard.ts"
    ],
    "E2E_SUPABASE_ANON_KEY": [
     "tests/e2e/helpers/adminSession.ts",
@@ -51829,6 +51951,7 @@
    "gate_ctx",
    "gravacao_escutas",
    "gravacao_transcricoes",
+   "ia_uso_diario",
    "index_usage",
    "migration_rollbacks",
    "migration_status",
@@ -65024,6 +65147,36 @@
     "table": "gravacao_escutas",
     "column": "ouvida_em",
     "rule": "default now()"
+   },
+   {
+    "table": "ia_uso_diario",
+    "column": "funcao",
+    "rule": "obrigatório; CHECK funcao ~ '^[a-z0-9-]{3,60}$'"
+   },
+   {
+    "table": "ia_uso_diario",
+    "column": "dia",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "ia_uso_diario",
+    "column": "chamadas",
+    "rule": "default 0; CHECK chamadas >= 0"
+   },
+   {
+    "table": "ia_uso_diario",
+    "column": "recusadas",
+    "rule": "default 0; CHECK recusadas >= 0"
+   },
+   {
+    "table": "ia_uso_diario",
+    "column": "teto",
+    "rule": "obrigatório; CHECK teto >= 0"
+   },
+   {
+    "table": "ia_uso_diario",
+    "column": "(tabela)",
+    "rule": "primary key (funcao, dia)"
    },
    {
     "table": "chave_mestra_registro",
@@ -95583,7 +95736,7 @@
    },
    {
     "file": "tests/e2e/performance.spec.ts",
-    "name": "should handle rapid requests to analyze-call"
+    "name": "should refuse rapid requests to analyze-call without session"
    },
    {
     "file": "tests/e2e/ramais-badge-colaborador.spec.ts",
@@ -101993,6 +102146,16 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "name": "ia_uso_so_admin_le",
+    "table": "ia_uso_diario",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(select public.is_admin())",
+    "check": "",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -107740,7 +107903,7 @@
     "args": "p_nome text, p_obtido anyelement, p_esperado anyelement",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin if p_obtido is distinct from p_esperado then raise exception 'FALHA %: esperado %, obtido %', p_nome, p_esperado, p_obtido; end if; raise notice 'OK %: %', p_nome, p_obtido; end",
@@ -107755,10 +107918,34 @@
     "args": "p_sql text",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "declare v_n bigint; begin execute p_sql; get diagnostics v_n = row_count; return 'linhas=' || v_n; exception when others then return sqlstate; end",
+    "raises": [],
+    "tables": []
+   },
+   "avisos": {
+    "args": "p_funcao text",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select count(distinct created_at) from public.notifications where source_id like 'ia\\_teto:' || p_funcao || ':%'",
+    "raises": [],
+    "tables": [
+     "notifications"
+    ]
+   },
+   "vagas": {
+    "args": "p_funcao text, p_vezes int",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text := ''; begin for i in 1..p_vezes loop v := v || case when (public.ia_reservar(p_funcao) ->> 'permitido')::boolean then 'S' else 'n' end; end loop; return v; end",
     "raises": [],
     "tables": []
    },
@@ -108460,7 +108647,7 @@
    {
     "function": "cobrar",
     "msg": "FALHA %: esperado %, obtido %",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
+    "src": "supabase/tests/teto_diario_ia_rls_test.sql"
    },
    {
     "function": "get_agent_financial_leaderboard",
@@ -112410,6 +112597,15 @@
      "public: is_admin_or_supervisor()"
     ]
    },
+   "ia_uso_diario": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: (select public.is_admin())"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "index_drop_audit": {
     "rls": "enabled",
     "SELECT": [
@@ -114274,6 +114470,7 @@
    "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+   "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -114293,6 +114490,7 @@
    "supabase/tests/redaction_log_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
+   "supabase/tests/teto_diario_ia_rls_test.sql",
    "supabase/tests/webhook_secrets_rls_test.sql"
   ],
   "security_definer_fns": [
@@ -117662,6 +117860,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "ia_uso_diario",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "ia_uso_diario",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ia_reservar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ia_reservar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -120021,6 +120251,7 @@
    ],
    "gravacao_transcricoes": [],
    "gravacao_escutas": [],
+   "ia_uso_diario": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -121241,7 +121472,7 @@
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`gravacoes_lista.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "207/224 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
+   "207/225 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -141988,7 +142219,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8749,
+   "lines": 8756,
    "exports": [
     "type Json",
     "type Database",
@@ -164643,6 +164874,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261227050000_teto_diario_ia.sql": {
+   "path": "supabase/migrations/20261227050000_teto_diario_ia.sql",
+   "lines": 105,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -165244,6 +165480,12 @@
    "lines": 75,
    "is_test": true
   },
+  "supabase/tests/teto_diario_ia_rls_test.sql": {
+   "path": "supabase/tests/teto_diario_ia_rls_test.sql",
+   "lines": 115,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/unique_conversation_message_id_rls_test.sql": {
    "path": "supabase/tests/unique_conversation_message_id_rls_test.sql",
    "lines": 125,
@@ -165298,6 +165540,10 @@
     "WHERE created_at < now() - interval '90 days';"
    ]
   },
+  "supabase/voltas/20261227_teto_diario_ia.sql": {
+   "path": "supabase/voltas/20261227_teto_diario_ia.sql",
+   "lines": 10
+  },
   "tests/e2e/auth.spec.ts": {
    "path": "tests/e2e/auth.spec.ts",
    "lines": 34,
@@ -165312,18 +165558,13 @@
   },
   "tests/e2e/performance.spec.ts": {
    "path": "tests/e2e/performance.spec.ts",
-   "lines": 73,
+   "lines": 50,
    "is_test": true,
    "env": [
-    "E2E_ADMIN_EMAIL",
-    "E2E_ADMIN_PASSWORD",
     "E2E_SUPABASE_ANON_KEY",
     "E2E_SUPABASE_URL",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
-   ],
-   "rule_comments": [
-    "A edge retorna 200 (sucesso), 429 (rate limit) ou 503 (se a IA"
    ],
    "temporal": [
     "await page.waitForSelector('text=Chamadas Recentes', { timeout: 5000 }).catch(() => {});"
@@ -165332,7 +165573,7 @@
     "Dashboard Performance and Lists",
     "should render call lists efficiently",
     "Edge Function Resilience",
-    "should handle rapid requests to analyze-call"
+    "should refuse rapid requests to analyze-call without session"
    ]
   },
   "tests/e2e/ramais-badge-colaborador.spec.ts": {
@@ -165583,10 +165824,25 @@
   }
  },
  "git": {
-  "sha": "5318ba91e9c0d095e0b56eb016d6cc39ced7880c",
+  "sha": "0c958f3ca2bdf40a7cf66c67445ba01a77dbe320",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0c958f3",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(ia): teto de chamadas de IA por função e por dia, com aviso ao administrador (#958)",
+    "files": [
+     "docs/agentes/edge-functions.md",
+     "src/integrations/supabase/types.ts",
+     "supabase/migrations/20261227050000_teto_diario_ia.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/teto_diario_ia_rls_test.sql",
+     "supabase/voltas/20261227_teto_diario_ia.sql",
+     "tests/e2e/performance.spec.ts"
+    ]
+   },
    {
     "sha": "5318ba9",
     "date": "2026-12-27",
@@ -166292,17 +166548,6 @@
      "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
      "supabase/tests/barramento_eventos_rls_test.sql"
     ]
-   },
-   {
-    "sha": "1b4837d",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(discador): chamada recebida é gravada como recebida (#913)",
-    "files": [
-     "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
-     "src/hooks/useMultiChannelCall.ts",
-     "src/pages/PhoneDialer.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -166319,6 +166564,10 @@
     5
    ],
    [
+    "supabase/migrations/manifest.json",
+    4
+   ],
+   [
     "scripts/ci/apply-migrations.sh",
     4
    ],
@@ -166327,11 +166576,15 @@
     4
    ],
    [
-    "docs/agentes/banco.md",
+    "docs/agentes/edge-functions.md",
     3
    ],
    [
-    "supabase/migrations/manifest.json",
+    "src/integrations/supabase/types.ts",
+    3
+   ],
+   [
+    "docs/agentes/banco.md",
     3
    ],
    [
@@ -166344,10 +166597,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "docs/agentes/edge-functions.md",
     2
    ],
    [
@@ -166380,10 +166629,6 @@
    ],
    [
     "supabase/functions/notify-new-device/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/redact-sensitive-audio/index.ts",
     2
    ]
   ]

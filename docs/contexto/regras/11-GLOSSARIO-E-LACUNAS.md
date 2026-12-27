@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5318ba91e9` · branch `main` · 2026-12-27 18:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c958f3ca2` · branch `main` · 2026-12-27 18:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -117,6 +117,7 @@
 | `hold_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `holidays` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `hot_desking_stations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `ia_uso_diario` | Chamadas de IA por funcao e dia (Sao Paulo). Quem escreve e so ia_reservar(). `teto` = o que valia na ultima chamada. | 6 colunas | migration |
 | `index_drop_audit` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `index_usage` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `ip_whitelist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -306,8 +307,7 @@
 | `RecActionType` (TS) | link \| function \| acknowledge |  | `src/hooks/useVoipRecommendations.ts` |
 | `VoipProvider` (TS) | nvoip \| directcall \| totalvoice \| generic \| wavoip |  | `src/hooks/useVoipTrunks.ts` |
 | `WavoipStatus` (TS) | disconnected \| connecting \| connected \| calling \| active \| error |  | `src/hooks/useWavoipCall.ts` |
-| `WEBHOOK_SECRETS_QUERY_KEY` (TS) | 'webhook-secrets' |  | `src/hooks/useWebhookSecrets.ts` |
-| … +62 linhas — lista completa em `context.json` | | | |
+| … +63 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -509,7 +509,7 @@
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `gravacoes_lista.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 207/224 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
+- 207/225 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

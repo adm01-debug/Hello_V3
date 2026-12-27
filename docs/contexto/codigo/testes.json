@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 707,
+ "total": 708,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
@@ -5810,9 +5810,9 @@
   {
    "arquivo": "tests/e2e/performance.spec.ts",
    "tipo": "e2e",
-   "linhas": 73,
+   "linhas": 50,
    "testa": [],
-   "casos": 6
+   "casos": 4
   },
   {
    "arquivo": "tests/e2e/ramais-badge-colaborador.spec.ts",
@@ -5948,6 +5948,7 @@
   "supabase/tests/search_path_helpers_valido_rls_test.sql",
   "supabase/tests/storage_objects_policies_rls_test.sql",
   "supabase/tests/sync_colaboradores_dp_rls_test.sql",
+  "supabase/tests/teto_diario_ia_rls_test.sql",
   "supabase/tests/unique_conversation_message_id_rls_test.sql",
   "supabase/tests/user_preferences_rls_test.sql",
   "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
