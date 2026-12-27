@@ -1132,6 +1132,40 @@
         }
       ],
       "observacao": "Pausa a exclusao de registro de login, auditoria e historico; a limpeza de contador tecnico continua."
+    },
+    {
+      "arquivo": "20261227050000_teto_diario_ia.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "ia_uso_diario"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ia_reservar"
+        }
+      ],
+      "observacao": "Teto de chamadas de IA por funcao e dia. Aplicar antes de publicar as funcoes que pedem vaga."
+    },
+    {
+      "arquivo": "20261227060000_avaliacao_nasce_rascunho.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "call_scorecards_valida_transicao"
+        }
+      ],
+      "observacao": "Avaliacao em rascunho pode ser gravada pelo servidor. Aplicar antes de publicar score-call e auto-scorecard."
+    },
+    {
+      "arquivo": "20261227085000_limpeza_diaria_pausada.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "daily-cleanup-old-logs"
+        }
+      ],
+      "observacao": "Plano B da 20261227090000: pausa a limpeza da noite. A 20261227090000 religa."
     }
   ],
   "medicao20261209": {

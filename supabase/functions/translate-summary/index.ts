@@ -1,10 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { resilientFetch } from '../_shared/resilience.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from '../_shared/validator.ts';
 import { TranslateSummaryBodySchema } from '../_shared/ai-body-schemas.ts';
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 
 const SUPPORTED = ['pt','en','es','fr','it','de','ja','zh'];
 
@@ -54,7 +53,6 @@ Deno.serve(async (req) => {
       });
     }
 
-    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
     const payload = {
       summary: summary.summary,
       main_topics: summary.main_topics,
@@ -67,32 +65,13 @@ Deno.serve(async (req) => {
 
     let aiRes: Response;
     try {
-      aiRes = await resilientFetch(
-        'lovable-ai:translate-summary',
-        AI_CHAT_URL,
-        {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ...AI_CHAT_DEFAULTS,
-            messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
-            response_format: { type: 'json_object' },
-          }),
-        },
-        { retry: { retries: 2, baseDelayMs: 400 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } },
-      );
+      ({ resposta: aiRes } = await conversarComIa('translate-summary', {
+        messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
+        response_format: { type: 'json_object' },
+      }, { insistir: true }));
     } catch (err) {
-      console.error('translate-summary resilient error', err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'AI gateway indisponível', circuit_open: true }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
-
-    if (aiRes.status === 429) return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Rate limit' }), { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
-    if (aiRes.status === 402) return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Créditos esgotados' }), { status: 402, headers: { ...cors, 'Content-Type': 'application/json' } });
-    if (!aiRes.ok) {
-      const t = await aiRes.text();
-      console.error('AI error', aiRes.status, t);
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'AI gateway error' }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const json = await aiRes.json();
