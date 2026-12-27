@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 47,
+ "total": 49,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -97,7 +97,7 @@
   {
    "arquivo": "scripts/ci/apply-migrations.sh",
    "descricao": "Etapa 134 - aplica as migrations do repositorio num Postgres vazio e registra cada falha. O objetivo nao e \"passar de qualquer jeito\": e provar (ou refutar)",
-   "linhas": 921,
+   "linhas": 935,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -118,6 +118,15 @@
    "workflows": [
     "ci.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-contratos-edge.mjs",
+   "descricao": "* Guard de contrato de corpo das edge functions.",
+   "linhas": 413,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {
@@ -202,6 +211,20 @@
    "env": [],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/testes-em-producao.mjs",
+   "descricao": "* Roda, em sessao somente leitura, os testes de supabase/tests listados em testes-em-producao.txt.",
+   "linhas": 96,
+   "env": [
+    "DATABASE_URL"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml",
+    "migrations.yml"
+   ],
    "orfao": false
   },
   {
@@ -468,7 +491,7 @@
   {
    "arquivo": "scripts/inventario/gerar-catalogo-edges.mjs",
    "descricao": "* Catalogo publico das edge functions -> docs/edge-functions/README.md",
-   "linhas": 213,
+   "linhas": 229,
    "env": [],
    "npm_scripts": [],
    "workflows": [

@@ -32,6 +32,7 @@
   "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
   "supabase/functions/_shared/__tests__/capture-handler.ts",
   "supabase/functions/_shared/__tests__/client-ip.test.ts",
+  "supabase/functions/_shared/__tests__/contrato_test.ts",
   "supabase/functions/_shared/__tests__/cors.test.ts",
   "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
   "supabase/functions/_shared/__tests__/gravacao.test.ts",
@@ -58,6 +59,7 @@
   "supabase/functions/_shared/client-ip.ts",
   "supabase/functions/_shared/client-ip_test.ts",
   "supabase/functions/_shared/constant-time.ts",
+  "supabase/functions/_shared/contract.ts",
   "supabase/functions/_shared/cors.ts",
   "supabase/functions/_shared/cors_test.ts",
   "supabase/functions/_shared/cron-db-token.ts",
@@ -397,7 +399,7 @@
    "nome": "chat-widget-session",
    "entrada": "supabase/functions/chat-widget-session/index.ts",
    "arquivos": 3,
-   "linhas": 283,
+   "linhas": 284,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -418,6 +420,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -436,7 +439,7 @@
    "nome": "chatbot-respond",
    "entrada": "supabase/functions/chatbot-respond/index.ts",
    "arquivos": 3,
-   "linhas": 338,
+   "linhas": 339,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -462,6 +465,7 @@
     "ai-gateway.ts",
     "auth.ts",
     "constant-time.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -1189,7 +1193,7 @@
    "nome": "embed-kb-article",
    "entrada": "supabase/functions/embed-kb-article/index.ts",
    "arquivos": 1,
-   "linhas": 120,
+   "linhas": 121,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1210,6 +1214,7 @@
    ],
    "usa_shared": [
     "auth.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -1827,8 +1832,8 @@
   {
    "nome": "login-attempt",
    "entrada": "supabase/functions/login-attempt/index.ts",
-   "arquivos": 1,
-   "linhas": 69,
+   "arquivos": 2,
+   "linhas": 105,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1844,6 +1849,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "client-ip.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts"
@@ -1854,13 +1860,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "notify-blocked-ip",
    "entrada": "supabase/functions/notify-blocked-ip/index.ts",
    "arquivos": 1,
-   "linhas": 166,
+   "linhas": 167,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1879,6 +1885,7 @@
    ],
    "usa_shared": [
     "auth.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "html.ts",
@@ -1898,7 +1905,7 @@
    "nome": "notify-new-device",
    "entrada": "supabase/functions/notify-new-device/index.ts",
    "arquivos": 1,
-   "linhas": 189,
+   "linhas": 190,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1916,6 +1923,7 @@
    ],
    "usa_shared": [
     "auth.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "html.ts",
@@ -2154,8 +2162,8 @@
   {
    "nome": "request-password-reset",
    "entrada": "supabase/functions/request-password-reset/index.ts",
-   "arquivos": 2,
-   "linhas": 150,
+   "arquivos": 3,
+   "linhas": 194,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2174,6 +2182,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "client-ip.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts"
@@ -2184,7 +2193,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "rls-audit",
@@ -2555,8 +2564,8 @@
   {
    "nome": "teams-fetch-recordings",
    "entrada": "supabase/functions/teams-fetch-recordings/index.ts",
-   "arquivos": 1,
-   "linhas": 167,
+   "arquivos": 2,
+   "linhas": 207,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2577,6 +2586,7 @@
     "login.microsoftonline.com"
    ],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts"
@@ -2587,7 +2597,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "transcribe-recording",
@@ -3722,8 +3732,8 @@
   {
    "nome": "webhook-handler",
    "entrada": "supabase/functions/webhook-handler/index.ts",
-   "arquivos": 1,
-   "linhas": 135,
+   "arquivos": 3,
+   "linhas": 231,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3742,6 +3752,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
     "external-payload-schemas.ts",
     "hmac.ts",
@@ -3751,7 +3762,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 2
   },
   {
    "nome": "whatsapp-inbound",

@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1532)",
+   "TypeScript (1544)",
    "SQL (481)",
-   "Markdown (150)",
-   "JavaScript (41)",
+   "Markdown (151)",
+   "JavaScript (44)",
    "JSON (15)",
    "YAML (10)",
    "Python (6)",
@@ -187,6 +187,7 @@
     "scripts/ci/check-locale-format.mjs",
     "scripts/ci/check-migrations.mjs",
     "scripts/ci/run-rls-tests.sh",
+    "scripts/ci/testes-em-producao.mjs",
     "scripts/codemod-safe-number.mjs",
     "scripts/guard-edge-numeric.mjs",
     "scripts/guard-supabase-error.mjs",
@@ -362,6 +363,7 @@
     "issues: write"
    ],
    "scripts_usados": [
+    "scripts/ci/testes-em-producao.mjs",
     "scripts/ci/vigia-schema-producao.mjs"
    ],
    "npm_scripts": [],
@@ -701,6 +703,10 @@
     "arquivos": 9
    },
    {
+    "host": "test.invalid",
+    "arquivos": 5
+   },
+   {
     "host": "exemplo.test",
     "arquivos": 4
    },
@@ -785,6 +791,10 @@
     "arquivos": 1
    },
    {
+    "host": "edge.test",
+    "arquivos": 1
+   },
+   {
     "host": "evil.com.br",
     "arquivos": 1
    },
@@ -830,10 +840,6 @@
    },
    {
     "host": "qualquer-coisa.lovable.app",
-    "arquivos": 1
-   },
-   {
-    "host": "test.invalid",
     "arquivos": 1
    },
    {

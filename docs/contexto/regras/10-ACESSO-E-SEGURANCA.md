@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3bccbf426a` · branch `main` · 2026-12-27 13:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8b887fc04` · branch `main` · 2026-12-27 14:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -243,7 +243,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 211 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 214 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -316,6 +316,7 @@
 - `supabase/functions/health-check/__tests__/slo-targets_test.ts`
 - `supabase/functions/health-check/index.ts`
 - `supabase/functions/ldap-sync/index.ts`
+- `supabase/functions/login-attempt/__tests__/contrato.test.ts`
 - `supabase/functions/login-attempt/index.ts`
 - `supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts`
 - `supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts`
@@ -325,6 +326,7 @@
 - `supabase/functions/process-digest/index.ts`
 - `supabase/functions/record-consent/index.ts`
 - `supabase/functions/redact-sensitive-audio/index.ts`
+- `supabase/functions/request-password-reset/__tests__/contrato.test.ts`
 - `supabase/functions/request-password-reset/index.ts`
 - `supabase/functions/rls-audit/index.ts`
 - `supabase/functions/score-call-attempt/index.ts`
@@ -358,7 +360,8 @@
 - `supabase/functions/webauthn-authenticate/index.ts`
 - `supabase/functions/webauthn-challenge/__tests__/index.test.ts`
 - `supabase/functions/webauthn-challenge/index.ts`
-- `supabase/functions/webhook-handler/index.ts`
+- `supabase/functions/webhook-handler/__tests__/handler.test.ts`
+- `supabase/functions/webhook-handler/handler.ts`
 - `supabase/functions/whatsapp-inbound/index.ts`
 - `supabase/migrations/20260315143858_create_geo_tables_retroativo.sql`
 - `supabase/migrations/20260417001429_4d360a46-05bd-40b3-a5db-9ad5586337f2.sql`
@@ -392,10 +395,7 @@
 - `supabase/migrations/20261126100000_edge_function_urls_from_vault.sql`
 - `supabase/migrations/20261126101000_revoke_anon_login_rpcs.sql`
 - `supabase/migrations/20261126120000_deal_pipeline_snapshots.sql`
-- `supabase/migrations/20261126140000_client_errors.sql`
-- `supabase/migrations/20261126170000_cron_watchdog.sql`
-- `supabase/migrations/20261126190000_cron_watchdog_privilegios.sql`
-- … +61 (lista completa em `context.json`)
+- … +64 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

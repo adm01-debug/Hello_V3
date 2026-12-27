@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3bccbf426a6ec63e767ffc989c41aa96dde4d5b8",
+  "sha": "a8b887fc046849c24ad59a207cb4d1236b2199e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 13:54 UTC",
-  "files_total": 2304,
-  "code_files": 2060,
-  "code_lines": 263869
+  "generated_at": "2026-12-27 14:04 UTC",
+  "files_total": 2321,
+  "code_files": 2075,
+  "code_lines": 266313
  },
  "version": "1.3.2",
- "facts_hash": "ed96671c75550145",
+ "facts_hash": "1554f0de71ea37e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,10 +197,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 767,
+   ".ts": 779,
    ".tsx": 765,
    ".sql": 481,
-   ".mjs": 39,
+   ".mjs": 42,
    ".py": 6,
    ".js": 2
   },
@@ -44274,24 +44274,21 @@
     "name": "webhook-handler",
     "file": "supabase/functions/webhook-handler/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
      "webhook_secrets"
     ],
-    "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
-    "idempotency": true
+    "idempotency": false
    },
    {
     "name": "whatsapp-inbound",
@@ -45759,8 +45756,8 @@
   },
   {
    "module": "scripts",
-   "files": 48,
-   "lines": 12120,
+   "files": 51,
+   "lines": 12697,
    "tables": [
     "a",
     "contacts",
@@ -45782,6 +45779,7 @@
     "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir, conferirContraManifesto",
     "gerar.unit.mjs: AppRoutes, useContacts",
     "carga.py: ler_origem, montar, inteiro, resumo, Hello, Feito",
+    "testes-em-producao.mjs: PASTA, LISTA, lerLista, motivosDeRecusa",
     "verificar-schema.mjs: avaliar, migrationsForaDoManifesto, montarRelatorio",
     "vigia-schema-producao.mjs: lerMigrations, blocosDeTabela, encontrarOrfaos",
     "gerar-banco.mjs: PROJETO_OFICIAL, LIMIARES, PARECE_CREDENCIAL, extrairInventario, contarUsoNoCodigo, LEDGER_TOLERANCIA",
@@ -45850,14 +45848,17 @@
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/carga-ligacoes-bitrix/carga.py",
     "scripts/ci/check-claude-md-integrity.mjs",
+    "scripts/ci/check-contratos-edge.mjs",
     "scripts/ci/check-csp.mjs",
     "scripts/ci/check-dark-theme.mjs",
     "scripts/ci/check-env-example.mjs",
     "scripts/ci/check-locale-format.mjs",
     "scripts/ci/check-migrations.mjs",
     "scripts/ci/check-verify-jwt.mjs",
+    "scripts/ci/testes-em-producao.mjs",
     "scripts/ci/verificar-schema.mjs",
     "scripts/ci/vigia-schema-producao.mjs",
+    "scripts/ci/__tests__/testes-em-producao.test.mjs",
     "scripts/ci/__tests__/verificar-schema.test.mjs",
     "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
     "scripts/diagnostico/check-cfmlmc-db.mjs",
@@ -46928,8 +46929,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 299,
-   "lines": 36742,
+   "files": 311,
+   "lines": 38609,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -47035,6 +47036,7 @@
     "call-patterns.ts: CallSample, Bucket, PatternRow, ContactPattern, ANSWERED_MIN_SECONDS, answeredCall",
     "client-ip.ts: isIpLiteral, clientIpFromHeaders",
     "constant-time.ts: mesmaString",
+    "contract.ts: VALIDATION_ERROR_CODE, INVALID_JSON_CODE, VALIDATION_ERROR_MESSAGE, INVALID_JSON_MESSAGE, ContractFieldError, ContractErrorBody",
     "cors.ts: getCorsOrigin, buildCorsHeaders",
     "cron-db-token.ts: SEGREDO_CRON_FILA_CRM, tokenDoBearer, tokenCronValido",
     "digest.ts: UsuarioDigest, NotificacaoResumo, LeitorNotificacoes, desdeDoUsuario, ResultadoLeitura, lerNotificacoesEmLote",
@@ -47064,8 +47066,7 @@
     "banco-por-acesso.ts: Cenario, chamar",
     "capture-handler.ts: capturarHandler",
     "local-supabase.ts: edgeLocalDisponivel, MOTIVO_IGNORADO",
-    "api.ts: PedidoListarSchema, PedidoAtualizarSchema, PedidoApiSchema, PedidoApi, lerPedidoApi, criarHandlerApi",
-    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura"
+    "api.ts: PedidoListarSchema, PedidoAtualizarSchema, PedidoApiSchema, PedidoApi, lerPedidoApi, criarHandlerApi"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
@@ -47099,6 +47100,7 @@
     "supabase/functions/_shared/client-ip.ts",
     "supabase/functions/_shared/client-ip_test.ts",
     "supabase/functions/_shared/constant-time.ts",
+    "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/cors.ts",
     "supabase/functions/_shared/cors_test.ts",
     "supabase/functions/_shared/cron-db-token.ts",
@@ -47147,6 +47149,7 @@
     "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
     "supabase/functions/_shared/__tests__/capture-handler.ts",
     "supabase/functions/_shared/__tests__/client-ip.test.ts",
+    "supabase/functions/_shared/__tests__/contrato_test.ts",
     "supabase/functions/_shared/__tests__/cors.test.ts",
     "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
     "supabase/functions/_shared/__tests__/gravacao.test.ts",
@@ -47159,9 +47162,7 @@
     "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
     "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
     "supabase/functions/_shared/promo-tarefas/api.ts",
-    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
-    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-    "supabase/functions/_shared/promo-tarefas/banco.ts"
+    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts"
    ]
   },
   {
@@ -47623,7 +47624,7 @@
      "supabase/functions/database-cleanup/index.ts",
      "supabase/functions/ldap-sync/index.ts",
      "supabase/functions/webauthn-authenticate/index.ts",
-     "supabase/functions/webhook-handler/index.ts"
+     "supabase/functions/webhook-handler/handler.ts"
     ]
    },
    "badges": {
@@ -50439,6 +50440,9 @@
     "supabase/functions/_shared/__tests__/cors.test.ts",
     "supabase/functions/_shared/cors.ts"
    ],
+   "DATABASE_URL": [
+    "scripts/ci/testes-em-producao.mjs"
+   ],
    "DB_HOST": [
     "scripts/diagnostico/check-cfmlmc-db.mjs",
     "scripts/diagnostico/check-rls.mjs",
@@ -50812,7 +50816,7 @@
     "supabase/functions/voip-trunks-manage/index.ts",
     "supabase/functions/webauthn-authenticate/index.ts",
     "supabase/functions/webauthn-challenge/index.ts",
-    "supabase/functions/webhook-handler/index.ts",
+    "supabase/functions/webhook-handler/handler.ts",
     "supabase/functions/whatsapp-inbound/index.ts"
    ],
    "SUPABASE_SNAPSHOT_PUBLICACAO": [
@@ -50933,7 +50937,7 @@
     "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
     "supabase/functions/webauthn-authenticate/index.ts",
     "supabase/functions/webauthn-challenge/index.ts",
-    "supabase/functions/webhook-handler/index.ts",
+    "supabase/functions/webhook-handler/handler.ts",
     "supabase/functions/whatsapp-inbound/index.ts",
     "supabase/functions/whatsapp-rewrite/index.ts"
    ],
@@ -51293,7 +51297,7 @@
     "supabase/functions/_shared/sip-secret.ts"
    ],
    "webhook_inbox_receive": [
-    "supabase/functions/webhook-handler/index.ts"
+    "supabase/functions/webhook-handler/handler.ts"
    ],
    "x": [
     "scripts/inventario/gerar-rotas.mjs"
@@ -52661,10 +52665,38 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/login-attempt/schema.ts",
+    "name": "LoginAttemptBodySchema",
+    "kind": "object",
+    "body": "{ email: z.string({ required_error: \"O campo 'email' e obrigatorio\" }) .trim() .min(1, \"O campo 'email' e obrigatorio\") .max(255, \"O campo 'email' deve ter no maximo 255 caracteres\") .toLowerCase() .refine((valor) => valor.includes(\"@\"), \"O campo 'email' deve conter '@'\"), action: z.enum([\"check\", \"fail\", \"success\"], { required_error: \"O campo 'action' e obrigatorio\", invalid_type_error: \"O campo 'action' deve ser 'check', 'fail' ou 'success'\", }), }",
+    "refines": [
+     "O campo "
+    ],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/ouvir-gravacao/index.ts",
     "name": "Corpo",
     "kind": "object",
     "body": "{ gravacao_id: z.string().uuid() }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/request-password-reset/schema.ts",
+    "name": "RequestPasswordResetBodySchema",
+    "kind": "object",
+    "body": "{ email: z .string({ required_error: 'Email e obrigatorio', invalid_type_error: 'Email deve ser texto' }) // `.max()` ANTES do `.trim()`: `normalizarEmail` (email.ts:15) media o valor // CRU, entao medir o aparado aceitaria 256 caracteres com espaco na ponta num // endpoint anonimo que varre ate 20 paginas de `auth.admin.listUsers`. .max(TAMANHO_MAXIMO_EMAIL, `Email deve ter no maximo ${TAMANHO_MAXIMO_EMAIL} caracteres`) .trim() .min(1, 'Email e obrigatorio') .transform(normalizarEmail) // Inalcancavel depois do `.trim().min(1).max(...)` (nao sobra valor para o // qual `normalizarEmail` devolva `null`); fica porque e ele que estreita o // tipo de `string | null` para `string` — sem ele o handler quebra. .refine((valor): valor is string => valor !== null, { message: 'Email invalido' }), }",
+    "refines": [
+     "Email invalido"
+    ],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/teams-fetch-recordings/schema.ts",
+    "name": "TeamsFetchRecordingsBodySchema",
+    "kind": "object",
+    "body": "{}",
     "refines": [],
     "chain": []
    },
@@ -53557,6 +53589,16 @@
     "file": "src/pages/roles/types.ts",
     "name": "ROLES_ATRIBUIVEIS",
     "values": "'admin', 'supervisor', 'agent'"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "ContractVersionFonte",
+    "values": "query | header | default"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "CONTRACT_VERSIONS",
+    "values": "\"v1\", \"v2\""
    },
    {
     "file": "supabase/functions/_shared/mos.ts",
@@ -56983,6 +57025,22 @@
     "text": "* Retorna o IP do cliente apenas quando ele e um literal valido; senao null. */"
    },
    {
+    "file": "supabase/functions/_shared/contract.ts",
+    "text": "* Contrato unico de validacao das edges: um so formato de erro 422 e um so"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "text": "formas com um codigo so. Daqui para frente toda falha de validacao de corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "text": "*   422 { code: \"VALIDATION_ERROR\", message: \"Validation failed\", fields: [{ field, message, error }] }"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "text": "* A origem importa porque a reacao a uma versao desconhecida nao pode ser a mesma"
+   },
+   {
     "file": "supabase/functions/_shared/cron-db-token.ts",
     "text": "SECURITY DEFINER, executavel apenas por postgres/service_role"
    },
@@ -57355,6 +57413,14 @@
     "text": "que uma tendencia: burn_rate de 1 e o alvo, nao o limite."
    },
    {
+    "file": "supabase/functions/login-attempt/schema.ts",
+    "text": "O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts"
+   },
+   {
+    "file": "supabase/functions/login-attempt/schema.ts",
+    "text": "// O criterio de \"@\" e proposital: NAO use `.email()` aqui. A regra do Zod recusa"
+   },
+   {
     "file": "supabase/functions/notify-blocked-ip/index.ts",
     "text": "(esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer"
    },
@@ -57373,6 +57439,10 @@
    {
     "file": "supabase/functions/request-password-reset/index.ts",
     "text": "Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/index.ts",
+    "text": "Formato unico de falha de validacao (422 VALIDATION_ERROR) no lugar do"
    },
    {
     "file": "supabase/functions/search-calls/index.ts",
@@ -66745,6 +66815,31 @@
     "value": "5"
    },
    {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "VALIDATION_ERROR_CODE",
+    "value": "\"VALIDATION_ERROR\""
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "INVALID_JSON_CODE",
+    "value": "\"INVALID_JSON\""
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "VALIDATION_ERROR_MESSAGE",
+    "value": "\"Validation failed\""
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "INVALID_JSON_MESSAGE",
+    "value": "\"Invalid JSON payload\""
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "DEFAULT_CONTRACT_VERSION",
+    "value": "\"v1\""
+   },
+   {
     "file": "supabase/functions/_shared/cron-db-token.ts",
     "name": "SEGREDO_CRON_FILA_CRM",
     "value": "'crm_sync_cron_token'"
@@ -72904,6 +72999,24 @@
     "body": "const { from, to, inProgress } = shiftWindow(shift, now); const totalShiftMinutes = minutesBetween(new Date(shift.start_time).getTime(), new Date(shift.end_time).getTime()); const windowMinutes = minutesBetween(from, to); const breakMinutes = Math.max(0, shift.break_minutes ?? 0); const breakShare = totalShiftMinutes > 0 ? breakMinutes * (windowMinutes / totalShiftMinutes) : 0; const scheduledMinutes = Math.max(0, Math.round(windowMinutes - breakShare)); const points = [...history] .filter((p) = …"
    },
    {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "validationErrorBody",
+    "params": "error: z.ZodError, requestId?: string",
+    "body": "return { code: VALIDATION_ERROR_CODE, message: VALIDATION_ERROR_MESSAGE, fields: fieldErrorsFromZod(error), ...(requestId ? { request_id: requestId } : {}), };"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "validationErrorResponse",
+    "params": "error: z.ZodError, extraHeaders: Record<string, string> = {}, requestId?: string,",
+    "body": "return jsonResponse(validationErrorBody(error, requestId), 422, extraHeaders);"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "name": "invalidJsonResponse",
+    "params": "extraHeaders: Record<string, string> = {}, requestId?: string,",
+    "body": "return jsonResponse( { code: INVALID_JSON_CODE, message: INVALID_JSON_MESSAGE, ...(requestId ? { request_id: requestId } : {}), }, 400, extraHeaders, );"
+   },
+   {
     "file": "supabase/functions/_shared/gravacao.ts",
     "name": "caminhoValido",
     "params": "caminho: unknown",
@@ -74001,6 +74114,26 @@
    }
   ],
   "tests": [
+   {
+    "file": "scripts/ci/__tests__/testes-em-producao.test.mjs",
+    "name": "todo teste da lista existe, sem repetir, e nao escreve"
+   },
+   {
+    "file": "scripts/ci/__tests__/testes-em-producao.test.mjs",
+    "name": "nenhum teste que apaga, troca estrutura ou abre conexao esta na lista"
+   },
+   {
+    "file": "scripts/ci/__tests__/testes-em-producao.test.mjs",
+    "name": "recusa cada tipo de comando perigoso, em qualquer caixa e com transacao revertida"
+   },
+   {
+    "file": "scripts/ci/__tests__/testes-em-producao.test.mjs",
+    "name": "aceita leitura, comentario e mensagem que so citam os comandos"
+   },
+   {
+    "file": "scripts/ci/__tests__/testes-em-producao.test.mjs",
+    "name": "a producao so roda por este caminho"
+   },
    {
     "file": "scripts/ci/__tests__/verificar-schema.test.mjs",
     "name": "objeto existe -> presente"
@@ -89174,6 +89307,138 @@
     "name": "clientIpFromHeaders so devolve IP literal valido"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "campo devolve field, message e o alias error identico a message"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "fieldErrorsFromZod une caminho aninhado por ponto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "fieldErrorsFromZod usa _body para erro sem caminho (falha na raiz)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "fieldErrorsFromZod nunca devolve lista vazia (strict com chave desconhecida)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "fieldErrorsFromZod lista todos os campos quando ha varios erros"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "validationErrorBody traz code e message canonicos"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "validationErrorResponse: 422, JSON, headers extras e corpo igual a validationErrorBody"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "invalidJsonResponse: 400, INVALID_JSON e sem a chave fields"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "parseContract devolve o dado tipado no caminho feliz"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "parseContract devolve 422 no formato unico quando o schema recusa"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "parseContract aponta _body quando o corpo nao e objeto"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersion sem parametro cai no default v1"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersion aceita ?v=v2 e so a forma literal"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersion le o header x-contract-version"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersion devolve null para versao desconhecida"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersion: parametro de URL tem precedencia sobre o header"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "unknownVersionResponse: 422 em _version citando as versoes aceitas"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "unknownVersionResponse trunca a versao pedida em 16 caracteres"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersionDetalhada: sem pedido nenhum -> default v1, fonte "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersionDetalhada: ?v=v2 -> v2 com fonte "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersionDetalhada: ?v=2 e ?v=V2 sao desconhecidos (sem normalizar)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersionDetalhada: header -> fonte "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersionDetalhada: desconhecida na query devolve version null, pedida crua e fonte "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersionDetalhada: desconhecida no header devolve fonte "
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersionDetalhada: query vence o header quando as duas vem"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersionDetalhada: ?v= vazio ou so espaco conta como ausente e segue para o header"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "resolveContractVersion segue devolvendo so a versao (inclusive com ?v= vazio + header)"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "validationErrorBody: sem requestId nao inventa a chave request_id"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "validationErrorBody: com requestId repete o id no corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "validationErrorResponse: request_id sai no corpo alem do header"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "invalidJsonResponse: request_id opcional no corpo, sem mexer em code/message"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "unknownVersionResponse: request_id opcional no corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/contrato_test.ts",
+    "name": "parseContract: repassa o requestId para o corpo do 422"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/cors.test.ts",
     "name": "cors: origem de producao (Vercel) e ecoada"
    },
@@ -90866,6 +91131,70 @@
     "name": "170 - webhook: alvo de 1% de erro continua tolerancia de 1%"
    },
    {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: payload valido e aceito nas tres acoes"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: email com maiusculas e espacos sai normalizado (trim + lowercase)"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: chave extra nao quebra chamador antigo"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: campo obrigatorio ausente aponta o campo"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: action fora do enum e 422 no campo action"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: email vazio ou so espacos e 422 no campo email"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: email sem formato de e-mail e 422"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: email com 256+ caracteres e 422 no campo email"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: tipo errado em email ou action e 422"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: corpo que nao e objeto vira o campo _body"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt: e-mail de dominio interno continua aceito (regra antiga)"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt (handler): corpo nao-JSON devolve 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt (handler): corpo ausente devolve 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt (handler): email numero e action invalida devolvem 422 nos dois campos"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt (handler): payload valido responde 200, nao 422 nem 400"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+    "name": "login-attempt (handler): e-mail chega normalizado na RPC de lockout"
+   },
+   {
     "file": "supabase/functions/notify-blocked-ip/__tests__/index.test.ts",
     "name": "notify-blocked-ip: sem header Authorization devolve 401"
    },
@@ -91002,6 +91331,54 @@
     "name": "quem enxerga continua recebendo a contagem, com registro"
    },
    {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: payload valido passa no schema e normaliza"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: payload valido nao cai em 422"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: email ausente devolve 422 apontando email"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: email numero devolve 422"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: email array devolve 422"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: email vazio devolve 422"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: email so de espaco e recusado pelo schema"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: email so de espaco devolve 422 no handler"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: email acima do teto devolve 422"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: corpo nao-objeto devolve 422 em _body"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: corpo nao-JSON devolve 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+    "name": "request-password-reset: corpo ausente devolve 400 INVALID_JSON"
+   },
+   {
     "file": "supabase/functions/request-password-reset/__tests__/index.test.ts",
     "name": "request-password-reset: normaliza caixa e espacos"
    },
@@ -91116,6 +91493,34 @@
    {
     "file": "supabase/functions/send-notification/__tests__/index.test.ts",
     "name": "send-notification: contemHtml barra markup e libera texto comum"
+   },
+   {
+    "file": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+    "name": "teams-fetch-recordings: objeto vazio passa no schema"
+   },
+   {
+    "file": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+    "name": "teams-fetch-recordings: chave extra segue aceita (schema nao-estrito)"
+   },
+   {
+    "file": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+    "name": "teams-fetch-recordings: body {} da tela passa a validacao e para no 503 de nao-configurado"
+   },
+   {
+    "file": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+    "name": "teams-fetch-recordings: corpo ausente passa a validacao e para no 503 de nao-configurado"
+   },
+   {
+    "file": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+    "name": "teams-fetch-recordings: corpo nao-objeto devolve 422 em _body"
+   },
+   {
+    "file": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+    "name": "teams-fetch-recordings: corpo nao-JSON devolve 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+    "name": "teams-fetch-recordings: corpo invalido sem auth continua 401"
    },
    {
     "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
@@ -91700,6 +92105,170 @@
    {
     "file": "supabase/functions/webauthn-challenge/__tests__/index.test.ts",
     "name": "webauthn-challenge: e-mail sem passkey responde 404"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 1: payload valido e aceito"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 1: payload valido com campos extras (catchall) e aceito"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 2: campo obrigatorio ausente (type) -> 422 apontando o campo"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 2: campo obrigatorio ausente (id) -> 422 apontando o campo"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 3: tipo incorreto (numero onde espera string) -> 422"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 3: tipo incorreto (string onde espera objeto em data) -> 422"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 3: numero nao finito em latency_ms -> 422"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 4: valor vazio ("
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 4: array onde espera objeto (data: []) -> 422"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V1 - caso 5: corpo que nao e objeto -> 422 com fields[0].field === "
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 1: payload valido e aceito"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 1: campos extras continuam aceitos (catchall herdado do V1)"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 2: source ausente -> 422 apontando "
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 2: timestamp ausente -> 422 apontando "
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 2: data ausente -> 422 apontando "
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 3: tipo incorreto (numero em timestamp) -> 422"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 3: timestamp fora do ISO-8601 -> 422"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 3: tipo incorreto (array em data) -> 422"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 4: valor vazio ("
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 4: valor vazio ("
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "V2 - caso 5: corpo que nao e objeto -> 422 com fields[0].field === "
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "retrocompatibilidade: payload so com id+type segue valido em V1 e e recusado em V2"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "retrocompatibilidade: timestamp em epoch continua valido no V1 e cai no V2"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "parseContract: V1 valido devolve ok com o dado tipado"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "parseContract: V2 invalido devolve 422 no formato unico com os headers passados"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "caso 6: corpo que nao e JSON -> 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+    "name": "versao desconhecida -> 422 com fields[0].field === "
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: sem ?v= e corpo V1 valido nao cai em 422 (grava na inbox)"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: ?v=v2 com corpo so de id+type devolve 422 apontando source/timestamp/data"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: ?v=v2 com corpo V2 completo e aceito e grava o source como provider"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: corpo V1 invalido (sem type) devolve 422 e nao grava na inbox"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: corpo V1 com latency_ms Infinity devolve 422 (regra numerica finita)"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: corpo que e JSON mas nao e objeto devolve 422 em _body"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: ?v=1.0 (desconhecida na query) NAO e 422 — cai no v1 e avisa no log"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: header x-contract-version desconhecido devolve 422 em _version"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: header x-contract-version v2 escolhe o schema V2"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: ?v= vazio nao engole o header x-contract-version"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: corpo nao-JSON devolve 400 INVALID_JSON com request_id no corpo"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "handler: assinatura errada devolve 401 e nao grava nada na inbox"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "providerDaInbox: documenta o provider de hoje (risco de chave do V2)"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+    "name": "crmActionFor: mapeia os tipos conhecidos e devolve null no resto"
    },
    {
     "file": "supabase/functions/whatsapp-inbound/contract.test.ts",
@@ -110273,6 +110842,7 @@
    "supabase/functions/health-check/__tests__/slo-targets_test.ts",
    "supabase/functions/health-check/index.ts",
    "supabase/functions/ldap-sync/index.ts",
+   "supabase/functions/login-attempt/__tests__/contrato.test.ts",
    "supabase/functions/login-attempt/index.ts",
    "supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts",
    "supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts",
@@ -110282,6 +110852,7 @@
    "supabase/functions/process-digest/index.ts",
    "supabase/functions/record-consent/index.ts",
    "supabase/functions/redact-sensitive-audio/index.ts",
+   "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
    "supabase/functions/request-password-reset/index.ts",
    "supabase/functions/rls-audit/index.ts",
    "supabase/functions/score-call-attempt/index.ts",
@@ -110315,7 +110886,8 @@
    "supabase/functions/webauthn-authenticate/index.ts",
    "supabase/functions/webauthn-challenge/__tests__/index.test.ts",
    "supabase/functions/webauthn-challenge/index.ts",
-   "supabase/functions/webhook-handler/index.ts",
+   "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+   "supabase/functions/webhook-handler/handler.ts",
    "supabase/functions/whatsapp-inbound/index.ts",
    "supabase/migrations/20260315143858_create_geo_tables_retroativo.sql",
    "supabase/migrations/20260417001429_4d360a46-05bd-40b3-a5db-9ad5586337f2.sql",
@@ -118017,6 +118589,30 @@
     "// com >= 50% do tamanho de la. CLAUDE.md fica de fora: e so `@AGENTS.md` por design."
    ]
   },
+  "scripts/ci/check-contratos-edge.mjs": {
+   "path": "scripts/ci/check-contratos-edge.mjs",
+   "lines": 413,
+   "params": [
+    {
+     "name": "FUNCTIONS_DIR",
+     "value": "'supabase/functions'"
+    }
+   ],
+   "rule_comments": [
+    "* Problema que ele fecha: o formato unico de erro de validacao",
+    "(422 `{ code: \"VALIDATION_ERROR\", message: \"Validation failed\", fields: [...] }`,",
+    "Cada entrada diz onde a validacao de hoje mora E qual corpo de erro ela",
+    "(`validate(body, {...})`, de `_shared/validate-schema.ts`): tem validacao, mas",
+    "alguem escrever a matriz de casos. Afrouxar a regra do teste deixaria o buraco",
+    "Comentario nao e codigo: `// const body = await req.json()` nao pode marcar a",
+    "teste nao pode marcar a edge como leitora, nem um `.safeParse()` de teste",
+    "atravessando modulos, com limite de profundidade contra ciclo."
+   ],
+   "doc": "!/usr/bin/env node",
+   "side_effects": [
+    "notify"
+   ]
+  },
   "scripts/ci/check-csp.mjs": {
    "path": "scripts/ci/check-csp.mjs",
    "lines": 93,
@@ -118078,6 +118674,32 @@
    ],
    "doc": "!/usr/bin/env node Etapa 054: toda edge function precisa ter o verify_jwt declarado. O default implicito (true) foi a causa de anos de 401 silencioso em edges chamadas por pg_cron (bearer opaco) e por webhook de terceiro."
   },
+  "scripts/ci/testes-em-producao.mjs": {
+   "path": "scripts/ci/testes-em-producao.mjs",
+   "lines": 96,
+   "exports": [
+    "const PASTA",
+    "const LISTA",
+    "const lerLista",
+    "function motivosDeRecusa"
+   ],
+   "env": [
+    "DATABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "LIGAR",
+     "value": "\"set default_transaction_read_only = on; set lock_timeout = '"
+    }
+   ],
+   "rule_comments": [
+    "* Roda, em sessao somente leitura, os testes de supabase/tests listados em testes-em-producao.txt."
+   ],
+   "doc": "!/usr/bin/env node",
+   "temporal": [
+    "{ encoding: 'utf8', timeout: 180_000 },"
+   ]
+  },
   "scripts/ci/verificar-schema.mjs": {
    "path": "scripts/ci/verificar-schema.mjs",
    "lines": 202,
@@ -118135,6 +118757,18 @@
     "* Limite conhecido: a prova e textual. Nome citado num comentario ou num select sem DDL conta"
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/__tests__/testes-em-producao.test.mjs": {
+   "path": "scripts/ci/__tests__/testes-em-producao.test.mjs",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "todo teste da lista existe, sem repetir, e nao escreve",
+    "nenhum teste que apaga, troca estrutura ou abre conexao esta na lista",
+    "recusa cada tipo de comando perigoso, em qualquer caixa e com transacao revertida",
+    "aceita leitura, comentario e mensagem que so citam os comandos",
+    "a producao so roda por este caminho"
+   ]
   },
   "scripts/ci/__tests__/verificar-schema.test.mjs": {
    "path": "scripts/ci/__tests__/verificar-schema.test.mjs",
@@ -118431,7 +119065,7 @@
   },
   "scripts/inventario/gerar-catalogo-edges.mjs": {
    "path": "scripts/inventario/gerar-catalogo-edges.mjs",
-   "lines": 213,
+   "lines": 229,
    "params": [
     {
      "name": "SAIDA",
@@ -118439,8 +119073,9 @@
     }
    ],
    "rule_comments": [
-    "- validacao: validateBody / Zod",
-    "- rate limit: checkRateLimit*"
+    "- validacao: validateBody / parseContract / validationErrorResponse / .safeParse( / Zod",
+    "- rate limit: checkRateLimit*",
+    "catalogo declarar \"sem validacao\" e \"publico\" uma funcao que valida e autentica."
    ],
    "doc": "!/usr/bin/env node",
    "uses_service_role": true
@@ -146726,6 +147361,87 @@
    ],
    "doc": "Comparacao de segredos em tempo constante. `a === b` sai no primeiro byte diferente e vaza o prefixo do token por timing. Usado para validar os bearers que os crons do Vault mandam para as edges (DIALER_CRON_TOKEN, COACHING_CRON_TOKEN, CLEANUP_CRON_TOKEN)."
   },
+  "supabase/functions/_shared/contract.ts": {
+   "path": "supabase/functions/_shared/contract.ts",
+   "lines": 218,
+   "exports": [
+    "const VALIDATION_ERROR_CODE",
+    "const INVALID_JSON_CODE",
+    "const VALIDATION_ERROR_MESSAGE",
+    "const INVALID_JSON_MESSAGE",
+    "interface ContractFieldError",
+    "interface ContractErrorBody",
+    "const CONTRACT_VERSIONS",
+    "type ContractVersion",
+    "const DEFAULT_CONTRACT_VERSION",
+    "function campo",
+    "function fieldErrorsFromZod",
+    "function validationErrorBody",
+    "function validationErrorResponse",
+    "function invalidJsonResponse",
+    "function parseContract",
+    "type ContractVersionFonte",
+    "interface ContractVersionPedida",
+    "function resolveContractVersionDetalhada",
+    "function resolveContractVersion",
+    "function unknownVersionResponse"
+   ],
+   "enums": [
+    {
+     "name": "ContractVersionFonte",
+     "values": "query | header | default"
+    },
+    {
+     "name": "CONTRACT_VERSIONS",
+     "values": "\"v1\", \"v2\""
+    }
+   ],
+   "params": [
+    {
+     "name": "VALIDATION_ERROR_CODE",
+     "value": "\"VALIDATION_ERROR\""
+    },
+    {
+     "name": "INVALID_JSON_CODE",
+     "value": "\"INVALID_JSON\""
+    },
+    {
+     "name": "VALIDATION_ERROR_MESSAGE",
+     "value": "\"Validation failed\""
+    },
+    {
+     "name": "INVALID_JSON_MESSAGE",
+     "value": "\"Invalid JSON payload\""
+    },
+    {
+     "name": "DEFAULT_CONTRACT_VERSION",
+     "value": "\"v1\""
+    }
+   ],
+   "rule_comments": [
+    "* Contrato unico de validacao das edges: um so formato de erro 422 e um so",
+    "formas com um codigo so. Daqui para frente toda falha de validacao de corpo",
+    "*   422 { code: \"VALIDATION_ERROR\", message: \"Validation failed\", fields: [{ field, message, error }] }",
+    "* A origem importa porque a reacao a uma versao desconhecida nao pode ser a mesma"
+   ],
+   "calc_fns": [
+    {
+     "name": "validationErrorBody",
+     "params": "error: z.ZodError, requestId?: string",
+     "body": "return { code: VALIDATION_ERROR_CODE, message: VALIDATION_ERROR_MESSAGE, fields: fieldErrorsFromZod(error), ...(requestId ? { request_id: requestId } : {}), };"
+    },
+    {
+     "name": "validationErrorResponse",
+     "params": "error: z.ZodError, extraHeaders: Record<string, string> = {}, requestId?: string,",
+     "body": "return jsonResponse(validationErrorBody(error, requestId), 422, extraHeaders);"
+    },
+    {
+     "name": "invalidJsonResponse",
+     "params": "extraHeaders: Record<string, string> = {}, requestId?: string,",
+     "body": "return jsonResponse( { code: INVALID_JSON_CODE, message: INVALID_JSON_MESSAGE, ...(requestId ? { request_id: requestId } : {}), }, 400, extraHeaders, );"
+    }
+   ]
+  },
   "supabase/functions/_shared/cors.ts": {
    "path": "supabase/functions/_shared/cors.ts",
    "lines": 49,
@@ -147596,7 +148312,7 @@
   },
   "supabase/functions/_shared/validator.ts": {
    "path": "supabase/functions/_shared/validator.ts",
-   "lines": 127,
+   "lines": 134,
    "exports": [
     "type ValidationError",
     "type StandardErrorResponse",
@@ -147755,6 +148471,88 @@
     "isIpLiteral rejeita hostname, porta e path",
     "isIpLiteral rejeita octeto fora da faixa e valor longo",
     "clientIpFromHeaders so devolve IP literal valido"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/contrato_test.ts": {
+   "path": "supabase/functions/_shared/__tests__/contrato_test.ts",
+   "lines": 350,
+   "is_test": true,
+   "zod": [
+    {
+     "name": "schema",
+     "kind": "object",
+     "body": "{ a: z.object({ b: z.array(z.object({ c: z.string() })) }) }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "schema",
+     "kind": "object",
+     "body": "{ nome: z.string(), idade: z.number() }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "schema",
+     "kind": "object",
+     "body": "{ nome: z.string(), idade: z.number() }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "schema",
+     "kind": "object",
+     "body": "{ nome: z.string() }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "schema",
+     "kind": "object",
+     "body": "{ nome: z.string() }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "Cobertura do contrato unico de validacao das edges (`_shared/contract.ts`).",
+    "(URL ja cadastrada em provedor) nao pode virar 4xx, porque 4xx nao e"
+   ],
+   "doc": "Cobertura do contrato unico de validacao das edges (`_shared/contract.ts`). Nenhum teste aqui toca banco nem rede: so schema puro e `Response` em memoria.",
+   "tests": [
+    "campo devolve field, message e o alias error identico a message",
+    "fieldErrorsFromZod une caminho aninhado por ponto",
+    "fieldErrorsFromZod usa _body para erro sem caminho (falha na raiz)",
+    "fieldErrorsFromZod nunca devolve lista vazia (strict com chave desconhecida)",
+    "fieldErrorsFromZod lista todos os campos quando ha varios erros",
+    "validationErrorBody traz code e message canonicos",
+    "validationErrorResponse: 422, JSON, headers extras e corpo igual a validationErrorBody",
+    "invalidJsonResponse: 400, INVALID_JSON e sem a chave fields",
+    "parseContract devolve o dado tipado no caminho feliz",
+    "parseContract devolve 422 no formato unico quando o schema recusa",
+    "parseContract aponta _body quando o corpo nao e objeto",
+    "resolveContractVersion sem parametro cai no default v1",
+    "resolveContractVersion aceita ?v=v2 e so a forma literal",
+    "resolveContractVersion le o header x-contract-version",
+    "resolveContractVersion devolve null para versao desconhecida",
+    "resolveContractVersion: parametro de URL tem precedencia sobre o header",
+    "unknownVersionResponse: 422 em _version citando as versoes aceitas",
+    "unknownVersionResponse trunca a versao pedida em 16 caracteres",
+    "resolveContractVersionDetalhada: sem pedido nenhum -> default v1, fonte ",
+    "resolveContractVersionDetalhada: ?v=v2 -> v2 com fonte ",
+    "resolveContractVersionDetalhada: ?v=2 e ?v=V2 sao desconhecidos (sem normalizar)",
+    "resolveContractVersionDetalhada: header -> fonte ",
+    "resolveContractVersionDetalhada: desconhecida na query devolve version null, pedida crua e fonte ",
+    "resolveContractVersionDetalhada: desconhecida no header devolve fonte ",
+    "resolveContractVersionDetalhada: query vence o header quando as duas vem",
+    "resolveContractVersionDetalhada: ?v= vazio ou so espaco conta como ausente e segue para o header",
+    "resolveContractVersion segue devolvendo so a versao (inclusive com ?v= vazio + header)",
+    "validationErrorBody: sem requestId nao inventa a chave request_id",
+    "validationErrorBody: com requestId repete o id no corpo",
+    "validationErrorResponse: request_id sai no corpo alem do header",
+    "invalidJsonResponse: request_id opcional no corpo, sem mexer em code/message",
+    "unknownVersionResponse: request_id opcional no corpo",
+    "parseContract: repassa o requestId para o corpo do 422"
    ]
   },
   "supabase/functions/_shared/__tests__/cors.test.ts": {
@@ -149579,7 +150377,7 @@
   },
   "supabase/functions/chat-widget-session/index.ts": {
    "path": "supabase/functions/chat-widget-session/index.ts",
-   "lines": 239,
+   "lines": 240,
    "tables": [
     {
      "table": "chat_sessions",
@@ -149717,7 +150515,7 @@
   },
   "supabase/functions/chatbot-respond/index.ts": {
    "path": "supabase/functions/chatbot-respond/index.ts",
-   "lines": 301,
+   "lines": 302,
    "exports": [
     "function handler"
    ],
@@ -151052,7 +151850,7 @@
   },
   "supabase/functions/embed-kb-article/index.ts": {
    "path": "supabase/functions/embed-kb-article/index.ts",
-   "lines": 120,
+   "lines": 121,
    "exports": [
     "function recordKb",
     "function handler"
@@ -152566,16 +153364,70 @@
   },
   "supabase/functions/login-attempt/index.ts": {
    "path": "supabase/functions/login-attempt/index.ts",
-   "lines": 69,
+   "lines": 70,
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "uses_service_role": true
   },
+  "supabase/functions/login-attempt/schema.ts": {
+   "path": "supabase/functions/login-attempt/schema.ts",
+   "lines": 35,
+   "exports": [
+    "const LoginAttemptBodySchema",
+    "type LoginAttemptBody"
+   ],
+   "zod": [
+    {
+     "name": "LoginAttemptBodySchema",
+     "kind": "object",
+     "body": "{ email: z.string({ required_error: \"O campo 'email' e obrigatorio\" }) .trim() .min(1, \"O campo 'email' e obrigatorio\") .max(255, \"O campo 'email' deve ter no maximo 255 caracteres\") .toLowerCase() .refine((valor) => valor.includes(\"@\"), \"O campo 'email' deve conter '@'\"), action: z.enum([\"check\", \"fail\", \"success\"], { required_error: \"O campo 'action' e obrigatorio\", invalid_type_error: \"O campo 'action' deve ser 'check', 'fail' ou 'success'\", }), }",
+     "refines": [
+      "O campo "
+     ],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts",
+    "// O criterio de \"@\" e proposital: NAO use `.email()` aqui. A regra do Zod recusa"
+   ]
+  },
+  "supabase/functions/login-attempt/__tests__/contrato.test.ts": {
+   "path": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+   "lines": 237,
+   "is_test": true,
+   "rule_comments": [
+    "Agora toda falha de validacao sai no formato unico 422",
+    "{ code: \"VALIDATION_ERROR\", message: \"Validation failed\", fields: [...] }.",
+    "Nao-regressao: a regra antiga de index.ts era `email.includes(\"@\")`, entao estes",
+    "* Roda o handler com Supabase falso (rate limit e RPC de lockout liberam por padrao). */"
+   ],
+   "doc": "Contrato de corpo da edge `login-attempt`: antes qualquer campo errado virava 400 { code: \"BAD_REQUEST\", error: \"Parametros invalidos\" }, sem dizer qual. Agora toda falha de validacao sai no formato unico 422 { code: \"VALIDATION_ERROR\", message: \"Validation failed\", fields: [...] }. O teste nao toca …",
+   "tests": [
+    "login-attempt: payload valido e aceito nas tres acoes",
+    "login-attempt: email com maiusculas e espacos sai normalizado (trim + lowercase)",
+    "login-attempt: chave extra nao quebra chamador antigo",
+    "login-attempt: campo obrigatorio ausente aponta o campo",
+    "login-attempt: action fora do enum e 422 no campo action",
+    "login-attempt: email vazio ou so espacos e 422 no campo email",
+    "login-attempt: email sem formato de e-mail e 422",
+    "login-attempt: email com 256+ caracteres e 422 no campo email",
+    "login-attempt: tipo errado em email ou action e 422",
+    "login-attempt: corpo que nao e objeto vira o campo _body",
+    "login-attempt: e-mail de dominio interno continua aceito (regra antiga)",
+    "login-attempt (handler): corpo nao-JSON devolve 400 INVALID_JSON",
+    "login-attempt (handler): corpo ausente devolve 400 INVALID_JSON",
+    "login-attempt (handler): email numero e action invalida devolvem 422 nos dois campos",
+    "login-attempt (handler): payload valido responde 200, nao 422 nem 400",
+    "login-attempt (handler): e-mail chega normalizado na RPC de lockout"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/notify-blocked-ip/index.ts": {
    "path": "supabase/functions/notify-blocked-ip/index.ts",
-   "lines": 166,
+   "lines": 167,
    "exports": [
     "function buildBlockedIpEmail",
     "function handler"
@@ -152627,7 +153479,7 @@
   },
   "supabase/functions/notify-new-device/index.ts": {
    "path": "supabase/functions/notify-new-device/index.ts",
-   "lines": 189,
+   "lines": 190,
    "exports": [
     "function buildNewDeviceEmail",
     "function handler"
@@ -153011,7 +153863,7 @@
   },
   "supabase/functions/request-password-reset/index.ts": {
    "path": "supabase/functions/request-password-reset/index.ts",
-   "lines": 133,
+   "lines": 144,
    "tables": [
     {
      "table": "password_reset_requests",
@@ -153056,16 +153908,60 @@
     }
    ],
    "rule_comments": [
-    "Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o"
+    "Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o",
+    "Formato unico de falha de validacao (422 VALIDATION_ERROR) no lugar do"
    ],
    "temporal": [
     "expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()"
    ],
    "uses_service_role": true
   },
+  "supabase/functions/request-password-reset/schema.ts": {
+   "path": "supabase/functions/request-password-reset/schema.ts",
+   "lines": 33,
+   "exports": [
+    "const RequestPasswordResetBodySchema",
+    "type RequestPasswordResetBody"
+   ],
+   "zod": [
+    {
+     "name": "RequestPasswordResetBodySchema",
+     "kind": "object",
+     "body": "{ email: z .string({ required_error: 'Email e obrigatorio', invalid_type_error: 'Email deve ser texto' }) // `.max()` ANTES do `.trim()`: `normalizarEmail` (email.ts:15) media o valor // CRU, entao medir o aparado aceitaria 256 caracteres com espaco na ponta num // endpoint anonimo que varre ate 20 paginas de `auth.admin.listUsers`. .max(TAMANHO_MAXIMO_EMAIL, `Email deve ter no maximo ${TAMANHO_MAXIMO_EMAIL} caracteres`) .trim() .min(1, 'Email e obrigatorio') .transform(normalizarEmail) // Inalcancavel depois do `.trim().min(1).max(...)` (nao sobra valor para o // qual `normalizarEmail` devolva `null`); fica porque e ele que estreita o // tipo de `string | null` para `string` — sem ele o handler quebra. .refine((valor): valor is string => valor !== null, { message: 'Email invalido' }), }",
+     "refines": [
+      "Email invalido"
+     ],
+     "chain": []
+    }
+   ]
+  },
+  "supabase/functions/request-password-reset/__tests__/contrato.test.ts": {
+   "path": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+   "lines": 172,
+   "is_test": true,
+   "rule_comments": [
+    "* Roda o handler com Supabase falso (rate limit libera por padrao). */"
+   ],
+   "doc": "Contrato de corpo da edge publica request-password-reset. Endpoint anonimo: quem erra o corpo precisa receber SEMPRE o mesmo formato (422 VALIDATION_ERROR / 400 INVALID_JSON de _shared/contract.ts), nunca o `{ code: \"BAD_REQUEST\" }` antigo so desta edge. Nada aqui toca banco nem rede: o Supabase e f …",
+   "tests": [
+    "request-password-reset: payload valido passa no schema e normaliza",
+    "request-password-reset: payload valido nao cai em 422",
+    "request-password-reset: email ausente devolve 422 apontando email",
+    "request-password-reset: email numero devolve 422",
+    "request-password-reset: email array devolve 422",
+    "request-password-reset: email vazio devolve 422",
+    "request-password-reset: email so de espaco e recusado pelo schema",
+    "request-password-reset: email so de espaco devolve 422 no handler",
+    "request-password-reset: email acima do teto devolve 422",
+    "request-password-reset: corpo nao-objeto devolve 422 em _body",
+    "request-password-reset: corpo nao-JSON devolve 400 INVALID_JSON",
+    "request-password-reset: corpo ausente devolve 400 INVALID_JSON"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/request-password-reset/__tests__/index.test.ts": {
    "path": "supabase/functions/request-password-reset/__tests__/index.test.ts",
-   "lines": 107,
+   "lines": 110,
    "is_test": true,
    "external_urls": [
     "http://localhost:54321/functions/v1/…"
@@ -153624,7 +154520,7 @@
   },
   "supabase/functions/teams-fetch-recordings/index.ts": {
    "path": "supabase/functions/teams-fetch-recordings/index.ts",
-   "lines": 167,
+   "lines": 191,
    "env": [
     "MS_CLIENT_ID",
     "MS_CLIENT_SECRET",
@@ -153641,6 +154537,42 @@
     "entao a anon key publica nao pode ser suficiente para invoca-las."
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/teams-fetch-recordings/schema.ts": {
+   "path": "supabase/functions/teams-fetch-recordings/schema.ts",
+   "lines": 16,
+   "exports": [
+    "const TeamsFetchRecordingsBodySchema",
+    "type TeamsFetchRecordingsBody"
+   ],
+   "zod": [
+    {
+     "name": "TeamsFetchRecordingsBodySchema",
+     "kind": "object",
+     "body": "{}",
+     "refines": [],
+     "chain": []
+    }
+   ]
+  },
+  "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts": {
+   "path": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+   "lines": 127,
+   "is_test": true,
+   "rule_comments": [
+    "Corpo valido nao pode cair na validacao — e o que a edge responde DEPOIS dela",
+    "A validacao nao pode vir antes do auth: sem Authorization o 401 continua primeiro."
+   ],
+   "doc": "Contrato de corpo da edge teams-fetch-recordings. Lido no index.ts inteiro: esta edge NAO le campo nenhum do corpo (decide por secrets MS_* e pelo JWT). Entao nao existe campo obrigatorio para testar — o contrato e so a FORMA: objeto JSON opcional. Os casos \"tipo incorreto\" e \"valor vazio\" da matriz …",
+   "tests": [
+    "teams-fetch-recordings: objeto vazio passa no schema",
+    "teams-fetch-recordings: chave extra segue aceita (schema nao-estrito)",
+    "teams-fetch-recordings: body {} da tela passa a validacao e para no 503 de nao-configurado",
+    "teams-fetch-recordings: corpo ausente passa a validacao e para no 503 de nao-configurado",
+    "teams-fetch-recordings: corpo nao-objeto devolve 422 em _body",
+    "teams-fetch-recordings: corpo nao-JSON devolve 400 INVALID_JSON",
+    "teams-fetch-recordings: corpo invalido sem auth continua 401"
+   ]
   },
   "supabase/functions/transcribe-recording/index.ts": {
    "path": "supabase/functions/transcribe-recording/index.ts",
@@ -155808,9 +156740,14 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/webhook-handler/index.ts": {
-   "path": "supabase/functions/webhook-handler/index.ts",
-   "lines": 135,
+  "supabase/functions/webhook-handler/handler.ts": {
+   "path": "supabase/functions/webhook-handler/handler.ts",
+   "lines": 172,
+   "exports": [
+    "function handler",
+    "function providerDaInbox",
+    "function crmActionFor"
+   ],
    "tables": [
     {
      "table": "audit_logs",
@@ -155823,6 +156760,94 @@
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "doc": "Transporte do webhook generico, separado de `index.ts` so para ser testavel: `index.ts` chama `serve(...)` no topo do modulo, entao importa-lo em teste subiria uma porta e a fiacao versao->schema, o 422 de versao e o 400 de JSON invalido ficavam com cobertura zero (a suite so exercitava os schemas). …",
+   "uses_service_role": true
+  },
+  "supabase/functions/webhook-handler/index.ts": {
+   "path": "supabase/functions/webhook-handler/index.ts",
+   "lines": 5
+  },
+  "supabase/functions/webhook-handler/schema.ts": {
+   "path": "supabase/functions/webhook-handler/schema.ts",
+   "lines": 54,
+   "exports": [
+    "const WebhookHandlerV1Schema",
+    "const WebhookHandlerV2Schema",
+    "type WebhookHandlerV1",
+    "type WebhookHandlerV2"
+   ]
+  },
+  "supabase/functions/webhook-handler/__tests__/contrato.test.ts": {
+   "path": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+   "lines": 251,
+   "is_test": true,
+   "rule_comments": [
+    "* Contrato do webhook generico: matriz de validacao de V1 e V2 e as funcoes de",
+    "* Payload minimo valido no V1 (contrato de hoje). */"
+   ],
+   "doc": "Contrato do webhook generico: matriz de validacao de V1 e V2 e as funcoes de resposta do formato unico aplicadas a esses schemas. Testa os SCHEMAS, nunca o servidor: `index.ts` chama `serve(...)` no topo, entao importa-lo aqui subiria uma porta. A fiacao (versao -> schema, 422 de versao, 400 de JSON …",
+   "tests": [
+    "V1 - caso 1: payload valido e aceito",
+    "V1 - caso 1: payload valido com campos extras (catchall) e aceito",
+    "V1 - caso 2: campo obrigatorio ausente (type) -> 422 apontando o campo",
+    "V1 - caso 2: campo obrigatorio ausente (id) -> 422 apontando o campo",
+    "V1 - caso 3: tipo incorreto (numero onde espera string) -> 422",
+    "V1 - caso 3: tipo incorreto (string onde espera objeto em data) -> 422",
+    "V1 - caso 3: numero nao finito em latency_ms -> 422",
+    "V1 - caso 4: valor vazio (",
+    "V1 - caso 4: array onde espera objeto (data: []) -> 422",
+    "V1 - caso 5: corpo que nao e objeto -> 422 com fields[0].field === ",
+    "V2 - caso 1: payload valido e aceito",
+    "V2 - caso 1: campos extras continuam aceitos (catchall herdado do V1)",
+    "V2 - caso 2: source ausente -> 422 apontando ",
+    "V2 - caso 2: timestamp ausente -> 422 apontando ",
+    "V2 - caso 2: data ausente -> 422 apontando ",
+    "V2 - caso 3: tipo incorreto (numero em timestamp) -> 422",
+    "V2 - caso 3: timestamp fora do ISO-8601 -> 422",
+    "V2 - caso 3: tipo incorreto (array em data) -> 422",
+    "V2 - caso 4: valor vazio (",
+    "V2 - caso 4: valor vazio (",
+    "V2 - caso 5: corpo que nao e objeto -> 422 com fields[0].field === ",
+    "retrocompatibilidade: payload so com id+type segue valido em V1 e e recusado em V2",
+    "retrocompatibilidade: timestamp em epoch continua valido no V1 e cai no V2",
+    "parseContract: V1 valido devolve ok com o dado tipado",
+    "parseContract: V2 invalido devolve 422 no formato unico com os headers passados",
+    "caso 6: corpo que nao e JSON -> 400 INVALID_JSON",
+    "versao desconhecida -> 422 com fields[0].field === "
+   ]
+  },
+  "supabase/functions/webhook-handler/__tests__/handler.test.ts": {
+   "path": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+   "lines": 281,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"segredo-de-teste-do-webhook\""
+    }
+   ],
+   "rule_comments": [
+    "// Por que existe: `contrato.test.ts` cobre a matriz de validacao chamando os",
+    "schema em V1 ou apagar a validacao inteira deixava aquele arquivo verde.",
+    "─── 1. Sem ?v=: cai no v1 e o corpo V1 minimo e aceito ───────────────────"
+   ],
+   "doc": "Transporte do webhook generico: exercita o HANDLER DE VERDADE (`../handler.ts`), nao so os schemas. Por que existe: `contrato.test.ts` cobre a matriz de validacao chamando os schemas direto, entao a FIACAO (que versao escolhe que schema, 422 de versao, 400 de JSON invalido, request_id no corpo) fica …",
+   "tests": [
+    "handler: sem ?v= e corpo V1 valido nao cai em 422 (grava na inbox)",
+    "handler: ?v=v2 com corpo so de id+type devolve 422 apontando source/timestamp/data",
+    "handler: ?v=v2 com corpo V2 completo e aceito e grava o source como provider",
+    "handler: corpo V1 invalido (sem type) devolve 422 e nao grava na inbox",
+    "handler: corpo V1 com latency_ms Infinity devolve 422 (regra numerica finita)",
+    "handler: corpo que e JSON mas nao e objeto devolve 422 em _body",
+    "handler: ?v=1.0 (desconhecida na query) NAO e 422 — cai no v1 e avisa no log",
+    "handler: header x-contract-version desconhecido devolve 422 em _version",
+    "handler: header x-contract-version v2 escolhe o schema V2",
+    "handler: ?v= vazio nao engole o header x-contract-version",
+    "handler: corpo nao-JSON devolve 400 INVALID_JSON com request_id no corpo",
+    "handler: assinatura errada devolve 401 e nao grava nada na inbox",
+    "providerDaInbox: documenta o provider de hoje (risco de chave do V2)",
+    "crmActionFor: mapeia os tipos conhecidos e devolve null no resto"
    ],
    "uses_service_role": true
   },
@@ -158776,10 +159801,60 @@
   }
  },
  "git": {
-  "sha": "3bccbf426a6ec63e767ffc989c41aa96dde4d5b8",
+  "sha": "a8b887fc046849c24ad59a207cb4d1236b2199e8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a8b887f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): teste que escreve roda só no banco descartável (#952)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/migrations.yml",
+     "docs/agentes/banco.md",
+     "scripts/ci/__tests__/testes-em-producao.test.mjs",
+     "scripts/ci/apply-migrations.sh",
+     "scripts/ci/testes-em-producao.mjs",
+     "scripts/ci/testes-em-producao.txt"
+    ]
+   },
+   {
+    "sha": "5ffca1c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(edge): contrato unico de validacao com schema Zod e testes de contrato (#931)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "scripts/ci/README-contratos-edge.md",
+     "scripts/ci/check-contratos-edge.mjs",
+     "scripts/inventario/gerar-catalogo-edges.mjs",
+     "supabase/functions/_shared/__tests__/contrato_test.ts",
+     "supabase/functions/_shared/contract.ts",
+     "supabase/functions/_shared/validator.ts",
+     "supabase/functions/chat-widget-session/index.ts",
+     "supabase/functions/chatbot-respond/index.ts",
+     "supabase/functions/embed-kb-article/index.ts",
+     "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+     "supabase/functions/login-attempt/index.ts",
+     "supabase/functions/login-attempt/schema.ts",
+     "supabase/functions/notify-blocked-ip/index.ts",
+     "supabase/functions/notify-new-device/index.ts",
+     "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+     "supabase/functions/request-password-reset/__tests__/index.test.ts",
+     "supabase/functions/request-password-reset/index.ts",
+     "supabase/functions/request-password-reset/schema.ts",
+     "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+     "supabase/functions/teams-fetch-recordings/index.ts",
+     "supabase/functions/teams-fetch-recordings/schema.ts",
+     "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+     "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+     "supabase/functions/webhook-handler/handler.ts",
+     "supabase/functions/webhook-handler/index.ts",
+     "supabase/functions/webhook-handler/schema.ts"
+    ]
+   },
    {
     "sha": "3bccbf4",
     "date": "2026-12-27",
@@ -159343,32 +160418,12 @@
     "files": [
      "deno.lock"
     ]
-   },
-   {
-    "sha": "64993bd",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "test(rls): prova com sessao real que authenticated le o espelho do DP (#898)",
-    "files": [
-     "supabase/functions/rls-audit/index.test.ts",
-     "supabase/functions/rls-audit/tabelas-criticas.ts",
-     "tests/e2e/ramais-espelho-sessao-real.spec.ts"
-    ]
-   },
-   {
-    "sha": "62642af",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): registra a #896 e onde o acesso ao banco para (#897)",
-    "files": [
-     "docs/audits/orfaos-src-2026-12-17.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    7
+    8
    ],
    [
     "supabase/migrations/manifest.json",
@@ -159381,6 +160436,10 @@
    [
     "package.json",
     4
+   ],
+   [
+    "scripts/ci/apply-migrations.sh",
+    3
    ],
    [
     "src/pages/Recordings.tsx",
@@ -159431,19 +160490,15 @@
     3
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "supabase/functions/chatbot-respond/index.ts",
+    2
+   ],
+   [
     "docs/agentes/telefonia-voip.md",
-    2
-   ],
-   [
-    "scripts/carga-ligacoes-bitrix/README.md",
-    2
-   ],
-   [
-    "scripts/ci/apply-migrations.sh",
-    2
-   ],
-   [
-    "scripts/ci/seed-rls-fixtures.sh",
     2
    ]
   ]

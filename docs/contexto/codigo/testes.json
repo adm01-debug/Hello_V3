@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 637,
+ "total": 644,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
   "pytest": 2,
-  "unit": 528
+  "unit": 535
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 509
+   "arquivos": 516
   },
   {
    "padrao": "tests/",
@@ -41,6 +41,15 @@
     "src/pages/Login.tsx"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "scripts/ci/__tests__/testes-em-producao.test.mjs",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "scripts/ci/testes-em-producao.mjs"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "scripts/ci/__tests__/verificar-schema.test.mjs",
@@ -4102,6 +4111,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/contrato_test.ts",
+   "tipo": "unit",
+   "linhas": 350,
+   "testa": [
+    "supabase/functions/_shared/contract.ts"
+   ],
+   "casos": 33
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/cors.test.ts",
    "tipo": "unit",
    "linhas": 62,
@@ -4571,6 +4589,18 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/login-attempt/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 237,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/login-attempt/index.ts",
+    "supabase/functions/login-attempt/schema.ts"
+   ],
+   "casos": 16
+  },
+  {
    "arquivo": "supabase/functions/notify-blocked-ip/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 60,
@@ -4655,9 +4685,22 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 172,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/request-password-reset/email.ts",
+    "supabase/functions/request-password-reset/index.ts",
+    "supabase/functions/request-password-reset/schema.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/request-password-reset/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 110,
    "testa": [
     "supabase/functions/request-password-reset/email.ts"
    ],
@@ -4714,6 +4757,18 @@
     "supabase/functions/send-notification/index.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/teams-fetch-recordings/index.ts",
+    "supabase/functions/teams-fetch-recordings/schema.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
@@ -4922,6 +4977,27 @@
     "supabase/functions/webauthn-challenge/index.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 251,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/webhook-handler/schema.ts"
+   ],
+   "casos": 27
+  },
+  {
+   "arquivo": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
+   "tipo": "unit",
+   "linhas": 281,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/webhook-handler/handler.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/whatsapp-inbound/contract.test.ts",
@@ -5150,6 +5226,7 @@
   "supabase/tests/webhook_secrets_rls_test.sql"
  ],
  "cobertura_por_arquivo": {
+  "scripts/ci/testes-em-producao.mjs": 1,
   "scripts/ci/verificar-schema.mjs": 1,
   "scripts/ci/vigia-schema-producao.mjs": 1,
   "scripts/inventario/gerar-rotas.mjs": 1,
@@ -5548,6 +5625,7 @@
   "supabase/functions/_shared/auth.ts": 2,
   "supabase/functions/_shared/client-ip.ts": 1,
   "supabase/functions/_shared/constant-time.ts": 2,
+  "supabase/functions/_shared/contract.ts": 6,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
   "supabase/functions/_shared/gravacao.ts": 1,
@@ -5566,7 +5644,7 @@
   "supabase/functions/_shared/promo-tarefas/versionamento.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
   "supabase/functions/_shared/resilience.ts": 2,
-  "supabase/functions/_shared/testing/backend-falso.ts": 8,
+  "supabase/functions/_shared/testing/backend-falso.ts": 12,
   "supabase/functions/_shared/validator.ts": 3,
   "supabase/functions/_shared/webhook-signature.ts": 1,
   "supabase/functions/analyze-call/index.ts": 1,
@@ -5585,17 +5663,23 @@
   "supabase/functions/health-check/slo-alerta-entrega.ts": 1,
   "supabase/functions/health-check/slo-alerta.ts": 2,
   "supabase/functions/health-check/slo-budget.ts": 1,
+  "supabase/functions/login-attempt/index.ts": 1,
+  "supabase/functions/login-attempt/schema.ts": 1,
   "supabase/functions/notify-blocked-ip/index.ts": 2,
   "supabase/functions/notify-new-device/index.ts": 3,
   "supabase/functions/ocr-virtual-fax/index.ts": 1,
   "supabase/functions/ouvir-gravacao/index.ts": 1,
   "supabase/functions/record-consent/index.ts": 1,
   "supabase/functions/redact-sensitive-audio/index.ts": 1,
-  "supabase/functions/request-password-reset/email.ts": 1,
+  "supabase/functions/request-password-reset/email.ts": 2,
+  "supabase/functions/request-password-reset/index.ts": 1,
+  "supabase/functions/request-password-reset/schema.ts": 1,
   "supabase/functions/rls-audit/tabelas-criticas.ts": 1,
   "supabase/functions/score-call/index.ts": 2,
   "supabase/functions/search-calls/index.ts": 1,
   "supabase/functions/send-notification/index.ts": 1,
+  "supabase/functions/teams-fetch-recordings/index.ts": 1,
+  "supabase/functions/teams-fetch-recordings/schema.ts": 1,
   "supabase/functions/transcribe-recording/index.ts": 1,
   "supabase/functions/transcribe-recording/trechos.ts": 1,
   "supabase/functions/validate-geo/decide.ts": 1,
@@ -5614,6 +5698,8 @@
   "supabase/functions/webauthn-authenticate/index.ts": 2,
   "supabase/functions/webauthn-authenticate/verify.ts": 1,
   "supabase/functions/webauthn-challenge/index.ts": 1,
+  "supabase/functions/webhook-handler/handler.ts": 1,
+  "supabase/functions/webhook-handler/schema.ts": 1,
   "supabase/functions/whatsapp-inbound/schema.ts": 1
  },
  "sem_teste": {
@@ -5742,7 +5828,6 @@
    "generate-summary",
    "global-load-test",
    "ldap-sync",
-   "login-attempt",
    "process-digest",
    "realtime-analysis",
    "send-survey",
@@ -5750,7 +5835,6 @@
    "suggest-shift-swaps",
    "sync-colaboradores-dp",
    "sync-crm-queue",
-   "teams-fetch-recordings",
    "translate-summary",
    "turn-credentials",
    "validate-geo",
@@ -5760,7 +5844,6 @@
    "voip-load-test",
    "voip-trunks-manage",
    "wavoip-call",
-   "webhook-handler",
    "whatsapp-rewrite"
   ],
   "servicos": []

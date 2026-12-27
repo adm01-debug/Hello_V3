@@ -5196,6 +5196,7 @@
    "supabase/functions/_shared/tracker-detection.ts"
   ],
   "supabase/functions/_shared/validator.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/observability.ts",
    "supabase/functions/_shared/validate-schema.ts"
@@ -5260,6 +5261,7 @@
    "supabase/functions/_shared/scorecard.ts"
   ],
   "supabase/functions/chat-widget-session/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
@@ -5274,6 +5276,7 @@
    "supabase/functions/_shared/ai-gateway.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/constant-time.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
@@ -5398,6 +5401,7 @@
   ],
   "supabase/functions/embed-kb-article/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
@@ -5513,12 +5517,15 @@
   ],
   "supabase/functions/login-attempt/index.ts": [
    "supabase/functions/_shared/client-ip.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/rate-limit.ts"
+   "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/login-attempt/schema.ts"
   ],
   "supabase/functions/notify-blocked-ip/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/html.ts",
@@ -5528,6 +5535,7 @@
   ],
   "supabase/functions/notify-new-device/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/html.ts",
@@ -5576,9 +5584,14 @@
   ],
   "supabase/functions/request-password-reset/index.ts": [
    "supabase/functions/_shared/client-ip.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
+   "supabase/functions/request-password-reset/email.ts",
+   "supabase/functions/request-password-reset/schema.ts"
+  ],
+  "supabase/functions/request-password-reset/schema.ts": [
    "supabase/functions/request-password-reset/email.ts"
   ],
   "supabase/functions/rls-audit/index.ts": [
@@ -5638,9 +5651,11 @@
    "supabase/functions/_shared/errors.ts"
   ],
   "supabase/functions/teams-fetch-recordings/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/resilience.ts"
+   "supabase/functions/_shared/resilience.ts",
+   "supabase/functions/teams-fetch-recordings/schema.ts"
   ],
   "supabase/functions/transcribe-recording/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",
@@ -5835,11 +5850,18 @@
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts"
   ],
-  "supabase/functions/webhook-handler/index.ts": [
+  "supabase/functions/webhook-handler/handler.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/external-payload-schemas.ts",
    "supabase/functions/_shared/hmac.ts",
-   "supabase/functions/_shared/numeric-schemas.ts"
+   "supabase/functions/_shared/numeric-schemas.ts",
+   "supabase/functions/webhook-handler/schema.ts"
+  ],
+  "supabase/functions/webhook-handler/index.ts": [
+   "supabase/functions/webhook-handler/handler.ts"
+  ],
+  "supabase/functions/webhook-handler/schema.ts": [
+   "supabase/functions/_shared/external-payload-schemas.ts"
   ],
   "supabase/functions/whatsapp-inbound/hmac_test.ts": [
    "supabase/functions/_shared/webhook-signature.ts",

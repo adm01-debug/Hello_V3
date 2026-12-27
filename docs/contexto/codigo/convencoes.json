@@ -22,14 +22,14 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (509)",
+   "co-localizado (__tests__) (516)",
    "tests/ (18)",
    "co-localizado (*.test) (17)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (12)",
+   "scripts/ci (14)",
    "scripts/diagnostico (12)",
    "scripts/inventario (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): teste que escreve roda só no banco descartável (#952)",
+   "feat(edge): contrato unico de validacao com schema Zod e testes de contrato (#931)",
    "[NAO APLICAR AINDA] fix(gravacoes): regras de arquivo, vínculo e papel, e transcrição única (#946)",
    "fix(metas): progresso das metas volta a carregar (#948)",
-   "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)",
-   "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)",
-   "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)"
+   "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)"
   ]
  },
  "pr_template": null,

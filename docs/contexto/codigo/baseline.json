@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3bccbf426a6ec63e767ffc989c41aa96dde4d5b8",
+  "commit": "a8b887fc046849c24ad59a207cb4d1236b2199e8",
   "branch": "main",
-  "data_commit": "2026-12-27T10:11:20-03:00",
+  "data_commit": "2026-12-27T13:50:32Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a8b887f",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): teste que escreve roda só no banco descartável (#952)"
+   },
+   {
+    "sha": "5ffca1c",
+    "data": "2026-12-27",
+    "assunto": "feat(edge): contrato unico de validacao com schema Zod e testes de contrato (#931)"
+   },
    {
     "sha": "3bccbf4",
     "data": "2026-12-27",
@@ -121,19 +131,9 @@
     "sha": "a3303e7",
     "data": "2026-12-20",
     "assunto": "feat: ligações do Hello passam a ser avisadas ao Champions (kit 0.19.28 + destino) (#909)"
-   },
-   {
-    "sha": "c8ff4af",
-    "data": "2026-12-20",
-    "assunto": "fix: workflow de remover edge confirma com --yes (CLI não pergunta fora de terminal) (#910)"
-   },
-   {
-    "sha": "221b397",
-    "data": "2026-12-20",
-    "assunto": "infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)"
    }
   ],
-  "arquivos_mudados_7d": 248,
+  "arquivos_mudados_7d": 279,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 142
+    "mudancas": 141
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 129
+    "mudancas": 131
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 142
+    "mudancas": 141
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 56
+    "mudancas": 57
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -238,11 +238,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "deno.lock",
+    "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/telefonia-voip.md",
+    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 8
    },
    {
@@ -250,7 +250,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/apply-migrations.sh",
+    "arquivo": "deno.lock",
     "mudancas": 7
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/agentes/lovable-deploy.md",
+    "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 5
    },
    {
-    "arquivo": "inventario/estado/edges.json",
+    "arquivo": "docs/agentes/banco.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2254,
-  "arquivos_codigo": 1578,
-  "linhas_codigo": 215391,
+  "arquivos_total": 2271,
+  "arquivos_codigo": 1593,
+  "linhas_codigo": 217835,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 183,
   "migrations": 384,
   "cron_jobs": 35,
-  "testes": 637,
+  "testes": 644,
   "workflows": 9,
-  "scripts": 47,
-  "docs_md": 150
+  "scripts": 49,
+  "docs_md": 151
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -371,8 +371,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 11,
-   "linhas": 1046
+   "arquivos": 14,
+   "linhas": 1607
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -392,7 +392,7 @@
   },
   "scripts/inventario": {
    "arquivos": 7,
-   "linhas": 1446
+   "linhas": 1462
   },
   "scripts/migracao-vault-trunks": {
    "arquivos": 1,
@@ -451,8 +451,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 299,
-   "linhas": 36742
+   "arquivos": 311,
+   "linhas": 38609
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -549,6 +549,10 @@
    "linhas": 420
   },
   {
+   "arquivo": "scripts/ci/check-contratos-edge.mjs",
+   "linhas": 413
+  },
+  {
    "arquivo": "src/pages/PhoneDialer.tsx",
    "linhas": 403
   },
@@ -567,15 +571,11 @@
   {
    "arquivo": "src/components/calls/ActiveCallBar.tsx",
    "linhas": 398
-  },
-  {
-   "arquivo": "src/components/layout/AppSidebar.tsx",
-   "linhas": 398
   }
  ],
  "qualidade": {
-  "any": 77,
-  "console_log": 190,
+  "any": 80,
+  "console_log": 194,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
