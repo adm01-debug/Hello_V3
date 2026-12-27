@@ -104,6 +104,8 @@
 |---|---|---|---|---|---|
 | agents_optimistic_lock | BEFORE | UPDATE | ROW | enabled | public.enforce_optimistic_lock |
 | audit_agents_trigger | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
+| guard_ramal_com_gravacao | BEFORE | DELETE OR UPDATE | ROW | enabled | public.guard_ramal_com_gravacao |
+| guard_vinculo_colaborador | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_vinculo_colaborador |
 | trg_agents_status_history | AFTER | INSERT OR UPDATE | ROW | enabled | public.registrar_mudanca_status_agente |
 | update_agents_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

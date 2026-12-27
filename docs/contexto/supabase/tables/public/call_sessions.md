@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 5 |
+| policies | 8 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -34,6 +34,13 @@
 | 15 | `bitrix_call_id` | `text` | sim |  |  | CALL_ID devolvido por telephony.externalcall.register no Bitrix24; usado no telephony.externalcall.finish. NULL = chamada nao registrada no CRM (Bitrix fora do ar ou canal sem numero) - etapa 081. |
 | 16 | `origem_sistema` | `text` | sim |  |  | Sistema que pediu a ligacao via deep link (singu\|champions\|supply\|finance\|dp\|loggi\|lalamove\|estoki\|zapp\|gifts). Nulo quando o operador discou direto no Hello. |
 | 17 | `origem_ref` | `text` | sim |  |  | Identificador do registro no sistema de origem (id do contato, da OS, do pedido). Nulo quando nao veio ref no deep link. |
+| 18 | `atendente_ref` | `text` | sim |  |  | Quem atendeu, por identificador: agente:<agents.id> ou bitrix:<bitrix_users.id>. Preenchido pelo banco; o cliente nao altera. |
+| 19 | `origem_detalhe` | `jsonb` | sim |  |  | Ligacao antiga: codigo de encerramento, ramal, atividade e cliente como estavam na origem; em "audio", a copia local do som. |
+| 20 | `arquivada_em` | `timestamp with time zone` | sim |  |  | Ligacao fora das telas e dos relatorios por atendente. Nao se apaga: quem arquiva diz o motivo (ligacao_arquivar). |
+| 21 | `arquivada_por` | `uuid` | sim |  |  |  |
+| 22 | `arquivo_motivo` | `text` | sim |  |  |  |
+| 23 | `cliente_singu_contato_id` | `uuid` | sim |  |  | Contato no Singu (dono do cadastro de clientes), quando a origem ja trazia o vinculo. |
+| 24 | `cliente_singu_empresa_id` | `uuid` | sim |  |  | Empresa no Singu (dono do cadastro de clientes), quando a origem ja trazia o vinculo. |
 
 
 ## Constraints
@@ -56,7 +63,7 @@
 | public.call_analyses | call_analyses_call_session_id_fkey | call_session_id | CASCADE |
 | public.call_key_moments | call_key_moments_call_session_id_fkey | call_session_id | CASCADE |
 | public.call_quality_metrics | call_quality_metrics_call_session_id_fkey | call_session_id | CASCADE |
-| public.call_recordings | call_recordings_call_session_id_fkey | call_session_id | SET NULL |
+| public.call_recordings | call_recordings_call_session_id_fkey | call_session_id | RESTRICT |
 | public.call_scorecards | call_scorecards_call_session_id_fkey | call_session_id | CASCADE |
 | public.call_summaries | call_summaries_call_session_id_fkey | call_session_id | CASCADE |
 | public.call_transcriptions | call_transcriptions_call_session_id_fkey | call_session_id | CASCADE |
@@ -87,10 +94,12 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| call_sessions_bitrix_ref_uk | btree | origem_ref | sim | sim | `(origem_sistema = 'bitrix'::text)` | `CREATE UNIQUE INDEX call_sessions_bitrix_ref_uk ON public.call_sessions USING btree (origem_ref) WHERE (origem_sistema = 'bitrix'::text)` |
 | call_sessions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX call_sessions_pkey ON public.call_sessions USING btree (id)` |
 | idx_call_sessions_active_partial | btree | started_at | não | sim | `(status = 'active'::text)` | `CREATE INDEX idx_call_sessions_active_partial ON public.call_sessions USING btree (started_at DESC) WHERE (status = 'active'::text)` |
 | idx_call_sessions_agent_date | btree | agent_name, started_at | não | sim |  | `CREATE INDEX idx_call_sessions_agent_date ON public.call_sessions USING btree (agent_name, started_at DESC)` |
 | idx_call_sessions_agent_name_trgm | gin | agent_name | não | sim |  | `CREATE INDEX idx_call_sessions_agent_name_trgm ON public.call_sessions USING gin (agent_name gin_trgm_ops)` |
+| idx_call_sessions_atendente | btree | atendente_ref, started_at | não | sim | `(atendente_ref IS NOT NULL)` | `CREATE INDEX idx_call_sessions_atendente ON public.call_sessions USING btree (atendente_ref, started_at DESC) WHERE (atendente_ref IS NOT NULL)` |
 | idx_call_sessions_caller_name_trgm | gin | caller_name | não | sim |  | `CREATE INDEX idx_call_sessions_caller_name_trgm ON public.call_sessions USING gin (caller_name gin_trgm_ops)` |
 | idx_call_sessions_caller_phone_trgm | gin | caller_phone | não | sim |  | `CREATE INDEX idx_call_sessions_caller_phone_trgm ON public.call_sessions USING gin (caller_phone gin_trgm_ops)` |
 | idx_call_sessions_contact_id | btree | contact_id | não | sim |  | `CREATE INDEX idx_call_sessions_contact_id ON public.call_sessions USING btree (contact_id)` |
@@ -102,16 +111,6 @@
 
 
 ## Policies (RLS)
-
-### `Admins can delete call_sessions`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `is_admin_or_supervisor()` |
-| WITH CHECK |  |
 
 ### `Admins have full access to call_sessions`
 
@@ -153,11 +152,56 @@
 | USING | `(is_admin_or_supervisor() OR (agent_name = get_user_agent_name()))` |
 | WITH CHECK |  |
 
+### `ligacoes_antigas_sem_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(origem_sistema IS DISTINCT FROM 'bitrix'::text)` |
+
+### `ligacoes_antigas_sem_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(origem_sistema IS DISTINCT FROM 'bitrix'::text)` |
+| WITH CHECK | `(origem_sistema IS DISTINCT FROM 'bitrix'::text)` |
+
+### `ligacoes_antigas_so_na_lista`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(origem_sistema IS DISTINCT FROM 'bitrix'::text)` |
+| WITH CHECK |  |
+
+### `ligacoes_arquivadas_fora_das_telas`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(arquivada_em IS NULL)` |
+| WITH CHECK |  |
+
 
 ## Triggers
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| ligacao_arquivo_fixo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.ligacao_arquivo_fixo |
+| ligacao_atendente_entrada | BEFORE | INSERT | ROW | enabled | public.ligacao_define_atendente |
+| ligacao_atendente_fixo | BEFORE | UPDATE | ROW | enabled | public.ligacao_define_atendente |
+| ligacao_nao_apaga | BEFORE | DELETE | ROW | enabled | public.gravacao_recusa_apagar |
+| ligacao_nao_trunca | BEFORE | TRUNCATE | STATEMENT | enabled | public.gravacao_recusa_apagar |
 | z_ligacao_registrada_publica | AFTER | INSERT OR UPDATE | ROW | enabled | public.publica_ligacao_registrada |
 
 
@@ -165,6 +209,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

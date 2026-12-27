@@ -15,6 +15,8 @@ BEGIN
             COUNT(*) FILTER (WHERE status = 'completed') as completed_calls
         FROM public.call_sessions
         WHERE agent_name IS NOT NULL
+          AND origem_sistema IS DISTINCT FROM 'bitrix'
+          AND arquivada_em IS NULL
         GROUP BY agent_name
     ),
     summaries AS (
@@ -25,6 +27,8 @@ BEGIN
         FROM public.call_sessions s
         JOIN public.call_summaries cs ON s.id = cs.call_session_id
         WHERE s.agent_name IS NOT NULL
+          AND s.origem_sistema IS DISTINCT FROM 'bitrix'
+          AND s.arquivada_em IS NULL
         GROUP BY s.agent_name
     )
     SELECT json_agg(json_build_object(

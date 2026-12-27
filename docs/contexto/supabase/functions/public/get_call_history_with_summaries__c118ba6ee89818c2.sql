@@ -1,7 +1,6 @@
 CREATE OR REPLACE FUNCTION public.get_call_history_with_summaries(p_limit integer DEFAULT 100, p_offset integer DEFAULT 0, p_search text DEFAULT NULL::text, p_status text DEFAULT NULL::text, p_sentiment text DEFAULT NULL::text)
  RETURNS json
  LANGUAGE plpgsql
- SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
 DECLARE

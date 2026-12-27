@@ -21,6 +21,8 @@ BEGIN
       COALESCE(SUM(cs.duration_seconds * 15 / 60), 0)::bigint AS estimated_cost_cents
     FROM public.call_sessions cs
     WHERE cs.started_at > now() - (p_days || ' days')::interval
+      AND cs.origem_sistema IS DISTINCT FROM 'bitrix'
+      AND cs.arquivada_em IS NULL
     GROUP BY 1
   ),
   revenue AS (

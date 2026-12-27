@@ -40,7 +40,7 @@
 | public.call_queues | overflow_prompt_id | public.queue_audio_prompts | id | SET NULL | NO ACTION |
 | public.call_queues | overflow_queue_id | public.call_queues | id | SET NULL | NO ACTION |
 | public.call_queues | periodic_prompt_id | public.queue_audio_prompts | id | SET NULL | NO ACTION |
-| public.call_recordings | call_session_id | public.call_sessions | id | SET NULL | NO ACTION |
+| public.call_recordings | call_session_id | public.call_sessions | id | RESTRICT | NO ACTION |
 | public.call_records | contact_id | public.contacts | id | SET NULL | NO ACTION |
 | public.call_scorecards | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.call_scorecards | reviewer_id | auth.users | id | SET NULL | NO ACTION |
@@ -49,6 +49,7 @@
 | public.call_sessions | deal_id | public.deals | id | SET NULL | NO ACTION |
 | public.call_summaries | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.call_transcriptions | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
+| public.call_transcriptions | gravacao_id | public.call_recordings | id | RESTRICT | NO ACTION |
 | public.call_transcripts_searchable | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.call_translations | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.chat_sessions | conversation_id | public.conversations | id | SET NULL | NO ACTION |
@@ -79,6 +80,8 @@
 | public.entity_versions | changed_by | auth.users | id | SET NULL | NO ACTION |
 | public.fraud_signals | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.goal_violations | goal_id | public.dashboard_goals | id | CASCADE | NO ACTION |
+| public.gravacao_escutas | gravacao_id | public.call_recordings | id | RESTRICT | NO ACTION |
+| public.gravacao_transcricoes | gravacao_id | public.call_recordings | id | RESTRICT | NO ACTION |
 | public.hold_events | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.kb_article_history | article_id | public.kb_articles | id | CASCADE | NO ACTION |
 | public.kb_article_history | changed_by | auth.users | id | SET NULL | NO ACTION |

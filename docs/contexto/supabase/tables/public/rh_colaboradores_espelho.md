@@ -33,6 +33,7 @@
 | 13 | `origem_atualizado_em` | `timestamp with time zone` | sim |  |  |  |
 | 14 | `sincronizado_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `sincronizacao_erro` | `text` | sim |  |  |  |
+| 16 | `supervisor_origem_id` | `uuid` | sim |  |  | colaboradores.supervisor_id no DP V3 (dono do dado). Define a equipe do gestor. |
 
 
 ## Constraints
@@ -48,6 +49,7 @@
 |---|---|---|---|---|---|---|
 | idx_rh_colaboradores_espelho_email | btree |  | não | sim | `(email IS NOT NULL)` | `CREATE INDEX idx_rh_colaboradores_espelho_email ON public.rh_colaboradores_espelho USING btree (lower(email)) WHERE (email IS NOT NULL)` |
 | idx_rh_colaboradores_espelho_status | btree | status | não | sim |  | `CREATE INDEX idx_rh_colaboradores_espelho_status ON public.rh_colaboradores_espelho USING btree (status)` |
+| idx_rh_colaboradores_espelho_supervisor | btree | supervisor_origem_id | não | sim | `(supervisor_origem_id IS NOT NULL)` | `CREATE INDEX idx_rh_colaboradores_espelho_supervisor ON public.rh_colaboradores_espelho USING btree (supervisor_origem_id) WHERE (supervisor_origem_id IS NOT NULL)` |
 | rh_colaboradores_espelho_pkey | btree | origem_id | sim | sim |  | `CREATE UNIQUE INDEX rh_colaboradores_espelho_pkey ON public.rh_colaboradores_espelho USING btree (origem_id)` |
 
 
@@ -66,7 +68,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| bitrix_usuarios_vincular | AFTER | INSERT OR UPDATE | STATEMENT | enabled | public.bitrix_usuarios_vincular |
 
 
 ## Grants

@@ -57,7 +57,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.battle_cards | Admin/supervisor manage battle cards | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.battle_cards | All authenticated view battle cards | SELECT | PERMISSIVE | authenticated | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (is_active = true)) OR is_admin_or_supervisor())` |  |
 | public.bitrix_departments | Admins can manage bitrix departments | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role))))` |  |
-| public.bitrix_users | Admins can manage bitrix users | ALL | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role))))` |  |
+| public.bitrix_users | Admins can manage bitrix users | ALL | PERMISSIVE | authenticated | `( SELECT is_admin() AS is_admin)` | `( SELECT is_admin() AS is_admin)` |
 | public.blocked_access_logs | Admins can view blocked_access_logs | SELECT | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
 | public.blocked_access_logs | Only admins can insert blocked access logs | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
 | public.bot_conversations | Admin/Supervisor insert bot conversations | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
@@ -107,24 +107,30 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.call_queue_members | call_queue_members_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.call_queues | call_queues_manage_admin_supervisor | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.call_queues | call_queues_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.call_recordings | Admins can manage call_recordings | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
-| public.call_recordings | Strict isolation: Agents view own recordings | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_recordings.call_session_id) AND (cs.agent_name = get_user_agent_name())))))` |  |
-| public.call_recordings | Validated insert call_recordings | INSERT | PERMISSIVE | authenticated |  | `(is_admin_or_supervisor() OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_recordings.call_session_id) AND (cs.agent_name = get_user_agent_name())))))` |
+| public.call_recordings | gravacoes_entrada | INSERT | PERMISSIVE | authenticated |  | `( CASE     WHEN (call_session_id IS NULL) THEN (file_path ~ '^recordings/[^/]+$'::text)     ELSE (file_path ~ (('^recordings/'::text \|\| (call_session_id)::text) \|\| '/[^/]+$'::text)) END AND (( SELECT is_admin_or_supervisor() AS is_admin_or_supervisor) OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_recordings.call_session_id) AND (cs.agent_name = get_user_agent_name()))))))` |
+| public.call_recordings | gravacoes_leitura_por_papel | SELECT | PERMISSIVE | authenticated | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (atendente_ref = ANY (ARRAY( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis))))` |  |
 | public.call_records | Admins can manage call_records | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.call_records | Admins can view call_records | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.call_scorecards | Agents view own scorecards | SELECT | PERMISSIVE | authenticated | `((agent_name = get_user_agent_name()) OR is_admin_or_supervisor())` |  |
 | public.call_scorecards | Supervisors manage scorecards | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
-| public.call_sessions | Admins can delete call_sessions | DELETE | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.call_sessions | Admins have full access to call_sessions | ALL | PERMISSIVE | authenticated | `is_admin()` |  |
 | public.call_sessions | Agents can insert own call sessions | INSERT | PERMISSIVE | authenticated |  | `(is_admin_or_supervisor() OR is_active_agent(agent_name))` |
 | public.call_sessions | Role-based update call_sessions | UPDATE | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (agent_name = get_user_agent_name()))` |  |
 | public.call_sessions | Strict isolation: Agents view own sessions | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (agent_name = get_user_agent_name()))` |  |
+| public.call_sessions | ligacoes_antigas_sem_insert | INSERT | RESTRICTIVE | authenticated |  | `(origem_sistema IS DISTINCT FROM 'bitrix'::text)` |
+| public.call_sessions | ligacoes_antigas_sem_update | UPDATE | RESTRICTIVE | authenticated | `(origem_sistema IS DISTINCT FROM 'bitrix'::text)` | `(origem_sistema IS DISTINCT FROM 'bitrix'::text)` |
+| public.call_sessions | ligacoes_antigas_so_na_lista | SELECT | RESTRICTIVE | authenticated | `(origem_sistema IS DISTINCT FROM 'bitrix'::text)` |  |
+| public.call_sessions | ligacoes_arquivadas_fora_das_telas | SELECT | RESTRICTIVE | authenticated | `(arquivada_em IS NULL)` |  |
 | public.call_summaries | Admins can manage call_summaries | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.call_summaries | Role-based view call_summaries | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_summaries.call_session_id) AND (cs.agent_name = get_user_agent_name())))))` |  |
 | public.call_summaries | Validated insert call_summaries | INSERT | PERMISSIVE | authenticated |  | `(is_admin_or_supervisor() OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_summaries.call_session_id) AND (cs.agent_name = get_user_agent_name())))))` |
 | public.call_transcriptions | Admins can manage call_transcriptions | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.call_transcriptions | Role-based view call_transcriptions | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR ((EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_transcriptions.call_session_id) AND (cs.agent_name = get_user_agent_name())))) AND is_active_agent(get_user_agent_name())))` |  |
 | public.call_transcriptions | Validated insert call_transcriptions | INSERT | PERMISSIVE | authenticated |  | `(is_admin_or_supervisor() OR ((EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_transcriptions.call_session_id) AND (cs.agent_name = get_user_agent_name())))) AND is_active_agent(get_user_agent_name())))` |
+| public.call_transcriptions | transcricao_de_gravacao_so_pela_edge | INSERT | RESTRICTIVE | authenticated |  | `(gravacao_id IS NULL)` |
+| public.call_transcriptions | transcricao_de_quem_ouve | SELECT | PERMISSIVE | authenticated | `((gravacao_id IS NOT NULL) AND (EXISTS ( SELECT 1    FROM call_recordings r   WHERE (r.id = call_transcriptions.gravacao_id))))` |  |
+| public.call_transcriptions | transcricao_segue_a_ligacao | SELECT | RESTRICTIVE | authenticated | ` CASE     WHEN (gravacao_id IS NOT NULL) THEN (EXISTS ( SELECT 1        FROM call_recordings r       WHERE (r.id = call_transcriptions.gravacao_id)))     ELSE (EXISTS ( SELECT 1        FROM call_sessions cs       WHERE (cs.id = call_transcriptions.call_session_id))) END` |  |
+| public.call_transcriptions | transcricao_so_a_propria | UPDATE | RESTRICTIVE | authenticated | `((gravacao_id IS NULL) AND (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_transcriptions.call_session_id) AND (cs.agent_name = get_user_agent_name())))))` | `((gravacao_id IS NULL) AND (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_transcriptions.call_session_id) AND (cs.agent_name = get_user_agent_name())))))` |
 | public.call_transcripts_searchable | Owner or admin insert transcripts | INSERT | PERMISSIVE | authenticated |  | `(is_admin_or_supervisor() OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_transcripts_searchable.call_session_id) AND (cs.agent_name = get_user_agent_name())))))` |
 | public.call_transcripts_searchable | Owner or admin update transcripts | UPDATE | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = call_transcripts_searchable.call_session_id) AND (cs.agent_name = get_user_agent_name())))))` |  |
 | public.call_transcripts_searchable | View transcripts own or supervisor | SELECT | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR can_access_agent_data(agent_name))` |  |
@@ -236,6 +242,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.goal_violations | Authenticated users can view goal_violations | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.goal_violations | Only admins and supervisors can insert goal_violations | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
 | public.goal_violations | Supervisors can manage goal_violations | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
+| public.gravacao_escutas | escutas_leitura | SELECT | PERMISSIVE | authenticated | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (usuario_id = ( SELECT auth.uid() AS uid)))` |  |
 | public.hold_alert_settings | Admins can manage hold_alert_settings | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.hold_alert_settings | Authenticated users can view hold_alert_settings | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.hold_events | Admins can delete hold_events | DELETE | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
@@ -281,6 +288,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.login_attempts | Deny direct insert login_attempts public | INSERT | PERMISSIVE | authenticated |  | `false` |
 | public.manager_alerts | Admins can insert manager_alerts | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
 | public.manager_alerts | Admins can manage manager_alerts | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
+| public.meeting_summaries | resumo_de_quem_ouve | SELECT | PERMISSIVE | authenticated | `ligacao_ouvivel(call_session_id)` |  |
+| public.meeting_summaries | resumo_segue_o_audio | ALL | RESTRICTIVE | authenticated | `ligacao_ouvivel(call_session_id)` | `ligacao_ouvivel(call_session_id)` |
 | public.meeting_summaries | summaries_delete_admin | DELETE | PERMISSIVE | authenticated | `is_admin_user(( SELECT auth.uid() AS uid))` |  |
 | public.meeting_summaries | summaries_insert_admin_supervisor | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
 | public.meeting_summaries | summaries_insert_agent_own | INSERT | PERMISSIVE | authenticated |  | `(EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = meeting_summaries.call_session_id) AND (cs.agent_name = get_user_agent_name()))))` |
@@ -400,6 +409,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.tracker_matches | Agents view own matches | SELECT | PERMISSIVE | authenticated | `((agent_name = get_user_agent_name()) OR is_admin_or_supervisor())` |  |
 | public.tracker_matches | Supervisors insert matches | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
 | public.tracker_matches | Supervisors manage matches | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
+| public.tracker_matches | alerta_de_quem_ouve | SELECT | PERMISSIVE | authenticated | `ligacao_ouvivel(call_session_id)` |  |
+| public.tracker_matches | alerta_segue_o_audio | ALL | RESTRICTIVE | authenticated | `ligacao_ouvivel(call_session_id)` | `ligacao_ouvivel(call_session_id)` |
 | public.trackers | All authenticated read trackers | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.trackers | Supervisors manage trackers | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.user_allowed_ips | Admins can manage user_allowed_ips | ALL | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
@@ -475,6 +486,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | storage.objects | avatars_insert_own | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` |
 | storage.objects | avatars_select_own | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` |  |
 | storage.objects | avatars_update_own | UPDATE | PERMISSIVE | authenticated | `((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` | `((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))` |
-| storage.objects | storage_delete_authenticated | DELETE | PERMISSIVE | authenticated | `((bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text])) AND is_admin_or_supervisor())` |  |
-| storage.objects | storage_insert_authenticated | INSERT | PERMISSIVE | authenticated |  | `(bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text]))` |
-| storage.objects | storage_select_authenticated | SELECT | PERMISSIVE | authenticated | `(bucket_id = ANY (ARRAY['call-recordings'::text, 'queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text]))` |  |
+| storage.objects | storage_delete_authenticated | DELETE | PERMISSIVE | authenticated | `((bucket_id = ANY (ARRAY['queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text])) AND ( SELECT is_admin_or_supervisor() AS is_admin_or_supervisor))` |  |
+| storage.objects | storage_insert_authenticated | INSERT | PERMISSIVE | authenticated |  | `((bucket_id = ANY (ARRAY['queue-audio'::text, 'data-lake-exports'::text, 'virtual-fax-docs'::text])) OR CASE     WHEN ((bucket_id = 'call-recordings'::text) AND (name ~~ 'recordings/%'::text) AND gravacao_caminho_valido(name)) THEN (((storage.foldername(name))[2] IS NULL) OR ( SELECT is_admin_or_supervisor() AS is_admin_or_supervisor) OR (EXISTS ( SELECT 1        FROM call_sessions cs       WHERE (((cs.id)::text = (storage.foldername(objects.name))[2]) AND (cs.agent_name = get_user_agent_name())))))     ELSE false END)` |
+| storage.objects | storage_select_authenticated | SELECT | PERMISSIVE | authenticated | `((bucket_id = 'queue-audio'::text) OR ((bucket_id = 'data-lake-exports'::text) AND ( SELECT is_admin() AS is_admin)) OR ((bucket_id = 'virtual-fax-docs'::text) AND (( SELECT is_admin_or_supervisor() AS is_admin_or_supervisor) OR (owner_id = (( SELECT auth.uid() AS uid))::text))))` |  |

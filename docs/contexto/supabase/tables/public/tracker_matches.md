@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -76,6 +76,26 @@
 | roles | authenticated |
 | USING | `is_admin_or_supervisor()` |
 | WITH CHECK | `is_admin_or_supervisor()` |
+
+### `alerta_de_quem_ouve`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `ligacao_ouvivel(call_session_id)` |
+| WITH CHECK |  |
+
+### `alerta_segue_o_audio`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `ligacao_ouvivel(call_session_id)` |
+| WITH CHECK | `ligacao_ouvivel(call_session_id)` |
 
 
 ## Triggers

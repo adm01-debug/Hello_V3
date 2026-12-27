@@ -70,6 +70,35 @@ WITH calls_daily AS (
   ORDER BY (COALESCE(c.day, r.day)) DESC;
 ```
 
+## public.gravacoes_lista (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de |  |
+| populada | n/a |
+| comentário | Ligacoes que a pessoa logada pode ouvir, com ou sem audio. Unica porta das ligacoes antigas. |
+
+
+```sql
+SELECT id,
+    ligacao_id,
+    gravacao_id,
+    tem_audio,
+    telefone,
+    cliente_nome,
+    atendente_nome,
+    iniciada_em,
+    duracao_segundos,
+    direcao,
+    status,
+    origem,
+    audio_arquivado
+   FROM gravacoes_lista_linhas() gravacoes_lista_linhas(id, ligacao_id, gravacao_id, tem_audio, telefone, cliente_nome, atendente_nome, iniciada_em, duracao_segundos, direcao, status, origem, audio_arquivado);
+```
+
 ## public.index_usage (view)
 
 | campo | valor |

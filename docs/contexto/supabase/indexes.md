@@ -132,7 +132,9 @@ Uso e tamanho em `stats.md`.
 | public.call_queues | idx_call_queues_overflow | btree | overflow_queue_id | não | sim | `(overflow_queue_id IS NOT NULL)` |
 | public.call_queues | idx_call_queues_overflow_prompt | btree | overflow_prompt_id | não | sim | `(overflow_prompt_id IS NOT NULL)` |
 | public.call_queues | idx_call_queues_periodic_prompt | btree | periodic_prompt_id | não | sim | `(periodic_prompt_id IS NOT NULL)` |
+| public.call_recordings | call_recordings_file_path_uk | btree | file_path | sim | sim |  |
 | public.call_recordings | call_recordings_pkey | btree | id | sim | sim |  |
+| public.call_recordings | idx_call_recordings_atendente | btree | atendente_ref, recorded_at | não | sim |  |
 | public.call_recordings | idx_call_recordings_call_session_id | btree | call_session_id | não | sim |  |
 | public.call_recordings | idx_call_recordings_source | btree | source | não | sim |  |
 | public.call_records | call_records_pkey | btree | id | sim | sim |  |
@@ -143,10 +145,12 @@ Uso e tamanho em `stats.md`.
 | public.call_scorecards | idx_call_scorecards_reviewer_id | btree | reviewer_id | não | sim |  |
 | public.call_scorecards | idx_call_scorecards_template_id | btree | template_id | não | sim |  |
 | public.call_scorecards | idx_scorecards_agent | btree | agent_name | não | sim |  |
+| public.call_sessions | call_sessions_bitrix_ref_uk | btree | origem_ref | sim | sim | `(origem_sistema = 'bitrix'::text)` |
 | public.call_sessions | call_sessions_pkey | btree | id | sim | sim |  |
 | public.call_sessions | idx_call_sessions_active_partial | btree | started_at | não | sim | `(status = 'active'::text)` |
 | public.call_sessions | idx_call_sessions_agent_date | btree | agent_name, started_at | não | sim |  |
 | public.call_sessions | idx_call_sessions_agent_name_trgm | gin | agent_name | não | sim |  |
+| public.call_sessions | idx_call_sessions_atendente | btree | atendente_ref, started_at | não | sim | `(atendente_ref IS NOT NULL)` |
 | public.call_sessions | idx_call_sessions_caller_name_trgm | gin | caller_name | não | sim |  |
 | public.call_sessions | idx_call_sessions_caller_phone_trgm | gin | caller_phone | não | sim |  |
 | public.call_sessions | idx_call_sessions_contact_id | btree | contact_id | não | sim |  |
@@ -159,6 +163,7 @@ Uso e tamanho em `stats.md`.
 | public.call_summaries | idx_call_summaries_call_session_id | btree | call_session_id | não | sim |  |
 | public.call_transcriptions | call_transcriptions_pkey | btree | id | sim | sim |  |
 | public.call_transcriptions | idx_call_transcriptions_call_session_id | btree | call_session_id | não | sim |  |
+| public.call_transcriptions | idx_call_transcriptions_gravacao | btree | gravacao_id, start_time | não | sim | `(gravacao_id IS NOT NULL)` |
 | public.call_transcriptions | idx_call_transcriptions_text_trgm | gin | text | não | sim |  |
 | public.call_transcripts_searchable | call_transcripts_searchable_call_session_id_key | btree | call_session_id | sim | sim |  |
 | public.call_transcripts_searchable | call_transcripts_searchable_pkey | btree | id | sim | sim |  |
@@ -316,6 +321,10 @@ Uso e tamanho em `stats.md`.
 | public.goal_violations | goal_violations_pkey | btree | id | sim | sim |  |
 | public.goal_violations | idx_goal_violations_created_at | btree | created_at | não | sim |  |
 | public.goal_violations | idx_goal_violations_goal_id | btree | goal_id | não | sim |  |
+| public.gravacao_escutas | gravacao_escutas_pkey | btree | id | sim | sim |  |
+| public.gravacao_escutas | idx_gravacao_escutas_gravacao | btree | gravacao_id, ouvida_em | não | sim |  |
+| public.gravacao_escutas | idx_gravacao_escutas_usuario | btree | usuario_id, ouvida_em | não | sim |  |
+| public.gravacao_transcricoes | gravacao_transcricoes_pkey | btree | gravacao_id | sim | sim |  |
 | public.hold_alert_settings | hold_alert_settings_pkey | btree | id | sim | sim |  |
 | public.hold_events | hold_events_pkey | btree | id | sim | sim |  |
 | public.hold_events | idx_hold_events_call_session_id | btree | call_session_id | não | sim |  |
@@ -447,6 +456,7 @@ Uso e tamanho em `stats.md`.
 | public.retencao_execucoes | retencao_execucoes_pkey | btree | id | sim | sim |  |
 | public.rh_colaboradores_espelho | idx_rh_colaboradores_espelho_email | btree |  | não | sim | `(email IS NOT NULL)` |
 | public.rh_colaboradores_espelho | idx_rh_colaboradores_espelho_status | btree | status | não | sim |  |
+| public.rh_colaboradores_espelho | idx_rh_colaboradores_espelho_supervisor | btree | supervisor_origem_id | não | sim | `(supervisor_origem_id IS NOT NULL)` |
 | public.rh_colaboradores_espelho | rh_colaboradores_espelho_pkey | btree | origem_id | sim | sim |  |
 | public.rh_colaboradores_espelho_estado | rh_colaboradores_espelho_estado_pkey | btree | id | sim | sim |  |
 | public.ring_group_members | idx_ring_group_members_agent | btree | agent_id | não | sim |  |

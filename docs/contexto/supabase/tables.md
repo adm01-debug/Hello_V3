@@ -25,7 +25,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.battle_card_triggers](tables/public/battle_card_triggers.md) | table | sim | 2 | 6 | não |  |
 | [public.battle_cards](tables/public/battle_cards.md) | table | sim | 2 | 11 | não |  |
 | [public.bitrix_departments](tables/public/bitrix_departments.md) | table | sim | 1 | 4 | não |  |
-| [public.bitrix_users](tables/public/bitrix_users.md) | table | sim | 1 | 8 | não |  |
+| [public.bitrix_users](tables/public/bitrix_users.md) | table | sim | 1 | 9 | não |  |
 | [public.blocked_access_logs](tables/public/blocked_access_logs.md) | table | sim | 2 | 10 | sim |  |
 | [public.bot_conversations](tables/public/bot_conversations.md) | table | sim | 3 | 12 | não |  |
 | [public.cadence_enrollments](tables/public/cadence_enrollments.md) | table | sim | 4 | 12 | sim |  |
@@ -42,12 +42,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.call_quality_metrics](tables/public/call_quality_metrics.md) | table | sim | 6 | 16 | não |  |
 | [public.call_queue_members](tables/public/call_queue_members.md) | table | sim | 2 | 7 | não |  |
 | [public.call_queues](tables/public/call_queues.md) | table | sim | 2 | 25 | não |  |
-| [public.call_recordings](tables/public/call_recordings.md) | table | sim | 3 | 10 | não |  |
+| [public.call_recordings](tables/public/call_recordings.md) | table | sim | 2 | 12 | não |  |
 | [public.call_records](tables/public/call_records.md) | table | sim | 2 | 13 | não |  |
 | [public.call_scorecards](tables/public/call_scorecards.md) | table | sim | 2 | 13 | não |  |
-| [public.call_sessions](tables/public/call_sessions.md) | table | sim | 5 | 17 | sim |  |
+| [public.call_sessions](tables/public/call_sessions.md) | table | sim | 8 | 24 | sim |  |
 | [public.call_summaries](tables/public/call_summaries.md) | table | sim | 3 | 10 | não |  |
-| [public.call_transcriptions](tables/public/call_transcriptions.md) | table | sim | 3 | 7 | não |  |
+| [public.call_transcriptions](tables/public/call_transcriptions.md) | table | sim | 7 | 8 | não |  |
 | [public.call_transcripts_searchable](tables/public/call_transcripts_searchable.md) | table | sim | 3 | 8 | não |  |
 | [public.call_translations](tables/public/call_translations.md) | table | sim | 3 | 13 | não |  |
 | [public.calling_hours_config](tables/public/calling_hours_config.md) | table | sim | 2 | 15 | não |  |
@@ -91,6 +91,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.geo_restrictions](tables/public/geo_restrictions.md) | table | sim | 2 | 8 | não |  |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 7 | não |  |
 | [public.goal_violations](tables/public/goal_violations.md) | table | sim | 3 | 9 | sim |  |
+| [public.gravacao_escutas](tables/public/gravacao_escutas.md) | table | sim | 1 | 11 | não | Quem ouviu (ou tentou ouvir) qual gravacao e quando. So recebe linha nova; nada e alterado nem apagado. |
+| [public.gravacao_transcricoes](tables/public/gravacao_transcricoes.md) | table | sim | 0 | 6 | não | Situacao da transcricao de cada gravacao. Garante um envio so ao servico externo por vez. |
 | [public.hold_alert_settings](tables/public/hold_alert_settings.md) | table | sim | 2 | 8 | sim |  |
 | [public.hold_events](tables/public/hold_events.md) | table | sim | 8 | 7 | sim |  |
 | [public.holidays](tables/public/holidays.md) | table | sim | 2 | 7 | não |  |
@@ -107,7 +109,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.live_sentiment_snapshots](tables/public/live_sentiment_snapshots.md) | table | sim | 2 | 9 | sim |  |
 | [public.login_attempts](tables/public/login_attempts.md) | table | sim | 4 | 6 | não |  |
 | [public.manager_alerts](tables/public/manager_alerts.md) | table | sim | 2 | 11 | não |  |
-| [public.meeting_summaries](tables/public/meeting_summaries.md) | table | sim | 7 | 24 | não |  |
+| [public.meeting_summaries](tables/public/meeting_summaries.md) | table | sim | 9 | 24 | não |  |
 | [public.migration_rollbacks](tables/public/migration_rollbacks.md) | table | sim | 0 | 5 | não |  |
 | [public.notification_preferences](tables/public/notification_preferences.md) | table | sim | 3 | 13 | não |  |
 | [public.notifications](tables/public/notifications.md) | table | sim | 4 | 18 | sim |  |
@@ -131,7 +133,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.redaction_log](tables/public/redaction_log.md) | table | sim | 1 | 10 | não |  |
 | [public.renewals](tables/public/renewals.md) | table | sim | 3 | 15 | não |  |
 | [public.retencao_execucoes](tables/public/retencao_execucoes.md) | table | sim | 1 | 4 | não | Registro de cada rodada de retencao (etapa 255): classe, linhas apagadas e horario. |
-| [public.rh_colaboradores_espelho](tables/public/rh_colaboradores_espelho.md) | table | sim | 1 | 15 | não | Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3. |
+| [public.rh_colaboradores_espelho](tables/public/rh_colaboradores_espelho.md) | table | sim | 1 | 16 | não | Espelho somente-leitura de public.colaboradores (Departamento Pessoal V3). Dono do dado: DP V3. |
 | [public.rh_colaboradores_espelho_estado](tables/public/rh_colaboradores_espelho_estado.md) | table | sim | 1 | 6 | não | Marca d'agua do espelho de colaboradores (uma linha). Dono: edge sync-colaboradores-dp. |
 | [public.ring_group_members](tables/public/ring_group_members.md) | table | sim | 2 | 8 | não |  |
 | [public.ring_groups](tables/public/ring_groups.md) | table | sim | 2 | 13 | não |  |
@@ -158,7 +160,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.toll_free_numbers](tables/public/toll_free_numbers.md) | table | sim | 2 | 10 | não |  |
 | [public.topic_detections](tables/public/topic_detections.md) | table | sim | 3 | 8 | não |  |
 | [public.topic_trends](tables/public/topic_trends.md) | table | sim | 2 | 9 | não |  |
-| [public.tracker_matches](tables/public/tracker_matches.md) | table | sim | 3 | 8 | não |  |
+| [public.tracker_matches](tables/public/tracker_matches.md) | table | sim | 5 | 8 | não |  |
 | [public.trackers](tables/public/trackers.md) | table | sim | 2 | 11 | não |  |
 | [public.user_allowed_ips](tables/public/user_allowed_ips.md) | table | sim | 2 | 6 | não |  |
 | [public.user_ip_restrictions](tables/public/user_ip_restrictions.md) | table | sim | 2 | 5 | não |  |

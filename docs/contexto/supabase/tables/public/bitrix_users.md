@@ -24,6 +24,7 @@
 | 6 | `personal_phone` | `text` | sim |  |  |  |
 | 7 | `active` | `boolean` | sim | `true` |  |  |
 | 8 | `last_sync_at` | `timestamp with time zone` | sim | `now()` |  |  |
+| 9 | `colaborador_origem_id` | `uuid` | sim |  |  | public.colaboradores.id no DP V3. Liga o usuario do sistema antigo a pessoa de hoje. |
 
 
 ## Constraints
@@ -49,13 +50,15 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = 'admin'::app_role))))` |
-| WITH CHECK |  |
+| USING | `( SELECT is_admin() AS is_admin)` |
+| WITH CHECK | `( SELECT is_admin() AS is_admin)` |
 
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| bitrix_usuarios_vincular | AFTER | INSERT OR UPDATE | STATEMENT | enabled | public.bitrix_usuarios_vincular |
 
 
 ## Grants
