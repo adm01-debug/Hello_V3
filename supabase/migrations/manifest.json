@@ -1216,6 +1216,16 @@
         }
       ],
       "observacao": "Recebe e confere a auditoria da copia de 01/12/2026. As linhas nao estao no repositorio."
+    },
+    {
+      "arquivo": "20261227110000_registro_guarda_anterior.sql",
+      "objetos": [
+        {
+          "tipo": "trigger",
+          "nome": "registro_guarda_anterior"
+        }
+      ],
+      "observacao": "Alterar registro de login, bloqueio, auditoria, seguranca ou contador guarda o valor anterior."
     }
   ],
   "medicao20261209": {
