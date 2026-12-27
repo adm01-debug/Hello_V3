@@ -5,10 +5,11 @@
 //   - MOS médio projetado
 //   - usuários impactados estimados
 // Baseline: últimos 7 dias de call_quality_metrics + voip_quality_alerts.
-// JWT obrigatório, CORS centralizado, validação Zod-like via _shared/validate.
+// JWT obrigatório, CORS centralizado, contrato de corpo em ./schema.ts (Zod).
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, number, optional } from '../_shared/validator.ts';
+import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
+import { type VoipRecommendationSimulateBody, VoipRecommendationSimulateBodySchema } from './schema.ts';
 import { MOS_THRESHOLDS } from '../_shared/mos.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 
@@ -153,23 +154,16 @@ Deno.serve(async (req) => {
     try {
       body = await req.json();
     } catch {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid JSON', requestId }), { status: 400, headers });
+      return invalidJsonResponse(headers, requestId);
     }
 
-    const v = validate(body, {
-      recommendationId: string({ min: 1, max: 200 }),
-      mos: optional(number({ min: -2, max: 2 })),
-      jitter: optional(number({ min: -200, max: 200 })),
-      packetLoss: optional(number({ min: -100, max: 100 })),
-    } as never);
+    const v = parseContract(VoipRecommendationSimulateBodySchema, body, headers, requestId);
+    if (!v.ok) return v.response;
 
-    if (!v.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: v.errors, requestId }), { status: 400, headers });
-    }
-
-    const { recommendationId, mos, jitter, packetLoss } = v.data as {
-      recommendationId: string; mos?: number; jitter?: number; packetLoss?: number;
-    };
+    // `parseContract` tipa `data` pela ENTRADA do schema (`z.ZodType<T>` fixa
+    // entrada = saida), e `numeroOpcional` aceita string numerica na entrada; o
+    // cast abaixo e a SAIDA ja validada, como o cast que existia aqui antes.
+    const { recommendationId, mos, jitter, packetLoss } = v.data as VoipRecommendationSimulateBody;
     const delta: SimulationDelta = { mos, jitter, packetLoss };
     const since = new Date(Date.now() - BASELINE_DAYS * 86_400_000).toISOString();
 

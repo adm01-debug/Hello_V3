@@ -51,7 +51,7 @@ begin
   end if;
 
   insert into t_ids (chave) select unnest(array['ana','beto','gil','duda','vera','nilo',
-    'c_ana','c_beto','c_gil','a_ana','a_beto','a_gil','s_ana','s_beto','m1','rec']);
+    'c_ana','c_beto','c_gil','a_ana','a_beto','a_gil','s_ana','s_beto','rec','orb','park']);
   insert into auth.users (id, email, aud, role)
   select pg_temp.id(p), 'txt-' || p || '@teste.local', 'authenticated', 'authenticated' from unnest(array['ana','beto','gil','duda','vera','nilo']) p;
   insert into public.user_profiles (id, email, full_name)
@@ -123,6 +123,39 @@ begin
   perform pg_temp.cobrar('arquivo do fax', v_json, '{"ana":"txt/ana.pdf","beto":"txt/beto.pdf","gil":"txt/ana.pdf","duda":"txt/ana.pdf,txt/beto.pdf","vera":"-","nilo":"-"}'::jsonb);
   perform pg_temp.cobrar('ninguem apaga arquivo de fax', pg_temp.como('gil', 'select pg_temp.tentar(''delete from storage.objects where name like ''''txt/%'''''')'), 'linhas=0');
 
+  -- Exportacao: le/envia/apaga. So administrador le e envia; ninguem apaga pelo cliente.
+  insert into storage.objects (bucket_id, name) values ('data-lake-exports', 'txt/exportacao.ndjson');
+  v_json := '{}';
+  foreach v_p in array array['ana','gil','duda','vera','nilo'] loop
+    v_json := v_json || jsonb_build_object(v_p, pg_temp.como(v_p, format('select (select count(*) from storage.objects where name = ''txt/exportacao.ndjson'')
+      || ''/'' || pg_temp.tentar(%L) || ''/'' || pg_temp.tentar(%L)',
+      format('insert into storage.objects (bucket_id, name) values (''data-lake-exports'', ''txt/%s.ndjson'')', v_p),
+      'delete from storage.objects where bucket_id = ''data-lake-exports'' and name like ''txt/%''')));
+  end loop;
+  perform pg_temp.cobrar('exportacao: le/envia/apaga', v_json, '{"ana":"0/42501/linhas=0","gil":"0/42501/linhas=0","duda":"1/linhas=1/linhas=0","vera":"0/42501/linhas=0","nilo":"0/42501/linhas=0"}'::jsonb);
+  perform pg_temp.cobrar('fax continua sendo enviado', pg_temp.como('ana', format('select pg_temp.tentar(%L)',
+    'insert into storage.objects (bucket_id, name) values (''virtual-fax-docs'', ''txt/novo.pdf'')')), 'linhas=1');
+
+  -- Estacionada: quem atende ve enquanto espera; depois de puxada, so os envolvidos, o gestor deles e admin.
+  insert into public.call_park_orbits (id, name, slot_start, slot_end) values (pg_temp.id('orb'), 'txt', 901, 909);
+  perform pg_temp.cobrar('ana estaciona', pg_temp.como('ana', format('select pg_temp.tentar(%L)', format(
+    'insert into public.parked_calls (id, orbit_id, slot_number, contact_phone, parked_by, status) values (%L, %L, 901, ''0'', %L, ''parked'')',
+    pg_temp.id('park'), pg_temp.id('orb'), pg_temp.id('ana')))), 'linhas=1');
+  foreach v_t in array array['esperando','puxada'] loop
+    v_json := '{}';
+    foreach v_p in array array['ana','beto','gil','duda','vera'] loop
+      v_json := v_json || jsonb_build_object(v_p, pg_temp.como(v_p, format('select count(*)::text from public.parked_calls where id = %L', pg_temp.id('park'))));
+    end loop;
+    perform pg_temp.cobrar('estacionada, ' || v_t, v_json, case v_t when 'esperando' then '{"ana":"1","beto":"1","gil":"1","duda":"1","vera":"0"}'
+      else '{"ana":"1","beto":"0","gil":"1","duda":"1","vera":"0"}' end::jsonb);
+    if v_t = 'esperando' then
+      perform pg_temp.cobrar('ana puxa de volta', pg_temp.como('ana', format('select pg_temp.tentar(%L)', format(
+        'update public.parked_calls set status = ''retrieved'', retrieved_by = %L, retrieved_at = now() where id = %L and status = ''parked''',
+        pg_temp.id('ana'), pg_temp.id('park')))), 'linhas=1');
+    end if;
+  end loop;
+  perform pg_temp.cobrar('ninguem apaga estacionada', pg_temp.como('duda', format('select pg_temp.tentar(%L)', 'delete from public.parked_calls')), '42501');
+
   -- ---- 3. desligado deixa de ser gestor em tudo --------------------------------
   perform pg_temp.cobrar('gil e gestora', pg_temp.como('gil', 'select public.is_admin_or_supervisor() || '' '' || public.get_user_role()'), 'true supervisor');
   update public.rh_colaboradores_espelho set status = 'ferias' where origem_id = pg_temp.id('c_gil');
@@ -164,8 +197,11 @@ begin
   perform public.transcricao_reservar(pg_temp.id('rec'), pg_temp.id('beto'));
   perform pg_temp.cobrar('dono nao apaga o controle', pg_temp.tentar('delete from public.gravacao_transcricoes'), '42501');
   perform pg_temp.cobrar('trava contra esvaziar', (select count(*) from pg_trigger where tgenabled = 'O' and tgname = 'gravacao_transcricao_nao_trunca'), 1::bigint);
-  perform pg_temp.cobrar('servidor so com o que usa', (select string_agg(p, ',' order by p) from unnest(array['select','insert','update','delete','truncate']) p
-    where has_table_privilege('service_role', 'public.gravacao_transcricoes', p)), 'insert,select,update');
+  -- O banco de teste devolve privilegio ao servidor; a recusa vale com ou sem ele.
+  perform set_config('role', 'service_role', true);
+  perform pg_temp.cobrar('servidor nao apaga o controle', pg_temp.tentar('delete from public.gravacao_transcricoes'), '42501');
+  perform set_config('role', 'none', true);
+  perform pg_temp.cobrar('servidor nao esvazia o controle', has_table_privilege('service_role', 'public.gravacao_transcricoes', 'truncate'), false);
 
   raise notice 'OK texto_segue_o_audio: todos os casos';
 end

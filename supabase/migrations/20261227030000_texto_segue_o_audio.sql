@@ -3,7 +3,7 @@
 -- Regra do dono (26/12/2026): atendente o proprio, gestor o da equipe, administrador tudo. A 20261227010000 fez
 -- isso para o audio, o texto da gravacao, o resumo de reuniao e o alerta de palavra. Aqui entram:
 --   1. o texto ao vivo e o que sai dele: transcricao, busca, resumo, analise, momentos, traducao e dica;
---   2. o fax e o arquivo dele;
+--   2. o fax e o arquivo dele, o arquivo de exportacao e a chamada estacionada;
 --   3. pessoa desligada no DP perde o papel de gestor em tudo, nao so no audio;
 --   4. arquivar ligacao exige motivo e autor tambem do servidor, e fica na auditoria;
 --   5. o controle de transcricao das gravacoes nao se esvazia.
@@ -91,13 +91,41 @@ create policy storage_select_authenticated on storage.objects
     or (bucket_id = 'virtual-fax-docs' and public.pessoa_visivel(owner_id))
   );
 
+-- Exportacao: so administrador envia e le; ninguem apaga pelo cliente. As funcoes gravam pelo servidor.
+-- A entrada repete a regra da 20261227010000, com `data-lake-exports` so para administrador.
+drop policy if exists "Admins manage data lake files" on storage.objects; -- como a do fax, so existe no repositorio
+drop policy if exists storage_insert_authenticated on storage.objects;
+create policy storage_insert_authenticated on storage.objects
+  for insert to authenticated
+  with check (
+    bucket_id in ('queue-audio', 'virtual-fax-docs')
+    or (bucket_id = 'data-lake-exports' and (select public.is_admin()))
+    or case when bucket_id = 'call-recordings' and name like 'recordings/%'
+                 and public.gravacao_caminho_valido(name) then
+         -- na raiz (conferencia) ou na pasta de uma ligacao que a pessoa pode gravar
+         (storage.foldername(name))[2] is null
+         or (select public.is_admin_or_supervisor())
+         or exists (select 1 from public.call_sessions cs
+                     where cs.id::text = (storage.foldername(name))[2]
+                       and cs.agent_name = public.get_user_agent_name())
+       else false end
+  );
 drop policy if exists storage_delete_authenticated on storage.objects;
 create policy storage_delete_authenticated on storage.objects
   for delete to authenticated
-  using (
-    bucket_id in ('queue-audio', 'data-lake-exports')
-    and (select public.is_admin_or_supervisor())
-  );
+  using (bucket_id = 'queue-audio' and (select public.is_admin_or_supervisor()));
+
+-- Chamada estacionada: enquanto espera, qualquer pessoa que atende precisa ve-la para puxar. Depois, so quem
+-- estacionou, quem puxou, o gestor deles e administrador. O registro nao se apaga.
+grant select, insert, update on public.parked_calls to authenticated; -- ja existe em producao
+drop policy if exists parked_calls_delete_admin on public.parked_calls;
+revoke delete, truncate on public.parked_calls from anon, authenticated;
+drop policy if exists estacionada_de_quem_atende on public.parked_calls;
+create policy estacionada_de_quem_atende on public.parked_calls
+  as restrictive for all to authenticated
+  using ((status = 'parked' and (select public.gravacao_papel()) is not null)
+         or public.pessoa_visivel(parked_by::text) or public.pessoa_visivel(retrieved_by::text))
+  with check (true);
 
 -- ---------------------------------------------------------------------------
 -- 3. Desligado no DP deixa de ser gestor em tudo

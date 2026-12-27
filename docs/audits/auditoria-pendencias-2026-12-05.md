@@ -95,7 +95,7 @@ Estão listados na seção 6. Os mais graves:
 ## 3. PARALISADO_PR — pronto ou meio pronto em PR que não entra na main
 
 ### Etapas do plano (29)
-- **013** (crít) HMAC whatsapp-inbound: passa quando o segredo não está configurado (fail-open). Nº de PR não registrado. `[resolvido]` `whatsapp-inbound/index.ts:8,28` usa `verifyHmac` de `_shared/webhook-signature.ts` e `WEBHOOK_ENFORCE_WAVOIP_SIGNATURE` trata `not_configured` como recusa, nao como passe.
+- **013** (crít) HMAC whatsapp-inbound: passa quando o segredo não está configurado (fail-open). Nº de PR não registrado. `[resolvido]` `whatsapp-inbound/index.ts:9,36` usa `verifyHmac` de `_shared/webhook-signature.ts` e `WEBHOOK_ENFORCE_WAVOIP_SIGNATURE` trata `not_configured` como recusa, nao como passe.
 - **014** Assinatura email-inbound — PR #421.
 - **018** (crít) XOR → Vault: DROP/NOT NULL — PRs #567 e #578.
 - **022** Remover a coluna XOR — PR #578.

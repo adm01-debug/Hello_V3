@@ -88,6 +88,8 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   ligação entra na mesma regra; função nova lê com a sessão de quem pede, não com a chave de serviço.
 - **Sem vínculo login, ramal e pessoa do DP, o gestor só vê o próprio.** Sumiu texto para alguém: confira o vínculo antes.
 - **Fax** (`virtual_fax` e o arquivo): autor, gestor dele e admin, por `pessoa_visivel(usuario)`. O banco preenche o autor.
+- **Exportação** (`data-lake-exports`): só administrador envia e lê. **Estacionada** (`parked_calls`): quem atende vê
+  enquanto espera; depois, os envolvidos, o gestor deles e admin.
 - **Desligado no DP perde o papel de gestor** (`user_roles.is_active`) quando o espelho atualiza. Volta é manual, em Papéis.
 - Volta das duas migrations: `supabase/voltas/20261227_gravacoes.sql`. Não reabre áudio nem texto: sem a frente, ninguém
   ouve.

@@ -2,6 +2,7 @@ import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supa
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { resilientFetch } from "../_shared/resilience.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { campo, VALIDATION_ERROR_CODE, VALIDATION_ERROR_MESSAGE } from "../_shared/contract.ts";
 import { TranscribeRecordingBodySchema } from "../_shared/ai-body-schemas.ts";
 import {
   detectTrackerMatches,
@@ -46,11 +47,20 @@ Deno.serve(async (req) => {
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
     const { recordingId } = bodyParsed.data!;
     
+    // `recordingId` e `.optional()` no schema compartilhado
+    // (`_shared/ai-body-schemas.ts:76`), entao a ausencia dele chega aqui DEPOIS do
+    // validateBody. O schema nao foi apertado (`ai-body-schemas_test.ts:114` cobra que
+    // `{}` passe), e a falta vira o 422 do formato unico apontando o campo, no lugar do
+    // 400 BAD_REQUEST sem `fields`.
     if (!recordingId || typeof recordingId !== 'string') {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
-        status: 400,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
+      return new Response(
+        JSON.stringify({
+          code: VALIDATION_ERROR_CODE,
+          message: VALIDATION_ERROR_MESSAGE,
+          fields: [campo('recordingId', "O campo 'recordingId' e obrigatorio")],
+        }),
+        { status: 422, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } },
+      );
     }
     const ELEVENLABS_API_KEY = Deno.env.get('ELEVENLABS_API_KEY');
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');

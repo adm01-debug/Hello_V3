@@ -7,6 +7,8 @@ import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { requireRole, requireCronToken } from "../_shared/auth.ts";
 import { computeScore } from "../_shared/scorecard.ts";
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { AutoScorecardBodySchema } from "./schema.ts";
 
 /**
  * Chamador aceito: trigger via pg_net (`AUTO_SCORECARD_CRON_TOKEN`) ou supervisor/admin logado.
@@ -52,9 +54,22 @@ function json(payload: unknown, status = 200): Response {
     const recusa = await recusaDoChamador(req);
     if (recusa) return recusa;
 
-    const body = await req.json().catch(() => ({}));
-    const callSessionId: string | undefined = body.call_session_id ?? body.callSessionId;
-    if (!callSessionId) return json({ error: 'call_session_id required' }, 400);
+    // Corpo que nem chega a ser JSON: 400 INVALID_JSON do formato unico. O
+    // `.catch(() => ({}))` de antes virava corpo vazio e o chamador recebia
+    // "call_session_id required" por um JSON quebrado.
+    let payload: unknown;
+    try {
+      payload = await req.json();
+    } catch {
+      return invalidJsonResponse(corsHeaders);
+    }
+
+    // 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de
+    // `_shared/contract.ts` no lugar do 400 { error: "call_session_id required" }
+    // sem `code`. O schema aceita as duas grafias; o `??` so escolhe qual veio.
+    const validado = parseContract(AutoScorecardBodySchema, payload, corsHeaders);
+    if (!validado.ok) return validado.response;
+    const callSessionId = validado.data.call_session_id ?? validado.data.callSessionId;
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
