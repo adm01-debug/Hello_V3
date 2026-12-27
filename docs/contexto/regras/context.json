@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9e3c09045ca6c2990b1f367bcb2df6a1c028fd9e",
+  "sha": "920e2b02c4602a88fc96b90447ba078dd9cd9187",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-26 23:20 UTC",
+  "generated_at": "2026-12-27 04:19 UTC",
   "files_total": 2296,
   "code_files": 2052,
-  "code_lines": 262566
+  "code_lines": 262662
  },
  "version": "1.3.2",
- "facts_hash": "9b50d789c38d4e1c",
+ "facts_hash": "65e3580a84883785",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -45793,7 +45793,7 @@
   {
    "module": "src/hooks",
    "files": 415,
-   "lines": 54958,
+   "lines": 55018,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -46292,7 +46292,7 @@
   {
    "module": "src/pages",
    "files": 176,
-   "lines": 27616,
+   "lines": 27652,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -55321,6 +55321,10 @@
     "msg": ";\nimport { Loader2, Shield, AlertTriangle, CheckCircle, Clock, Ban, Activity, TrendingUp, RefreshCw, Search, Trash2 } from "
    },
    {
+    "file": "src/pages/Recordings.tsx",
+    "msg": ">\n              <EmptyState\n                variant="
+   },
+   {
     "file": "src/pages/Register.tsx",
     "msg": "A senha não atende aos requisitos mínimos de segurança"
    },
@@ -56099,6 +56103,10 @@
    {
     "file": "src/hooks/useRateLimitData.ts",
     "text": "').order('created_at', { ascending: false }).limit(50),"
+   },
+   {
+    "file": "src/hooks/useRecordings.ts",
+    "text": "Só isso é \"em preparação\"; sem permissão, rede ou qualquer outra falha continua sendo erro."
    },
    {
     "file": "src/hooks/useRecordings.ts",
@@ -65824,6 +65832,11 @@
     "value": "50"
    },
    {
+    "file": "src/hooks/useRecordings.ts",
+    "name": "RECONFERIR_PREPARO_MS",
+    "value": "60"
+   },
+   {
     "file": "src/hooks/useRedactionLog.ts",
     "name": "REDACTION_LOG_LIMIT",
     "value": "50"
@@ -68930,6 +68943,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/hooks/useRecordings.ts",
+    "field": "situacao",
+    "value": "em_preparo",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useRedactionLog.ts",
     "field": "status",
     "value": "completed",
@@ -70061,6 +70080,30 @@
     "file": "src/pages/QueueMetricsDashboard.tsx",
     "field": "status",
     "value": "critical",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Recordings.tsx",
+    "field": "situacao",
+    "value": "ok",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Recordings.tsx",
+    "field": "situacao",
+    "value": "em_preparo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Recordings.tsx",
+    "field": "situacao",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Recordings.tsx",
+    "field": "situacao",
+    "value": "ok",
     "kind": "compara"
    },
    {
@@ -79767,6 +79810,10 @@
    },
    {
     "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+    "name": "lista ainda não criada (%s): em preparação, sem aviso de erro, e volta sozinha"
+   },
+   {
+    "file": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
     "name": "erro ao carregar a lista avisa em vez de mostrar lista vazia"
    },
    {
@@ -88032,6 +88079,14 @@
    {
     "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
     "name": "enquanto toca, o mesmo botão pausa e continua pedindo a mesma gravação"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "lista ainda não criada: diz que está em preparação, sem número e sem culpar a pessoa"
+   },
+   {
+    "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "name": "falha de verdade aparece como falha e deixa tentar de novo"
    },
    {
     "file": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
@@ -106096,6 +106151,18 @@
       "compara:src/hooks/useContactInsights.ts"
      ]
     },
+    "situacao": {
+     "em_preparo": [
+      "compara:src/hooks/useRecordings.ts",
+      "compara:src/pages/Recordings.tsx"
+     ],
+     "ok": [
+      "compara:src/pages/Recordings.tsx"
+     ],
+     "erro": [
+      "compara:src/pages/Recordings.tsx"
+     ]
+    },
     "stage": {
      "prospecting": [
       "escreve:src/pages/Deals.tsx"
@@ -115730,6 +115797,14 @@
     "msg": "valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useContactInsights.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useRecordings.ts",
+     "compara:src/pages/Recordings.tsx"
     ]
    },
    {
@@ -130198,7 +130273,7 @@
   },
   "src/hooks/useRecordings.ts": {
    "path": "src/hooks/useRecordings.ts",
-   "lines": 236,
+   "lines": 259,
    "exports": [
     "interface Recording",
     "interface TranscriptionSegment",
@@ -130227,9 +130302,21 @@
     {
      "name": "PAGE_SIZE",
      "value": "50"
+    },
+    {
+     "name": "RECONFERIR_PREPARO_MS",
+     "value": "60"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "em_preparo",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
+    "Só isso é \"em preparação\"; sem permissão, rede ou qualquer outra falha continua sendo erro.",
     "A função de transcrição confere a mesma permissão pelo id da gravação."
    ],
    "hooks": [
@@ -135430,13 +135517,14 @@
   },
   "src/hooks/__tests__/useRecordings.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-   "lines": 301,
+   "lines": 338,
    "is_test": true,
    "tests": [
     "useRecordings (view gravacoes_lista)",
     "lê a view sem filtro de papel e busca no banco, não só no que está na tela",
     "resposta atrasada de uma busca antiga não substitui a atual",
     "traz telefone, cliente, atendente, data, duração e origem, inclusive sem áudio",
+    "lista ainda não criada (%s): em preparação, sem aviso de erro, e volta sozinha",
     "erro ao carregar a lista avisa em vez de mostrar lista vazia",
     "pagina em blocos de 50 e para quando acaba",
     "ligação sem áudio não chama a função e avisa",
@@ -143064,9 +143152,34 @@
   },
   "src/pages/Recordings.tsx": {
    "path": "src/pages/Recordings.tsx",
-   "lines": 177,
+   "lines": 193,
    "exports": [
     "function Recordings"
+   ],
+   "errors": [
+    ">\n              <EmptyState\n                variant="
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "ok",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "em_preparo",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "ok",
+     "kind": "compara"
+    }
    ]
   },
   "src/pages/Register.tsx": {
@@ -144138,8 +144251,12 @@
   },
   "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx": {
    "path": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-   "lines": 108,
+   "lines": 128,
    "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it(",
+    ").textContent).toContain("
+   ],
    "tests": [
     "Recordings — escutar por papel, sem baixar",
     "toca pelo botão Ouvir, identificado pela data e hora da ligação",
@@ -144148,6 +144265,8 @@
     "ligação sem áudio aparece identificada e sem botão de ouvir",
     "ligação antiga com som ainda não trazido diz que está arquivado",
     "enquanto toca, o mesmo botão pausa e continua pedindo a mesma gravação",
+    "lista ainda não criada: diz que está em preparação, sem número e sem culpar a pessoa",
+    "falha de verdade aparece como falha e deixa tentar de novo",
     "lista vazia diz que o banco não liberou nada, sem inventar número"
    ]
   },
@@ -157520,10 +157639,23 @@
   }
  },
  "git": {
-  "sha": "9e3c09045ca6c2990b1f367bcb2df6a1c028fd9e",
+  "sha": "920e2b02c4602a88fc96b90447ba078dd9cd9187",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "920e2b0",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)",
+    "files": [
+     "src/hooks/__tests__/useRecordings.coverage.test.tsx",
+     "src/hooks/useRecordings.ts",
+     "src/pages/Recordings.tsx",
+     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+     "src/pages/__tests__/Recordings.pagination.test.tsx"
+    ]
+   },
    {
     "sha": "9e3c090",
     "date": "2026-12-26",
@@ -158061,15 +158193,6 @@
     "files": [
      "docs/audits/orfaos-src-2026-12-17.md"
     ]
-   },
-   {
-    "sha": "ebfe586",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "test(e2e): prova a tela de ramais com badge do colaborador do DP (#894)",
-    "files": [
-     "tests/e2e/ramais-badge-colaborador.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -158084,6 +158207,10 @@
    [
     "package.json",
     4
+   ],
+   [
+    "src/pages/Recordings.tsx",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -158134,23 +158261,19 @@
     3
    ],
    [
-    "src/pages/Recordings.tsx",
+    "src/hooks/__tests__/useRecordings.coverage.test.tsx",
     2
    ],
    [
-    "vercel.json",
+    "src/hooks/useRecordings.ts",
     2
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
     2
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/banco.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
+    "src/pages/__tests__/Recordings.pagination.test.tsx",
     2
    ]
   ]

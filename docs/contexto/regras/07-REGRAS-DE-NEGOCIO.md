@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9e3c09045c` · branch `main` · 2026-12-26 23:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `920e2b02c4` · branch `main` · 2026-12-27 04:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1185,6 +1185,9 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `phase` | `processing` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `phase` | `speaking` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `relationship_status` | `vip` | compara | `src/hooks/useContactInsights.ts` |
+| `situacao` | `em_preparo` | compara | `src/hooks/useRecordings.ts`<br>`src/pages/Recordings.tsx` |
+| `situacao` | `erro` | compara | `src/pages/Recordings.tsx` |
+| `situacao` | `ok` | compara | `src/pages/Recordings.tsx` |
 | `stage` | `proposal` | escreve | `supabase/functions/global-load-test/index.ts` |
 | `stage` | `prospecting` | escreve | `src/pages/Deals.tsx` |
 | `tipo` | `abort` | compara | `supabase/functions/_shared/testing/backend-falso.ts` |
@@ -2184,6 +2187,7 @@ _nenhum item encontrado_
 | `REALTIME_DEBOUNCE_MS` | `1` | `src/hooks/useQueueMetrics.ts` |
 | `GOAL_NOTIFY_COOLDOWN_MS` | `15` | `src/hooks/useQueueMetrics.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useRecordings.ts` |
+| `RECONFERIR_PREPARO_MS` | `60` | `src/hooks/useRecordings.ts` |
 | `REDACTION_LOG_LIMIT` | `50` | `src/hooks/useRedactionLog.ts` |
 | `SLA_COMPLIANCE_BREACHES_LIMIT` | `50` | `src/hooks/useSLA.ts` |
 | `SLA_VIOLATION_STATS_SAMPLE` | `2000` | `src/hooks/useSLA.ts` |
@@ -2960,7 +2964,7 @@ _nenhum item encontrado_
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +295 linhas — lista completa em `context.json` | |
+| … +296 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3013,7 +3017,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4461 testes em 534 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4464 testes em 534 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3065,6 +3069,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 16 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
 | `src/hooks/__tests__/useLDAPSync.test.tsx` | 16 | useLDAPSync · comeca carregando e monta com a configuracao padrao · hidrata a configuracao e o historico da edge · nunca expoe a senha guardada no Vault … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 16 | useLoginLockout · check_login_lockout RPC · returns unlocked for unknown email · returns locked after 5 failed attempts … |
+| `src/hooks/__tests__/useRecordings.coverage.test.tsx` | 16 | useRecordings (view gravacoes_lista) · lê a view sem filtro de papel e busca no banco, não só no que está na tela · resposta atrasada de uma busca antiga não substitui a atual · traz telefone, cliente, atendente, data, duração e origem, inclusive sem áudio … |
 | `src/hooks/__tests__/useTimeOff.coverage.test.tsx` | 16 | useTimeOff · lists requests on success · list error leaves requests empty · create success shows toast … |
 | `src/hooks/__tests__/useVoipTrunks.coverage.test.tsx` | 16 | useVoipTrunks (coverage) · lists trunks · lists assignments · throws when invoke returns error … |
 | `src/lib/__tests__/security-alerts-webhook.test.ts` | 16 | security-alerts-webhook · isValidHttpUrl · aceita http/https e rejeita esquemas inválidos · persistência (URL / retries) … |
@@ -3072,7 +3077,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/utils.coverage.test.ts` | 16 | utils (coverage) · merges class names · dedups tailwind conflicts · handles conditional / falsy values … |
 | `src/hooks/__tests__/useAvatar.test.ts` | 15 | useAvatar · does not request a signed url when there is no path · resolves a signed url for an existing avatar · clears the url when signing fails … |
 | `src/hooks/__tests__/useCrmFieldSuggestions.coverage.test.tsx` | 15 | useCrmFieldSuggestions · returns empty defaults when no callSessionId (query disabled, no channel) · fetches suggestions and computes pending, wires realtime channel · query error branch throws … |
-| `src/hooks/__tests__/useRecordings.coverage.test.tsx` | 15 | useRecordings (view gravacoes_lista) · lê a view sem filtro de papel e busca no banco, não só no que está na tela · resposta atrasada de uma busca antiga não substitui a atual · traz telefone, cliente, atendente, data, duração e origem, inclusive sem áudio … |
 | `src/hooks/__tests__/useSuccessPlans.coverage.test.tsx` | 15 | useSuccessPlans · loads plans and milestones with accountId · loads plans without accountId · handles empty plans (no milestone fetch) … |
 | `src/lib/__tests__/call-queue.test.ts` | 15 | call-queue :: clampInt · sempre devolve inteiro dentro da faixa · usa o fallback para valores não finitos · call-queue :: normalizeQueueDraft … |
 | `src/lib/__tests__/safe-number.test.ts` | 15 | safe-number · safeParseInt · PBT: nunca retorna NaN, mesmo com entrada hostil · PBT: números válidos são truncados · PBT: respeita min/max clamp … |
@@ -3158,6 +3162,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/utils.test.ts` | 10 | cn (classname utility) · merges class names · handles conditional classes · handles undefined and null … |
 | `src/lib/compliance/__tests__/discagem.test.ts` | 10 | regras de compliance na discagem (etapas 121 e 123) · libera quando nao ha historico nem limite estourado · recusa ao atingir o maximo de tentativas do dia · recusa quando o intervalo minimo ainda nao passou e diz quanto falta … |
 | `src/lib/recordings/__tests__/ouvirGravacao.test.ts` | 10 | ouvirGravacao · devolve o link curto e o id da escuta · traduz %i %s com mensagem clara · cai no texto por código quando a função só devolve o status … |
+| `src/pages/__tests__/Recordings.escutaPorPapel.test.tsx` | 10 | Recordings — escutar por papel, sem baixar · toca pelo botão Ouvir, identificado pela data e hora da ligação · mostra os campos das ligações antigas: telefone, cliente, atendente, duração e origem · não oferece baixar nem excluir em lugar nenhum … |
 | `src/pages/__tests__/Status.test.tsx` | 10 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
@@ -3219,7 +3224,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook.property.test.ts` | 8 | sendExportWebhook — property-based (fast-check) · URL inválida sempre curto-circuita sem tentativas · 4xx não-retriável (exceto 408/429) ⇒ attempts === 1 · status retriável persistente ⇒ attempts === maxAttempts … |
 | `src/lib/__tests__/voice-command-history.test.ts` | 8 | voice-command-history · sanitiza qualquer entrada sem lançar e respeita o limite de tamanho · nunca excede o número máximo de entradas · faz dedupe case-insensitive mantendo o comando no topo … |
 | `src/lib/__tests__/webrtc-config.test.ts` | 8 | getIceServers · sem TURN configurado devolve so STUN · inclui TURN com a credencial efemera da edge · reaproveita a credencial em cache entre chamadas … |
-| `src/pages/__tests__/Recordings.escutaPorPapel.test.tsx` | 8 | Recordings — escutar por papel, sem baixar · toca pelo botão Ouvir, identificado pela data e hora da ligação · mostra os campos das ligações antigas: telefone, cliente, atendente, duração e origem · não oferece baixar nem excluir em lugar nenhum … |
 | `src/pages/admin/__tests__/CronHealthCard.test.tsx` | 8 | CronHealthCard · mostra esqueleto enquanto carrega · avisa quando nao ha cron agendado · exibe job saudavel com cadencia e execucoes … |
 | `src/pages/roles/__tests__/useRoles.test.ts` | 8 | useRoles · carrega roles e enriquece com email/nome · mostra erro ao carregar falhar · addRole retorna false quando usuário não existe … |
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 8 | cors: origem de producao (Vercel) e ecoada · cors: origem desconhecida nao recebe Access-Control-Allow-Origin · cors: subdominio arbitrario de lovable.app nao e aceito por padrao · cors: preview da Lovable em uso continua liberado pela lista … |
@@ -3563,6 +3567,7 @@ _nenhum item encontrado_
 | No maximo um alarme por meta a cada 15 min: e o que impede a metrica que | `src/hooks/useQueueMetrics.ts` |
 | ').order('created_at', { ascending: false }).limit(100), | `src/hooks/useRateLimitData.ts` |
 | ').order('created_at', { ascending: false }).limit(50), | `src/hooks/useRateLimitData.ts` |
+| Só isso é "em preparação"; sem permissão, rede ou qualquer outra falha continua sendo erro. | `src/hooks/useRecordings.ts` |
 | A função de transcrição confere a mesma permissão pelo id da gravação. | `src/hooks/useRecordings.ts` |
 | Falhar aqui nao pode impedir o usuario de atender a chamada. | `src/hooks/useRingtoneSettings.ts` |
 | apaga um prazo que ja passou, entao a conformidade tambem precisa ve-las. | `src/hooks/useSLA.ts` |
@@ -3802,5 +3807,4 @@ _nenhum item encontrado_
 | JWT obrigatório, CORS centralizado, validação Zod-like via _shared/validate. | `supabase/functions/voip-recommendation-simulate/index.ts` |
 | JWT obrigatório, CORS centralizado, validação via _shared/validate. | `supabase/functions/voip-recommendations/index.ts` |
 | validação Zod-like via _shared/validate, tracing via x-request-id. | `supabase/functions/voip-sla-report/index.ts` |
-| o registro em voip_trunk_health_checks nao pode afirmar bloqueio sem ter | `supabase/functions/voip-trunks-healthcheck/index.ts` |
-| … +21 linhas — lista completa em `context.json` | |
+| … +22 linhas — lista completa em `context.json` | |

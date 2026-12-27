@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)",
    "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)",
    "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)",
    "docs: roteiro da migração de formato das chaves do Supabase (#928)",
-   "fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)",
-   "chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)"
+   "fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9e3c09045ca6c2990b1f367bcb2df6a1c028fd9e",
+  "commit": "920e2b02c4602a88fc96b90447ba078dd9cd9187",
   "branch": "main",
-  "data_commit": "2026-12-26T20:08:02-03:00",
+  "data_commit": "2026-12-27T01:17:59-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "920e2b0",
+    "data": "2026-12-27",
+    "assunto": "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)"
+   },
    {
     "sha": "9e3c090",
     "data": "2026-12-26",
@@ -126,22 +131,17 @@
     "sha": "f0b658f",
     "data": "2026-12-19",
     "assunto": "feat(chamadas): grava de qual sistema veio a ligacao em call_sessions (#905)"
-   },
-   {
-    "sha": "868536c",
-    "data": "2026-12-17",
-    "assunto": "chore(deps): tira do deno.lock as 9 dependencias removidas na #892 (#899)"
    }
   ],
   "arquivos_mudados_7d": 243,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 274
+    "mudancas": 275
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 145
+    "mudancas": 144
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 49
+    "mudancas": 51
    },
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 145
+    "mudancas": 144
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -286,15 +286,15 @@
     "mudancas": 5
    },
    {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "docs/agentes/lovable-deploy.md",
     "mudancas": 5
    },
    {
     "arquivo": "inventario/estado/edges.json",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2246,
   "arquivos_codigo": 1571,
-  "linhas_codigo": 215013,
+  "linhas_codigo": 215109,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 54958
+   "linhas": 55018
   },
   "src/integrations": {
    "arquivos": 4,
@@ -440,7 +440,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 27616
+   "linhas": 27652
   },
   "src/routes": {
    "arquivos": 5,

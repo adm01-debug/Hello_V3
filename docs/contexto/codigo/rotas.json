@@ -4043,6 +4043,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "region",
     "searchbox",
     "status"

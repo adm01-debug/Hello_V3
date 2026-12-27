@@ -2068,11 +2068,11 @@
   {
    "arquivo": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 301,
+   "linhas": 338,
    "testa": [
     "src/hooks/useRecordings.ts"
    ],
-   "casos": 15
+   "casos": 17
   },
   {
    "arquivo": "src/hooks/__tests__/useRedactionLog.test.tsx",
@@ -3802,11 +3802,11 @@
   {
    "arquivo": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 128,
    "testa": [
     "src/pages/Recordings.tsx"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/pages/__tests__/Recordings.pagination.test.tsx",

@@ -3994,7 +3994,7 @@
    "hooks_exportados": [
     "useRecordings"
    ],
-   "linhas": 236,
+   "linhas": 259,
    "dominio": "hooks",
    "tabelas": [
     "gravacoes_lista"
