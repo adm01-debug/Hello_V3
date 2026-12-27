@@ -1176,6 +1176,16 @@
         }
       ],
       "observacao": "Registro de login, bloqueio, auditoria e seguranca nao se apaga nem com a chave do servidor."
+    },
+    {
+      "arquivo": "20261227113000_retencao_parada.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "retencao_logs_diaria"
+        }
+      ],
+      "observacao": "Pausa a retencao por prazo e desliga a limpeza manual. Regra do dono: guardar tudo."
     }
   ],
   "medicao20261209": {
