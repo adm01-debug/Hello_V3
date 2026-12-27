@@ -96,8 +96,9 @@ que falhar. Por isso o banco vem antes do merge: `migrations.yml` aceita a branc
 1. Secret `SUPABASE_ACCESS_TOKEN` do GitHub válido.
 2. *Deploy edge function* com `cleanup-recordings` e `sync-crm-queue`, da `main`.
 3. Despublicar `bitrix-api`, que saiu do repositório: abre a vaga de `ouvir-gravacao` (o plano limita a quantidade).
-4. *Aplicar migration* com `ref` = branch da PR: `20261227010000`, depois `20261227011000`. Primeiro `dry-run`, depois
-   `APLICAR`.
+4. *Aplicar migration* com `ref` = branch da PR, uma de cada vez: `dry-run` e `APLICAR` da `20261227010000`; só então
+   `dry-run` e `APLICAR` da `20261227011000`. O `dry-run` da segunda falha enquanto a primeira não estiver aplicada, porque
+   usa colunas e funções dela: é esperado, não é defeito.
 5. Merge. Confira no resumo do deploy: `generate-meeting-summary`, `ocr-virtual-fax`, `ouvir-gravacao`,
    `redact-sensitive-audio`, `score-call` e `transcribe-recording`.
 6. Secret `ELEVENLABS_API_KEY` no Supabase e, por último, a carga (`scripts/carga-ligacoes-bitrix/README.md`).
