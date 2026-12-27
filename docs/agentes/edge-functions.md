@@ -24,6 +24,7 @@ Supabase. Ao criar função nova, **versione o `verify_jwt` dela** em `supabase/
 | Arquivo | Para que serve |
 |---|---|
 | `cors.ts` | `buildCorsHeaders(req)` — **use esta**; `corsHeaders` é depreciado e sempre devolve `localhost:8086` (detalhe em `lovable-deploy.md`) |
+| `contract.ts` | **formato único de erro** (422 `VALIDATION_ERROR` / 400 `INVALID_JSON`), resolução da versão do contrato (`resolveContractVersionDetalhada`) e o registro de descontinuação (`DESCONTINUACOES`, `descontinuacaoHeaders`) — ver a seção *Descontinuar uma versão de contrato* |
 | `validator.ts` | **o único validador** (etapa 286). Tem `validateBody` (Zod, envelope `{ code, message, fields }`, 422) e, reexportados, os helpers declarativos `string`/`uuid`/`number`/`boolean`/`optional`/`array`/`oneOf`/`validate` (contrato `{ ok, data }` ou `{ ok, errors }`). Importe sempre daqui — `validate.ts` foi apagado e o `deno check` reprova quem tentar usá-lo |
 | `numeric-schemas.ts` (12 exports) · `external-payload-schemas.ts` | schemas Zod numéricos e de payload externo, com testes Deno ao lado |
 | `hmac.ts` | assinatura/validação HMAC de webhook |
@@ -88,6 +89,63 @@ sem valor.**
 **Padrão de teste legado:** 8 arquivos `__tests__/index.test.ts` leem `VITE_SUPABASE_URL` e 5 leem
 `VITE_SUPABASE_PUBLISHABLE_KEY` com `Deno.env.get` — isso ocorre **somente em arquivos de teste**, não em
 código de produção (`index.ts`). Em função nova **e em seus testes**, use `SUPABASE_URL`/`SUPABASE_ANON_KEY`.
+
+## Descontinuar uma versão de contrato
+
+Os dois webhooks versionados resolvem a versão do contrato, mas **não do mesmo jeito**:
+
+- `webhook-handler/handler.ts:68` usa o `resolveContractVersionDetalhada` de `_shared/contract.ts` (`?v=` na
+  URL, depois o header `x-contract-version`);
+- `whatsapp-inbound/index.ts:24-25` lê **só** a query (`?v=`) e **ignora** o header. Unificar mudaria de 200
+  para 422 um payload v1 que hoje é aceito com `x-contract-version: v2`, e 4xx em webhook descarta o evento
+  — o porquê está em `whatsapp-inbound/index.ts:26-29`.
+
+Os cabeçalhos da versão **resolvida** saem só nas respostas que vêm **depois** dessa resolução: sucesso,
+422 `VALIDATION_ERROR` e 400 `INVALID_JSON`. **Não** saem no `OPTIONS`
+(`handler.ts:26`, `whatsapp-inbound/index.ts:17`), no 401 de assinatura inválida (`handler.ts:53-55`,
+`whatsapp-inbound/index.ts:40`), no 405 de método (`whatsapp-inbound/index.ts:21`; `webhook-handler` não
+checa método) nem no 500 (`handler.ts:152`, `whatsapp-inbound/index.ts:260`), que respondem com o `cors`
+cru.
+
+**Como marcar uma versão como descontinuada** — uma linha no registro de `_shared/contract.ts:233`, nada mais:
+
+```ts
+DESCONTINUACOES.set("v1", {
+  desde: "2027-01-15T00:00:00Z",   // quando o aviso começa a sair na resposta
+  sunset: "2027-07-01T00:00:00Z",  // quando a versão *deveria* parar de ser servida
+  sucessora: "v2",                 // para onde o integrador migra
+});
+```
+
+O registro nasce **vazio** de propósito: hoje nenhuma versão está descontinuada em produção. Ele é um `Map`
+mutável para o teste marcar uma versão e exercitar o caminho real
+(`_shared/__tests__/descontinuacao-contrato.test.ts`, e os dois
+`<edge>/__tests__/descontinuacao.test.ts`) sem que o código de produção declare `v1` como descontinuada.
+
+**O que acontece com quem ainda manda a versão velha:** continua sendo atendido, com o **mesmo status e o
+mesmo corpo**. A resposta só ganha três cabeçalhos:
+
+| Cabeçalho | Valor | Fonte |
+|---|---|---|
+| `Deprecation` | `@<epoch em segundos>` de `desde` (structured field *Date*) | RFC 9745 |
+| `Sunset` | data HTTP de `sunset` | RFC 8594 |
+| `Link` | `<?v=v2>; rel="successor-version"` | RFC 8288 |
+
+Em `?v=` desconhecido o aviso também sai, porque esse tráfego cai no `v1`. A versão sucessora **não**
+recebe cabeçalho nenhum.
+
+**O que NÃO acontece:** nada é recusado, nem depois do sunset. `versaoEncerrada(version, agora)` só
+*informa* que a data passou (`>=` conta o próprio instante do sunset); nenhuma edge devolve 403/410 por
+causa disso, e quem decidir cortar a versão de verdade tem de escrever esse `if` na edge — com a conta de
+que 4xx numa URL já cadastrada no provedor **descarta** o evento, porque provedor não reentrega 4xx.
+Cortar uma versão é decisão do dono.
+
+Uma ressalva medida em 26/12/2026:
+
+- `Access-Control-Expose-Headers` de `_shared/cors.ts:42` lista apenas `x-correlation-id, x-request-id`,
+  então **front em navegador não consegue ler** os três cabeçalhos. Para webhook (servidor → servidor) isso
+  não importa; se um dia um cliente de browser precisar do aviso, a lista do CORS tem de crescer — e ela
+  vale para todas as edges.
 
 ## Testes Deno — limite
 
