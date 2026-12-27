@@ -3,7 +3,8 @@
 -- NAO e migration e nenhum workflow roda este arquivo: e para uma emergencia, com decisao do dono.
 -- ATENCAO: a parte 1 devolve ao gestor o texto ao vivo de TODAS as equipes. Use so se a regra nova esconder
 -- texto de quem deveria ver, e corrija antes o vinculo login-ramal-pessoa, que costuma ser a causa.
--- Fica como esta: fax e arquivo dele, trava do controle de transcricao, motivo para arquivar e auditoria.
+-- Fica como esta: fax e arquivo dele, exportacao, chamada estacionada, trava do controle de transcricao, motivo
+-- para arquivar e auditoria.
 -- Papel ja desativado nao volta sozinho: reative em Papeis.
 begin;
 
