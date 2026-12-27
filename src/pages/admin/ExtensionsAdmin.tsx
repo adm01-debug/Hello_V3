@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   FolderSync, Headphones, Heart, LayoutDashboard, Loader2, Network,
-  PowerOff, QrCode, Smartphone, Users2, Download,
+  PowerOff, QrCode, Smartphone, UserCog, Users2, Download,
 } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -17,6 +17,7 @@ import { StatCard } from '@/components/admin/extensions/StatCard';
 import { ExtensionsFilters } from '@/components/admin/extensions/ExtensionsFilters';
 import { ExtensionsTable } from '@/components/admin/extensions/ExtensionsTable';
 import { BulkActionsBar } from '@/components/admin/extensions/BulkActionsBar';
+import { VinculosPessoas } from '@/components/admin/extensions/VinculosPessoas';
 
 export default function ExtensionsAdmin() {
   usePageTitle('Gestão de Ramais');
@@ -83,8 +84,9 @@ export default function ExtensionsAdmin() {
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
-          <TabsList className="grid grid-cols-2 md:grid-cols-4 w-full md:w-auto">
+          <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full md:w-auto h-auto">
             <TabsTrigger value="extensions" className="gap-2"><Users2 className="h-4 w-4" /> Ramais</TabsTrigger>
+            <TabsTrigger value="pessoas" className="gap-2"><UserCog className="h-4 w-4" /> Pessoas</TabsTrigger>
             <TabsTrigger value="trunks" className="gap-2"><Network className="h-4 w-4" /> Trunks</TabsTrigger>
             <TabsTrigger value="provisioning" className="gap-2"><QrCode className="h-4 w-4" /> Provisionamento</TabsTrigger>
             <TabsTrigger value="devices" className="gap-2"><Smartphone className="h-4 w-4" /> Dispositivos</TabsTrigger>
@@ -164,6 +166,10 @@ export default function ExtensionsAdmin() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="pessoas">
+            <VinculosPessoas />
           </TabsContent>
 
           <TabsContent value="trunks">
