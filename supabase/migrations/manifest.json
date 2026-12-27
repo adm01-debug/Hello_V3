@@ -1226,6 +1226,32 @@
         }
       ],
       "observacao": "Alterar registro de login, bloqueio, auditoria, seguranca ou contador guarda o valor anterior."
+    },
+    {
+      "arquivo": "20261227070000_transcricao_automatica.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "transcricao_gastos"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "transcricao_meses"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_pendentes"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_config"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_conferir_config"
+        }
+      ],
+      "observacao": "Transcricao automatica das ligacoes novas, com teto de US$ por mes. Aplicar antes de publicar a transcribe-recording nova."
     }
   ],
   "medicao20261209": {
