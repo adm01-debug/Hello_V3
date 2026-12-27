@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 644,
+ "total": 672,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
   "pytest": 2,
-  "unit": 535
+  "unit": 563
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 516
+   "arquivos": 544
   },
   {
    "padrao": "tests/",
@@ -4156,7 +4156,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
    "tipo": "unit",
-   "linhas": 41,
+   "linhas": 52,
    "testa": [],
    "casos": 2
   },
@@ -4386,6 +4386,54 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/analyze-contact-profile/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 168,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/analyze-contact-profile/handler.ts",
+    "supabase/functions/analyze-contact-profile/schema.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/analyze-live-utterance/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 219,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/analyze-live-utterance/handler.ts",
+    "supabase/functions/analyze-live-utterance/schema.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "supabase/functions/analyze-sentiment/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 189,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/analyze-sentiment/handler.ts",
+    "supabase/functions/analyze-sentiment/schema.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/analyze-talk-ratio/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 220,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/analyze-talk-ratio/index.ts",
+    "supabase/functions/analyze-talk-ratio/schema.ts"
+   ],
+   "casos": 15
+  },
+  {
    "arquivo": "supabase/functions/analyze-talk-ratio/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 25,
@@ -4404,6 +4452,18 @@
    "casos": 11
   },
   {
+   "arquivo": "supabase/functions/auto-scorecard/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 183,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/auto-scorecard/index.ts",
+    "supabase/functions/auto-scorecard/schema.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
    "tipo": "unit",
    "linhas": 174,
@@ -4415,6 +4475,18 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/chat-widget-session/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 136,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/chat-widget-session/index.ts",
+    "supabase/functions/chat-widget-session/schema.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
    "tipo": "unit",
    "linhas": 93,
@@ -4423,6 +4495,17 @@
     "supabase/functions/chatbot-respond/index.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/chatbot-respond/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/chatbot-respond/index.ts",
+    "supabase/functions/chatbot-respond/schema.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/chatbot-respond/__tests__/index.test.ts",
@@ -4442,6 +4525,18 @@
     "supabase/functions/chatbot-respond/index.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/check-alerts/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 146,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/numeric-body-schemas.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/check-alerts/handler.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/check-calling-hours/__tests__/index.test.ts",
@@ -4499,6 +4594,18 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/compute-best-time/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 165,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/compute-best-time/index.ts",
+    "supabase/functions/compute-best-time/schema.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/compute-deal-health/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -4506,13 +4613,37 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/detect-key-moments/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 197,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/detect-key-moments/index.ts",
+    "supabase/functions/detect-key-moments/schema.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/embed-kb-article/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 234,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/embed-kb-article/index.ts",
+    "supabase/functions/embed-kb-article/schema.ts"
+   ],
+   "casos": 16
+  },
+  {
    "arquivo": "supabase/functions/embed-kb-article/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 37,
+   "linhas": 23,
    "testa": [
     "supabase/functions/embed-kb-article/index.ts"
    ],
-   "casos": 3
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/enforce-sla/__tests__/index.test.ts",
@@ -4524,6 +4655,18 @@
    "casos": 14
   },
   {
+   "arquivo": "supabase/functions/enroll-voice/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 188,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/enroll-voice/handler.ts",
+    "supabase/functions/enroll-voice/schema.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "supabase/functions/export-data-lake/__tests__/csv.test.ts",
    "tipo": "unit",
    "linhas": 39,
@@ -4531,6 +4674,18 @@
     "supabase/functions/export-data-lake/csv.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/extract-crm-fields/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 186,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/extract-crm-fields/handler.ts",
+    "supabase/functions/extract-crm-fields/schema.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/generate-meeting-summary/__tests__/acesso.test.ts",
@@ -4601,6 +4756,18 @@
    "casos": 16
   },
   {
+   "arquivo": "supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 205,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/notify-blocked-ip/index.ts",
+    "supabase/functions/notify-blocked-ip/schema.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "supabase/functions/notify-blocked-ip/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 60,
@@ -4618,6 +4785,18 @@
     "supabase/functions/notify-blocked-ip/index.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/notify-new-device/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 203,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/notify-new-device/index.ts",
+    "supabase/functions/notify-new-device/schema.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/notify-new-device/__tests__/index.test.ts",
@@ -4667,6 +4846,30 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/realtime-analysis/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 177,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/realtime-analysis/handler.ts",
+    "supabase/functions/realtime-analysis/schema.ts"
+   ],
+   "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/record-consent/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 210,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/record-consent/index.ts",
+    "supabase/functions/record-consent/schema.ts"
+   ],
+   "casos": 12
+  },
+  {
    "arquivo": "supabase/functions/record-consent/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 92,
@@ -4683,6 +4886,18 @@
     "supabase/functions/redact-sensitive-audio/index.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/redact-sensitive-audio/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 149,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/redact-sensitive-audio/handler.ts",
+    "supabase/functions/redact-sensitive-audio/schema.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
@@ -4716,6 +4931,18 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/score-call-attempt/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 172,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/score-call-attempt/index.ts",
+    "supabase/functions/score-call-attempt/schema.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "supabase/functions/score-call-attempt/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 60,
@@ -4741,6 +4968,18 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/search-calls/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 231,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/search-calls/index.ts",
+    "supabase/functions/search-calls/schema.ts"
+   ],
+   "casos": 16
+  },
+  {
    "arquivo": "supabase/functions/search-calls/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 47,
@@ -4748,6 +4987,18 @@
     "supabase/functions/search-calls/index.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/send-notification/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 241,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/send-notification/index.ts",
+    "supabase/functions/send-notification/schema.ts"
+   ],
+   "casos": 18
   },
   {
    "arquivo": "supabase/functions/send-notification/__tests__/index.test.ts",
@@ -4769,6 +5020,18 @@
     "supabase/functions/teams-fetch-recordings/schema.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/transcribe-recording/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 163,
+   "testa": [
+    "supabase/functions/_shared/ai-body-schemas.ts",
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/transcribe-recording/index.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
@@ -4806,6 +5069,18 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/voip-anomaly-remediation/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 187,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/voip-anomaly-remediation/index.ts",
+    "supabase/functions/voip-anomaly-remediation/schema.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "supabase/functions/voip-anomaly-remediation/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 29,
@@ -4833,11 +5108,35 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 191,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/voip-diagnostic-voice-qa/index.ts",
+    "supabase/functions/voip-diagnostic-voice-qa/schema.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 46,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 185,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/voip-executive-narrative/index.ts",
+    "supabase/functions/voip-executive-narrative/schema.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/voip-executive-narrative/__tests__/index.test.ts",
@@ -4909,6 +5208,18 @@
    "casos": 13
   },
   {
+   "arquivo": "supabase/functions/voip-recommendation-simulate/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 208,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/voip-recommendation-simulate/index.ts",
+    "supabase/functions/voip-recommendation-simulate/schema.ts"
+   ],
+   "casos": 15
+  },
+  {
    "arquivo": "supabase/functions/voip-recommendation-simulate/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 76,
@@ -4970,9 +5281,21 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/webauthn-challenge/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 178,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/webauthn-challenge/index.ts",
+    "supabase/functions/webauthn-challenge/schema.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "supabase/functions/webauthn-challenge/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 62,
+   "linhas": 70,
    "testa": [
     "supabase/functions/webauthn-challenge/index.ts"
    ],
@@ -5007,6 +5330,18 @@
     "supabase/functions/whatsapp-inbound/schema.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 185,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/whatsapp-rewrite/handler.ts",
+    "supabase/functions/whatsapp-rewrite/schema.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "tests/e2e/auth.spec.ts",
@@ -5621,14 +5956,16 @@
   "src/pages/roles/useRoles.ts": 1,
   "src/routes/CallHistoryAlias.tsx": 2,
   "src/routes/protectedRoutes.tsx": 3,
+  "supabase/functions/_shared/ai-body-schemas.ts": 1,
   "supabase/functions/_shared/allowed-hosts.ts": 1,
   "supabase/functions/_shared/auth.ts": 2,
   "supabase/functions/_shared/client-ip.ts": 1,
   "supabase/functions/_shared/constant-time.ts": 2,
-  "supabase/functions/_shared/contract.ts": 6,
+  "supabase/functions/_shared/contract.ts": 34,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
   "supabase/functions/_shared/gravacao.ts": 1,
+  "supabase/functions/_shared/numeric-body-schemas.ts": 1,
   "supabase/functions/_shared/promo-tarefas/api.ts": 2,
   "supabase/functions/_shared/promo-tarefas/assinatura.ts": 7,
   "supabase/functions/_shared/promo-tarefas/banco.ts": 3,
@@ -5644,20 +5981,41 @@
   "supabase/functions/_shared/promo-tarefas/versionamento.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
   "supabase/functions/_shared/resilience.ts": 2,
-  "supabase/functions/_shared/testing/backend-falso.ts": 12,
+  "supabase/functions/_shared/testing/backend-falso.ts": 39,
   "supabase/functions/_shared/validator.ts": 3,
   "supabase/functions/_shared/webhook-signature.ts": 1,
   "supabase/functions/analyze-call/index.ts": 1,
   "supabase/functions/analyze-call/schema.ts": 3,
-  "supabase/functions/analyze-talk-ratio/index.ts": 1,
+  "supabase/functions/analyze-contact-profile/handler.ts": 1,
+  "supabase/functions/analyze-contact-profile/schema.ts": 1,
+  "supabase/functions/analyze-live-utterance/handler.ts": 1,
+  "supabase/functions/analyze-live-utterance/schema.ts": 1,
+  "supabase/functions/analyze-sentiment/handler.ts": 1,
+  "supabase/functions/analyze-sentiment/schema.ts": 1,
+  "supabase/functions/analyze-talk-ratio/index.ts": 2,
+  "supabase/functions/analyze-talk-ratio/schema.ts": 1,
   "supabase/functions/approve-password-reset/regra.ts": 1,
-  "supabase/functions/auto-scorecard/index.ts": 1,
-  "supabase/functions/chatbot-respond/index.ts": 3,
+  "supabase/functions/auto-scorecard/index.ts": 2,
+  "supabase/functions/auto-scorecard/schema.ts": 1,
+  "supabase/functions/chat-widget-session/index.ts": 1,
+  "supabase/functions/chat-widget-session/schema.ts": 1,
+  "supabase/functions/chatbot-respond/index.ts": 4,
+  "supabase/functions/chatbot-respond/schema.ts": 1,
+  "supabase/functions/check-alerts/handler.ts": 1,
   "supabase/functions/check-hold-alerts/severity.ts": 1,
   "supabase/functions/cleanup-recordings/index.ts": 1,
-  "supabase/functions/embed-kb-article/index.ts": 1,
+  "supabase/functions/compute-best-time/index.ts": 1,
+  "supabase/functions/compute-best-time/schema.ts": 1,
+  "supabase/functions/detect-key-moments/index.ts": 1,
+  "supabase/functions/detect-key-moments/schema.ts": 1,
+  "supabase/functions/embed-kb-article/index.ts": 2,
+  "supabase/functions/embed-kb-article/schema.ts": 1,
   "supabase/functions/enforce-sla/index.ts": 1,
+  "supabase/functions/enroll-voice/handler.ts": 1,
+  "supabase/functions/enroll-voice/schema.ts": 1,
   "supabase/functions/export-data-lake/csv.ts": 1,
+  "supabase/functions/extract-crm-fields/handler.ts": 1,
+  "supabase/functions/extract-crm-fields/schema.ts": 1,
   "supabase/functions/generate-meeting-summary/index.ts": 1,
   "supabase/functions/health-check/index.ts": 2,
   "supabase/functions/health-check/slo-alerta-entrega.ts": 1,
@@ -5665,42 +6023,61 @@
   "supabase/functions/health-check/slo-budget.ts": 1,
   "supabase/functions/login-attempt/index.ts": 1,
   "supabase/functions/login-attempt/schema.ts": 1,
-  "supabase/functions/notify-blocked-ip/index.ts": 2,
-  "supabase/functions/notify-new-device/index.ts": 3,
+  "supabase/functions/notify-blocked-ip/index.ts": 3,
+  "supabase/functions/notify-blocked-ip/schema.ts": 1,
+  "supabase/functions/notify-new-device/index.ts": 4,
+  "supabase/functions/notify-new-device/schema.ts": 1,
   "supabase/functions/ocr-virtual-fax/index.ts": 1,
   "supabase/functions/ouvir-gravacao/index.ts": 1,
-  "supabase/functions/record-consent/index.ts": 1,
+  "supabase/functions/realtime-analysis/handler.ts": 1,
+  "supabase/functions/realtime-analysis/schema.ts": 1,
+  "supabase/functions/record-consent/index.ts": 2,
+  "supabase/functions/record-consent/schema.ts": 1,
+  "supabase/functions/redact-sensitive-audio/handler.ts": 1,
   "supabase/functions/redact-sensitive-audio/index.ts": 1,
+  "supabase/functions/redact-sensitive-audio/schema.ts": 1,
   "supabase/functions/request-password-reset/email.ts": 2,
   "supabase/functions/request-password-reset/index.ts": 1,
   "supabase/functions/request-password-reset/schema.ts": 1,
   "supabase/functions/rls-audit/tabelas-criticas.ts": 1,
+  "supabase/functions/score-call-attempt/index.ts": 1,
+  "supabase/functions/score-call-attempt/schema.ts": 1,
   "supabase/functions/score-call/index.ts": 2,
-  "supabase/functions/search-calls/index.ts": 1,
-  "supabase/functions/send-notification/index.ts": 1,
+  "supabase/functions/search-calls/index.ts": 2,
+  "supabase/functions/search-calls/schema.ts": 1,
+  "supabase/functions/send-notification/index.ts": 2,
+  "supabase/functions/send-notification/schema.ts": 1,
   "supabase/functions/teams-fetch-recordings/index.ts": 1,
   "supabase/functions/teams-fetch-recordings/schema.ts": 1,
-  "supabase/functions/transcribe-recording/index.ts": 1,
+  "supabase/functions/transcribe-recording/index.ts": 2,
   "supabase/functions/transcribe-recording/trechos.ts": 1,
   "supabase/functions/validate-geo/decide.ts": 1,
   "supabase/functions/voip-anomaly-detector/index.ts": 1,
-  "supabase/functions/voip-anomaly-remediation/index.ts": 1,
+  "supabase/functions/voip-anomaly-remediation/index.ts": 2,
+  "supabase/functions/voip-anomaly-remediation/schema.ts": 1,
   "supabase/functions/voip-capacity-forecast/index.ts": 1,
   "supabase/functions/voip-capacity-recommendations/index.ts": 1,
-  "supabase/functions/voip-executive-narrative/index.ts": 1,
+  "supabase/functions/voip-diagnostic-voice-qa/index.ts": 1,
+  "supabase/functions/voip-diagnostic-voice-qa/schema.ts": 1,
+  "supabase/functions/voip-executive-narrative/index.ts": 2,
+  "supabase/functions/voip-executive-narrative/schema.ts": 1,
   "supabase/functions/voip-executive-summary/index.ts": 1,
   "supabase/functions/voip-quality-forecast/index.ts": 1,
   "supabase/functions/voip-recommendation-history/index.ts": 1,
   "supabase/functions/voip-recommendation-insights/index.ts": 1,
-  "supabase/functions/voip-recommendation-simulate/index.ts": 1,
+  "supabase/functions/voip-recommendation-simulate/index.ts": 2,
+  "supabase/functions/voip-recommendation-simulate/schema.ts": 1,
   "supabase/functions/voip-recommendations/index.ts": 1,
   "supabase/functions/voip-trunks-healthcheck/index.ts": 1,
   "supabase/functions/webauthn-authenticate/index.ts": 2,
   "supabase/functions/webauthn-authenticate/verify.ts": 1,
-  "supabase/functions/webauthn-challenge/index.ts": 1,
+  "supabase/functions/webauthn-challenge/index.ts": 2,
+  "supabase/functions/webauthn-challenge/schema.ts": 1,
   "supabase/functions/webhook-handler/handler.ts": 1,
   "supabase/functions/webhook-handler/schema.ts": 1,
-  "supabase/functions/whatsapp-inbound/schema.ts": 1
+  "supabase/functions/whatsapp-inbound/schema.ts": 1,
+  "supabase/functions/whatsapp-rewrite/handler.ts": 1,
+  "supabase/functions/whatsapp-rewrite/schema.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -5799,26 +6176,17 @@
    "src/lib/elevenlabs-stub.ts"
   ],
   "edges": [
-   "analyze-contact-profile",
-   "analyze-live-utterance",
-   "analyze-sentiment",
-   "chat-widget-session",
-   "check-alerts",
    "check-contact-alerts",
    "check-goals",
    "compute-account-health",
    "compute-adherence",
-   "compute-best-time",
    "data-lake-flush",
    "database-backup",
    "database-cleanup",
    "detect-churn-risk",
-   "detect-key-moments",
    "dialer-pacing-tick",
    "elevenlabs-conversation-token",
-   "enroll-voice",
    "eventos-despachante",
-   "extract-crm-fields",
    "forecast-call-volume",
    "forecast-deals",
    "fuzz-test-runner",
@@ -5829,7 +6197,6 @@
    "global-load-test",
    "ldap-sync",
    "process-digest",
-   "realtime-analysis",
    "send-survey",
    "sip-config",
    "suggest-shift-swaps",
@@ -5843,8 +6210,7 @@
    "voice-transcribe",
    "voip-load-test",
    "voip-trunks-manage",
-   "wavoip-call",
-   "whatsapp-rewrite"
+   "wavoip-call"
   ],
   "servicos": []
  }

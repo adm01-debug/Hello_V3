@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (516)",
+   "co-localizado (__tests__) (544)",
    "tests/ (18)",
    "co-localizado (*.test) (17)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)",
    "fix(ci): teste que escreve roda só no banco descartável (#952)",
    "feat(edge): contrato unico de validacao com schema Zod e testes de contrato (#931)",
    "[NAO APLICAR AINDA] fix(gravacoes): regras de arquivo, vínculo e papel, e transcrição única (#946)",
-   "fix(metas): progresso das metas volta a carregar (#948)",
-   "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)"
+   "fix(metas): progresso das metas volta a carregar (#948)"
   ]
  },
  "pr_template": null,

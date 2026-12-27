@@ -311,9 +311,9 @@
         "name": "analyze-contact-profile",
         "slug": "analyze-contact-profile",
         "status": "ACTIVE",
-        "updated_at": 1797027677321,
+        "updated_at": 1798380499920,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -323,9 +323,9 @@
         "name": "analyze-live-utterance",
         "slug": "analyze-live-utterance",
         "status": "ACTIVE",
-        "updated_at": 1797027679766,
+        "updated_at": 1798380502170,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -335,9 +335,9 @@
         "name": "analyze-sentiment",
         "slug": "analyze-sentiment",
         "status": "ACTIVE",
-        "updated_at": 1797141049959,
+        "updated_at": 1798380504075,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -347,9 +347,9 @@
         "name": "analyze-talk-ratio",
         "slug": "analyze-talk-ratio",
         "status": "ACTIVE",
-        "updated_at": 1797033234529,
+        "updated_at": 1798380506292,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -371,9 +371,9 @@
         "name": "auto-scorecard",
         "slug": "auto-scorecard",
         "status": "ACTIVE",
-        "updated_at": 1797027689745,
+        "updated_at": 1798380508694,
         "verify_jwt": false,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -383,9 +383,9 @@
         "name": "chat-widget-session",
         "slug": "chat-widget-session",
         "status": "ACTIVE",
-        "updated_at": 1797027694325,
+        "updated_at": 1798380511088,
         "verify_jwt": false,
-        "version": 21
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -395,9 +395,9 @@
         "name": "chatbot-respond",
         "slug": "chatbot-respond",
         "status": "ACTIVE",
-        "updated_at": 1797027696963,
+        "updated_at": 1798380513051,
         "verify_jwt": true,
-        "version": 23
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -407,9 +407,9 @@
         "name": "check-alerts",
         "slug": "check-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797033236433,
+        "updated_at": 1798380515059,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1795319321279,
@@ -539,9 +539,9 @@
         "name": "compute-best-time",
         "slug": "compute-best-time",
         "status": "ACTIVE",
-        "updated_at": 1797028366493,
+        "updated_at": 1798380517035,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -611,9 +611,9 @@
         "name": "detect-key-moments",
         "slug": "detect-key-moments",
         "status": "ACTIVE",
-        "updated_at": 1797028374765,
+        "updated_at": 1798380518992,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -659,9 +659,9 @@
         "name": "embed-kb-article",
         "slug": "embed-kb-article",
         "status": "ACTIVE",
-        "updated_at": 1797028380447,
+        "updated_at": 1798380520934,
         "verify_jwt": true,
-        "version": 24
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -683,9 +683,9 @@
         "name": "enroll-voice",
         "slug": "enroll-voice",
         "status": "ACTIVE",
-        "updated_at": 1797027744950,
+        "updated_at": 1798380522826,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -707,9 +707,9 @@
         "name": "extract-crm-fields",
         "slug": "extract-crm-fields",
         "status": "ACTIVE",
-        "updated_at": 1797027749765,
+        "updated_at": 1798380524704,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -851,9 +851,9 @@
         "name": "login-attempt",
         "slug": "login-attempt",
         "status": "ACTIVE",
-        "updated_at": 1796588365770,
+        "updated_at": 1798378964717,
         "verify_jwt": false,
-        "version": 3
+        "version": 4
       },
       {
         "created_at": 1785928545315,
@@ -863,9 +863,9 @@
         "name": "notify-blocked-ip",
         "slug": "notify-blocked-ip",
         "status": "ACTIVE",
-        "updated_at": 1797103333205,
+        "updated_at": 1798380526578,
         "verify_jwt": true,
-        "version": 23
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -875,9 +875,9 @@
         "name": "notify-new-device",
         "slug": "notify-new-device",
         "status": "ACTIVE",
-        "updated_at": 1797103335704,
+        "updated_at": 1798380528422,
         "verify_jwt": true,
-        "version": 23
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -923,9 +923,9 @@
         "name": "realtime-analysis",
         "slug": "realtime-analysis",
         "status": "ACTIVE",
-        "updated_at": 1797028416375,
+        "updated_at": 1798380530283,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -935,9 +935,9 @@
         "name": "record-consent",
         "slug": "record-consent",
         "status": "ACTIVE",
-        "updated_at": 1797142655312,
+        "updated_at": 1798380532209,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -947,9 +947,9 @@
         "name": "redact-sensitive-audio",
         "slug": "redact-sensitive-audio",
         "status": "ACTIVE",
-        "updated_at": 1798377362940,
+        "updated_at": 1798380534126,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -959,9 +959,9 @@
         "name": "request-password-reset",
         "slug": "request-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1797143580018,
+        "updated_at": 1798378972974,
         "verify_jwt": false,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -995,9 +995,9 @@
         "name": "score-call-attempt",
         "slug": "score-call-attempt",
         "status": "ACTIVE",
-        "updated_at": 1797142657522,
+        "updated_at": 1798380536013,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1007,9 +1007,9 @@
         "name": "search-calls",
         "slug": "search-calls",
         "status": "ACTIVE",
-        "updated_at": 1797141057184,
+        "updated_at": 1798380537909,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -1019,9 +1019,9 @@
         "name": "send-notification",
         "slug": "send-notification",
         "status": "ACTIVE",
-        "updated_at": 1797028437948,
+        "updated_at": 1798380539795,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -1079,9 +1079,9 @@
         "name": "teams-fetch-recordings",
         "slug": "teams-fetch-recordings",
         "status": "ACTIVE",
-        "updated_at": 1797029244084,
+        "updated_at": 1798378975765,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -1091,9 +1091,9 @@
         "name": "transcribe-recording",
         "slug": "transcribe-recording",
         "status": "ACTIVE",
-        "updated_at": 1798377368780,
+        "updated_at": 1798380541697,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -1211,9 +1211,9 @@
         "name": "voip-anomaly-remediation",
         "slug": "voip-anomaly-remediation",
         "status": "ACTIVE",
-        "updated_at": 1797027811842,
+        "updated_at": 1798380543935,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1247,9 +1247,9 @@
         "name": "voip-diagnostic-voice-qa",
         "slug": "voip-diagnostic-voice-qa",
         "status": "ACTIVE",
-        "updated_at": 1797027821973,
+        "updated_at": 1798380545849,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1259,9 +1259,9 @@
         "name": "voip-executive-narrative",
         "slug": "voip-executive-narrative",
         "status": "ACTIVE",
-        "updated_at": 1797058346309,
+        "updated_at": 1798380547887,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -1367,9 +1367,9 @@
         "name": "voip-recommendation-simulate",
         "slug": "voip-recommendation-simulate",
         "status": "ACTIVE",
-        "updated_at": 1797027855196,
+        "updated_at": 1798380549883,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1451,9 +1451,9 @@
         "name": "webauthn-challenge",
         "slug": "webauthn-challenge",
         "status": "ACTIVE",
-        "updated_at": 1797029276036,
+        "updated_at": 1798380551791,
         "verify_jwt": false,
-        "version": 8
+        "version": 9
       },
       {
         "created_at": 1785928545315,
@@ -1463,9 +1463,9 @@
         "name": "webhook-handler",
         "slug": "webhook-handler",
         "status": "ACTIVE",
-        "updated_at": 1797029279227,
+        "updated_at": 1798378978886,
         "verify_jwt": false,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -1487,9 +1487,9 @@
         "name": "whatsapp-rewrite",
         "slug": "whatsapp-rewrite",
         "status": "ACTIVE",
-        "updated_at": 1797027881490,
+        "updated_at": 1798380553625,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       }
     ],
     "enabled": true,
@@ -37540,7 +37540,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+              "file": "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
               "hits": 2
             }
           ],
@@ -38373,7 +38373,7 @@
               "hits": 2
             },
             {
-              "file": "supabase/functions/analyze-live-utterance/index.ts",
+              "file": "supabase/functions/analyze-live-utterance/handler.ts",
               "hits": 1
             },
             {
@@ -38939,7 +38939,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 1
             }
           ],
@@ -38976,7 +38976,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 1
             }
           ],
@@ -40514,7 +40514,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 3
             }
           ],
@@ -40758,13 +40758,9 @@
             {
               "file": "supabase/migrations/20261127200000_revoke_anon_role_helpers.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
-              "hits": 3
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 13,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40867,8 +40863,13 @@
       {
         "args": "p_gravacao uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/_shared/gravacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -40899,7 +40900,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 5
             }
           ],
@@ -40937,8 +40938,13 @@
       {
         "args": "p_caminho text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.gravacao_arquivo"
@@ -40971,7 +40977,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 2
             }
           ],
@@ -41008,7 +41014,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 1
             }
           ],
@@ -41043,8 +41049,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -41076,8 +41087,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 7
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.gravacao_atendentes_visiveis",
@@ -41115,8 +41131,8 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
-              "hits": 7
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 8
             }
           ],
           "code_total_files": 1,
@@ -41196,8 +41212,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.gravacao_registrar_escuta",
@@ -41231,8 +41252,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41263,8 +41289,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -41297,7 +41328,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 2
             }
           ],
@@ -41813,8 +41844,8 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
-              "hits": 8
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 4
             }
           ],
           "code_total_files": 16,
@@ -41974,7 +42005,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 100,
+          "code_total_files": 101,
           "cron": [],
           "db": [
             "public.call_scorecards_valida_transicao",
@@ -42369,8 +42400,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42403,7 +42439,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 2
             }
           ],
@@ -42439,8 +42475,13 @@
       {
         "args": "p_ligacao uuid, p_motivo text, p_arquivar boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.ligacao_arquivar",
@@ -42472,8 +42513,17 @@
       {
         "args": "p_ligacao uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/generate-meeting-summary/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 7
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.ligacao_mudar_arquivo"
@@ -42534,8 +42584,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42604,9 +42659,13 @@
             {
               "file": "supabase/migrations/20261127220000_polymorphic_pointer_comments.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.ligacao_mudar_arquivo",
@@ -43143,7 +43202,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+              "file": "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
               "hits": 2
             }
           ],
@@ -43275,7 +43334,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
+              "file": "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
               "hits": 1
             }
           ],
@@ -43943,7 +44002,7 @@
               "hits": 2
             },
             {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
+              "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 2
             }
           ],
@@ -43982,13 +44041,9 @@
             {
               "file": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 1,
           "cron": [
             "147:sync-colaboradores-dp-hourly"
           ],
@@ -44347,8 +44402,13 @@
       {
         "args": "p_gravacao uuid, p_reserva uuid, p_trechos jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/transcribe-recording/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -44377,8 +44437,13 @@
       {
         "args": "p_gravacao uuid, p_reserva uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/transcribe-recording/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -44407,8 +44472,13 @@
       {
         "args": "p_gravacao uuid, p_usuario uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/functions/transcribe-recording/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -45372,7 +45442,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/webhook-handler/index.ts",
+              "file": "supabase/functions/webhook-handler/handler.ts",
               "hits": 1
             }
           ],

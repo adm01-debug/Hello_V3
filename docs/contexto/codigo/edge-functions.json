@@ -171,8 +171,8 @@
   {
    "nome": "analyze-contact-profile",
    "entrada": "supabase/functions/analyze-contact-profile/index.ts",
-   "arquivos": 1,
-   "linhas": 102,
+   "arquivos": 3,
+   "linhas": 146,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -193,10 +193,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "rate-limit.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/components/contacts/ContactDetailSheet.tsx"
@@ -204,13 +204,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "analyze-live-utterance",
    "entrada": "supabase/functions/analyze-live-utterance/index.ts",
-   "arquivos": 1,
-   "linhas": 237,
+   "arquivos": 3,
+   "linhas": 289,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -234,11 +234,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useLiveAssist.ts"
@@ -246,13 +246,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "analyze-sentiment",
    "entrada": "supabase/functions/analyze-sentiment/index.ts",
-   "arquivos": 1,
-   "linhas": 93,
+   "arquivos": 3,
+   "linhas": 138,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -272,10 +272,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "rate-limit.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useRecordings.ts"
@@ -283,13 +283,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "analyze-talk-ratio",
    "entrada": "supabase/functions/analyze-talk-ratio/index.ts",
-   "arquivos": 1,
-   "linhas": 141,
+   "arquivos": 2,
+   "linhas": 181,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -302,9 +302,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "contract.ts",
     "cors.ts",
-    "errors.ts",
-    "validator.ts"
+    "errors.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallSession.ts",
@@ -313,7 +313,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "approve-password-reset",
@@ -359,8 +359,8 @@
   {
    "nome": "auto-scorecard",
    "entrada": "supabase/functions/auto-scorecard/index.ts",
-   "arquivos": 1,
-   "linhas": 233,
+   "arquivos": 2,
+   "linhas": 287,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -384,6 +384,7 @@
    "usa_shared": [
     "ai-gateway.ts",
     "auth.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts",
@@ -393,13 +394,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "chat-widget-session",
    "entrada": "supabase/functions/chat-widget-session/index.ts",
    "arquivos": 3,
-   "linhas": 284,
+   "linhas": 280,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -424,8 +425,7 @@
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "routing-rules.ts",
-    "validator.ts"
+    "routing-rules.ts"
    ],
    "chamada_pelo_front": [
     "src/lib/chat-widget/client.ts"
@@ -433,13 +433,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "chatbot-respond",
    "entrada": "supabase/functions/chatbot-respond/index.ts",
    "arquivos": 3,
-   "linhas": 339,
+   "linhas": 335,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -478,13 +478,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "check-alerts",
    "entrada": "supabase/functions/check-alerts/index.ts",
-   "arquivos": 1,
-   "linhas": 101,
+   "arquivos": 2,
+   "linhas": 121,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -502,6 +502,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "contract.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"
@@ -512,7 +513,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "check-calling-hours",
@@ -861,8 +862,8 @@
   {
    "nome": "compute-best-time",
    "entrada": "supabase/functions/compute-best-time/index.ts",
-   "arquivos": 2,
-   "linhas": 123,
+   "arquivos": 3,
+   "linhas": 172,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -884,10 +885,10 @@
    "usa_shared": [
     "business-hours.ts",
     "call-patterns.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
-    "fuso-operacao.ts",
-    "validator.ts"
+    "fuso-operacao.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useBestTimeToContact.ts"
@@ -895,7 +896,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "compute-deal-health",
@@ -1083,8 +1084,8 @@
   {
    "nome": "detect-key-moments",
    "entrada": "supabase/functions/detect-key-moments/index.ts",
-   "arquivos": 1,
-   "linhas": 193,
+   "arquivos": 2,
+   "linhas": 224,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1104,10 +1105,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallSession.ts",
@@ -1116,7 +1117,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "dialer-pacing-tick",
@@ -1192,8 +1193,8 @@
   {
    "nome": "embed-kb-article",
    "entrada": "supabase/functions/embed-kb-article/index.ts",
-   "arquivos": 1,
-   "linhas": 121,
+   "arquivos": 2,
+   "linhas": 179,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1227,7 +1228,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "enforce-sla",
@@ -1271,8 +1272,8 @@
   {
    "nome": "enroll-voice",
    "entrada": "supabase/functions/enroll-voice/index.ts",
-   "arquivos": 1,
-   "linhas": 107,
+   "arquivos": 3,
+   "linhas": 183,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1290,10 +1291,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "validator.ts",
     "voice-utils.ts"
    ],
    "chamada_pelo_front": [
@@ -1302,7 +1303,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "eventos-despachante",
@@ -1374,8 +1375,8 @@
   {
    "nome": "extract-crm-fields",
    "entrada": "supabase/functions/extract-crm-fields/index.ts",
-   "arquivos": 1,
-   "linhas": 179,
+   "arquivos": 3,
+   "linhas": 225,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1396,11 +1397,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/components/calls/ActiveCallBar.tsx",
@@ -1409,7 +1410,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "forecast-call-volume",
@@ -1865,8 +1866,8 @@
   {
    "nome": "notify-blocked-ip",
    "entrada": "supabase/functions/notify-blocked-ip/index.ts",
-   "arquivos": 1,
-   "linhas": 167,
+   "arquivos": 2,
+   "linhas": 228,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1899,13 +1900,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "notify-new-device",
    "entrada": "supabase/functions/notify-new-device/index.ts",
-   "arquivos": 1,
-   "linhas": 190,
+   "arquivos": 2,
+   "linhas": 261,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1937,7 +1938,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "ocr-virtual-fax",
@@ -2053,8 +2054,8 @@
   {
    "nome": "realtime-analysis",
    "entrada": "supabase/functions/realtime-analysis/index.ts",
-   "arquivos": 1,
-   "linhas": 104,
+   "arquivos": 3,
+   "linhas": 149,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2071,10 +2072,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "rate-limit.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/components/ai/live-call/useLiveInsights.ts"
@@ -2082,13 +2083,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "record-consent",
    "entrada": "supabase/functions/record-consent/index.ts",
-   "arquivos": 1,
-   "linhas": 106,
+   "arquivos": 2,
+   "linhas": 154,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2110,9 +2111,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "client-ip.ts",
+    "contract.ts",
     "cors.ts",
-    "errors.ts",
-    "validator.ts"
+    "errors.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useConsent.ts"
@@ -2120,13 +2121,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "redact-sensitive-audio",
    "entrada": "supabase/functions/redact-sensitive-audio/index.ts",
-   "arquivos": 1,
-   "linhas": 126,
+   "arquivos": 3,
+   "linhas": 164,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2145,10 +2146,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "validator.ts",
     "voice-utils.ts"
    ],
    "chamada_pelo_front": [
@@ -2157,7 +2158,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "request-password-reset",
@@ -2278,8 +2279,8 @@
   {
    "nome": "score-call-attempt",
    "entrada": "supabase/functions/score-call-attempt/index.ts",
-   "arquivos": 1,
-   "linhas": 120,
+   "arquivos": 2,
+   "linhas": 165,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2299,9 +2300,9 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
-    "errors.ts",
-    "validator.ts"
+    "errors.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallScoring.ts"
@@ -2309,13 +2310,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "search-calls",
    "entrada": "supabase/functions/search-calls/index.ts",
-   "arquivos": 1,
-   "linhas": 138,
+   "arquivos": 2,
+   "linhas": 223,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2333,9 +2334,9 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
-    "errors.ts",
-    "validator.ts"
+    "errors.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallSearch.ts"
@@ -2343,13 +2344,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "send-notification",
    "entrada": "supabase/functions/send-notification/index.ts",
-   "arquivos": 1,
-   "linhas": 151,
+   "arquivos": 2,
+   "linhas": 258,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2369,8 +2370,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
-    "cors.ts",
-    "validator.ts"
+    "contract.ts",
+    "cors.ts"
    ],
    "chamada_pelo_front": [
     "src/lib/notifications/index.ts"
@@ -2378,7 +2379,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "send-survey",
@@ -2603,7 +2604,7 @@
    "nome": "transcribe-recording",
    "entrada": "supabase/functions/transcribe-recording/index.ts",
    "arquivos": 2,
-   "linhas": 294,
+   "linhas": 304,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2632,6 +2633,7 @@
    ],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "contract.ts",
     "cors.ts",
     "gravacao.ts",
     "resilience.ts",
@@ -2644,7 +2646,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "translate-summary",
@@ -2979,8 +2981,8 @@
   {
    "nome": "voip-anomaly-remediation",
    "entrada": "supabase/functions/voip-anomaly-remediation/index.ts",
-   "arquivos": 1,
-   "linhas": 248,
+   "arquivos": 2,
+   "linhas": 293,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2998,9 +3000,9 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
-    "errors.ts",
-    "validator.ts"
+    "errors.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useAnomalyRemediation.ts"
@@ -3008,7 +3010,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "voip-capacity-forecast",
@@ -3083,8 +3085,8 @@
   {
    "nome": "voip-diagnostic-voice-qa",
    "entrada": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-   "arquivos": 1,
-   "linhas": 197,
+   "arquivos": 2,
+   "linhas": 236,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3106,10 +3108,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipDiagnosticVoiceQA.ts"
@@ -3117,13 +3119,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "voip-executive-narrative",
    "entrada": "supabase/functions/voip-executive-narrative/index.ts",
-   "arquivos": 1,
-   "linhas": 183,
+   "arquivos": 2,
+   "linhas": 218,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3145,10 +3147,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipExecutiveNarrative.ts"
@@ -3156,7 +3158,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "voip-executive-summary",
@@ -3437,8 +3439,8 @@
   {
    "nome": "voip-recommendation-simulate",
    "entrada": "supabase/functions/voip-recommendation-simulate/index.ts",
-   "arquivos": 1,
-   "linhas": 218,
+   "arquivos": 2,
+   "linhas": 281,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3457,10 +3459,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
     "errors.ts",
-    "mos.ts",
-    "validator.ts"
+    "mos.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipRecommendationSimulate.ts"
@@ -3468,7 +3470,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "voip-recommendations",
@@ -3696,8 +3698,8 @@
   {
    "nome": "webauthn-challenge",
    "entrada": "supabase/functions/webauthn-challenge/index.ts",
-   "arquivos": 1,
-   "linhas": 85,
+   "arquivos": 2,
+   "linhas": 137,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3716,10 +3718,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
     "errors.ts",
-    "rate-limit.ts",
-    "validator.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useWebAuthn.ts"
@@ -3727,7 +3729,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "webhook-handler",
@@ -3806,8 +3808,8 @@
   {
    "nome": "whatsapp-rewrite",
    "entrada": "supabase/functions/whatsapp-rewrite/index.ts",
-   "arquivos": 1,
-   "linhas": 139,
+   "arquivos": 3,
+   "linhas": 196,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3824,11 +3826,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-gateway.ts",
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "resilience.ts",
-    "validator.ts"
+    "resilience.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useWhatsappRewrite.ts"
@@ -3836,7 +3838,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   }
  ],
  "chamadas_sem_pasta": []

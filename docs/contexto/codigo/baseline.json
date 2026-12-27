@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a8b887fc046849c24ad59a207cb4d1236b2199e8",
+  "commit": "a7d838033c9515d389bf1e74683c75d14bc0ee80",
   "branch": "main",
-  "data_commit": "2026-12-27T13:50:32Z",
+  "data_commit": "2026-12-27T14:06:18Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a7d8380",
+    "data": "2026-12-27",
+    "assunto": "fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)"
+   },
    {
     "sha": "a8b887f",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "770beee",
     "data": "2026-12-21",
     "assunto": "feat(ia): troca o chat das funções da OpenRouter pelo DeepSeek (#911)"
-   },
-   {
-    "sha": "a3303e7",
-    "data": "2026-12-20",
-    "assunto": "feat: ligações do Hello passam a ser avisadas ao Champions (kit 0.19.28 + destino) (#909)"
    }
   ],
-  "arquivos_mudados_7d": 279,
+  "arquivos_mudados_7d": 355,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 141
+    "mudancas": 140
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "pasta": "src/lib/__tests__",
@@ -156,12 +156,12 @@
     "mudancas": 75
    },
    {
-    "pasta": "src/components/calls",
+    "pasta": "docs/edge-functions/README.md",
     "mudancas": 58
    },
    {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 57
+    "pasta": "src/components/calls",
+    "mudancas": 58
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 141
+    "mudancas": 140
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 57
+    "mudancas": 58
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -278,24 +278,24 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/chatbot-respond/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/extract-crm-fields/index.ts",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/tests/storage_objects_policies_rls_test.sql",
     "mudancas": 6
    },
    {
     "arquivo": "vercel.json",
     "mudancas": 6
-   },
-   {
-    "arquivo": ".github/workflows/deploy-edge.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2271,
-  "arquivos_codigo": 1593,
-  "linhas_codigo": 217835,
+  "arquivos_total": 2333,
+  "arquivos_codigo": 1654,
+  "linhas_codigo": 224368,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 183,
   "migrations": 384,
   "cron_jobs": 35,
-  "testes": 644,
+  "testes": 672,
   "workflows": 9,
   "scripts": 49,
-  "docs_md": 151
+  "docs_md": 152
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -372,7 +372,7 @@
   },
   "scripts/ci": {
    "arquivos": 14,
-   "linhas": 1607
+   "linhas": 1582
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -451,8 +451,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 311,
-   "linhas": 38609
+   "arquivos": 372,
+   "linhas": 45167
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -549,10 +549,6 @@
    "linhas": 420
   },
   {
-   "arquivo": "scripts/ci/check-contratos-edge.mjs",
-   "linhas": 413
-  },
-  {
    "arquivo": "src/pages/PhoneDialer.tsx",
    "linhas": 403
   },
@@ -571,10 +567,14 @@
   {
    "arquivo": "src/components/calls/ActiveCallBar.tsx",
    "linhas": 398
+  },
+  {
+   "arquivo": "src/components/layout/AppSidebar.tsx",
+   "linhas": 398
   }
  ],
  "qualidade": {
-  "any": 80,
+  "any": 117,
   "console_log": 194,
   "ts_ignore": 0,
   "eslint_disable": 1,

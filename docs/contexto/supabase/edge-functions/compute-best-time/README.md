@@ -4,7 +4,7 @@
 |---|---|
 | nome | compute-best-time |
 | status | ACTIVE |
-| versão | 20 |
+| versão | 21 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/compute-best-time/index.ts |
 | import_map |  |

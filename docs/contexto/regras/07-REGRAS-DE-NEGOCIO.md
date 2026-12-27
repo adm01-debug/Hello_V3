@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a8b887fc04` · branch `main` · 2026-12-27 14:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a7d838033c` · branch `main` · 2026-12-27 14:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1100,7 +1100,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `agent` | escreve | `src/hooks/useMultiChannelCall.ts` |
 | `type` | `alert` | escreve | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
 | `type` | `announcement` | escreve | `src/pages/CallFlowDesigner.tsx` |
-| `type` | `array` | escreve | `supabase/functions/extract-crm-fields/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
+| `type` | `array` | escreve | `supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `authentication` | escreve, filtra | `supabase/functions/webauthn-authenticate/index.ts`<br>`supabase/functions/webauthn-challenge/index.ts` |
 | `type` | `avg_handle_time` | compara | `supabase/functions/check-goals/index.ts` |
 | `type` | `avg_wait_time` | compara | `supabase/functions/check-goals/index.ts` |
@@ -1117,7 +1117,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `error` | compara, escreve | `src/components/observability/ErrorsTab.tsx`<br>`src/lib/error-tracking.ts` |
 | `type` | `event` | escreve | `src/lib/web-vitals.ts` |
 | `type` | `first-input` | escreve | `src/lib/web-vitals.ts` |
-| `type` | `function` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
+| `type` | `function` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `hangup` | escreve | `src/pages/CallFlowDesigner.tsx` |
 | `type` | `hour` | compara | `supabase/functions/_shared/call-patterns.ts` |
 | `type` | `image` | escreve | `supabase/functions/whatsapp-inbound/schema_test.ts` |
@@ -1137,8 +1137,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `moment` | compara, escreve | `src/components/call-history/CallDetailDialog.tsx`<br>`src/components/conversation-intelligence/CallPlayerWithTranscript.tsx` |
 | `type` | `network-error` | escreve | `src/hooks/useContacts.ts` |
 | `type` | `nextWeek` | compara | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
-| `type` | `number` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
-| `type` | `object` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
+| `type` | `number` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
+| `type` | `object` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `offline_during_shift` | escreve | `supabase/functions/_shared/adherence.ts`<br>`supabase/functions/_shared/adherence_test.ts` |
 | `type` | `outbound` | escreve | `supabase/functions/analyze-call/analyze-call_test.ts` |
 | `type` | `outgoing` | escreve | `src/data/mockData.ts` |
@@ -1157,7 +1157,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `sla_breach` | escreve | `supabase/functions/enforce-sla/index.ts` |
 | `type` | `spring` | escreve | `src/components/voice/VoiceAssistantDialog.tsx`<br>`src/components/voice/overlay/VoiceOrb.tsx` |
 | `type` | `start` | escreve | `src/pages/CallFlowDesigner.tsx` |
-| `type` | `string` | compara, escreve | `src/lib/queue-audio.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>`supabase/functions/extract-crm-fields/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
+| `type` | `string` | compara, escreve | `src/lib/queue-audio.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>`supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `success` | escreve | `src/hooks/useAgentRanking.ts` |
 | `type` | `text` | escreve | `supabase/functions/ocr-virtual-fax/index.ts` |
 | `type` | `time_check` | escreve | `src/pages/CallFlowDesigner.tsx` |
@@ -1189,8 +1189,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `customer` | compara | `src/lib/talkRatio.ts`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `string` | compara | `src/pages/roles/RoleAuditTrail.tsx`<br>`supabase/functions/_shared/auth.ts` |
 | `role` | `supervisor` | compara | `src/components/layout/AppLayout.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/roles/RoleStatsCards.tsx` |
-| `role` | `system` | escreve | `supabase/functions/analyze-call/index.ts`<br>`supabase/functions/analyze-live-utterance/index.ts`<br>`supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>… +12 |
-| `role` | `user` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`supabase/functions/analyze-call/index.ts`<br>`supabase/functions/analyze-contact-profile/index.ts`<br>`supabase/functions/analyze-live-utterance/index.ts`<br>… +18 |
+| `role` | `system` | escreve | `supabase/functions/analyze-call/index.ts`<br>`supabase/functions/analyze-live-utterance/handler.ts`<br>`supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>… +12 |
+| `role` | `user` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`supabase/functions/analyze-call/index.ts`<br>`supabase/functions/analyze-contact-profile/handler.ts`<br>`supabase/functions/analyze-live-utterance/handler.ts`<br>… +18 |
 | `role` | `viewer` | compara | `src/pages/roles/RoleStatsCards.tsx` |
 | `system_status` | `optimal` | compara, escreve | `src/components/observability/LoadTestTab.tsx`<br>`src/components/observability/constants.tsx` |
 | `phase` | `error` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
@@ -1660,6 +1660,31 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { transcript: z.string().min(1, "Transcrição é obrigatória").max(10000), callInfo: z.object({ contactName: z.string().optional(), phone: z.string().optional(), duration: z.string().optional(), type: z.string().optional() }).optional() }
   ```
+- **AnalyzeContactProfileBodySchema** (`supabase/functions/analyze-contact-profile/schema.ts`, z.object):
+  ```ts
+  { contactId: z .string({ required_error: "Expected string", invalid_type_error: "Expected string" }) .regex(UUID_LEGADO, "Invalid format"), }
+  ```
+- **AnalyzeLiveUtteranceBodySchema** (`supabase/functions/analyze-live-utterance/schema.ts`, z.object):
+  ```ts
+  { callSessionId: z .string({ required_error: "Expected string", invalid_type_error: "Expected string" }) .min(1, "Min length 1") .max(64, "Max length 64"), latestUtterance: z .string({ required_error: "Expected string", invalid_type_error: "Expected string" }) .min(1, "Min length 1") .max(3000, "Max length 3000"), recentContext: z .string({ invalid_type_error: "Expected string" }) .max(8000, "Max length 8000") .nullish(), speaker: z.string({ invalid_type_error: "Expected string" }).max(20, "Max length 20").nullish(), agentName: z.string({ invalid_type_error: "Expected string" }).max(120, "Max length 120").nullish(), // `number()` legado aceitava numero finito (e string numerica, que chamador // nenhum manda: `src/hooks/useLiveAssist.ts` envia `timestampSeconds` numerico). timestampSeconds: …
+  ```
+- **AnalyzeSentimentBodySchema** (`supabase/functions/analyze-sentiment/schema.ts`, z.object):
+  ```ts
+  { transcription: z .string({ required_error: "Expected string", invalid_type_error: "Expected string" }) .min(1, "Min length 1") .max(50000, "Max length 50000"), callSessionId: z .string({ invalid_type_error: "Expected string" }) .max(100, "Max length 100") .nullish(), }
+  ```
+- **TalkRatioSegmentSchema** (`supabase/functions/analyze-talk-ratio/schema.ts`, z.object):
+  ```ts
+  { speaker: z.string({ required_error: "speaker required", invalid_type_error: "speaker required" }), start: z.number({ required_error: "start/end required", invalid_type_error: "start/end required" }) .finite("start/end required"), end: z.number({ required_error: "start/end required", invalid_type_error: "start/end required" }) .finite("start/end required"), }
+  ```
+- **AnalyzeTalkRatioBodySchema** (`supabase/functions/analyze-talk-ratio/schema.ts`, z.object):
+  ```ts
+  { callSessionId: z .string({ required_error: "Expected string", invalid_type_error: "Expected string" }) .min(1, "Min length 1"), segments: z .array(TalkRatioSegmentSchema, { required_error: "Expected array", invalid_type_error: "Expected array", }) .max(5000, "Max items 5000"), // `number()` legado aceitava numero finito (e string numerica, que chamador // nenhum manda: `src/hooks/useCallSession.ts:177-179` e // `src/hooks/useTalkRatio.ts:34-36` enviam numero ou nada). `.nullish()` porque // o `optional()` legado (`../_shared/validate-schema.ts:44-49`) tratava `null` // como ausente, e o handler ja resolve isso com `?? Math.max(...)`. totalDuration: z .number({ invalid_type_error: "Expected number" }) .finite("Expected number") .min(0, "Min value 0") .nullish(), }
+  ```
+- **AutoScorecardBodySchema** (`supabase/functions/auto-scorecard/schema.ts`, z.object, encadeia refine):
+  ```ts
+  { call_session_id: idDaSessao("call_session_id"), callSessionId: idDaSessao("callSessionId"), }
+  ```
+  - Regras cruzadas (refine): “Informe ”
 - **ChatWidgetSessionSchema** (`supabase/functions/chat-widget-session/schema.ts`, z.object):
   ```ts
   { action: z.enum(['create', 'send_message', 'fetch_messages']).optional(), visitor_token: z.string().max(200).optional(), message: z.string().max(4000).optional(), visitor_name: z.string().max(200).optional(), visitor_email: z.string().max(254).optional(), origin_url: z.string().max(500).optional(), referrer: z.string().max(500).optional(), device_info: z.record(z.unknown()).optional(), }
@@ -1668,23 +1693,95 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
   ```ts
   { conversation_id: z.string().uuid('conversation_id invalido'), user_message: z.string().min(1, 'user_message obrigatorio').max(4000), visitor_token: z.string().max(200).optional(), }
   ```
+- **ComputeBestTimeBodySchema** (`supabase/functions/compute-best-time/schema.ts`, z.object):
+  ```ts
+  { // Teto novo, e o unico: `contact_id` e comparado com a coluna `id` (uuid) em // `.eq('id', ...)`, entao 100 caracteres nunca recusam um id real (uuid tem 36) // e impedem que string sem limite nenhum siga para a consulta. contact_id: z .string({ invalid_type_error: "O campo 'contact_id' deve ser texto" }) .max(100, "O campo 'contact_id' deve ter no maximo 100 caracteres") .nullable() .optional(), }
+  ```
+- **DetectKeyMomentsBodySchema** (`supabase/functions/detect-key-moments/schema.ts`, z.object):
+  ```ts
+  { callSessionId: z .string({ required_error: "Expected string", invalid_type_error: "Expected string" }) .min(1, "Min length 1"), transcript: z .string({ required_error: "Expected string", invalid_type_error: "Expected string" }) .min(10, "Min length 10") .max(50000, "Max length 50000"), persist: z.string({ invalid_type_error: "Expected string" }).nullish(), }
+  ```
+- **EmbedKbArticleBodySchema** (`supabase/functions/embed-kb-article/schema.ts`, z.object):
+  ```ts
+  { text: z .string({ invalid_type_error: "O campo 'text' deve ser texto" }) .max(MAX_TEXT, `O campo 'text' deve ter no maximo ${MAX_TEXT} caracteres`) .nullable() .optional(), record: z .object({ id: z .string({ required_error: "O campo 'record.id' e obrigatorio", invalid_type_error: "O campo 'record.id' deve ser texto", }) .regex(UUID, "O campo 'record.id' deve ser um UUID"), title: textoDoRegistro("title"), excerpt: textoDoRegistro("excerpt"), content: textoDoRegistro("content"), }, { invalid_type_error: "O campo 'record' deve ser objeto" }) .nullable() .optional(), }
+  ```
+- **EnrollVoiceBodySchema** (`supabase/functions/enroll-voice/schema.ts`, z.object):
+  ```ts
+  { // `null` continua valendo por ausente (virava 'primary' no handler legado). label: z .string({ invalid_type_error: "O campo 'label' deve ser texto" }) .max(64, "O campo 'label' deve ter no maximo 64 caracteres") .nullable() .optional(), embedding: embeddingLegado, summary: z.unknown().optional(), }
+  ```
+- **ExtractCrmFieldsBodySchema** (`supabase/functions/extract-crm-fields/schema.ts`, z.object):
+  ```ts
+  { callSessionId: z.string({ required_error: "O campo 'callSessionId' e obrigatorio", invalid_type_error: "O campo 'callSessionId' deve ser texto", }) .min(1, "O campo 'callSessionId' e obrigatorio") .max(64, "O campo 'callSessionId' deve ter no maximo 64 caracteres"), transcript: z.string({ required_error: "O campo 'transcript' e obrigatorio", invalid_type_error: "O campo 'transcript' deve ser texto", }) .min(20, "O campo 'transcript' deve ter ao menos 20 caracteres") .max(50000, "O campo 'transcript' deve ter no maximo 50000 caracteres"), // `optional()` do validador legado aceitava `null` e o convertia em // `undefined` (`validate-schema.ts:48-53`). `.optional()` puro do Zod recusaria // `null` — apertaria o criterio —, por isso `.nullish()` + transform. contactId: z.string({ invalid_typ …
+  ```
 - **LoginAttemptBodySchema** (`supabase/functions/login-attempt/schema.ts`, z.object):
   ```ts
   { email: z.string({ required_error: "O campo 'email' e obrigatorio" }) .trim() .min(1, "O campo 'email' e obrigatorio") .max(255, "O campo 'email' deve ter no maximo 255 caracteres") .toLowerCase() .refine((valor) => valor.includes("@"), "O campo 'email' deve conter '@'"), action: z.enum(["check", "fail", "success"], { required_error: "O campo 'action' e obrigatorio", invalid_type_error: "O campo 'action' deve ser 'check', 'fail' ou 'success'", }), }
   ```
   - Regras cruzadas (refine): “O campo ”
+- **NotifyBlockedIpBodySchema** (`supabase/functions/notify-blocked-ip/schema.ts`, z.object):
+  ```ts
+  { // `uuid()` do legado (`validate-schema.ts:18-20`) e um `string({ pattern })` com // hex puro em cada bloco. O `.uuid()` do Zod exige versao 1-5 e variante 8/9/a/b, // ou seja, recusaria id que hoje passa; por isso o regex e o mesmo do legado. user_id: z.string({ invalid_type_error: "O campo 'user_id' deve ser texto" }) .regex( /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "O campo 'user_id' deve ser um uuid", ) // `optional()` do legado aceitava `null` e o convertia em `undefined` // (`validate-schema.ts:48-53`). `.optional()` puro do Zod recusaria `null` — // apertaria o criterio —, por isso `.nullish()` + transform. .nullish() .transform((valor) => valor ?? undefined), ip: z.string({ required_error: "O campo 'ip' e obrigatorio", invalid_type_error: "O campo 'ip' d …
+  ```
+- **NotifyNewDeviceBodySchema** (`supabase/functions/notify-new-device/schema.ts`, z.object):
+  ```ts
+  { // `uuid()` do legado (`validate-schema.ts:18-20`) e hex puro em cada bloco. O // `.uuid()` do Zod exige versao 1-5 e variante 8/9/a/b, ou seja, recusaria id // que hoje passa; por isso o regex e o mesmo do legado. user_id: z.string({ invalid_type_error: "O campo 'user_id' deve ser texto" }) .regex( /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "O campo 'user_id' deve ser um uuid", ) // `optional()` do legado aceitava `null` e o convertia em `undefined` // (`validate-schema.ts:48-53`); `.optional()` puro recusaria `null`. .nullish() .transform((valor) => valor ?? undefined), ip: z.string({ required_error: "O campo 'ip' e obrigatorio", invalid_type_error: "O campo 'ip' deve ser texto", }).max(60, "O campo 'ip' deve ter no maximo 60 caracteres"), country: z.string({ in …
+  ```
 - **Corpo** (`supabase/functions/ouvir-gravacao/index.ts`, z.object):
   ```ts
   { gravacao_id: z.string().uuid() }
+  ```
+- **RealtimeAnalysisBodySchema** (`supabase/functions/realtime-analysis/schema.ts`, z.object):
+  ```ts
+  { latestMessage: z.string({ required_error: "O campo 'latestMessage' e obrigatorio", invalid_type_error: "O campo 'latestMessage' deve ser texto", }) .min(1, "O campo 'latestMessage' e obrigatorio") .max(5000, "O campo 'latestMessage' deve ter no maximo 5000 caracteres"), // `optional()` do validador legado aceitava `null` e o convertia em `undefined` // (`validate-schema.ts:48-53`); `.optional()` puro do Zod recusaria `null`. conversationContext: z.string({ invalid_type_error: "O campo 'conversationContext' deve ser texto" }) .max(10000, "O campo 'conversationContext' deve ter no maximo 10000 caracteres") .nullish() .transform((valor) => valor ?? undefined), speakerRole: z.string({ invalid_type_error: "O campo 'speakerRole' deve ser texto" }) .max(20, "O campo 'speakerRole' deve ter no ma …
+  ```
+- **RecordConsentBodySchema** (`supabase/functions/record-consent/schema.ts`, z.object):
+  ```ts
+  { contact_id: opcional(z.string({ invalid_type_error: "O campo 'contact_id' deve ser texto" })), phone: opcional( z.string({ invalid_type_error: "O campo 'phone' deve ser texto" }) .max(30, "O campo 'phone' deve ter no maximo 30 caracteres"), ), channel: z.enum(['voice', 'sms', 'whatsapp', 'email'], { required_error: "O campo 'channel' e obrigatorio", invalid_type_error: "O campo 'channel' deve ser 'voice', 'sms', 'whatsapp' ou 'email'", }), consent_type: z.enum(['marketing', 'transactional', 'recording', 'data_processing'], { required_error: "O campo 'consent_type' e obrigatorio", invalid_type_error: "O campo 'consent_type' deve ser 'marketing', 'transactional', 'recording' ou 'data_processing'", }), granted: opcional(z.boolean({ invalid_type_error: "O campo 'granted' deve ser booleano" } …
+  ```
+- **RedactSensitiveAudioBodySchema** (`supabase/functions/redact-sensitive-audio/schema.ts`, z.object):
+  ```ts
+  { callSessionId: z.string({ required_error: "O campo 'callSessionId' e obrigatorio", invalid_type_error: "O campo 'callSessionId' deve ser texto", }) .min(1, "O campo 'callSessionId' e obrigatorio") .max(64, "O campo 'callSessionId' deve ter no maximo 64 caracteres"), }
   ```
 - **RequestPasswordResetBodySchema** (`supabase/functions/request-password-reset/schema.ts`, z.object):
   ```ts
   { email: z .string({ required_error: 'Email e obrigatorio', invalid_type_error: 'Email deve ser texto' }) // `.max()` ANTES do `.trim()`: `normalizarEmail` (email.ts:15) media o valor // CRU, entao medir o aparado aceitaria 256 caracteres com espaco na ponta num // endpoint anonimo que varre ate 20 paginas de `auth.admin.listUsers`. .max(TAMANHO_MAXIMO_EMAIL, `Email deve ter no maximo ${TAMANHO_MAXIMO_EMAIL} caracteres`) .trim() .min(1, 'Email e obrigatorio') .transform(normalizarEmail) // Inalcancavel depois do `.trim().min(1).max(...)` (nao sobra valor para o // qual `normalizarEmail` devolva `null`); fica porque e ele que estreita o // tipo de `string | null` para `string` — sem ele o handler quebra. .refine((valor): valor is string => valor !== null, { message: 'Email invalido' }), }
   ```
   - Regras cruzadas (refine): “Email invalido”
+- **ScoreCallAttemptBodySchema** (`supabase/functions/score-call-attempt/schema.ts`, z.object):
+  ```ts
+  { contact_id: opcional(z.string({ invalid_type_error: "O campo 'contact_id' deve ser texto" })), phone: z.string({ required_error: "O campo 'phone' e obrigatorio", invalid_type_error: "O campo 'phone' deve ser texto", }) .min(6, "O campo 'phone' deve ter ao menos 6 caracteres") .max(30, "O campo 'phone' deve ter no maximo 30 caracteres"), region_code: opcional( z.string({ invalid_type_error: "O campo 'region_code' deve ser texto" }) .max(5, "O campo 'region_code' deve ter no maximo 5 caracteres"), ), }
+  ```
+- **SearchCallsBodySchema** (`supabase/functions/search-calls/schema.ts`, z.object):
+  ```ts
+  { query: z .string({ required_error: "O campo 'query' e obrigatorio", invalid_type_error: "O campo 'query' deve ser texto", }) .min(1, "O campo 'query' e obrigatorio") .max(200, "O campo 'query' deve ter no maximo 200 caracteres"), agentName: textoOpcional("agentName", 100), limit: numeroOpcional("limit", 1, 100), offset: numeroOpcional("offset", 0, 10000), dateFrom: textoOpcional("dateFrom", 40), dateTo: textoOpcional("dateTo", 40), minDurationSeconds: numeroOpcional("minDurationSeconds", 0, 36000), momentType: textoOpcional("momentType", 50), }
+  ```
+- **SendNotificationBodySchema** (`supabase/functions/send-notification/schema.ts`, z.object):
+  ```ts
+  { // `uuid()` do legado (`validate-schema.ts:18-20`) e hex puro em cada bloco. O // `.uuid()` do Zod exige versao 1-5 e variante 8/9/a/b, ou seja, recusaria id // que hoje passa; por isso o regex e o mesmo do legado. user_id: z.string({ required_error: "O campo 'user_id' e obrigatorio", invalid_type_error: "O campo 'user_id' deve ser texto", }).regex( /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, "O campo 'user_id' deve ser um uuid", ), title: z.string({ required_error: "O campo 'title' e obrigatorio", invalid_type_error: "O campo 'title' deve ser texto", }) .min(1, "O campo 'title' e obrigatorio") .max(500, "O campo 'title' deve ter no maximo 500 caracteres"), message: z.string({ required_error: "O campo 'message' e obrigatorio", invalid_type_error: "O campo 'message' …
+  ```
 - **TeamsFetchRecordingsBodySchema** (`supabase/functions/teams-fetch-recordings/schema.ts`, z.object):
   ```ts
   {}
+  ```
+- **VoipAnomalyRemediationBodySchema** (`supabase/functions/voip-anomaly-remediation/schema.ts`, z.object):
+  ```ts
+  { anomalyId: z.string({ required_error: "O campo 'anomalyId' e obrigatorio", invalid_type_error: "O campo 'anomalyId' deve ser texto", }) .min(4, "O campo 'anomalyId' deve ter ao menos 4 caracteres") .max(128, "O campo 'anomalyId' deve ter no maximo 128 caracteres"), metric: z.enum(["mos", "jitter", "volume"], { required_error: "O campo 'metric' e obrigatorio", invalid_type_error: "O campo 'metric' deve ser 'mos', 'jitter' ou 'volume'", }), kind: z.enum(["spike", "drift", "outage"], { required_error: "O campo 'kind' e obrigatorio", invalid_type_error: "O campo 'kind' deve ser 'spike', 'drift' ou 'outage'", }), dryRun: z.boolean({ invalid_type_error: "O campo 'dryRun' deve ser booleano" }) .nullish() .transform((valor) => valor ?? undefined), notes: z.string({ invalid_type_error: "O campo ' …
+  ```
+- **VoipDiagnosticVoiceQaBodySchema** (`supabase/functions/voip-diagnostic-voice-qa/schema.ts`, z.object):
+  ```ts
+  { question: z.string({ required_error: "O campo 'question' e obrigatorio", invalid_type_error: "O campo 'question' deve ser texto", }) .min(5, "O campo 'question' deve ter ao menos 5 caracteres") .max(500, "O campo 'question' deve ter no maximo 500 caracteres"), period: z.enum(["day", "week", "month"], { invalid_type_error: "O campo 'period' deve ser 'day', 'week' ou 'month'", }) .nullish() .transform((valor) => valor ?? undefined), }
+  ```
+- **VoipExecutiveNarrativeBodySchema** (`supabase/functions/voip-executive-narrative/schema.ts`, z.object):
+  ```ts
+  { period: z.enum(["week", "month"], { required_error: "O campo 'period' e obrigatorio", invalid_type_error: "O campo 'period' deve ser 'week' ou 'month'", }), format: z.enum(["markdown", "plain"], { invalid_type_error: "O campo 'format' deve ser 'markdown' ou 'plain'", }) .nullish() .transform((valor) => valor ?? undefined), }
+  ```
+- **VoipRecommendationSimulateBodySchema** (`supabase/functions/voip-recommendation-simulate/schema.ts`, z.object):
+  ```ts
+  { recommendationId: z.string({ required_error: "O campo 'recommendationId' e obrigatorio", invalid_type_error: "O campo 'recommendationId' deve ser texto", }) .min(1, "O campo 'recommendationId' e obrigatorio") .max(200, "O campo 'recommendationId' deve ter no maximo 200 caracteres"), mos: numeroOpcional("mos", -2, 2), jitter: numeroOpcional("jitter", -200, 200), packetLoss: numeroOpcional("packetLoss", -100, 100), }
+  ```
+- **WebauthnChallengeBodySchema** (`supabase/functions/webauthn-challenge/schema.ts`, z.object):
+  ```ts
+  { // `optional()` do legado aceitava `null` e o convertia em `undefined` // (`validate-schema.ts:48-53`); `.optional()` puro do Zod recusaria `null`. email: z.string({ invalid_type_error: "O campo 'email' deve ser texto" }) .max(254, "O campo 'email' deve ter no maximo 254 caracteres") .nullish() .transform((valor) => valor ?? undefined), }
   ```
 - **phoneSchema** (`supabase/functions/whatsapp-inbound/schema.ts`, z.string, encadeia superRefine):
   ```ts
@@ -1694,6 +1791,10 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 - **WhatsAppInboundV1Schema** (`supabase/functions/whatsapp-inbound/schema.ts`, z.object):
   ```ts
   { from: phoneSchema, name: z.string().optional(), message: z.string().min(1, "O campo 'message' é obrigatório"), message_id: z.string().optional(), timestamp: z.string().optional(), attachments: z.array(z.object({ url: z.string().url(), type: z.string(), filename: z.string().optional() })).optional() }
+  ```
+- **WhatsappRewriteBodySchema** (`supabase/functions/whatsapp-rewrite/schema.ts`, z.object):
+  ```ts
+  { message: z .string({ required_error: "O campo 'message' e obrigatorio", invalid_type_error: "O campo 'message' deve ser texto", }) .min(1, "O campo 'message' e obrigatorio") .max(4000, "O campo 'message' deve ter no maximo 4000 caracteres"), tone: z .string({ invalid_type_error: "O campo 'tone' deve ser texto" }) .max(20, "O campo 'tone' deve ter no maximo 20 caracteres") .nullable() .optional(), context: z .string({ invalid_type_error: "O campo 'context' deve ser texto" }) .max(500, "O campo 'context' deve ter no maximo 500 caracteres") .nullable() .optional(), }
   ```
 
 ### F.2 react-hook-form (register/rules)
@@ -2365,7 +2466,9 @@ _nenhum item encontrado_
 | `DEFAULT_THRESHOLD` | `0.7` | `supabase/functions/chatbot-respond/index.ts` |
 | `SESSIONS_PER_CONTACT` | `500` | `supabase/functions/compute-best-time/index.ts` |
 | `PAGE_SIZE` | `1000` | `supabase/functions/data-lake-flush/index.ts` |
-| `MAX_TEXT` | `20` | `supabase/functions/embed-kb-article/index.ts` |
+| `MAX_TEXT` | `20` | `supabase/functions/embed-kb-article/schema.ts` |
+| `DIM_MIN` | `8` | `supabase/functions/enroll-voice/schema.ts` |
+| `DIM_MAX` | `1024` | `supabase/functions/enroll-voice/schema.ts` |
 | `AHT` | `240` | `supabase/functions/forecast-call-volume/index.ts` |
 | `TARGET_SL` | `0.8` | `supabase/functions/forecast-call-volume/index.ts` |
 | `SCORE_THRESHOLD` | `3.0` | `supabase/functions/generate-coaching-track/track-engine.ts` |
@@ -2658,9 +2761,9 @@ _nenhum item encontrado_
 | 20 | `src/pages/admin/DatabaseHealth.tsx` |
 | 200 | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | 500 | `src/pages/admin/VoiceQuality.tsx` |
-| 50 | `supabase/functions/analyze-contact-profile/index.ts` |
-| 30 | `supabase/functions/analyze-live-utterance/index.ts` |
-| 50 | `supabase/functions/analyze-live-utterance/index.ts` |
+| 50 | `supabase/functions/analyze-contact-profile/handler.ts` |
+| 30 | `supabase/functions/analyze-live-utterance/handler.ts` |
+| 50 | `supabase/functions/analyze-live-utterance/handler.ts` |
 | 1 | `supabase/functions/auto-scorecard/index.ts` |
 | 10 | `supabase/functions/chat-widget-session/index.ts` |
 | 100 | `supabase/functions/chat-widget-session/index.ts` |
@@ -3071,7 +3174,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4599 testes em 546 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4945 testes em 574 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3120,6 +3223,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 18 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
 | `src/hooks/__tests__/useWavoipCall.coverage.test.tsx` | 18 | useWavoipCall · checks configuration on mount (connected) · checkConfiguration when not connected sets disconnected · checkConfiguration with supabase error sets error state … |
 | `src/lib/__tests__/security-alerts-presets.test.ts` | 18 | security-alerts-presets · loadPresets · retorna [] quando storage vazio · retorna [] quando JSON inválido … |
+| `supabase/functions/send-notification/__tests__/contrato.test.ts` | 18 | send-notification: payload valido passa no schema · send-notification: payload valido nao cai em 422 · send-notification: chave extra (metadata) segue ignorada · send-notification: corpo vazio devolve 422 apontando os tres obrigatorios … |
 | `src/hooks/__tests__/useClientErrors.test.tsx` | 17 | clientErrorTypeLabel · traduz os tipos conhecidos · tipo desconhecido aparece cru · useClientErrors … |
 | `src/lib/__tests__/softphone-utils.test.ts` | 17 | formatCallDuration · formats 0 seconds · formats under a minute · formats exact minutes … |
 | `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 16 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
@@ -3131,13 +3235,18 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook.test.ts` | 16 | security-alerts-webhook · isValidHttpUrl · aceita http/https e rejeita esquemas inválidos · persistência (URL / retries) … |
 | `src/lib/__tests__/tracing.coverage.test.ts` | 16 | tracing (coverage) · exports header name constants · returns undefined trace id/operation when no scope is active · withTrace generates id, sets operation, and clears on success … |
 | `src/lib/__tests__/utils.coverage.test.ts` | 16 | utils (coverage) · merges class names · dedups tailwind conflicts · handles conditional / falsy values … |
+| `supabase/functions/embed-kb-article/__tests__/contrato.test.ts` | 16 | embed-kb-article: payload valido passa no schema nos dois modos · embed-kb-article: text valido nao cai em 422 · embed-kb-article: record valido nao cai em 422 · embed-kb-article: chave extra no record continua aceita … |
 | `supabase/functions/login-attempt/__tests__/contrato.test.ts` | 16 | login-attempt: payload valido e aceito nas tres acoes · login-attempt: email com maiusculas e espacos sai normalizado (trim + lowercase) · login-attempt: chave extra nao quebra chamador antigo · login-attempt: campo obrigatorio ausente aponta o campo … |
+| `supabase/functions/search-calls/__tests__/contrato.test.ts` | 16 | search-calls: payload valido passa no schema · search-calls: payload valido nao cai em 422 · search-calls: chave extra no corpo continua aceita · search-calls: query ausente devolve 422 apontando query … |
 | `src/hooks/__tests__/useAvatar.test.ts` | 15 | useAvatar · does not request a signed url when there is no path · resolves a signed url for an existing avatar · clears the url when signing fails … |
 | `src/hooks/__tests__/useCrmFieldSuggestions.coverage.test.tsx` | 15 | useCrmFieldSuggestions · returns empty defaults when no callSessionId (query disabled, no channel) · fetches suggestions and computes pending, wires realtime channel · query error branch throws … |
 | `src/hooks/__tests__/useSuccessPlans.coverage.test.tsx` | 15 | useSuccessPlans · loads plans and milestones with accountId · loads plans without accountId · handles empty plans (no milestone fetch) … |
 | `src/lib/__tests__/call-queue.test.ts` | 15 | call-queue :: clampInt · sempre devolve inteiro dentro da faixa · usa o fallback para valores não finitos · call-queue :: normalizeQueueDraft … |
 | `src/lib/__tests__/safe-number.test.ts` | 15 | safe-number · safeParseInt · PBT: nunca retorna NaN, mesmo com entrada hostil · PBT: números válidos são truncados · PBT: respeita min/max clamp … |
 | `src/lib/__tests__/voipRecommendationCoaching.coverage.test.ts` | 15 | voipRecommendationCoaching · schedules a coaching check with mosBefore captured · does not schedule duplicates for the same recommendation · captures null mosBefore when supabase returns empty data … |
+| `supabase/functions/analyze-live-utterance/__tests__/contrato.test.ts` | 15 | analyze-live-utterance: payload valido passa no schema · analyze-live-utterance: opcionais ausentes ou null seguem aceitos · analyze-live-utterance: opcionais em null nao viram 422 no handler · analyze-live-utterance: timestampSeconds so aceita numero finito … |
+| `supabase/functions/analyze-talk-ratio/__tests__/contrato.test.ts` | 15 | analyze-talk-ratio: payload valido passa no schema · analyze-talk-ratio: totalDuration ausente ou null segue aceito · analyze-talk-ratio: segments vazio e role extra seguem aceitos · analyze-talk-ratio: payload valido nao cai em 422 nem 400 … |
+| `supabase/functions/voip-recommendation-simulate/__tests__/contrato.test.ts` | 15 | voip-recommendation-simulate: payload valido passa no schema · voip-recommendation-simulate: deltas ausentes ou null contam como ausentes · voip-recommendation-simulate: string numerica segue aceita (criterio do number() legado) · voip-recommendation-simulate: chave extra segue ignorada (schema nao-estrito) … |
 | `src/hooks/__tests__/useCallSession.coverage.test.tsx` | 14 | useCallSession · starts a session successfully · returns null on start error · addTranscript/addAnalysis no-op without session … |
 | `src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx` | 14 | limite de chamadas simultaneas do agente (etapa 118) · respeita max_concurrent_calls = 1 do agente em vez do 3 do navegador · cai no teto de 3 quando o agente nao informa o limite · nao aceita limite acima do teto absoluto … |
 | `src/hooks/__tests__/useReauth.coverage.test.tsx` | 14 | useReauth · needsReauth true sem verificação prévia · requestReauth marca isRequired · verifyWithPassword sucesso atualiza lastVerified e dispensa reauth … |
@@ -3148,7 +3257,12 @@ _nenhum item encontrado_
 | `src/lib/__tests__/voice-preferences.test.ts` | 14 | voice-preferences (PBT) · clampTtsRate sempre devolve valor finito no intervalo permitido · nextTtsRate percorre apenas passos válidos · ciclo de velocidades é fechado e volta ao início … |
 | `src/lib/__tests__/webhook-health-utils.test.ts` | 14 | ratioColor · retorna muted quando attempts=0 · classifica faixas por ratio · aggregateEndpoints … |
 | `src/lib/notifications/__tests__/index.coverage.test.ts` | 14 | notifications · sendNotification · returns success when edge function succeeds · returns error when edge function returns error … |
+| `supabase/functions/analyze-sentiment/__tests__/contrato.test.ts` | 14 | analyze-sentiment: payload valido passa no schema · analyze-sentiment: callSessionId ausente ou null segue aceito · analyze-sentiment: callSessionId null nao vira 422 no handler · analyze-sentiment: chave extra continua ignorada … |
+| `supabase/functions/detect-key-moments/__tests__/contrato.test.ts` | 14 | detect-key-moments: payload valido passa no schema · detect-key-moments: persist ausente ou null segue aceito · detect-key-moments: persist booleano continua recusado · detect-key-moments: chave extra continua ignorada … |
 | `supabase/functions/enforce-sla/__tests__/index.test.ts` | 14 | enforce-sla: prioriza política de canal específico sobre  · enforce-sla: prioriza prioridade específica sobre  · enforce-sla: canal exato vence combinação genérica · enforce-sla: cai no fallback  … |
+| `supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts` | 14 | notify-blocked-ip: payload valido passa no schema · notify-blocked-ip: payload valido nao cai em 422 · notify-blocked-ip: opcional ausente ou null segue aceito · notify-blocked-ip: ip e timestamp ausentes devolvem 422 apontando os dois … |
+| `supabase/functions/notify-new-device/__tests__/contrato.test.ts` | 14 | notify-new-device: payload valido passa no schema · notify-new-device: payload valido nao cai em 422 · notify-new-device: opcional ausente ou null segue aceito · notify-new-device: ip e timestamp ausentes devolvem 422 apontando os dois … |
+| `supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts` | 14 | voip-diagnostic-voice-qa: payload valido passa no schema · voip-diagnostic-voice-qa: period ausente ou null segue opcional · voip-diagnostic-voice-qa: chave extra segue ignorada (schema nao-estrito) · voip-diagnostic-voice-qa (handler): payload valido responde 200, nao 422 … |
 | `supabase/functions/webhook-handler/__tests__/handler.test.ts` | 14 | handler: sem ?v= e corpo V1 valido nao cai em 422 (grava na inbox) · handler: ?v=v2 com corpo so de id+type devolve 422 apontando source/timestamp/data · handler: ?v=v2 com corpo V2 completo e aceito e grava o source como provider · handler: corpo V1 invalido (sem type) devolve 422 e nao grava na inbox … |
 | `src/hooks/__tests__/useCadences.crud.test.tsx` | 13 | useCadences: edicao e exclusao · updateCadence envia o patch junto com a version atual e recarrega · updateCadence alterna is_active mantendo a version do registro · updateCadence trata conflito de version recarregando a lista … |
 | `src/hooks/__tests__/useContacts.coverage.test.tsx` | 13 | useContacts (coverage) · fetches contacts on mount · fetchContacts with search filter · getContactByPhone success and not found … |
@@ -3157,7 +3271,10 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
 | `src/lib/__tests__/executive-dashboard-utils.test.ts` | 13 | getPeriodLabel · returns correct label for today · returns correct label for week · returns correct label for month … |
 | `supabase/functions/_shared/promo-tarefas/versionamento.test.ts` | 13 | lerData: só AAAA-MM-DD de calendário vira data; o resto some (env mal escrita não vira cabeçalho) · lerModoEnvelope: v1 (padrão), v2 e transicao; qualquer outra coisa é v1 · cabeçalhos: Deprecation @epoch (RFC 9745), Sunset em data HTTP (RFC 8594), datas mais cedo vencem · registro: a marca vale só para a versão marcada; a v2 e os outros tipos seguem em dia … |
+| `supabase/functions/enroll-voice/__tests__/contrato.test.ts` | 13 | enroll-voice: payload valido passa no schema nas duas formas · enroll-voice: payload valido nao cai em 422 · enroll-voice: uma amostra simples tambem passa no handler · enroll-voice: embedding ausente devolve 422 apontando embedding … |
 | `supabase/functions/transcribe-recording/__tests__/transcricao.test.ts` | 13 | com permissao: registra o pedido, usa o arquivo do banco e guarda o texto · gravacao sem ligacao tambem fica guardada · sem permissao: 403, e o audio nao e baixado nem enviado · publicada antes da migration: 500, sem ler, enviar nem guardar nada … |
+| `supabase/functions/voip-anomaly-remediation/__tests__/contrato.test.ts` | 13 | voip-anomaly-remediation: payload valido passa no schema · voip-anomaly-remediation: chave extra segue ignorada (schema nao-estrito) · voip-anomaly-remediation: null nos opcionais conta como ausente (como o legado) · voip-anomaly-remediation (handler): payload valido responde 200 com o plano … |
+| `supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts` | 13 | voip-executive-narrative: payload valido passa no schema · voip-executive-narrative: format ausente ou null segue opcional · voip-executive-narrative: chave extra segue ignorada (schema nao-estrito) · voip-executive-narrative (handler): payload valido responde 200, nao 422 … |
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
@@ -3172,7 +3289,12 @@ _nenhum item encontrado_
 | `src/lib/__tests__/security-alerts-webhook-validation.test.ts` | 12 | validateWebhookConfig · aceita config mínima válida sem erros nem avisos · aceita URL vazia (= remover config) · rejeita URL inválida: %s … |
 | `src/lib/validation/__tests__/zod-schemas.property.test.ts` | 12 | Zod schemas — property-based (1000 runs cada) · uuidSchema aceita UUIDs válidos · uuidSchema rejeita strings arbitrárias não-UUID · emailSchema aceita emails válidos … |
 | `src/pages/__tests__/Cadences.crud.test.tsx` | 12 | Cadences: acoes de edicao e exclusao na tela · mostra os controles de editar, ativar/desativar e excluir na cadencia · desativar a cadencia grava is_active=false pelo id · salvar o dialogo de edicao envia nome e descricao … |
+| `supabase/functions/auto-scorecard/__tests__/contrato.test.ts` | 12 | auto-scorecard: as duas grafias passam no schema · auto-scorecard: call_session_id valido nao cai em 422 · auto-scorecard: callSessionId (camelCase) nao cai em 422 · auto-scorecard: corpo vazio devolve 422 apontando call_session_id … |
+| `supabase/functions/compute-best-time/__tests__/contrato.test.ts` | 12 | compute-best-time: payload valido passa no schema · compute-best-time: payload valido nao cai em 422 · compute-best-time: corpo {} segue valido (nenhum campo e obrigatorio) · compute-best-time: contact_id numero devolve 422 … |
+| `supabase/functions/extract-crm-fields/__tests__/contrato.test.ts` | 12 | extract-crm-fields: payload valido passa no schema · extract-crm-fields: opcional ausente, null e chave extra seguem aceitos · extract-crm-fields: payload valido nao cai em 422 · extract-crm-fields: corpo vazio devolve 422 apontando os obrigatorios … |
+| `supabase/functions/record-consent/__tests__/contrato.test.ts` | 12 | record-consent: payload valido passa no schema · record-consent: opcional ausente, null e chave extra seguem aceitos · record-consent: payload valido nao cai em 422 · record-consent: corpo vazio devolve 422 apontando channel e consent_type … |
 | `supabase/functions/request-password-reset/__tests__/contrato.test.ts` | 12 | request-password-reset: payload valido passa no schema e normaliza · request-password-reset: payload valido nao cai em 422 · request-password-reset: email ausente devolve 422 apontando email · request-password-reset: email numero devolve 422 … |
+| `supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts` | 12 | whatsapp-rewrite: payload valido passa no schema · whatsapp-rewrite: payload valido nao cai em 422 · whatsapp-rewrite: message ausente devolve 422 apontando message · whatsapp-rewrite: message numero devolve 422 … |
 | `src/components/ui/__tests__/search-input.test.tsx` | 11 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 11 | useAccounts coverage · handles load error · create success · create error returns null … |
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 11 | useAlerts · loads alerts and computes counts · applies filters · checks for new alerts (success and none) … |
@@ -3195,6 +3317,9 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts` | 11 | dialeto do kit: carimbo + corpo · dialeto do corpo só passa no modo transicao · aceita hex cru, sem o prefixo sha256= · recusa corpo alterado nos dois dialetos … |
 | `supabase/functions/health-check/__tests__/slo-alerta_test.ts` | 11 | bucketDe: mesma janela devolve a mesma chave · decidirAlerta: operational sem budget esgotado nao alerta · decidirAlerta: outage e critico e nomeia o componente · decidirAlerta: degraded e aviso, nao critico … |
 | `supabase/functions/health-check/__tests__/slo-budget_test.ts` | 11 | budget - sem falhas mantem o budget intacto · budget - falha igual a tolerancia zera o budget · budget - falha acima da tolerancia escala o burn rate · budget - metade da tolerancia entra em warning … |
+| `supabase/functions/realtime-analysis/__tests__/contrato.test.ts` | 11 | realtime-analysis: payload valido passa no schema · realtime-analysis: opcional ausente, null e chave extra seguem aceitos · realtime-analysis: speakerRole fora de  · realtime-analysis: payload valido nao cai em 422 … |
+| `supabase/functions/score-call-attempt/__tests__/contrato.test.ts` | 11 | score-call-attempt: payload valido passa no schema · score-call-attempt: opcional ausente, null e chave extra seguem aceitos · score-call-attempt: payload valido nao cai em 422 · score-call-attempt: phone ausente devolve 422 apontando phone … |
+| `supabase/functions/webauthn-challenge/__tests__/contrato.test.ts` | 11 | webauthn-challenge: payload valido passa no schema · webauthn-challenge: payload valido nao cai em 422 · webauthn-challenge: email ausente devolve 422 apontando email · webauthn-challenge: email ausente ou null passa no schema … |
 | `src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx` | 10 | SeletorColaborador — badge de cargo e departamento · mostra cargo e departamento do colaborador vinculado · nao mostra badge nenhum quando o ramal nao tem vinculo · omite o departamento quando o DP nao preencheu … |
 | `src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx` | 10 | WebhookSecretsCard · mostra estado vazio com chamada para cadastrar quando nao ha segredo · nunca renderiza o segredo completo antes de revelar · revela e copia o valor completo quando o admin pede … |
 | `src/components/dialer/phone/__tests__/phone-dialer.test.ts` | 10 | phone-utils · sanitiza entrada removendo caracteres inválidos · formata número BR no display · valida se o número é discável … |
@@ -3224,6 +3349,8 @@ _nenhum item encontrado_
 | `src/lib/recordings/__tests__/ouvirGravacao.test.ts` | 10 | ouvirGravacao · devolve o link curto e o id da escuta · traduz %i %s com mensagem clara · cai no texto por código quando a função só devolve o status … |
 | `src/pages/__tests__/Recordings.escutaPorPapel.test.tsx` | 10 | Recordings — escutar por papel, sem baixar · toca pelo botão Ouvir, identificado pela data e hora da ligação · mostra os campos das ligações antigas: telefone, cliente, atendente, duração e origem · não oferece baixar nem excluir em lugar nenhum … |
 | `src/pages/__tests__/Status.test.tsx` | 10 | Status — sem medição (E092) · mostra  · mostra  · Status — erro no carregamento (E093) … |
+| `supabase/functions/analyze-contact-profile/__tests__/contrato.test.ts` | 10 | analyze-contact-profile: payload valido passa no schema · analyze-contact-profile: uuid fora do padrao 1-5 segue aceito · analyze-contact-profile: chave extra continua ignorada · analyze-contact-profile: payload valido nao cai em 422 nem 400 … |
+| `supabase/functions/redact-sensitive-audio/__tests__/contrato.test.ts` | 10 | redact-sensitive-audio: payload valido passa no schema · redact-sensitive-audio: chave extra e id nao-UUID seguem aceitos · redact-sensitive-audio: payload valido nao cai em 422 · redact-sensitive-audio: callSessionId ausente devolve 422 apontando o campo … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/contexts/__tests__/SipContext.test.tsx` | 9 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |
@@ -3288,9 +3415,11 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/__tests__/cors.test.ts` | 8 | cors: origem de producao (Vercel) e ecoada · cors: origem desconhecida nao recebe Access-Control-Allow-Origin · cors: subdominio arbitrario de lovable.app nao e aceito por padrao · cors: preview da Lovable em uso continua liberado pela lista … |
 | `supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts` | 8 | lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off · off: nada muda — corpo fora do contrato ainda entra (como antes da etapa) · avisar: entra, mas o defeito fica no log em vez de sumir · exigir: 422 com o motivo, e a caixa de entrada nao e tocada … |
 | `supabase/functions/approve-password-reset/__tests__/index.test.ts` | 8 | approve-password-reset: pedido inexistente · approve-password-reset: pedido pendente dentro do prazo e aprovavel · approve-password-reset: pedido ja aprovado nao e reaprovado · approve-password-reset: pedido vencido e recusado e marcado como expirado … |
+| `supabase/functions/chat-widget-session/__tests__/contrato.test.ts` | 8 | chat-widget-session: payload valido passa no schema · chat-widget-session: payload valido nao cai em 422 · chat-widget-session: corpo vazio segue sendo sessao nova · chat-widget-session: action desconhecida devolve 422 no formato unico … |
 | `supabase/functions/check-hold-alerts/__tests__/index.test.ts` | 8 | check-hold-alerts: abaixo do limiar de aviso nao gera alerta · check-hold-alerts: limiar de aviso gera warning · check-hold-alerts: limiar critico gera critical · check-hold-alerts: warning existente e promovido a critical … |
 | `supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts` | 8 | cron: aceita o bearer exato do Vault · cron: rejeita quando o secret nao esta configurado · cron: rejeita token errado de mesmo tamanho · cron: rejeita token com tamanho diferente … |
 | `supabase/functions/ouvir-gravacao/__tests__/index.test.ts` | 8 | permitido: registra a escuta e so entao entrega o link de 60 s · sem permissao: 403 e nenhum link no corpo · falha ao registrar: 500 e nenhum link · resposta inesperada do banco nao vira permissao … |
+| `supabase/functions/transcribe-recording/__tests__/contrato.test.ts` | 8 | transcribe-recording: payload valido nao cai em 422 · transcribe-recording: recordingId ausente ou vazio devolve 422 apontando recordingId · transcribe-recording: so recordingId passa da validacao · transcribe-recording: filePath vazio passa no schema e na validacao … |
 | `supabase/functions/voip-recommendations/__tests__/index.test.ts` | 8 | buildRecommendations - sistema saudável retorna lista vazia · buildRecommendations - capacidade saturada gera crítico de prioridade máxima · buildRecommendations - múltiplos sinais ordenados por prioridade descendente · buildRecommendations - jitter alto gera ação de função (testar conexão) … |
 | `src/components/accounts/__tests__/AccountJourneyControl.test.tsx` | 7 | AccountJourneyControl · mostra o nome da etapa, nao a chave crua · mantem a chave visivel quando a etapa nao esta cadastrada · confirma a troca com motivo e recarrega a lista … |
 | `src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx` | 7 | HealthScoreBadge — 100+ cenários · exibe ícone good (ShieldCheck) quando score >= 80 · exibe ícone warn (AlertTriangle) quando 50-79 · exibe ícone bad (Heart) quando < 50 … |
@@ -3334,6 +3463,8 @@ _nenhum item encontrado_
 | `src/lib/metrics/__tests__/mos.test.ts` | 7 | classifyMos · usa 3.5 como fronteira de ruim · separa mediano, bom e excelente · trata ausência e valores inválidos como unknown … |
 | `src/lib/mfa/__tests__/index.coverage.test.ts` | 7 | mfa (coverage) · returns disabled default when no settings row · maps existing settings row including backup codes · handles settings row with falsy/missing fields … |
 | `src/lib/session/__tests__/index.coverage.test.ts` | 7 | session/index · getActiveSessions maps rows · getActiveSessions handles null data and is_active falsy · terminateSession returns true when no error … |
+| `supabase/functions/chatbot-respond/__tests__/contrato.test.ts` | 7 | chatbot-respond: payload valido passa no schema · chatbot-respond: payload valido nao cai em 422 · chatbot-respond: user_message acima do teto devolve 422 no formato unico · chatbot-respond: visitor_token acima do teto devolve 422 no formato unico … |
+| `supabase/functions/check-alerts/__tests__/contrato.test.ts` | 7 | check-alerts: payload valido nao cai em 422 · check-alerts: callSessionId ausente devolve 422 apontando callSessionId · check-alerts: callSessionId vazio devolve 422 apontando callSessionId · check-alerts: satisfaction fora da faixa devolve 422 apontando satisfaction … |
 | `supabase/functions/score-call-attempt/__tests__/index.test.ts` | 7 | score-call-attempt: 401 sem Authorization · score-call-attempt: validação rejeita phone curto demais · score-call-attempt: DNC força score=0 e recommendation=block · score-call-attempt: fora de horário multiplica score por 0.1 … |
 | `supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts` | 7 | teams-fetch-recordings: objeto vazio passa no schema · teams-fetch-recordings: chave extra segue aceita (schema nao-estrito) · teams-fetch-recordings: body {} da tela passa a validacao e para no 503 de nao-configurado · teams-fetch-recordings: corpo ausente passa a validacao e para no 503 de nao-configurado … |
 | `supabase/functions/translate-utterance/__tests__/index.test.ts` | 7 | translate-utterance: 401 sem Authorization · translate-utterance: 400 com body inválido (sem callSessionId) · translate-utterance: rejeita idioma não suportado · translate-utterance: trata 429 (rate limit) sem expor stack … |
@@ -3347,35 +3478,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useBattleCardDetection.test.ts` | 6 | useBattleCardDetection · does nothing when inactive · matches contains keyword · matches exact keyword as a whole word … |
 | `src/hooks/__tests__/useCadences.coverage.test.tsx` | 6 | useCadences · loads cadences and steps, creates and enrolls · handles create/add/enroll errors · useCadenceEnrollments … |
 | `src/hooks/__tests__/useCallAnalytics.coverage.test.tsx` | 6 | useCallAnalytics · loads data and computes empty stats with no sessions · computes stats across sessions and summaries · filters sessions by date range … |
-| `src/hooks/__tests__/useCallRecording.test.ts` | 6 | useCallRecording · inicia a captura e persiste o audio ao parar · mixa microfone e audio remoto quando o navegador permite · grava apenas o microfone quando nao existe audio remoto … |
-| `src/hooks/__tests__/useCallSearch.test.ts` | 6 | useCallSearch · inicia vazio · não chama backend quando query vazia · preenche resultados em sucesso … |
-| `src/hooks/__tests__/useCoachingAssignments.coverage.test.tsx` | 6 | useCoachingAssignments · carrega assignments · cria assignment com sucesso · completa assignment com sucesso … |
-| `src/hooks/__tests__/useCulturalHints.coverage.test.tsx` | 6 | useCulturalHints (coverage) · returns empty hints when no langCode provided · loads hints for a language code · handles null data gracefully … |
-| `src/hooks/__tests__/useDashboardData.reportPeriod.test.ts` | 6 | reportPeriodBounds · semana comeca na segunda-feira do dia atual · mes comeca no dia 1 do mes corrente · trimestre comeca em um mes multiplo de 3 … |
-| `src/hooks/__tests__/useFinancialImpact.property.test.ts` | 6 | useFinancialImpact helpers (PBT) · summarize: linearidade dos totais e sinal do lucro coerente · summarize: aditividade — summarize(A∪B) == somar totais individuais · pct: identidade, previous=0 e simetria de sinal … |
-| `src/hooks/__tests__/useLiveSentiment.coverage.test.tsx` | 6 | useLiveSentiment · does nothing without callSessionId · loads snapshots and subscribes to realtime channel · handles null data from initial load … |
-| `src/hooks/__tests__/useMeetingSummary.test.ts` | 6 | useMeetingSummary - parse · normaliza arrays nulos para [] · useMeetingSummary - generate · sucesso → toast.success … |
-| `src/hooks/__tests__/useMultiChannelCall.compliance.test.tsx` | 6 | useMultiChannelCall — barreira de compliance (etapa 034) · bloqueia a discagem quando o pre-dial check reprova · libera a discagem quando ha mais de um motivo aprovado · chamada recebida ignora a barreira (skipComplianceCheck) … |
-| `src/hooks/__tests__/useNetworkMonitor.coverage.test.tsx` | 6 | useNetworkMonitor (coverage) · pings /favicon.ico and classifies as online on success · reports offline when navigator is offline · handles ping error -> unstable then offline after repeated failures … |
-| `src/hooks/__tests__/useOptimisticLockConflicts.coverage.test.tsx` | 6 | useOptimisticLockConflicts · aggregates stats for default 24h period · applies table filter via eq and to the RPC · does not filter when tableFilter is  … |
-| `src/hooks/__tests__/useQueueSkillRequirements.test.tsx` | 6 | useQueueSkillRequirements · agrupa requisitos por nome da fila · grava com onConflict queue_name,skill_id e normaliza os limites · remove requisito por id … |
-| `src/hooks/__tests__/useRateLimitData.writeResult.test.tsx` | 6 | useRateLimitData — resultado real das escritas · pede a contagem ao banco nas duas escritas · unblockIP nao anuncia sucesso quando 0 linhas foram alteradas · unblockIP anuncia sucesso quando a linha foi alterada … |
-| `src/hooks/__tests__/useTrunkFailoverMonitor.coverage.test.tsx` | 6 | useTrunkFailoverMonitor · subscribes to channel and cleans up on unmount · fires a warning toast when failover_count increases · does not fire when failover_count did not increase … |
-| `src/hooks/__tests__/useTrunkHealth.coverage.test.tsx` | 6 | useTrunkHealth (coverage) · loads health history for a trunk · is disabled without trunkId · history fetch error throws … |
-| `src/hooks/__tests__/useTrunkUsageReporter.coverage.test.tsx` | 6 | useTrunkUsageReporter · records usage when trunk context present · no-op when no trunk_id · no-op when start given null … |
-| `src/hooks/__tests__/useVoiceCommand.coverage.test.tsx` | 6 | useVoiceCommand (coverage) · processes audio successfully via start/stop · handles transcribe error · handles command error but keeps transcription … |
-| `src/hooks/__tests__/useVoipRecommendationActions.test.tsx` | 6 | useRecordVoipRecommendationAction · grava a acao com o usuario autenticado e devolve true · sem usuario autenticado nao grava e devolve false · erro de gravacao devolve false em vez de afirmar sucesso … |
-| `src/hooks/telemetry/__tests__/useTelemetry.coverage.test.tsx` | 6 | useTelemetry · registra observadores de web-vitals quando há usuário · não registra quando não há usuário · envia métrica ao supabase (sucesso) … |
-| `src/lib/__tests__/agentStatus.test.ts` | 6 | agentStatus — vocabulario unico (etapa 117) · aceita exatamente os quatro status canonicos · normaliza os valores do vocabulario antigo · desconhecido vira offline, nunca available … |
-| `src/lib/__tests__/dialer-filter-storage.test.ts` | 6 | dialer-filter-storage · sanitiza qualquer entrada para um filtro válido · round-trip: o que é salvo é o que é lido · escopos distintos nunca compartilham valor … |
-| `src/lib/__tests__/dialer-tag-filter.test.ts` | 6 | filtro rápido por etiqueta (PBT) · resultado é sempre subconjunto ordenado da lista original · filtro  · filtrar por uma etiqueta existente retorna apenas itens equivalentes … |
-| `src/lib/__tests__/labels.test.ts` | 6 | labels (etapa 279) · traduz os quatro papeis do sistema · papel desconhecido ou ausente nao deixa a tela muda · lista de papeis vira frase natural … |
-| `src/lib/__tests__/security-alerts-webhook-history.property.test.ts` | 6 | security-alerts-webhook-history (PBT) · respeita cap MAX_ENTRIES e mantém ordem do mais recente para o mais antigo · descarta entradas corrompidas no storage sem lançar · truncateResponseSnippet nunca retorna string maior que o input + marcador … |
-| `src/lib/__tests__/uuid.test.ts` | 6 | cleanUuid · aceita UUID e normaliza para minusculo · rejeita ids sinteticos do softphone · rejeita vazio, nulo e tipos errados … |
-| `src/lib/audio/__tests__/deviceTest.test.ts` | 6 | deviceTest · explica a recusa de permissão e não vaza stream · mede o nível e libera o microfone ao parar · avisa quando não há microfone disponível … |
-| `src/lib/audit/__tests__/index.coverage.test.ts` | 6 | audit/index (coverage) · logAuditEvent returns id on success · logAuditEvent defaults details to empty object and resourceId undefined · logAuditEvent returns null on supabase error … |
-| `src/lib/chat-widget/__tests__/client.test.ts` | 6 | chat widget client · monta o endpoint sem barra duplicada · cria sessão anônima e devolve o visitor_token · traduz 429 em erro com código RATE_LIMITED … |
-| … +246 linhas — lista completa em `context.json` | | |
+| … +274 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3510,7 +3613,9 @@ _nenhum item encontrado_
 | `notify_on_critical` | `supabase/functions/check-goals/index.ts` |
 | `notify_on_warning` | `supabase/functions/check-goals/index.ts` |
 | `notify` | `supabase/functions/notify-blocked-ip/index.ts` |
+| `notify` | `supabase/functions/notify-blocked-ip/schema.ts` |
 | `notify` | `supabase/functions/notify-new-device/index.ts` |
+| `notify` | `supabase/functions/notify-new-device/schema.ts` |
 | `notify_on_block` | `supabase/functions/validate-geo/index.ts` |
 | `notify_ops_volume_drop` | `supabase/functions/voip-anomaly-remediation/index.ts` |
 | `notify_supervisor_quality_drift` | `supabase/functions/voip-anomaly-remediation/index.ts` |
@@ -3802,8 +3907,21 @@ _nenhum item encontrado_
 | * Escritas de negócio (tabelas), sem contar as RPCs de controle como o rate limit. */ | `supabase/functions/_shared/testing/backend-falso.ts` |
 | Limit is 10000 | `supabase/functions/analyze-call/analyze-call_test.ts` |
 | Input validation with auditing for 422 errors | `supabase/functions/analyze-call/index.ts` |
+| mudanca de transporte, so mudou a validacao do corpo (schema Zod + formato | `supabase/functions/analyze-contact-profile/handler.ts` |
+| // A regra saiu do validador declarativo que estava embutido no handler | `supabase/functions/analyze-contact-profile/schema.ts` |
+| mudanca de transporte, so mudou a validacao do corpo (schema Zod + formato | `supabase/functions/analyze-live-utterance/handler.ts` |
+| // Cada regra saiu do validador declarativo que estava embutido no handler | `supabase/functions/analyze-live-utterance/schema.ts` |
+| mudanca de transporte, so mudou a validacao do corpo (schema Zod + formato | `supabase/functions/analyze-sentiment/handler.ts` |
+| // Cada regra saiu do validador declarativo que estava embutido no handler | `supabase/functions/analyze-sentiment/schema.ts` |
+| // Cada regra saiu do validador declarativo que estava embutido no handler | `supabase/functions/analyze-talk-ratio/schema.ts` |
 | * Um vencimento ilegivel nao vira "expirado": o pedido segue para aprovacao. */ | `supabase/functions/approve-password-reset/regra.ts` |
+| "call_session_id required" por um JSON quebrado. | `supabase/functions/auto-scorecard/index.ts` |
+| 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/auto-scorecard/index.ts` |
+| `_shared/contract.ts` no lugar do 400 { error: "call_session_id required" } | `supabase/functions/auto-scorecard/index.ts` |
+| required" }` (sem `code`) quando o valor era vazio. | `supabase/functions/auto-scorecard/schema.ts` |
+| Chamador que manda `"call_session_id": null` nao pode virar 422 de tipo: o | `supabase/functions/auto-scorecard/schema.ts` |
 | `confidence` esta em `required` no tool schema, mas o modelo pode omitir: | `supabase/functions/chatbot-respond/index.ts` |
+| mudou a resposta da falha de validacao de corpo, que agora e o 422 do formato | `supabase/functions/check-alerts/handler.ts` |
 | Edge function ausente: existiam apenas os testes. Sem ela o discador nao tinha | `supabase/functions/check-calling-hours/index.ts` |
 | Edge function ausente: existiam apenas os testes. As regras de negocio | `supabase/functions/check-dnc/index.ts` |
 | Create a dummy call session for the alert (since call_session_id is required) | `supabase/functions/check-goals/index.ts` |
@@ -3813,11 +3931,16 @@ _nenhum item encontrado_
 | Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026). | `supabase/functions/cleanup-recordings/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/compute-account-health/index.ts` |
 | Histórico considerado por contato, igual ao `.limit(500)` que existia por contato. | `supabase/functions/compute-best-time/index.ts` |
+| Contrato de corpo da edge. A regra veio do validador declarativo legado que | `supabase/functions/compute-best-time/schema.ts` |
+| e impedem que string sem limite nenhum siga para a consulta. | `supabase/functions/compute-best-time/schema.ts` |
 | 2. Clean old rate limit logs (older than 7 days) | `supabase/functions/database-cleanup/index.ts` |
 | 3. Clean resolved rate limit alerts (older than 30 days) | `supabase/functions/database-cleanup/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-churn-risk/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-key-moments/index.ts` |
+| // Cada regra saiu do validador declarativo que estava embutido no handler | `supabase/functions/detect-key-moments/schema.ts` |
+| (`index.ts`, logo apos a validacao), entao aceitar booleano aqui mudaria o | `supabase/functions/detect-key-moments/schema.ts` |
 | 2. Se for trigger, atualizar o banco. Se for busca, apenas retornar. | `supabase/functions/embed-kb-article/index.ts` |
+| validacao de corpo com corpo de erro proprio, sem `code` — virou o `.refine` | `supabase/functions/embed-kb-article/schema.ts` |
 | fechada nao desfaz o prazo que ja passou. | `supabase/functions/enforce-sla/index.ts` |
 | Sem configuração ativa, `business_hours_only` cai no prazo por tempo | `supabase/functions/enforce-sla/index.ts` |
 | depois do prazo violou o SLA. Resolucao ATE o prazo nao viola. | `supabase/functions/enforce-sla/index.ts` |
@@ -3827,7 +3950,9 @@ _nenhum item encontrado_
 | `sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua | `supabase/functions/enforce-sla/index.ts` |
 | protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento. | `supabase/functions/enforce-sla/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/enforce-sla/index.ts` |
+| e as falhas de validacao passaram a sair no formato unico de `_shared/contract.ts` | `supabase/functions/enroll-voice/handler.ts` |
 | ').limit(50000); | `supabase/functions/export-data-lake/index.ts` |
+| Contrato de corpo da edge. Cada regra abaixo veio, uma a uma, do validador | `supabase/functions/extract-crm-fields/schema.ts` |
 | Alvos permitidos: apenas Edge Functions deste projeto. Um `target` arbitrário | `supabase/functions/fuzz-test-runner/index.ts` |
 | Somente supervisor/admin podem disparar geracao em massa. | `supabase/functions/generate-coaching-track/index.ts` |
 | Rate-limit: uma trilha aberta por agente (evita duplicar). | `supabase/functions/generate-coaching-track/index.ts` |
@@ -3835,30 +3960,10 @@ _nenhum item encontrado_
 | que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
 | O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts | `supabase/functions/login-attempt/schema.ts` |
 | // O criterio de "@" e proposital: NAO use `.email()` aqui. A regra do Zod recusa | `supabase/functions/login-attempt/schema.ts` |
+| 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-blocked-ip/index.ts` |
 | (esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer | `supabase/functions/notify-blocked-ip/index.ts` |
+| Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-blocked-ip/schema.ts` |
+| 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-new-device/index.ts` |
 | (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
-| A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir. | `supabase/functions/redact-sensitive-audio/index.ts` |
-| ser exercitada por teste. Mantem a regra que ja existia no handler: valor | `supabase/functions/request-password-reset/email.ts` |
-| Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o | `supabase/functions/request-password-reset/index.ts` |
-| Formato unico de falha de validacao (422 VALIDATION_ERROR) no lugar do | `supabase/functions/request-password-reset/index.ts` |
-| busca passa a devolver apenas as chamadas que aquele agente pode ver. | `supabase/functions/search-calls/index.ts` |
-| de sistema e nao deve carregar markup (E011). | `supabase/functions/send-notification/index.ts` |
-| entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/send-survey/index.ts` |
-| entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/sync-crm-queue/index.ts` |
-| Token app-only nao resolve /me; usar /groups (Application permission Group.Read.All) | `supabase/functions/teams-fetch-recordings/index.ts` |
-| so sai do Graph pela permissao de aplicativo OnlineMeetingArtifact.Read.All (consentimento de | `supabase/functions/teams-fetch-recordings/index.ts` |
-| entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/teams-fetch-recordings/index.ts` |
-| Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo | `supabase/functions/transcribe-recording/index.ts` |
-| Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo. | `supabase/functions/transcribe-recording/index.ts` |
-| transcricao (o texto e o dado de negocio; o match e derivado). | `supabase/functions/transcribe-recording/index.ts` |
-| tela nao mudava nada. A regra fica aqui, isolada e testavel, porque um erro | `supabase/functions/validate-geo/decide.ts` |
-| * - `allowlist`: permite apenas os paises da lista configurada. | `supabase/functions/validate-geo/decide.ts` |
-| - `blocklist`: bloqueia apenas os paises da lista configurada. | `supabase/functions/validate-geo/decide.ts` |
-| limite, cada request anonimo consumia uma chamada ao provedor externo. | `supabase/functions/validate-geo/index.ts` |
-| Falha aberta por decisao de negocio: nao bloqueia o usuario se a checagem cair. | `supabase/functions/validate-geo/index.ts` |
-| Header e controlado pelo cliente: sem validação, a whitelist de IP é | `supabase/functions/validate-ip/index.ts` |
-| * Whitelist rígida — apenas ações não destrutivas. */ | `supabase/functions/voip-anomaly-remediation/index.ts` |
-| requisicao: o salto edge->edge recebe no maximo metade, senao as duas edges | `supabase/functions/voip-capacity-recommendations/index.ts` |
-| JWT obrigatório, CORS centralizado, validação via _shared/validate. | `supabase/functions/voip-executive-summary/index.ts` |
-| 3. Insere notificações na tabela (que deve disparar Realtime) | `supabase/functions/voip-failover-notifier/index.ts` |
-| … +29 linhas — lista completa em `context.json` | |
+| Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-new-device/schema.ts` |
+| … +69 linhas — lista completa em `context.json` | |

@@ -5217,33 +5217,46 @@
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/analyze-call/schema.ts"
   ],
-  "supabase/functions/analyze-contact-profile/index.ts": [
+  "supabase/functions/analyze-contact-profile/handler.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/analyze-contact-profile/schema.ts"
   ],
-  "supabase/functions/analyze-live-utterance/index.ts": [
+  "supabase/functions/analyze-contact-profile/index.ts": [
+   "supabase/functions/analyze-contact-profile/handler.ts"
+  ],
+  "supabase/functions/analyze-live-utterance/handler.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/analyze-live-utterance/schema.ts"
   ],
-  "supabase/functions/analyze-sentiment/index.ts": [
+  "supabase/functions/analyze-live-utterance/index.ts": [
+   "supabase/functions/analyze-live-utterance/handler.ts"
+  ],
+  "supabase/functions/analyze-sentiment/handler.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/analyze-sentiment/schema.ts"
+  ],
+  "supabase/functions/analyze-sentiment/index.ts": [
+   "supabase/functions/analyze-sentiment/handler.ts"
   ],
   "supabase/functions/analyze-talk-ratio/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/analyze-talk-ratio/schema.ts"
   ],
   "supabase/functions/approve-password-reset/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5255,10 +5268,12 @@
   "supabase/functions/auto-scorecard/index.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/scorecard.ts"
+   "supabase/functions/_shared/scorecard.ts",
+   "supabase/functions/auto-scorecard/schema.ts"
   ],
   "supabase/functions/chat-widget-session/index.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -5266,7 +5281,6 @@
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/routing-rules.ts",
-   "supabase/functions/_shared/validator.ts",
    "supabase/functions/chat-widget-session/schema.ts"
   ],
   "supabase/functions/chat-widget-session/schema_test.ts": [
@@ -5287,11 +5301,15 @@
   "supabase/functions/chatbot-respond/schema_test.ts": [
    "supabase/functions/chatbot-respond/schema.ts"
   ],
-  "supabase/functions/check-alerts/index.ts": [
+  "supabase/functions/check-alerts/handler.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/numeric-body-schemas.ts",
    "supabase/functions/_shared/validator.ts"
+  ],
+  "supabase/functions/check-alerts/index.ts": [
+   "supabase/functions/check-alerts/handler.ts"
   ],
   "supabase/functions/check-calling-hours/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5348,10 +5366,11 @@
   ],
   "supabase/functions/compute-best-time/index.ts": [
    "supabase/functions/_shared/call-patterns.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/fuso-operacao.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/compute-best-time/schema.ts"
   ],
   "supabase/functions/compute-best-time/local-hour_test.ts": [
    "supabase/functions/_shared/business-hours.ts"
@@ -5383,10 +5402,11 @@
   ],
   "supabase/functions/detect-key-moments/index.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/detect-key-moments/schema.ts"
   ],
   "supabase/functions/dialer-pacing-tick/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5406,7 +5426,8 @@
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/_shared/validator.ts",
+   "supabase/functions/embed-kb-article/schema.ts"
   ],
   "supabase/functions/enforce-sla/index.ts": [
    "supabase/functions/_shared/business-hours.ts",
@@ -5414,12 +5435,16 @@
    "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/errors.ts"
   ],
-  "supabase/functions/enroll-voice/index.ts": [
+  "supabase/functions/enroll-voice/handler.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
-   "supabase/functions/_shared/validator.ts",
-   "supabase/functions/_shared/voice-utils.ts"
+   "supabase/functions/_shared/voice-utils.ts",
+   "supabase/functions/enroll-voice/schema.ts"
+  ],
+  "supabase/functions/enroll-voice/index.ts": [
+   "supabase/functions/enroll-voice/handler.ts"
   ],
   "supabase/functions/eventos-despachante/index.ts": [
    "supabase/functions/_shared/promo-tarefas/eventos.ts"
@@ -5431,13 +5456,17 @@
    "supabase/functions/_shared/validator.ts",
    "supabase/functions/export-data-lake/csv.ts"
   ],
-  "supabase/functions/extract-crm-fields/index.ts": [
+  "supabase/functions/extract-crm-fields/handler.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/extract-crm-fields/schema.ts"
+  ],
+  "supabase/functions/extract-crm-fields/index.ts": [
+   "supabase/functions/extract-crm-fields/handler.ts"
   ],
   "supabase/functions/forecast-call-volume/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5531,7 +5560,8 @@
    "supabase/functions/_shared/html.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/_shared/validator.ts",
+   "supabase/functions/notify-blocked-ip/schema.ts"
   ],
   "supabase/functions/notify-new-device/index.ts": [
    "supabase/functions/_shared/auth.ts",
@@ -5541,7 +5571,8 @@
    "supabase/functions/_shared/html.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/_shared/validator.ts",
+   "supabase/functions/notify-new-device/schema.ts"
   ],
   "supabase/functions/ocr-virtual-fax/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",
@@ -5562,25 +5593,34 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/digest.ts"
   ],
-  "supabase/functions/realtime-analysis/index.ts": [
+  "supabase/functions/realtime-analysis/handler.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/realtime-analysis/schema.ts"
+  ],
+  "supabase/functions/realtime-analysis/index.ts": [
+   "supabase/functions/realtime-analysis/handler.ts"
   ],
   "supabase/functions/record-consent/index.ts": [
    "supabase/functions/_shared/client-ip.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/record-consent/schema.ts"
   ],
-  "supabase/functions/redact-sensitive-audio/index.ts": [
+  "supabase/functions/redact-sensitive-audio/handler.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
-   "supabase/functions/_shared/validator.ts",
-   "supabase/functions/_shared/voice-utils.ts"
+   "supabase/functions/_shared/voice-utils.ts",
+   "supabase/functions/redact-sensitive-audio/schema.ts"
+  ],
+  "supabase/functions/redact-sensitive-audio/index.ts": [
+   "supabase/functions/redact-sensitive-audio/handler.ts"
   ],
   "supabase/functions/request-password-reset/index.ts": [
    "supabase/functions/_shared/client-ip.ts",
@@ -5601,9 +5641,10 @@
    "supabase/functions/rls-audit/tabelas-criticas.ts"
   ],
   "supabase/functions/score-call-attempt/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/score-call-attempt/schema.ts"
   ],
   "supabase/functions/score-call/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",
@@ -5614,14 +5655,16 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/search-calls/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/search-calls/schema.ts"
   ],
   "supabase/functions/send-notification/index.ts": [
    "supabase/functions/_shared/auth.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/send-notification/schema.ts"
   ],
   "supabase/functions/send-survey/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",
@@ -5659,6 +5702,7 @@
   ],
   "supabase/functions/transcribe-recording/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/gravacao.ts",
    "supabase/functions/_shared/resilience.ts",
@@ -5727,9 +5771,10 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/voip-anomaly-remediation/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/voip-anomaly-remediation/schema.ts"
   ],
   "supabase/functions/voip-capacity-forecast/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5744,17 +5789,19 @@
   ],
   "supabase/functions/voip-diagnostic-voice-qa/index.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/voip-diagnostic-voice-qa/schema.ts"
   ],
   "supabase/functions/voip-executive-narrative/index.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/voip-executive-narrative/schema.ts"
   ],
   "supabase/functions/voip-executive-summary/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5800,10 +5847,11 @@
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/voip-recommendation-simulate/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/mos.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/voip-recommendation-simulate/schema.ts"
   ],
   "supabase/functions/voip-recommendations/index.ts": [
    "supabase/functions/_shared/cors.ts",
@@ -5845,10 +5893,11 @@
    "supabase/functions/webauthn-authenticate/verify.ts"
   ],
   "supabase/functions/webauthn-challenge/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/webauthn-challenge/schema.ts"
   ],
   "supabase/functions/webhook-handler/handler.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -5882,13 +5931,17 @@
   "supabase/functions/whatsapp-inbound/schema_test.ts": [
    "supabase/functions/whatsapp-inbound/schema.ts"
   ],
-  "supabase/functions/whatsapp-rewrite/index.ts": [
+  "supabase/functions/whatsapp-rewrite/handler.ts": [
    "supabase/functions/_shared/ai-gateway.ts",
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
-   "supabase/functions/_shared/validator.ts"
+   "supabase/functions/whatsapp-rewrite/schema.ts"
+  ],
+  "supabase/functions/whatsapp-rewrite/index.ts": [
+   "supabase/functions/whatsapp-rewrite/handler.ts"
   ]
  }
 }

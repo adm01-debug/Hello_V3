@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1544)",
+   "TypeScript (1605)",
    "SQL (481)",
-   "Markdown (151)",
+   "Markdown (152)",
    "JavaScript (44)",
    "JSON (15)",
    "YAML (10)",
@@ -476,7 +476,7 @@
   },
   {
    "pasta": "docs/audits",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/auditoria-design",
@@ -687,6 +687,10 @@
   ],
   "hosts_externos": [
    {
+    "host": "test.invalid",
+    "arquivos": 33
+   },
+   {
     "host": "hello-v3.vercel.app",
     "arquivos": 21
    },
@@ -701,10 +705,6 @@
    {
     "host": "lovable.dev",
     "arquivos": 9
-   },
-   {
-    "host": "test.invalid",
-    "arquivos": 5
    },
    {
     "host": "exemplo.test",
