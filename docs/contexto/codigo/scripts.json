@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 49,
+ "total": 50,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -192,6 +192,17 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": true
+  },
+  {
+   "arquivo": "scripts/ci/edges-a-publicar.mjs",
+   "descricao": "* Diz quais edge functions precisam ser publicadas, a partir dos arquivos que mudaram.",
+   "linhas": 73,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "deploy-edge.yml"
+   ],
+   "orfao": false
   },
   {
    "arquivo": "scripts/ci/run-rls-tests.sh",

@@ -22,14 +22,14 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (577)",
+   "co-localizado (__tests__) (578)",
    "tests/ (18)",
    "co-localizado (*.test) (17)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (14)",
+   "scripts/ci (15)",
    "scripts/diagnostico (12)",
    "scripts/inventario (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)",
    "fix(ci): guard de contrato aceita schema Zod declarado no modulo da propria edge (#953)",
    "feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)",
    "test(edge): teste de contrato nas 28 edges restantes e allowlist de teste de 29 para 1 (#935)",
-   "fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)",
-   "fix(ci): teste que escreve roda só no banco descartável (#952)"
+   "fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)"
   ]
  },
  "pr_template": null,

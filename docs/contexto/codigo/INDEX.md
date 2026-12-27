@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f2bf197305c202d8d2a9e89411d94fcc5e4f97cf` (2026-12-27T15:23:03Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef704fba0f520feb3cd32322abab11406bcfc8ac` (2026-12-27T16:13:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1649), SQL (481), Markdown (152), JavaScript (44), JSON (15), YAML (10), Python (6), Shell (5)
+- linguagens: TypeScript (1649), SQL (481), Markdown (152), JavaScript (46), JSON (15), YAML (10), Python (6), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2377 |
-| arquivos_codigo | 1698 |
-| linhas_codigo | 231301 |
+| arquivos_total | 2379 |
+| arquivos_codigo | 1700 |
+| linhas_codigo | 231429 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 183 |
 | migrations | 384 |
 | cron_jobs | 35 |
-| testes | 705 |
+| testes | 706 |
 | workflows | 9 |
-| scripts | 49 |
+| scripts | 50 |
 | docs_md | 152 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (320), src/pages (132), src/contexts (6)
 - hooks: src/hooks (197), src/components (11), src/contexts (6)
 - servicos_logica: src/lib (89), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (577), tests/ (18), co-localizado (*.test) (17)
+- testes: co-localizado (__tests__) (578), tests/ (18), co-localizado (*.test) (17)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (14), scripts/diagnostico (12), scripts/inventario (7)
+- scripts: scripts/ci (15), scripts/diagnostico (12), scripts/inventario (7)
 - docs: (raiz) (5), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (51%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -402,21 +402,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13953 nós · 35362 arestas · 1162 comunidades · grafo do commit `f2bf1973`
-- comunidades maiores: comBackendFalso (329), vitest (291), buildCorsHeaders (252), lucide-react (248), supabase/client.ts (239), react (222), cn (218), badge.tsx (163), traceHeaders (158), @tanstack/react-query (150), voip-executive-summary/index.ts (124), ref_https (124)
+- 13967 nós · 35390 arestas · 1167 comunidades · grafo do commit `ef704fba`
+- comunidades maiores: comBackendFalso (369), lucide-react (325), vitest (319), supabase/client.ts (315), cn (259), buildCorsHeaders (245), traceHeaders (219), 5. Em uso por rota (216), react (208), button.tsx (186), @tanstack/react-query (171), Onda 6 — Performance (236–258, 23 etapas) (165)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), getCorrelationId() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (138)
+- docs/qa/05-PROGRESSO.md (137)
 - docs/edge-functions/README.md (60)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (21)
 - docs/qa/04-PLANO.md (18)
 - src/integrations/supabase/types.ts (12)
+- .github/workflows/ci.yml (11)
 - package.json (11)
-- .github/workflows/ci.yml (10)
-- bun.lock (10)
+- bun.lock (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - docs/agentes/telefonia-voip.md (8)
 - scripts/ci/apply-migrations.sh (8)
@@ -468,6 +468,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `ef704fb` fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)
 - 2026-12-27 `f2bf197` fix(ci): guard de contrato aceita schema Zod declarado no modulo da propria edge (#953)
 - 2026-12-27 `2fbae98` feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)
 - 2026-12-27 `59b07fe` test(edge): teste de contrato nas 28 edges restantes e allowlist de teste de 29 para 1 (#935)
@@ -482,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `da38a04` docs: roteiro da migração de formato das chaves do Supabase (#928)
 - 2026-12-25 `69a8ab0` fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)
 - 2026-12-23 `b24b4b1` chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)
-- 2026-12-23 `db82265` feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

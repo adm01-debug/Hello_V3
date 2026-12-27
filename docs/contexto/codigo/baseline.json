@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f2bf197305c202d8d2a9e89411d94fcc5e4f97cf",
+  "commit": "ef704fba0f520feb3cd32322abab11406bcfc8ac",
   "branch": "main",
-  "data_commit": "2026-12-27T15:23:03Z",
+  "data_commit": "2026-12-27T16:13:40Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ef704fb",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)"
+   },
    {
     "sha": "f2bf197",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "11dc7b9",
     "data": "2026-12-22",
     "assunto": "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)"
-   },
-   {
-    "sha": "739035d",
-    "data": "2026-12-21",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#912)"
    }
   ],
-  "arquivos_mudados_7d": 399,
+  "arquivos_mudados_7d": 402,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 138
+    "mudancas": 137
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 138
+    "mudancas": 137
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -222,16 +222,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
-   },
-   {
     "arquivo": "bun.lock",
-    "mudancas": 10
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
@@ -262,7 +262,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/deploy-edge.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 6
    },
    {
@@ -288,14 +296,6 @@
    {
     "arquivo": "supabase/functions/extract-crm-fields/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/ocr-virtual-fax/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/tests/storage_objects_policies_rls_test.sql",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2377,
-  "arquivos_codigo": 1698,
-  "linhas_codigo": 231301,
+  "arquivos_total": 2379,
+  "arquivos_codigo": 1700,
+  "linhas_codigo": 231429,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 183,
   "migrations": 384,
   "cron_jobs": 35,
-  "testes": 705,
+  "testes": 706,
   "workflows": 9,
-  "scripts": 49,
+  "scripts": 50,
   "docs_md": 152
  },
  "por_pasta": {
@@ -371,8 +371,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 14,
-   "linhas": 1594
+   "arquivos": 16,
+   "linhas": 1722
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,

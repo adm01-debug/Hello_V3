@@ -6,7 +6,7 @@
    "TypeScript (1649)",
    "SQL (481)",
    "Markdown (152)",
-   "JavaScript (44)",
+   "JavaScript (46)",
    "JSON (15)",
    "YAML (10)",
    "Python (6)",
@@ -296,7 +296,9 @@
    "permissoes": [
     "contents: read"
    ],
-   "scripts_usados": [],
+   "scripts_usados": [
+    "scripts/ci/edges-a-publicar.mjs"
+   ],
    "npm_scripts": [],
    "secrets": [
     "SUPABASE_ACCESS_TOKEN"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f2bf197305c202d8d2a9e89411d94fcc5e4f97cf",
+  "sha": "ef704fba0f520feb3cd32322abab11406bcfc8ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 15:29 UTC",
-  "files_total": 2427,
-  "code_files": 2180,
-  "code_lines": 279779
+  "generated_at": "2026-12-27 16:36 UTC",
+  "files_total": 2429,
+  "code_files": 2182,
+  "code_lines": 279907
  },
  "version": "1.3.2",
- "facts_hash": "ae47c2fb9e5c13fb",
+ "facts_hash": "87c2bc9f6c456842",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -200,7 +200,7 @@
    ".ts": 884,
    ".tsx": 765,
    ".sql": 481,
-   ".mjs": 42,
+   ".mjs": 44,
    ".py": 6,
    ".js": 2
   },
@@ -45639,8 +45639,8 @@
   },
   {
    "module": "scripts",
-   "files": 51,
-   "lines": 12684,
+   "files": 53,
+   "lines": 12812,
    "tables": [
     "a",
     "contacts",
@@ -45662,6 +45662,7 @@
     "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir, conferirContraManifesto",
     "gerar.unit.mjs: AppRoutes, useContacts",
     "carga.py: ler_origem, montar, inteiro, resumo, Hello, Feito",
+    "edges-a-publicar.mjs: RAIZ, importados, arquivosDaFuncao, funcoes, funcoesAPublicar",
     "testes-em-producao.mjs: PASTA, LISTA, lerLista, motivosDeRecusa",
     "verificar-schema.mjs: avaliar, migrationsForaDoManifesto, montarRelatorio",
     "vigia-schema-producao.mjs: lerMigrations, blocosDeTabela, encontrarOrfaos",
@@ -45690,6 +45691,7 @@
     "@tanstack/react-query",
     "drizzle-orm",
     "express",
+    "https:",
     "lib",
     "lodash",
     "node:assert",
@@ -45701,10 +45703,12 @@
     "node:test",
     "node:url",
     "node:zlib",
+    "npm:x",
     "pg",
     "react",
     "react-router-dom",
-    "vue-router"
+    "vue-router",
+    "x"
    ],
    "imports_modules": [
     "src/b",
@@ -45738,9 +45742,11 @@
     "scripts/ci/check-locale-format.mjs",
     "scripts/ci/check-migrations.mjs",
     "scripts/ci/check-verify-jwt.mjs",
+    "scripts/ci/edges-a-publicar.mjs",
     "scripts/ci/testes-em-producao.mjs",
     "scripts/ci/verificar-schema.mjs",
     "scripts/ci/vigia-schema-producao.mjs",
+    "scripts/ci/__tests__/edges-a-publicar.test.mjs",
     "scripts/ci/__tests__/testes-em-producao.test.mjs",
     "scripts/ci/__tests__/verificar-schema.test.mjs",
     "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
@@ -74377,6 +74383,30 @@
    }
   ],
   "tests": [
+   {
+    "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+    "name": "mudar o index, o handler ou um _shared, direto ou por outro, publica a funcao"
+   },
+   {
+    "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+    "name": "funcao fora do ar: _shared nao a publica de carona, a propria pasta sim"
+   },
+   {
+    "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+    "name": "teste, texto e _shared que ninguem carrega nao publicam nada"
+   },
+   {
+    "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+    "name": "importados: estatico, dinamico, reexportado e so efeito; ignora comentario e pacote de fora"
+   },
+   {
+    "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+    "name": "no repositorio: toda funcao se carrega, e as de handler.ts o incluem"
+   },
+   {
+    "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+    "name": "o deploy automatico usa este script"
+   },
    {
     "file": "scripts/ci/__tests__/testes-em-producao.test.mjs",
     "name": "todo teste da lista existe, sem repetir, e nao escreve"
@@ -122015,6 +122045,24 @@
    ],
    "doc": "!/usr/bin/env node Etapa 054: toda edge function precisa ter o verify_jwt declarado. O default implicito (true) foi a causa de anos de 401 silencioso em edges chamadas por pg_cron (bearer opaco) e por webhook de terceiro."
   },
+  "scripts/ci/edges-a-publicar.mjs": {
+   "path": "scripts/ci/edges-a-publicar.mjs",
+   "lines": 73,
+   "exports": [
+    "const RAIZ",
+    "function importados",
+    "function arquivosDaFuncao",
+    "const funcoes",
+    "function funcoesAPublicar"
+   ],
+   "params": [
+    {
+     "name": "RAIZ",
+     "value": "'supabase/functions'"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/ci/testes-em-producao.mjs": {
    "path": "scripts/ci/testes-em-producao.mjs",
    "lines": 96,
@@ -122098,6 +122146,19 @@
     "* Limite conhecido: a prova e textual. Nome citado num comentario ou num select sem DDL conta"
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/__tests__/edges-a-publicar.test.mjs": {
+   "path": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "mudar o index, o handler ou um _shared, direto ou por outro, publica a funcao",
+    "funcao fora do ar: _shared nao a publica de carona, a propria pasta sim",
+    "teste, texto e _shared que ninguem carrega nao publicam nada",
+    "importados: estatico, dinamico, reexportado e so efeito; ignora comentario e pacote de fora",
+    "no repositorio: toda funcao se carrega, e as de handler.ts o incluem",
+    "o deploy automatico usa este script"
+   ]
   },
   "scripts/ci/__tests__/testes-em-producao.test.mjs": {
    "path": "scripts/ci/__tests__/testes-em-producao.test.mjs",
@@ -165578,10 +165639,23 @@
   }
  },
  "git": {
-  "sha": "f2bf197305c202d8d2a9e89411d94fcc5e4f97cf",
+  "sha": "ef704fba0f520feb3cd32322abab11406bcfc8ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "ef704fb",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/deploy-edge.yml",
+     "docs/agentes/edge-functions.md",
+     "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+     "scripts/ci/edges-a-publicar.mjs"
+    ]
+   },
    {
     "sha": "f2bf197",
     "date": "2026-12-27",
@@ -166304,15 +166378,6 @@
      "supabase/promo-tarefas/promo_tarefas_modelo.sql",
      "supabase/tests/barramento_eventos_rls_test.sql"
     ]
-   },
-   {
-    "sha": "c8ff4af",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix: workflow de remover edge confirma com --yes (CLI não pergunta fora de terminal) (#910)",
-    "files": [
-     ".github/workflows/remover-edge-function.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -166353,6 +166418,14 @@
     3
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
+    "docs/agentes/edge-functions.md",
+    2
+   ],
+   [
     "supabase/functions/_shared/contract.ts",
     2
    ],
@@ -166386,14 +166459,6 @@
    ],
    [
     "supabase/functions/analyze-live-utterance/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/analyze-sentiment/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/auto-scorecard/index.ts",
     2
    ]
   ]
