@@ -1,9 +1,8 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { VoiceCommandBodySchema } from "../_shared/ai-body-schemas.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 
 
 Deno.serve(async (req) => {
@@ -47,24 +46,9 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Use Lovable AI to process the voice command
-    const deepseekApiKey = Deno.env.get("DEEPSEEK_API_KEY");
-    if (!deepseekApiKey) {
-      return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: "AI service not configured" }),
-        { status: 500, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } }
-      );
-    }
-
     let response: Response;
-    try { response = await fetchComPrazo(AI_CHAT_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${deepseekApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    try {
+      ({ resposta: response } = await conversarComIa({
         messages: [
           {
             role: "system",
@@ -76,19 +60,11 @@ Deno.serve(async (req) => {
             content: `Process this voice command transcription and return the action: "${audio}"`,
           },
         ],
-      }),
-    }); } catch (err) {
-      console.error("[voice-command] IA sem resposta no prazo:", err);
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
       return new Response(
-        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }),
-        { status: 503, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
-      );
-    }
-
-    if (!response.ok) {
-      console.error("[voice-command] AI gateway error", response.status);
-      return new Response(
-        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }),
+        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }),
         { status: 503, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
       );
     }

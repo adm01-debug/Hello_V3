@@ -1,0 +1,95 @@
+// Chat de IA com reserva: tenta os provedores na ordem configurada e pula o que nao tem chave.
+//
+// AI_CHAT_PROVEDORES (opcional) muda a ordem ou desliga um deles: 'deepseek,openrouter' e o padrao.
+// Enquanto a DEEPSEEK_API_KEY nao existir no projeto, o OpenRouter atende sozinho. Cadastrada a chave, a
+// DeepSeek assume sem publicar nada, e o OpenRouter fica para quando ela falhar.
+
+import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from './ai-gateway.ts';
+import { fetchComPrazo } from './resilience.ts';
+
+type NomeDoProvedor = 'deepseek' | 'openrouter';
+
+interface Provedor {
+  nome: NomeDoProvedor;
+  url: string;
+  chave: string;
+  modelo: string;
+  campos: Record<string, unknown>;
+}
+
+const ORDEM_PADRAO = 'deepseek,openrouter';
+const MODELO_DA_RESERVA = 'google/gemini-2.5-flash';
+
+/** Nenhum provedor atendeu. `message` ja e o texto para a pessoa. */
+export class IaIndisponivelError extends Error {
+  constructor(readonly motivo: 'sem_chave' | 'sem_credito' | 'sem_resposta') {
+    super({
+      sem_chave: 'A inteligência artificial ainda não foi configurada. Avise um administrador.',
+      sem_credito: 'Os créditos de inteligência artificial acabaram. Avise um administrador.',
+      sem_resposta: 'A inteligência artificial não respondeu agora. Tente de novo em alguns minutos.',
+    }[motivo]);
+    this.name = 'IaIndisponivelError';
+  }
+}
+
+export interface OpcoesDoChat {
+  /** Modelo na reserva, para a funcao que ja usava um mais barato. */
+  modeloDaReserva?: string;
+  /** Como enviar. Padrao: um envio com prazo. */
+  enviar?: (url: string, init: RequestInit, provedor: NomeDoProvedor) => Promise<Response>;
+  /** Le a configuracao; existe para o teste. */
+  ler?: (nome: string) => string | undefined;
+}
+
+function provedores(ler: (nome: string) => string | undefined, modeloDaReserva: string): Provedor[] {
+  const conhecidos: Record<NomeDoProvedor, Provedor> = {
+    deepseek: {
+      nome: 'deepseek',
+      url: AI_CHAT_URL,
+      chave: ler('DEEPSEEK_API_KEY')?.trim() ?? '',
+      modelo: AI_CHAT_MODEL,
+      campos: AI_CHAT_DEFAULTS,
+    },
+    openrouter: {
+      nome: 'openrouter',
+      url: 'https://openrouter.ai/api/v1/chat/completions',
+      chave: ler('OPENROUTER_API_KEY')?.trim() ?? '',
+      modelo: modeloDaReserva,
+      campos: { model: modeloDaReserva },
+    },
+  };
+  const ordem = [...new Set((ler('AI_CHAT_PROVEDORES')?.trim() || ORDEM_PADRAO).split(',').map((n) => n.trim().toLowerCase()))];
+  return ordem.flatMap((nome) => {
+    const provedor = Object.hasOwn(conhecidos, nome) ? conhecidos[nome as NomeDoProvedor] : undefined;
+    if (!provedor) console.error(`[ai-chat] provedor desconhecido em AI_CHAT_PROVEDORES: ${nome}`);
+    return provedor?.chave ? [provedor] : [];
+  });
+}
+
+/** Envia a conversa ao primeiro provedor que atender. Lanca `IaIndisponivelError` se nenhum atender. */
+export async function conversarComIa(
+  corpo: Record<string, unknown>,
+  { modeloDaReserva = MODELO_DA_RESERVA, enviar = (url, init) => fetchComPrazo(url, init), ler = (n) => Deno.env.get(n) }: OpcoesDoChat = {},
+): Promise<{ resposta: Response; modelo: string }> {
+  const disponiveis = provedores(ler, modeloDaReserva);
+  if (!disponiveis.length) {
+    console.error('[ai-chat] nenhum provedor com chave cadastrada');
+    throw new IaIndisponivelError('sem_chave');
+  }
+  let semCredito = 0;
+  for (const { nome, url, chave, modelo, campos } of disponiveis) {
+    try {
+      const resposta = await enviar(url, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${chave}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...corpo, ...campos }),
+      }, nome);
+      if (resposta.ok) return { resposta, modelo };
+      if (resposta.status === 402) semCredito += 1;
+      console.error(`[ai-chat] ${nome} recusou [${resposta.status}]: ${(await resposta.text()).slice(0, 300)}`);
+    } catch (erro) {
+      console.error(`[ai-chat] ${nome} sem resposta:`, erro);
+    }
+  }
+  throw new IaIndisponivelError(semCredito === disponiveis.length ? 'sem_credito' : 'sem_resposta');
+}

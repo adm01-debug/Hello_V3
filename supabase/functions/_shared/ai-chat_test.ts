@@ -1,0 +1,67 @@
+/** Escolha do provedor de IA: ordem por configuracao, reserva quando falta chave ou resposta, e mensagem clara. */
+import { assertEquals, assertRejects } from 'jsr:@std/assert@1';
+import { conversarComIa, IaIndisponivelError } from './ai-chat.ts';
+
+const DS = 'https://api.deepseek.com/chat/completions';
+const OR = 'https://openrouter.ai/api/v1/chat/completions';
+
+interface Envio { url: string; chave: string | null; corpo: Record<string, unknown> }
+
+/** `respostas`: por endereco, o status devolvido; 'queda' = sem resposta. */
+function simular(ambiente: Record<string, string>, respostas: Record<string, number | 'queda'> = {}) {
+  const envios: Envio[] = [];
+  return {
+    envios,
+    opcoes: {
+      ler: (nome: string) => ambiente[nome],
+      enviar: (url: string, init: RequestInit) => {
+        envios.push({ url, chave: new Headers(init.headers).get('authorization'), corpo: JSON.parse(String(init.body)) });
+        const r = respostas[url] ?? 200;
+        return r === 'queda' ? Promise.reject(new DOMException('prazo', 'TimeoutError')) : Promise.resolve(new Response('{}', { status: r }));
+      },
+    },
+  };
+}
+const MSG = { messages: [{ role: 'user', content: 'oi' }] };
+const AMBAS = { DEEPSEEK_API_KEY: 'ds', OPENROUTER_API_KEY: 'or' };
+
+Deno.test('sem a chave da DeepSeek, o OpenRouter atende com o modelo de antes', async () => {
+  const { envios, opcoes } = simular({ DEEPSEEK_API_KEY: '  ', OPENROUTER_API_KEY: 'or' });
+  const { resposta, modelo } = await conversarComIa(MSG, opcoes);
+  assertEquals([resposta.status, modelo], [200, 'google/gemini-2.5-flash']);
+  assertEquals(envios, [{ url: OR, chave: 'Bearer or', corpo: { ...MSG, model: 'google/gemini-2.5-flash' } }]);
+});
+
+Deno.test('com a chave, a DeepSeek assume sozinha, no Flash e sem raciocinio', async () => {
+  const { envios, opcoes } = simular(AMBAS);
+  const { modelo } = await conversarComIa(MSG, opcoes);
+  assertEquals(modelo, 'deepseek-flash');
+  assertEquals(envios, [{ url: DS, chave: 'Bearer ds', corpo: { ...MSG, model: 'deepseek-flash', thinking: { type: 'disabled' } } }]);
+});
+
+for (const falha of [401, 402, 429, 500, 'queda'] as const) {
+  Deno.test(`DeepSeek falhou (${falha}): a reserva atende`, async () => {
+    const { envios, opcoes } = simular(AMBAS, { [DS]: falha });
+    const { modelo } = await conversarComIa(MSG, { ...opcoes, modeloDaReserva: 'google/gemini-2.5-flash-lite' });
+    assertEquals([modelo, envios.map((e) => e.url)], ['google/gemini-2.5-flash-lite', [DS, OR]]);
+  });
+}
+
+Deno.test('a ordem vem da configuracao, e quem fica fora dela nao e chamado', async () => {
+  const invertida = simular({ ...AMBAS, AI_CHAT_PROVEDORES: 'OpenRouter, deepseek' }, { [OR]: 500 });
+  await conversarComIa(MSG, invertida.opcoes);
+  assertEquals(invertida.envios.map((e) => e.url), [OR, DS]);
+
+  const so = simular({ ...AMBAS, AI_CHAT_PROVEDORES: 'deepseek' }, { [DS]: 500 });
+  await assertRejects(() => conversarComIa(MSG, so.opcoes), IaIndisponivelError, 'não respondeu agora');
+  assertEquals(so.envios.map((e) => e.url), [DS]);
+});
+
+Deno.test('ninguem atendeu: a mensagem diz o que falta', async () => {
+  const semChave = simular({});
+  await assertRejects(() => conversarComIa(MSG, semChave.opcoes), IaIndisponivelError, 'ainda não foi configurada');
+  assertEquals(semChave.envios.length, 0);
+  await assertRejects(() => conversarComIa(MSG, simular(AMBAS, { [DS]: 'queda', [OR]: 503 }).opcoes), IaIndisponivelError, 'não respondeu agora');
+  await assertRejects(() => conversarComIa(MSG, simular(AMBAS, { [DS]: 402, [OR]: 402 }).opcoes), IaIndisponivelError, 'créditos');
+  await assertRejects(() => conversarComIa(MSG, simular({ ...AMBAS, AI_CHAT_PROVEDORES: 'toString,outro' }).opcoes), IaIndisponivelError, 'ainda não foi configurada');
+});

@@ -1,10 +1,9 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { TranslateUtteranceBodySchema } from '../_shared/ai-body-schemas.ts';
-import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 
 const SUPPORTED = ['pt','en','es','fr','it','de','ja','zh'];
 
@@ -39,32 +38,20 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ code: "BAD_REQUEST", error: `Idioma não suportado: ${body.targetLang}` }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!apiKey) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'DEEPSEEK_API_KEY not configured' }), { status: 500, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
     const sourceLangHint = body.sourceLang ?? 'auto';
     const sys = `Você é um tradutor profissional para call centers. Responda APENAS com a tradução, sem comentários, sem aspas, sem prefixos. Preserve nomes próprios, números e tom.`;
     const usr = `Idioma de origem: ${sourceLangHint}\nIdioma de destino: ${body.targetLang}\nTexto: ${body.text}`;
 
     let aiRes: Response;
-    try { aiRes = await fetchComPrazo(AI_CHAT_URL, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
-        messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
-      }),
-    }); } catch (err) {
-      console.error('[translate-utterance] IA sem resposta no prazo:', err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
-    if (!aiRes.ok) {
-      const t = await aiRes.text();
-      console.error('[translate-utterance] AI gateway error', aiRes.status, t);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+    let modelo: string;
+    try {
+      ({ resposta: aiRes, modelo } = await conversarComIa(
+        { messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }] },
+        { modeloDaReserva: 'google/gemini-2.5-flash-lite' },
+      ));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const json = await aiRes.json();
@@ -82,7 +69,7 @@ Deno.serve(async (req) => {
       translated_text: translated,
       confidence: 0.92,
       detected_lang: body.sourceLang ?? null,
-      model_used: AI_CHAT_MODEL,
+      model_used: modelo,
       latency_ms: latency,
     });
     if (insertErr) console.error('[translate-utterance] falha ao gravar a traducao', insertErr);
