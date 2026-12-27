@@ -246,6 +246,29 @@ begin
 end;
 $fn$;
 
+-- De quem e, qual ligacao, qual arquivo e o texto nao mudam depois de gravados, nem pelo servidor. So
+-- se completa o que estava vazio.
+create or replace function public.gravacao_nao_muda()
+returns trigger
+language plpgsql
+set search_path = ''
+as $fn$
+declare
+  v_antes jsonb := to_jsonb(old);
+  v_agora jsonb := to_jsonb(new);
+  v_campo text;
+begin
+  foreach v_campo in array tg_argv loop
+    if v_antes -> v_campo <> 'null'::jsonb and v_antes -> v_campo is distinct from v_agora -> v_campo then
+      raise exception '%.%: % nao muda depois de gravado', tg_table_schema, tg_table_name, v_campo
+        using errcode = '42501';
+    end if;
+  end loop;
+  return new;
+end;
+$fn$;
+revoke all on function public.gravacao_nao_muda() from public, anon, authenticated;
+
 revoke all on function public.ligacao_define_atendente()  from public, anon, authenticated;
 revoke all on function public.gravacao_define_atendente() from public, anon, authenticated;
 
@@ -284,6 +307,11 @@ drop trigger if exists gravacao_atendente_entrada on public.call_recordings;
 create trigger gravacao_atendente_entrada
   before insert on public.call_recordings
   for each row execute function public.gravacao_define_atendente();
+
+drop trigger if exists gravacao_fixa on public.call_recordings;
+create trigger gravacao_fixa
+  before update on public.call_recordings
+  for each row execute function public.gravacao_nao_muda('atendente_ref', 'call_session_id', 'file_path');
 
 -- O gatilho de auditoria de DELETE que ja existia (audit_call_recordings_delete) continua.
 drop trigger if exists gravacao_nao_apaga on public.call_recordings;
@@ -343,7 +371,8 @@ begin
 end;
 $fn$;
 
--- O ramal e o dono da gravacao (agente:<id>): apagado, a gravacao fica sem dono.
+-- O ramal e o dono da gravacao (agente:<id>): apagado ou com outro id, a gravacao fica sem dono ou
+-- passa para quem ficar com aquele id.
 create or replace function public.guard_ramal_com_gravacao()
 returns trigger
 language plpgsql
@@ -352,9 +381,9 @@ set search_path = ''
 as $fn$
 begin
   if exists (select 1 from public.call_recordings r where r.atendente_ref = 'agente:' || old.id) then
-    raise exception 'Ramal com gravacao nao se apaga; deixe-o offline' using errcode = '42501';
+    raise exception 'Ramal com gravacao nao se apaga nem troca de id; deixe-o offline' using errcode = '42501';
   end if;
-  return old;
+  return case when tg_op = 'DELETE' then old else new end;
 end;
 $fn$;
 
@@ -373,7 +402,7 @@ create trigger guard_vinculo_colaborador
 
 drop trigger if exists guard_ramal_com_gravacao on public.agents;
 create trigger guard_ramal_com_gravacao
-  before delete on public.agents
+  before delete or update of id on public.agents
   for each row execute function public.guard_ramal_com_gravacao();
 
 -- O usuario antigo tambem decide acesso: papel de administrador ativo, como no resto do sistema.
@@ -507,6 +536,11 @@ drop trigger if exists transcricao_nao_apaga on public.call_transcriptions;
 create trigger transcricao_nao_apaga
   before delete on public.call_transcriptions
   for each row execute function public.gravacao_recusa_apagar();
+drop trigger if exists transcricao_de_gravacao_fixa on public.call_transcriptions;
+create trigger transcricao_de_gravacao_fixa
+  before update on public.call_transcriptions
+  for each row when (old.gravacao_id is not null)
+  execute function public.gravacao_nao_muda('text', 'speaker', 'gravacao_id');
 drop trigger if exists transcricao_nao_trunca on public.call_transcriptions;
 create trigger transcricao_nao_trunca
   before truncate on public.call_transcriptions

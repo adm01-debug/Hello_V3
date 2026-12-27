@@ -84,7 +84,8 @@ begin
     -- Desde 20261227010000 a gravacao so entra em recordings/, nao se le de volta pelo cliente
     -- (sai pela edge ouvir-gravacao), as exportacoes sao de admin e o fax e de quem enviou, gestor
     -- ou admin (aqui a linha nasce sem dono). Antes dela, vale o de sempre.
-    v_path := 'recordings/gate145/' || v_bucket || '/' || replace(gen_random_uuid()::text, '-', '') || '.txt';
+    v_path := case when v_bucket = 'call-recordings' then 'recordings/gate145-' else 'gate145/' || v_bucket || '/' end
+              || replace(gen_random_uuid()::text, '-', '') || '.txt';
     v_le_de_volta := case
       when to_regclass('public.gravacao_escutas') is null then 1
       when v_bucket = 'call-recordings' then 0

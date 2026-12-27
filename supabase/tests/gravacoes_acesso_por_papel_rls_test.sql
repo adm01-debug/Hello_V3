@@ -354,6 +354,14 @@ begin
   -- ---- nem o dono do banco apaga ------------------------------------------
   -- Vale para service_role tambem: o gatilho nao olha quem pede.
   perform pg_temp.cobrar('dono apagar gravacao',       pg_temp.tentar(format('delete from public.call_recordings where id = %L', pg_temp.id('r_ana'))), '42501');
+  perform pg_temp.cobrar('dono trocar o atendente da gravacao',
+    pg_temp.tentar(format('update public.call_recordings set atendente_ref = ''agente:x'' where id = %L', pg_temp.id('r_beto'))), '42501');
+  perform pg_temp.cobrar('dono trocar o arquivo da gravacao',
+    pg_temp.tentar(format('update public.call_recordings set file_path = ''recordings/z.webm'' where id = %L', pg_temp.id('r_beto'))), '42501');
+  perform pg_temp.cobrar('completar o que estava vazio continua funcionando',
+    pg_temp.tentar(format('update public.call_recordings set duration_seconds = 5, atendente_ref = ''agente:x'' where id = %L', pg_temp.id('r_orfa'))), 'linhas=1');
+  perform pg_temp.cobrar('dono alterar texto de gravacao',
+    pg_temp.tentar(format('update public.call_transcriptions set text = ''x'' where gravacao_id = %L', pg_temp.id('r_ana'))), '42501');
   perform pg_temp.cobrar('dono apagar escuta',         pg_temp.tentar(format('delete from public.gravacao_escutas where usuario_id = %L', pg_temp.id('ana'))), '42501');
   perform pg_temp.cobrar('dono apagar transcricao',    pg_temp.tentar('delete from public.call_transcriptions where text like ''gravtest%'''), '42501');
   perform pg_temp.cobrar('dono alterar escuta',        pg_temp.tentar(format('update public.gravacao_escutas set usuario_nome = ''x'' where usuario_id = %L', pg_temp.id('ana'))), '42501');
@@ -369,6 +377,10 @@ begin
   update public.user_profiles set agent_id = null where id = pg_temp.id('beto');
   perform pg_temp.cobrar('ramal com gravacao nao se apaga',
     pg_temp.tentar(format('delete from public.agents where id = %L', pg_temp.id('a_beto'))), '42501');
+  perform pg_temp.entrar('gil');
+  perform pg_temp.cobrar('gestora trocar o id de ramal com gravacao',
+    pg_temp.tentar(format('update public.agents set id = gen_random_uuid() where id = %L', pg_temp.id('a_beto'))), '42501');
+  perform set_config('role', 'none', true);
   update public.user_profiles set agent_id = pg_temp.id('a_beto') where id = pg_temp.id('beto');
   perform pg_temp.cobrar('banco recusa caminho fora do formato, ate do servidor',
     pg_temp.tentar('insert into public.call_recordings (file_path) values (''bitrix/1999/01/../02/1.mp3'')'), '23514');
