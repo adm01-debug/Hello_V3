@@ -223,8 +223,8 @@ class Ensaio(unittest.TestCase):
         with t.uma_rodada_por_vez(self.fonte / "transcricoes"), self.assertRaises(SystemExit):
             self.rodar()
 
-    def carregar(self, *args):
-        """carga.py --parte textos contra um Hello de mentira, que so conhece as ligacoes 1 a 3."""
+    def carregar(self, *args, recusa=""):
+        """carga.py --parte textos contra um Hello de mentira, que so conhece as ligacoes 1 a 3 e recusa as de `recusa`."""
         guardado, teste = self.guardado, self
 
         class Hello:
@@ -232,9 +232,10 @@ class Ensaio(unittest.TestCase):
                 if nome == "carga_bitrix_conferir_textos":
                     return carga.resumo_textos(list(guardado.values()))
                 teste.assertEqual(nome, "carga_bitrix_textos")
-                novas = [x for x in p_lote if x["ref"] in "123" and x["ref"] not in guardado]
+                novas = [x for x in p_lote if x["ref"] in "123" and x["ref"] not in recusa and x["ref"] not in guardado]
                 guardado.update({x["ref"]: x for x in novas})
-                return {"recebidas": len(p_lote), "inseridas": len(novas), "sem_ligacao": [x["ref"] for x in p_lote if x["ref"] not in "123"]}
+                return {"recebidas": len(p_lote), "inseridas": len(novas), "sem_ligacao": [x["ref"] for x in p_lote if x["ref"] not in "123"],
+                        "recusadas": [x["ref"] for x in p_lote if x["ref"] in recusa]}
 
         saida = io.StringIO()
         with mock.patch.object(carga, "Hello", Hello), mock.patch.object(sys, "argv", ["carga.py", "--fonte", str(self.fonte), "--parte", "textos", *args]), \
@@ -270,6 +271,15 @@ class Ensaio(unittest.TestCase):
         self.assertEqual((codigo, sorted(self.guardado)), (1, ["1", "3"]))
         self.assertIn("ligacao 4: sem ligacao no Hello", saida)
         self.assertIn("ligacao 2: resposta guardada nao abre", saida)
+
+    def test_texto_que_o_banco_recusa_aparece_e_nao_para_os_outros(self):
+        self.guardado = {}
+        self.origem([mp3(12), mp3(24, 1), mp3(36, 2)])
+        self.rodar("--gastar", "--teto-usd", "1")
+        codigo, saida = self.carregar("--gravar", recusa="2")
+        self.assertEqual((codigo, sorted(self.guardado)), (1, ["1", "3"]))
+        self.assertIn("ligacao 2: texto recusado pelo banco", saida)
+        self.assertIn("2 novos, 0 ja estavam", saida)
 
     def test_montar_trechos_como_na_edge(self):
         # Os mesmos casos de supabase/functions/transcribe-recording/__tests__/transcricao.test.ts.

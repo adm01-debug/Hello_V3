@@ -256,6 +256,7 @@ def carregar_textos(hello, textos):
         r = hello.rpc("carga_bitrix_textos", p_lote=lote)
         novos += r["inseridas"]
         erros += [(ref, "sem ligacao no Hello") for ref in r["sem_ligacao"]]
+        erros += [(ref, "texto recusado pelo banco: dado invalido") for ref in r["recusadas"]]
     print(f"textos: {novos} novos, {len(textos) - novos - len(erros)} ja estavam", flush=True)
     return erros
 
