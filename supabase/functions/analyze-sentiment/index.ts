@@ -1,4 +1,4 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+// `Deno.serve`, e nao o `serve` do std: o teste de acesso pega o handler por `capturarHandler`.
 import { handler } from "./handler.ts";
 
-serve(handler);
+Deno.serve(handler);

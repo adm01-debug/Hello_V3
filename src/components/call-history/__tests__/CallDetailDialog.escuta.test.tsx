@@ -73,4 +73,13 @@ describe('CallDetailDialog: escuta', () => {
     await act(async () => { fireEvent.click(botao); });
     expect(erro).toHaveBeenCalledWith('Sua função não dá acesso a esta gravação.');
   });
+
+  it('o botão de arquivar só aparece para quem pode', async () => {
+    const tela = render(montar());
+    await screen.findByRole('button', { name: 'Ouvir a gravação' });
+    expect(screen.queryByRole('button', { name: 'Arquivar' })).toBeNull();
+    tela.rerender(<CallDetailDialog selectedSession={sessao} onClose={vi.fn()} isLoadingDetails={false} podeArquivar
+      sessionTranscripts={[]} sessionAnalyses={[]} sessionSummary={null} />);
+    expect(screen.getByRole('button', { name: 'Arquivar' })).toBeTruthy();
+  });
 });

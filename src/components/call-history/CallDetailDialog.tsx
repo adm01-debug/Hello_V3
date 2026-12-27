@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
- import { Phone, MessageSquare, Brain, Loader2, TrendingUp, TrendingDown, Minus, BarChart3, Sparkles, Lightbulb, Activity, PlayCircle, FileText, Search } from 'lucide-react';
+ import { Phone, MessageSquare, Brain, Loader2, TrendingUp, TrendingDown, Minus, BarChart3, Sparkles, Lightbulb, Activity, PlayCircle, FileText, Search, Archive } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { MotivoDoArquivo } from './MotivoDoArquivo';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent } from '@/components/ui/card';
@@ -33,6 +35,10 @@ interface Props {
   sessionTranscripts: Transcription[];
   sessionAnalyses: Analysis[];
   sessionSummary: CallSummary | null;
+  /** Gestor ou administrador: mostra o botão de arquivar. O banco confere de novo. */
+  podeArquivar?: boolean;
+  /** Chamado depois de arquivar, para o histórico buscar de novo. */
+  onArquivada?: () => void;
 }
 
 interface CoachingTs { id: string; timestamp_seconds: number; message: string; severity: string; }
@@ -52,8 +58,9 @@ const getSentimentBadge = (sentiment: string | null | undefined) => {
   );
 };
 
-export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, sessionTranscripts, sessionAnalyses, sessionSummary }: Props) {
+export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, sessionTranscripts, sessionAnalyses, sessionSummary, podeArquivar, onArquivada }: Props) {
   const sessionId = selectedSession?.id;
+  const [arquivando, setArquivando] = useState(false);
   const { data: talkData, analyze, loading: talkLoading } = useTalkRatio();
   const { moments } = useKeyMoments(sessionId);
   const { snapshots } = useLiveSentiment(sessionId);
@@ -69,7 +76,7 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
 
   useEffect(() => {
     sessaoAtual.current = sessionId;
-    setGravacaoId(null); setAudio(null); setCarregandoAudio(false);
+    setGravacaoId(null); setAudio(null); setCarregandoAudio(false); setArquivando(false);
     if (!sessionId) { setCoachingTs([]); return; }
     let cancelled = false;
     (async () => {
@@ -145,6 +152,17 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
             {selectedSession && <span>{selectedSession.caller_name} • {safeFormatDatePtBR(selectedSession.started_at, "dd/MM/yyyy 'às' HH:mm")}</span>}
           </DialogDescription>
         </DialogHeader>
+
+        {sessionId && podeArquivar && (arquivando ? (
+          <MotivoDoArquivo ligacaoId={sessionId} arquivar onCancelar={() => setArquivando(false)}
+            onFeito={() => { setArquivando(false); onClose(); onArquivada?.(); }} />
+        ) : (
+          <div className="flex justify-end">
+            <Button variant="outline" size="sm" className="gap-2" onClick={() => setArquivando(true)}>
+              <Archive className="h-4 w-4" /> Arquivar
+            </Button>
+          </div>
+        ))}
 
         {isLoadingDetails ? (
           <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>

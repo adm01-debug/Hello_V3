@@ -1,4 +1,4 @@
- import { Filter, X, Calendar, Clock, Tag, TrendingUp, TrendingDown, Minus, Download, Phone } from 'lucide-react';
+ import { Archive, Filter, X, Calendar, Clock, Tag, TrendingUp, TrendingDown, Minus, Download, Phone } from 'lucide-react';
  import { SearchInput } from '@/components/ui/search-input';
  import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -8,11 +8,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar as CalendarComponent } from '@/components/ui/calendar';
  import { format } from 'date-fns';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useCallHistory, DateRangePreset, SentimentFilter, DurationFilter } from '@/hooks/useCallHistory';
 import { CallSessionsList } from '@/components/call-history/CallSessionsList';
 import { CallDetailDialog } from '@/components/call-history/CallDetailDialog';
+import { LigacoesArquivadas } from '@/components/call-history/LigacoesArquivadas';
+import { useAuth } from '@/hooks/useAuth';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
 import { toast } from 'sonner';
@@ -20,6 +22,9 @@ import { downloadCallHistoryCsv } from '@/lib/export/callHistoryCsv';
 
 export default function CallHistory() {
   usePageTitle('Histórico de Chamadas');
+  const { hasRole } = useAuth();
+  const podeArquivar = hasRole(['admin', 'supervisor']);
+  const [verArquivadas, setVerArquivadas] = useState(false);
 
    const {
      sessions, isLoading, error, searchQuery, setSearchQuery,
@@ -75,6 +80,11 @@ export default function CallHistory() {
              <p className="text-muted-foreground">Visualize transcrições e análises detalhadas</p>
            </div>
             <div className="flex items-center gap-2">
+              {podeArquivar && (
+                <Button variant="outline" size="sm" className="gap-2" onClick={() => setVerArquivadas(true)}>
+                  <Archive className="h-4 w-4" /> Arquivadas
+                </Button>
+              )}
               <Button variant="outline" size="sm" onClick={() => fetchSessions(0)}>Atualizar</Button>
               <Button variant="neon" size="sm" className="gap-2"
                 onClick={() => {
@@ -222,7 +232,9 @@ export default function CallHistory() {
 
        <CallDetailDialog selectedSession={selectedSession} onClose={() => setSelectedSession(null)}
          isLoadingDetails={isLoadingDetails} sessionTranscripts={sessionTranscripts}
-         sessionAnalyses={sessionAnalyses} sessionSummary={sessionSummary} />
+         sessionAnalyses={sessionAnalyses} sessionSummary={sessionSummary}
+         podeArquivar={podeArquivar} onArquivada={() => fetchSessions(0)} />
+       <LigacoesArquivadas aberto={verArquivadas} onFechar={() => setVerArquivadas(false)} onReaberta={() => fetchSessions(0)} />
        </div>
      </div>
    );
