@@ -1176,6 +1176,20 @@
         }
       ],
       "observacao": "Registro de login, bloqueio, auditoria e seguranca nao se apaga nem com a chave do servidor."
+    },
+    {
+      "arquivo": "20261227100000_auditoria_recuperada.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "auditoria_recuperar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "auditoria_recuperar_linhas"
+        }
+      ],
+      "observacao": "Recebe e confere a auditoria da copia de 01/12/2026. As linhas nao estao no repositorio."
     }
   ],
   "medicao20261209": {
