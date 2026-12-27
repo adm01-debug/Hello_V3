@@ -127,8 +127,8 @@ export function ExtensionsTable({
                         <Search className="h-4 w-4 mr-2" /> Ver detalhes
                       </DropdownMenuItem>
                       <DropdownMenuSeparator />
-                      <DropdownMenuItem onClick={() => navigate('/admin/users')}>
-                        <UserCog className="h-4 w-4 mr-2" /> Editar agente
+                      <DropdownMenuItem onClick={() => navigate('/admin/extensions?tab=pessoas')}>
+                        <UserCog className="h-4 w-4 mr-2" /> Ligar a uma pessoa
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigate('/multi-device-ring')}>
                         <Smartphone className="h-4 w-4 mr-2" /> Dispositivos

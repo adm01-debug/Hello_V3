@@ -118,8 +118,8 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
               </CardContent>
             </Card>
 
-            <Button variant="outline" className="w-full" onClick={() => navigate('/admin/users')}>
-              <UserCog className="h-4 w-4 mr-2" /> Editar perfil do agente
+            <Button variant="outline" className="w-full" onClick={() => { onOpenChange(false); navigate('/admin/extensions?tab=pessoas'); }}>
+              <UserCog className="h-4 w-4 mr-2" /> Ligar a uma pessoa
             </Button>
           </TabsContent>
 
