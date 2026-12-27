@@ -8,17 +8,13 @@ import { LoginAttemptBodySchema } from "./schema.ts";
 
 // Login pelo servidor, no mesmo desenho do Zapp e do DP:
 //   1. limite de pedidos por endereco;
-//   2. conta bloqueada nem chega ao Auth (423);
-//   3. muitas senhas erradas do mesmo endereco, em qualquer conta, param aqui (429);
-//   4. o Auth confere a senha, e quem registra o resultado e esta funcao;
-//   5. Auth fora do ar ou mal configurado nao conta como senha errada (503).
-// `check` diz se a conta esta bloqueada. `fail` e `success` sao da tela antiga: respondem como `check` e nao gravam nada.
+//   2. a tentativa e reservada antes de conferir a senha, e ja conta. O banco decide, sob trava, por conta e endereco,
+//      por conta e por endereco (login_reservar): pedidos ao mesmo tempo nao passam do limite;
+//   3. o Auth confere a senha;
+//   4. esta funcao diz ao banco o resultado (login_concluir). Auth fora do ar ou mal configurado nao conta (503).
+// `check` diz se a conta esta bloqueada para quem pergunta. `fail` e `success` sao da tela antiga: respondem como `check`.
 
-/** O escritorio inteiro sai por um endereco so: folga para varias pessoas errando, sem abrir para tentativa em serie. */
-const ERROS_POR_ENDERECO = 30;
-const JANELA_MINUTOS = 15;
-
-type Bloqueio = { locked: boolean; attempts: number } & Record<string, unknown>;
+type Resposta = Record<string, unknown> & { permitido?: boolean; motivo?: string; reserva?: string; locked?: boolean };
 
 /**
  * So estas recusas contam como senha errada. O resto (chave do projeto trocada, login por senha desligado, captcha) e
@@ -64,46 +60,41 @@ Deno.serve(async (req) => {
     const url = Deno.env.get("SUPABASE_URL")!;
     const semSessao = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
     const servidor = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, semSessao);
-    /** Erro do banco para o login: sem saber se a conta esta bloqueada, nao se tenta a senha. */
-    const chamar = async (nome: string, args: Record<string, unknown>): Promise<Bloqueio | null> => {
+    /** Erro do banco para o login: sem reserva, nao se tenta a senha. */
+    const chamar = async (nome: string, args: Record<string, unknown>): Promise<Resposta> => {
       const { data, error } = await servidor.rpc(nome, args);
-      if (error) throw new Error(`${nome}: ${error.message}`);
-      return data as Bloqueio | null;
+      if (error || !data) throw new Error(`${nome}: ${error?.message ?? "sem resposta"}`);
+      return data as Resposta;
     };
+    /** O que a pessoa pode saber: por quanto tempo, e quantas tentativas faltam. Nao de onde vieram os erros. */
+    const paraATela = ({ permitido: _p, motivo: _m, reserva: _r, ...situacao }: Resposta) => situacao;
 
-    const bloqueio = await chamar("check_login_lockout", { p_email: email }) ?? { locked: false, attempts: 0 };
-    if (action !== "login") return responder(200, bloqueio);
-    if (bloqueio.locked) return responder(423, { code: "ACCOUNT_LOCKED", error: "Conta temporariamente bloqueada", ...bloqueio });
+    if (action !== "login") return responder(200, paraATela(await chamar("login_situacao", { p_email: email, p_endereco: ip })));
 
-    const { count, error: contagemErro } = await servidor.from("login_attempts")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_address", ip).eq("success", false)
-      .gte("created_at", new Date(Date.now() - JANELA_MINUTOS * 60_000).toISOString());
-    if (contagemErro) throw new Error(`login_attempts: ${contagemErro.message}`);
-    if ((count ?? 0) >= ERROS_POR_ENDERECO) return limiteExcedido();
+    const vaga = await chamar("login_reservar", { p_email: email, p_endereco: ip, p_navegador: req.headers.get("user-agent") ?? "" });
+    if (!vaga.permitido) {
+      if (vaga.motivo === "endereco") return limiteExcedido();
+      return responder(423, { code: "ACCOUNT_LOCKED", error: "Conta temporariamente bloqueada", ...paraATela(vaga) });
+    }
+    const concluir = (situacao: "certa" | "errada" | "indisponivel") =>
+      chamar("login_concluir", { p_reserva: vaga.reserva, p_situacao: situacao });
 
-    const tentativa = {
-      p_email: email,
-      p_ip_address: ip,
-      p_user_agent: (req.headers.get("user-agent") ?? "").slice(0, 500),
-    };
     const visitante = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, semSessao);
-    const { data: entrada, error: recusa } = await visitante.auth.signInWithPassword({ email, password: password! });
+    const { data: entrada, error: recusa } = await visitante.auth.signInWithPassword({ email, password: password! })
+      .catch((erro) => ({ data: { session: null }, error: { status: 0, name: String(erro?.name) } as { status: number; name: string; code?: string } }));
 
     if (recusa || !entrada.session) {
       if (!recusouCredencial(recusa)) {
         console.error(`[login-attempt ${correlationId}] Auth indisponivel:`, recusa?.status, recusa?.code ?? recusa?.name);
+        await concluir("indisponivel").catch((erro) => console.error(`[login-attempt ${correlationId}] reserva ficou contada:`, erro));
         return responder(503, { code: "AUTH_UNAVAILABLE", error: "O login está indisponível agora. Tente novamente em instantes." });
       }
-      const situacao = await chamar("record_failed_login", tentativa) ?? { locked: false, attempts: 1 };
       // A mesma resposta para senha errada, conta que nao existe e e-mail nao confirmado.
-      return responder(401, { code: "INVALID_CREDENTIALS", error: "Email ou senha incorretos", ...situacao });
+      return responder(401, { code: "INVALID_CREDENTIALS", error: "Email ou senha incorretos", ...paraATela(await concluir("errada")) });
     }
 
-    // A senha estava certa: nao conseguir zerar a contagem nao tira a pessoa do sistema.
-    await chamar("record_successful_login", tentativa).catch((erro) =>
-      console.error(`[login-attempt ${correlationId}] contagem nao zerada:`, erro)
-    );
+    // A senha estava certa: nao conseguir concluir a reserva nao tira a pessoa do sistema.
+    await concluir("certa").catch((erro) => console.error(`[login-attempt ${correlationId}] reserva ficou contada:`, erro));
     const { access_token, refresh_token } = entrada.session;
     return responder(200, { access_token, refresh_token });
   } catch (err) {
