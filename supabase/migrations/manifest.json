@@ -1202,6 +1202,20 @@
         }
       ],
       "observacao": "Texto das ligacoes do sistema anterior, com o acesso da gravacao. Nao carrega dado."
+    },
+    {
+      "arquivo": "20261227100000_auditoria_recuperada.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "auditoria_recuperar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "auditoria_recuperar_linhas"
+        }
+      ],
+      "observacao": "Recebe e confere a auditoria da copia de 01/12/2026. As linhas nao estao no repositorio."
     }
   ],
   "medicao20261209": {
