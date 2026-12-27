@@ -72,7 +72,7 @@ export function ConversationIntelligenceCard() {
 
           const byCall = new Map<string, Array<{ speaker: string; start: number; end: number }>>();
           for (const t of turns ?? []) {
-            if (t.start_time == null || t.end_time == null) continue;
+            if (!t.call_session_id || t.start_time == null || t.end_time == null) continue;
             const list = byCall.get(t.call_session_id) ?? [];
             list.push({ speaker: t.speaker, start: t.start_time, end: t.end_time });
             byCall.set(t.call_session_id, list);

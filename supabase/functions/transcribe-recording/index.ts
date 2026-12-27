@@ -1,4 +1,3 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { resilientFetch } from "../_shared/resilience.ts";
@@ -10,9 +9,10 @@ import {
   type TrackerRule,
   type TranscriptSegment,
 } from "../_shared/tracker-detection.ts";
+import { montarTrechos, type Trecho } from "./trechos.ts";
 
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: buildCorsHeaders(req) });
   }
@@ -43,9 +43,9 @@ serve(async (req) => {
 
     const bodyParsed = await validateBody(req, TranscribeRecordingBodySchema, buildCorsHeaders(req), { endpoint: 'transcribe-recording' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
-    const { recordingId, filePath } = bodyParsed.data!;
+    const { recordingId } = bodyParsed.data!;
     
-    if (!recordingId || !filePath || typeof recordingId !== 'string' || typeof filePath !== 'string') {
+    if (!recordingId || typeof recordingId !== 'string') {
       return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
         status: 400,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
@@ -64,9 +64,55 @@ serve(async (req) => {
 
     const supabaseAdmin = createClient(supabaseUrl, SUPABASE_SERVICE_ROLE_KEY!);
 
+    // Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo
+    // registro. O caminho do arquivo vem do banco; o `filePath` do cliente e ignorado.
+    const { data: decisao, error: decisaoError } = await supabase.rpc('gravacao_registrar_escuta', {
+      p_gravacao: recordingId,
+      p_finalidade: 'transcrever',
+    });
+    if (decisaoError) throw decisaoError;
+    if (decisao?.permitido !== true) {
+      const naoExiste = decisao?.motivo === 'NAO_ENCONTRADA';
+      return new Response(JSON.stringify({
+        code: naoExiste ? 'NAO_ENCONTRADA' : 'SEM_PERMISSAO',
+        error: naoExiste ? 'Gravação não encontrada' : 'Seu acesso não inclui esta gravação',
+      }), {
+        status: naoExiste ? 404 : 403,
+        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    }
+    const { data: gravacao, error: gravacaoError } = await supabaseAdmin
+      .from('call_recordings')
+      .select('file_path, call_session_id')
+      .eq('id', recordingId)
+      .single();
+    if (gravacaoError) throw gravacaoError;
+
+    const responder = (trechos: Trecho[], extras: Record<string, unknown> = {}) =>
+      new Response(
+        JSON.stringify({
+          success: true,
+          text: trechos.map((t) => t.text).join('\n'),
+          words: trechos.map((t) => ({ text: t.text, speaker: t.speaker, start: t.start_time, end: t.end_time })),
+          ...extras,
+        }),
+        { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } },
+      );
+
+    // Gravacao ja transcrita: devolve o texto guardado, sem pagar nem enviar o audio de novo.
+    const { data: guardados, error: guardadosError } = await supabaseAdmin
+      .from('call_transcriptions')
+      .select('speaker, text, start_time, end_time')
+      .eq('gravacao_id', recordingId)
+      .order('start_time', { ascending: true });
+    if (guardadosError) throw guardadosError;
+    if (guardados && guardados.length > 0) {
+      return responder(guardados as Trecho[], { trackerMatches: 0, reaproveitada: true });
+    }
+
     const { data: fileData, error: downloadError } = await supabaseAdmin.storage
       .from('call-recordings')
-      .download(filePath);
+      .download(gravacao.file_path);
 
     if (downloadError || !fileData) {
       console.error('Failed to download file:', downloadError);
@@ -87,8 +133,8 @@ serve(async (req) => {
     }
 
     const formData = new FormData();
-    formData.append('file', fileData, 'recording.webm');
-    formData.append('model_id', 'scribe_v1');
+    formData.append('file', fileData, `gravacao.${gravacao.file_path.split('.').pop()}`);
+    formData.append('model_id', 'scribe_v3');
     formData.append('language_code', 'por');
     formData.append('diarize', 'true');
     formData.append('tag_audio_events', 'true');
@@ -99,7 +145,8 @@ serve(async (req) => {
         'elevenlabs:stt',
         'https://api.elevenlabs.io/v1/speech-to-text',
         { method: 'POST', headers: { 'xi-api-key': ELEVENLABS_API_KEY }, body: formData },
-        { retry: { retries: 2, baseDelayMs: 500 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } },
+        // Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo.
+        { timeoutMs: 120_000, retry: { retries: 0 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } },
       );
     } catch (err) {
       console.error('ElevenLabs resilient error:', err);
@@ -119,82 +166,26 @@ serve(async (req) => {
 
     const transcription = await response.json();
 
-    const { data: recording } = await supabaseAdmin
-      .from('call_recordings')
-      .select('call_session_id')
-      .eq('id', recordingId)
-      .maybeSingle();
-
+    const trechos = montarTrechos(transcription);
     let trackerMatches = 0;
 
-    if (recording?.call_session_id && transcription.words) {
-      let currentSpeaker = '';
-      let currentText = '';
-      let currentStartTime = 0;
-      const transcriptionEntries: Array<{
-        call_session_id: string;
-        speaker: string;
-        text: string;
-        start_time: number;
-        end_time: number;
-      }> = [];
+    if (trechos.length > 0) {
+      const { error: entriesErr } = await supabaseAdmin.from('call_transcriptions').insert(
+        trechos.map((t) => ({ ...t, call_session_id: gravacao.call_session_id, gravacao_id: recordingId })),
+      );
+      // Essencial: sem os trechos a transcricao fica inutilizavel na tela.
+      if (entriesErr) throw entriesErr;
 
-      for (const word of transcription.words) {
-        const speaker = word.speaker || 'unknown';
-        
-        if (speaker !== currentSpeaker && currentText) {
-          transcriptionEntries.push({
-            call_session_id: recording.call_session_id,
-            speaker: currentSpeaker || 'Speaker',
-            text: currentText.trim(),
-            start_time: currentStartTime,
-            end_time: word.start,
-          });
-          currentText = '';
-          currentStartTime = word.start || 0;
-        }
-        
-        currentSpeaker = speaker;
-        currentText += word.text + ' ';
-      }
-
-      if (currentText) {
-        transcriptionEntries.push({
-          call_session_id: recording.call_session_id,
-          speaker: currentSpeaker || 'Speaker',
-          text: currentText.trim(),
-          start_time: currentStartTime,
-          end_time: transcription.words[transcription.words.length - 1]?.end || 0,
-        });
-      }
-
-      if (transcriptionEntries.length > 0) {
-        const { error: entriesErr } = await supabaseAdmin.from('call_transcriptions').insert(transcriptionEntries);
-        // Essencial: sem os trechos a transcricao fica inutilizavel na tela.
-        if (entriesErr) throw entriesErr;
-
-        // Etapa 005: os trackers existiam sem detector - nada gravava
-        // tracker_matches. A transcricao e o unico lugar com o texto da
-        // conversa, entao a deteccao acontece aqui. Falhar aqui nunca derruba a
-        // transcricao (o texto e o dado de negocio; o match e derivado).
-        trackerMatches = await persistTrackerMatches(
-          supabaseAdmin,
-          recording.call_session_id,
-          transcriptionEntries,
-        );
+      // Etapa 005: os trackers existiam sem detector - nada gravava
+      // tracker_matches. A transcricao e o unico lugar com o texto da
+      // conversa, entao a deteccao acontece aqui. Falhar aqui nunca derruba a
+      // transcricao (o texto e o dado de negocio; o match e derivado).
+      if (gravacao.call_session_id) {
+        trackerMatches = await persistTrackerMatches(supabaseAdmin, gravacao.call_session_id, trechos);
       }
     }
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        text: transcription.text,
-        words: transcription.words,
-        audioEvents: transcription.audio_events,
-        trackerMatches,
-      }),
-      { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-    );
+    return responder(trechos, { trackerMatches });
   } catch (error) {
     console.error('Transcription error:', error);
     return new Response(

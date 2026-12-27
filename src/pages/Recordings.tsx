@@ -1,26 +1,31 @@
-import { Play, Pause, Download, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Calendar, Clock, Users, Trash2, FileText, ChevronDown } from 'lucide-react';
+import { Play, Pause, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Clock, FileText, ChevronDown, Phone, User, Headphones } from 'lucide-react';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { SearchInput } from '@/components/ui/search-input';
 import { Slider } from '@/components/ui/slider';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
  import { formatDuration } from '@/lib/utils';
-import { useRecordings } from '@/hooks/useRecordings';
+import { useRecordings, podeOuvir, type Recording } from '@/hooks/useRecordings';
 import { TranscriptionDialog } from '@/components/recordings/TranscriptionDialog';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 import { EmptyState } from '@/components/ui/empty-state';
 
-const formatFileSize = (bytes: number | null) => {
-  if (!bytes) return '-';
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-};
+const duracaoDa = (r: Recording) => (r.duracao_segundos ? formatDuration(r.duracao_segundos) : '-');
+
+const origemDa = (r: Recording) => (
+  <>
+    {r.origem && <Badge variant="secondary" className="text-xs">{r.origem}</Badge>}
+    {r.direcao && <Badge variant="outline" className="text-xs">{r.direcao === 'outbound' ? 'Ativa' : 'Receptiva'}</Badge>}
+    {!r.origem && !r.direcao && <span className="text-muted-foreground">-</span>}
+  </>
+);
+
+/** Data/hora que identifica a linha para quem usa leitor de tela. */
+const quandoDa = (r: Recording) => safeFormatDatePtBR(r.iniciada_em, "dd/MM/yyyy 'às' HH:mm");
 
 export default function Recordings() {
   usePageTitle('Gravações');
@@ -29,30 +34,27 @@ export default function Recordings() {
     recordings, allRecordingsCount, totalCount, hasMore, loadingMore, loadMore, loading, searchTerm, setSearchTerm,
     playingId, isPlaying, currentTime, duration, volume, setVolume, isMuted, setIsMuted,
     transcribing, analyzingSentiment, transcriptionDialog, setTranscriptionDialog, currentTranscription,
-    currentRecording, handlePlay, handleSeek, handleSkip, handleDownload, handleDelete, handleTranscribe, handleAnalyzeSentiment,
+    currentRecording, handlePlay, handleSeek, handleSkip, handleTranscribe, handleAnalyzeSentiment,
   } = useRecordings();
 
-  const {
-    inputValue: searchInput,
-    debouncedValue: debouncedSearch,
-    setValue: setSearchInput,
-  } = useDebouncedSearchParam({ paramKey: 'q', delay: 300 });
+  // A busca vai ao banco, com um respiro para não consultar a cada tecla.
+  const [searchInput, setSearchInput] = useState(searchTerm);
 
   useEffect(() => {
-    if (debouncedSearch !== searchTerm) setSearchTerm(debouncedSearch);
-  }, [debouncedSearch, searchTerm, setSearchTerm]);
-
+    const timer = window.setTimeout(() => setSearchTerm(searchInput), 300);
+    return () => window.clearTimeout(timer);
+  }, [searchInput]);
 
   return (
     <div className="space-y-6 p-6">
       <NeonPageHeader
         title="Gravações"
-        description="Gerencie e reproduza gravações de chamadas"
-        actions={<Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} gravações</Badge>}
+        description="Ouça as gravações das suas chamadas e da sua equipe"
+        actions={<Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} ligações</Badge>}
       />
 
       {playingId && currentRecording && (
-        <Card className="bg-card border-border">
+        <Card className="bg-card border-border" role="region" aria-label="Reprodutor da gravação">
           <CardContent className="p-4">
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
@@ -65,14 +67,16 @@ export default function Recordings() {
               <div className="flex-1 space-y-1">
                 <div className="flex items-center justify-between text-sm text-muted-foreground">
                   <span>{formatDuration(currentTime)}</span>
-                  <span className="text-foreground font-medium">{safeFormatDatePtBR(currentRecording.recorded_at, "dd/MM/yyyy 'às' HH:mm")}</span>
+                  <span className="text-foreground font-medium">{quandoDa(currentRecording)}</span>
                   <span>{formatDuration(duration)}</span>
                 </div>
-                <Slider value={[currentTime]} max={duration || 100} step={0.1} onValueChange={handleSeek} className="cursor-pointer" />
+                <Slider value={[currentTime]} max={duration || 100} step={0.1} onValueChange={handleSeek} className="cursor-pointer"
+                  aria-label="Posição na gravação" aria-valuetext={`${formatDuration(currentTime)} de ${formatDuration(duration)}`} />
               </div>
               <div className="flex items-center gap-2">
                 <Button aria-label={isMuted ? 'Ativar o som' : 'Silenciar o som'} aria-pressed={isMuted} variant="ghost" size="icon" onClick={() => setIsMuted(!isMuted)}>{isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}</Button>
-                <Slider value={[isMuted ? 0 : volume]} max={1} step={0.1} onValueChange={(v) => setVolume(v[0])} className="w-24" />
+                <Slider value={[isMuted ? 0 : volume]} max={1} step={0.1} onValueChange={(v) => setVolume(v[0])} className="w-24"
+                  aria-label="Volume" aria-valuetext={isMuted ? 'Mudo' : `${Math.round(volume * 100)}%`} />
               </div>
             </div>
           </CardContent>
@@ -84,7 +88,7 @@ export default function Recordings() {
           <SearchInput
             value={searchInput}
             onValueChange={setSearchInput}
-            placeholder="Buscar por data, conferência ou sessão..."
+            placeholder="Buscar por dia (dd/mm/aaaa), telefone, cliente ou atendente..."
           />
         </CardContent>
       </Card>
@@ -97,40 +101,57 @@ export default function Recordings() {
           ) : recordings.length === 0 ? (
             <EmptyState
               icon={<Disc className="h-8 w-8" />}
-              title="Nenhuma gravação no período"
-              description="As gravações aparecem aqui depois da primeira chamada com gravação ligada. Se o ramal está sem gravação, nada será registrado."
+              title="Nenhuma gravação para você no período"
+              description="Só aparecem as gravações que a sua função permite ouvir. Se o ramal está sem gravação ligada, nada fica registrado."
               hint="Filtro de busca ativo também esconde resultado — limpe a busca antes de concluir que não há gravação."
             />
           ) : (
             <Table>
+              <TableCaption className="sr-only">Lista de gravações de chamadas que a sua função permite ouvir</TableCaption>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Data/Hora</TableHead><TableHead>Duração</TableHead><TableHead>Participantes</TableHead>
-                  <TableHead>Tamanho</TableHead><TableHead>Conferência</TableHead><TableHead className="text-right">Ações</TableHead>
+                  <TableHead scope="col">Data/Hora</TableHead><TableHead scope="col">Telefone</TableHead><TableHead scope="col">Cliente</TableHead>
+                  <TableHead scope="col">Atendente</TableHead><TableHead scope="col">Origem</TableHead><TableHead scope="col">Duração</TableHead>
+                  <TableHead scope="col" className="text-right">Ações</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {recordings.map((recording) => (
-                  <TableRow key={recording.id} className={playingId === recording.id ? 'bg-muted/50' : ''}>
-                    <TableCell><div className="flex items-center gap-2"><Calendar className="h-4 w-4 text-muted-foreground" />{safeFormatDatePtBR(recording.recorded_at, "dd/MM/yyyy 'às' HH:mm")}</div></TableCell>
-                    <TableCell><div className="flex items-center gap-2"><Clock className="h-4 w-4 text-muted-foreground" />{recording.duration_seconds ? formatDuration(recording.duration_seconds) : '-'}</div></TableCell>
-                    <TableCell><div className="flex items-center gap-2"><Users className="h-4 w-4 text-muted-foreground" />{recording.participant_count || 1}</div></TableCell>
-                    <TableCell>{formatFileSize(recording.file_size_bytes)}</TableCell>
-                    <TableCell>{recording.conference_id ? <Badge variant="outline" className="font-mono text-xs">{recording.conference_id.slice(0, 8)}...</Badge> : <span className="text-muted-foreground">-</span>}</TableCell>
-                    <TableCell>
-                      <div className="flex items-center justify-end gap-2">
-                        <Button aria-label={playingId === recording.id && isPlaying ? 'Pausar a gravação' : 'Reproduzir a gravação'} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={playingId === recording.id && isPlaying ? 'text-primary' : ''}>
-                          {playingId === recording.id && isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                        </Button>
-                        <Button aria-label="Transcrever a gravação" variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id} title="Transcrever gravação">
-                          {transcribing === recording.id ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileText className="h-4 w-4" />}
-                        </Button>
-                        <Button aria-label="Baixar a gravação" variant="ghost" size="icon" onClick={() => handleDownload(recording)}><Download className="h-4 w-4" /></Button>
-                        <Button aria-label="Excluir a gravação" variant="ghost" size="icon" onClick={() => handleDelete(recording)} className="text-destructive hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {recordings.map((recording) => {
+                  const quando = quandoDa(recording);
+                  const ouvindo = playingId === recording.id && isPlaying;
+                  return (
+                    <TableRow key={recording.id} className={playingId === recording.id ? 'bg-muted/50' : ''} aria-current={playingId === recording.id ? true : undefined}>
+                      <TableCell>{quando}</TableCell>
+                      <TableCell>{recording.telefone ? <div className="flex items-center gap-2"><Phone className="h-4 w-4 text-muted-foreground" aria-hidden="true" />{recording.telefone}</div> : <span className="text-muted-foreground">-</span>}</TableCell>
+                      <TableCell>{recording.cliente_nome || <span className="text-muted-foreground">-</span>}</TableCell>
+                      <TableCell>{recording.atendente_nome ? <div className="flex items-center gap-2"><User className="h-4 w-4 text-muted-foreground" aria-hidden="true" />{recording.atendente_nome}</div> : <span className="text-muted-foreground">-</span>}</TableCell>
+                      <TableCell><div className="flex flex-wrap items-center gap-1">{origemDa(recording)}</div></TableCell>
+                      <TableCell><div className="flex items-center gap-2"><Clock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />{duracaoDa(recording)}</div></TableCell>
+                      <TableCell>
+                        <div className="flex items-center justify-end gap-2">
+                          {podeOuvir(recording) ? (
+                            <>
+                              <Button aria-label={ouvindo ? `Pausar a gravação de ${quando}` : `Ouvir a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={ouvindo ? 'text-primary' : ''}>
+                                {ouvindo ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Headphones className="h-4 w-4" aria-hidden="true" />}
+                              </Button>
+                              <Button aria-label={`Transcrever a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id} title="Transcrever gravação">
+                                {transcribing === recording.id ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <FileText className="h-4 w-4" aria-hidden="true" />}
+                              </Button>
+                            </>
+                          ) : recording.audio_arquivado ? (
+                            <Badge variant="outline" className="text-xs" title="O som desta ligação antiga está guardado e ainda não foi trazido para o Hello">
+                              Áudio arquivado
+                            </Badge>
+                          ) : (
+                            <Badge variant="outline" className="text-xs" title="Ligação sem áudio: foi registrada, mas o arquivo não foi gerado (ramal sem gravação ou falha no envio)">
+                              Sem áudio
+                            </Badge>
+                          )}
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           )}
@@ -138,12 +159,10 @@ export default function Recordings() {
             <div className="flex flex-col items-center gap-2 pt-4">
               <Button variant="outline" onClick={loadMore} disabled={loadingMore}>
                 {loadingMore ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : <ChevronDown className="mr-2 h-4 w-4" aria-hidden="true" />}
-                Carregar mais gravações
+                Carregar mais ligações
               </Button>
               <p className="text-xs text-muted-foreground">
-                {searchTerm
-                  ? 'A busca considera apenas as gravações já carregadas.'
-                  : `Mostrando ${allRecordingsCount}${totalCount ? ` de ${totalCount}` : ''} gravações, das mais recentes para as mais antigas.`}
+                {`Mostrando ${allRecordingsCount}${totalCount ? ` de ${totalCount}` : ''} ligações, das mais recentes para as mais antigas.`}
               </p>
             </div>
           )}
