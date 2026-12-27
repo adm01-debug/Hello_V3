@@ -39,6 +39,36 @@ python3 -I scripts/carga-ligacoes-bitrix/carga.py --fonte ~/projetos/_arquivos/b
 
 `HELLO_CHAVE_SERVICO` é a chave de serviço: só na variável de ambiente, nunca em arquivo do repositório.
 
+## Transcrever as antigas sem levar o áudio
+
+`transcrever.py` lê o som da cópia local, envia ao serviço de transcrição (o mesmo modelo da edge
+`transcribe-recording`) e guarda o texto em `<fonte>/transcricoes/`. Não fala com o Hello nem com o Supabase.
+**Gastar é decisão do dono.**
+
+```bash
+# 1. A conta: quantas faltam e quanto custa. Não abre rede.
+python3 -I scripts/carga-ligacoes-bitrix/transcrever.py --fonte ~/projetos/_arquivos/bitrix
+
+# 2. Amostra paga, para conferir a qualidade e o preço cobrado
+ELEVENLABS_API_KEY=... python3 -I scripts/carga-ligacoes-bitrix/transcrever.py \
+  --fonte ~/projetos/_arquivos/bitrix --gastar --teto-usd 1 --amostra 20
+
+# 3. Todas, da mais recente para a mais antiga, até o teto
+... --gastar --teto-usd <valor autorizado>
+```
+
+- **O teto vale para a soma de todas as rodadas**, e o custo é contado antes do envio.
+- **Nada é pago duas vezes:** o controle é pelo conteúdo do áudio. Pode interromper e rodar de novo.
+- **Falha sem cobrança certa** (queda ou erro do serviço depois do envio) fica `incerta`: conta no gasto e só repete com
+  `--repetir-incertas`.
+- **Para sozinho** se a chave for recusada, o crédito acabar ou houver 10 falhas seguidas.
+- **Registro por ligação:** visão `por_ligacao` em `transcricoes/registro.sqlite` (situação, segundos, custo, tentativas,
+  motivo). A resposta inteira do serviço fica em `transcricoes/respostas/`, legível só pelo dono da máquina.
+
+O texto ainda não entra no Hello: falta a parte que o liga à ligação, depois da carga do registro.
+
+Ensaio com serviço falso: `python3 -m unittest discover -s scripts/carga-ligacoes-bitrix`.
+
 ## O que ele garante
 
 - **Nada repete.** A ligação é única pelo número da origem, o áudio pelo caminho. Pode interromper e rodar de novo;
