@@ -4,7 +4,7 @@
 |---|---|
 | nome | whatsapp-inbound |
 | status | ACTIVE |
-| versão | 23 |
+| versão | 24 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-inbound/index.ts |
 | import_map | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-inbound/deno.json |

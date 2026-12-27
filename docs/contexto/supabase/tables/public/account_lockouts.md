@@ -90,6 +90,8 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| registro_nao_apaga | BEFORE | DELETE | ROW | always | public.registro_recusa_apagar |
+| registro_nao_trunca | BEFORE | TRUNCATE | STATEMENT | always | public.registro_recusa_apagar |
 | update_account_lockouts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
@@ -97,6 +99,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
+| service_role | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |

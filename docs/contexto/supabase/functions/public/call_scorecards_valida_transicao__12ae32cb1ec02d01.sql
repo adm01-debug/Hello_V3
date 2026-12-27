@@ -4,21 +4,25 @@ CREATE OR REPLACE FUNCTION public.call_scorecards_valida_transicao()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-BEGIN
-  IF TG_OP = 'UPDATE' AND NEW.status IS NOT DISTINCT FROM OLD.status THEN
-    RETURN NEW;
-  END IF;
+begin
+  if tg_op = 'INSERT' and new.status = 'draft' then
+    return new;
+  end if;
 
-  -- Envio pelo avaliado. INSERT ja nasce draft (default) e nao passa por aqui.
-  IF NEW.status = 'submitted' AND (TG_OP = 'INSERT' OR OLD.status = 'draft') THEN
-    RETURN NEW;
-  END IF;
+  if tg_op = 'UPDATE' and new.status is not distinct from old.status then
+    return new;
+  end if;
 
-  IF NOT public.is_admin_or_supervisor() THEN
-    RAISE EXCEPTION 'Somente supervisor ou admin altera uma avaliacao ja enviada'
-      USING ERRCODE = '42501';
-  END IF;
+  -- Envio pelo avaliado.
+  if new.status = 'submitted' and (tg_op = 'INSERT' or old.status = 'draft') then
+    return new;
+  end if;
 
-  RETURN NEW;
-END;
+  if not public.is_admin_or_supervisor() then
+    raise exception 'Somente supervisor ou admin altera uma avaliacao ja enviada'
+      using errcode = '42501';
+  end if;
+
+  return new;
+end;
 $function$

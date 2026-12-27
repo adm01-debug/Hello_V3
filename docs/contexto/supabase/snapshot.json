@@ -587,9 +587,9 @@
         "name": "database-cleanup",
         "slug": "database-cleanup",
         "status": "ACTIVE",
-        "updated_at": 1798394820937,
+        "updated_at": 1798402901579,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -641,18 +641,6 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/email-inbound/index.ts",
-        "import_map": false,
-        "import_map_path": null,
-        "name": "email-inbound",
-        "slug": "email-inbound",
-        "status": "ACTIVE",
-        "updated_at": 1797027738215,
-        "verify_jwt": false,
-        "version": 20
-      },
-      {
-        "created_at": 1785928545315,
         "entrypoint_path": "file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/embed-kb-article/index.ts",
         "import_map": false,
         "import_map_path": null,
@@ -686,6 +674,18 @@
         "updated_at": 1798380522826,
         "verify_jwt": true,
         "version": 22
+      },
+      {
+        "created_at": 1798406790733,
+        "entrypoint_path": "file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/eventos-despachante/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "eventos-despachante",
+        "slug": "eventos-despachante",
+        "status": "ACTIVE",
+        "updated_at": 1798406790733,
+        "verify_jwt": false,
+        "version": 1
       },
       {
         "created_at": 1785928545315,
@@ -851,9 +851,9 @@
         "name": "login-attempt",
         "slug": "login-attempt",
         "status": "ACTIVE",
-        "updated_at": 1798378964717,
+        "updated_at": 1798408060787,
         "verify_jwt": false,
-        "version": 4
+        "version": 6
       },
       {
         "created_at": 1785928545315,
@@ -1475,9 +1475,9 @@
         "name": "whatsapp-inbound",
         "slug": "whatsapp-inbound",
         "status": "ACTIVE",
-        "updated_at": 1798383515827,
+        "updated_at": 1798408020156,
         "verify_jwt": false,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -37074,7 +37074,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "select public.purgar_logs_por_classe(5000); select public.purgar_cron_job_run_details(7);",
           "database": "postgres",
           "jobid": 92,
@@ -37119,7 +37119,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_logs();",
           "database": "postgres",
           "jobid": 131,
@@ -37924,12 +37924,12 @@
           ],
           "views": []
         },
-        "comment": "Etapa 125: draft->submitted livre; qualquer outra mudanca de status exige admin/supervisor.",
+        "comment": "Nascer rascunho e draft->submitted: livres (a RLS decide quem). Qualquer outra mudanca de status exige admin/supervisor.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6c9d3834af4f7963",
+        "definition_sha": "3ec84e27a5aba4ea",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -38843,6 +38843,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/database-cleanup/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260711185006_44492a26-e136-43de-93b9-066bed1b40a8.sql",
               "hits": 1
             },
@@ -38861,9 +38865,13 @@
             {
               "file": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227113000_retencao_parada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 7,
           "cron": [
             "131:daily-cleanup-old-logs"
           ],
@@ -38876,8 +38884,8 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "92405a5083bca011",
-        "execute_api_roles": "service_role",
+        "definition_sha": "7cdd68ddc10cf93c",
+        "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -44043,6 +44051,56 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261227090000_registro_travado.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.account_lockouts.registro_nao_apaga",
+            "public.account_lockouts.registro_nao_trunca",
+            "public.audit_logs.registro_nao_apaga",
+            "public.audit_logs.registro_nao_trunca",
+            "public.call_control_audit_logs.registro_nao_apaga",
+            "public.call_control_audit_logs.registro_nao_trunca",
+            "public.login_attempts.registro_nao_apaga",
+            "public.login_attempts.registro_nao_trunca",
+            "public.password_reset_requests.registro_nao_apaga",
+            "public.password_reset_requests.registro_nao_trunca",
+            "public.rate_limit_logs.registro_nao_apaga",
+            "public.rate_limit_logs.registro_nao_trunca",
+            "public.security_alerts.registro_nao_apaga",
+            "public.security_alerts.registro_nao_trunca"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c1761d146ecad0ad",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registro_recusa_apagar",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_changes jsonb",
         "callers": {
           "code": [
@@ -46070,19 +46128,19 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "account_lockouts"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "account_lockouts"
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "account_lockouts"
         },
@@ -46310,19 +46368,19 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "audit_logs"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "audit_logs"
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "audit_logs"
         },
@@ -46574,19 +46632,19 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "call_control_audit_logs"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "call_control_audit_logs"
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "call_control_audit_logs"
         },
@@ -47876,19 +47934,19 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "login_attempts"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "login_attempts"
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "login_attempts"
         },
@@ -48068,19 +48126,19 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "password_reset_requests"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "password_reset_requests"
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "password_reset_requests"
         },
@@ -48224,19 +48282,19 @@
         },
         {
           "grantee": "anon",
-          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER",
           "schema": "public",
           "table": "rate_limit_logs"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "rate_limit_logs"
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "rate_limit_logs"
         },
@@ -48518,19 +48576,19 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "security_alerts"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "security_alerts"
         },
         {
           "grantee": "service_role",
-          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "security_alerts"
         },
@@ -63431,18 +63489,6 @@
         "with_check": "is_admin_or_supervisor()"
       },
       {
-        "cmd": "DELETE",
-        "name": "Admins can delete rate_limit_logs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "rate_limit_logs",
-        "using": "is_admin()",
-        "with_check": null
-      },
-      {
         "cmd": "UPDATE",
         "name": "Admins can update rate_limit_logs",
         "permissive": "PERMISSIVE",
@@ -63860,18 +63906,6 @@
         "schema": "public",
         "table": "scorecard_templates",
         "using": "(( SELECT auth.uid() AS uid) IS NOT NULL)",
-        "with_check": null
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Admins can delete security_alerts",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "security_alerts",
-        "using": "(get_user_role() = 'admin'::text)",
         "with_check": null
       },
       {
@@ -68583,6 +68617,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER registro_nao_apaga BEFORE DELETE ON account_lockouts FOR EACH ROW EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "DELETE",
+        "function": "public.registro_recusa_apagar",
+        "level": "ROW",
+        "name": "registro_nao_apaga",
+        "schema": "public",
+        "status": "always",
+        "table": "account_lockouts",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_trunca BEFORE TRUNCATE ON account_lockouts FOR EACH STATEMENT EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "TRUNCATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "STATEMENT",
+        "name": "registro_nao_trunca",
+        "schema": "public",
+        "status": "always",
+        "table": "account_lockouts",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_account_lockouts_updated_at BEFORE UPDATE ON account_lockouts FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -68759,6 +68815,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER registro_nao_apaga BEFORE DELETE ON audit_logs FOR EACH ROW EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "DELETE",
+        "function": "public.registro_recusa_apagar",
+        "level": "ROW",
+        "name": "registro_nao_apaga",
+        "schema": "public",
+        "status": "always",
+        "table": "audit_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_trunca BEFORE TRUNCATE ON audit_logs FOR EACH STATEMENT EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "TRUNCATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "STATEMENT",
+        "name": "registro_nao_trunca",
+        "schema": "public",
+        "status": "always",
+        "table": "audit_logs",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER update_battle_cards_updated_at BEFORE UPDATE ON battle_cards FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -68811,6 +68889,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "cadences",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_apaga BEFORE DELETE ON call_control_audit_logs FOR EACH ROW EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "DELETE",
+        "function": "public.registro_recusa_apagar",
+        "level": "ROW",
+        "name": "registro_nao_apaga",
+        "schema": "public",
+        "status": "always",
+        "table": "call_control_audit_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_trunca BEFORE TRUNCATE ON call_control_audit_logs FOR EACH STATEMENT EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "TRUNCATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "STATEMENT",
+        "name": "registro_nao_trunca",
+        "schema": "public",
+        "status": "always",
+        "table": "call_control_audit_logs",
         "timing": "BEFORE"
       },
       {
@@ -69551,6 +69651,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER registro_nao_apaga BEFORE DELETE ON login_attempts FOR EACH ROW EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "DELETE",
+        "function": "public.registro_recusa_apagar",
+        "level": "ROW",
+        "name": "registro_nao_apaga",
+        "schema": "public",
+        "status": "always",
+        "table": "login_attempts",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_trunca BEFORE TRUNCATE ON login_attempts FOR EACH STATEMENT EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "TRUNCATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "STATEMENT",
+        "name": "registro_nao_trunca",
+        "schema": "public",
+        "status": "always",
+        "table": "login_attempts",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_meeting_summaries_updated_at BEFORE UPDATE ON meeting_summaries FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -69617,6 +69739,28 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER registro_nao_apaga BEFORE DELETE ON password_reset_requests FOR EACH ROW EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "DELETE",
+        "function": "public.registro_recusa_apagar",
+        "level": "ROW",
+        "name": "registro_nao_apaga",
+        "schema": "public",
+        "status": "always",
+        "table": "password_reset_requests",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_trunca BEFORE TRUNCATE ON password_reset_requests FOR EACH STATEMENT EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "TRUNCATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "STATEMENT",
+        "name": "registro_nao_trunca",
+        "schema": "public",
+        "status": "always",
+        "table": "password_reset_requests",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER audit_permissions_changes AFTER INSERT OR DELETE OR UPDATE ON permissions FOR EACH ROW EXECUTE FUNCTION audit_table_change()",
         "events": "INSERT OR DELETE OR UPDATE",
         "function": "public.audit_table_change",
@@ -69647,6 +69791,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "queue_metrics_settings",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_apaga BEFORE DELETE ON rate_limit_logs FOR EACH ROW EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "DELETE",
+        "function": "public.registro_recusa_apagar",
+        "level": "ROW",
+        "name": "registro_nao_apaga",
+        "schema": "public",
+        "status": "always",
+        "table": "rate_limit_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_trunca BEFORE TRUNCATE ON rate_limit_logs FOR EACH STATEMENT EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "TRUNCATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "STATEMENT",
+        "name": "registro_nao_trunca",
+        "schema": "public",
+        "status": "always",
+        "table": "rate_limit_logs",
         "timing": "BEFORE"
       },
       {
@@ -69779,6 +69945,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "scorecard_templates",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_apaga BEFORE DELETE ON security_alerts FOR EACH ROW EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "DELETE",
+        "function": "public.registro_recusa_apagar",
+        "level": "ROW",
+        "name": "registro_nao_apaga",
+        "schema": "public",
+        "status": "always",
+        "table": "security_alerts",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_trunca BEFORE TRUNCATE ON security_alerts FOR EACH STATEMENT EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "TRUNCATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "STATEMENT",
+        "name": "registro_nao_trunca",
+        "schema": "public",
+        "status": "always",
+        "table": "security_alerts",
         "timing": "BEFORE"
       },
       {

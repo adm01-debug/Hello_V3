@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 3 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -46,16 +46,6 @@
 
 ## Policies (RLS)
 
-### `Admins can delete security_alerts`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(get_user_role() = 'admin'::text)` |
-| WITH CHECK |  |
-
 ### `Admins can update security_alerts`
 
 | campo | valor |
@@ -89,13 +79,16 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| registro_nao_apaga | BEFORE | DELETE | ROW | always | public.registro_recusa_apagar |
+| registro_nao_trunca | BEFORE | TRUNCATE | STATEMENT | always | public.registro_recusa_apagar |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
+| service_role | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |

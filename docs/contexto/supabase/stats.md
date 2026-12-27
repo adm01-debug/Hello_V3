@@ -6,24 +6,24 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 165.8 MB |
-| schema public | 100.9 MB |
+| tamanho | 165.9 MB |
+| schema public | 101.0 MB |
 
 
 ## Tabelas (ordenadas por tamanho)
 
 | tabela | linhas (~) | total | heap | índices | linhas mortas (~) | seq scans (~) | idx scans (~) | último autovacuum |
 |---|---|---|---|---|---|---|---|---|
-| public.performance_metrics | ~80.6k | 35.8 MB | 26.4 MB | 9.4 MB | 0 | ~200 | ~80 | 2026-12-26 |
+| public.performance_metrics | ~80.6k | 35.8 MB | 26.4 MB | 9.4 MB | 0 | ~200 | ~90 | 2026-12-26 |
 | public.call_quality_metrics | 0 | 21.9 MB | 0 B | 21.9 MB | 0 | ~41.2k | ~7k | 2026-12-27 |
-| public.audit_logs | ~5.8k | 9.9 MB | 7.5 MB | 2.4 MB | ~280 | ~1.6k | ~24.4k | 2026-12-23 |
+| public.audit_logs | ~5.8k | 9.9 MB | 7.5 MB | 2.4 MB | ~280 | ~1.6k | ~24.5k | 2026-12-23 |
 | public.client_errors | ~5.4k | 8.4 MB | 6.8 MB | 1.6 MB | ~130 | ~240 | ~2.1k | 2026-12-12 |
 | public.rate_limit_logs | ~3.1k | 6.9 MB | 1.6 MB | 5.2 MB | ~20 | ~70 | ~73.4k | 2026-12-27 |
-| public.notifications | ~3k | 2.7 MB | 1.9 MB | 792.0 KB | ~110 | ~11.9k | ~50.5k | 2026-12-13 |
-| public.login_attempts | ~5.2k | 2.5 MB | 1.2 MB | 1.3 MB | ~30 | ~50 | ~3.7k | 2026-12-12 |
+| public.notifications | ~3k | 2.7 MB | 1.9 MB | 792.0 KB | ~110 | ~11.9k | ~50.6k | 2026-12-13 |
+| public.login_attempts | ~5.2k | 2.5 MB | 1.2 MB | 1.3 MB | ~30 | ~60 | ~3.7k | 2026-12-12 |
 | public.voip_trunk_health_checks | ~5.6k | 1.6 MB | 792.0 KB | 776.0 KB | ~80 | ~2.6k | ~3.2k | 2026-12-22 |
 | public.account_lockouts | ~900 | 448.0 KB | 136.0 KB | 272.0 KB | ~170 | ~1.4k | ~16k | 2026-12-21 |
-| public.call_sessions | 0 | 368.0 KB | 8.0 KB | 336.0 KB | ~30 | ~43.9k | ~110.7k | 2026-12-27 |
+| public.call_sessions | 0 | 368.0 KB | 8.0 KB | 336.0 KB | ~30 | ~44k | ~110.7k | 2026-12-27 |
 | public.call_control_audit_logs | ~120 | 360.0 KB | 224.0 KB | 96.0 KB | ~70 | ~230 | ~30 | 2026-12-27 |
 | public.kb_articles | ~20 | 320.0 KB | 40.0 KB | 224.0 KB | 0 | ~820 | ~430 | 2026-12-27 |
 | public.contacts | 1 | 256.0 KB | 16.0 KB | 200.0 KB | ~30 | ~84.9k | ~14.7k | 2026-12-27 |
@@ -31,7 +31,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.conversations | 1 | 152.0 KB | 8.0 KB | 136.0 KB | 5 | ~11k | ~1.8k |  |
 | public.coaching_assignments | 4 | 144.0 KB | 8.0 KB | 96.0 KB | ~40 | ~1.2k | ~30 | 2026-12-13 |
 | public.optimistic_lock_conflicts | ~190 | 144.0 KB | 32.0 KB | 72.0 KB | ~10 | ~11.5k | ~71.9k | 2026-11-29 |
-| public.call_alerts | 0 | 136.0 KB | 0 B | 112.0 KB | 0 | ~58.5k | ~74.3k | 2026-12-12 |
+| public.call_alerts | 0 | 136.0 KB | 0 B | 112.0 KB | 0 | ~58.6k | ~74.3k | 2026-12-12 |
 | public.cadence_enrollments | 0 | 128.0 KB | 8.0 KB | 96.0 KB | ~40 | ~9.7k | ~300 | 2026-12-27 |
 | public.dialer_queue | 0 | 128.0 KB | 8.0 KB | 96.0 KB | ~30 | ~6k | ~3.7k | 2026-12-27 |
 | public.index_drop_audit | ~220 | 120.0 KB | 48.0 KB | 40.0 KB | 0 | ~250 | 0 |  |
@@ -40,7 +40,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.agent_status_history | 1 | 112.0 KB | 8.0 KB | 64.0 KB | ~20 | ~450 | 0 | 2026-12-27 |
 | public.contact_interactions | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~30 | ~1.1k | ~610 | 2026-12-27 |
 | public.conversation_messages | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~40 | ~1.4k | 7 | 2026-12-26 |
-| public.crm_sync_queue | 0 | 112.0 KB | 0 B | 88.0 KB | 0 | ~15k | ~2.3k | 2026-12-27 |
+| public.crm_sync_queue | 0 | 112.0 KB | 0 B | 88.0 KB | 0 | ~15.1k | ~2.3k | 2026-12-27 |
 | public.dnc_list | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~40 | ~49.9k | ~1.9k | 2026-12-26 |
 | public.geo_access_logs | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 6 | ~50 | 7 |  |
 | public.hold_events | 0 | 112.0 KB | 8.0 KB | 80.0 KB | ~20 | ~29.6k | ~2.9k | 2026-12-27 |
@@ -57,13 +57,14 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.playlist_items | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 5 | ~50 | ~700 |  |
 | public.survey_responses | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | ~60 | ~900 |  |
 | public.voip_quality_alerts | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~1.2k | ~200 | 2026-12-23 |
-| public.voip_trunks | 2 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~24.1k | ~80 | 2026-12-22 |
+| public.voip_trunks | 2 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~24.2k | ~80 | 2026-12-22 |
 | public.webhook_inbox | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~50 | ~4.5k | ~960 | 2026-12-27 |
 | public.agent_weekly_stats | 4 | 88.0 KB | 8.0 KB | 48.0 KB | ~50 | ~2.7k | ~4.2k | 2026-12-27 |
 | public.cadence_step_runs | 0 | 88.0 KB | 0 B | 64.0 KB | 0 | ~350 | ~80 | 2026-12-27 |
 | public.call_scorecards | 0 | 88.0 KB | 8.0 KB | 72.0 KB | 3 | ~1.7k | ~1.1k |  |
 | public.entity_versions | 0 | 88.0 KB | 8.0 KB | 72.0 KB | 2 | ~70 | 4 |  |
 | public.renewals | 0 | 88.0 KB | 8.0 KB | 56.0 KB | ~30 | ~130 | ~3.7k | 2026-12-15 |
+| public.schema_migrations | ~120 | 88.0 KB | 40.0 KB | 16.0 KB | 6 | ~1.3k | ~670 |  |
 | public.webhook_flush_metrics | 0 | 88.0 KB | 8.0 KB | 56.0 KB | ~50 | ~1.7k | ~3.2k | 2026-12-21 |
 | public.active_sessions | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 0 | ~50 | ~10 |  |
 | public.agent_shifts | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 2 | ~60 | 7 |  |
@@ -78,7 +79,6 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.holidays | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | ~20 | ~4.7k | ~40 | 2026-12-27 |
 | public.redaction_log | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~50 | ~1.8k | 4 | 2026-12-12 |
 | public.rls_audit_logs | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 5 | ~1.7k | 0 |  |
-| public.schema_migrations | ~120 | 80.0 KB | 32.0 KB | 16.0 KB | 6 | ~1.3k | ~590 |  |
 | public.user_profiles | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | ~30 | ~2.2M | ~137.1k | 2026-12-27 |
 | public.voip_recommendation_actions | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~10 | ~80 | ~70 | 2026-12-21 |
 | public.agent_badges | 0 | 72.0 KB | 8.0 KB | 64.0 KB | 9 | ~60 | ~1.2k |  |
@@ -91,13 +91,13 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.call_key_moments | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~3.8k | ~710 |  |
 | public.calling_hours_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~550 | ~53.8k |  |
 | public.churn_risk_signals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~270 | ~7.5k |  |
-| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~55k | ~10.8k | 2026-12-27 |
+| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~55.2k | ~10.8k | 2026-12-27 |
 | public.geo_settings | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~8.7k | ~20 | 2026-12-22 |
 | public.kb_categories | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~50 | ~130 |  |
 | public.meeting_summaries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~350 | ~4.5k |  |
-| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~40 | ~20 | ~21.1k |  |
+| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~40 | ~20 | ~21.4k |  |
 | public.permissions | 0 | 64.0 KB | 8.0 KB | 32.0 KB | 0 | ~2.3k | ~250 | 2026-12-12 |
-| public.rh_colaboradores_espelho_estado | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~40 | ~370 | 2026-12-27 |
+| public.rh_colaboradores_espelho_estado | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~40 | ~380 | 2026-12-27 |
 | public.scorecard_responses | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~50 | 4 |  |
 | public.time_off_requests | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 2 | ~50 | 5 |  |
 | public.user_preferences | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~17.5k | ~1.2k | 2026-12-20 |
@@ -178,7 +178,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.user_ip_restrictions | 0 | 24.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~20 |  |
 | public.whisper_messages | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~8.3k | ~700 |  |
 | public.battle_cards | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
-| public.bitrix_users | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~70 | 0 |  |
+| public.bitrix_users | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~80 | 0 |  |
 | public.call_flows | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 1 |  |
 | public.dashboard_goals | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~3.8k | 0 |  |
 | public.dnc_import_logs | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
@@ -187,7 +187,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.ia_uso_diario | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | 3 | 0 |  |
 | public.migration_rollbacks | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
 | public.number_porting_requests | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
-| public.security_alerts | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~320 | 0 |  |
+| public.security_alerts | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~330 | 0 |  |
 | public.shift_templates | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
 | public.topic_trends | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
 | public.trackers | 0 | 16.0 KB | 0 B | 8.0 KB | 0 | ~50 | 0 |  |
@@ -232,14 +232,14 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
 | authenticated | ~3.5k | ~119.5k | 34.33 | `WITH pgrst_source AS (INSERT INTO "public"."performance_metrics"("metric_name", "metric_value", "navigation_type", "rating", "url", "user_agent", "user_id") SELECT "pgrst_body"."metric_name", "pgrst_body"."metric_value",` |
-| postgres | ~20 | ~95.4k | 6361.43 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
+| postgres | ~20 | ~101.7k | 6356.70 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
 | service_role | ~1.5k | ~79.2k | 52.36 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_ip_address", "_endpoint", "_user_id" FROM json_to_record(pgrst_payload.json_data) AS _("_ip_address" tex` |
 | authenticated | ~40 | ~77.9k | 1730.13 | `WITH pgrst_source AS ( SELECT "public"."audit_logs".* FROM "public"."audit_logs" ORDER BY "public"."audit_logs"."created_at" DESC LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t)` |
 | authenticated | ~280 | ~70.3k | 247.47 | `WITH pgrst_source AS (INSERT INTO "public"."client_errors"("correlation_id", "error_type", "message", "route", "stack", "user_agent", "user_id") SELECT "pgrst_body"."correlation_id", "pgrst_body"."error_type", "pgrst_bod` |
 | postgres | 5 | ~54.2k | 10848.36 | `insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at) select $1 \|\| (g % $2), ($3 + (g % $4) * $5)::numeric(3,2), $6, now() - (g % $7) * interval $8 from generate_series($9, $10) g` |
-| postgres | ~20 | ~45.8k | 2693.50 | `SELECT public.check_cron_health()` |
-| postgres | ~20 | ~41.6k | 2770.42 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~1.5k | ~40.5k | 27.87 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
+| postgres | ~20 | ~50.4k | 2653.54 | `SELECT public.check_cron_health()` |
+| postgres | ~20 | ~43.6k | 2724.17 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~1.6k | ~43.5k | 26.52 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
 | supabase_read_only_user | 1 | ~28.2k | 28239.11 | `select (select count(*) from pg_policies where (coalesce(qual,$1)\|\|coalesce(with_check,$2)) ~ $3) policies_com_user_roles_direto, (select count(*) from pg_policies where (coalesce(qual,$4)\|\|coalesce(with_check,$5)) ~ $6)` |
 | authenticated | ~1.6k | ~26.3k | 16.23 | `WITH pgrst_source AS ( SELECT "public"."contacts".* FROM "public"."contacts" ORDER BY "public"."contacts"."updated_at" DESC , "public"."contacts"."id" DESC LIMIT $1 OFFSET $2 ) , pgrst_source_count AS (SELECT $3 FROM "pu` |
 | authenticated | ~1.6k | ~25.8k | 15.89 | `WITH pgrst_source AS ( SELECT "public"."optimistic_lock_conflicts"."id" FROM "public"."optimistic_lock_conflicts" WHERE "public"."optimistic_lock_conflicts"."attempted_at" >= $1 LIMIT $2 OFFSET $3 ) , pgrst_source_count ` |
@@ -251,14 +251,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
-| authenticator | idle | 11 |
-| pgbouncer | idle | 2 |
+| authenticator | idle | 5 |
+| pgbouncer | idle | 1 |
 | postgres | active | 1 |
 | postgres | idle | 1 |
-| supabase_admin | active | 1 |
-| supabase_admin | idle | 8 |
+| supabase_admin | idle | 2 |
 | supabase_admin |  | 1 |
-| supabase_storage_admin | idle | 1 |
 
 
 ## Saúde dos serviços
@@ -288,11 +286,11 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
     "healthy": true,
     "info": {
       "connected_cluster": 0,
-      "db_connected": true,
+      "db_connected": false,
       "healthy": true,
       "node": "realtime@2600:1f18:67fc:ac01:13fc:1eae:9dd9:fcfe",
       "region": "us-east-1",
-      "replication_connected": true
+      "replication_connected": false
     },
     "name": "realtime",
     "status": "ACTIVE_HEALTHY"

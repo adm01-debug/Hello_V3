@@ -129,7 +129,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.queue_metrics_settings](tables/public/queue_metrics_settings.md) | table | sim | 2 | 12 | não |  |
 | [public.queue_skill_requirements](tables/public/queue_skill_requirements.md) | table | sim | 2 | 6 | não | Requisitos de habilidade que uma fila exige para distribuir por strategy = skillbased. A fila e identificada pelo name (call_queues.name). A chave do upsert do hook e (queue_name, skill_id). |
 | [public.rate_limit_alerts](tables/public/rate_limit_alerts.md) | table | sim | 3 | 11 | sim |  |
-| [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 4 | 10 | não |  |
+| [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 3 | 10 | não |  |
 | [public.rate_limit_settings](tables/public/rate_limit_settings.md) | table | sim | 2 | 8 | não |  |
 | [public.redaction_log](tables/public/redaction_log.md) | table | sim | 1 | 10 | não |  |
 | [public.renewals](tables/public/renewals.md) | table | sim | 3 | 15 | não |  |
@@ -147,7 +147,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.scorecard_criteria](tables/public/scorecard_criteria.md) | table | sim | 2 | 8 | não |  |
 | [public.scorecard_responses](tables/public/scorecard_responses.md) | table | sim | 2 | 6 | não |  |
 | [public.scorecard_templates](tables/public/scorecard_templates.md) | table | sim | 2 | 7 | não |  |
-| [public.security_alerts](tables/public/security_alerts.md) | table | sim | 4 | 12 | sim |  |
+| [public.security_alerts](tables/public/security_alerts.md) | table | sim | 3 | 12 | sim |  |
 | [public.shift_swap_suggestions](tables/public/shift_swap_suggestions.md) | table | sim | 1 | 13 | não |  |
 | [public.shift_templates](tables/public/shift_templates.md) | table | sim | 2 | 11 | não |  |
 | [public.skills](tables/public/skills.md) | table | sim | 2 | 7 | não |  |

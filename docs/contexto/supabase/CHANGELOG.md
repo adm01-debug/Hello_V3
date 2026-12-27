@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 22:11 UTC
+
+- **cron jobs** alterado (2): `131:daily-cleanup-old-logs`, `92:retencao_logs_diaria`
+- **edge functions** adicionado (1): `eventos-despachante`
+- **edge functions** removido (1): `email-inbound`
+- **edge functions** alterado (3): `database-cleanup`, `login-attempt`, `whatsapp-inbound`
+- **functions** adicionado (1): `public.registro_recusa_apagar()`
+- **functions** alterado (2): `public.call_scorecards_valida_transicao()`, `public.cleanup_old_logs()`
+- **grants** alterado (21): `public.account_lockouts:anon`, `public.account_lockouts:authenticated`, `public.account_lockouts:service_role`, `public.audit_logs:anon`, `public.audit_logs:authenticated`, `public.audit_logs:service_role`, `public.call_control_audit_logs:anon`, `public.call_control_audit_logs:authenticated`, `public.call_control_audit_logs:service_role`, `public.login_attempts:anon`, `public.login_attempts:authenticated`, `public.login_attempts:service_role`, `public.password_reset_requests:anon`, `public.password_reset_requests:authenticated`, `public.password_reset_requests:service_role`, `public.rate_limit_logs:anon`, `public.rate_limit_logs:authenticated`, `public.rate_limit_logs:service_role`, `public.security_alerts:anon`, `public.security_alerts:authenticated`, `public.security_alerts:service_role`
+- **policies (RLS)** removido (2): `public.rate_limit_logs.Admins can delete rate_limit_logs`, `public.security_alerts.Admins can delete security_alerts`
+- **triggers** adicionado (14): `public.account_lockouts.registro_nao_apaga`, `public.account_lockouts.registro_nao_trunca`, `public.audit_logs.registro_nao_apaga`, `public.audit_logs.registro_nao_trunca`, `public.call_control_audit_logs.registro_nao_apaga`, `public.call_control_audit_logs.registro_nao_trunca`, `public.login_attempts.registro_nao_apaga`, `public.login_attempts.registro_nao_trunca`, `public.password_reset_requests.registro_nao_apaga`, `public.password_reset_requests.registro_nao_trunca`, `public.rate_limit_logs.registro_nao_apaga`, `public.rate_limit_logs.registro_nao_trunca`, `public.security_alerts.registro_nao_apaga`, `public.security_alerts.registro_nao_trunca`
+
 ## 2026-12-27 20:08 UTC
 
 - **colunas** adicionado (6): `public.ia_uso_diario.avisado_em`, `public.ia_uso_diario.chamadas`, `public.ia_uso_diario.dia`, `public.ia_uso_diario.funcao`, `public.ia_uso_diario.recusadas`, `public.ia_uso_diario.teto`

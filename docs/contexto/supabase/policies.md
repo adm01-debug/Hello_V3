@@ -335,7 +335,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.rate_limit_alerts | Admins can update rate_limit_alerts | UPDATE | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.rate_limit_alerts | Admins can view rate_limit_alerts | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.rate_limit_alerts | Only admins can insert rate limit alerts | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
-| public.rate_limit_logs | Admins can delete rate_limit_logs | DELETE | PERMISSIVE | authenticated | `is_admin()` |  |
 | public.rate_limit_logs | Admins can update rate_limit_logs | UPDATE | PERMISSIVE | authenticated | `is_admin()` | `is_admin()` |
 | public.rate_limit_logs | Admins can view rate_limit_logs | SELECT | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.rate_limit_logs | Only admins can insert rate limit logs | INSERT | PERMISSIVE | authenticated |  | `is_admin_or_supervisor()` |
@@ -371,7 +370,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.scorecard_responses | View responses for accessible scorecards | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM call_scorecards cs   WHERE ((cs.id = scorecard_responses.scorecard_id) AND ((cs.agent_name = get_user_agent_name()) OR is_admin_or_supervisor()))))` |  |
 | public.scorecard_templates | Admins manage templates | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.scorecard_templates | All authenticated read templates | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
-| public.security_alerts | Admins can delete security_alerts | DELETE | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
 | public.security_alerts | Admins can update security_alerts | UPDATE | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
 | public.security_alerts | Admins can view security_alerts | SELECT | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
 | public.security_alerts | Only admins can insert security_alerts | INSERT | PERMISSIVE | authenticated |  | `(get_user_role() = 'admin'::text)` |

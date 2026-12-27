@@ -28,15 +28,15 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | compute-deal-health | compute-deal-health | ACTIVE | 20 | sim | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/compute-deal-health/index.ts |
 | data-lake-flush | data-lake-flush | ACTIVE | 68 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/data-lake-flush/index.ts |
 | database-backup | database-backup | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/database-backup/index.ts |
-| database-cleanup | database-cleanup | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/database-cleanup/index.ts |
+| database-cleanup | database-cleanup | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/database-cleanup/index.ts |
 | detect-churn-risk | detect-churn-risk | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/detect-churn-risk/index.ts |
 | detect-key-moments | detect-key-moments | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/detect-key-moments/index.ts |
 | dialer-pacing-tick | dialer-pacing-tick | ACTIVE | 66 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/dialer-pacing-tick/index.ts |
 | elevenlabs-conversation-token | elevenlabs-conversation-token | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/elevenlabs-conversation-token/index.ts |
-| email-inbound | email-inbound | ACTIVE | 20 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/email-inbound/index.ts |
 | embed-kb-article | embed-kb-article | ACTIVE | 26 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/embed-kb-article/index.ts |
 | enforce-sla | enforce-sla | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/enforce-sla/index.ts |
 | enroll-voice | enroll-voice | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/enroll-voice/index.ts |
+| eventos-despachante | eventos-despachante | ACTIVE | 1 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/eventos-despachante/index.ts |
 | export-data-lake | export-data-lake | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/export-data-lake/index.ts |
 | extract-crm-fields | extract-crm-fields | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/extract-crm-fields/index.ts |
 | forecast-call-volume | forecast-call-volume | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/forecast-call-volume/index.ts |
@@ -50,7 +50,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | global-load-test | global-load-test | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/global-load-test/index.ts |
 | health-check | health-check | ACTIVE | 25 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/health-check/index.ts |
 | ldap-sync | ldap-sync | ACTIVE | 16 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ldap-sync/index.ts |
-| login-attempt | login-attempt | ACTIVE | 4 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/login-attempt/index.ts |
+| login-attempt | login-attempt | ACTIVE | 6 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/login-attempt/index.ts |
 | notify-blocked-ip | notify-blocked-ip | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/notify-blocked-ip/index.ts |
 | notify-new-device | notify-new-device | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/notify-new-device/index.ts |
 | ocr-virtual-fax | ocr-virtual-fax | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ocr-virtual-fax/index.ts |
@@ -102,7 +102,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | webauthn-authenticate | webauthn-authenticate | ACTIVE | 20 | não | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/webauthn-authenticate/index.ts |
 | webauthn-challenge | webauthn-challenge | ACTIVE | 9 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-challenge/index.ts |
 | webhook-handler | webhook-handler | ACTIVE | 21 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webhook-handler/index.ts |
-| whatsapp-inbound | whatsapp-inbound | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-inbound/index.ts |
+| whatsapp-inbound | whatsapp-inbound | ACTIVE | 24 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-inbound/index.ts |
 | whatsapp-rewrite | whatsapp-rewrite | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-rewrite/index.ts |
 
 
