@@ -1,11 +1,10 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validate, string, optional } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 
-serve(async (req) => {
+Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
@@ -40,6 +39,15 @@ serve(async (req) => {
 
     if (!parsed.ok) {
       return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos', details: parsed.errors }), { status: 400, headers: { ...cors, 'Content-Type': 'application/json' } });
+    }
+
+    // O resultado e guardado no resumo da ligacao: so por quem pode ouvi-la. Vem antes da IA, que custa.
+    if (parsed.data.callSessionId) {
+      const { data: podeOuvir, error: acessoErr } = await supabase.rpc('ligacao_ouvivel', { p_ligacao: parsed.data.callSessionId });
+      if (acessoErr) throw acessoErr;
+      if (podeOuvir !== true) {
+        return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Ligação não encontrada' }), { status: 404, headers: { ...cors, 'Content-Type': 'application/json' } });
+      }
     }
 
     const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');

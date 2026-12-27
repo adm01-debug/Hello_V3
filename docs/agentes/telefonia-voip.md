@@ -81,9 +81,14 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   barramento.
 - **Ligação não se apaga**, com ou sem áudio: `ligacao_arquivar(id, motivo)` tira das telas e dos relatórios por
   atendente, com motivo e autor; `ligacoes_arquivadas()` lista e `ligacao_reabrir(id, motivo)` desfaz. Gestor da equipe
-  e admin.
-- **Resumo e alerta de palavra** (`meeting_summaries`, `tracker_matches`) seguem a regra do áudio: `ligacao_ouvivel(id)`.
-  Função nova que use o que foi dito numa ligação lê com a sessão de quem pede, não com a chave de serviço.
+  e admin. Na tela: Histórico, detalhe da chamada e botão Arquivadas. O servidor também precisa de motivo e autor.
+- **Tudo o que foi dito segue a regra do áudio**, gravado ou ao vivo: `call_transcriptions`,
+  `call_transcripts_searchable`, `call_summaries`, `call_analyses`, `call_key_moments`, `call_translations`,
+  `live_assist_signals`, `meeting_summaries` e `tracker_matches`. No banco, `ligacao_ouvivel(id)`. Tabela nova com texto de
+  ligação entra na mesma regra; função nova lê com a sessão de quem pede, não com a chave de serviço.
+- **Sem vínculo login, ramal e pessoa do DP, o gestor só vê o próprio.** Sumiu texto para alguém: confira o vínculo antes.
+- **Fax** (`virtual_fax` e o arquivo): autor, gestor dele e admin, por `pessoa_visivel(usuario)`. O banco preenche o autor.
+- **Desligado no DP perde o papel de gestor** (`user_roles.is_active`) quando o espelho atualiza. Volta é manual, em Papéis.
 - Volta das duas migrations: `supabase/voltas/20261227_gravacoes.sql`. Não reabre áudio nem texto: sem a frente, ninguém
   ouve.
 - Prova: `supabase/tests/gravacoes_acesso_por_papel_rls_test.sql`.
