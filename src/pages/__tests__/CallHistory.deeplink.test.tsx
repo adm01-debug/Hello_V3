@@ -8,6 +8,7 @@ const state = vi.hoisted(() => ({
   handleSessionClick: vi.fn(),
 }));
 
+vi.mock('@/components/calls/AvisoDeEquipe', () => ({ AvisoDeEquipe: () => null }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 vi.mock("@/hooks/usePageTitle", () => ({ usePageTitle: vi.fn() }));
 vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ hasRole: () => false }) }));
