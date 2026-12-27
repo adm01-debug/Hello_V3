@@ -180,11 +180,14 @@ descartável — ao mexer em RLS, não aceite essas suítes como evidência.
 
 ## O que se apaga e o que se guarda (27/12/2026)
 
-- **Registro não se apaga:** login, bloqueio de conta ou de pedido, alerta, auditoria, conferência de acesso, conflito de
-  edição, evento recebido de fora, qualidade da ligação.
-- **Contador técnico se limpa:** `performance_metrics`, `rate_limit_logs` não bloqueado, `voip_trunk_health_checks`,
-  `webhook_flush_metrics`, `cron.job_run_details`, `net._http_response`. Rotinas ligadas: `daily-cleanup-old-logs`,
-  `retencao_logs_diaria` (histórico do agendador: 7 dias) e as duas de infraestrutura.
+- **Regra do dono: guardar tudo, para sempre.** Se uma tabela pesar um dia, a saída é mover para arquivo, e não apagar.
+- **Registro não se apaga:** login, bloqueio de conta, pedido (`rate_limit_logs`), alerta, auditoria, conferência de acesso,
+  conflito de edição, evento recebido de fora, qualidade da ligação. Desde a `20261227090000` o banco recusa apagar e
+  esvaziar os de login, bloqueio, auditoria, segurança e pedido, até com a chave do servidor.
+- **Nenhuma limpeza por prazo está ligada.** `daily-cleanup-old-logs` parou na `20261227085000`; `retencao_logs_diaria` e a
+  limpeza manual das configurações, na `20261227113000`. Guarda: `supabase/tests/retencao_parada_rls_test.sql`.
+- Ainda sai sozinho só o que é infraestrutura: histórico do agendador com mais de 30 dias (`cron-watchdog-hourly`, a partir
+  de 19/01) e resposta bruta de chamada interna (`net._http_response`, que o próprio Supabase apaga em 6 horas).
 - Tabela nova que cresce entra em um dos dois grupos; na dúvida, é registro. Limpeza só por `retencao_apagar_lote`, que
   recusa o que não estiver na lista. Prova: `supabase/tests/registros_nao_se_apagam_rls_test.sql`.
 - Pausadas pela `20261227020000`, com a volta em `supabase/voltas/20261227_registros.sql`.
