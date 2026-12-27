@@ -1,5 +1,5 @@
 // Etapa 234 — resiliência de analyze-call com o provedor de IA fora do ar.
-// Prova que timeout vira 503 AI_UNAVAILABLE, 4xx/5xx vira 503 AI_SERVICE_UNAVAILABLE
+// Prova que timeout, 4xx e 5xx viram 503 AI_UNAVAILABLE
 // e corpo quebrado vira 500 INTERNAL_ERROR — sempre sem gravar nada.
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { chamadasDe, comBackendFalso, escritasDeNegocio, type Registro } from "../../_shared/testing/backend-falso.ts";
@@ -75,21 +75,21 @@ Deno.test("analyze-call: IA sem prazo devolve 503 AI_UNAVAILABLE sem gravar nada
   assertEquals(chamadasDe(registro, "api.deepseek.com").length, 1);
 });
 
-Deno.test("analyze-call: 500 do provedor devolve 503 AI_SERVICE_UNAVAILABLE", async () => {
+Deno.test("analyze-call: 500 do provedor devolve 503 AI_UNAVAILABLE", async () => {
   const { resp, body, registro } = await chamaComIa({ status: 500, body: { error: "boom" } });
   assertEquals(resp.status, 503);
-  assertEquals(body.code, "AI_SERVICE_UNAVAILABLE");
+  assertEquals(body.code, "AI_UNAVAILABLE");
   assertEquals(escritasDeNegocio(registro).length, 0);
 });
 
-Deno.test("analyze-call: 429 do provedor devolve 503 AI_SERVICE_UNAVAILABLE", async () => {
+Deno.test("analyze-call: 429 do provedor devolve 503 AI_UNAVAILABLE", async () => {
   const { resp, body, registro } = await chamaComIa({
     status: 429,
     body: { error: "rate limited" },
     headers: { "Retry-After": "30" },
   });
   assertEquals(resp.status, 503);
-  assertEquals(body.code, "AI_SERVICE_UNAVAILABLE");
+  assertEquals(body.code, "AI_UNAVAILABLE");
   assertEquals(escritasDeNegocio(registro).length, 0);
 });
 

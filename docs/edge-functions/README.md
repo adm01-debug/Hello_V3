@@ -31,7 +31,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 
 | Função | Descrição (do código) | Auth | service_role | Zod | rate | Chamadores | Segredos | Linhas |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `analyze-call` | — | autenticado | — | sim | sim | src 3 / mig 0 / edge 1 / e2e 1 | `DEEPSEEK_API_KEY` | 173 |
+| `analyze-call` | — | autenticado | — | sim | sim | src 3 / mig 0 / edge 1 / e2e 1 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 162 |
 | `analyze-contact-profile` | — | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 137 |
 | `analyze-live-utterance` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 284 |
 | `analyze-sentiment` | — | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 129 |
