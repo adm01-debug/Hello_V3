@@ -55,7 +55,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `compute-deal-health` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 115 |
 | `data-lake-flush` | edge-public-ok — invocado por cron (`pg_cron` com service_role) ou admin autenticado. | header-only | sim | sim | — | src 0 / mig 2 / edge 1 / e2e 0 | — | 190 |
 | `database-backup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 101 |
-| `database-cleanup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 112 |
+| `database-cleanup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 91 |
 | `detect-churn-risk` | Detect churn risk signals deterministically + persist + bump churn score | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 194 |
 | `detect-key-moments` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 193 |
 | `dialer-pacing-tick` | Tick do discador preditivo — invocado por pg_cron a cada minuto ou manualmente. | autenticado | sim | — | — | src 2 / mig 1 / edge 0 / e2e 0 | — | 74 |

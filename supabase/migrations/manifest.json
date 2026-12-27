@@ -1090,6 +1090,20 @@
         }
       ],
       "observacao": "Entrada da carga unica das ligacoes antigas (scripts/carga-ligacoes-bitrix). Nao carrega dado."
+    },
+    {
+      "arquivo": "20261227020000_registros_nao_se_apagam.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "cleanup_old_logs"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "purgar_logs_por_classe"
+        }
+      ],
+      "observacao": "Pausa a exclusao de registro de login, auditoria e historico; a limpeza de contador tecnico continua."
     }
   ],
   "medicao20261209": {
