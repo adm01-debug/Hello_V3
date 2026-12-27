@@ -11,9 +11,8 @@ interface ChatbotPayload {
   user_message: string;
   visitor_token?: string;
 }
-import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { validationErrorResponse } from '../_shared/contract.ts';
 
 
@@ -99,9 +98,6 @@ export async function handler(req: Request): Promise<Response> {
       });
     }
 
-    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!apiKey) throw new Error('DEEPSEEK_API_KEY não configurada');
-
     // Buscar artigos KB relevantes via full-text search (português)
     const searchTerms = body.user_message
       .toLowerCase()
@@ -165,14 +161,9 @@ ${kbContext}
 Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
 
     let aiResp: Response;
-    try { aiResp = await fetchComPrazo(AI_CHAT_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    let modelo: string;
+    try {
+      ({ resposta: aiResp, modelo } = await conversarComIa('chatbot-respond', {
         messages: [
           { role: 'system', content: systemPrompt },
           ...historyMessages,
@@ -206,22 +197,10 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
           },
         ],
         tool_choice: { type: 'function', function: { name: 'respond_to_user' } },
-      }),
-    }); } catch (err) {
-      console.error('[chatbot-respond] IA sem resposta no prazo:', err);
-      return new Response(
-        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }),
-        { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } }
-      );
-    }
-
-    if (!aiResp.ok) {
-      // 402/429 do provedor nao sao erro do cliente: para nos e indisponibilidade.
-      console.error('[chatbot-respond] AI gateway error', aiResp.status);
-      return new Response(
-        JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }),
-        { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } }
-      );
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const aiData = await aiResp.json();
@@ -264,7 +243,7 @@ Responda de forma clara, cordial e objetiva. Use markdown leve quando útil.`;
       handoff_triggered: shouldHandoff,
       handoff_reason: shouldHandoff ? parsed.handoff_reason || 'baixa_confianca' : null,
       response_time_ms: responseTimeMs,
-      model_used: AI_CHAT_MODEL,
+      model_used: modelo,
     });
     if (auditErr) console.error('chatbot-respond: falha ao gravar auditoria do bot', auditErr);
 

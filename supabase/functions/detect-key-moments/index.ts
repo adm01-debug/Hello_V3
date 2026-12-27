@@ -3,9 +3,8 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { DetectKeyMomentsBodySchema } from "./schema.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 
-const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
 
 const SYSTEM_PROMPT =
   `Você é um analista especialista em vendas e atendimento. Analise a transcrição de uma chamada e identifique momentos-chave.
@@ -47,15 +46,6 @@ Deno.serve(async (req) => {
   if (negado) return negado;
 
   try {
-    if (!DEEPSEEK_API_KEY) {
-      return new Response(
-        JSON.stringify({ code: "INTERNAL_ERROR", error: "DEEPSEEK_API_KEY not configured" }),
-        {
-          status: 500,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
-      );
-    }
 
     // Corpo que nem chega a ser JSON responde 400 INVALID_JSON do contrato unico;
     // antes o `await req.json()` cru estourava e caia no catch generico (500).
@@ -72,41 +62,18 @@ Deno.serve(async (req) => {
     const { callSessionId, transcript } = parsed.data;
     const persist = parsed.data.persist !== "false";
 
-    const { resilientFetch } = await import("../_shared/resilience.ts");
-    const aiResp = await resilientFetch(
-      "ai-gateway-keymoments",
-      AI_CHAT_URL,
-      {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${DEEPSEEK_API_KEY}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...AI_CHAT_DEFAULTS,
-          messages: [
-            { role: "system", content: SYSTEM_PROMPT },
-            { role: "user", content: `Transcrição:\n\n${transcript}` },
-          ],
-          response_format: { type: "json_object" },
-        }),
-      },
-      {
-        retry: { retries: 2, baseDelayMs: 400 },
-        breaker: { failureThreshold: 5, openDurationMs: 30_000 },
-      },
-    );
-
-    if (!aiResp.ok) {
-      const errText = await aiResp.text();
-      console.error("[detect-key-moments] AI error:", aiResp.status, errText);
-      return new Response(
-        JSON.stringify({ code: "UPSTREAM_ERROR", error: "AI request failed", status: aiResp.status }),
-        {
-          status: 502,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
-      );
+    let aiResp: Response;
+    try {
+      ({ resposta: aiResp } = await conversarComIa('detect-key-moments', {
+        messages: [
+          { role: "system", content: SYSTEM_PROMPT },
+          { role: "user", content: `Transcrição:\n\n${transcript}` },
+        ],
+        response_format: { type: "json_object" },
+      }, { insistir: true }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     const aiData = await aiResp.json();
