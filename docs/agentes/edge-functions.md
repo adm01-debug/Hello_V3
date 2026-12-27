@@ -27,6 +27,7 @@ Supabase. Ao criar função nova, **versione o `verify_jwt` dela** em `supabase/
 | `contract.ts` | **formato único de erro** (422 `VALIDATION_ERROR` / 400 `INVALID_JSON`), resolução da versão do contrato (`resolveContractVersionDetalhada`) e o registro de descontinuação (`DESCONTINUACOES`, `descontinuacaoHeaders`) — ver a seção *Descontinuar uma versão de contrato* |
 | `validator.ts` | **o único validador** (etapa 286). Tem `validateBody` (Zod, envelope `{ code, message, fields }`, 422) e, reexportados, os helpers declarativos `string`/`uuid`/`number`/`boolean`/`optional`/`array`/`oneOf`/`validate` (contrato `{ ok, data }` ou `{ ok, errors }`). Importe sempre daqui — `validate.ts` foi apagado e o `deno check` reprova quem tentar usá-lo |
 | `numeric-schemas.ts` (12 exports) · `external-payload-schemas.ts` | schemas Zod numéricos e de payload externo, com testes Deno ao lado |
+| `ai-chat.ts` | **chat de IA**: `conversarComIa('<nome da função>', corpo)`. Escolhe o provedor (DeepSeek, OpenRouter de reserva), pede vaga no teto do dia e lança `IaIndisponivelError` com o texto para a pessoa |
 | `hmac.ts` | assinatura/validação HMAC de webhook |
 | `rate-limit.ts` (3 exports) | limite de taxa |
 | `resilience.ts` (12 exports) | retry / circuit breaker / timeout |
