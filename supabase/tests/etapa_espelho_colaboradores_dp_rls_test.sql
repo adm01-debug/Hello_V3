@@ -35,6 +35,9 @@ BEGIN
   IF NOT has_table_privilege('service_role', 'public.rh_colaboradores_espelho', 'INSERT,UPDATE') THEN
     RAISE EXCEPTION 'ETAPA_ESPELHO_DP: service_role nao pode gravar no espelho';
   END IF;
+  IF NOT has_table_privilege('authenticated', 'public.rh_colaboradores_espelho', 'SELECT') THEN
+    RAISE EXCEPTION 'ETAPA_ESPELHO_DP: quem esta logado nao le o espelho (a tela de Ramais fica sem o cargo)';
+  END IF;
   IF has_table_privilege('anon', 'public.rh_colaboradores_espelho', 'SELECT') THEN
     RAISE EXCEPTION 'ETAPA_ESPELHO_DP: anon le o espelho (dado pessoal)';
   END IF;
