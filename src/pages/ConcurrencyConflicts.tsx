@@ -43,9 +43,8 @@ export default function ConcurrencyConflicts() {
         </p>
         <p className="text-xs text-muted-foreground">
           O gatilho <code className="font-mono">enforce_optimistic_lock</code> só grava uma linha quando a
-          atualização envia <code className="font-mono">version</code> e ele está desatualizado. O cron{' '}
-          <code className="font-mono">cleanup-lock-conflicts-weekly</code> apaga registros com mais de 90 dias,
-          então esta tela nunca mostra histórico mais longo que isso.
+          atualização envia <code className="font-mono">version</code> e ele está desatualizado. Os registros não são
+          apagados.
         </p>
       </header>
 
