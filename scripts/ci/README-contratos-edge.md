@@ -1,7 +1,7 @@
 # Guard de contrato de corpo das edge functions
 
-Medido em 26/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
-**100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (as 61 com
+Medido em 27/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
+**101 edges com `index.ts`, 62 leem corpo, 62 com schema Zod consumido (as 62 com
 teste de contrato), 0 sem schema — as DUAS allowlists estao vazias.**
 
 > Historico das medicoes desta pagina. Em 25/12/2026: **37 com schema Zod consumido
@@ -12,7 +12,13 @@ teste de contrato), 0 sem schema — as DUAS allowlists estao vazias.**
 > teste ganharam `<edge>/__tests__/contrato.test.ts`: dai **32 -> 60 com teste** e
 > **29 -> 1** na allowlist de teste (so `whatsapp-inbound`). Ainda em 26/12/2026,
 > `whatsapp-inbound` ganhou o seu `__tests__/contrato.test.ts` (22 casos chamando o
-> handler): **60 -> 61 com teste** e **1 -> 0** na allowlist de teste.
+> handler): **60 -> 61 com teste** e **1 -> 0** na allowlist de teste. Em 27/12/2026,
+> a `main` trouxe `ouvir-gravacao`, que valida com schema Zod declarado no proprio
+> `index.ts:20` (`const Corpo = z.object({ gravacao_id: z.string().uuid() })`): o
+> guard so enxergava identificador `*Schema` importado e a acusava de ler corpo sem
+> schema. Passou a aceitar tambem o schema declarado no modulo da propria edge, e ela
+> ganhou `__tests__/contrato.test.ts` (8 casos chamando o handler): **61 -> 62 com
+> schema e com teste**.
 
 ## O que o guard cobre
 
@@ -144,8 +150,8 @@ VALIDATION_ERROR_CODE, fields, 422, ...)` dentro do `validateBody` (declarado em
 `_shared/validator.ts:88`). Afrouxar a regra do teste reabriria o buraco para edge
 nova; a lista mantem a conta a vista.
 
-Quem ja tem teste de contrato: **61 edges** — `ls -d supabase/functions/*/__tests__/contrato.test.ts | wc -l`
-devolve `61` em 26/12/2026, e o guard imprime o mesmo numero. Sao os 24 da migracao
+Quem ja tem teste de contrato: **62 edges** — `ls -d supabase/functions/*/__tests__/contrato.test.ts | wc -l`
+devolve `62` em 27/12/2026, e o guard imprime o mesmo numero. Sao os 24 da migracao
 listados acima, mais `login-attempt`, `request-password-reset`,
 `teams-fetch-recordings`, `webhook-handler`, mais `chat-widget-session`,
 `chatbot-respond`, `check-alerts` e `transcribe-recording`, mais as 28 que sairam da
