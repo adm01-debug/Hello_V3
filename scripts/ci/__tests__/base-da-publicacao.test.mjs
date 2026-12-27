@@ -102,6 +102,13 @@ test('arquivo renomeado conta com os dois nomes', () => {
   assert.deepEqual(r.arquivos(a, ''), ['_shared/novo.ts', '_shared/velho.ts']);
 });
 
+test('nome com acento sai inteiro, sem aspas do git', () => {
+  const r = repositorio();
+  const a = r.commit({ 'f1/index.ts': '1' });
+  r.commit({ 'f1/saudação.ts': '1' });
+  assert.deepEqual(r.arquivos(a, ''), ['f1/saudação.ts']);
+});
+
 test('sem ponto de partida o comando falha', () => {
   const r = repositorio();
   r.commit({ 'f1/index.ts': '1' });
@@ -112,7 +119,7 @@ test('sem ponto de partida o comando falha', () => {
 test('quem publica ou remove funcao usa a mesma fila, sem cancelar ninguem', () => {
   for (const nome of ['deploy-edge', 'deploy-edge-functions', 'remover-edge-function']) {
     const y = readFileSync(`.github/workflows/${nome}.yml`, 'utf8');
-    assert.match(y, /^concurrency:\n(?: +#.*\n)*  group: deploy-edge\n  queue: max\n  cancel-in-progress: false$/m, nome);
+    assert.match(y, /^concurrency:\n(?: +#.*\n)* {2}group: deploy-edge\n {2}queue: max\n {2}cancel-in-progress: false$/m, nome);
   }
 });
 

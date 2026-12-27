@@ -42,7 +42,7 @@ function contem(a, b) {
 
 /** So o caminho da main: o que nasceu e morreu dentro de um ramo nunca foi publicado. Renomear conta os dois nomes. */
 export function arquivosDesde(base) {
-  const saida = git('log', '--first-parent', '--diff-merges=first-parent', '--no-renames', '--format=', '--name-only', `${base}..HEAD`, '--', RAIZ);
+  const saida = git('-c', 'core.quotePath=false', 'log', '--first-parent', '--diff-merges=first-parent', '--no-renames', '--format=', '--name-only', `${base}..HEAD`, '--', RAIZ);
   return [...new Set(saida.split('\n').filter(Boolean))].sort();
 }
 

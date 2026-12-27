@@ -44,7 +44,8 @@ corrigida na etapa 286 e tem teste em `_shared/__tests__/validate-schema_test.ts
 `schema.ts`) ou `_shared` importado (`scripts/ci/edges-a-publicar.mjs`). Função que não está no ar só entra se mudou a pasta
 dela: mexer em `_shared` não publica de carona. Mudar um `_shared` muito usado republica dezenas de funções.
 A conta parte da última publicação que deu certo: o que falhou sobe na execução seguinte, sempre na versão atual da main.
-Publicar e remover usam a mesma fila, uma de cada vez.
+Publicar e remover usam a mesma fila, uma de cada vez. Não repita execução criada antes de 27/12/2026: ela usa o fluxo
+antigo e põe a versão velha no ar.
 
 ## Padrão de uma função nova
 
