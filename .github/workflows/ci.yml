@@ -6,9 +6,11 @@ on:
   pull_request:
     branches: [main]
 
+# Em PR, commit novo cancela o run anterior. Na main, quem esta rodando termina e no maximo um
+# espera: cancelar tambem ali deixou 4 runs seguidos da main sem terminar em 27/12/2026.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
