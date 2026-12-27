@@ -18,6 +18,9 @@ begin
   execute p_sql; get diagnostics v_n = row_count; return 'linhas=' || v_n;
 exception when others then return sqlstate;
 end $$;
+create function pg_temp.avisos(p_funcao text) returns bigint language sql volatile as $$
+  select count(distinct created_at) from public.notifications where source_id like 'ia\_teto:' || p_funcao || ':%'
+$$;
 create function pg_temp.vagas(p_funcao text, p_vezes int) returns text language plpgsql as $$
 declare v text := '';
 begin
@@ -60,19 +63,35 @@ begin
   perform pg_temp.cobrar('aviso: um para a admin ativa, nenhum para os demais', (select string_agg(case user_id when v_duda then 'duda' when v_nina then 'nina' when v_gil then 'gil' end, ',')
     from public.notifications where source_id = 'ia_teto:ia-teste:' || v_hoje and user_id in (v_duda, v_nina, v_gil)), 'duda');
   perform pg_temp.cobrar('uma funcao nao gasta a vaga da outra', pg_temp.vagas('ia-teste-outra', 1), 'S');
-  perform pg_temp.cobrar('zero desliga, sem aviso', pg_temp.vagas('ia-teste-zero', 2) || (select count(*) from public.notifications where source_id like 'ia\_teto:ia-teste-zero:%'), 'nn0');
+  perform pg_temp.cobrar('zero desliga, sem aviso', pg_temp.vagas('ia-teste-zero', 2) || pg_temp.avisos('ia-teste-zero'), 'nn0');
 
   -- ---- 3. muda a configuracao, vira o dia, configuracao ruim --------------------------
   update public.system_settings set value = '{"padrao": 4}' where key = 'ia_teto_diario';
   perform pg_temp.cobrar('teto maior vale na hora', pg_temp.vagas('ia-teste', 2), 'Sn');
+  perform pg_temp.cobrar('atingiu de novo no mesmo dia: continua um aviso', (select count(*) from public.notifications
+    where source_id = 'ia_teto:ia-teste:' || v_hoje and user_id = v_duda), 1::bigint);
+  perform pg_temp.vagas('ia-teste-baixou', 3);
+  update public.system_settings set value = '{"padrao": 2}' where key = 'ia_teto_diario';
+  perform pg_temp.cobrar('sem aviso antes de baixar', pg_temp.avisos('ia-teste-baixou'), 0::bigint);
+  perform pg_temp.cobrar('teto baixou para menos do que ja usou: recusa e avisa uma vez', pg_temp.vagas('ia-teste-baixou', 2) || pg_temp.avisos('ia-teste-baixou'), 'nn1');
+  update public.system_settings set value = '{"padrao": 4}' where key = 'ia_teto_diario';
   update public.ia_uso_diario set dia = v_hoje - 1 where funcao = 'ia-teste';
   perform pg_temp.cobrar('no dia seguinte volta', pg_temp.vagas('ia-teste', 1), 'S');
-  for v_p in select * from (values ('{}'), ('{"padrao": -5}'), ('{"padrao": "muito"}'), ('{"padrao": 2.5}'), ('{"padrao": 99999999999}'), ('[]'), ('null')) x(j) loop
+  for v_p in select * from (values ('{}'), ('{"padrao": -5}'), ('{"padrao": "muito"}'), ('{"padrao": 2.5}'), ('{"padrao": 99999999999}'), ('[]'), ('null'),
+      ('{"padrao": 9, "funcoes": {"ia-teste-ruim": null}}'), ('{"padrao": 9, "funcoes": {"ia-teste-ruim": "x"}}'), ('{"padrao": 9, "funcoes": "x"}')) x(j) loop
     update public.system_settings set value = v_p.j::jsonb where key = 'ia_teto_diario';
     perform pg_temp.cobrar('configuracao ' || v_p.j || ' nao gasta', pg_temp.vagas('ia-teste-ruim', 1), 'n');
   end loop;
   delete from public.system_settings where key = 'ia_teto_diario';
   perform pg_temp.cobrar('sem configuracao nao gasta', pg_temp.vagas('ia-teste-ruim', 1), 'n');
+  perform pg_temp.cobrar('configuracao invalida avisa, uma vez', (select count(*) || ' ' || min(title) from public.notifications
+    where source_id = 'ia_teto:ia-teste-ruim:' || v_hoje and user_id = v_duda), '1 Limite diário de IA mal configurado');
+  -- O sino fora do ar nao derruba a reserva, e o aviso sai na chamada seguinte.
+  insert into public.system_settings (key, value) values ('ia_teto_diario', '{"padrao": 1}');
+  alter table public.notifications add constraint ia_teste_sino_quebrado check (source_id not like 'ia\_teto:ia-teste-sino:%') not valid;
+  perform pg_temp.cobrar('sino quebrado: a vaga sai', pg_temp.vagas('ia-teste-sino', 2) || pg_temp.avisos('ia-teste-sino'), 'Sn0');
+  alter table public.notifications drop constraint ia_teste_sino_quebrado;
+  perform pg_temp.cobrar('sino voltou: avisa', pg_temp.vagas('ia-teste-sino', 1) || pg_temp.avisos('ia-teste-sino'), 'n1');
   perform pg_temp.cobrar('nome fora do padrao', pg_temp.tentar('select public.ia_reservar(''x; drop'')'), '23514');
 
   -- ---- 4. quem le e quem chama --------------------------------------------------------
