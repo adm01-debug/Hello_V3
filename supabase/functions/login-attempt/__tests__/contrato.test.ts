@@ -230,7 +230,7 @@ Deno.test("login-attempt (handler): e-mail chega normalizado na RPC de lockout",
   assertEquals(res.status, 200);
   await res.body?.cancel();
 
-  const rpcLockout = chamadas.filter((c) => c.url.includes("/rest/v1/rpc/check_login_lockout"));
+  const rpcLockout = chamadas.filter((c) => c.url.includes("/rest/v1/rpc/login_situacao"));
   assertEquals(rpcLockout.length, 1, `RPC de lockout nao foi chamada: ${JSON.stringify(chamadas.map((c) => c.url))}`);
-  assertEquals(JSON.parse(rpcLockout[0].corpo ?? "{}"), { p_email: "joao@exemplo.com" });
+  assertEquals(JSON.parse(rpcLockout[0].corpo ?? "{}"), { p_email: "joao@exemplo.com", p_endereco: "0.0.0.0" });
 });
