@@ -1,13 +1,14 @@
 # Guard de contrato de corpo das edge functions
 
-Medido em 25/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
-**100 edges com `index.ts`, 61 leem corpo, 37 com schema Zod consumido (4 delas com
-teste de contrato, 33 na allowlist de teste), 24 sem schema (todas na allowlist).**
+Medido em 26/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
+**100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (32 delas com
+teste de contrato, 29 na allowlist de teste), 0 sem schema — a `ALLOWLIST` esta vazia.**
 
-> A versao anterior deste arquivo dizia "61 leem corpo, 37 com schema de contrato,
-> 24 na allowlist" medindo um guard que so olhava `index.ts`: ali eram **60** e
-> **36**. A conta fecha em 61/37 agora porque o guard passou a ler tambem os `.ts`
-> irmaos, e `webhook-handler` (que le o corpo em `handler.ts`) entrou na conta.
+> Em 25/12/2026 esta pagina media **37 com schema Zod consumido (4 com teste), 24 sem
+> schema (todas na allowlist)**. As 24 foram migradas para `_shared/contract.ts`: cada
+> uma ganhou `<edge>/schema.ts` com schema Zod consumido por `parseContract` e
+> `<edge>/__tests__/contrato.test.ts`. Dai os dois saltos — 37 -> 61 com schema e
+> 4 -> 28 com teste — e o zero na `ALLOWLIST`.
 
 ## O que o guard cobre
 
@@ -40,9 +41,9 @@ Conta como schema de contrato — as tres exigencias juntas:
    `validateBody`, `parseContract` ou `parseNumericSafely`, ou ser usado em
    `Schema.safeParse(...)` / `Schema.parse(...)`. O repasse por variavel local
    (`const s = v === 'v2' ? ASchema : BSchema; parseNumericSafely(s, ...)`, como em
-   `webhook-handler/handler.ts:84`) e seguido ate o import de origem.
-   `.safeParse()` conta porque `chat-widget-session/index.ts:31` e
-   `chatbot-respond/index.ts:49` validam assim e montam o 422 com `campo()` de
+   `webhook-handler/handler.ts:88`) e seguido ate o import de origem.
+   `.safeParse()` conta porque `chat-widget-session/index.ts:30` e
+   `chatbot-respond/index.ts:51` validam assim e montam o 422 com `campo()` de
    `_shared/contract.ts` — e consumo real, nao atalho.
 3. **Teste de contrato** em `<endpoint>/__tests__/contrato.test.ts`.
 
@@ -92,42 +93,37 @@ devolve nada): a linha a adicionar esta no fim deste arquivo; mexer em
 Ambas sao **divida registrada**, nao atalho, e o guard imprime o tamanho das duas em
 toda execucao.
 
-### `ALLOWLIST` — 24 edges que leem corpo sem schema de contrato
+### `ALLOWLIST` — vazia desde 26/12/2026
 
-Cada entrada traz onde a validacao de hoje mora **e qual corpo de erro ela devolve
-de fato**, medido entrada por entrada com
-`grep -n 'validate(\|BAD_REQUEST\|VALIDATION_ERROR\|createErrorResponse(\|status: 400' supabase/functions/<edge>/index.ts`.
+As 24 entradas que ela guardava foram migradas para o contrato unico. Eram as edges
+que validavam com o validador declarativo legado (`validate(body, {...})`, de
+`_shared/validate-schema.ts`), com o schema inline no `index.ts`, mais
+`auto-scorecard`, que nao tinha schema algum. Hoje cada uma tem
+`<edge>/schema.ts` (schema Zod consumido por `parseContract`) e
+`<edge>/__tests__/contrato.test.ts` provando o 422 `VALIDATION_ERROR` e o 400
+`INVALID_JSON`:
 
-A versao anterior desta pagina dizia "23 delas respondem `400 { code: "BAD_REQUEST", error, details }`".
-**Era falso para tres.** A reparticao real, medida em 25/12/2026:
+analyze-contact-profile, analyze-live-utterance, analyze-sentiment,
+analyze-talk-ratio, auto-scorecard, compute-best-time, detect-key-moments,
+embed-kb-article, enroll-voice, extract-crm-fields, notify-blocked-ip,
+notify-new-device, realtime-analysis, record-consent, redact-sensitive-audio,
+score-call-attempt, search-calls, send-notification, voip-anomaly-remediation,
+voip-diagnostic-voice-qa, voip-executive-narrative, voip-recommendation-simulate,
+webauthn-challenge, whatsapp-rewrite.
 
-| Corpo de erro de validacao | Quantas | Quais |
-|---|---|---|
-| 400 `{ code: "BAD_REQUEST", error, details }` | 17 | analyze-contact-profile, analyze-live-utterance, analyze-sentiment, analyze-talk-ratio, detect-key-moments, enroll-voice, extract-crm-fields, realtime-analysis, record-consent, redact-sensitive-audio, search-calls, send-notification, voip-anomaly-remediation, voip-diagnostic-voice-qa, voip-executive-narrative, voip-recommendation-simulate, whatsapp-rewrite |
-| 400 **sem `code`** | 4 | compute-best-time (`index.ts:32`), score-call-attempt (`index.ts:31`), webauthn-challenge (`index.ts:38`, `{ success: false }`), auto-scorecard (`index.ts:57`, `{ error: "call_session_id required" }`) |
-| **nenhum 400**: ja respondem 422 `VALIDATION_ERROR` | 2 | notify-blocked-ip (`index.ts:77`), notify-new-device (`index.ts:103`) |
-| mista: 422 em dois pontos + um 400 sem `code` | 1 | embed-kb-article (422 em `index.ts:54` e `index.ts:73`; 400 `{ error: "Missing input" }` em `index.ts:69`) |
+Oito dessas pastas passaram a ter `handler.ts` (o `index.ts` ficou so com
+`serve(handler)`, como `webhook-handler` ja fazia), porque `serve(...)` do std nao
+da para testar com o `capturarHandler` de `_shared/__tests__/capture-handler.ts`.
+Dois testes que varriam o repositorio liam **so** `index.ts` e deixaram de enxergar
+a chamada de IA dessas edges; os dois passaram a ler `index.ts` + `handler.ts`
+(`_shared/__tests__/rate-limit-fecha_test.ts`, `_shared/ai-gateway_test.ts`), o que
+devolve as mesmas 11 edges de IA e 20 de chat que a `main` enxerga.
 
-Detalhes das tres que estavam descritas errado:
+O mapa continua no codigo, vazio: e o lugar onde uma divida nova se registra com o
+motivo medido, e sem entrada o guard falha para qualquer edge que leia corpo sem
+schema de contrato.
 
-- **notify-blocked-ip** e **notify-new-device** nao tem **nenhum** 400
-  (`grep -c 400 supabase/functions/notify-blocked-ip/index.ts` = `0`, idem para
-  notify-new-device). A unica falha de corpo ja sai em 422 `VALIDATION_ERROR`, e
-  nesta branch os `fields` passaram a usar `campo()` de `_shared/contract.ts`
-  (`notify-blocked-ip/index.ts:80`, `notify-new-device/index.ts:106`). O que ainda
-  foge do formato unico e so a `message`: `"Dados inválidos"` em vez de
-  `"Validation failed"`. Elas ficam na allowlist porque o schema (`bodySchema`)
-  continua local, fora da convencao `<endpoint>/schema.ts`.
-- **embed-kb-article** responde 422 `"Validation failed"` em dois pontos
-  (`index.ts:54` e `index.ts:73`, ja com `campo()`) e um 400
-  `{ error: "Missing input" }` **sem `code`** em `index.ts:69`, quando nem `text`
-  nem `record` vem no corpo.
-
-Na mesma branch, `chat-widget-session/index.ts` e `chatbot-respond/index.ts`
-tambem passaram a montar os `fields` com `campo()` — essas duas ja tem
-`schema.ts`, entao nunca estiveram na `ALLOWLIST`; estao na `ALLOWLIST_TESTE`.
-
-### `ALLOWLIST_TESTE` — 33 edges com schema, sem teste de contrato
+### `ALLOWLIST_TESTE` — 29 edges com schema, sem teste de contrato
 
 Edges que ja tem schema Zod consumido pelo codigo, mas ainda nao tem
 `__tests__/contrato.test.ts`. Elas **nao** voltam para a `ALLOWLIST`: o schema
@@ -136,8 +132,11 @@ que linha, e de onde sai o 422 (quase sempre `_shared/validator.ts:88`, o
 `validateBody`). Afrouxar a regra do teste reabriria o buraco para edge nova; a
 lista mantem a conta a vista.
 
-Quem ja tem teste de contrato (4): `login-attempt`, `request-password-reset`,
-`teams-fetch-recordings`, `webhook-handler`.
+Quem ja tem teste de contrato (32): os 24 da migracao listados acima mais
+`login-attempt`, `request-password-reset`, `teams-fetch-recordings`,
+`webhook-handler` e, desde 26/12/2026, `chat-widget-session`, `chatbot-respond`,
+`check-alerts` e `transcribe-recording` — as quatro que sairam da `ALLOWLIST_TESTE`
+ao receberem a matriz de casos do 422 do formato unico.
 
 `whatsapp-inbound` fica na lista mesmo tendo `contract.test.ts` e `schema_test.ts`
 na pasta: os dois so exercitam o schema (zero assercao de status 422), entao nao
@@ -156,6 +155,22 @@ provam o contrato da resposta.
    de verdade: `supabase/functions/request-password-reset/__tests__/contrato.test.ts`.
 4. Apague a entrada das allowlists. O guard falha se voce esquecer o passo 4 depois
    do 1 ou do 3 — allowlist suja e erro, nao aviso.
+
+## Divida conhecida fora do guard
+
+As tres exigencias acima nao alcancam ponto de falha de corpo que roda **depois** do
+`validateBody`/`parseContract`: o guard ve o schema e o teste, nao o `if` seguinte.
+Reconferido em 26/12/2026, um a um, com `sed -n '<N>p' supabase/functions/<edge>/index.ts`,
+resta **um**:
+
+- **`generate-coaching/index.ts:57`** — ramo morto. O `if (!agentId || typeof agentId
+  !== 'string')` responde 400 `{ code: "BAD_REQUEST", error: "Dados inválidos" }`
+  (`index.ts:58`), mas nenhum payload o alcanca: `agentId` e `requiredId` =
+  `z.string().min(1).max(ID_MAX)` (`_shared/ai-body-schemas.ts:12,39`), entao corpo
+  sem o campo, com texto vazio ou com tipo errado ja sai em 422 `VALIDATION_ERROR`
+  pelo `validateBody` (`_shared/validator.ts:88`), e corpo nao-JSON em 400
+  `INVALID_JSON`. Codigo morto, nao divergencia alcancavel — por isso nao entra na
+  `ALLOWLIST`, que e para edge que le corpo **sem** schema de contrato.
 
 ## Linha para o dono registrar no CI
 

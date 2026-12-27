@@ -36,6 +36,11 @@
  * falha se uma edge NOVA aparecer fora delas e falha tambem se uma entrada ficar
  * suja (ja resolvida, ou edge que nem le mais corpo / nem existe mais).
  *
+ * Estado medido em 26/12/2026 com `node scripts/ci/check-contratos-edge.mjs --check`:
+ * 100 edges com `index.ts`, 61 leem corpo, 61 com schema Zod consumido (32 com
+ * teste de contrato, 29 na `ALLOWLIST_TESTE`), 0 sem schema. A `ALLOWLIST` esta
+ * VAZIA: as 24 entradas que ela guardava foram migradas para `_shared/contract.ts`.
+ *
  * Uso: node scripts/ci/check-contratos-edge.mjs [--check]
  */
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -44,58 +49,32 @@ import { dirname, join } from 'node:path';
 const FUNCTIONS_DIR = 'supabase/functions';
 
 /**
- * Divida de SCHEMA. Medida em 25/12/2026, entrada por entrada, com
- * `grep -n 'validate(\|BAD_REQUEST\|VALIDATION_ERROR\|createErrorResponse(\|status: 400' supabase/functions/<edge>/index.ts`.
- * Cada entrada diz onde a validacao de hoje mora E qual corpo de erro ela
- * devolve de fato — o ledger anterior dizia "responde 400 BAD_REQUEST" para
- * todas, e isso era falso para tres delas.
+ * Divida de SCHEMA: ZERADA em 26/12/2026.
  *
- * Reparticao real das 24:
- *   17 respondem 400 `{ code: "BAD_REQUEST", error, details }`;
- *    4 respondem 400 SEM `code` (compute-best-time, score-call-attempt,
- *      webauthn-challenge, auto-scorecard);
- *    2 NAO respondem 400 em lugar nenhum — ja saem em 422 VALIDATION_ERROR
- *      (notify-blocked-ip, notify-new-device);
- *    1 e mista: 422 em dois pontos e um 400 sem `code` (embed-kb-article).
+ * As 24 entradas que este mapa guardava — as edges que validavam com o validador
+ * declarativo legado (`validate(body, {...})`, de `_shared/validate-schema.ts`),
+ * com o schema inline no `index.ts`, mais `auto-scorecard`, que nao tinha schema
+ * algum — foram migradas para o contrato unico de `_shared/contract.ts`: cada uma
+ * ganhou `<edge>/schema.ts` com schema Zod consumido por `parseContract` e
+ * `<edge>/__tests__/contrato.test.ts` provando o 422 `VALIDATION_ERROR` e o 400
+ * `INVALID_JSON`.
  *
- * As 23 primeiras validam com o validador declarativo legado
- * (`validate(body, {...})`, de `_shared/validate-schema.ts`): tem validacao, mas
- * o schema mora inline no `index.ts`, fora da convencao `<endpoint>/schema.ts`
- * que o registry le. `auto-scorecard` e o pior caso: nao tem schema nenhum.
+ * Medido em 26/12/2026: `node scripts/ci/check-contratos-edge.mjs --check` imprime
+ * `61 leem corpo | 61 com schema Zod consumido | 0 sem schema (0 na allowlist)` e
+ * `deno test -A --no-check --no-lock supabase/functions/` fecha verde.
+ *
+ * O mapa fica aqui, vazio, de proposito: e onde uma divida nova se registra com o
+ * motivo medido, e sem entrada o guard falha para qualquer edge que leia corpo sem
+ * schema de contrato.
  */
 const ALLOWLIST = new Map([
-  // -- validador declarativo legado inline, erro em 400 { code: "BAD_REQUEST" } --
-  ['analyze-contact-profile', 'validate(body, { contactId }) em index.ts:35; 400 { code: "BAD_REQUEST", error: "Dados invalidos" } em index.ts:37'],
-  ['analyze-live-utterance', 'validate(body, {...}) em index.ts:59; 400 { code: "BAD_REQUEST", error: "Dados invalidos" } em index.ts:69'],
-  ['analyze-sentiment', 'validate(body, {...}) em index.ts:36; 400 { code: "BAD_REQUEST", error: "Dados invalidos" } em index.ts:42'],
-  ['analyze-talk-ratio', 'validate(body, {...}) em index.ts:45, com validador de segmento a mao; 400 { code: "BAD_REQUEST", error: "Invalid input" } em index.ts:58'],
-  ['detect-key-moments', 'validate(body, {...}) em index.ts:60; 400 { code: "BAD_REQUEST", error: "Invalid input" } em index.ts:68'],
-  ['enroll-voice', 'validate so do label em index.ts:42 (body.embedding, number[] ou number[][], e checado a mao); 400 { code: "BAD_REQUEST" } em index.ts:46 e index.ts:58'],
-  ['extract-crm-fields', 'validate(body, {...}) em index.ts:49; 400 { code: "BAD_REQUEST", error: "Dados invalidos" } em index.ts:56'],
-  ['realtime-analysis', 'validate(body, {...}) em index.ts:40; 400 { code: "BAD_REQUEST", error: "Dados invalidos" } em index.ts:47'],
-  ['record-consent', 'validate(body, {...}) em index.ts:31, com oneOf de canal e tipo de consentimento; 400 { code: "BAD_REQUEST", error: "Validation failed" } em index.ts:42'],
-  ['redact-sensitive-audio', 'validate(body, { callSessionId }) em index.ts:46; 400 { code: "BAD_REQUEST", error: "Dados invalidos" } em index.ts:50'],
-  ['search-calls', 'validate(body, {...}) em index.ts:35, com limit/offset numericos; 400 { code: "BAD_REQUEST", error: "Invalid input" } em index.ts:47'],
-  ['send-notification', 'validate(body, notificationSchema) em index.ts:55; notificationSchema e local, nao e schema de contrato; 400 { code: "BAD_REQUEST", error: "Dados invalidos" } em index.ts:57'],
-  ['voip-anomaly-remediation', 'validate(body, {...}) em index.ts:131; 400 { code: "BAD_REQUEST", error: "Invalid params" } em index.ts:140'],
-  ['voip-diagnostic-voice-qa', 'validate(body, {...}) em index.ts:79; 400 { code: "BAD_REQUEST", error: "Invalid params" } em index.ts:84'],
-  ['voip-executive-narrative', 'validate(body, {...}) em index.ts:76; 400 { code: "BAD_REQUEST", error: "Invalid params" } em index.ts:81'],
-  ['voip-recommendation-simulate', 'validate(body, {...}) em index.ts:159; 400 { code: "BAD_REQUEST", error: "Invalid JSON" } proprio em index.ts:156 e 400 { code: "BAD_REQUEST", error: "Invalid params" } em index.ts:167'],
-  ['whatsapp-rewrite', 'validate(body, {...}) em index.ts:55; 400 { code: "BAD_REQUEST", error: "Dados invalidos" } em index.ts:63'],
-  // -- validador legado, mas o 400 sai SEM `code` (nem BAD_REQUEST e) --
-  ['compute-best-time', 'validate(body, { contact_id? }) em index.ts:31; corpo inteiro e opcional (chamada por cron); 400 { error: "Validation failed", details } SEM code em index.ts:32'],
-  ['score-call-attempt', 'validate(body, {...}) em index.ts:26; 400 { error: "Validation failed", details } SEM code em index.ts:31'],
-  ['webauthn-challenge', 'validate(body, { email? }) em index.ts:36; 400 { success: false, error: "Payload invalido" } SEM code em index.ts:38 (e o mesmo formato em index.ts:42 para email ausente)'],
-  // -- ja respondem 422 VALIDATION_ERROR; falta so o schema sair do index.ts --
-  ['notify-blocked-ip', 'validate(await req.json(), bodySchema) em index.ts:75; bodySchema e local, nao e schema de contrato. NAO responde 400 em lugar nenhum (grep -c 400 = 0): a unica falha de corpo e 422 VALIDATION_ERROR em index.ts:77, ja com campo() de contract.ts — so a message continua "Dados invalidos" em vez de "Validation failed"'],
-  ['notify-new-device', 'validate(await req.json(), bodySchema) em index.ts:101; bodySchema e local, nao e schema de contrato. NAO responde 400 em lugar nenhum (grep -c 400 = 0): a unica falha de corpo e 422 VALIDATION_ERROR em index.ts:103, ja com campo() de contract.ts — so a message continua "Dados invalidos" em vez de "Validation failed"'],
-  ['embed-kb-article', 'validate(body, { text?, record? }) em index.ts:49; aceita payload de webhook do Supabase e payload manual. Mista: 422 VALIDATION_ERROR "Validation failed" em index.ts:54 e index.ts:73 (ja com campo() de contract.ts) e um 400 { error: "Missing input" } SEM code em index.ts:69'],
-  // -- sem schema algum --
-  ['auto-scorecard', 'sem schema: le body.call_session_id ?? body.callSessionId e checa a mao em index.ts:57; 400 { error: "call_session_id required" } SEM code na mesma linha'],
+  // vazio desde 26/12/2026 — nenhuma edge le corpo sem schema de contrato.
 ]);
 
 /**
- * Divida de TESTE, medida em 25/12/2026: edges que JA tem schema Zod de contrato
+ * Divida de TESTE, 29 entradas (33 reconferidas em 26/12/2026 — `chat-widget-session`,
+ * `chatbot-respond`, `check-alerts` e `transcribe-recording` sairam na mesma data, ja com
+ * `__tests__/contrato.test.ts`): edges que JA tem schema Zod de contrato
  * consumido pelo codigo, mas ainda nao tem `__tests__/contrato.test.ts`. Elas nao
  * voltam para a `ALLOWLIST` (o schema existe e vale), so ficam marcadas aqui ate
  * alguem escrever a matriz de casos. Afrouxar a regra do teste deixaria o buraco
@@ -104,9 +83,6 @@ const ALLOWLIST = new Map([
 const ALLOWLIST_TESTE = new Map([
   ['analyze-call', 'AnalyzeCallSchema (./schema.ts) consumido por validateBody() em index.ts:67; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['approve-password-reset', 'ApprovePasswordResetBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:58; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['chat-widget-session', 'ChatWidgetSessionSchema (./schema.ts) consumido por safeParse() em index.ts:31; 422 montado na propria edge com campo() de _shared/contract.ts — falta a matriz de casos'],
-  ['chatbot-respond', 'ChatbotRespondSchema (./schema.ts) consumido por safeParse() em index.ts:49; 422 montado na propria edge com campo() de _shared/contract.ts — falta a matriz de casos'],
-  ['check-alerts', 'CheckAlertsBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:27; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['check-calling-hours', 'CheckCallingHoursBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:34; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['check-dnc', 'CheckDncBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:35; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['compute-account-health', 'AccountIdBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:23; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
@@ -126,7 +102,6 @@ const ALLOWLIST_TESTE = new Map([
   ['score-call', 'ScoreCallBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:34; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['send-survey', 'SendSurveyBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:15; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['sip-config', 'SipConfigBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:48; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['transcribe-recording', 'TranscribeRecordingBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:44; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['translate-summary', 'TranslateSummaryBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:31; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['translate-utterance', 'TranslateUtteranceBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:32; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['verify-voice', 'VerifyVoiceBodySchema (../_shared/ai-body-schemas.ts) consumido por validateBody() em index.ts:41; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
@@ -134,7 +109,7 @@ const ALLOWLIST_TESTE = new Map([
   ['voip-failover-notifier', 'VoipFailoverNotifierBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:35; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['voip-trunks-manage', 'VoipTrunksManageBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:50; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
   ['webauthn-authenticate', 'WebauthnAuthBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:34; 422 do formato unico ja vem de _shared/validator.ts:88 — falta a matriz de casos'],
-  ['whatsapp-inbound', 'WhatsAppInboundV1Schema + WhatsAppInboundV2Schema (./schema.ts) consumido por validateBody() em index.ts:37; 422 do formato unico ja vem de _shared/validator.ts:88. Tem contract.test.ts e schema_test.ts na pasta, mas os dois so exercitam o schema (zero assercao de status 422) — falta o teste do handler'],
+  ['whatsapp-inbound', 'WhatsAppInboundV2Schema consumido por validateBody() em index.ts:37 e WhatsAppInboundV1Schema em index.ts:39 (os dois de ./schema.ts); 422 do formato unico ja vem de _shared/validator.ts:88. Tem contract.test.ts e schema_test.ts na pasta, mas os dois so exercitam o schema (zero assercao de status 422) — falta o teste do handler'],
 ]);
 
 const args = process.argv.slice(2).filter((a) => a !== '--check');

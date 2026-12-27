@@ -3,31 +3,26 @@ import { createErrorResponse } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { requireUser } from "../_shared/auth.ts";
 import { escapeHtml } from "../_shared/html.ts";
-import { optional, string, uuid, validate } from "../_shared/validator.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 import { fetchComPrazo } from "../_shared/resilience.ts";
-import { campo } from "../_shared/contract.ts";
+import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { NotifyBlockedIpBodySchema } from "./schema.ts";
 
 /** Envio de e-mail nao deveria demorar: acima disso o provedor esta fora do ar. */
 const PRAZO_EMAIL_MS = 8_000;
 
-const bodySchema = {
-  user_id: optional(uuid()),
-  ip: string({ max: 60 }),
-  email: optional(string({ max: 254 })),
-  country: optional(string({ max: 100 })),
-  city: optional(string({ max: 100 })),
-  userAgent: optional(string({ max: 300 })),
-  timestamp: string({ max: 40 }),
-};
-
+// `?: string | null` e nao `?: string`: `parseContract` infere o tipo pelo lado de
+// ENTRADA do schema, que aceita `null` igual ao `optional()` legado
+// (`_shared/validate-schema.ts:48-53`). Em execucao o `.transform` do schema ja
+// troca `null` por `undefined`; o tipo so acompanha o que o Zod declara, e todo
+// uso aqui (escapeHtml, `&&`/`||`, filter(Boolean)) ja trata os dois igual.
 type BlockedIpData = {
-  user_id?: string;
+  user_id?: string | null;
   ip: string;
-  email?: string;
-  country?: string;
-  city?: string;
-  userAgent?: string;
+  email?: string | null;
+  country?: string | null;
+  city?: string | null;
+  userAgent?: string | null;
   timestamp: string;
 };
 
@@ -72,16 +67,21 @@ export async function handler(req: Request): Promise<Response> {
     if (auth instanceof Response) return auth;
     const { user } = auth;
 
-    const parsed = validate(await req.json().catch(() => null), bodySchema);
-    if (!parsed.ok) {
-      return createErrorResponse(
-        "Dados inválidos",
-        "VALIDATION_ERROR",
-        Object.entries(parsed.errors).map(([field, erro]) => campo(field, erro)),
-        422,
-        cors
-      );
+    // Corpo que nem chega a ser JSON nao tem campo para apontar: 400 INVALID_JSON
+    // do formato unico. O `.catch(() => null)` de antes mandava esse caso para o
+    // 422 com o campo `_body`, misturando "corpo ilegivel" com "campo errado".
+    let payload: unknown;
+    try {
+      payload = await req.json();
+    } catch {
+      return invalidJsonResponse(cors);
     }
+
+    // 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de
+    // `_shared/contract.ts`, no lugar do 422 com message "Dados invalidos" que
+    // esta edge devolvia.
+    const parsed = parseContract(NotifyBlockedIpBodySchema, payload, cors);
+    if (!parsed.ok) return parsed.response;
     const data = parsed.data;
 
     // Só o próprio usuário pode disparar o alerta em nome dele.
