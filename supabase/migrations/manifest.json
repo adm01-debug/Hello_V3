@@ -1118,6 +1118,16 @@
         }
       ],
       "observacao": "Entrada da carga unica das ligacoes antigas (scripts/carga-ligacoes-bitrix). Nao carrega dado. Substitui a 20261226174000, nunca aplicada."
+    },
+    {
+      "arquivo": "20261227060000_avaliacao_nasce_rascunho.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "call_scorecards_valida_transicao"
+        }
+      ],
+      "observacao": "Avaliacao em rascunho pode ser gravada pelo servidor. Aplicar antes de publicar score-call e auto-scorecard."
     }
   ],
   "medicao20261209": {
