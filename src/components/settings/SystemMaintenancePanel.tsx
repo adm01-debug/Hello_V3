@@ -13,7 +13,7 @@ const BACKGROUND_FUNCTIONS = [
   { name: 'check-hold-alerts', label: 'Verificar Alertas de Espera', description: 'Detecta chamadas em espera acima do limite', icon: Timer },
   { name: 'check-queue-metrics', label: 'Verificar Métricas de Fila', description: 'Analisa métricas das filas de atendimento', icon: BarChart3 },
   { name: 'database-backup', label: 'Backup do Banco', description: 'Executa backup dos dados críticos', icon: Database },
-  { name: 'database-cleanup', label: 'Limpeza do Banco', description: 'Remove registros expirados e temporários', icon: Trash2 },
+  { name: 'database-cleanup', label: 'Limpeza do Banco', description: 'Remove contadores técnicos vencidos. Registro de login, bloqueio e auditoria não se apaga', icon: Trash2 },
   { name: 'process-digest', label: 'Processar Digest', description: 'Gera e envia resumo por e-mail aos usuários', icon: Mail },
 ];
 
