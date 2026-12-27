@@ -85,7 +85,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `process-digest` | — | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 93 |
 | `realtime-analysis` | — | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 149 |
 | `record-consent` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 154 |
-| `redact-sensitive-audio` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 160 |
+| `redact-sensitive-audio` | `Deno.serve` no lugar do `serve` do std: o teste de acesso que a main trouxe | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 164 |
 | `request-password-reset` | — | publico | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | — | 177 |
 | `rls-audit` | RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor. | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 97 |
 | `score-call` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 4 / e2e 0 | `DEEPSEEK_API_KEY` | 151 |
