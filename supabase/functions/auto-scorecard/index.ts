@@ -2,11 +2,10 @@
 // Invocado por trigger em call_summaries (pg_net) ou manualmente.
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { requireRole, requireCronToken } from "../_shared/auth.ts";
 import { computeScore } from "../_shared/scorecard.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { AutoScorecardBodySchema } from "./schema.ts";
 
@@ -120,35 +119,20 @@ function json(payload: unknown, status = 200): Response {
     if (!criteria || criteria.length === 0) return json({ status: 'skipped', reason: 'no_criteria' });
 
     // Chamada IA
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!DEEPSEEK_API_KEY) return json({ error: 'AI key missing' }, 500);
 
     const prompt = buildPrompt(summaryRow, criteria as Criterion[]);
     let aiRes: Response;
-    try { aiRes = await fetchComPrazo(AI_CHAT_URL, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    try {
+      ({ resposta: aiRes } = await conversarComIa('auto-scorecard', {
         messages: [
           { role: 'system', content: 'Você é um QA sênior de call center. Avalie chamadas objetivamente, JSON estrito.' },
           { role: 'user', content: prompt },
         ],
         response_format: { type: 'json_object' },
-      }),
-    }); } catch (err) {
-      console.error('[auto-scorecard] IA sem resposta no prazo:', err);
-      return json({ error: 'Serviço de IA indisponível' }, 503);
-    }
-
-    if (!aiRes.ok) {
-      const errBody = await aiRes.text();
-      console.error(`[auto-scorecard] AI failed [${aiRes.status}]: ${errBody}`);
-      // Status e corpo do provedor ficam no log; o cliente nao recebe o erro do terceiro.
-      return json({ error: 'Serviço de IA indisponível' }, 503);
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return json({ error: err.message }, 503);
     }
 
     const aiData = await aiRes.json();
