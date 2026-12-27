@@ -124,7 +124,7 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/ranking", element: AgentRanking, roles: ["supervisor", "admin"] },
   { path: "/ai", element: AIAssistant, roles: ["agent", "supervisor", "admin"] },
   { path: "/reports", element: Reports, roles: ["supervisor", "admin"] },
-  { path: "/recordings", element: Recordings, roles: ["supervisor", "admin"] },
+  { path: "/recordings", element: Recordings, roles: ["agent", "supervisor", "admin"] },
   { path: "/hold-metrics", element: HoldMetrics, roles: ["supervisor", "admin"] },
   { path: "/hold-alerts", element: HoldAlerts, roles: ["supervisor", "admin"] },
   { path: "/hold-settings", element: HoldAlertSettings, roles: ["admin"] },
