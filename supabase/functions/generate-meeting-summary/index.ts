@@ -134,6 +134,18 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Le com a sessao de quem pede: as regras das tabelas decidem quais ligacoes ela enxerga. A chave
+    // de servico fica so para guardar o resumo.
+    const { data: session, error: sessionErr } = await userClient
+      .from("call_sessions").select("*").eq("id", callSessionId).maybeSingle();
+    if (sessionErr) throw sessionErr;
+    if (!session) {
+      return new Response(JSON.stringify({ code: "NOT_FOUND", error: "Sessão não encontrada" }), {
+        status: 404,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const admin = createClient(supabaseUrl, serviceKey);
 
     // Verifica se já existe resumo (idempotência)
@@ -149,25 +161,13 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Busca sessão + transcrições
-    const [sessionRes, transcriptsRes] = await Promise.all([
-      admin.from("call_sessions").select("*").eq("id", callSessionId).single(),
-      admin
-        .from("call_transcriptions")
-        .select("speaker, text, start_time")
-        .eq("call_session_id", callSessionId)
-        .order("start_time", { ascending: true, nullsFirst: false }),
-    ]);
-
-    if (sessionRes.error || !sessionRes.data) {
-      return new Response(JSON.stringify({ code: "NOT_FOUND", error: "Sessão não encontrada" }), {
-        status: 404,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const session = sessionRes.data;
-    const transcripts = transcriptsRes.data ?? [];
+    const { data: linhas, error: transcriptsErr } = await userClient
+      .from("call_transcriptions")
+      .select("speaker, text, start_time")
+      .eq("call_session_id", callSessionId)
+      .order("start_time", { ascending: true, nullsFirst: false });
+    if (transcriptsErr) throw transcriptsErr;
+    const transcripts = linhas ?? [];
 
     if (transcripts.length === 0) {
       return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "Sem transcrição disponível" }), {
