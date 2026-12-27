@@ -8,18 +8,20 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar as CalendarComponent } from '@/components/ui/calendar';
  import { format } from 'date-fns';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useCallHistory, DateRangePreset, SentimentFilter, DurationFilter } from '@/hooks/useCallHistory';
 import { CallSessionsList } from '@/components/call-history/CallSessionsList';
 import { AvisoDeEquipe } from '@/components/calls/AvisoDeEquipe';
 import { CallDetailDialog } from '@/components/call-history/CallDetailDialog';
-import { LigacoesArquivadas } from '@/components/call-history/LigacoesArquivadas';
 import { useAuth } from '@/hooks/useAuth';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
 import { toast } from 'sonner';
 import { downloadCallHistoryCsv } from '@/lib/export/callHistoryCsv';
+
+// So quem abre a lista de arquivadas baixa a lista: a tela ja esta no limite de tamanho.
+const LigacoesArquivadas = lazy(() => import('@/components/call-history/LigacoesArquivadas').then((m) => ({ default: m.LigacoesArquivadas })));
 
 export default function CallHistory() {
   usePageTitle('Histórico de Chamadas');
@@ -237,7 +239,11 @@ export default function CallHistory() {
          isLoadingDetails={isLoadingDetails} sessionTranscripts={sessionTranscripts}
          sessionAnalyses={sessionAnalyses} sessionSummary={sessionSummary}
          podeArquivar={podeArquivar} onArquivada={() => fetchSessions(0)} />
-       <LigacoesArquivadas aberto={verArquivadas} onFechar={() => setVerArquivadas(false)} onReaberta={() => fetchSessions(0)} />
+       {verArquivadas && (
+         <Suspense fallback={null}>
+           <LigacoesArquivadas aberto onFechar={() => setVerArquivadas(false)} onReaberta={() => fetchSessions(0)} />
+         </Suspense>
+       )}
        </div>
      </div>
    );

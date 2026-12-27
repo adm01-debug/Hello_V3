@@ -45,6 +45,11 @@ begin
   return v;
 end $$;
 
+-- O banco de teste nao cria todos os privilegios que o Supabase da por padrao; sem eles a recusa viria daqui, e nao da regra.
+grant select, insert, update on public.call_sessions, public.hold_events, public.call_scorecards, public.call_alerts,
+  public.call_quality_metrics, public.call_control_audit_logs, public.contact_interactions, public.crm_field_suggestions,
+  public.manager_alerts, public.voicemail_messages to authenticated;
+
 do $teste$
 declare
   v_t text; v_p text;
@@ -88,6 +93,9 @@ begin
   -- ---- 2. o que sai da ligacao --------------------------------------------------
   insert into public.contacts (id, name, phone) values (pg_temp.id('contato'), 'Cliente ficticio', '5511900000001');
   insert into public.scorecard_templates (id, name) values (pg_temp.id('tpl'), 'his');
+  -- A avaliacao so nasce pela mao de gestor ou administrador (call_scorecards_valida_transicao).
+  perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id('duda'), 'role', 'authenticated')::text, true);
+  perform set_config('request.jwt.claim.sub', pg_temp.id('duda')::text, true);
   foreach v_p in array array['ana','beto','lia'] loop
     insert into public.hold_events (call_session_id, agent_name) values (pg_temp.id('s_' || v_p), initcap(v_p) || ' His');
     insert into public.call_scorecards (call_session_id, agent_name, template_id) values (pg_temp.id('s_' || v_p), initcap(v_p) || ' His', pg_temp.id('tpl'));
@@ -101,7 +109,7 @@ begin
   foreach v_t in array array['hold_events','call_scorecards','call_alerts','call_quality_metrics','contact_interactions'] loop
     perform pg_temp.cobrar(v_t, pg_temp.quem_ve(v_t, 'call_session_id', pg_temp.id('s_ana')::text, pg_temp.id('s_beto')::text, pg_temp.id('s_lia')::text), v_regra);
   end loop;
-  -- Atendente nao le estas tres nem hoje: a regra nova so aperta o gestor.
+  -- Nestas, o que o atendente ve ja dependia de outra regra; aqui se confere o que muda para o gestor.
   foreach v_t in array array['call_control_audit_logs','crm_field_suggestions','manager_alerts'] loop
     perform pg_temp.cobrar(v_t || ' (gestor e admin)', pg_temp.quem_ve(v_t, 'call_session_id', pg_temp.id('s_ana')::text, pg_temp.id('s_beto')::text, pg_temp.id('s_lia')::text) - 'ana' - 'beto',
       v_regra - 'ana' - 'beto');

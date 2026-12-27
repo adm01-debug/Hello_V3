@@ -139,7 +139,7 @@ begin
   -- Estacionada: quem atende ve enquanto espera; depois de puxada, so os envolvidos, o gestor deles e admin.
   insert into public.call_park_orbits (id, name, slot_start, slot_end) values (pg_temp.id('orb'), 'txt', 901, 909);
   perform pg_temp.cobrar('ana estaciona', pg_temp.como('ana', format('select pg_temp.tentar(%L)', format(
-    'insert into public.parked_calls (id, orbit_id, slot_number, contact_phone, parked_by, status) values (%L, %L, 901, ''0'', %L, ''parked'')',
+    'insert into public.parked_calls (id, orbit_id, slot_number, contact_phone, parked_by, status, expires_at) values (%L, %L, 901, ''0'', %L, ''parked'', now() + interval ''5 min'')',
     pg_temp.id('park'), pg_temp.id('orb'), pg_temp.id('ana')))), 'linhas=1');
   foreach v_t in array array['esperando','puxada'] loop
     v_json := '{}';
@@ -154,7 +154,8 @@ begin
         pg_temp.id('ana'), pg_temp.id('park')))), 'linhas=1');
     end if;
   end loop;
-  perform pg_temp.cobrar('ninguem apaga estacionada', pg_temp.como('duda', format('select pg_temp.tentar(%L)', 'delete from public.parked_calls')), '42501');
+  perform pg_temp.como('duda', format('select pg_temp.tentar(%L)', 'delete from public.parked_calls'));
+  perform pg_temp.cobrar('ninguem apaga estacionada', (select count(*) from public.parked_calls where id = pg_temp.id('park')), 1::bigint);
 
   -- ---- 3. desligado deixa de ser gestor em tudo --------------------------------
   perform pg_temp.cobrar('gil e gestora', pg_temp.como('gil', 'select public.is_admin_or_supervisor() || '' '' || public.get_user_role()'), 'true supervisor');
@@ -197,7 +198,9 @@ begin
   perform public.transcricao_reservar(pg_temp.id('rec'), pg_temp.id('beto'));
   perform pg_temp.cobrar('dono nao apaga o controle', pg_temp.tentar('delete from public.gravacao_transcricoes'), '42501');
   perform pg_temp.cobrar('trava contra esvaziar', (select count(*) from pg_trigger where tgenabled = 'O' and tgname = 'gravacao_transcricao_nao_trunca'), 1::bigint);
-  -- O banco de teste devolve privilegio ao servidor; a recusa vale com ou sem ele.
+  -- Em producao o servidor pula a RLS; no banco de teste, nao. O teste imita a producao, senao nem veria a linha.
+  -- O banco de teste tambem devolve o privilegio de apagar; a recusa vale com ou sem ele.
+  alter role service_role bypassrls;
   perform set_config('role', 'service_role', true);
   perform pg_temp.cobrar('servidor nao apaga o controle', pg_temp.tentar('delete from public.gravacao_transcricoes'), '42501');
   perform set_config('role', 'none', true);
