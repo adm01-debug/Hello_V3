@@ -8,11 +8,21 @@ const state = vi.hoisted(() => ({
   goalsError: null as unknown,
 }));
 
+const COLUNAS_DE_CALL_SESSIONS = vi.hoisted(() => new Set([
+  'id', 'agent_name', 'caller_name', 'caller_phone', 'started_at', 'ended_at', 'duration_seconds', 'status', 'created_at', 'direction',
+]));
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => ({
-      select: () => {
-        const result =
+      select: (colunas: string) => {
+        // Como o banco: pedir coluna que nao existe devolve erro, nao linhas.
+        const inexistente = table === 'call_sessions'
+          ? colunas.split(',').map((c) => c.trim()).find((c) => !COLUNAS_DE_CALL_SESSIONS.has(c))
+          : undefined;
+        const result = inexistente
+          ? { data: null, error: { code: '42703', message: `column call_sessions.${inexistente} does not exist` } }
+          :
           table === 'agent_goals'
             ? { data: state.goals, error: state.goalsError }
             : table === 'call_sessions'
@@ -49,9 +59,9 @@ describe('AgentGoalsProgress', () => {
   it('conta as chamadas do agente no periodo em vez de mostrar zero fixo', async () => {
     state.goals = [goal];
     state.sessions = [
-      { id: 's1', agent_name: 'Ana Souza', agent_alias: null },
-      { id: 's2', agent_name: 'Ana Souza', agent_alias: null },
-      { id: 's3', agent_name: 'Beto Lima', agent_alias: null },
+      { id: 's1', agent_name: 'Ana Souza' },
+      { id: 's2', agent_name: 'Ana Souza' },
+      { id: 's3', agent_name: 'Beto Lima' },
     ];
     render(<AgentGoalsProgress />);
 
@@ -59,17 +69,9 @@ describe('AgentGoalsProgress', () => {
     expect(screen.queryByText('3/10')).not.toBeInTheDocument();
   });
 
-  it('casa a meta pelo apelido do agente quando a sessao vem por apelido', async () => {
-    state.goals = [{ ...goal, agent_name: 'Ana' }];
-    state.sessions = [{ id: 's1', agent_name: 'Ana Souza', agent_alias: 'Ana' }];
-    render(<AgentGoalsProgress />);
-
-    expect(await screen.findByText('1/10')).toBeInTheDocument();
-  });
-
   it('mostra as notas medias quando existe resumo da chamada', async () => {
     state.goals = [goal];
-    state.sessions = [{ id: 's1', agent_name: 'Ana Souza', agent_alias: null }];
+    state.sessions = [{ id: 's1', agent_name: 'Ana Souza' }];
     state.summaries = [
       { call_session_id: 's1', customer_satisfaction: 9, agent_performance_score: 8 },
     ];
