@@ -5,7 +5,14 @@
 // `user_id` e NOT NULL e nao existe desafio orfao.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, optional } from "../_shared/validator.ts";
+import {
+  campo,
+  invalidJsonResponse,
+  parseContract,
+  VALIDATION_ERROR_CODE,
+  VALIDATION_ERROR_MESSAGE,
+} from "../_shared/contract.ts";
+import { WebauthnChallengeBodySchema } from "./schema.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 
@@ -32,14 +39,31 @@ Deno.serve(async (req) => {
     if (!rate.allowed) {
       return json({ success: false, error: "Muitas tentativas. Tente novamente mais tarde." }, 429, req);
     }
-    const body = await req.json().catch(() => ({}));
-    const result = validate(body, { email: optional(string({ max: 254 })) });
-    if (!result.ok) {
-      return json({ success: false, error: "Payload invalido" }, 400, req);
+    // Corpo que nem chega a ser JSON: 400 INVALID_JSON do formato unico. O
+    // `.catch(() => ({}))` de antes transformava corpo ilegivel em corpo vazio e
+    // o cliente recebia "Informe o e-mail", sem saber que o JSON estava quebrado.
+    let payload: unknown;
+    try {
+      payload = await req.json();
+    } catch {
+      return invalidJsonResponse(buildCorsHeaders(req));
     }
+    // 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de
+    // `_shared/contract.ts`, no lugar do 400 { success: false, error: "Payload
+    // invalido" } sem `code` que so esta edge falava.
+    const result = parseContract(WebauthnChallengeBodySchema, payload, buildCorsHeaders(req));
+    if (!result.ok) return result.response;
     const email = result.data.email?.trim().toLowerCase();
     if (!email) {
-      return json({ success: false, error: "Informe o e-mail para entrar com passkey" }, 400, req);
+      // Falha de validacao de corpo, entao vai no formato unico (422) como as
+      // outras. O schema NAO foi apertado: `email` segue opcional e nullish
+      // (`schema.ts:18-25`), a decisao continua no handler e a frase antiga vira a
+      // `message` do campo, que e o que o front destaca (`src/lib/edgeError.ts:126`).
+      return json({
+        code: VALIDATION_ERROR_CODE,
+        message: VALIDATION_ERROR_MESSAGE,
+        fields: [campo("email", "Informe o e-mail para entrar com passkey")],
+      }, 422, req);
     }
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",

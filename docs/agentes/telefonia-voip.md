@@ -79,6 +79,9 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   `gravacoes_lista`: `call_sessions` não as devolve ao cliente, então ranking, metas e relatórios contam só o Hello.
   Função nova que some `call_sessions` no banco precisa de `origem_sistema is distinct from 'bitrix'`. Não saem no
   barramento.
+- **Quem é quem:** `/admin/extensions?tab=pessoas` liga login, ramal e pessoa do DP, só admin, por
+  `vincular_login_ramal_pessoa` (tudo ou nada, com auditoria). Um login por ramal e por pessoa; ramal que já tem gravação
+  pede confirmação. A pessoa vem do DP: quem falta é cadastrado lá.
 - **Ligação não se apaga**, com ou sem áudio: `ligacao_arquivar(id, motivo)` tira das telas e dos relatórios por
   atendente, com motivo e autor; `ligacoes_arquivadas()` lista e `ligacao_reabrir(id, motivo)` desfaz. Gestor da equipe
   e admin.
@@ -96,8 +99,9 @@ que falhar. Por isso o banco vem antes do merge: `migrations.yml` aceita a branc
 1. Secret `SUPABASE_ACCESS_TOKEN` do GitHub válido.
 2. *Deploy edge function* com `cleanup-recordings` e `sync-crm-queue`, da `main`.
 3. Despublicar `bitrix-api`, que saiu do repositório: abre a vaga de `ouvir-gravacao` (o plano limita a quantidade).
-4. *Aplicar migration* com `ref` = branch da PR: `20261227010000`, depois `20261227011000`. Primeiro `dry-run`, depois
-   `APLICAR`.
+4. *Aplicar migration* com `ref` = branch da PR, uma de cada vez: `dry-run` e `APLICAR` da `20261227010000`; só então
+   `dry-run` e `APLICAR` da `20261227011000`. O `dry-run` da segunda falha enquanto a primeira não estiver aplicada, porque
+   usa colunas e funções dela: é esperado, não é defeito.
 5. Merge. Confira no resumo do deploy: `generate-meeting-summary`, `ocr-virtual-fax`, `ouvir-gravacao`,
    `redact-sensitive-audio`, `score-call` e `transcribe-recording`.
 6. Secret `ELEVENLABS_API_KEY` no Supabase e, por último, a carga (`scripts/carga-ligacoes-bitrix/README.md`).

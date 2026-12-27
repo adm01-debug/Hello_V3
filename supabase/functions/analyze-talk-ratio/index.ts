@@ -1,15 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, array, number, optional, oneOf } from "../_shared/validator.ts";
+import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { AnalyzeTalkRatioBodySchema } from "./schema.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { requireUser } from '../_shared/auth.ts';
-interface Segment {
-  speaker: string;
-  start: number;
-  end: number;
-  role?: 'agent' | 'customer';
-}
-
 export type TalkRatioStatus = 'agent_low' | 'agent_high' | 'optimal' | 'insufficient_data';
 
 /**
@@ -41,24 +35,17 @@ Deno.serve(async (req) => {
     const acesso = await requireUser(req);
     if (acesso instanceof Response) return acesso;
 
-    const body = await req.json();
-    const parsed = validate(body, {
-      callSessionId: string({ min: 1 }),
-      segments: array((v) => {
-        if (typeof v !== 'object' || v === null) return { ok: false as const, error: 'Expected segment object' };
-        const s = v as Record<string, unknown>;
-        if (typeof s.speaker !== 'string') return { ok: false as const, error: 'speaker required' };
-        if (typeof s.start !== 'number' || typeof s.end !== 'number') return { ok: false as const, error: 'start/end required' };
-        return { ok: true as const, data: s as unknown as Segment };
-      }, { max: 5000 }),
-      totalDuration: optional(number({ min: 0 })),
-    });
-
-    if (!parsed.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid input', details: parsed.errors }), {
-        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    // Corpo que nem chega a ser JSON responde 400 INVALID_JSON do contrato unico;
+    // antes o `await req.json()` cru estourava e caia no catch generico (500).
+    let corpoCru: unknown;
+    try {
+      corpoCru = await req.json();
+    } catch {
+      return invalidJsonResponse(corsHeaders);
     }
+
+    const parsed = parseContract(AnalyzeTalkRatioBodySchema, corpoCru, corsHeaders);
+    if (!parsed.ok) return parsed.response;
 
     const { callSessionId, segments } = parsed.data;
     const totalDuration = parsed.data.totalDuration ?? Math.max(...segments.map(s => s.end), 0);

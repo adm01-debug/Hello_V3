@@ -279,6 +279,14 @@ jobs:
         run: bash scripts/ci/apply-migrations.sh
       - name: Testes de RLS
         run: bash scripts/ci/run-rls-tests.sh
+      # Os da lista rodam tambem na producao (migrations.yml). Aqui provam, antes, que passam sem escrever.
+      - name: Testes de leitura, como rodam na producao
+        env:
+          PGOPTIONS: -c search_path=extensions,public
+        run: |
+          set -euo pipefail
+          node --test scripts/ci/__tests__/testes-em-producao.test.mjs
+          node scripts/ci/testes-em-producao.mjs
       - name: Relatorio de falhas no resumo do job
         if: failure()
         run: |

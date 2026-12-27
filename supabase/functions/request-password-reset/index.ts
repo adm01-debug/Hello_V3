@@ -3,7 +3,9 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { clientIpFromHeaders } from "../_shared/client-ip.ts";
 import { checkRateLimitDB } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { normalizarEmail, RESPOSTA_GENERICA } from './email.ts';
+import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
+import { RESPOSTA_GENERICA } from './email.ts';
+import { RequestPasswordResetBodySchema } from './schema.ts';
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -25,17 +27,26 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Corpo ausente, vazio ou que nao seja JSON precisa chegar no 400 "email invalido":
+    // Corpo ausente, vazio ou que nao seja JSON precisa chegar no erro de contrato:
     // `req.json()` sem protecao jogava o pedido publico anonimo no catch generico (500).
-    const body = await req.json().catch(() => null);
-    const sanitizedEmail = normalizarEmail((body as { email?: unknown } | null)?.email);
-
-    if (sanitizedEmail === null) {
-      return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: 'Valid email is required' }),
-        { status: 400, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
+    let payload: unknown;
+    try {
+      payload = await req.json();
+    } catch {
+      return invalidJsonResponse(buildCorsHeaders(req));
     }
+
+    // Formato unico de falha de validacao (422 VALIDATION_ERROR) no lugar do
+    // `{ code: "BAD_REQUEST" }` que esta edge falava. O formato antigo NAO era
+    // exclusivo dela: medido em 25/12/2026,
+    // `grep -rln 'code:\s*.BAD_REQUEST.' supabase/functions --include=index.ts`
+    // devolve 49 arquivos — 48 outras edges ainda respondem assim
+    // (approve-password-reset/index.ts:65, send-notification/index.ts:57,
+    // enroll-voice/index.ts:46 e mais 45), e o 49o e este proprio comentario.
+    // Esta e so a primeira migrada; a divida segue em aberto.
+    const validado = parseContract(RequestPasswordResetBodySchema, payload, buildCorsHeaders(req));
+    if (!validado.ok) return validado.response;
+    const sanitizedEmail = validado.data.email;
 
     // Get IP address (validado como literal antes de gravar em auditoria)
     const clientIp = clientIpFromHeaders(req.headers);

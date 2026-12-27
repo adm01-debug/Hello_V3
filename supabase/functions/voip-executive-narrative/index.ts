@@ -3,7 +3,8 @@
 // Agrega KPIs, top recomendações e padrões; usa Lovable AI para a narrativa.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, oneOf, optional } from '../_shared/validator.ts';
+import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
+import { VoipExecutiveNarrativeBodySchema } from './schema.ts';
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
@@ -72,14 +73,15 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
     }
 
-    const body = await req.json().catch(() => ({}));
-    const validation = validate(body, {
-      period: oneOf('week', 'month'),
-      format: optional(oneOf('markdown', 'plain')),
-    });
-    if (!validation.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: validation.errors, requestId }), { status: 400, headers });
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return invalidJsonResponse(headers, requestId);
     }
+
+    const validation = parseContract(VoipExecutiveNarrativeBodySchema, body, headers, requestId);
+    if (!validation.ok) return validation.response;
 
     const period = validation.data.period as 'week' | 'month';
     const format = (validation.data.format as NarrativeFormat | undefined) ?? 'markdown';
