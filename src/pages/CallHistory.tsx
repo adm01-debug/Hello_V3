@@ -12,6 +12,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useCallHistory, DateRangePreset, SentimentFilter, DurationFilter } from '@/hooks/useCallHistory';
 import { CallSessionsList } from '@/components/call-history/CallSessionsList';
+import { AvisoDeEquipe } from '@/components/calls/AvisoDeEquipe';
 import { CallDetailDialog } from '@/components/call-history/CallDetailDialog';
 import { useAuth } from '@/hooks/useAuth';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -104,6 +105,8 @@ export default function CallHistory() {
             </div>
          </div>
  
+         <AvisoDeEquipe />
+
          {/* KPI Cards */}
          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
            <Card variant="neon-interactive">

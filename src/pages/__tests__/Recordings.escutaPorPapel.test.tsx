@@ -6,6 +6,7 @@ const { useRecordingsMock, handlePlayMock } = vi.hoisted(() => ({
   handlePlayMock: vi.fn(),
 }));
 
+vi.mock('@/components/calls/AvisoDeEquipe', () => ({ AvisoDeEquipe: () => null }));
 vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: vi.fn() }));
 vi.mock('@/hooks/useRecordings', () => ({
   useRecordings: useRecordingsMock,

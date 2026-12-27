@@ -216,12 +216,12 @@ begin
     -- metas e relatorios que somam call_sessions contam so o Hello.
     perform pg_temp.cobrar('ligacoes antigas pela tabela: ' || v_pessoa,
       (select count(*) from public.call_sessions where origem_ref like 'gravtest-%'), 0::bigint);
-    -- A tela de historico (funcao) nao pode mostrar mais do que a tabela mostra. A gestora continua
-    -- vendo as ligacoes do Hello inteiras, como hoje; as antigas nao entram aqui.
+    -- A tela de historico (funcao) nao pode mostrar mais do que a tabela mostra. A gestora ve a propria e a da
+    -- equipe, e o desligado no DP nao ve nada (20261227040000); as antigas nao entram aqui.
     perform pg_temp.cobrar('historico de ' || v_pessoa,
       (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000001')) h
         where (h->>'id')::uuid in (select id from pg_temp.t_ids)),
-      case v_pessoa when 'duda' then 4 when 'gil' then 4 when 'ana' then 1 when 'beto' then 1 when 'caio' then 1 when 'edu' then 1 else 0 end::bigint);
+      case v_pessoa when 'duda' then 4 when 'gil' then 2 when 'ana' then 1 when 'beto' then 1 when 'caio' then 1 else 0 end::bigint);
     -- Transcricao: a de gravacao e a feita ao vivo seguem o audio (20261227030000). O texto ao vivo e do beto.
     perform pg_temp.cobrar('transcricoes de ' || v_pessoa,
       (select count(*) filter (where gravacao_id is not null) || ' de gravacao, ' || count(*) filter (where gravacao_id is null) || ' ao vivo'
