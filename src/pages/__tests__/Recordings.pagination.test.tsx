@@ -23,7 +23,7 @@ const gravacao = {
 };
 
 const base = {
-  recordings: [gravacao], allRecordingsCount: 50, totalCount: 120, loading: false, loadingMore: false,
+  recordings: [gravacao], allRecordingsCount: 50, totalCount: 120, loading: false, situacao: 'ok', recarregar: vi.fn(), loadingMore: false,
   hasMore: true, loadMore: loadMoreMock, searchTerm: '', setSearchTerm: vi.fn(),
   playingId: null, isPlaying: false, currentTime: 0, duration: 0, volume: 1, setVolume: vi.fn(),
   isMuted: false, setIsMuted: vi.fn(), transcribing: null, analyzingSentiment: false,

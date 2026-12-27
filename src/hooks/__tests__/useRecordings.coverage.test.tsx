@@ -129,6 +129,43 @@ describe('useRecordings (view gravacoes_lista)', () => {
     expect(semAudio.gravacao_id).toBeNull();
   });
 
+  it.each(['PGRST205', '42P01'])('lista ainda não criada (%s): em preparação, sem aviso de erro, e volta sozinha', async (code) => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      rangeMock.mockResolvedValue({ data: null, error: { code, message: 'lista ausente' }, count: null });
+      const { result } = render();
+      await waitFor(() => expect(result.current.situacao).toBe('em_preparo'));
+      expect(result.current.loading).toBe(false);
+      expect(toast.error).not.toHaveBeenCalled();
+
+      // A lista passou a existir: a tela aberta descobre sem ninguém recarregar.
+      rangeMock.mockResolvedValue({ data: rows, error: null, count: rows.length });
+      await act(async () => { await vi.advanceTimersByTimeAsync(60_000); });
+      await waitFor(() => expect(result.current.situacao).toBe('ok'));
+      expect(result.current.recordings.map(r => r.id)).toEqual(['r1', 'r2']);
+
+      const consultas = rangeMock.mock.calls.length;
+      await act(async () => { await vi.advanceTimersByTimeAsync(180_000); });
+      expect(rangeMock.mock.calls.length).toBe(consultas);
+    } finally { vi.useRealTimers(); }
+  });
+
+  it.each([
+    ['sem permissão', { code: '42501', message: 'permission denied' }],
+    ['coluna errada', { code: '42703', message: 'column does not exist' }],
+    ['rede', new TypeError('Failed to fetch')],
+    ['sem código', { message: "Could not find the table 'x' in the schema cache" }],
+  ])('outra falha (%s) continua sendo erro, nunca "em preparação"', async (_nome, error) => {
+    rangeMock.mockResolvedValue({ data: null, error, count: null });
+    const { result } = render();
+    await waitFor(() => expect(result.current.situacao).toBe('erro'));
+    expect(toast.error).toHaveBeenCalledWith('Erro ao carregar gravações');
+
+    rangeMock.mockResolvedValue({ data: rows, error: null, count: rows.length });
+    await act(async () => { result.current.recarregar(); });
+    await waitFor(() => expect(result.current.situacao).toBe('ok'));
+  });
+
   it('erro ao carregar a lista avisa em vez de mostrar lista vazia', async () => {
     rangeMock.mockResolvedValueOnce({ data: null, error: { message: 'boom' } });
     const { result } = render();
