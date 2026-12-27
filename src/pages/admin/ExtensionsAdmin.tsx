@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -17,7 +17,11 @@ import { StatCard } from '@/components/admin/extensions/StatCard';
 import { ExtensionsFilters } from '@/components/admin/extensions/ExtensionsFilters';
 import { ExtensionsTable } from '@/components/admin/extensions/ExtensionsTable';
 import { BulkActionsBar } from '@/components/admin/extensions/BulkActionsBar';
-import { VinculosPessoas } from '@/components/admin/extensions/VinculosPessoas';
+
+// So baixa quando a aba abre.
+const VinculosPessoas = lazy(() =>
+  import('@/components/admin/extensions/VinculosPessoas').then((m) => ({ default: m.VinculosPessoas })),
+);
 
 export default function ExtensionsAdmin() {
   usePageTitle('Gestão de Ramais');
@@ -169,7 +173,9 @@ export default function ExtensionsAdmin() {
           </TabsContent>
 
           <TabsContent value="pessoas">
-            <VinculosPessoas />
+            <Suspense fallback={<div className="flex justify-center p-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}>
+              <VinculosPessoas />
+            </Suspense>
           </TabsContent>
 
           <TabsContent value="trunks">
