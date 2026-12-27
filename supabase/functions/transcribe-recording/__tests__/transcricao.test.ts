@@ -17,6 +17,8 @@ type Cenario = {
   caminho?: string | null;
   servico?: () => Response;
   gravou?: boolean;
+  /** Banco ainda sem as funcoes das migrations. */
+  semBanco?: boolean;
 };
 const RESERVA = "33333333-3333-4333-8333-333333333333";
 
@@ -50,6 +52,9 @@ async function transcrever(c: Cenario = {}) {
         { text: "dia.", type: "word", start: 0.5, end: 1, speaker_id: "speaker_0" },
         { text: "Oi.", type: "word", start: 1.2, end: 1.5, speaker_id: "speaker_1" },
       ] });
+    }
+    if (c.semBanco && u.pathname.includes("/rpc/")) {
+      return new Response(JSON.stringify({ code: "PGRST202", message: "Could not find the function" }), { status: 404 });
     }
     if (u.pathname.endsWith("/rpc/gravacao_registrar_escuta")) {
       pedido = await req.json();
@@ -110,6 +115,12 @@ Deno.test("gravacao sem ligacao tambem fica guardada", async () => {
 Deno.test("sem permissao: 403, e o audio nao e baixado nem enviado", async () => {
   const r = await transcrever({ decisao: { permitido: false, motivo: "SEM_PERMISSAO" } });
   assertEquals([r.status, r.corpo.code], [403, "SEM_PERMISSAO"]);
+  assertEquals(r.chamadas, ["GET /auth/v1/user", "POST /rest/v1/rpc/gravacao_registrar_escuta"]);
+});
+
+Deno.test("publicada antes da migration: 500, sem ler, enviar nem guardar nada", async () => {
+  const r = await transcrever({ semBanco: true });
+  assertEquals([r.status, r.corpo.success], [500, false]);
   assertEquals(r.chamadas, ["GET /auth/v1/user", "POST /rest/v1/rpc/gravacao_registrar_escuta"]);
 });
 

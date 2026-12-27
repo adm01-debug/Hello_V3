@@ -2,16 +2,15 @@
 --
 -- NAO e migration e nenhum workflow roda este arquivo: e para uma emergencia, com decisao do dono.
 --
--- O que volta: a entrada de gravacao, o historico, os relatorios e a sincronia do DP como eram antes.
--- O que NAO volta, de proposito: ouvir, baixar ou apagar audio pelo cliente, ler texto, resumo ou alerta
--- de ligacao que a pessoa nao pode ouvir, e apagar ligacao. Sem as funcoes removidas aqui, NINGUEM ouve
--- nem transcreve gravacao ate a frente ser reaplicada, e a tela mostra "Gravacoes em preparacao": o acesso
--- fica fechado, nao aberto.
+-- O que volta: a entrada de gravacao, os relatorios por atendente, o aviso de ligacao no barramento e a
+-- sincronia do DP como eram antes. Os relatorios por atendente voltam a somar ligacao antiga e arquivada.
+-- O que NAO volta, de proposito: ouvir, baixar ou apagar audio pelo cliente; ler texto, resumo ou alerta de
+-- ligacao que a pessoa nao pode ouvir; ver ligacao antiga, ou de outra pessoa pelo historico; apagar ligacao.
+-- Sem as funcoes removidas aqui, NINGUEM ouve nem transcreve gravacao ate a frente ser reaplicada, e a tela
+-- mostra "Gravacoes em preparacao": o acesso fica fechado, nao aberto.
 -- Nada e apagado: ficam colunas, `gravacao_escutas`, `gravacao_transcricoes`, ligacoes antigas, o
 -- arquivamento (`ligacao_arquivar`) e os gatilhos que recusam exclusao e alteracao.
 --
--- Antes de rodar: se as ligacoes antigas ja estiverem no banco, saiba que elas voltam a aparecer em
--- call_sessions para gestor e administrador e a somar nos relatorios.
 -- Nao precisa publicar funcao nenhuma antes: ouvir-gravacao e transcribe-recording recusam o pedido.
 -- Depois, para voltar a frente: reaplique as duas migrations (sao idempotentes).
 
@@ -25,12 +24,6 @@ create policy "Validated insert call_recordings" on public.call_recordings
   with check (public.is_admin_or_supervisor() or exists (
     select 1 from public.call_sessions cs
      where cs.id = call_recordings.call_session_id and cs.agent_name = public.get_user_agent_name()));
-
--- call_sessions: saem as regras das ligacoes antigas. Ficam fechados: transcricao, resumo e alerta de
--- palavra de quem nao pode ouvir, a ligacao arquivada e a exclusao.
-drop policy if exists ligacoes_antigas_so_na_lista on public.call_sessions;
-drop policy if exists ligacoes_antigas_sem_insert  on public.call_sessions;
-drop policy if exists ligacoes_antigas_sem_update  on public.call_sessions;
 
 -- armazenamento: so a entrada volta. `call-recordings` continua sem leitura e sem exclusao pelo cliente.
 drop policy if exists storage_insert_authenticated on storage.objects;
@@ -59,9 +52,7 @@ drop policy if exists escutas_leitura on public.gravacao_escutas;
 create policy escutas_leitura on public.gravacao_escutas for select to authenticated
   using ((select public.is_admin()) or usuario_id = (select auth.uid()));
 
--- funcoes que ja existiam
-alter function public.get_call_history_with_summaries(integer, integer, text, text, text) security definer;
-
+-- funcoes que ja existiam (o historico de chamadas continua com o acesso de quem pede)
 drop trigger if exists z_ligacao_registrada_publica on public.call_sessions;
 create trigger z_ligacao_registrada_publica
   after insert or update of status on public.call_sessions

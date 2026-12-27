@@ -72,7 +72,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `generate-coaching` | — | autenticado | sim | sim | — | src 1 / mig 1 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 283 |
 | `generate-coaching-plan` | Coaching Copilot — Gera plano semanal de coaching baseado nas últimas chamadas do agente | header-only | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 128 |
 | `generate-coaching-track` | — | header-only | sim | — | — | src 1 / mig 1 / edge 0 / e2e 0 | — | 167 |
-| `generate-meeting-summary` | — | autenticado | sim | sim | sim | src 3 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 306 |
+| `generate-meeting-summary` | — | autenticado | sim | sim | sim | src 3 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 308 |
 | `generate-summary` | — | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 101 |
 | `global-load-test` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `ALLOW_LOAD_TEST` | 154 |
 | `health-check` | Health check consolidado — endpoint publico de status dos componentes (so leitura agregada) | publico | sim | — | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 194 |

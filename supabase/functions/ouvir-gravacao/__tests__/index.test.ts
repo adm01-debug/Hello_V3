@@ -108,3 +108,11 @@ Deno.test("gravacao inexistente: 404; id invalido: 422; GET: 405; sem sessao: 40
   assertEquals(anonimo.status, 401);
   await anonimo.body?.cancel();
 });
+
+Deno.test("publicada antes da migration: 500, sem consultar o armazenamento nem devolver link", async () => {
+  const ausente = Object.assign(new Error("Could not find the function"), { code: "PGRST202" });
+  const { deps, passos } = montar({ error: ausente }, { arquivo: () => Promise.reject(ausente) });
+  const res = await handler(pedir(), deps);
+  assertEquals([res.status, (await res.text()).includes("http")], [500, false]);
+  assertEquals(passos, []);
+});

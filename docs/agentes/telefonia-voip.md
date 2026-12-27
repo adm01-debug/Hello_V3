@@ -79,8 +79,31 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   `gravacoes_lista`: `call_sessions` não as devolve ao cliente, então ranking, metas e relatórios contam só o Hello.
   Função nova que some `call_sessions` no banco precisa de `origem_sistema is distinct from 'bitrix'`. Não saem no
   barramento.
-- Volta das duas migrations: `supabase/voltas/20261227_gravacoes.sql`.
+- **Ligação não se apaga**, com ou sem áudio: `ligacao_arquivar(id, motivo)` tira das telas e dos relatórios por
+  atendente, com motivo e autor; `ligacoes_arquivadas()` lista e `ligacao_reabrir(id, motivo)` desfaz. Gestor da equipe
+  e admin.
+- **Resumo e alerta de palavra** (`meeting_summaries`, `tracker_matches`) seguem a regra do áudio: `ligacao_ouvivel(id)`.
+  Função nova que use o que foi dito numa ligação lê com a sessão de quem pede, não com a chave de serviço.
+- Volta das duas migrations: `supabase/voltas/20261227_gravacoes.sql`. Não reabre áudio nem texto: sem a frente, ninguém
+  ouve.
 - Prova: `supabase/tests/gravacoes_acesso_por_papel_rls_test.sql`.
+
+### Ordem de entrada (cada passo só depois do anterior)
+
+O merge publica sozinho as funções alteradas (`deploy-edge.yml`), uma por vez em ordem alfabética, e para na primeira
+que falhar. Por isso o banco vem antes do merge: `migrations.yml` aceita a branch da PR no campo `ref`.
+
+1. Secret `SUPABASE_ACCESS_TOKEN` do GitHub válido.
+2. *Deploy edge function* com `cleanup-recordings` e `sync-crm-queue`, da `main`.
+3. Despublicar `bitrix-api`, que saiu do repositório: abre a vaga de `ouvir-gravacao` (o plano limita a quantidade).
+4. *Aplicar migration* com `ref` = branch da PR: `20261227010000`, depois `20261227011000`. Primeiro `dry-run`, depois
+   `APLICAR`.
+5. Merge. Confira no resumo do deploy: `generate-meeting-summary`, `ocr-virtual-fax`, `ouvir-gravacao`,
+   `redact-sensitive-audio`, `score-call` e `transcribe-recording`.
+6. Secret `ELEVENLABS_API_KEY` no Supabase e, por último, a carga (`scripts/carga-ligacoes-bitrix/README.md`).
+
+Se o merge vier antes do passo 4, nada abre: `ouvir-gravacao`, `transcribe-recording` e `generate-meeting-summary`
+dependem de função do banco e, sem ela, respondem erro sem assinar, baixar, enviar nem gravar nada (há teste para isso).
 
 ## Painéis que eram número inventado — maioria já religada ou removida
 

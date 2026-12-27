@@ -1076,6 +1076,14 @@
         },
         {
           "tipo": "funcao",
+          "nome": "ligacao_ouvivel"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ligacao_arquivar"
+        },
+        {
+          "tipo": "funcao",
           "nome": "gravacao_arquivo"
         },
         {

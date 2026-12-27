@@ -16,6 +16,8 @@ Quantidades, tamanho e situação da carga: tarefa 151 da fila `Promo_Ecossistem
 
 ## Antes de rodar com `--gravar`
 
+É o último passo da ordem de entrada em `docs/agentes/telefonia-voip.md`.
+
 1. Migrations `20261227010000` e `20261227011000` aplicadas e função `ouvir-gravacao` publicada.
 2. Edge `cleanup-recordings` publicada na versão que responde 410 (a deste repositório).
 3. Espaço de arquivos no plano do Supabase maior que o total mostrado na simulação. Mudar de plano é decisão do
