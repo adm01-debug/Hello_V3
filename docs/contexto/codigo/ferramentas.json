@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1605)",
+   "TypeScript (1644)",
    "SQL (481)",
    "Markdown (152)",
    "JavaScript (44)",
@@ -688,11 +688,11 @@
   "hosts_externos": [
    {
     "host": "test.invalid",
-    "arquivos": 33
+    "arquivos": 61
    },
    {
     "host": "hello-v3.vercel.app",
-    "arquivos": 21
+    "arquivos": 22
    },
    {
     "host": "cfmlmcdyjuotqobjapng.supabase.co",
@@ -954,7 +954,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 39
+    "ocorrencias": 40
    },
    {
     "papel": "agent",
@@ -1005,6 +1005,10 @@
     "ocorrencias": 3
    },
    {
+    "papel": "authenticated",
+    "ocorrencias": 2
+   },
+   {
     "papel": "customer",
     "ocorrencias": 2
    },
@@ -1023,10 +1027,6 @@
    {
     "papel": "tab",
     "ocorrencias": 2
-   },
-   {
-    "papel": "authenticated",
-    "ocorrencias": 1
    },
    {
     "papel": "checkbox",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1070,
- "arestas": 4227,
+ "nos": 1081,
+ "arestas": 4238,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -45,6 +45,10 @@
    "importado_por": 101
   },
   {
+   "arquivo": "supabase/functions/_shared/contract.ts",
+   "importado_por": 95
+  },
+  {
    "arquivo": "src/components/ui/select.tsx",
    "importado_por": 81
   },
@@ -61,7 +65,7 @@
    "importado_por": 68
   },
   {
-   "arquivo": "supabase/functions/_shared/contract.ts",
+   "arquivo": "supabase/functions/_shared/testing/backend-falso.ts",
    "importado_por": 67
   },
   {
@@ -89,10 +93,6 @@
    "importado_por": 39
   },
   {
-   "arquivo": "supabase/functions/_shared/testing/backend-falso.ts",
-   "importado_por": 39
-  },
-  {
    "arquivo": "src/components/ui/empty-state.tsx",
    "importado_por": 34
   },
@@ -117,6 +117,10 @@
    "importado_por": 30
   },
   {
+   "arquivo": "supabase/functions/_shared/numeric-body-schemas.ts",
+   "importado_por": 30
+  },
+  {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
    "importado_por": 29
   },
@@ -130,6 +134,10 @@
   },
   {
    "arquivo": "src/components/ui/tooltip.tsx",
+   "importado_por": 25
+  },
+  {
+   "arquivo": "supabase/functions/_shared/ai-body-schemas.ts",
    "importado_por": 25
   },
   {
@@ -155,14 +163,6 @@
   {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 19
-  },
-  {
-   "arquivo": "supabase/functions/_shared/numeric-body-schemas.ts",
-   "importado_por": 19
-  },
-  {
-   "arquivo": "src/hooks/useContacts.ts",
-   "importado_por": 17
   }
  ],
  "ciclos": {
