@@ -46,6 +46,6 @@ test('aceita leitura, comentario e mensagem que so citam os comandos', () => {
 test('a producao so roda por este caminho', () => {
   const fluxo = readFileSync(join(PASTA, '../../.github/workflows/migrations.yml'), 'utf8');
   assert.ok(fluxo.includes('node scripts/ci/testes-em-producao.mjs'));
-  assert.ok(!/supabase\/tests\/\*/.test(fluxo.replace(/^\s*#.*$/gm, '')), 'migrations.yml voltou a rodar a pasta inteira');
+  assert.ok(!/tests\/\S*\.sql|_rls_test/.test(fluxo.replace(/^\s*#.*$/gm, '')), 'migrations.yml voltou a rodar a pasta inteira');
   assert.ok(readdirSync(PASTA).length > nomes.length);
 });
