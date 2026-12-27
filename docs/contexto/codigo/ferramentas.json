@@ -3,10 +3,10 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1651)",
-   "SQL (494)",
+   "TypeScript (1652)",
+   "SQL (496)",
    "Markdown (153)",
-   "JavaScript (46)",
+   "JavaScript (49)",
    "JSON (16)",
    "YAML (10)",
    "Python (6)",
@@ -199,9 +199,6 @@
     "type-check"
    ],
    "secrets": [
-    "E2E_ADMIN_EMAIL",
-    "E2E_ADMIN_PASSWORD",
-    "E2E_SUPABASE_SESSION_JSON",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -294,9 +291,11 @@
     "publicar"
    ],
    "permissoes": [
-    "contents: read"
+    "contents: read",
+    "actions: read # le qual foi a ultima execucao que publicou"
    ],
    "scripts_usados": [
+    "scripts/ci/base-da-publicacao.mjs",
     "scripts/ci/edges-a-publicar.mjs"
    ],
    "npm_scripts": [],
@@ -645,9 +644,6 @@
    "DEV"
   ],
   "secrets_em_workflows": [
-   "E2E_ADMIN_EMAIL",
-   "E2E_ADMIN_PASSWORD",
-   "E2E_SUPABASE_SESSION_JSON",
    "GITHUB_TOKEN",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
@@ -960,7 +956,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 40
+    "ocorrencias": 41
    },
    {
     "papel": "agent",
@@ -1012,7 +1008,7 @@
    },
    {
     "papel": "authenticated",
-    "ocorrencias": 2
+    "ocorrencias": 3
    },
    {
     "papel": "customer",

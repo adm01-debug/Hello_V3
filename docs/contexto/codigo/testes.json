@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 709,
+ "total": 712,
  "por_tipo": {
   "contrato": 1,
-  "e2e": 18,
+  "e2e": 19,
   "pytest": 2,
-  "unit": 597
+  "unit": 599
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 579
+   "arquivos": 581
   },
   {
    "padrao": "tests/",
-   "arquivos": 18
+   "arquivos": 19
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -41,6 +41,15 @@
     "src/pages/Login.tsx"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+   "tipo": "unit",
+   "linhas": 131,
+   "testa": [
+    "scripts/ci/base-da-publicacao.mjs"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
@@ -2037,7 +2046,7 @@
   {
    "arquivo": "src/hooks/__tests__/useRateLimitData.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 70,
    "testa": [
     "src/hooks/useRateLimitData.ts",
     "src/integrations/supabase/client.ts"
@@ -2047,7 +2056,7 @@
   {
    "arquivo": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
    "tipo": "unit",
-   "linhas": 105,
+   "linhas": 88,
    "testa": [
     "src/hooks/useRateLimitData.ts"
    ],
@@ -3197,6 +3206,13 @@
    "casos": 19
   },
   {
+   "arquivo": "src/lib/__tests__/registroNaoSeApaga.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/__tests__/reportCsv.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -3811,7 +3827,7 @@
   {
    "arquivo": "src/pages/__tests__/RateLimitDashboard.alerts.test.tsx",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 45,
    "testa": [
     "src/pages/RateLimitDashboard.tsx"
    ],
@@ -4719,7 +4735,7 @@
   {
    "arquivo": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
    "tipo": "unit",
-   "linhas": 30,
+   "linhas": 32,
    "testa": [
     "supabase/functions/database-cleanup/index.ts"
    ],
@@ -5759,6 +5775,13 @@
    "casos": 1
   },
   {
+   "arquivo": "tests/e2e/helpers/supabase-ficticio.mjs",
+   "tipo": "e2e",
+   "linhas": 105,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "tests/e2e/legado/calls.spec.ts",
    "tipo": "e2e",
    "linhas": 34,
@@ -5826,7 +5849,7 @@
    "tipo": "e2e",
    "linhas": 78,
    "testa": [],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "tests/e2e/screenshots.spec.ts",
@@ -5958,6 +5981,7 @@
   "supabase/tests/webhook_secrets_rls_test.sql"
  ],
  "cobertura_por_arquivo": {
+  "scripts/ci/base-da-publicacao.mjs": 1,
   "scripts/ci/edges-a-publicar.mjs": 1,
   "scripts/ci/testes-em-producao.mjs": 1,
   "scripts/ci/verificar-schema.mjs": 1,

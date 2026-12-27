@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e758e72de25794639b34bc37e43fc4e740dacfa7",
+  "sha": "3063acb6490e57505c73093a41cf3b1d9ca05fab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 20:17 UTC",
-  "files_total": 2446,
-  "code_files": 2197,
-  "code_lines": 281130
+  "generated_at": "2026-12-27 21:04 UTC",
+  "files_total": 2452,
+  "code_files": 2203,
+  "code_lines": 281475
  },
  "version": "1.3.2",
- "facts_hash": "7f578b56b0c6847a",
+ "facts_hash": "c39bee431f4f6591",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,10 +197,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 886,
+   ".ts": 887,
    ".tsx": 765,
-   ".sql": 494,
-   ".mjs": 44,
+   ".sql": 496,
+   ".mjs": 47,
    ".py": 6,
    ".js": 2
   },
@@ -34494,6 +34494,7 @@
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "supabase/migrations/20261227060000_avaliacao_nasce_rascunho.sql",
+   "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -34592,6 +34593,7 @@
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
    "supabase/voltas/20261227_gravacoes.sql",
+   "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
    "supabase/voltas/20261227_registros.sql",
    "supabase/voltas/20261227_teto_diario_ia.sql",
    "src/integrations/supabase/types.ts"
@@ -42512,7 +42514,6 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_logs",
-     "rate_limit_logs",
      "user_roles"
     ],
     "env": [
@@ -45703,7 +45704,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 508,
+   "lines": 534,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -45758,8 +45759,8 @@
   },
   {
    "module": "scripts",
-   "files": 53,
-   "lines": 12831,
+   "files": 55,
+   "lines": 13022,
    "tables": [
     "a",
     "contacts",
@@ -45781,6 +45782,7 @@
     "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir, conferirContraManifesto",
     "gerar.unit.mjs: AppRoutes, useContacts",
     "carga.py: ler_origem, montar, inteiro, resumo, Hello, Feito",
+    "base-da-publicacao.mjs: escolherBase, arquivosDesde",
     "edges-a-publicar.mjs: RAIZ, importados, arquivosDaFuncao, funcoes, funcoesAPublicar",
     "testes-em-producao.mjs: PASTA, LISTA, lerLista, motivosDeRecusa",
     "verificar-schema.mjs: avaliar, migrationsForaDoManifesto, montarRelatorio",
@@ -45853,6 +45855,7 @@
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/carga-ligacoes-bitrix/carga.py",
+    "scripts/ci/base-da-publicacao.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-contratos-edge.mjs",
     "scripts/ci/check-csp.mjs",
@@ -45865,6 +45868,7 @@
     "scripts/ci/testes-em-producao.mjs",
     "scripts/ci/verificar-schema.mjs",
     "scripts/ci/vigia-schema-producao.mjs",
+    "scripts/ci/__tests__/base-da-publicacao.test.mjs",
     "scripts/ci/__tests__/edges-a-publicar.test.mjs",
     "scripts/ci/__tests__/testes-em-producao.test.mjs",
     "scripts/ci/__tests__/verificar-schema.test.mjs",
@@ -46201,7 +46205,7 @@
   {
    "module": "src/hooks",
    "files": 415,
-   "lines": 54980,
+   "lines": 54943,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -46529,13 +46533,15 @@
   },
   {
    "module": "src/lib",
-   "files": 186,
-   "lines": 21938,
+   "files": 187,
+   "lines": 21974,
    "tables": [
     "active_sessions",
+    "audit_logs",
     "call_quality_metrics",
     "client_errors",
-    "user_mfa_settings"
+    "user_mfa_settings",
+    "voip_trunks"
    ],
    "exports": [
     "a11y-clickable.ts: clickableRowProps, activateOnKey",
@@ -46700,7 +46706,7 @@
   {
    "module": "src/pages",
    "files": 176,
-   "lines": 27650,
+   "lines": 27648,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -46938,7 +46944,7 @@
   {
    "module": "supabase/functions",
    "files": 418,
-   "lines": 52155,
+   "lines": 52151,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47171,8 +47177,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 387,
-   "lines": 30237,
+   "files": 388,
+   "lines": 30258,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47281,7 +47287,7 @@
   {
    "module": "supabase/tests",
    "files": 91,
-   "lines": 11784,
+   "lines": 11787,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47372,8 +47378,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 4,
-   "lines": 469,
+   "files": 5,
+   "lines": 475,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47382,23 +47388,27 @@
    "file_list": [
     "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
     "supabase/voltas/20261227_gravacoes.sql",
+    "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
     "supabase/voltas/20261227_registros.sql",
     "supabase/voltas/20261227_teto_diario_ia.sql"
    ]
   },
   {
    "module": "tests",
-   "files": 18,
-   "lines": 1624,
+   "files": 19,
+   "lines": 1729,
    "tables": [],
    "exports": [
     "adminSession.ts: SeedAdminSessionOptions, seedAdminSession",
     "skipGuard.ts: shouldSkipNoSession, hasAdminCredentials"
    ],
-   "docs": [],
+   "docs": [
+    "supabase-ficticio.mjs: !/usr/bin/env node"
+   ],
    "deps": [
     "@playwright/test",
     "node:fs",
+    "node:http",
     "node:path"
    ],
    "imports_modules": [],
@@ -47414,6 +47424,7 @@
     "tests/e2e/workflow.spec.ts",
     "tests/e2e/helpers/adminSession.ts",
     "tests/e2e/helpers/skipGuard.ts",
+    "tests/e2e/helpers/supabase-ficticio.mjs",
     "tests/e2e/legado/calls.spec.ts",
     "tests/e2e/legado/dashboard.spec.ts",
     "tests/e2e/legado/extensions-management.spec.ts",
@@ -47615,9 +47626,13 @@
      "src/components/settings/SystemLogs.tsx",
      "src/hooks/useExtensionAuditHistory.ts",
      "src/hooks/useSecurityMonitoringData.ts",
+     "src/lib/__tests__/registroNaoSeApaga.test.ts",
      "src/pages/admin/SecurityAuditDashboard.tsx",
      "src/pages/roles/RoleAuditTrail.tsx",
      "supabase/functions/ldap-sync/handler.ts"
+    ],
+    "ref": [
+     "src/lib/__tests__/registroNaoSeApaga.test.ts"
     ],
     "insert": [
      "supabase/functions/_shared/validator.ts",
@@ -48792,10 +48807,6 @@
     "update": [
      "src/hooks/useRateLimitData.ts"
     ],
-    "delete": [
-     "src/hooks/useRateLimitData.ts",
-     "supabase/functions/database-cleanup/index.ts"
-    ],
     "insert": [
      "supabase/functions/_shared/rate-limit.ts"
     ]
@@ -49385,14 +49396,15 @@
      "supabase/functions/voip-trunks-healthcheck/index.ts",
      "supabase/functions/voip-trunks-manage/handler.ts"
     ],
+    "delete": [
+     "src/lib/__tests__/registroNaoSeApaga.test.ts",
+     "supabase/functions/voip-trunks-manage/handler.ts"
+    ],
     "update": [
      "supabase/functions/voip-trunks-healthcheck/index.ts",
      "supabase/functions/voip-trunks-manage/handler.ts"
     ],
     "insert": [
-     "supabase/functions/voip-trunks-manage/handler.ts"
-    ],
-    "delete": [
      "supabase/functions/voip-trunks-manage/handler.ts"
     ]
    },
@@ -50076,7 +50088,6 @@
     "id"
    ],
    "rate_limit_logs": [
-    "created_at",
     "ip_address",
     "is_blocked"
    ],
@@ -50491,11 +50502,16 @@
     "tests/e2e/helpers/adminSession.ts",
     "tests/e2e/helpers/skipGuard.ts"
    ],
+   "E2E_BANCO_REAL": [
+    "playwright.config.ts",
+    "tests/e2e/ramais-espelho-sessao-real.spec.ts"
+   ],
    "E2E_SUPABASE_ANON_KEY": [
     "tests/e2e/helpers/adminSession.ts",
     "tests/e2e/performance.spec.ts"
    ],
    "E2E_SUPABASE_SESSION_JSON": [
+    "playwright.config.ts",
     "tests/e2e/helpers/adminSession.ts",
     "tests/e2e/helpers/skipGuard.ts"
    ],
@@ -51056,6 +51072,9 @@
     "src/hooks/predictive-dialer/api.ts"
    ],
    "cleanup_expired_challenges": [
+    "supabase/functions/database-cleanup/index.ts"
+   ],
+   "cleanup_old_logs": [
     "supabase/functions/database-cleanup/index.ts"
    ],
    "contact_insights_metrics": [
@@ -55199,10 +55218,6 @@
    },
    {
     "file": "src/hooks/useRateLimitData.ts",
-    "msg": "Erro ao limpar logs"
-   },
-   {
-    "file": "src/hooks/useRateLimitData.ts",
     "msg": "Erro ao resolver alerta"
    },
    {
@@ -55963,7 +55978,7 @@
    },
    {
     "file": "src/pages/RateLimitDashboard.tsx",
-    "msg": ";\nimport { Loader2, Shield, AlertTriangle, CheckCircle, Clock, Ban, Activity, TrendingUp, RefreshCw, Search, Trash2 } from "
+    "msg": ";\nimport { Loader2, Shield, AlertTriangle, CheckCircle, Clock, Ban, Activity, TrendingUp, RefreshCw, Search } from "
    },
    {
     "file": "src/pages/Recordings.tsx",
@@ -57592,10 +57607,6 @@
    {
     "file": "supabase/functions/compute-best-time/schema.ts",
     "text": "e impedem que string sem limite nenhum siga para a consulta."
-   },
-   {
-    "file": "supabase/functions/database-cleanup/index.ts",
-    "text": "2. Clean old rate limit logs (older than 7 days)"
    },
    {
     "file": "supabase/functions/database-cleanup/index.ts",
@@ -66406,6 +66417,11 @@
   ],
   "params": [
    {
+    "file": "playwright.config.ts",
+    "name": "PORTA_FICTICIA",
+    "value": "54399"
+   },
+   {
     "file": "src/components/admin/extensions/SeletorColaborador.tsx",
     "name": "SEM_VINCULO",
     "value": "'sem-vinculo'"
@@ -74037,10 +74053,6 @@
     "line": "const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);"
    },
    {
-    "file": "supabase/functions/database-cleanup/index.ts",
-    "line": "const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
-   },
-   {
     "file": "supabase/functions/generate-coaching-track/index.ts",
     "line": "const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();"
    },
@@ -74564,6 +74576,62 @@
    }
   ],
   "tests": [
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "a do meio foi cancelada: parte da ultima publicada, e leva as duas"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "em dia: parte do envio anterior, que foi publicado"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "repetir uma execucao antiga nao traz a versao velha de volta"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "repetir a ultima publicada nao tem o que publicar"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "sem publicacao anterior, ou com historico reescrito, vale o que o envio mudou"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "sem ponto de partida nenhum, falha em vez de adivinhar"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "caso 1: B publica f1 e falha em f2, C desfaz f1: as duas sobem"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "caso 2: repetir a execucao antiga de B, com C ja na main, leva a versao de C"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "entrega por merge conta uma vez, e o que morreu dentro do ramo nao conta"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "arquivo renomeado conta com os dois nomes"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "nome com acento sai inteiro, sem aspas do git"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "sem ponto de partida o comando falha"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "quem publica ou remove funcao usa a mesma fila, sem cancelar ninguem"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "name": "o envio le a ponta da main, e nao o commit da execucao"
+   },
    {
     "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
     "name": "mudar o index, o handler ou um _shared, direto ou por outro, publica a funcao"
@@ -80714,7 +80782,7 @@
    },
    {
     "file": "src/hooks/__tests__/useRateLimitData.coverage.test.tsx",
-    "name": "runs refresh, resolveAlert, unblockIP and cleanOldLogs"
+    "name": "runs refresh, resolveAlert, unblockIP"
    },
    {
     "file": "src/hooks/__tests__/useRateLimitData.coverage.test.tsx",
@@ -80726,7 +80794,7 @@
    },
    {
     "file": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
-    "name": "pede a contagem ao banco nas duas escritas"
+    "name": "pede a contagem ao banco ao desbloquear"
    },
    {
     "file": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
@@ -80738,11 +80806,7 @@
    },
    {
     "file": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
-    "name": "cleanOldLogs informa quando nao havia log antigo"
-   },
-   {
-    "file": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
-    "name": "cleanOldLogs informa quantos logs foram removidos"
+    "name": "a tela nao oferece apagar o contador"
    },
    {
     "file": "src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx",
@@ -86445,6 +86509,30 @@
     "name": "espera zero e medida valida"
    },
    {
+    "file": "src/lib/__tests__/registroNaoSeApaga.test.ts",
+    "name": "registro não se apaga"
+   },
+   {
+    "file": "src/lib/__tests__/registroNaoSeApaga.test.ts",
+    "name": "nenhum código de %s apaga registro"
+   },
+   {
+    "file": "src/lib/__tests__/registroNaoSeApaga.test.ts",
+    "name": "a guarda reconhece o que procura"
+   },
+   {
+    "file": "src/lib/__tests__/registroNaoSeApaga.test.ts",
+    "name": "supabase\\n  .from("
+   },
+   {
+    "file": "src/lib/__tests__/registroNaoSeApaga.test.ts",
+    "name": "supabase.from(\\"
+   },
+   {
+    "file": "src/lib/__tests__/registroNaoSeApaga.test.ts",
+    "name": "supabase.from("
+   },
+   {
     "file": "src/lib/__tests__/reportCsv.test.ts",
     "name": "reportCsv"
    },
@@ -92134,7 +92222,7 @@
    },
    {
     "file": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-    "name": "apaga so contagem de pedido nao bloqueado"
+    "name": "nao apaga nada direto: usa a rotina do banco"
    },
    {
     "file": "supabase/functions/detect-churn-risk/__tests__/contrato.test.ts",
@@ -121550,12 +121638,20 @@
   },
   "playwright.config.ts": {
    "path": "playwright.config.ts",
-   "lines": 28,
+   "lines": 54,
    "exports": [
     "default defineConfig"
    ],
    "env": [
-    "CI"
+    "CI",
+    "E2E_BANCO_REAL",
+    "E2E_SUPABASE_SESSION_JSON"
+   ],
+   "params": [
+    {
+     "name": "PORTA_FICTICIA",
+     "value": "54399"
+    }
    ],
    "temporal": [
     "timeout: 180_000,"
@@ -122174,6 +122270,21 @@
     "with urllib.request.urlopen(req, timeout=300) as r:"
    ]
   },
+  "scripts/ci/base-da-publicacao.mjs": {
+   "path": "scripts/ci/base-da-publicacao.mjs",
+   "lines": 60,
+   "exports": [
+    "function escolherBase",
+    "function arquivosDesde"
+   ],
+   "params": [
+    {
+     "name": "RAIZ",
+     "value": "'supabase/functions'"
+    }
+   ],
+   "doc": "!/usr/bin/env node"
+  },
   "scripts/ci/check-claude-md-integrity.mjs": {
    "path": "scripts/ci/check-claude-md-integrity.mjs",
    "lines": 123,
@@ -122417,6 +122528,27 @@
     "* Limite conhecido: a prova e textual. Nome citado num comentario ou num select sem DDL conta"
    ],
    "doc": "!/usr/bin/env node"
+  },
+  "scripts/ci/__tests__/base-da-publicacao.test.mjs": {
+   "path": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+   "lines": 131,
+   "is_test": true,
+   "tests": [
+    "a do meio foi cancelada: parte da ultima publicada, e leva as duas",
+    "em dia: parte do envio anterior, que foi publicado",
+    "repetir uma execucao antiga nao traz a versao velha de volta",
+    "repetir a ultima publicada nao tem o que publicar",
+    "sem publicacao anterior, ou com historico reescrito, vale o que o envio mudou",
+    "sem ponto de partida nenhum, falha em vez de adivinhar",
+    "caso 1: B publica f1 e falha em f2, C desfaz f1: as duas sobem",
+    "caso 2: repetir a execucao antiga de B, com C ja na main, leva a versao de C",
+    "entrega por merge conta uma vez, e o que morreu dentro do ramo nao conta",
+    "arquivo renomeado conta com os dois nomes",
+    "nome com acento sai inteiro, sem aspas do git",
+    "sem ponto de partida o comando falha",
+    "quem publica ou remove funcao usa a mesma fila, sem cancelar ninguem",
+    "o envio le a ponta da main, e nao o commit da execucao"
+   ]
   },
   "scripts/ci/__tests__/edges-a-publicar.test.mjs": {
    "path": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
@@ -135466,7 +135598,7 @@
   },
   "src/hooks/useRateLimitData.ts": {
    "path": "src/hooks/useRateLimitData.ts",
-   "lines": 160,
+   "lines": 141,
    "exports": [
     "interface RateLimitLog",
     "interface RateLimitAlert",
@@ -135493,10 +135625,6 @@
     {
      "table": "rate_limit_logs",
      "op": "update"
-    },
-    {
-     "table": "rate_limit_logs",
-     "op": "delete"
     }
    ],
    "table_cols": {
@@ -135504,7 +135632,6 @@
      "id"
     ],
     "rate_limit_logs": [
-     "created_at",
      "ip_address",
      "is_blocked"
     ]
@@ -135515,7 +135642,6 @@
    "errors": [
     "Erro ao carregar dados",
     "Erro ao desbloquear IP",
-    "Erro ao limpar logs",
     "Erro ao resolver alerta",
     "Nada foi alterado para ${ipAddress}",
     "Novo alerta de rate limit!"
@@ -140750,27 +140876,26 @@
   },
   "src/hooks/__tests__/useRateLimitData.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useRateLimitData.coverage.test.tsx",
-   "lines": 71,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "useRateLimitData",
     "loads data and exposes derived state",
     "filters logs by search term",
-    "runs refresh, resolveAlert, unblockIP and cleanOldLogs",
+    "runs refresh, resolveAlert, unblockIP",
     "handles load errors gracefully"
    ]
   },
   "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx": {
    "path": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
-   "lines": 105,
+   "lines": 88,
    "is_test": true,
    "tests": [
     "useRateLimitData — resultado real das escritas",
-    "pede a contagem ao banco nas duas escritas",
+    "pede a contagem ao banco ao desbloquear",
     "unblockIP nao anuncia sucesso quando 0 linhas foram alteradas",
     "unblockIP anuncia sucesso quando a linha foi alterada",
-    "cleanOldLogs informa quando nao havia log antigo",
-    "cleanOldLogs informa quantos logs foram removidos"
+    "a tela nao oferece apagar o contador"
    ]
   },
   "src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx": {
@@ -145273,6 +145398,37 @@
     "espera zero e medida valida"
    ]
   },
+  "src/lib/__tests__/registroNaoSeApaga.test.ts": {
+   "path": "src/lib/__tests__/registroNaoSeApaga.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "audit_logs",
+     "op": "ref"
+    },
+    {
+     "table": "audit_logs",
+     "op": "select"
+    },
+    {
+     "table": "voip_trunks",
+     "op": "delete"
+    }
+   ],
+   "rule_comments": [
+    "* Registro de login, bloqueio, auditoria e segurança não se apaga (regra do dono, 27/12/2026)."
+   ],
+   "doc": "Registro de login, bloqueio, auditoria e segurança não se apaga (regra do dono, 27/12/2026). O banco já recusa; esta guarda avisa antes, na PR. Reprovou? Mude o código, não esta lista. Função SQL é conferida por `supabase/tests/registro_protegido_rls_test.sql`.",
+   "tests": [
+    "registro não se apaga",
+    "nenhum código de %s apaga registro",
+    "a guarda reconhece o que procura",
+    "supabase\\n  .from(",
+    "supabase.from(\\",
+    "supabase.from("
+   ]
+  },
   "src/lib/__tests__/reportCsv.test.ts": {
    "path": "src/lib/__tests__/reportCsv.test.ts",
    "lines": 31,
@@ -148452,12 +148608,12 @@
   },
   "src/pages/RateLimitDashboard.tsx": {
    "path": "src/pages/RateLimitDashboard.tsx",
-   "lines": 170,
+   "lines": 169,
    "exports": [
     "function RateLimitDashboard"
    ],
    "errors": [
-    ";\nimport { Loader2, Shield, AlertTriangle, CheckCircle, Clock, Ban, Activity, TrendingUp, RefreshCw, Search, Trash2 } from "
+    ";\nimport { Loader2, Shield, AlertTriangle, CheckCircle, Clock, Ban, Activity, TrendingUp, RefreshCw, Search } from "
    ]
   },
   "src/pages/Recordings.tsx": {
@@ -149552,7 +149708,7 @@
   },
   "src/pages/__tests__/RateLimitDashboard.alerts.test.tsx": {
    "path": "src/pages/__tests__/RateLimitDashboard.alerts.test.tsx",
-   "lines": 46,
+   "lines": 45,
    "is_test": true,
    "tests": [
     "RateLimitDashboard — ",
@@ -155976,15 +156132,11 @@
   },
   "supabase/functions/database-cleanup/index.ts": {
    "path": "supabase/functions/database-cleanup/index.ts",
-   "lines": 91,
+   "lines": 85,
    "tables": [
     {
      "table": "user_roles",
      "op": "select"
-    },
-    {
-     "table": "rate_limit_logs",
-     "op": "delete"
     },
     {
      "table": "audit_logs",
@@ -155999,7 +156151,8 @@
     ]
    },
    "rpc": [
-    "cleanup_expired_challenges"
+    "cleanup_expired_challenges",
+    "cleanup_old_logs"
    ],
    "env": [
     "SUPABASE_ANON_KEY",
@@ -156014,21 +156167,17 @@
     }
    ],
    "rule_comments": [
-    "2. Clean old rate limit logs (older than 7 days)",
     "Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono)."
-   ],
-   "temporal": [
-    "const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
    ],
    "uses_service_role": true
   },
   "supabase/functions/database-cleanup/__tests__/registros.test.ts": {
    "path": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-   "lines": 30,
+   "lines": 32,
    "is_test": true,
    "doc": "O botao \"Limpeza do Banco\" so tira contador tecnico: registro de login, alerta e bloqueio ficam.",
    "tests": [
-    "apaga so contagem de pedido nao bloqueado"
+    "nao apaga nada direto: usa a rotina do banco"
    ],
    "uses_service_role": true
   },
@@ -165001,6 +165150,10 @@
    "path": "supabase/migrations/20261227060000_avaliacao_nasce_rascunho.sql",
    "lines": 41
   },
+  "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql": {
+   "path": "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
+   "lines": 21
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -165343,7 +165496,7 @@
   },
   "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql": {
    "path": "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
-   "lines": 57,
+   "lines": 60,
    "is_test": true,
    "uses_service_role": true
   },
@@ -165659,6 +165812,10 @@
    "path": "supabase/voltas/20261227_gravacoes.sql",
    "lines": 223
   },
+  "supabase/voltas/20261227_limpeza_diaria_pausada.sql": {
+   "path": "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
+   "lines": 6
+  },
   "supabase/voltas/20261227_registros.sql": {
    "path": "supabase/voltas/20261227_registros.sql",
    "lines": 209,
@@ -165731,9 +165888,13 @@
    "path": "tests/e2e/ramais-espelho-sessao-real.spec.ts",
    "lines": 78,
    "is_test": true,
+   "env": [
+    "E2E_BANCO_REAL"
+   ],
    "rule_comments": [
     "`401 / 42501 permission denied for table` — medido em 2026-12-17. Se o SELECT que",
-    "* Somente leitura: a tela só faz SELECT ao abrir. Nenhuma escrita, nenhum DDL —"
+    "* Somente leitura: a tela só faz SELECT ao abrir. Nenhuma escrita, nenhum DDL —",
+    "mesma regra é conferida no banco por `supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql`."
    ],
    "temporal": [
     "await expect(page.getByLabel('Colaborador do DP').first()).toBeVisible({ timeout: 30000 });",
@@ -165876,6 +166037,24 @@
     ".waitForURL(/(\\/login|\\/auth)/, { timeout: 5000 })"
    ]
   },
+  "tests/e2e/helpers/supabase-ficticio.mjs": {
+   "path": "tests/e2e/helpers/supabase-ficticio.mjs",
+   "lines": 105,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DOMINIO",
+     "value": "'@ficticio.invalid'"
+    }
+   ],
+   "rule_comments": [
+    "foto. Não prova regra de acesso nem banco: isso é dos testes em supabase/tests."
+   ],
+   "doc": "!/usr/bin/env node",
+   "temporal": [
+    "refresh_[REDACTED], token_type: 'bearer', expires_in: 3600, expires_at: exp, user: USUARIO,"
+   ]
+  },
   "tests/e2e/legado/calls.spec.ts": {
    "path": "tests/e2e/legado/calls.spec.ts",
    "lines": 34,
@@ -165956,10 +166135,68 @@
   }
  },
  "git": {
-  "sha": "e758e72de25794639b34bc37e43fc4e740dacfa7",
+  "sha": "3063acb6490e57505c73093a41cf3b1d9ca05fab",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "3063acb",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/components/settings/SystemMaintenancePanel.tsx",
+     "src/hooks/__tests__/useRateLimitData.coverage.test.tsx",
+     "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
+     "src/hooks/useRateLimitData.ts",
+     "src/lib/__tests__/registroNaoSeApaga.test.ts",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/__tests__/RateLimitDashboard.alerts.test.tsx",
+     "supabase/functions/database-cleanup/__tests__/registros.test.ts",
+     "supabase/functions/database-cleanup/index.ts"
+    ]
+   },
+   {
+    "sha": "e54eb1f",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): testes de navegador usam banco fictício, e a foto da tela só sai na falha (#962)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/migrations.yml",
+     "playwright.config.ts",
+     "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
+     "tests/e2e/helpers/supabase-ficticio.mjs",
+     "tests/e2e/ramais-espelho-sessao-real.spec.ts"
+    ]
+   },
+   {
+    "sha": "07fe37d",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): publicação de funções parte da última que deu certo (#963)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/deploy-edge-functions.yml",
+     ".github/workflows/deploy-edge.yml",
+     ".github/workflows/remover-edge-function.yml",
+     "docs/agentes/edge-functions.md",
+     "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+     "scripts/ci/base-da-publicacao.mjs"
+    ]
+   },
+   {
+    "sha": "19b9f17",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(banco): pausa a limpeza diária enquanto a trava do registro não entra (#967)",
+    "files": [
+     "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/voltas/20261227_limpeza_diaria_pausada.sql"
+    ]
+   },
    {
     "sha": "e758e72",
     "date": "2026-12-27",
@@ -166637,76 +166874,19 @@
     "files": [
      "package.json"
     ]
-   },
-   {
-    "sha": "473f1db",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)",
-    "files": [
-     "package.json"
-    ]
-   },
-   {
-    "sha": "41ad67f",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(admin): telas de backend sem UI + guards de RLS (adocao de branch orfa)",
-    "files": [
-     ".gitignore",
-     "scripts/ai-context/cenarios.mjs",
-     "scripts/ai-context/gerar.mjs",
-     "src/components/calls/HoldEventsIntegridadeCard.tsx",
-     "src/components/queues/QueueMembershipSummary.tsx",
-     "src/hooks/__tests__/useAgentQualityRanking.test.tsx",
-     "src/hooks/__tests__/useCallQueuesOverview.test.tsx",
-     "src/hooks/__tests__/useContactInteractionMetrics.test.tsx",
-     "src/hooks/__tests__/useHoldEventsOrfaos.test.tsx",
-     "src/hooks/useAgentQualityRanking.ts",
-     "src/hooks/useCallQueuesOverview.ts",
-     "src/hooks/useContactInteractionMetrics.ts",
-     "src/hooks/useHoldEventsOrfaos.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/CallQueues.tsx",
-     "src/pages/ContactInsights.tsx",
-     "src/pages/HoldMetrics.tsx",
-     "src/pages/admin/DatabaseHealth.tsx",
-     "src/pages/admin/VoiceQuality.tsx",
-     "src/pages/admin/database-health/IndexUsageCard.tsx",
-     "src/pages/admin/database-health/types.ts",
-     "supabase/migrations/20261217060000_acesso_ui_backend_sem_tela.sql",
-     "supabase/migrations/20261217061000_indice_fk_ai_call_triage_created_by.sql",
-     "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql"
-    ]
-   },
-   {
-    "sha": "68f5f79",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)",
-    "files": [
-     "docs/bitrix-mapeamento-champions-singu.md"
-    ]
-   },
-   {
-    "sha": "11dc7b9",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)",
-    "files": [
-     "bun.lock",
-     "package.json",
-     "src/lib/__tests__/voice-biometrics.coverage.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    9
+    10
    ],
    [
     "supabase/migrations/manifest.json",
+    6
+   ],
+   [
+    "docs/agentes/edge-functions.md",
     5
    ],
    [
@@ -166718,20 +166898,12 @@
     5
    ],
    [
-    "docs/agentes/edge-functions.md",
+    ".github/workflows/ci.yml",
     4
    ],
    [
     "scripts/ci/apply-migrations.sh",
     4
-   ],
-   [
-    "package.json",
-    4
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
    ],
    [
     "docs/agentes/banco.md",
@@ -166744,6 +166916,30 @@
    [
     "src/pages/Recordings.tsx",
     3
+   ],
+   [
+    "src/components/settings/SystemMaintenancePanel.tsx",
+    2
+   ],
+   [
+    "src/pages/RateLimitDashboard.tsx",
+    2
+   ],
+   [
+    "supabase/functions/database-cleanup/__tests__/registros.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/database-cleanup/index.ts",
+    2
+   ],
+   [
+    ".github/workflows/migrations.yml",
+    2
+   ],
+   [
+    ".github/workflows/deploy-edge.yml",
+    2
    ],
    [
     "scripts/inventario/gerar-catalogo-edges.mjs",
@@ -166759,26 +166955,6 @@
    ],
    [
     "supabase/functions/_shared/ai-gateway_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "supabase/functions/_shared/contract.ts",
-    2
-   ],
-   [
-    "supabase/functions/webhook-handler/handler.ts",
-    2
-   ],
-   [
-    "supabase/functions/ocr-virtual-fax/index.ts",
     2
    ]
   ]

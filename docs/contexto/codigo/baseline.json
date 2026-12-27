@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e758e72de25794639b34bc37e43fc4e740dacfa7",
+  "commit": "3063acb6490e57505c73093a41cf3b1d9ca05fab",
   "branch": "main",
-  "data_commit": "2026-12-27T18:59:53Z",
+  "data_commit": "2026-12-27T17:13:03-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3063acb",
+    "data": "2026-12-27",
+    "assunto": "fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)"
+   },
+   {
+    "sha": "e54eb1f",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): testes de navegador usam banco fictício, e a foto da tela só sai na falha (#962)"
+   },
+   {
+    "sha": "07fe37d",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): publicação de funções parte da última que deu certo (#963)"
+   },
+   {
+    "sha": "19b9f17",
+    "data": "2026-12-27",
+    "assunto": "fix(banco): pausa a limpeza diária enquanto a trava do registro não entra (#967)"
+   },
    {
     "sha": "e758e72",
     "data": "2026-12-27",
@@ -111,29 +131,9 @@
     "sha": "db82265",
     "data": "2026-12-23",
     "assunto": "feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)"
-   },
-   {
-    "sha": "bd4e052",
-    "data": "2026-12-23",
-    "assunto": "fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)"
-   },
-   {
-    "sha": "08d30fd",
-    "data": "2026-12-23",
-    "assunto": "fix(deploy): instala dependências com bun no Vercel (#926)"
-   },
-   {
-    "sha": "41ac9b6",
-    "data": "2026-12-23",
-    "assunto": "fix(inbox): prende altura da caixa de entrada para resposta ficar visível (#924)"
-   },
-   {
-    "sha": "9130066",
-    "data": "2026-12-23",
-    "assunto": "chore(design): auditoria de design e plano de 150 etapas (#922)"
    }
   ],
-  "arquivos_mudados_7d": 436,
+  "arquivos_mudados_7d": 451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 135
+    "mudancas": 134
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 89
+    "mudancas": 90
    },
    {
     "pasta": "src/components/ui",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 24
+    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 135
+    "mudancas": 134
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,14 +211,14 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
     "mudancas": 18
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 12
    },
    {
@@ -226,11 +226,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
    },
    {
     "arquivo": "bun.lock",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 9
    },
    {
@@ -246,12 +250,12 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/edge-functions.md",
+    "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/telefonia-voip.md",
-    "mudancas": 8
+    "arquivo": ".github/workflows/deploy-edge.yml",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -266,11 +270,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/deploy-edge.yml",
+    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
     "mudancas": 6
    },
    {
-    "arquivo": ".github/workflows/inventario-estado-semanal.yml",
+    "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 6
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/chatbot-respond/index.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2396,
-  "arquivos_codigo": 1702,
-  "linhas_codigo": 231506,
+  "arquivos_total": 2402,
+  "arquivos_codigo": 1706,
+  "linhas_codigo": 231821,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,11 +326,11 @@
   "hooks": 217,
   "edge_functions": 101,
   "tabelas": 184,
-  "migrations": 387,
+  "migrations": 388,
   "cron_jobs": 35,
-  "testes": 709,
+  "testes": 712,
   "workflows": 9,
-  "scripts": 50,
+  "scripts": 51,
   "docs_md": 153
  },
  "por_pasta": {
@@ -340,7 +340,7 @@
   },
   "playwright.config.ts": {
    "arquivos": 1,
-   "linhas": 28
+   "linhas": 54
   },
   "postcss.config.js": {
    "arquivos": 1,
@@ -371,8 +371,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 16,
-   "linhas": 1737
+   "arquivos": 18,
+   "linhas": 1928
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -424,15 +424,15 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 54980
+   "linhas": 54943
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8890
   },
   "src/lib": {
-   "arquivos": 186,
-   "linhas": 21938
+   "arquivos": 187,
+   "linhas": 21974
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 27650
+   "linhas": 27648
   },
   "src/routes": {
    "arquivos": 5,
@@ -452,15 +452,15 @@
   },
   "supabase/functions": {
    "arquivos": 418,
-   "linhas": 52155
+   "linhas": 52151
   },
   "tailwind.config.ts": {
    "arquivos": 1,
    "linhas": 233
   },
   "tests/e2e": {
-   "arquivos": 18,
-   "linhas": 1624
+   "arquivos": 19,
+   "linhas": 1729
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -575,7 +575,7 @@
  ],
  "qualidade": {
   "any": 147,
-  "console_log": 194,
+  "console_log": 195,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

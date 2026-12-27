@@ -3917,7 +3917,7 @@
    "hooks_exportados": [
     "useRateLimitData"
    ],
-   "linhas": 160,
+   "linhas": 141,
    "dominio": "hooks",
    "tabelas": [
     "rate_limit_alerts",

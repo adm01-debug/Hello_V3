@@ -22,14 +22,14 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (579)",
-   "tests/ (18)",
+   "co-localizado (__tests__) (581)",
+   "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (15)",
+   "scripts/ci (16)",
    "scripts/diagnostico (12)",
    "scripts/inventario (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(avaliacoes): servidor consegue gravar avaliação em rascunho (#960)",
-   "fix(ia): quatro funções escolhem o provedor de IA por configuração, com reserva (#956)",
-   "feat(ia): teto de chamadas de IA por função e por dia, com aviso ao administrador (#958)",
-   "[NAO APLICAR AINDA] fix(banco): registro de login, auditoria e histórico deixa de ser apagado (#950)",
-   "docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)"
+   "fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)",
+   "fix(ci): testes de navegador usam banco fictício, e a foto da tela só sai na falha (#962)",
+   "fix(ci): publicação de funções parte da última que deu certo (#963)",
+   "fix(banco): pausa a limpeza diária enquanto a trava do registro não entra (#967)",
+   "fix(avaliacoes): servidor consegue gravar avaliação em rascunho (#960)"
   ]
  },
  "pr_template": null,

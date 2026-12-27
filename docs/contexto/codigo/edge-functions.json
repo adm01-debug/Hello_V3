@@ -1002,18 +1002,18 @@
    "nome": "database-cleanup",
    "entrada": "supabase/functions/database-cleanup/index.ts",
    "arquivos": 1,
-   "linhas": 91,
+   "linhas": 85,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
     "audit_logs",
-    "rate_limit_logs",
     "user_roles"
    ],
    "rpcs": [
-    "cleanup_expired_challenges"
+    "cleanup_expired_challenges",
+    "cleanup_old_logs"
    ],
    "env": [
     "SUPABASE_ANON_KEY",
