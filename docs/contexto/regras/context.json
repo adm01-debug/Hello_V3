@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "824ada7b5e6fb347b9a21014c505b8e8b062b3ae",
+  "sha": "5318ba91e9c0d095e0b56eb016d6cc39ced7880c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 17:38 UTC",
-  "files_total": 2435,
-  "code_files": 2186,
-  "code_lines": 280232
+  "generated_at": "2026-12-27 18:30 UTC",
+  "files_total": 2438,
+  "code_files": 2189,
+  "code_lines": 280562
  },
  "version": "1.3.2",
- "facts_hash": "507135b281d79c19",
+ "facts_hash": "febcea1e7601459e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -199,7 +199,7 @@
   "languages": {
    ".ts": 884,
    ".tsx": 765,
-   ".sql": 485,
+   ".sql": 488,
    ".mjs": 44,
    ".py": 6,
    ".js": 2
@@ -25976,7 +25976,7 @@
     "args": "p_email TEXT, p_ip_address TEXT DEFAULT NULL, p_user_agent TEXT DEFAULT NULL",
     "returns": "VOID",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251231132751_524f6c03-6c9f-4b16-aae7-d38bb6903fda.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN INSERT INTO public.login_attempts (email, ip_address, user_agent, success) VALUES (LOWER(p_email), p_ip_address, p_user_agent, true); DELETE FROM public.account_lockouts WHERE email = LOWER(p_email); END;",
@@ -26371,7 +26371,7 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260515172829_e3c28053-3fce-46b7-89d5-fee835d0b1de.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN DELETE FROM public.call_control_audit_logs WHERE created_at < now() - interval '90 days'; DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days'; DELETE FROM public.audit_logs WHERE created_at < now() - interval '90 days'; END;",
@@ -26426,7 +26426,7 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days'; DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days'; DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days'; END;",
@@ -27214,7 +27214,7 @@
     "args": "p_dias integer DEFAULT 30",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_removidas integer; BEGIN IF p_dias < 1 THEN RAISE EXCEPTION 'purge_webhook_inbox: retencao minima de 1 dia (recebido %)', p_dias; END IF; DELETE FROM public.webhook_inbox WHERE received_at < now() - make_interval(days => p_dias) AND status IN ('processed', 'ignored', 'failed'); GET DIAGNOSTICS v_removidas = ROW_COUNT; RETURN v_removidas; END;",
@@ -27461,7 +27461,7 @@
     "args": "p_tabela text, p_prazo_dias integer, p_lote integer default 5000",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_total integer := 0; v_lote integer; begin if p_tabela not in ('login_attempts','call_quality_metrics','voip_trunk_health_checks', 'rls_audit_logs','webhook_flush_metrics') then raise exception 'retencao_apagar_lote: tabela nao permitida %', p_tabela; end if; if p_prazo_dias < 1 then raise exception 'retencao_apagar_lote: prazo invalido %', p_prazo_dias; end if; loop execute format( 'delete from public.%I where ctid in (select ctid from public.%I where created_at < now() - make_interval(days => $1) limit $2)', p_tabela, p_tabela) using p_prazo_dias, p_lote; get diagnostics v_lote = row_count; v_total := v_total + v_lote; exit when v_lote < p_lote; end loop; insert into public.retenc …",
@@ -27537,7 +27537,7 @@
     "args": "p_lote integer DEFAULT 5000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_removidos jsonb := '{}'::jsonb; v_n integer; v_total integer; BEGIN v_total := 0; LOOP DELETE FROM public.voip_trunk_health_checks WHERE id IN ( SELECT id FROM public.voip_trunk_health_checks WHERE created_at < now() - interval '30 days' LIMIT p_lote); GET DIAGNOSTICS v_n = ROW_COUNT; v_total := v_total + v_n; EXIT WHEN v_n < p_lote; END LOOP; v_removidos := v_removidos || jsonb_build_object('voip_trunk_health_checks', v_total); v_total := 0; LOOP DELETE FROM public.webhook_flush_metrics WHERE id IN ( SELECT id FROM public.webhook_flush_metrics WHERE created_at < now() - interval '30 days' LIMIT p_lote); GET DIAGNOSTICS v_n = ROW_COUNT; v_total := v_total + v_n; EXIT WHEN v_n < p_l …",
@@ -34407,6 +34407,7 @@
    "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
    "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
+   "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -34487,6 +34488,7 @@
    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
    "supabase/tests/recurring_holidays_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
+   "supabase/tests/registros_nao_se_apagam_rls_test.sql",
    "supabase/tests/retencao_logs_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
@@ -34501,6 +34503,7 @@
    "supabase/tests/voip_remediacao_trilha_rls_test.sql",
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_gravacoes.sql",
+   "supabase/voltas/20261227_registros.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -39546,11 +39549,6 @@
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    },
    {
-    "function": "purge_webhook_inbox",
-    "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
-    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
-   },
-   {
     "function": "reorder_dialer_favorites",
     "msg": "not authenticated",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
@@ -39614,16 +39612,6 @@
     "function": "geo_restrictions_protege_ultimo",
     "msg": "Desligue o bloqueio geografico antes de remover o ultimo pais da lista",
     "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
-   },
-   {
-    "function": "retencao_apagar_lote",
-    "msg": "retencao_apagar_lote: tabela nao permitida %",
-    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
-   },
-   {
-    "function": "retencao_apagar_lote",
-    "msg": "retencao_apagar_lote: prazo invalido %",
-    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
    },
    {
     "function": "ldap_bind_password_upsert",
@@ -40044,6 +40032,21 @@
     "function": "get_agent_financial_leaderboard",
     "msg": "admin_or_supervisor_only",
     "src": "supabase/voltas/20261227_gravacoes.sql"
+   },
+   {
+    "function": "retencao_apagar_lote",
+    "msg": "retencao_apagar_lote: tabela nao permitida %",
+    "src": "supabase/voltas/20261227_registros.sql"
+   },
+   {
+    "function": "retencao_apagar_lote",
+    "msg": "retencao_apagar_lote: prazo invalido %",
+    "src": "supabase/voltas/20261227_registros.sql"
+   },
+   {
+    "function": "purge_webhook_inbox",
+    "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
+    "src": "supabase/voltas/20261227_registros.sql"
    }
   ],
   "seed": [
@@ -42196,17 +42199,12 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
-     "optimistic_lock_conflicts",
-     "user_profiles"
+     "audit_logs"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "Desativada de proposito: conflito de edicao e registro e nao se apaga (regra do dono, 12/2026). Apagava os conflitos com mais de 90 dias. O agendamento foi pausado em 20261227020000_registros_nao_se_apagam.sql; com esta versao, nenhuma chamada apaga. A function continua publicada so para responder i …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -42389,10 +42387,7 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "account_lockouts",
      "audit_logs",
-     "login_attempts",
-     "rate_limit_alerts",
      "rate_limit_logs",
      "user_roles"
     ],
@@ -46585,7 +46580,7 @@
   {
    "module": "src/pages",
    "files": 176,
-   "lines": 27651,
+   "lines": 27650,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -46823,9 +46818,8 @@
   {
    "module": "supabase/functions",
    "files": 416,
-   "lines": 52088,
+   "lines": 51948,
    "tables": [
-    "account_lockouts",
     "accounts",
     "agent_goals",
     "agent_shifts",
@@ -46877,16 +46871,13 @@
     "ip_whitelist",
     "kb_articles",
     "live_assist_signals",
-    "login_attempts",
     "meeting_summaries",
     "notification_preferences",
     "notifications",
     "objection_library",
-    "optimistic_lock_conflicts",
     "password_reset_requests",
     "pg_class",
     "queue_metrics_settings",
-    "rate_limit_alerts",
     "rate_limit_logs",
     "redaction_log",
     "rh_colaboradores_espelho",
@@ -47060,8 +47051,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 384,
-   "lines": 29949,
+   "files": 385,
+   "lines": 30091,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47169,8 +47160,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 88,
-   "lines": 11482,
+   "files": 89,
+   "lines": 11602,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47252,24 +47243,25 @@
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     "supabase/tests/recurring_holidays_rls_test.sql",
     "supabase/tests/redaction_log_rls_test.sql",
+    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
     "supabase/tests/retencao_logs_rls_test.sql",
     "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
     "supabase/tests/role_helpers_stable_rls_test.sql",
-    "supabase/tests/role_source_of_truth_rls_test.sql",
-    "supabase/tests/search_path_helpers_valido_rls_test.sql"
+    "supabase/tests/role_source_of_truth_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 1,
-   "lines": 223,
+   "files": 2,
+   "lines": 432,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
-    "supabase/voltas/20261227_gravacoes.sql"
+    "supabase/voltas/20261227_gravacoes.sql",
+    "supabase/voltas/20261227_registros.sql"
    ]
   },
   {
@@ -47323,11 +47315,6 @@
     ],
     "insert": [
      "src/hooks/useAccountJourney.ts"
-    ]
-   },
-   "account_lockouts": {
-    "delete": [
-     "supabase/functions/database-cleanup/index.ts"
     ]
    },
    "accounts": {
@@ -48478,9 +48465,6 @@
    "login_attempts": {
     "select": [
      "src/pages/SecurityMonitoring.tsx"
-    ],
-    "delete": [
-     "supabase/functions/database-cleanup/index.ts"
     ]
    },
    "manager_alerts": {
@@ -48574,11 +48558,7 @@
    "optimistic_lock_conflicts": {
     "select": [
      "src/hooks/useOptimisticLockConflicts.ts",
-     "src/hooks/useUnreadConflicts.ts",
-     "supabase/functions/cleanup-lock-conflicts/index.ts"
-    ],
-    "delete": [
-     "supabase/functions/cleanup-lock-conflicts/index.ts"
+     "src/hooks/useUnreadConflicts.ts"
     ]
    },
    "parked_calls": {
@@ -48681,9 +48661,6 @@
     ],
     "update": [
      "src/hooks/useRateLimitData.ts"
-    ],
-    "delete": [
-     "supabase/functions/database-cleanup/index.ts"
     ]
    },
    "rate_limit_logs": {
@@ -49130,7 +49107,6 @@
      "src/hooks/useSupervisorPanel.ts",
      "src/hooks/useVoicePreferences.ts",
      "src/pages/roles/useRoles.ts",
-     "supabase/functions/cleanup-lock-conflicts/index.ts",
      "supabase/functions/data-lake-flush/index.ts",
      "supabase/functions/generate-coaching-track/index.ts",
      "supabase/functions/record-consent/index.ts",
@@ -49353,9 +49329,6 @@
     "reason",
     "to_stage",
     "triggered_by"
-   ],
-   "account_lockouts": [
-    "locked_until"
    ],
    "accounts": [
     "churn_risk_score",
@@ -49878,9 +49851,6 @@
    "live_sentiment_snapshots": [
     "call_session_id"
    ],
-   "login_attempts": [
-    "created_at"
-   ],
    "manager_alerts": [
     "id"
    ],
@@ -49981,9 +49951,7 @@
     "weight"
    ],
    "rate_limit_alerts": [
-    "created_at",
-    "id",
-    "is_resolved"
+    "id"
    ],
    "rate_limit_logs": [
     "created_at",
@@ -50542,7 +50510,6 @@
     "supabase/functions/check-dnc/index.ts",
     "supabase/functions/check-goals/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
-    "supabase/functions/cleanup-lock-conflicts/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-adherence/index.ts",
     "supabase/functions/data-lake-flush/index.ts",
@@ -50653,7 +50620,6 @@
     "supabase/functions/check-goals/index.ts",
     "supabase/functions/check-hold-alerts/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
-    "supabase/functions/cleanup-lock-conflicts/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-best-time/index.ts",
     "supabase/functions/compute-deal-health/index.ts",
@@ -50746,8 +50712,6 @@
     "supabase/functions/check-goals/index.ts",
     "supabase/functions/check-hold-alerts/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
-    "supabase/functions/cleanup-lock-conflicts/index.test.ts",
-    "supabase/functions/cleanup-lock-conflicts/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-adherence/index.ts",
     "supabase/functions/compute-best-time/index.ts",
@@ -50895,7 +50859,6 @@
     "src/integrations/supabase/client.ts",
     "src/pages/ChatWidget.tsx",
     "src/test/setup.ts",
-    "supabase/functions/cleanup-lock-conflicts/index.test.ts",
     "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
     "supabase/functions/voip-executive-narrative/__tests__/index.test.ts",
     "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
@@ -51842,6 +51805,7 @@
    "_c",
    "_r",
    "_s",
+   "account_lockouts",
    "acesso_auditoria",
    "acesso_delegacao",
    "acesso_papeis",
@@ -56410,10 +56374,6 @@
     "value": "role"
    },
    {
-    "file": "supabase/functions/cleanup-lock-conflicts/index.ts",
-    "value": "admin"
-   },
-   {
     "file": "supabase/functions/data-lake-flush/index.ts",
     "value": "admin"
    },
@@ -57473,7 +57433,7 @@
    },
    {
     "file": "supabase/functions/cleanup-lock-conflicts/index.ts",
-    "text": "Apenas admin pode invocar manualmente"
+    "text": "Desativada de proposito: conflito de edicao e registro e nao se apaga (regra do dono, 12/2026)."
    },
    {
     "file": "supabase/functions/cleanup-recordings/index.ts",
@@ -57501,7 +57461,7 @@
    },
    {
     "file": "supabase/functions/database-cleanup/index.ts",
-    "text": "3. Clean resolved rate limit alerts (older than 30 days)"
+    "text": "Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono)."
    },
    {
     "file": "supabase/functions/detect-churn-risk/index.ts",
@@ -71950,12 +71910,6 @@
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/cleanup-lock-conflicts/index.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "compara"
-   },
-   {
     "file": "supabase/functions/data-lake-flush/index.ts",
     "field": "status",
     "value": "ok",
@@ -73889,15 +73843,7 @@
    },
    {
     "file": "supabase/functions/database-cleanup/index.ts",
-    "line": "const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();"
-   },
-   {
-    "file": "supabase/functions/database-cleanup/index.ts",
     "line": "const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
-   },
-   {
-    "file": "supabase/functions/database-cleanup/index.ts",
-    "line": "const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();"
    },
    {
     "file": "supabase/functions/generate-coaching-track/index.ts",
@@ -74120,6 +74066,14 @@
     "line": "or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')"
    },
    {
+    "file": "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+    "line": "delete from public.performance_metrics where created_at < now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+    "line": "delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -74166,6 +74120,34 @@
    {
     "file": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "line": "v_resta := p_horas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/voltas/20261227_registros.sql",
+    "line": "DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';"
+   },
+   {
+    "file": "supabase/voltas/20261227_registros.sql",
+    "line": "DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/voltas/20261227_registros.sql",
+    "line": "DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days';"
+   },
+   {
+    "file": "supabase/voltas/20261227_registros.sql",
+    "line": "WHERE created_at < now() - interval '180 days'"
+   },
+   {
+    "file": "supabase/voltas/20261227_registros.sql",
+    "line": "WHERE created_at < now() - interval '30 days'"
+   },
+   {
+    "file": "supabase/voltas/20261227_registros.sql",
+    "line": "WHERE created_at < now() - interval '90 days'"
+   },
+   {
+    "file": "supabase/voltas/20261227_registros.sql",
+    "line": "WHERE created_at < now() - interval '90 days';"
    }
   ],
   "percents": [
@@ -88761,7 +88743,7 @@
    },
    {
     "file": "src/pages/__tests__/ConcurrencyConflicts.test.tsx",
-    "name": "explica a origem dos dados e a retencao de 90 dias"
+    "name": "explica a origem dos dados e que os registros nao sao apagados"
    },
    {
     "file": "src/pages/__tests__/ConcurrencyConflicts.test.tsx",
@@ -91684,44 +91666,12 @@
     "name": "check-queue-metrics: thresholds default (contrato)"
    },
    {
-    "file": "supabase/functions/cleanup-lock-conflicts/index.test.ts",
-    "name": "cleanup-lock-conflicts rejeita requisição sem Authorization"
+    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/desativada_test.ts",
+    "name": "cleanup-lock-conflicts: cron, administrador e anonimo recebem 410"
    },
    {
-    "file": "supabase/functions/cleanup-lock-conflicts/index.test.ts",
-    "name": "cleanup-lock-conflicts responde a preflight CORS"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-    "name": "cron: aceita o bearer exato do Vault"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-    "name": "cron: rejeita quando o secret nao esta configurado"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-    "name": "cron: rejeita token errado de mesmo tamanho"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-    "name": "cron: rejeita token com tamanho diferente"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-    "name": "cron: rejeita header sem o prefixo Bearer"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-    "name": "cron: rejeita JWT de usuario (nao e o token do cron)"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-    "name": "mesmaString: prefixo correto e sufixo diferente retorna false"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-    "name": "mesmaString: strings identicas retornam true"
+    "file": "supabase/functions/cleanup-lock-conflicts/__tests__/desativada_test.ts",
+    "name": "cleanup-lock-conflicts: sem chamada de exclusao no codigo"
    },
    {
     "file": "supabase/functions/cleanup-recordings/__tests__/desativada_test.ts",
@@ -91986,6 +91936,10 @@
    {
     "file": "supabase/functions/data-lake-flush/__tests__/contrato.test.ts",
     "name": "data-lake-flush (handler): corpo ausente devolve 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
+    "name": "apaga so contagem de pedido nao bloqueado"
    },
    {
     "file": "supabase/functions/detect-churn-risk/__tests__/contrato.test.ts",
@@ -104114,7 +104068,7 @@
     "args": "p_email TEXT, p_ip_address TEXT DEFAULT NULL, p_user_agent TEXT DEFAULT NULL",
     "returns": "VOID",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251231132751_524f6c03-6c9f-4b16-aae7-d38bb6903fda.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN INSERT INTO public.login_attempts (email, ip_address, user_agent, success) VALUES (LOWER(p_email), p_ip_address, p_user_agent, true); DELETE FROM public.account_lockouts WHERE email = LOWER(p_email); END;",
@@ -104509,7 +104463,7 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260515172829_e3c28053-3fce-46b7-89d5-fee835d0b1de.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN DELETE FROM public.call_control_audit_logs WHERE created_at < now() - interval '90 days'; DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days'; DELETE FROM public.audit_logs WHERE created_at < now() - interval '90 days'; END;",
@@ -104564,7 +104518,7 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261215160000_auditoria_guardada_para_sempre.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days'; DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days'; DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days'; END;",
@@ -105352,7 +105306,7 @@
     "args": "p_dias integer DEFAULT 30",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261129240000_webhook_inbox.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_removidas integer; BEGIN IF p_dias < 1 THEN RAISE EXCEPTION 'purge_webhook_inbox: retencao minima de 1 dia (recebido %)', p_dias; END IF; DELETE FROM public.webhook_inbox WHERE received_at < now() - make_interval(days => p_dias) AND status IN ('processed', 'ignored', 'failed'); GET DIAGNOSTICS v_removidas = ROW_COUNT; RETURN v_removidas; END;",
@@ -105599,7 +105553,7 @@
     "args": "p_tabela text, p_prazo_dias integer, p_lote integer default 5000",
     "returns": "integer",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_total integer := 0; v_lote integer; begin if p_tabela not in ('login_attempts','call_quality_metrics','voip_trunk_health_checks', 'rls_audit_logs','webhook_flush_metrics') then raise exception 'retencao_apagar_lote: tabela nao permitida %', p_tabela; end if; if p_prazo_dias < 1 then raise exception 'retencao_apagar_lote: prazo invalido %', p_prazo_dias; end if; loop execute format( 'delete from public.%I where ctid in (select ctid from public.%I where created_at < now() - make_interval(days => $1) limit $2)', p_tabela, p_tabela) using p_prazo_dias, p_lote; get diagnostics v_lote = row_count; v_total := v_total + v_lote; exit when v_lote < p_lote; end loop; insert into public.retenc …",
@@ -105675,7 +105629,7 @@
     "args": "p_lote integer DEFAULT 5000",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261205005000_retencao_logs_por_classe.sql",
+    "src": "supabase/voltas/20261227_registros.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_removidos jsonb := '{}'::jsonb; v_n integer; v_total integer; BEGIN v_total := 0; LOOP DELETE FROM public.voip_trunk_health_checks WHERE id IN ( SELECT id FROM public.voip_trunk_health_checks WHERE created_at < now() - interval '30 days' LIMIT p_lote); GET DIAGNOSTICS v_n = ROW_COUNT; v_total := v_total + v_n; EXIT WHEN v_n < p_lote; END LOOP; v_removidos := v_removidos || jsonb_build_object('voip_trunk_health_checks', v_total); v_total := 0; LOOP DELETE FROM public.webhook_flush_metrics WHERE id IN ( SELECT id FROM public.webhook_flush_metrics WHERE created_at < now() - interval '30 days' LIMIT p_lote); GET DIAGNOSTICS v_n = ROW_COUNT; v_total := v_total + v_n; EXIT WHEN v_n < p_l …",
@@ -108034,11 +107988,6 @@
     "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
    },
    {
-    "function": "purge_webhook_inbox",
-    "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
-    "src": "supabase/migrations/20261129240000_webhook_inbox.sql"
-   },
-   {
     "function": "reorder_dialer_favorites",
     "msg": "not authenticated",
     "src": "supabase/migrations/20261203230000_reorder_dialer_favorites.sql"
@@ -108102,16 +108051,6 @@
     "function": "geo_restrictions_protege_ultimo",
     "msg": "Desligue o bloqueio geografico antes de remover o ultimo pais da lista",
     "src": "supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql"
-   },
-   {
-    "function": "retencao_apagar_lote",
-    "msg": "retencao_apagar_lote: tabela nao permitida %",
-    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
-   },
-   {
-    "function": "retencao_apagar_lote",
-    "msg": "retencao_apagar_lote: prazo invalido %",
-    "src": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql"
    },
    {
     "function": "ldap_bind_password_upsert",
@@ -108532,6 +108471,21 @@
     "function": "get_agent_financial_leaderboard",
     "msg": "admin_or_supervisor_only",
     "src": "supabase/voltas/20261227_gravacoes.sql"
+   },
+   {
+    "function": "retencao_apagar_lote",
+    "msg": "retencao_apagar_lote: tabela nao permitida %",
+    "src": "supabase/voltas/20261227_registros.sql"
+   },
+   {
+    "function": "retencao_apagar_lote",
+    "msg": "retencao_apagar_lote: prazo invalido %",
+    "src": "supabase/voltas/20261227_registros.sql"
+   },
+   {
+    "function": "purge_webhook_inbox",
+    "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
+    "src": "supabase/voltas/20261227_registros.sql"
    }
   ],
   "db_generated": [],
@@ -108912,10 +108866,6 @@
    },
    {
     "file": "supabase/functions/check-queue-metrics/index.ts",
-    "limit": "1"
-   },
-   {
-    "file": "supabase/functions/cleanup-lock-conflicts/index.ts",
     "limit": "1"
    },
    {
@@ -110682,7 +110632,6 @@
       "compara:src/pages/SecurityMonitoring.tsx",
       "compara:src/pages/SecurityReport.tsx",
       "compara:src/pages/roles/RoleStatsCards.tsx",
-      "compara:supabase/functions/cleanup-lock-conflicts/index.ts",
       "compara:supabase/functions/data-lake-flush/index.ts",
       "filtra:supabase/functions/database-backup/index.ts",
       "filtra:supabase/functions/database-cleanup/index.ts",
@@ -114136,7 +114085,6 @@
    "supabase/functions/check-hold-alerts/index.ts",
    "supabase/functions/check-hold-alerts/severity.ts",
    "supabase/functions/check-queue-metrics/index.ts",
-   "supabase/functions/cleanup-lock-conflicts/index.ts",
    "supabase/functions/compute-account-health/__tests__/contrato.test.ts",
    "supabase/functions/compute-account-health/index.ts",
    "supabase/functions/compute-best-time/__tests__/contrato.test.ts",
@@ -114146,6 +114094,7 @@
    "supabase/functions/data-lake-flush/__tests__/contrato.test.ts",
    "supabase/functions/data-lake-flush/index.ts",
    "supabase/functions/database-backup/index.ts",
+   "supabase/functions/database-cleanup/__tests__/registros.test.ts",
    "supabase/functions/database-cleanup/index.ts",
    "supabase/functions/detect-churn-risk/__tests__/contrato.test.ts",
    "supabase/functions/detect-churn-risk/index.ts",
@@ -114324,6 +114273,7 @@
    "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
    "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
+   "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -147344,7 +147294,7 @@
   },
   "src/pages/ConcurrencyConflicts.tsx": {
    "path": "src/pages/ConcurrencyConflicts.tsx",
-   "lines": 233,
+   "lines": 232,
    "exports": [
     "function ConcurrencyConflicts"
    ]
@@ -149169,7 +149119,7 @@
    "tests": [
     "ConcurrencyConflicts — estado vazio honesto (E174)",
     "diz que nao houve conflito no periodo em vez de deixar a tela em branco",
-    "explica a origem dos dados e a retencao de 90 dias",
+    "explica a origem dos dados e que os registros nao sao apagados",
     "diz quantos conflitos estao sendo mostrados quando passa de 50"
    ]
   },
@@ -155122,83 +155072,25 @@
     "check-queue-metrics: thresholds default (contrato)"
    ]
   },
-  "supabase/functions/cleanup-lock-conflicts/index.test.ts": {
-   "path": "supabase/functions/cleanup-lock-conflicts/index.test.ts",
-   "lines": 30,
-   "is_test": true,
-   "env": [
-    "SUPABASE_URL",
-    "VITE_SUPABASE_URL"
-   ],
-   "tests": [
-    "cleanup-lock-conflicts rejeita requisição sem Authorization",
-    "cleanup-lock-conflicts responde a preflight CORS"
-   ]
-  },
   "supabase/functions/cleanup-lock-conflicts/index.ts": {
    "path": "supabase/functions/cleanup-lock-conflicts/index.ts",
-   "lines": 100,
-   "tables": [
-    {
-     "table": "user_profiles",
-     "op": "select"
-    },
-    {
-     "table": "optimistic_lock_conflicts",
-     "op": "delete,select"
-    },
-    {
-     "table": "optimistic_lock_conflicts",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "user_profiles": [
-     "id",
-     "role"
-    ],
-    "optimistic_lock_conflicts": [
-     "attempted_at",
-     "id"
-    ]
-   },
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "compara"
-    }
-   ],
-   "role_checks": [
-    "admin"
+   "lines": 16,
+   "exports": [
+    "function handler"
    ],
    "rule_comments": [
-    "Apenas admin pode invocar manualmente"
+    "Desativada de proposito: conflito de edicao e registro e nao se apaga (regra do dono, 12/2026)."
    ],
-   "pagination": [
-    "1"
-   ],
-   "uses_service_role": true
+   "doc": "Desativada de proposito: conflito de edicao e registro e nao se apaga (regra do dono, 12/2026). Apagava os conflitos com mais de 90 dias. O agendamento foi pausado em 20261227020000_registros_nao_se_apagam.sql; com esta versao, nenhuma chamada apaga. A function continua publicada so para responder i …"
   },
-  "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts": {
-   "path": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-   "lines": 52,
+  "supabase/functions/cleanup-lock-conflicts/__tests__/desativada_test.ts": {
+   "path": "supabase/functions/cleanup-lock-conflicts/__tests__/desativada_test.ts",
+   "lines": 17,
    "is_test": true,
-   "doc": "Regressao: o cron semanal `cleanup-lock-conflicts-weekly` (migration 20261122220000) envia `Bearer <cleanup_lock_conflicts_cron_token>`, um segredo opaco lido do Vault. A edge so validava JWT via getClaims, entao esse bearer caia em 401 e a purga de optimistic_lock_conflicts > 90 dias NUNCA rodou — …",
+   "doc": "Nenhum conflito de edicao se apaga: 410 para qualquer chamada, e nenhum caminho de exclusao no codigo.",
    "tests": [
-    "cron: aceita o bearer exato do Vault",
-    "cron: rejeita quando o secret nao esta configurado",
-    "cron: rejeita token errado de mesmo tamanho",
-    "cron: rejeita token com tamanho diferente",
-    "cron: rejeita header sem o prefixo Bearer",
-    "cron: rejeita JWT de usuario (nao e o token do cron)",
-    "mesmaString: prefixo correto e sufixo diferente retorna false",
-    "mesmaString: strings identicas retornam true"
+    "cleanup-lock-conflicts: cron, administrador e anonimo recebem 410",
+    "cleanup-lock-conflicts: sem chamada de exclusao no codigo"
    ]
   },
   "supabase/functions/cleanup-recordings/index.ts": {
@@ -155732,7 +155624,7 @@
   },
   "supabase/functions/database-cleanup/index.ts": {
    "path": "supabase/functions/database-cleanup/index.ts",
-   "lines": 112,
+   "lines": 91,
    "tables": [
     {
      "table": "user_roles",
@@ -155740,18 +155632,6 @@
     },
     {
      "table": "rate_limit_logs",
-     "op": "delete"
-    },
-    {
-     "table": "rate_limit_alerts",
-     "op": "delete"
-    },
-    {
-     "table": "login_attempts",
-     "op": "delete"
-    },
-    {
-     "table": "account_lockouts",
      "op": "delete"
     },
     {
@@ -155764,19 +155644,6 @@
      "is_active",
      "role",
      "user_id"
-    ],
-    "rate_limit_logs": [
-     "created_at"
-    ],
-    "rate_limit_alerts": [
-     "created_at",
-     "is_resolved"
-    ],
-    "login_attempts": [
-     "created_at"
-    ],
-    "account_lockouts": [
-     "locked_until"
     ]
    },
    "rpc": [
@@ -155796,12 +155663,20 @@
    ],
    "rule_comments": [
     "2. Clean old rate limit logs (older than 7 days)",
-    "3. Clean resolved rate limit alerts (older than 30 days)"
+    "Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono)."
    ],
    "temporal": [
-    "const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();",
-    "const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();",
-    "const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();"
+    "const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/database-cleanup/__tests__/registros.test.ts": {
+   "path": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
+   "lines": 30,
+   "is_test": true,
+   "doc": "O botao \"Limpeza do Banco\" so tira contador tecnico: registro de login, alerta e bloqueio ficam.",
+   "tests": [
+    "apaga so contagem de pedido nao bloqueado"
    ],
    "uses_service_role": true
   },
@@ -164759,6 +164634,15 @@
    "lines": 353,
    "uses_service_role": true
   },
+  "supabase/migrations/20261227020000_registros_nao_se_apagam.sql": {
+   "path": "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+   "lines": 142,
+   "temporal": [
+    "delete from public.performance_metrics where created_at < now() - interval '30 days';",
+    "delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -164996,7 +164880,7 @@
   },
   "supabase/tests/etapa_226_webhook_inbox_rls_test.sql": {
    "path": "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
-   "lines": 112,
+   "lines": 119,
    "is_test": true,
    "temporal": [
     "('sonda226', 'evt-velho-recebido', 'x', '{}'::jsonb, 'received', now() - interval '40 days');",
@@ -165300,16 +165184,32 @@
    "is_test": true,
    "uses_service_role": true
   },
-  "supabase/tests/retencao_logs_rls_test.sql": {
-   "path": "supabase/tests/retencao_logs_rls_test.sql",
-   "lines": 134,
+  "supabase/tests/registros_nao_se_apagam_rls_test.sql": {
+   "path": "supabase/tests/registros_nao_se_apagam_rls_test.sql",
+   "lines": 129,
    "is_test": true,
    "temporal": [
-    "('novo@retencao.test', false, now() - interval '1 day');",
+    "('192.0.2.1', 'registro-contagem', false, now() - interval '5 years');",
+    "insert into public.call_quality_metrics (created_at) values (now() - interval '5 years');",
+    "insert into public.login_attempts (email, success, created_at) values ('registro@teste.local', false, now() - interval '5 years');",
+    "insert into public.optimistic_lock_conflicts (table_name, record_id, attempted_at) values ('registro', 'x', now() - interval '5 years');",
+    "insert into public.performance_metrics (metric_name, metric_value, created_at) values ('registro', 1, now() - interval '5 years');",
+    "insert into public.rls_audit_logs (table_name, operation, created_at) values ('registro', 'select', now() - interval '5 years');",
+    "insert into public.webhook_flush_metrics (created_at) values (now() - interval '5 years');",
+    "or exists (select 1 from public.webhook_flush_metrics where created_at < now() - interval '30 days') then",
+    "values ('192.0.2.1', 'registro-bloqueado', true, now() - interval '5 years'),",
+    "values ('registro', 'x', 'x', '{}', 'processed', now() - interval '5 years');"
+   ]
+  },
+  "supabase/tests/retencao_logs_rls_test.sql": {
+   "path": "supabase/tests/retencao_logs_rls_test.sql",
+   "lines": 118,
+   "is_test": true,
+   "temporal": [
     "from cron.job_run_details where end_time < now() - interval '7 days';",
-    "if exists (select 1 from public.call_quality_metrics where created_at < now() - interval '180 days') then",
-    "values ('velho@retencao.test', false, now() - interval '200 days'),",
-    "values (now() - interval '400 days'), (now() - interval '10 days');"
+    "if exists (select 1 from public.webhook_flush_metrics where created_at < now() - interval '30 days') then",
+    "if not exists (select 1 from public.webhook_flush_metrics where created_at > now() - interval '2 days') then",
+    "insert into public.webhook_flush_metrics (created_at) values (now() - interval '200 days'), (now() - interval '1 day');"
    ]
   },
   "supabase/tests/revoke_anon_role_helpers_rls_test.sql": {
@@ -165384,6 +165284,19 @@
   "supabase/voltas/20261227_gravacoes.sql": {
    "path": "supabase/voltas/20261227_gravacoes.sql",
    "lines": 223
+  },
+  "supabase/voltas/20261227_registros.sql": {
+   "path": "supabase/voltas/20261227_registros.sql",
+   "lines": 209,
+   "temporal": [
+    "DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';",
+    "DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days';",
+    "DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days';",
+    "WHERE created_at < now() - interval '180 days'",
+    "WHERE created_at < now() - interval '30 days'",
+    "WHERE created_at < now() - interval '90 days'",
+    "WHERE created_at < now() - interval '90 days';"
+   ]
   },
   "tests/e2e/auth.spec.ts": {
    "path": "tests/e2e/auth.spec.ts",
@@ -165670,10 +165583,36 @@
   }
  },
  "git": {
-  "sha": "824ada7b5e6fb347b9a21014c505b8e8b062b3ae",
+  "sha": "5318ba91e9c0d095e0b56eb016d6cc39ced7880c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5318ba9",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "[NAO APLICAR AINDA] fix(banco): registro de login, auditoria e histórico deixa de ser apagado (#950)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/edge-functions/README.md",
+     "scripts/ci/apply-migrations.sh",
+     "src/components/settings/SystemMaintenancePanel.tsx",
+     "src/pages/ConcurrencyConflicts.tsx",
+     "src/pages/__tests__/ConcurrencyConflicts.test.tsx",
+     "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
+     "supabase/functions/cleanup-lock-conflicts/__tests__/desativada_test.ts",
+     "supabase/functions/cleanup-lock-conflicts/index.test.ts",
+     "supabase/functions/cleanup-lock-conflicts/index.ts",
+     "supabase/functions/database-cleanup/__tests__/registros.test.ts",
+     "supabase/functions/database-cleanup/index.ts",
+     "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
+     "supabase/tests/registros_nao_se_apagam_rls_test.sql",
+     "supabase/tests/retencao_logs_rls_test.sql",
+     "supabase/voltas/20261227_registros.sql"
+    ]
+   },
    {
     "sha": "824ada7",
     "date": "2026-12-27",
@@ -166364,44 +166303,6 @@
      "src/hooks/useMultiChannelCall.ts",
      "src/pages/PhoneDialer.tsx"
     ]
-   },
-   {
-    "sha": "770beee",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(ia): troca o chat das funções da OpenRouter pelo DeepSeek (#911)",
-    "files": [
-     ".env.example",
-     "docs/edge-functions/README.md",
-     "supabase/functions/_shared/ai-gateway.ts",
-     "supabase/functions/_shared/ai-gateway_test.ts",
-     "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
-     "supabase/functions/analyze-call/index.ts",
-     "supabase/functions/analyze-contact-profile/index.ts",
-     "supabase/functions/analyze-live-utterance/index.ts",
-     "supabase/functions/analyze-sentiment/index.ts",
-     "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
-     "supabase/functions/auto-scorecard/index.ts",
-     "supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts",
-     "supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts",
-     "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/detect-key-moments/index.ts",
-     "supabase/functions/extract-crm-fields/index.ts",
-     "supabase/functions/generate-coaching-plan/index.ts",
-     "supabase/functions/generate-coaching/index.ts",
-     "supabase/functions/generate-meeting-summary/index.ts",
-     "supabase/functions/generate-summary/index.ts",
-     "supabase/functions/ocr-virtual-fax/index.ts",
-     "supabase/functions/realtime-analysis/index.ts",
-     "supabase/functions/score-call/index.ts",
-     "supabase/functions/translate-summary/index.ts",
-     "supabase/functions/translate-utterance/__tests__/index.test.ts",
-     "supabase/functions/translate-utterance/index.ts",
-     "supabase/functions/voice-command/index.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-     "supabase/functions/voip-executive-narrative/index.ts",
-     "supabase/functions/whatsapp-rewrite/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -166418,15 +166319,19 @@
     5
    ],
    [
+    "scripts/ci/apply-migrations.sh",
+    4
+   ],
+   [
     "package.json",
     4
    ],
    [
-    "supabase/functions/ocr-virtual-fax/index.ts",
+    "docs/agentes/banco.md",
     3
    ],
    [
-    "supabase/functions/chatbot-respond/index.ts",
+    "supabase/migrations/manifest.json",
     3
    ],
    [
@@ -166434,16 +166339,8 @@
     3
    ],
    [
-    "scripts/ci/apply-migrations.sh",
-    3
-   ],
-   [
     "src/pages/Recordings.tsx",
     3
-   ],
-   [
-    "docs/agentes/banco.md",
-    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -166462,27 +166359,31 @@
     2
    ],
    [
-    "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
+    "supabase/functions/ocr-virtual-fax/index.ts",
     2
    ],
    [
-    "supabase/functions/analyze-call/index.ts",
+    "supabase/functions/chat-widget-session/index.ts",
     2
    ],
    [
-    "supabase/functions/generate-coaching/index.ts",
+    "supabase/functions/chatbot-respond/index.ts",
     2
    ],
    [
-    "supabase/functions/generate-summary/index.ts",
+    "supabase/functions/embed-kb-article/index.ts",
     2
    ],
    [
-    "supabase/functions/_shared/ai-gateway_test.ts",
+    "supabase/functions/notify-blocked-ip/index.ts",
     2
    ],
    [
-    "supabase/functions/analyze-contact-profile/index.ts",
+    "supabase/functions/notify-new-device/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/redact-sensitive-audio/index.ts",
     2
    ]
   ]

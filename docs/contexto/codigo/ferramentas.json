@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (1649)",
-   "SQL (485)",
+   "SQL (488)",
    "Markdown (153)",
    "JavaScript (46)",
    "JSON (16)",
@@ -710,7 +710,7 @@
    },
    {
     "host": "lovable.dev",
-    "arquivos": 9
+    "arquivos": 8
    },
    {
     "host": "exemplo.invalid",
@@ -733,16 +733,16 @@
     "arquivos": 3
    },
    {
+    "host": "banco.invalid",
+    "arquivos": 3
+   },
+   {
     "host": "ex.com",
     "arquivos": 3
    },
    {
     "host": "x.supabase.co",
     "arquivos": 3
-   },
-   {
-    "host": "banco.invalid",
-    "arquivos": 2
    },
    {
     "host": "exemplo.com",

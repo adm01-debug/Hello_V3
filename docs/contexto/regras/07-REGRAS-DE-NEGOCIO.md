@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `824ada7b5e` · branch `main` · 2026-12-27 17:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5318ba91e9` · branch `main` · 2026-12-27 18:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -815,7 +815,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `enforce_optimistic_lock` | OPTIMISTIC_LOCK_CONFLICT | `supabase/migrations/20261129230000_optimistic_lock_requires_version.sql` |
 | `webhook_inbox_receive` | webhook_inbox_receive: provider obrigatorio | `supabase/migrations/20261129240000_webhook_inbox.sql` |
 | `webhook_inbox_receive` | webhook_inbox_receive: event_id obrigatorio (chave de idempotencia) | `supabase/migrations/20261129240000_webhook_inbox.sql` |
-| `purge_webhook_inbox` | purge_webhook_inbox: retencao minima de 1 dia (recebido %) | `supabase/migrations/20261129240000_webhook_inbox.sql` |
 | `reorder_dialer_favorites` | not authenticated | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `reorder_dialer_favorites` | p_changes precisa ser um array JSON | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
 | `reorder_dialer_favorites` | reordenação limitada a 50 itens | `supabase/migrations/20261203230000_reorder_dialer_favorites.sql` |
@@ -829,8 +828,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `security_alert_sources` | nao autorizado | `supabase/migrations/20261204120000_admin_listagens_agregadas.sql` |
 | `geo_settings_exige_lista` | Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
 | `geo_restrictions_protege_ultimo` | Desligue o bloqueio geografico antes de remover o ultimo pais da lista | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
-| `retencao_apagar_lote` | retencao_apagar_lote: tabela nao permitida % | `supabase/migrations/20261204240000_retencao_logs_em_lotes.sql` |
-| `retencao_apagar_lote` | retencao_apagar_lote: prazo invalido % | `supabase/migrations/20261204240000_retencao_logs_em_lotes.sql` |
 | `ldap_bind_password_upsert` | ldap_bind_password_upsert: senha vazia | `supabase/migrations/20261204300000_ldap_bind_secret_vault.sql` |
 | `call_scorecards_valida_transicao` | Somente supervisor ou admin altera uma avaliacao ja enviada | `supabase/migrations/20261204320000_call_scorecards_transicao_status.sql` |
 | `voip_trunks_sem_senha_legada` | etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault) | `supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql` |
@@ -915,6 +912,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/gravacoes_acesso_por_papel_rls_test.sql` |
 | `get_agent_financial_leaderboard` | authentication_required | `supabase/voltas/20261227_gravacoes.sql` |
 | `get_agent_financial_leaderboard` | admin_or_supervisor_only | `supabase/voltas/20261227_gravacoes.sql` |
+| `retencao_apagar_lote` | retencao_apagar_lote: tabela nao permitida % | `supabase/voltas/20261227_registros.sql` |
+| `retencao_apagar_lote` | retencao_apagar_lote: prazo invalido % | `supabase/voltas/20261227_registros.sql` |
+| `purge_webhook_inbox` | purge_webhook_inbox: retencao minima de 1 dia (recebido %) | `supabase/voltas/20261227_registros.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1183,7 +1183,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `recording` | compara | `src/components/calls/live-transcription/useLiveTranscription.ts`<br>`src/hooks/useVoiceCommand.ts` |
 | `state` | `succeeded` | compara | `src/hooks/useCallMediaInfo.ts` |
 | `state` | `suspended` | compara | `src/hooks/useCriticalAlertNotifications.ts`<br>`src/hooks/useHoldSoundAlert.ts`<br>`src/lib/call-audio.ts`<br>`src/lib/incoming-call-alert.ts` |
-| `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/Permissions.tsx`<br>… +13 |
+| `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/Permissions.tsx`<br>… +12 |
 | `role` | `agent` | compara, escreve | `src/lib/talkRatio.ts`<br>`src/pages/roles/RoleStatsCards.tsx`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `button` | escreve | `src/lib/a11y-clickable.ts` |
 | `role` | `customer` | compara | `src/lib/talkRatio.ts`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
@@ -2618,9 +2618,7 @@ _nenhum item encontrado_
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/check-goals/index.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);` | `supabase/functions/check-queue-metrics/index.ts` |
 | `const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);` | `supabase/functions/check-queue-metrics/index.ts` |
-| `const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/database-cleanup/index.ts` |
 | `const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/database-cleanup/index.ts` |
-| `const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/database-cleanup/index.ts` |
 | `const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/generate-coaching-track/index.ts` |
 | `const dueAt = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/generate-coaching-track/track-engine.ts` |
 | `expires_at: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString()` | `supabase/functions/request-password-reset/index.ts` |
@@ -2676,6 +2674,8 @@ _nenhum item encontrado_
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql` |
 | `OR (e.status = 'enviando' AND e.reservado_em < now() - interval '5 minutes'));` | `supabase/migrations/20261220121500_barramento_cron_url_helper.sql` |
 | `or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')` | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `delete from public.performance_metrics where created_at < now() - interval '30 days';` | `supabase/migrations/20261227020000_registros_nao_se_apagam.sql` |
+| `delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;` | `supabase/migrations/20261227020000_registros_nao_se_apagam.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -2688,6 +2688,13 @@ _nenhum item encontrado_
 | `return p_inicio + (p_horas * interval '1 hour');` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_resta := p_horas * interval '1 hour';` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';` | `supabase/voltas/20261227_registros.sql` |
+| `DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days';` | `supabase/voltas/20261227_registros.sql` |
+| `DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days';` | `supabase/voltas/20261227_registros.sql` |
+| `WHERE created_at < now() - interval '180 days'` | `supabase/voltas/20261227_registros.sql` |
+| `WHERE created_at < now() - interval '30 days'` | `supabase/voltas/20261227_registros.sql` |
+| `WHERE created_at < now() - interval '90 days'` | `supabase/voltas/20261227_registros.sql` |
+| `WHERE created_at < now() - interval '90 days';` | `supabase/voltas/20261227_registros.sql` |
 
 ### H.3 Limites de paginação
 
@@ -2773,7 +2780,6 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/check-goals/index.ts` |
 | 1 | `supabase/functions/check-hold-alerts/index.ts` |
 | 1 | `supabase/functions/check-queue-metrics/index.ts` |
-| 1 | `supabase/functions/cleanup-lock-conflicts/index.ts` |
 | 50 | `supabase/functions/compute-account-health/index.ts` |
 | 200 | `supabase/functions/compute-best-time/index.ts` |
 | 500 | `supabase/functions/compute-best-time/index.ts` |
@@ -3171,11 +3177,10 @@ _nenhum item encontrado_
 | `agent` | `supabase/functions/analyze-talk-ratio/index.ts` |
 | `customer` | `supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `supabase/functions/analyze-talk-ratio/index.ts` |
-| `admin` | `supabase/functions/cleanup-lock-conflicts/index.ts` |
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5356 testes em 608 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5349 testes em 608 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3448,7 +3453,6 @@ _nenhum item encontrado_
 | `supabase/functions/approve-password-reset/__tests__/index.test.ts` | 8 | approve-password-reset: pedido inexistente · approve-password-reset: pedido pendente dentro do prazo e aprovavel · approve-password-reset: pedido ja aprovado nao e reaprovado · approve-password-reset: pedido vencido e recusado e marcado como expirado … |
 | `supabase/functions/chat-widget-session/__tests__/contrato.test.ts` | 8 | chat-widget-session: payload valido passa no schema · chat-widget-session: payload valido nao cai em 422 · chat-widget-session: corpo vazio segue sendo sessao nova · chat-widget-session: action desconhecida devolve 422 no formato unico … |
 | `supabase/functions/check-hold-alerts/__tests__/index.test.ts` | 8 | check-hold-alerts: abaixo do limiar de aviso nao gera alerta · check-hold-alerts: limiar de aviso gera warning · check-hold-alerts: limiar critico gera critical · check-hold-alerts: warning existente e promovido a critical … |
-| `supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts` | 8 | cron: aceita o bearer exato do Vault · cron: rejeita quando o secret nao esta configurado · cron: rejeita token errado de mesmo tamanho · cron: rejeita token com tamanho diferente … |
 | `supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts` | 8 | ouvir-gravacao: payload valido devolve 200 com link e validade · ouvir-gravacao: corpo vazio devolve 422 apontando gravacao_id · ouvir-gravacao: gravacao_id vazio ou fora de UUID devolve 422 · ouvir-gravacao: gravacao_id de tipo errado devolve 422 apontando o campo … |
 | `supabase/functions/ouvir-gravacao/__tests__/index.test.ts` | 8 | permitido: registra a escuta e so entao entrega o link de 60 s · sem permissao: 403 e nenhum link no corpo · falha ao registrar: 500 e nenhum link · resposta inesperada do banco nao vira permissao … |
 | `supabase/functions/transcribe-recording/__tests__/contrato.test.ts` | 8 | transcribe-recording: payload valido nao cai em 422 · transcribe-recording: recordingId ausente ou vazio devolve 422 apontando recordingId · transcribe-recording: so recordingId passa da validacao · transcribe-recording: filePath vazio passa no schema e na validacao … |
@@ -3479,6 +3483,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
+| `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
 | … +308 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -3929,14 +3934,14 @@ _nenhum item encontrado_
 | Create a dummy call session for the alert (since call_session_id is required) | `supabase/functions/check-goals/index.ts` |
 | ').limit(1).maybeSingle(); | `supabase/functions/check-hold-alerts/index.ts` |
 | Regra de severidade do alerta de tempo de espera, fora do handler HTTP para | `supabase/functions/check-hold-alerts/severity.ts` |
-| Apenas admin pode invocar manualmente | `supabase/functions/cleanup-lock-conflicts/index.ts` |
+| Desativada de proposito: conflito de edicao e registro e nao se apaga (regra do dono, 12/2026). | `supabase/functions/cleanup-lock-conflicts/index.ts` |
 | Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026). | `supabase/functions/cleanup-recordings/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/compute-account-health/index.ts` |
 | Histórico considerado por contato, igual ao `.limit(500)` que existia por contato. | `supabase/functions/compute-best-time/index.ts` |
 | Contrato de corpo da edge. A regra veio do validador declarativo legado que | `supabase/functions/compute-best-time/schema.ts` |
 | e impedem que string sem limite nenhum siga para a consulta. | `supabase/functions/compute-best-time/schema.ts` |
 | 2. Clean old rate limit logs (older than 7 days) | `supabase/functions/database-cleanup/index.ts` |
-| 3. Clean resolved rate limit alerts (older than 30 days) | `supabase/functions/database-cleanup/index.ts` |
+| Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono). | `supabase/functions/database-cleanup/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-churn-risk/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-key-moments/index.ts` |
 | // Cada regra saiu do validador declarativo que estava embutido no handler | `supabase/functions/detect-key-moments/schema.ts` |

@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 706,
+ "total": 707,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
@@ -15,7 +15,7 @@
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 578
+   "arquivos": 579
   },
   {
    "padrao": "tests/",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 17
+   "arquivos": 16
   },
   {
    "padrao": "outro",
@@ -4635,20 +4635,13 @@
    "casos": 7
   },
   {
-   "arquivo": "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
+   "arquivo": "supabase/functions/cleanup-lock-conflicts/__tests__/desativada_test.ts",
    "tipo": "unit",
-   "linhas": 52,
+   "linhas": 17,
    "testa": [
-    "supabase/functions/_shared/constant-time.ts"
+    "supabase/functions/cleanup-lock-conflicts/index.ts"
    ],
-   "casos": 8
-  },
-  {
-   "arquivo": "supabase/functions/cleanup-lock-conflicts/index.test.ts",
-   "tipo": "unit",
-   "linhas": 30,
-   "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/cleanup-recordings/__tests__/desativada_test.ts",
@@ -4722,6 +4715,15 @@
     "supabase/functions/data-lake-flush/index.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "supabase/functions/database-cleanup/index.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "supabase/functions/detect-churn-risk/__tests__/contrato.test.ts",
@@ -5938,6 +5940,7 @@
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
   "supabase/tests/recurring_holidays_rls_test.sql",
   "supabase/tests/redaction_log_rls_test.sql",
+  "supabase/tests/registros_nao_se_apagam_rls_test.sql",
   "supabase/tests/retencao_logs_rls_test.sql",
   "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
   "supabase/tests/role_helpers_stable_rls_test.sql",
@@ -6353,7 +6356,7 @@
   "supabase/functions/_shared/allowed-hosts.ts": 1,
   "supabase/functions/_shared/auth.ts": 2,
   "supabase/functions/_shared/client-ip.ts": 1,
-  "supabase/functions/_shared/constant-time.ts": 2,
+  "supabase/functions/_shared/constant-time.ts": 1,
   "supabase/functions/_shared/contract.ts": 67,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
@@ -6399,6 +6402,7 @@
   "supabase/functions/check-calling-hours/index.ts": 1,
   "supabase/functions/check-dnc/index.ts": 1,
   "supabase/functions/check-hold-alerts/severity.ts": 1,
+  "supabase/functions/cleanup-lock-conflicts/index.ts": 1,
   "supabase/functions/cleanup-recordings/index.ts": 1,
   "supabase/functions/compute-account-health/index.ts": 1,
   "supabase/functions/compute-adherence/index.ts": 1,
@@ -6406,6 +6410,7 @@
   "supabase/functions/compute-best-time/schema.ts": 1,
   "supabase/functions/compute-deal-health/index.ts": 1,
   "supabase/functions/data-lake-flush/index.ts": 1,
+  "supabase/functions/database-cleanup/index.ts": 1,
   "supabase/functions/detect-churn-risk/index.ts": 1,
   "supabase/functions/detect-key-moments/index.ts": 1,
   "supabase/functions/detect-key-moments/schema.ts": 1,
@@ -6597,7 +6602,6 @@
    "check-contact-alerts",
    "check-goals",
    "database-backup",
-   "database-cleanup",
    "dialer-pacing-tick",
    "eventos-despachante",
    "forecast-call-volume",

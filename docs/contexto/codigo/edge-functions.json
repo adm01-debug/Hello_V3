@@ -732,34 +732,26 @@
    "nome": "cleanup-lock-conflicts",
    "entrada": "supabase/functions/cleanup-lock-conflicts/index.ts",
    "arquivos": 1,
-   "linhas": 100,
+   "linhas": 16,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [
-    "optimistic_lock_conflicts",
-    "user_profiles"
-   ],
+   "tabelas": [],
    "rpcs": [],
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
+   "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
     "cors.ts",
-    "cron-db-token.ts",
-    "errors.ts"
+    "validator.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 2
+   "testes": 1
   },
   {
    "nome": "cleanup-recordings",
@@ -1008,16 +1000,13 @@
    "nome": "database-cleanup",
    "entrada": "supabase/functions/database-cleanup/index.ts",
    "arquivos": 1,
-   "linhas": 112,
+   "linhas": 91,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "account_lockouts",
     "audit_logs",
-    "login_attempts",
-    "rate_limit_alerts",
     "rate_limit_logs",
     "user_roles"
    ],
@@ -1041,7 +1030,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "detect-churn-risk",
