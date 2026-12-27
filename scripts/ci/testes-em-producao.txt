@@ -30,6 +30,7 @@ probe_085_cadence_motor_rls_test.sql
 probe_091_viewer_rls_test.sql
 probe_129_polymorphic_rls_test.sql
 queue_metrics_service_level_threshold_rls_test.sql
+retencao_parada_rls_test.sql
 role_source_of_truth_rls_test.sql
 search_path_helpers_valido_rls_test.sql
 sync_colaboradores_dp_rls_test.sql

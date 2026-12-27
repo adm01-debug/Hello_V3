@@ -105,11 +105,11 @@ begin
   end if;
 end $$;
 
--- 10) cron agendado
+-- 10) a rotina existe e esta pausada desde a 20261227113000: a regra do dono e guardar tudo
 do $$
 begin
-  if not exists (select 1 from cron.job where jobname = 'retencao_logs_diaria' and active) then
-    raise exception 'FALHA 10: a limpeza do contador tecnico deixou de rodar';
+  if not exists (select 1 from cron.job where jobname = 'retencao_logs_diaria' and not active) then
+    raise exception 'FALHA 10: a rotina de retencao sumiu ou voltou a rodar';
   end if;
 end $$;
 
