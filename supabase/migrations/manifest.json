@@ -1118,6 +1118,24 @@
         }
       ],
       "observacao": "Entrada da carga unica das ligacoes antigas (scripts/carga-ligacoes-bitrix). Nao carrega dado. Substitui a 20261226174000, nunca aplicada."
+    },
+    {
+      "arquivo": "20261227030000_texto_segue_o_audio.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "pessoa_visivel"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "gestor_desligado_perde_papel"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ligacao_arquivo_auditado"
+        }
+      ],
+      "observacao": "Texto ao vivo e fax seguem a regra do audio; desligado perde o papel de gestor. Depende da 20261227010000."
     }
   ],
   "medicao20261209": {
