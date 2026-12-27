@@ -1151,6 +1151,10 @@
         {
           "tipo": "funcao",
           "nome": "transcricao_config"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_conferir_config"
         }
       ],
       "observacao": "Transcricao automatica das ligacoes novas, com teto de US$ por mes. Aplicar antes de publicar a transcribe-recording nova."

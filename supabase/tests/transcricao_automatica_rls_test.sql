@@ -49,6 +49,8 @@ $$;
 create function pg_temp.fila() returns text language sql volatile as $$
   select coalesce(string_agg(i.chave, ',' order by n), '-') from public.transcricao_pendentes(50) with ordinality f(id, n) join pg_temp.t_ids i on i.id = f.id
 $$;
+-- O tempo passa so para os envios: `now()` nao anda dentro da transacao.
+create function pg_temp.passou(p interval) returns void language sql volatile as $$ update public.transcricao_gastos set criado_em = criado_em - p $$;
 create function pg_temp.texto() returns jsonb language sql immutable as $$ select '[{"speaker":"a","text":"fala ficticia","start_time":0,"end_time":1}]'::jsonb $$;
 
 do $teste$
@@ -62,7 +64,7 @@ begin
   end if;
 
   insert into t_ids (chave) select unnest(array['ana','beto','duda','c_ana','c_beto','a_ana','a_beto','s_ana','s_beto','s_velha',
-    'g1','g2','g3','g4','g5','g6','g_antes','g_bitrix','g_conferencia']);
+    'g1','g2','g3','g4','g5','g6','g_antes','g_bitrix','g_conferencia','s_arq','g_arquivada','g_neg','g_vazia']);
   insert into auth.users (id, email, aud, role) select pg_temp.id(p), 'tra-' || p || '@teste.local', 'authenticated', 'authenticated' from unnest(array['ana','beto','duda']) p;
   insert into public.user_profiles (id, email, full_name) select pg_temp.id(p), 'tra-' || p || '@teste.local', initcap(p) || ' Tra' from unnest(array['ana','beto','duda']) p
   on conflict (id) do update set full_name = excluded.full_name;
@@ -76,6 +78,8 @@ begin
   select pg_temp.id('s_' || p), 'Cliente ficticio', '0', initcap(p) || ' Tra', 'completed' from unnest(array['ana','beto']) p;
   insert into public.call_sessions (id, caller_name, caller_phone, agent_name, status, origem_sistema, origem_ref)
   values (pg_temp.id('s_velha'), 'Cliente ficticio', '0', 'Ana Tra', 'completed', 'bitrix', 'tra-1');
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, status, arquivada_em)
+  values (pg_temp.id('s_arq'), 'Cliente ficticio', '0', 'Ana Tra', 'completed', now());
   -- g1 a g6: novas, 400 s cada, da ana (impares) e do beto (pares), uma por minuto.
   insert into public.call_recordings (id, call_session_id, file_path, duration_seconds, created_at)
   select pg_temp.id('g' || n), pg_temp.id(case when n % 2 = 1 then 's_ana' else 's_beto' end), format('recordings/tra-g%s.webm', n), 400, now() - interval '30 minutes' + n * interval '1 minute'
@@ -83,6 +87,7 @@ begin
   insert into public.call_recordings (id, call_session_id, file_path, duration_seconds, file_size_bytes, created_at)
   values (pg_temp.id('g_antes'), pg_temp.id('s_ana'), 'recordings/tra-antes.webm', 400, null, now() - interval '2 hours'),
          (pg_temp.id('g_bitrix'), pg_temp.id('s_velha'), 'bitrix/2025/01/9000099.mp3', 400, null, now()),
+         (pg_temp.id('g_arquivada'), pg_temp.id('s_arq'), 'recordings/tra-arq.webm', 400, null, now()),
          (pg_temp.id('g_conferencia'), null, 'recordings/tra-conf.webm', null, 200000, now());
 
   -- ---- 1. a configuracao que vai ao ar ------------------------------------------------
@@ -93,7 +98,7 @@ begin
   update public.system_settings set value = jsonb_build_object('usd', 0.16, 'preco_hora', 0.36, 'aviso_percentual', 70, 'automatica_desde', now() - interval '1 hour')
    where key = 'transcricao_teto_mensal';
 
-  -- ---- 2. fila: so as novas, da mais antiga para a mais nova, sem as do sistema anterior ----
+  -- ---- 2. fila: so as novas, da mais antiga para a mais nova, sem as do sistema anterior nem as arquivadas ----
   perform pg_temp.cobrar('fila', pg_temp.fila(), 'g1,g2,g3,g4,g5,g6,g_conferencia');
   perform pg_temp.cobrar('limite da fila', (select count(*) from public.transcricao_pendentes(2)), 2::bigint);
 
@@ -123,19 +128,27 @@ begin
   perform pg_temp.cobrar('nao cabe mais', pg_temp.reservar('g6') || ' ' || pg_temp.gasto(), 'sem_texto 0.13');
   perform pg_temp.cobrar('avisa que acabou', pg_temp.avisos('teto'), 1::bigint);
   perform pg_temp.cobrar('clicar no mesmo mes nao gasta nem avisa de novo', pg_temp.reservar('g6') || ' ' || pg_temp.avisos('teto') || ' ' || pg_temp.gasto(), 'sem_texto 1 0.13');
-  perform pg_temp.cobrar('a automatica nao insiste na marcada', pg_temp.fila(), 'g2,g3,g_conferencia');
+  perform pg_temp.cobrar('a que falhou agora espera, e a marcada nao volta', pg_temp.fila(), 'g_conferencia');
+  perform pg_temp.passou('61 minutes');
+  perform pg_temp.cobrar('uma hora depois, as que falharam voltam', pg_temp.fila(), 'g2,g3,g_conferencia');
   perform pg_temp.cobrar('duracao desconhecida: calcula pelo tamanho, para mais', pg_temp.reservar('g_conferencia'), 'reservada');
   perform pg_temp.cobrar('200 kB = 100 s', (select segundos from public.transcricao_gastos where gravacao_id = pg_temp.id('g_conferencia')), 100::numeric);
   update public.transcricao_gastos set mes = (v_mes - interval '1 month')::date;
   perform pg_temp.cobrar('no mes seguinte, um clique transcreve', pg_temp.reservar('g6') || ' ' || pg_temp.gasto(), 'reservada 0.04');
 
   -- ---- 5. desistencias e vaga esquecida ------------------------------------------------------------
-  for v_n in select * from generate_series(1, 2) n loop
-    perform pg_temp.reservar('g3');
-    perform public.transcricao_falhar(pg_temp.id('g3'), pg_temp.id('reserva_g3'), 'nao_cobrado');
-  end loop;
-  perform pg_temp.cobrar('tres envios sem sucesso: a automatica desiste, o clique ainda pode', pg_temp.fila() || ' ' || pg_temp.reservar('g3'), 'g2 reservada');
+  perform pg_temp.reservar('g3');
+  perform public.transcricao_falhar(pg_temp.id('g3'), pg_temp.id('reserva_g3'), 'nao_cobrado');
+  perform pg_temp.passou('5 hours');
+  perform pg_temp.cobrar('segunda falha: 5 horas ainda nao bastam', pg_temp.fila(), 'g2');
+  perform pg_temp.passou('61 minutes');
+  perform pg_temp.cobrar('seis horas depois, a terceira', pg_temp.fila() || ' ' || pg_temp.avisos('desistiu'), 'g2,g3 0');
+  perform pg_temp.reservar('g3');
+  perform public.transcricao_falhar(pg_temp.id('g3'), pg_temp.id('reserva_g3'), 'nao_cobrado');
+  perform pg_temp.passou('48 hours');
+  perform pg_temp.cobrar('tres envios sem sucesso: a automatica desiste e avisa, o clique ainda pode', pg_temp.fila() || ' ' || pg_temp.avisos('desistiu') || ' ' || pg_temp.reservar('g3'), 'g2 1 reservada');
   update public.gravacao_transcricoes set pedida_em = now() - interval '20 minutes' where gravacao_id = pg_temp.id('g6');
+  perform pg_temp.passou('61 minutes');
   perform pg_temp.cobrar('vaga esquecida volta para a fila', pg_temp.fila(), 'g2,g6');
   perform pg_temp.cobrar('retomada', pg_temp.reservar('g6'), 'reservada');
   perform pg_temp.cobrar('os dois envios contam', (select count(*) || ' ' || sum(custo_usd)::numeric(12,2) from public.transcricao_gastos where gravacao_id = pg_temp.id('g6')), '2 0.08');
@@ -163,20 +176,35 @@ begin
   update public.transcricao_meses set avisado_teto_em = null, avisado_perto_em = null;
   for v_n in select * from (values ('{}'), ('[]'), ('null'), ('{"usd": "15", "preco_hora": 0.2}'), ('{"usd": -1, "preco_hora": 0.2}'), ('{"usd": 15, "preco_hora": 0}'), ('{"usd": 15}')) x(j) loop
     update public.system_settings set value = v_n.j::jsonb where key = 'transcricao_teto_mensal';
-    perform pg_temp.cobrar('configuracao ' || v_n.j, pg_temp.reservar('g2') || ' ' || pg_temp.fila(), 'sem_texto -');
+    perform pg_temp.cobrar('configuracao ' || v_n.j || ': recusa sem marcar', pg_temp.reservar('g2') || ' ' || pg_temp.estado('g2'), 'configuracao_invalida falhou');
   end loop;
-  perform pg_temp.cobrar('ruim avisa, uma vez', (select count(*) || ' ' || min(title) from public.notifications where source_id like 'transcricao\_teto:%' and user_id = pg_temp.id('duda')), '1 Transcrição parada: teto mal configurado');
+  perform pg_temp.cobrar('a tarefa tambem confere', public.transcricao_conferir_config(), false);
+  perform pg_temp.cobrar('ruim avisa uma vez, com aviso proprio', (select count(*) || ' ' || min(title) from public.notifications where source_id like 'transcricao\_config:%' and user_id = pg_temp.id('duda')), '1 Transcrição parada: teto mal configurado');
+  perform pg_temp.cobrar('e nao gasta o aviso do teto', pg_temp.avisos('teto'), 0::bigint);
+  update public.transcricao_meses set avisado_config_em = now() - interval '25 hours';
+  perform public.transcricao_conferir_config();
+  perform pg_temp.cobrar('no dia seguinte avisa de novo', pg_temp.avisos('config'), 2::bigint);
+  update public.system_settings set value = jsonb_build_object('usd', 0.01, 'preco_hora', 0.36, 'automatica_desde', now() - interval '1 hour') where key = 'transcricao_teto_mensal';
+  perform pg_temp.cobrar('consertada: a ligacao volta sozinha para a fila', pg_temp.fila(), 'g2');
+  perform pg_temp.cobrar('e o aviso do teto sai quando ele chega', pg_temp.reservar('g2') || ' ' || pg_temp.avisos('teto'), 'sem_texto 1');
   delete from public.notifications where source_id like 'transcricao\_%';
   update public.transcricao_meses set avisado_teto_em = null, avisado_perto_em = null;
+
+  -- Duracao ou tamanho sem sentido: meia hora, para mais, e nunca trava a fila.
+  update public.system_settings set value = '{"usd": 15, "preco_hora": 0.2}' where key = 'transcricao_teto_mensal';
+  insert into public.call_recordings (id, call_session_id, file_path, duration_seconds, file_size_bytes, created_at)
+  values (pg_temp.id('g_neg'), null, 'recordings/tra-neg.webm', -5, null, now()), (pg_temp.id('g_vazia'), null, 'recordings/tra-vazia.webm', 0, 0, now());
+  perform pg_temp.cobrar('negativa e vazia', pg_temp.reservar('g_neg') || ' ' || pg_temp.reservar('g_vazia'), 'reservada reservada');
+  perform pg_temp.cobrar('contam meia hora cada', (select string_agg(segundos::int::text, ',') from public.transcricao_gastos where gravacao_id in (pg_temp.id('g_neg'), pg_temp.id('g_vazia'))), '1800,1800');
   update public.system_settings set value = '{"usd": 0, "preco_hora": 0.2}' where key = 'transcricao_teto_mensal';
   perform pg_temp.cobrar('zero desliga sem aviso', pg_temp.reservar('g2') || ' ' || pg_temp.avisos('teto'), 'sem_texto 0');
   update public.system_settings set value = '{"usd": 15, "preco_hora": 0.2, "automatica_desde": null}' where key = 'transcricao_teto_mensal';
   perform pg_temp.cobrar('sem data, a automatica para e o clique segue', pg_temp.fila() || ' ' || pg_temp.reservar('g2'), '- reservada');
 
   -- ---- 7. quem ve o que ---------------------------------------------------------------------------------
-  for v_n in select * from (values ('ana', 'g1,g3,g5'), ('beto', 'g2,g4,g6'), ('duda', 'g1,g2,g3,g4,g5,g6,g_conferencia')) x(p, ve) loop
+  for v_n in select * from (values ('ana', 'g1,g3,g5'), ('beto', 'g2,g4,g6'), ('duda', 'g1,g2,g3,g4,g5,g6,g_conferencia,g_neg,g_vazia')) x(p, ve) loop
     perform pg_temp.cobrar(v_n.p || ' ve a situacao das que pode ouvir', pg_temp.como(v_n.p,
-      'select string_agg(i.chave, '','' order by i.chave) from public.gravacao_transcricoes t join pg_temp.t_ids i on i.id = t.gravacao_id where t.situacao is not null'), v_n.ve);
+      'select string_agg(i.chave, '','' order by i.chave collate "C") from public.gravacao_transcricoes t join pg_temp.t_ids i on i.id = t.gravacao_id where t.situacao is not null'), v_n.ve);
     perform pg_temp.cobrar(v_n.p || ' le o gasto', pg_temp.como(v_n.p, 'select (count(*) > 0)::text from public.transcricao_gastos'), (v_n.p = 'duda')::text);
     perform pg_temp.cobrar(v_n.p || ' nao muda a situacao', pg_temp.como(v_n.p, format('select pg_temp.tentar(%L)', 'update public.gravacao_transcricoes set situacao = ''falhou''')) in ('42501', 'linhas=0'), true);
   end loop;

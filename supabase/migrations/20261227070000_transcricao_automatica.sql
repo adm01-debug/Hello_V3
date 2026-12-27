@@ -9,7 +9,7 @@
 --   preco_hora        US$ por hora de audio, para a conta
 --   aviso_percentual  quando avisar
 --   automatica_desde  ligacoes gravadas antes disso so se transcrevem com um clique; nulo desliga a automatica
--- Configuracao invalida nao gasta, e avisa.
+-- Configuracao invalida nao gasta, avisa uma vez por dia e nao marca nada: as ligacoes esperam na fila ate o conserto.
 --
 -- Depende da 20261227010000. As tres funcoes de reserva continuam aceitando a chamada da versao no ar da
 -- `transcribe-recording`; a tarefa agendada so tem o que fazer depois que a versao nova for publicada.
@@ -52,9 +52,12 @@ create table if not exists public.transcricao_meses (
   mes                date primary key check (mes = date_trunc('month', mes)::date),
   avisado_perto_em   timestamptz,
   avisado_teto_em    timestamptz,
-  avisado_servico_em timestamptz
+  avisado_servico_em timestamptz,
+  avisado_config_em  timestamptz,
+  avisado_desistiu_em timestamptz
 );
-comment on table public.transcricao_meses is 'Avisos de transcricao ja enviados: perto do teto e no teto, um por mes; servico recusando, um por dia.';
+comment on table public.transcricao_meses is
+  'Avisos de transcricao ja enviados. Um por mes: perto do teto e no teto. Um por dia: servico recusando, teto mal configurado e ligacao que falhou tres vezes.';
 
 do $acesso$
 declare
@@ -115,7 +118,7 @@ revoke all on function public.transcricao_config() from public, anon, authentica
 grant execute on function public.transcricao_config() to service_role;
 
 -- ---------------------------------------------------------------------------
--- 3. Avisos: perto do teto e no teto, um por mes; servico recusando, um por dia
+-- 3. Avisos: os do teto, um por mes; os de problema, um por dia
 -- ---------------------------------------------------------------------------
 create or replace function public.transcricao_avisar(p_tipo text, p_titulo text, p_mensagem text)
 returns void
@@ -130,11 +133,15 @@ begin
   update public.transcricao_meses
      set avisado_perto_em   = case when p_tipo = 'perto'   then now() else avisado_perto_em end,
          avisado_teto_em    = case when p_tipo = 'teto'    then now() else avisado_teto_em end,
-         avisado_servico_em = case when p_tipo = 'servico' then now() else avisado_servico_em end
+         avisado_servico_em = case when p_tipo = 'servico' then now() else avisado_servico_em end,
+         avisado_config_em  = case when p_tipo = 'config'  then now() else avisado_config_em end,
+         avisado_desistiu_em = case when p_tipo = 'desistiu' then now() else avisado_desistiu_em end
    where mes = v_mes
      and case p_tipo when 'perto'   then avisado_perto_em is null and avisado_teto_em is null
                      when 'teto'    then avisado_teto_em is null
-                     when 'servico' then avisado_servico_em is null or avisado_servico_em < now() - interval '1 day' end;
+                     when 'servico' then avisado_servico_em is null or avisado_servico_em < now() - interval '1 day'
+                     when 'config'  then avisado_config_em is null or avisado_config_em < now() - interval '1 day'
+                     when 'desistiu' then avisado_desistiu_em is null or avisado_desistiu_em < now() - interval '1 day' end;
   if not found then return; end if;
   insert into public.notifications (user_id, title, message, type, category, severity, source_type, source_id, action_url, action_label)
   select distinct ur.user_id, p_titulo, p_mensagem, 'warning', 'system', 'warning', 'system',
@@ -147,6 +154,26 @@ exception when others then
 end;
 $fn$;
 revoke all on function public.transcricao_avisar(text, text, text) from public, anon, authenticated, service_role;
+
+-- Verdadeiro se a configuracao vale; se nao, avisa. A tarefa agendada tambem chama: sem isso, uma configuracao que
+-- esvazia a fila pararia tudo em silencio.
+create or replace function public.transcricao_conferir_config()
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $fn$
+declare
+  v_valida boolean := (select c.valida from public.transcricao_config() c);
+begin
+  if not v_valida then
+    perform public.transcricao_avisar('config', 'Transcrição parada: teto mal configurado',
+      'O valor de transcricao_teto_mensal não é válido. As ligações esperam na fila até ele ser corrigido, e nada é cobrado.');
+  end if;
+  return v_valida;
+end;
+$fn$;
+revoke all on function public.transcricao_conferir_config() from public, anon, authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
 -- 4. Reservar, concluir e falhar, agora com a conta
@@ -175,26 +202,28 @@ begin
     return jsonb_build_object('situacao', v_situacao);
   end if;
 
-  -- Sem a duracao, supoe o som mais leve que o navegador grava (16 kbps): erra para mais.
-  select coalesce(nullif(r.duration_seconds, 0), ceil(r.file_size_bytes / 2000.0), 1800) into v_segundos
+  -- Sem a duracao, supoe o som mais leve que o navegador grava (16 kbps): erra para mais. Zero e negativo sao "nao sei".
+  select case when r.duration_seconds > 0 then r.duration_seconds
+              when r.file_size_bytes > 0 then ceil(r.file_size_bytes / 2000.0)
+              else 1800 end into v_segundos
     from public.call_recordings r where r.id = p_gravacao;
   if not found then
     return jsonb_build_object('situacao', null);
   end if;
 
+  if not public.transcricao_conferir_config() then
+    return jsonb_build_object('situacao', 'configuracao_invalida');
+  end if;
   select * into v_cfg from public.transcricao_config();
   v_custo := round(v_segundos * v_cfg.preco_hora / 3600, 6);
   select coalesce(sum(g.custo_usd), 0) into v_gasto from public.transcricao_gastos g where g.mes = v_mes;
 
-  if not v_cfg.valida or v_gasto + v_custo > v_cfg.usd then
+  if v_cfg.usd = 0 or v_gasto + v_custo > v_cfg.usd then
     insert into public.gravacao_transcricoes as t (gravacao_id, situacao, pedida_por, concluida_em)
     values (p_gravacao, 'sem_texto', p_usuario, now())
     on conflict (gravacao_id) do update set situacao = 'sem_texto', pedida_por = excluded.pedida_por, pedida_em = now(), concluida_em = now();
     -- Zero e desligar de proposito: nao avisa.
-    if not v_cfg.valida then
-      perform public.transcricao_avisar('teto', 'Transcrição parada: teto mal configurado',
-        'O valor de transcricao_teto_mensal não é válido. As ligações ficam sem texto até ele ser corrigido.');
-    elsif v_cfg.usd > 0 then
+    if v_cfg.usd > 0 then
       perform public.transcricao_avisar('teto', 'Teto de transcrição do mês atingido',
         format('O limite de US$ %s foi usado. As próximas ligações do mês ficam sem texto e podem ser transcritas com um clique no mês que vem.', v_cfg.usd));
     end if;
@@ -284,6 +313,10 @@ begin
   if p_desfecho = 'servico_recusou' then
     perform public.transcricao_avisar('servico', 'Transcrição parada: o serviço recusou',
       'O serviço de transcrição recusou o pedido. Confira a chave e o crédito. As ligações esperam na fila e nada foi cobrado.');
+  elsif p_desfecho <> 'sem_fala' and (select count(*) from public.transcricao_gastos g
+                                       where g.gravacao_id = p_gravacao and g.situacao <> 'servico_recusou') >= 3 then
+    perform public.transcricao_avisar('desistiu', 'Ligação sem texto depois de três tentativas',
+      'O serviço de transcrição falhou três vezes na mesma ligação, em cerca de sete horas. Um clique em transcrever tenta de novo.');
   end if;
 end;
 $fn$;
@@ -304,10 +337,16 @@ as $fn$
     left join public.call_sessions cs on cs.id = r.call_session_id
     left join public.gravacao_transcricoes t on t.gravacao_id = r.id
    where cs.origem_sistema is distinct from 'bitrix'
+     and cs.arquivada_em is null
      and (t.gravacao_id is null
           or ((t.situacao = 'falhou' or (t.situacao = 'enviando' and t.pedida_em < now() - interval '15 minutes'))
-              and (select count(*) from public.transcricao_gastos g
-                    where g.gravacao_id = r.id and g.situacao <> 'servico_recusou') < 3))
+              -- Espaca as tentativas para atravessar uma queda de horas: a segunda 1 h depois da primeira, a terceira
+              -- 6 h depois da segunda.
+              and (select case count(*) when 0 then true
+                                        when 1 then max(g.criado_em) < now() - interval '1 hour'
+                                        when 2 then max(g.criado_em) < now() - interval '6 hours'
+                                        else false end
+                     from public.transcricao_gastos g where g.gravacao_id = r.id and g.situacao <> 'servico_recusou')))
      -- Servico recusando: espera meia hora em vez de insistir a cada rodada.
      and not exists (select 1 from public.transcricao_gastos g
                       where g.situacao = 'servico_recusou' and g.criado_em > now() - interval '30 minutes')
@@ -315,7 +354,7 @@ as $fn$
    limit least(greatest(p_limite, 0), 50)
 $fn$;
 comment on function public.transcricao_pendentes(integer) is
-  'Gravacoes novas que a automatica ainda deve transcrever, da mais antiga para a mais nova. Desiste depois de 3 envios.';
+  'Gravacoes novas que a automatica ainda deve transcrever, da mais antiga para a mais nova. Desiste depois de 3 envios, espacados em 7 horas.';
 
 revoke all on function public.transcricao_reservar(uuid, uuid), public.transcricao_concluir(uuid, uuid, jsonb, numeric),
   public.transcricao_fechar_gasto(uuid, text, numeric), public.transcricao_falhar(uuid, uuid, text, numeric),
@@ -340,6 +379,7 @@ begin
     perform cron.unschedule('transcrever-novas');
   end if;
   perform cron.schedule('transcrever-novas', '*/5 * * * *', $job$
+    select public.transcricao_conferir_config();
     select net.http_post(
       url := public.edge_function_url('transcribe-recording'),
       headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer ' || (
