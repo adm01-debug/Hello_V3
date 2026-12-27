@@ -4,6 +4,7 @@ import { conversarComIa, IaIndisponivelError } from './ai-chat.ts';
 
 const DS = 'https://api.deepseek.com/chat/completions';
 const OR = 'https://openrouter.ai/api/v1/chat/completions';
+const LITE = 'google/gemini-2.5-flash-lite';
 
 interface Envio { url: string; chave: string | null; corpo: Record<string, unknown> }
 
@@ -25,11 +26,11 @@ function simular(ambiente: Record<string, string>, respostas: Record<string, num
 const MSG = { messages: [{ role: 'user', content: 'oi' }] };
 const AMBAS = { DEEPSEEK_API_KEY: 'ds', OPENROUTER_API_KEY: 'or' };
 
-Deno.test('sem a chave da DeepSeek, o OpenRouter atende com o modelo de antes', async () => {
+Deno.test('sem a chave da DeepSeek, o OpenRouter atende', async () => {
   const { envios, opcoes } = simular({ DEEPSEEK_API_KEY: '  ', OPENROUTER_API_KEY: 'or' });
   const { resposta, modelo } = await conversarComIa(MSG, opcoes);
-  assertEquals([resposta.status, modelo], [200, 'google/gemini-2.5-flash']);
-  assertEquals(envios, [{ url: OR, chave: 'Bearer or', corpo: { ...MSG, model: 'google/gemini-2.5-flash' } }]);
+  assertEquals([resposta.status, modelo], [200, LITE]);
+  assertEquals(envios, [{ url: OR, chave: 'Bearer or', corpo: { ...MSG, model: LITE } }]);
 });
 
 Deno.test('com a chave, a DeepSeek assume sozinha, no Flash e sem raciocinio', async () => {
@@ -42,8 +43,8 @@ Deno.test('com a chave, a DeepSeek assume sozinha, no Flash e sem raciocinio', a
 for (const falha of [401, 402, 429, 500, 'queda'] as const) {
   Deno.test(`DeepSeek falhou (${falha}): a reserva atende`, async () => {
     const { envios, opcoes } = simular(AMBAS, { [DS]: falha });
-    const { modelo } = await conversarComIa(MSG, { ...opcoes, modeloDaReserva: 'google/gemini-2.5-flash-lite' });
-    assertEquals([modelo, envios.map((e) => e.url)], ['google/gemini-2.5-flash-lite', [DS, OR]]);
+    const { modelo } = await conversarComIa(MSG, opcoes);
+    assertEquals([modelo, envios.map((e) => e.url)], [LITE, [DS, OR]]);
   });
 }
 
@@ -57,11 +58,19 @@ Deno.test('a ordem vem da configuracao, e quem fica fora dela nao e chamado', as
   assertEquals(so.envios.map((e) => e.url), [DS]);
 });
 
+Deno.test('o modelo da reserva troca por configuracao', async () => {
+  const { envios, opcoes } = simular({ OPENROUTER_API_KEY: 'or', AI_CHAT_MODELO_RESERVA: ' outro/modelo ' });
+  assertEquals((await conversarComIa(MSG, opcoes)).modelo, 'outro/modelo');
+  assertEquals(envios[0].corpo.model, 'outro/modelo');
+});
+
 Deno.test('ninguem atendeu: a mensagem diz o que falta', async () => {
   const semChave = simular({});
-  await assertRejects(() => conversarComIa(MSG, semChave.opcoes), IaIndisponivelError, 'ainda não foi configurada');
+  await assertRejects(() => conversarComIa(MSG, semChave.opcoes), IaIndisponivelError, 'sem chave de acesso');
   assertEquals(semChave.envios.length, 0);
   await assertRejects(() => conversarComIa(MSG, simular(AMBAS, { [DS]: 'queda', [OR]: 503 }).opcoes), IaIndisponivelError, 'não respondeu agora');
   await assertRejects(() => conversarComIa(MSG, simular(AMBAS, { [DS]: 402, [OR]: 402 }).opcoes), IaIndisponivelError, 'créditos');
-  await assertRejects(() => conversarComIa(MSG, simular({ ...AMBAS, AI_CHAT_PROVEDORES: 'toString,outro' }).opcoes), IaIndisponivelError, 'ainda não foi configurada');
+  await assertRejects(() => conversarComIa(MSG, simular({ OPENROUTER_API_KEY: 'or' }, { [OR]: 401 }).opcoes), IaIndisponivelError, 'sem chave de acesso');
+  await assertRejects(() => conversarComIa(MSG, simular(AMBAS, { [DS]: 401, [OR]: 402 }).opcoes), IaIndisponivelError, 'não respondeu agora');
+  await assertRejects(() => conversarComIa(MSG, simular({ ...AMBAS, AI_CHAT_PROVEDORES: 'toString,outro' }).opcoes), IaIndisponivelError, 'sem chave de acesso');
 });
