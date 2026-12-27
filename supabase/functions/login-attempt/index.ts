@@ -11,7 +11,7 @@ import { LoginAttemptBodySchema } from "./schema.ts";
 //   2. conta bloqueada nem chega ao Auth (423);
 //   3. muitas senhas erradas do mesmo endereco, em qualquer conta, param aqui (429);
 //   4. o Auth confere a senha, e quem registra o resultado e esta funcao;
-//   5. Auth fora do ar (5xx, 429, rede) nao conta como senha errada (503).
+//   5. Auth fora do ar ou mal configurado nao conta como senha errada (503).
 // `check` diz se a conta esta bloqueada. `fail` e `success` sao da tela antiga: respondem como `check` e nao gravam nada.
 
 /** O escritorio inteiro sai por um endereco so: folga para varias pessoas errando, sem abrir para tentativa em serie. */
@@ -20,10 +20,15 @@ const JANELA_MINUTOS = 15;
 
 type Bloqueio = { locked: boolean; attempts: number } & Record<string, unknown>;
 
-/** So conta como senha errada quando o Auth recusou a credencial. */
-function recusouCredencial(erro: { status?: number; name?: string } | null): boolean {
-  if (!erro || erro.name === "AuthRetryableFetchError") return false;
-  return typeof erro.status === "number" && erro.status >= 400 && erro.status < 500 && erro.status !== 429;
+/**
+ * So estas recusas contam como senha errada. O resto (chave do projeto trocada, login por senha desligado, captcha) e
+ * problema nosso: se contasse, travaria a conta de quem digitou certo.
+ */
+const RECUSAS = new Set(["invalid_credentials", "user_not_found", "email_not_confirmed", "user_banned"]);
+
+function recusouCredencial(erro: { status?: number; code?: string } | null): boolean {
+  // 400 sem codigo: resposta de versao antiga do Auth, que so dizia "invalid_grant".
+  return erro !== null && (erro.code ? RECUSAS.has(erro.code) : erro.status === 400);
 }
 
 Deno.serve(async (req) => {
@@ -87,7 +92,7 @@ Deno.serve(async (req) => {
 
     if (recusa || !entrada.session) {
       if (!recusouCredencial(recusa)) {
-        console.error(`[login-attempt ${correlationId}] Auth indisponivel:`, recusa?.status, recusa?.name);
+        console.error(`[login-attempt ${correlationId}] Auth indisponivel:`, recusa?.status, recusa?.code ?? recusa?.name);
         return responder(503, { code: "AUTH_UNAVAILABLE", error: "O login está indisponível agora. Tente novamente em instantes." });
       }
       const situacao = await chamar("record_failed_login", tentativa) ?? { locked: false, attempts: 1 };
