@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "59b07fe7d8e78863e1973641861c338de0a40a44",
+  "sha": "2fbae9842abe0973c39ce25448653de63baf71f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 14:44 UTC",
-  "files_total": 2422,
-  "code_files": 2175,
-  "code_lines": 278516
+  "generated_at": "2026-12-27 15:10 UTC",
+  "files_total": 2426,
+  "code_files": 2179,
+  "code_lines": 279646
  },
  "version": "1.3.2",
- "facts_hash": "401c5c2407c6ff76",
+ "facts_hash": "85946d50f929f482",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,7 +197,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 879,
+   ".ts": 883,
    ".tsx": 765,
    ".sql": 481,
    ".mjs": 42,
@@ -45640,7 +45640,7 @@
   {
    "module": "scripts",
    "files": 51,
-   "lines": 12657,
+   "lines": 12662,
    "tables": [
     "a",
     "contacts",
@@ -46812,8 +46812,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 411,
-   "lines": 50852,
+   "files": 415,
+   "lines": 51977,
    "tables": [
     "account_lockouts",
     "accounts",
@@ -47035,6 +47035,7 @@
     "supabase/functions/_shared/__tests__/contrato_test.ts",
     "supabase/functions/_shared/__tests__/cors.test.ts",
     "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
+    "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
     "supabase/functions/_shared/__tests__/gravacao.test.ts",
     "supabase/functions/_shared/__tests__/local-supabase.ts",
     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
@@ -47044,8 +47045,7 @@
     "supabase/functions/_shared/__tests__/validate-schema_test.ts",
     "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
     "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
-    "supabase/functions/_shared/promo-tarefas/api.ts",
-    "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts"
+    "supabase/functions/_shared/promo-tarefas/api.ts"
    ]
   },
   {
@@ -57128,6 +57128,10 @@
    {
     "file": "supabase/functions/_shared/contract.ts",
     "text": "* A origem importa porque a reacao a uma versao desconhecida nao pode ser a mesma"
+   },
+   {
+    "file": "supabase/functions/_shared/contract.ts",
+    "text": "ser servida e `sucessora` a versao para onde o integrador deve migrar."
    },
    {
     "file": "supabase/functions/_shared/cron-db-token.ts",
@@ -89754,6 +89758,30 @@
     "name": "tokenCronValido: excecao do cliente vira false (cai no caminho de sessao)"
    },
    {
+    "file": "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+    "name": "descontinuacao: registro nasce vazio, nenhuma versao descontinuada em producao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+    "name": "descontinuacao: versao fora do registro nao ganha cabecalho nenhum"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+    "name": "descontinuacao: versao descontinuada devolve os tres cabecalhos, Deprecation em epoch"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+    "name": "descontinuacao: sucessora nao herda cabecalho de descontinuacao"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+    "name": "descontinuacao: versaoEncerrada vira true so a partir do sunset"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+    "name": "descontinuacao: limpeza do registro acontece mesmo se o teste falhar"
+   },
+   {
     "file": "supabase/functions/_shared/__tests__/gravacao.test.ts",
     "name": "caminhoValido: so nome simples, na raiz ou na pasta de uma ligacao"
    },
@@ -95226,6 +95254,30 @@
     "name": "versao desconhecida -> 422 com fields[0].field === "
    },
    {
+    "file": "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: payload v1 responde o MESMO 200 de antes, so ganhando os cabecalhos"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: 422 de payload v1 invalido segue no formato unico e leva os cabecalhos"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: 400 INVALID_JSON do v1 tambem leva os cabecalhos"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: a sucessora v2 responde SEM os cabecalhos, com a v1 marcada"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: versao desconhecida na query cai no v1 e recebe o aviso do v1"
+   },
+   {
+    "file": "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: com o sunset JA no passado a requisicao v1 continua servida"
+   },
+   {
     "file": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
     "name": "handler: sem ?v= e corpo V1 valido nao cai em 422 (grava na inbox)"
    },
@@ -95304,6 +95356,130 @@
    {
     "file": "supabase/functions/whatsapp-inbound/contract.test.ts",
     "name": "WhatsApp Inbound V2 - Invalid Timestamp"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: payload V1 valido responde 200 e grava a mensagem"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: payload V2 valido responde 200 e grava message_id"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: V1 sem from nem message devolve 422 apontando os dois"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: V2 sem message_id e timestamp devolve 422 apontando os dois"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: from ausente devolve 422 nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: from de tipo errado devolve 422 nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: message de tipo errado devolve 422 nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: V2 recusa message_id, timestamp, metadata e client_id de tipo errado"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: anexo com url invalida aponta o indice nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: from vazio ou so com espacos devolve 422 nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: message vazia devolve 422 nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: V2 recusa message_id vazio"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: estado atual - string so com espacos passa em message e message_id"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: corpo nao-objeto devolve 422 em _body nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: corpo nao-JSON devolve 400 INVALID_JSON, nao 500"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: corpo ausente devolve 400 INVALID_JSON nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: payload V1 segue aceito quando o V2 nao e pedido"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: o V2 nao e exigido de quem manda V1 - os campos do V2 sao opcionais no V1"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: payload V2 enviado sem pedir V2 e aceito pelo V1"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: o caminho contrario NAO e compativel - payload V1 sob ?v=v2 e 422"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: estado atual - ?v=2 NAO liga o V2"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+    "name": "whatsapp-inbound: estado atual - versao desconhecida cai no V1 em silencio"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: payload v1 responde o MESMO 200 de antes, so ganhando os cabecalhos"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: a mensagem continua sendo GRAVADA com a v1 descontinuada"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: 422 de payload v1 invalido segue no formato unico e leva os cabecalhos"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: 400 INVALID_JSON do v1 tambem leva os cabecalhos"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: a sucessora v2 responde SEM os cabecalhos, com a v1 marcada"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: ?v= desconhecido cai no v1 e recebe o aviso do v1"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: com o sunset JA no passado a requisicao v1 continua servida"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: os seis casos de ?v= desta edge, com o valor cru ecoado"
+   },
+   {
+    "file": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+    "name": "descontinuacao: x-contract-version NAO e lido nesta edge"
    },
    {
     "file": "supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts",
@@ -113997,8 +114173,11 @@
    "supabase/functions/webauthn-challenge/__tests__/contrato.test.ts",
    "supabase/functions/webauthn-challenge/__tests__/index.test.ts",
    "supabase/functions/webauthn-challenge/index.ts",
+   "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
    "supabase/functions/webhook-handler/__tests__/handler.test.ts",
    "supabase/functions/webhook-handler/handler.ts",
+   "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+   "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
    "supabase/functions/whatsapp-inbound/index.ts",
    "supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts",
    "supabase/migrations/20260315143858_create_geo_tables_retroativo.sql",
@@ -121703,7 +121882,7 @@
   },
   "scripts/ci/check-contratos-edge.mjs": {
    "path": "scripts/ci/check-contratos-edge.mjs",
-   "lines": 373,
+   "lines": 378,
    "params": [
     {
      "name": "FUNCTIONS_DIR",
@@ -121713,7 +121892,7 @@
    "rule_comments": [
     "* Problema que ele fecha: o formato unico de erro de validacao",
     "(422 `{ code: \"VALIDATION_ERROR\", message: \"Validation failed\", fields: [...] }`,",
-    "escrever a matriz de casos. Afrouxar a regra do teste deixaria o buraco aberto",
+    "regra do teste deixaria o buraco aberto para edge nova; a lista mantem a conta a",
     "Comentario nao e codigo: `// const body = await req.json()` nao pode marcar a",
     "teste nao pode marcar a edge como leitora, nem um `.safeParse()` de teste",
     "atravessando modulos, com limite de profundidade contra ciclo."
@@ -150470,7 +150649,7 @@
   },
   "supabase/functions/_shared/contract.ts": {
    "path": "supabase/functions/_shared/contract.ts",
-   "lines": 218,
+   "lines": 270,
    "exports": [
     "const VALIDATION_ERROR_CODE",
     "const INVALID_JSON_CODE",
@@ -150491,7 +150670,12 @@
     "interface ContractVersionPedida",
     "function resolveContractVersionDetalhada",
     "function resolveContractVersion",
-    "function unknownVersionResponse"
+    "function unknownVersionResponse",
+    "interface Descontinuacao",
+    "const DESCONTINUACOES",
+    "function descontinuacaoHeaders",
+    "function versaoDescontinuada",
+    "function versaoEncerrada"
    ],
    "enums": [
     {
@@ -150529,7 +150713,8 @@
     "* Contrato unico de validacao das edges: um so formato de erro 422 e um so",
     "formas com um codigo so. Daqui para frente toda falha de validacao de corpo",
     "*   422 { code: \"VALIDATION_ERROR\", message: \"Validation failed\", fields: [{ field, message, error }] }",
-    "* A origem importa porque a reacao a uma versao desconhecida nao pode ser a mesma"
+    "* A origem importa porque a reacao a uma versao desconhecida nao pode ser a mesma",
+    "ser servida e `sucessora` a versao para onde o integrador deve migrar."
    ],
    "calc_fns": [
     {
@@ -151694,6 +151879,33 @@
     "tokenCronValido: false quando o banco nega ou erra",
     "tokenCronValido: nao chama o banco sem token",
     "tokenCronValido: excecao do cliente vira false (cai no caminho de sessao)"
+   ]
+  },
+  "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts": {
+   "path": "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "errors": [
+    "falha simulada dentro do bloco descontinuado"
+   ],
+   "params": [
+    {
+     "name": "DESDE",
+     "value": "\"2026-01-15T00:00:00Z\""
+    },
+    {
+     "name": "SUNSET",
+     "value": "\"2026-07-01T00:00:00Z\""
+    }
+   ],
+   "doc": "Cobertura da descontinuacao de versao de contrato (`_shared/contract.ts`). Nada de banco nem rede: so o registro em memoria e os cabecalhos que ele gera.",
+   "tests": [
+    "descontinuacao: registro nasce vazio, nenhuma versao descontinuada em producao",
+    "descontinuacao: versao fora do registro nao ganha cabecalho nenhum",
+    "descontinuacao: versao descontinuada devolve os tres cabecalhos, Deprecation em epoch",
+    "descontinuacao: sucessora nao herda cabecalho de descontinuacao",
+    "descontinuacao: versaoEncerrada vira true so a partir do sunset",
+    "descontinuacao: limpeza do registro acontece mesmo se o teste falhar"
    ]
   },
   "supabase/functions/_shared/__tests__/gravacao.test.ts": {
@@ -162028,7 +162240,7 @@
   },
   "supabase/functions/webhook-handler/handler.ts": {
    "path": "supabase/functions/webhook-handler/handler.ts",
-   "lines": 172,
+   "lines": 179,
    "exports": [
     "function handler",
     "function providerDaInbox",
@@ -162102,6 +162314,59 @@
     "caso 6: corpo que nao e JSON -> 400 INVALID_JSON",
     "versao desconhecida -> 422 com fields[0].field === "
    ]
+  },
+  "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts": {
+   "path": "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+   "lines": 262,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"segredo-de-teste-do-webhook\""
+    },
+    {
+     "name": "DESDE",
+     "value": "\"2026-02-01T00:00:00Z\""
+    },
+    {
+     "name": "SUNSET_FUTURO",
+     "value": "\"2027-09-30T00:00:00Z\""
+    },
+    {
+     "name": "SUNSET_PASSADO",
+     "value": "\"2026-03-01T00:00:00Z\""
+    },
+    {
+     "name": "DESDE_EPOCH",
+     "value": "\"@1769904000\""
+    },
+    {
+     "name": "SUNSET_FUTURO_HTTP",
+     "value": "\"Thu, 30 Sep 2027 00:00:00 GMT\""
+    },
+    {
+     "name": "SUNSET_PASSADO_HTTP",
+     "value": "\"Sun, 01 Mar 2026 00:00:00 GMT\""
+    },
+    {
+     "name": "LINK_V2",
+     "value": "'<?v=v2>; rel=\""
+    }
+   ],
+   "rule_comments": [
+    "// O ponto do pedido: anunciar a descontinuacao NAO pode recusar nada. Com `v1`",
+    "* Payload minimo valido no v1 (so `id` e `type` sao obrigatorios). */"
+   ],
+   "doc": "Compatibilidade retroativa de uma versao DESCONTINUADA no webhook generico. O ponto do pedido: anunciar a descontinuacao NAO pode recusar nada. Com `v1` marcada no registro de `_shared/contract.ts`, quem ainda manda v1 tem de receber exatamente o mesmo status e o mesmo corpo de antes — a unica difer …",
+   "tests": [
+    "descontinuacao: payload v1 responde o MESMO 200 de antes, so ganhando os cabecalhos",
+    "descontinuacao: 422 de payload v1 invalido segue no formato unico e leva os cabecalhos",
+    "descontinuacao: 400 INVALID_JSON do v1 tambem leva os cabecalhos",
+    "descontinuacao: a sucessora v2 responde SEM os cabecalhos, com a v1 marcada",
+    "descontinuacao: versao desconhecida na query cai no v1 e recebe o aviso do v1",
+    "descontinuacao: com o sunset JA no passado a requisicao v1 continua servida"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/webhook-handler/__tests__/handler.test.ts": {
    "path": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
@@ -162178,7 +162443,7 @@
   },
   "supabase/functions/whatsapp-inbound/index.ts": {
    "path": "supabase/functions/whatsapp-inbound/index.ts",
-   "lines": 260,
+   "lines": 268,
    "exports": [
     "function handler"
    ],
@@ -162345,6 +162610,94 @@
    "rule_comments": [
     "Required but empty"
    ]
+  },
+  "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts": {
+   "path": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+   "lines": 385,
+   "is_test": true,
+   "rule_comments": [
+    "* Payload minimo aceito pelo V1 (`message_id`/`timestamp` sao opcionais). */",
+    "PostgREST em index.ts:101-105, entao string em branco nao pode passar."
+   ],
+   "doc": "Contrato de corpo da edge whatsapp-inbound, exercitando o HANDLER. A pasta ja tinha `contract.test.ts` e `schema_test.ts`, mas os dois so chamam `safeParse` direto no schema: `grep -c status` devolve 0 nos dois e nenhum cita 422, entao nao provam resposta nenhuma. Se a fiacao do handler sumisse (o ` …",
+   "tests": [
+    "whatsapp-inbound: payload V1 valido responde 200 e grava a mensagem",
+    "whatsapp-inbound: payload V2 valido responde 200 e grava message_id",
+    "whatsapp-inbound: V1 sem from nem message devolve 422 apontando os dois",
+    "whatsapp-inbound: V2 sem message_id e timestamp devolve 422 apontando os dois",
+    "whatsapp-inbound: from ausente devolve 422 nas duas versoes",
+    "whatsapp-inbound: from de tipo errado devolve 422 nas duas versoes",
+    "whatsapp-inbound: message de tipo errado devolve 422 nas duas versoes",
+    "whatsapp-inbound: V2 recusa message_id, timestamp, metadata e client_id de tipo errado",
+    "whatsapp-inbound: anexo com url invalida aponta o indice nas duas versoes",
+    "whatsapp-inbound: from vazio ou so com espacos devolve 422 nas duas versoes",
+    "whatsapp-inbound: message vazia devolve 422 nas duas versoes",
+    "whatsapp-inbound: V2 recusa message_id vazio",
+    "whatsapp-inbound: estado atual - string so com espacos passa em message e message_id",
+    "whatsapp-inbound: corpo nao-objeto devolve 422 em _body nas duas versoes",
+    "whatsapp-inbound: corpo nao-JSON devolve 400 INVALID_JSON, nao 500",
+    "whatsapp-inbound: corpo ausente devolve 400 INVALID_JSON nas duas versoes",
+    "whatsapp-inbound: payload V1 segue aceito quando o V2 nao e pedido",
+    "whatsapp-inbound: o V2 nao e exigido de quem manda V1 - os campos do V2 sao opcionais no V1",
+    "whatsapp-inbound: payload V2 enviado sem pedir V2 e aceito pelo V1",
+    "whatsapp-inbound: o caminho contrario NAO e compativel - payload V1 sob ?v=v2 e 422",
+    "whatsapp-inbound: estado atual - ?v=2 NAO liga o V2",
+    "whatsapp-inbound: estado atual - versao desconhecida cai no V1 em silencio"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts": {
+   "path": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+   "lines": 324,
+   "is_test": true,
+   "params": [
+    {
+     "name": "DESDE",
+     "value": "\"2026-02-01T00:00:00Z\""
+    },
+    {
+     "name": "SUNSET_FUTURO",
+     "value": "\"2027-09-30T00:00:00Z\""
+    },
+    {
+     "name": "SUNSET_PASSADO",
+     "value": "\"2026-03-01T00:00:00Z\""
+    },
+    {
+     "name": "DESDE_EPOCH",
+     "value": "\"@1769904000\""
+    },
+    {
+     "name": "SUNSET_FUTURO_HTTP",
+     "value": "\"Thu, 30 Sep 2027 00:00:00 GMT\""
+    },
+    {
+     "name": "SUNSET_PASSADO_HTTP",
+     "value": "\"Sun, 01 Mar 2026 00:00:00 GMT\""
+    },
+    {
+     "name": "LINK_V2",
+     "value": "'<?v=v2>; rel=\""
+    }
+   ],
+   "rule_comments": [
+    "// O ponto do pedido: anunciar a descontinuacao NAO pode recusar nada. Com `v1`",
+    "* Payload minimo aceito pelo v1 (`message_id`/`timestamp` sao opcionais). */",
+    "200 com aviso nao pode ser 200 vazio: o INSERT em conversation_messages tem de"
+   ],
+   "doc": "Compatibilidade retroativa de uma versao DESCONTINUADA no webhook de WhatsApp. O ponto do pedido: anunciar a descontinuacao NAO pode recusar nada. Com `v1` marcada no registro de `_shared/contract.ts`, quem ainda manda v1 tem de receber exatamente o mesmo status e o mesmo corpo de antes — a unica di …",
+   "tests": [
+    "descontinuacao: payload v1 responde o MESMO 200 de antes, so ganhando os cabecalhos",
+    "descontinuacao: a mensagem continua sendo GRAVADA com a v1 descontinuada",
+    "descontinuacao: 422 de payload v1 invalido segue no formato unico e leva os cabecalhos",
+    "descontinuacao: 400 INVALID_JSON do v1 tambem leva os cabecalhos",
+    "descontinuacao: a sucessora v2 responde SEM os cabecalhos, com a v1 marcada",
+    "descontinuacao: ?v= desconhecido cai no v1 e recebe o aviso do v1",
+    "descontinuacao: com o sunset JA no passado a requisicao v1 continua servida",
+    "descontinuacao: os seis casos de ?v= desta edge, com o valor cru ecoado",
+    "descontinuacao: x-contract-version NAO e lido nesta edge"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/whatsapp-rewrite/handler.ts": {
    "path": "supabase/functions/whatsapp-rewrite/handler.ts",
@@ -165143,10 +165496,30 @@
   }
  },
  "git": {
-  "sha": "59b07fe7d8e78863e1973641861c338de0a40a44",
+  "sha": "2fbae9842abe0973c39ce25448653de63baf71f9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2fbae98",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)",
+    "files": [
+     "docs/agentes/edge-functions.md",
+     "docs/audits/auditoria-pendencias-2026-12-05.md",
+     "docs/edge-functions/README.md",
+     "scripts/ci/README-contratos-edge.md",
+     "scripts/ci/check-contratos-edge.mjs",
+     "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+     "supabase/functions/_shared/contract.ts",
+     "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+     "supabase/functions/webhook-handler/handler.ts",
+     "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+     "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+     "supabase/functions/whatsapp-inbound/index.ts"
+    ]
+   },
    {
     "sha": "59b07fe",
     "date": "2026-12-27",
@@ -165862,48 +166235,6 @@
      "supabase/functions/email-inbound/schema.ts",
      "supabase/functions/email-inbound/schema_test.ts"
     ]
-   },
-   {
-    "sha": "77c18cc",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat(barramento): Hello devolve a ligação ao sistema que a pediu (#906)",
-    "files": [
-     ".env.example",
-     ".github/workflows/ci.yml",
-     ".promo-tarefas.lock",
-     "docs/edge-functions/README.md",
-     "scripts/check-promo-tarefas.mjs",
-     "supabase/config.toml",
-     "supabase/functions/_shared/promo-tarefas/api.ts",
-     "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
-     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-     "supabase/functions/_shared/promo-tarefas/banco.ts",
-     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-     "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
-     "supabase/functions/_shared/promo-tarefas/envelope.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
-     "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
-     "supabase/functions/_shared/promo-tarefas/http.ts",
-     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-     "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
-     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-     "supabase/functions/eventos-despachante/index.ts",
-     "supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql",
-     "supabase/migrations/20261220121500_barramento_cron_url_helper.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-     "supabase/tests/barramento_eventos_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -165912,20 +166243,16 @@
     10
    ],
    [
-    "supabase/config.toml",
+    "scripts/ci/README-contratos-edge.md",
+    4
+   ],
+   [
+    "scripts/ci/check-contratos-edge.mjs",
     4
    ],
    [
     "package.json",
     4
-   ],
-   [
-    "scripts/ci/README-contratos-edge.md",
-    3
-   ],
-   [
-    "scripts/ci/check-contratos-edge.mjs",
-    3
    ],
    [
     "supabase/functions/ocr-virtual-fax/index.ts",
@@ -165944,40 +166271,20 @@
     3
    ],
    [
-    "supabase/migrations/manifest.json",
-    3
-   ],
-   [
     "src/pages/Recordings.tsx",
     3
    ],
    [
-    ".promo-tarefas.lock",
+    "supabase/config.toml",
     3
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    3
+    "supabase/functions/_shared/contract.ts",
+    2
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-    3
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/eventos.ts",
-    3
-   ],
-   [
-    "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    3
-   ],
-   [
-    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    3
-   ],
-   [
-    "supabase/tests/barramento_eventos_rls_test.sql",
-    3
+    "supabase/functions/webhook-handler/handler.ts",
+    2
    ],
    [
     "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
@@ -165985,6 +166292,30 @@
    ],
    [
     "supabase/functions/analyze-call/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-coaching/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-summary/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/ai-gateway_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/analyze-contact-profile/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/analyze-live-utterance/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/analyze-sentiment/index.ts",
     2
    ]
   ]

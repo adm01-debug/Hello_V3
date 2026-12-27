@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1644)",
+   "TypeScript (1648)",
    "SQL (481)",
    "Markdown (152)",
    "JavaScript (44)",
@@ -688,7 +688,7 @@
   "hosts_externos": [
    {
     "host": "test.invalid",
-    "arquivos": 61
+    "arquivos": 64
    },
    {
     "host": "hello-v3.vercel.app",
@@ -727,6 +727,10 @@
     "arquivos": 3
    },
    {
+    "host": "exemplo.invalid",
+    "arquivos": 3
+   },
+   {
     "host": "x.supabase.co",
     "arquivos": 3
    },
@@ -736,10 +740,6 @@
    },
    {
     "host": "exemplo.com",
-    "arquivos": 2
-   },
-   {
-    "host": "exemplo.invalid",
     "arquivos": 2
    },
    {

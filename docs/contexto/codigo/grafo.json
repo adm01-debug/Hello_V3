@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1081,
- "arestas": 4238,
+ "arestas": 4239,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 95
+   "importado_por": 100
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -61,12 +61,12 @@
    "importado_por": 78
   },
   {
-   "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 68
+   "arquivo": "supabase/functions/_shared/testing/backend-falso.ts",
+   "importado_por": 70
   },
   {
-   "arquivo": "supabase/functions/_shared/testing/backend-falso.ts",
-   "importado_por": 67
+   "arquivo": "src/components/ui/skeleton.tsx",
+   "importado_por": 68
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",

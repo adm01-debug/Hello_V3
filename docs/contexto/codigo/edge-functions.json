@@ -35,6 +35,7 @@
   "supabase/functions/_shared/__tests__/contrato_test.ts",
   "supabase/functions/_shared/__tests__/cors.test.ts",
   "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
+  "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
   "supabase/functions/_shared/__tests__/gravacao.test.ts",
   "supabase/functions/_shared/__tests__/local-supabase.ts",
   "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
@@ -3735,7 +3736,7 @@
    "nome": "webhook-handler",
    "entrada": "supabase/functions/webhook-handler/index.ts",
    "arquivos": 3,
-   "linhas": 231,
+   "linhas": 238,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3764,13 +3765,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "whatsapp-inbound",
    "entrada": "supabase/functions/whatsapp-inbound/index.ts",
    "arquivos": 6,
-   "linhas": 613,
+   "linhas": 621,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3793,6 +3794,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "contract.ts",
     "cors.ts",
     "errors.ts",
     "routing-rules.ts",
@@ -3803,7 +3805,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 3
   },
   {
    "nome": "whatsapp-rewrite",

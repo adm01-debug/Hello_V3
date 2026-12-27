@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `59b07fe7d8` · branch `main` · 2026-12-27 14:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2fbae9842a` · branch `main` · 2026-12-27 15:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3175,7 +3175,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5299 testes em 602 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5342 testes em 606 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3209,6 +3209,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/performance-optimizations.test.ts` | 22 | Performance: React.memo wrapping · ${name} is wrapped with React.memo · ${name} imports memo from react · ${name} exports as named export with memo … |
 | `src/lib/__tests__/queue-metrics.test.ts` | 22 | serviceLevel · devolve null para lista vazia · conta atendida dentro do limiar como 100% · limiar e inclusivo … |
 | `src/lib/__tests__/ring-group.test.ts` | 22 | sanitizeExtension · sempre produz null ou uma string aceita pelo CHECK do banco · descarta caracteres inválidos preservando os válidos · clampInt … |
+| `supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts` | 22 | whatsapp-inbound: payload V1 valido responde 200 e grava a mensagem · whatsapp-inbound: payload V2 valido responde 200 e grava message_id · whatsapp-inbound: V1 sem from nem message devolve 422 apontando os dois · whatsapp-inbound: V2 sem message_id e timestamp devolve 422 apontando os dois … |
 | `src/lib/__tests__/blf.test.ts` | 21 | blf: helpers puros · safeText normaliza tipos inesperados · agentKey ignora acentos, caixa e espaços múltiplos · maskPhone preserva no máximo os 4 últimos dígitos … |
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
 | `supabase/functions/ldap-sync/__tests__/contrato.test.ts` | 21 | ldap-sync: payload valido passa no schema · ldap-sync (handler): action get-config responde 200 com a configuracao · ldap-sync (handler): action save-config com config aninhada responde 200 · ldap-sync: chave extra dentro de config segue aceita (passthrough, A-129) … |
@@ -3414,6 +3415,7 @@ _nenhum item encontrado_
 | `supabase/functions/compute-deal-health/__tests__/index.test.ts` | 9 | compute-deal-health: recencyScore decresce 5 pts/dia, mín 0 · compute-deal-health: recencyScore = 100 quando hoje · compute-deal-health: sentimentScore neutro = 50 · compute-deal-health: sentimentScore 100% positivo = 100 … |
 | `supabase/functions/forecast-deals/__tests__/contrato.test.ts` | 9 | forecast-deals: payload valido responde 200 com o forecast · forecast-deals: corpo {} usa o default  · forecast-deals: period de tipo errado devolve 422 · forecast-deals: period acima de 20 caracteres devolve 422 … |
 | `supabase/functions/webauthn-authenticate/__tests__/verify.test.ts` | 9 | verify: assercao legitima e aceita e devolve signCount · verify: assinatura de OUTRA chave e rejeitada · verify: desafio diferente e rejeitado (replay) · verify: origem estranha e rejeitada (phishing) … |
+| `supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts` | 9 | descontinuacao: payload v1 responde o MESMO 200 de antes, so ganhando os cabecalhos · descontinuacao: a mensagem continua sendo GRAVADA com a v1 descontinuada · descontinuacao: 422 de payload v1 invalido segue no formato unico e leva os cabecalhos · descontinuacao: 400 INVALID_JSON do v1 tambem leva os cabecalhos … |
 | `scripts/ci/__tests__/verificar-schema.test.mjs` | 8 | objeto existe -> presente · constraint so vale se a definicao contem os valores exigidos · migration com objeto ausente vira veredito ausente e lista o objeto · migration sem objeto conferivel nao conta como falha … |
 | `src/components/calls/__tests__/CrmSuggestionsCard.test.tsx` | 8 | CrmSuggestionsCard · explica o vazio em vez de sumir da tela · mostra carregando enquanto a consulta roda · mostra o erro da consulta … |
 | `src/components/executive/__tests__/DealPipelineTrendCard.test.tsx` | 8 | DealPipelineTrendCard · mostra carregamento enquanto a serie nao chega · explica quando ainda nao existe retrato no periodo · mostra erro com opcao de tentar de novo … |
@@ -3477,9 +3479,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
 | `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
-| `src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx` | 7 | useRealtimeHoldAlerts · initializes and fetches unread count · toggles notifications on and off · requests browser notification permission … |
-| `src/hooks/__tests__/useRoutingRules.coverage.test.tsx` | 7 | useRoutingRules (coverage) · loads rules · rules fetch error · upsert success … |
-| … +302 linhas — lista completa em `context.json` | | |
+| … +306 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3846,6 +3846,7 @@ _nenhum item encontrado_
 | formas com um codigo so. Daqui para frente toda falha de validacao de corpo | `supabase/functions/_shared/contract.ts` |
 | *   422 { code: "VALIDATION_ERROR", message: "Validation failed", fields: [{ field, message, error }] } | `supabase/functions/_shared/contract.ts` |
 | * A origem importa porque a reacao a uma versao desconhecida nao pode ser a mesma | `supabase/functions/_shared/contract.ts` |
+| ser servida e `sucessora` a versao para onde o integrador deve migrar. | `supabase/functions/_shared/contract.ts` |
 | SECURITY DEFINER, executavel apenas por postgres/service_role | `supabase/functions/_shared/cron-db-token.ts` |
 | `::` representa no minimo um grupo zerado. | `supabase/functions/_shared/ip-range.ts` |
 | da validacao de IP. `is_cidr` nao e consultado porque o prefixo diz tudo. | `supabase/functions/_shared/ip-range.ts` |
@@ -3966,5 +3967,4 @@ _nenhum item encontrado_
 | Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-blocked-ip/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-new-device/index.ts` |
 | (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
-| Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-new-device/schema.ts` |
-| … +69 linhas — lista completa em `context.json` | |
+| … +70 linhas — lista completa em `context.json` | |

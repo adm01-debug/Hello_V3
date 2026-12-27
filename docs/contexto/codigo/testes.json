@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 700,
+ "total": 704,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
   "pytest": 2,
-  "unit": 591
+  "unit": 595
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 572
+   "arquivos": 576
   },
   {
    "padrao": "tests/",
@@ -4138,6 +4138,15 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "supabase/functions/_shared/contract.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/gravacao.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -5643,6 +5652,17 @@
    "casos": 27
   },
   {
+   "arquivo": "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
+   "tipo": "unit",
+   "linhas": 262,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/webhook-handler/handler.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/webhook-handler/__tests__/handler.test.ts",
    "tipo": "unit",
    "linhas": 281,
@@ -5652,6 +5672,28 @@
     "supabase/functions/webhook-handler/handler.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 385,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/whatsapp-inbound/index.ts"
+   ],
+   "casos": 22
+  },
+  {
+   "arquivo": "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
+   "tipo": "unit",
+   "linhas": 324,
+   "testa": [
+    "supabase/functions/_shared/contract.ts",
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/whatsapp-inbound/index.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/whatsapp-inbound/contract.test.ts",
@@ -6292,7 +6334,7 @@
   "supabase/functions/_shared/auth.ts": 2,
   "supabase/functions/_shared/client-ip.ts": 1,
   "supabase/functions/_shared/constant-time.ts": 2,
-  "supabase/functions/_shared/contract.ts": 62,
+  "supabase/functions/_shared/contract.ts": 66,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
   "supabase/functions/_shared/gravacao.ts": 1,
@@ -6312,7 +6354,7 @@
   "supabase/functions/_shared/promo-tarefas/versionamento.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
   "supabase/functions/_shared/resilience.ts": 2,
-  "supabase/functions/_shared/testing/backend-falso.ts": 67,
+  "supabase/functions/_shared/testing/backend-falso.ts": 70,
   "supabase/functions/_shared/validator.ts": 3,
   "supabase/functions/_shared/webhook-signature.ts": 1,
   "supabase/functions/analyze-call/handler.ts": 2,
@@ -6428,8 +6470,9 @@
   "supabase/functions/webauthn-authenticate/verify.ts": 1,
   "supabase/functions/webauthn-challenge/index.ts": 2,
   "supabase/functions/webauthn-challenge/schema.ts": 1,
-  "supabase/functions/webhook-handler/handler.ts": 1,
+  "supabase/functions/webhook-handler/handler.ts": 2,
   "supabase/functions/webhook-handler/schema.ts": 1,
+  "supabase/functions/whatsapp-inbound/index.ts": 2,
   "supabase/functions/whatsapp-inbound/schema.ts": 1,
   "supabase/functions/whatsapp-rewrite/handler.ts": 1,
   "supabase/functions/whatsapp-rewrite/schema.ts": 1

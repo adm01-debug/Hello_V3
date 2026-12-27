@@ -5953,6 +5953,7 @@
    "supabase/functions/whatsapp-inbound/idempotency.ts"
   ],
   "supabase/functions/whatsapp-inbound/index.ts": [
+   "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
    "supabase/functions/_shared/routing-rules.ts",
