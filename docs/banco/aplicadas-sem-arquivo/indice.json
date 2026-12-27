@@ -1,0 +1,46 @@
+{
+  "nao_colocar_em_supabase_migrations": true,
+  "aplicadas": [
+    {
+      "versao": "20261123030000",
+      "arquivo": "20261123030000_hold_time_from_events.sql",
+      "sha256": "4680ed0de7ee6f60002962da2fa45afe37781f97a1e02e578c6d2c0ed054b05d",
+      "aplicada_em": "2026-11-25",
+      "origem": "891ce7a03^",
+      "na_main_como": [
+        "20261128170000_hold_time_from_events.sql"
+      ]
+    },
+    {
+      "versao": "20261127140000",
+      "arquivo": "20261127140000_create_geo_tables_retroativo.sql",
+      "sha256": "30b444425fd0f35cb0d8f634a097b8451273e9e84f03106594ed91886bf7f911",
+      "aplicada_em": "2026-11-26",
+      "origem": "6a8ac0e0a^",
+      "na_main_como": [
+        "20260315143858_create_geo_tables_retroativo.sql"
+      ]
+    },
+    {
+      "versao": "20261204170000",
+      "arquivo": "20261204170000_call_scorecards_transicao_status.sql",
+      "sha256": "55b57cc78c79a12246e9623244d0cf5d7e57f12087c3f1db58c242505bef3808",
+      "aplicada_em": "2026-12-04",
+      "origem": "19b3aab2e",
+      "na_main_como": [
+        "20261204320000_call_scorecards_transicao_status.sql"
+      ]
+    },
+    {
+      "versao": "20261205090000",
+      "arquivo": "20261205090000_hold_events_orfaos.sql",
+      "sha256": "5585dfbe880c3c3e43cbfb7202e9d3937ba8440414cb97675e036a9c5c88c3a2",
+      "aplicada_em": "2026-12-04",
+      "origem": "7243c6e2f",
+      "na_main_como": [
+        "20261205010000_hold_events_orfaos.sql",
+        "20261205091000_hold_events_orfaos_ledger.sql"
+      ]
+    }
+  ]
+}
