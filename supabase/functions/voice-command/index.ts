@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
 
     let response: Response;
     try {
-      ({ resposta: response } = await conversarComIa({
+      ({ resposta: response } = await conversarComIa("voice-command", {
         messages: [
           {
             role: "system",

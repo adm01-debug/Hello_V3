@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
 
     let aiRes: Response;
     try {
-      ({ resposta: aiRes } = await conversarComIa({
+      ({ resposta: aiRes } = await conversarComIa('translate-summary', {
         messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
         response_format: { type: 'json_object' },
       }, {
