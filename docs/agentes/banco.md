@@ -118,6 +118,12 @@ via `format('CREATE POLICY %I …')` (`supabase/migrations/20260711192700_…`).
    (`grep -rn "ON public.<tabela>" supabase/migrations/`): há tabelas com várias rodadas de reescrita, e a
    última a rodar é a que vale.
 
+## A integração do Supabase no GitHub não pode destravar (27/12/2026)
+
+Ela tenta aplicar migrations na produção a cada entrada na `main` e só para porque falta na pasta a `20261123030000`. **Não
+crie nem restaure esse arquivo**, nem mexa em `supabase_migrations.schema_migrations`. Quem aplica é o `migrations.yml`. O
+*Supabase Preview* vermelho na `main` é isso, e é esperado. Detalhes: `docs/banco/aplicadas-sem-arquivo/README.md`.
+
 ## Migrations conhecidas como não reaplicáveis (etapa 131)
 
 Um banco novo a partir do repositório exige que a sequência rode do zero. As migrations abaixo não
