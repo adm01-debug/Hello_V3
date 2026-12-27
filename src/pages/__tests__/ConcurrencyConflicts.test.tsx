@@ -38,10 +38,10 @@ describe('ConcurrencyConflicts — estado vazio honesto (E174)', () => {
     expect(screen.getByText(/não que a tela esteja\s*sem dados/)).toBeInTheDocument();
   });
 
-  it('explica a origem dos dados e a retencao de 90 dias', () => {
+  it('explica a origem dos dados e que os registros nao sao apagados', () => {
     render(<ConcurrencyConflicts />);
     expect(screen.getByText('enforce_optimistic_lock')).toBeInTheDocument();
-    expect(screen.getByText('cleanup-lock-conflicts-weekly')).toBeInTheDocument();
+    expect(screen.getByText(/Os registros não são\s+apagados/)).toBeInTheDocument();
   });
 
   it('diz quantos conflitos estao sendo mostrados quando passa de 50', () => {
