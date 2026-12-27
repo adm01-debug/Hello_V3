@@ -42,6 +42,7 @@ export async function chamar(importar: () => Promise<unknown>, c: Cenario) {
     const pessoa = req.headers.get("Authorization") === USUARIO;
     if (u.pathname === "/auth/v1/user") return json({ id: "u1", aud: "authenticated" });
     if (u.pathname === "/rest/v1/rpc/check_rate_limit") return json({ allowed: true });
+    if (u.pathname === "/rest/v1/rpc/ia_reservar") return json({ permitido: true });
     if (u.pathname === "/rest/v1/rpc/ligacao_ouvivel") return c.semRegra
       ? json({ code: "PGRST202", message: "Could not find the function" }, 404)
       : json(!pessoa || c.enxerga);

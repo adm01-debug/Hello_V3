@@ -32,7 +32,7 @@ async function edgesComIA(): Promise<string[]> {
     if (!item.isDirectory || item.name.startsWith('_') || item.name === '__tests__') continue;
     const fonte = await fonteDaEdge(item.name);
     if (fonte === null) continue;
-    if (!/openrouter|ai-gateway|gemini-|gpt-4o|claude-/.test(fonte)) continue;
+    if (!/openrouter|ai-gateway|ai-chat|gemini-|gpt-4o|claude-/.test(fonte)) continue;
     if (!fonte.includes('checkRateLimitDB')) continue;
     encontradas.push(item.name);
   }

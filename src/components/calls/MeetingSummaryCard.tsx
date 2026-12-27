@@ -15,6 +15,7 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
+import { parseEdgeErrorFromContext } from '@/lib/edgeError';
 import { useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
@@ -130,8 +131,9 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
       toast.success(`Resumo traduzido para ${langLabel(idioma)}`);
     } catch (e) {
       logger.error('MeetingSummaryCard: falha ao traduzir resumo', e);
+      const falha = await parseEdgeErrorFromContext(e);
       toast.error('Não foi possível traduzir o resumo', {
-        description: 'Tente novamente em instantes.',
+        description: falha.kind === 'unavailable' ? falha.message : 'Tente novamente em instantes.',
       });
     } finally {
       setTraduzindoPara(null);
