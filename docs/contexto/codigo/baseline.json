@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4364dc258195c7d5db86ed6231e0a0e7e4bf2d37",
+  "commit": "3bccbf426a6ec63e767ffc989c41aa96dde4d5b8",
   "branch": "main",
-  "data_commit": "2026-12-27T01:41:39-03:00",
+  "data_commit": "2026-12-27T10:11:20-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3bccbf4",
+    "data": "2026-12-27",
+    "assunto": "[NAO APLICAR AINDA] fix(gravacoes): regras de arquivo, vínculo e papel, e transcrição única (#946)"
+   },
    {
     "sha": "4364dc2",
     "data": "2026-12-27",
@@ -126,26 +131,21 @@
     "sha": "221b397",
     "data": "2026-12-20",
     "assunto": "infra: tira email-inbound (sem chamador) e cria workflow para despublicar edge (#908)"
-   },
-   {
-    "sha": "77c18cc",
-    "data": "2026-12-20",
-    "assunto": "feat(barramento): Hello devolve a ligação ao sistema que a pediu (#906)"
    }
   ],
-  "arquivos_mudados_7d": 245,
+  "arquivos_mudados_7d": 248,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 275
+    "mudancas": 276
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 143
+    "mudancas": 142
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 126
+    "mudancas": 129
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "src/components/admin",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 143
+    "mudancas": 142
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 55
+    "mudancas": 56
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -242,11 +242,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "docs/agentes/telefonia-voip.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".env.example",
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/telefonia-voip.md",
+    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 7
    },
    {
@@ -270,11 +274,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/apply-migrations.sh",
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useSipCall.ts",
+    "arquivo": "supabase/tests/storage_objects_policies_rls_test.sql",
     "mudancas": 6
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "inventario/estado/edges.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/hooks/__tests__/useWavoipCall.coverage.test.tsx",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2246,
-  "arquivos_codigo": 1571,
-  "linhas_codigo": 215102,
+  "arquivos_total": 2254,
+  "arquivos_codigo": 1578,
+  "linhas_codigo": 215391,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -325,10 +325,10 @@
   "componentes": 460,
   "hooks": 217,
   "edge_functions": 101,
-  "tabelas": 182,
+  "tabelas": 183,
   "migrations": 384,
   "cron_jobs": 35,
-  "testes": 631,
+  "testes": 637,
   "workflows": 9,
   "scripts": 47,
   "docs_md": 150
@@ -412,7 +412,7 @@
   },
   "src/components": {
    "arquivos": 411,
-   "linhas": 49328
+   "linhas": 49334
   },
   "src/contexts": {
    "arquivos": 7,
@@ -424,7 +424,7 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 55018
+   "linhas": 54980
   },
   "src/integrations": {
    "arquivos": 4,
@@ -440,7 +440,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 27652
+   "linhas": 27651
   },
   "src/routes": {
    "arquivos": 5,
@@ -451,8 +451,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 292,
-   "linhas": 36420
+   "arquivos": 299,
+   "linhas": 36742
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -574,7 +574,7 @@
   }
  ],
  "qualidade": {
-  "any": 76,
+  "any": 77,
   "console_log": 190,
   "ts_ignore": 0,
   "eslint_disable": 1,

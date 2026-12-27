@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4364dc2581` · branch `main` · 2026-12-27 04:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3bccbf426a` · branch `main` · 2026-12-27 13:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -84,7 +84,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `agent_goals` | Authenticated users can view agent_goals | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `agent_goals` | Admins can manage agent_goals | ALL | public | permissive | `public.is_admin_or_supervisor()` |  |
 | `agent_weekly_stats` | Admins can manage agent_weekly_stats | ALL | public | permissive | `public.is_admin_or_supervisor()` |  |
-| `call_sessions` | Admins can delete call_sessions | DELETE | public | permissive | `public.is_admin_or_supervisor()` |  |
 | `call_transcriptions` | Admins can manage call_transcriptions | ALL | public | permissive | `public.is_admin_or_supervisor()` |  |
 | `call_analyses` | Admins can manage call_analyses | ALL | public | permissive | `public.is_admin_or_supervisor()` |  |
 | `call_summaries` | Admins can manage call_summaries | ALL | public | permissive | `public.is_admin_or_supervisor()` |  |
@@ -311,7 +310,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `renewals` | CSM can view their renewals | SELECT | authenticated | permissive | `owner_agent_name = get_user_agent_name() OR EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = renewals.account_id AND a.csm_agent_name = get_user_agent_name() )` |  |
 | `renewals` | CSM can update their renewals | UPDATE | authenticated | permissive | `owner_agent_name = get_user_agent_name()` | `owner_agent_name = get_user_agent_name()` |
 | `customer_journey_stages` | Admin/supervisor manage journey stages | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
-| … +283 linhas — lista completa em `context.json` | | | | | | |
+| `account_journey_history` | Admin/supervisor view all journey history | SELECT | authenticated | permissive | `is_admin_or_supervisor()` |  |
+| … +285 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -428,6 +428,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `call_recordings` | `participant_count` | default 1 |
 | `call_recordings` | `created_at` | default now() |
 | `call_recordings` | `source` | obrigatório |
+| `call_recordings` | `(tabela)` | constraint call_recordings_caminho_valido check (public.gravacao_caminho_valido(file_path)) |
 | `call_recordings` | `(tabela)` | constraint call_recordings_call_session_id_fkey foreign key (call_session_id) references public.call_sessions(id) on delete restrict |
 | `hold_events` | `id` | PK; default gen_random_uuid() |
 | `hold_events` | `call_session_id` | FK → call_sessions.id ON DELETE CASCADE |
@@ -616,8 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| `permissions` | `created_at` | default now() |
-| … +1369 linhas — lista completa em `context.json` | | |
+| … +1374 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -746,16 +746,19 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | ligacao_atendente_entrada | BEFORE INSERT | `call_sessions` | `ligacao_define_atendente` |  |
 | ligacao_atendente_fixo | BEFORE UPDATE OF ATENDENTE_REF | `call_sessions` | `ligacao_define_atendente` |  |
 | gravacao_atendente_entrada | BEFORE INSERT | `call_recordings` | `gravacao_define_atendente` |  |
+| gravacao_fixa | BEFORE UPDATE | `call_recordings` | `gravacao_nao_muda` |  |
 | gravacao_nao_apaga | BEFORE DELETE | `call_recordings` | `gravacao_recusa_apagar` |  |
 | gravacao_nao_trunca | BEFORE TRUNCATE | `call_recordings` | `gravacao_recusa_apagar` |  |
-| ligacao_antiga_nao_apaga | BEFORE DELETE | `call_sessions` | `gravacao_recusa_apagar` | `old.origem_sistema = 'bitrix'` |
-| guard_vinculo_colaborador | BEFORE UPDATE OF COLABORADOR_ORIGEM_ID | `agents` | `guard_vinculo_colaborador` |  |
-| guard_vinculo_colaborador | BEFORE UPDATE OF COLABORADOR_ORIGEM_ID | `user_profiles` | `guard_vinculo_colaborador` |  |
+| ligacao_nao_apaga | BEFORE DELETE | `call_sessions` | `gravacao_recusa_apagar` |  |
+| ligacao_nao_trunca | BEFORE TRUNCATE | `call_sessions` | `gravacao_recusa_apagar` |  |
+| guard_vinculo_colaborador | BEFORE INSERT OR UPDATE OF COLABORADOR_ORIGEM_ID | `agents` | `guard_vinculo_colaborador` |  |
+| guard_vinculo_colaborador | BEFORE INSERT OR UPDATE OF COLABORADOR_ORIGEM_ID | `user_profiles` | `guard_vinculo_colaborador` |  |
+| guard_ramal_com_gravacao | BEFORE DELETE OR UPDATE OF ID | `agents` | `guard_ramal_com_gravacao` |  |
 | transcricao_nao_apaga | BEFORE DELETE | `call_transcriptions` | `gravacao_recusa_apagar` |  |
+| transcricao_de_gravacao_fixa | BEFORE UPDATE | `call_transcriptions` | `gravacao_nao_muda` | `old.gravacao_id is not null` |
 | transcricao_nao_trunca | BEFORE TRUNCATE | `call_transcriptions` | `gravacao_recusa_apagar` |  |
 | escuta_nao_muda | BEFORE UPDATE OR DELETE | `gravacao_escutas` | `gravacao_recusa_apagar` |  |
 | escuta_nao_trunca | BEFORE TRUNCATE | `gravacao_escutas` | `gravacao_recusa_apagar` |  |
-| z_ligacao_registrada_publica | AFTER INSERT OR UPDATE OF STATUS | `call_sessions` | `publica_ligacao_registrada` | `new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'` |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -766,6 +769,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tarefas_robo_guardar_versao | AFTER INSERT OR UPDATE | `tarefa_robos` | `tarefas_robo_guardar_versao` |  |
 | tarefas_robos_disparar | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_robos_disparar` |  |
 | tarefas_robos_disparar_comentario | AFTER INSERT | `tarefa_comentarios` | `tarefas_robos_disparar_comentario` |  |
+| z_ligacao_registrada_publica | AFTER INSERT OR UPDATE OF STATUS | `call_sessions` | `publica_ligacao_registrada` | `new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'` |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -779,8 +783,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_database_health_snapshot` | admin_only | `supabase/migrations/20260712110926_e4196a49-0eea-4932-a184-5aa2a5ac53e4.sql` |
 | `get_top_slow_queries` | admin_only | `supabase/migrations/20260712110926_e4196a49-0eea-4932-a184-5aa2a5ac53e4.sql` |
 | `log_index_drop_copy` | admin_only | `supabase/migrations/20260712115343_8332dd3d-29a2-4017-954c-edc625f7029b.sql` |
-| `get_agent_financial_leaderboard` | authentication_required | `supabase/migrations/20260713123720_67f0e2ad-4146-47ff-8972-4597117ba0b5.sql` |
-| `get_agent_financial_leaderboard` | admin_or_supervisor_only | `supabase/migrations/20260713123720_67f0e2ad-4146-47ff-8972-4597117ba0b5.sql` |
 | `validate_call_queue` | overflow_queue_id é obrigatório quando overflow_action = transfer_queue | `supabase/migrations/20260726195450_0ffeebc4-7139-4dfa-8465-d41d8193ea38.sql` |
 | `validate_call_queue` | A fila de transbordo não pode ser a própria fila | `supabase/migrations/20260726195450_0ffeebc4-7139-4dfa-8465-d41d8193ea38.sql` |
 | `validate_ring_group` | forward_target_required | `supabase/migrations/20260726200037_ddb39a7d-1e45-4c97-be01-1923e0caea6d.sql` |
@@ -838,9 +840,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `hold_events_marcar_orfaos` | hold_events_marcar_orfaos: exige admin ou supervisor | `supabase/migrations/20261208130000_resgatar_funcoes_hold_events_e_exec_sql.sql` |
 | `user_roles_guard_ultimo_admin` | Nao e possivel remover o ultimo administrador ativo | `supabase/migrations/20261212120000_guard_ultimo_admin.sql` |
 | `dp_ler_colaboradores` | dp_ler_colaboradores: DSN do DP ausente ou nao configurado (vault.dp_hellov3_dsn) | `supabase/migrations/20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql` |
-| `gravacao_recusa_apagar` | %.%: % recusado, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026) | `supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql` |
-| `guard_vinculo_colaborador` | Somente administrador vincula colaborador | `supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql` |
-| `gravacao_registrar_escuta` | sessao ausente | `supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql` |
+| `gravacao_define_atendente` | Arquivo da gravacao nao encontrado | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `gravacao_recusa_apagar` | %.%: % recusado, ligacao, gravacao, transcricao e registro de escuta nao se apagam (regra do dono, 26/12/2026) | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `gravacao_nao_muda` | %.%: % nao muda depois de gravado | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `guard_vinculo_colaborador` | Somente administrador vincula colaborador | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `guard_ramal_com_gravacao` | Ramal com gravacao nao se apaga nem troca de id; deixe-o offline | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `ligacao_mudar_arquivo` | Seu acesso nao permite arquivar esta ligacao | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `ligacao_mudar_arquivo` | Escreva o motivo (de 5 a 500 letras) | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `ligacao_mudar_arquivo` | Ligacao nao encontrada | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `ligacao_mudar_arquivo` | A ligacao ja esta % | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `ligacao_mudar_arquivo` | Ligacao em andamento nao se arquiva | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `transcricao_concluir` | transcricao sem texto | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `gravacao_registrar_escuta` | sessao ausente | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -902,6 +913,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_regras_semear` | sistema_sem_regra_na_semente: % | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `tarefas_regras_ligar` | chaves_obrigatorias | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/gravacoes_acesso_por_papel_rls_test.sql` |
+| `get_agent_financial_leaderboard` | authentication_required | `supabase/voltas/20261227_gravacoes.sql` |
+| `get_agent_financial_leaderboard` | admin_or_supervisor_only | `supabase/voltas/20261227_gravacoes.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -960,6 +973,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh_colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
 | `agent_status_history` | `status` | `available`, `away`, `busy`, `offline` |  |
 | `outbox_entregas` | `status` | `entregue`, `enviando`, `erro`, `morto`, `pendente` | `pendente` |
+| `gravacao_transcricoes` | `situacao` | `enviando`, `falhou`, `pronta` |  |
 | `acesso_usuario` | `situacao` | **livre (sem enum/CHECK)** |  |
 | `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
 | `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
@@ -1188,6 +1202,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `situacao` | `em_preparo` | compara | `src/hooks/useRecordings.ts`<br>`src/pages/Recordings.tsx` |
 | `situacao` | `erro` | compara | `src/pages/Recordings.tsx` |
 | `situacao` | `ok` | compara | `src/pages/Recordings.tsx` |
+| `situacao` | `pronta` | compara | `supabase/functions/transcribe-recording/index.ts` |
+| `situacao` | `reservada` | compara | `supabase/functions/transcribe-recording/index.ts` |
 | `stage` | `proposal` | escreve | `supabase/functions/global-load-test/index.ts` |
 | `stage` | `prospecting` | escreve | `src/pages/Deals.tsx` |
 | `tipo` | `abort` | compara | `supabase/functions/_shared/testing/backend-falso.ts` |
@@ -1757,7 +1773,7 @@ _nenhum item encontrado_
 | `unused_indexes` | `SELECT schemaname, relname AS tablename, indexrelname AS indexname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid)) AS index_size FROM pg_stat_user_indexes WHERE idx_scan = 0 AND indexrelname NOT LIKE 'pk_%' AND indexrelname NOT LIKE '%_pkey' ORDER BY pg_relation_size(indexrelid) DESC` |
 | `voip_trunk_senha_pendente` | `select t.id, t.name, t.vault_secret_name, t.sip_password_encrypted is not null as tem_formato_antigo from public.voip_trunks t where t.sip_password_encrypted is not null and (t.vault_secret_name is null or not exists (select 1 from vault.secrets s where s.name = t.vault_secret_name))` |
 | `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
-| `gravacoes_lista` | `select coalesce(r.id, s.id) as id, s.id as ligacao_id, r.id as gravacao_id, r.id is not null as tem_audio, s.caller_phone as telefone, s.caller_name as cliente_nome, s.agent_name as atendente_nome, s.started_at as iniciada_em, coalesce(s.duration_seconds, r.duration_seconds) as duracao_segundos, s.d …` |
+| `gravacoes_lista` | `select * from public.gravacoes_lista_linhas()` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 | `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
 | `evento_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id …` |
@@ -1978,6 +1994,10 @@ _nenhum item encontrado_
 - **computeShiftAdherence(shift: AdherenceShift, history: AdherenceStatusPoint[], now: Date,)** — `supabase/functions/_shared/adherence.ts`
   ```
   const { from, to, inProgress } = shiftWindow(shift, now); const totalShiftMinutes = minutesBetween(new Date(shift.start_time).getTime(), new Date(shift.end_time).getTime()); const windowMinutes = minutesBetween(from, to); const breakMinutes = Math.max(0, shift.break_minutes ?? 0); const breakShare = totalShiftMinutes > 0 ? breakMinutes * (windowMinutes / totalShiftMinutes) : 0; const scheduledMinutes = Math.max(0, Math.round(windowMinutes - breakShare)); const points = [...history] .filter((p) = …
+  ```
+- **caminhoValido(caminho: unknown)** — `supabase/functions/_shared/gravacao.ts`
+  ```
+  
   ```
 - **computeBackoff(attempt: number, baseDelayMs: number, maxDelayMs: number, jitter: boolean, rng: ()** — `supabase/functions/_shared/resilience.ts`
   ```
@@ -2289,6 +2309,7 @@ _nenhum item encontrado_
 | `HORAS_SEMANAL` | `168` | `supabase/functions/_shared/digest.ts` |
 | `GENERIC_INTERNAL_MESSAGE` | `"Erro interno"` | `supabase/functions/_shared/errors.ts` |
 | `FUSO_PADRAO` | `'America/Sao_Paulo'` | `supabase/functions/_shared/fuso-operacao.ts` |
+| `BUCKET_GRAVACOES` | `"call-recordings"` | `supabase/functions/_shared/gravacao.ts` |
 | `IPV4_BYTES` | `4` | `supabase/functions/_shared/ip-range.ts` |
 | `IPV6_BYTES` | `16` | `supabase/functions/_shared/ip-range.ts` |
 | `DEFAULT_OPERATION_CAP` | `3` | `supabase/functions/_shared/operation-capacity.ts` |
@@ -2325,7 +2346,6 @@ _nenhum item encontrado_
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-new-device/index.ts` |
 | `MAX_FAX_BYTES` | `20` | `supabase/functions/ocr-virtual-fax/index.ts` |
 | `VALIDADE_SEGUNDOS` | `60` | `supabase/functions/ouvir-gravacao/index.ts` |
-| `BUCKET` | `"call-recordings"` | `supabase/functions/ouvir-gravacao/index.ts` |
 | `TAMANHO_MAXIMO_EMAIL` | `255` | `supabase/functions/request-password-reset/email.ts` |
 | `PER_PAGE` | `1000` | `supabase/functions/request-password-reset/index.ts` |
 | `SEGREDO_CRON` | `"colaboradores_dp_cron_token"` | `supabase/functions/sync-colaboradores-dp/index.ts` |
@@ -2518,6 +2538,7 @@ _nenhum item encontrado_
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261219234500_barramento_kit_01922_eventos.sql` |
 | `OR (e.status = 'enviando' AND e.reservado_em < now() - interval '5 minutes'));` | `supabase/migrations/20261220121500_barramento_cron_url_helper.sql` |
+| `or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')` | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -3017,7 +3038,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (4463 testes em 534 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (4485 testes em 539 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3099,6 +3120,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
 | `src/lib/__tests__/executive-dashboard-utils.test.ts` | 13 | getPeriodLabel · returns correct label for today · returns correct label for week · returns correct label for month … |
 | `supabase/functions/_shared/promo-tarefas/versionamento.test.ts` | 13 | lerData: só AAAA-MM-DD de calendário vira data; o resto some (env mal escrita não vira cabeçalho) · lerModoEnvelope: v1 (padrão), v2 e transicao; qualquer outra coisa é v1 · cabeçalhos: Deprecation @epoch (RFC 9745), Sunset em data HTTP (RFC 8594), datas mais cedo vencem · registro: a marca vale só para a versão marcada; a v2 e os outros tipos seguem em dia … |
+| `supabase/functions/transcribe-recording/__tests__/transcricao.test.ts` | 13 | com permissao: registra o pedido, usa o arquivo do banco e guarda o texto · gravacao sem ligacao tambem fica guardada · sem permissao: 403, e o audio nao e baixado nem enviado · publicada antes da migration: 500, sem ler, enviar nem guardar nada … |
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
@@ -3204,7 +3226,6 @@ _nenhum item encontrado_
 | `src/components/knowledge/__tests__/ArticleHistoryCard.test.tsx` | 8 | ArticleHistoryCard · mostra carregamento enquanto a leitura nao termina · explica o vazio em vez de deixar a area muda · mostra erro e permite tentar de novo … |
 | `src/hooks/__tests__/pageVisibility.gating.test.tsx` | 8 | etapa 253: poll de painel respeita a visibilidade da aba · ${file} usa usePageVisibility · ${file} nao tem refetchInterval sempre ligado · useQualityMetrics entrega refetchInterval falso com a aba oculta … |
 | `src/hooks/__tests__/slaBreach.test.ts` | 8 | describeSlaBreach · sem primeira resposta e prazo vencido: culpa a primeira resposta · primeira resposta dentro do prazo mas resolucao atrasada · resolucao ainda em aberto conta o atraso contra agora … |
-| `src/hooks/__tests__/useCallHistory.coverage.test.tsx` | 8 | useCallHistory · fetches sessions on mount and maps summary · handles fetch error branch · exercises filters, setters, presets and clearFilters … |
 | `src/hooks/__tests__/useCallQueuesOverview.test.tsx` | 8 | parseCallQueuesOverview · deriva os membros desativados a partir de total menos ativos · nunca devolve desativados negativo quando o total vem menor que os ativos · devolve lista vazia para payload que nao e array … |
 | `src/hooks/__tests__/useCallRecording.coverage.test.tsx` | 8 | useCallRecording · starts recording successfully · handles start recording failure · stopAndSaveRecording returns null when no recorder … |
 | `src/hooks/__tests__/useCoachingTrack.test.tsx` | 8 | useCoachingTrack · sucesso sem trilhas explica que nada foi analisado no periodo · sucesso com trilhas informa a quantidade criada · sucesso sem trilhas mas com agentes pulados mostra os motivos … |
@@ -3231,6 +3252,7 @@ _nenhum item encontrado_
 | `supabase/functions/approve-password-reset/__tests__/index.test.ts` | 8 | approve-password-reset: pedido inexistente · approve-password-reset: pedido pendente dentro do prazo e aprovavel · approve-password-reset: pedido ja aprovado nao e reaprovado · approve-password-reset: pedido vencido e recusado e marcado como expirado … |
 | `supabase/functions/check-hold-alerts/__tests__/index.test.ts` | 8 | check-hold-alerts: abaixo do limiar de aviso nao gera alerta · check-hold-alerts: limiar de aviso gera warning · check-hold-alerts: limiar critico gera critical · check-hold-alerts: warning existente e promovido a critical … |
 | `supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts` | 8 | cron: aceita o bearer exato do Vault · cron: rejeita quando o secret nao esta configurado · cron: rejeita token errado de mesmo tamanho · cron: rejeita token com tamanho diferente … |
+| `supabase/functions/ouvir-gravacao/__tests__/index.test.ts` | 8 | permitido: registra a escuta e so entao entrega o link de 60 s · sem permissao: 403 e nenhum link no corpo · falha ao registrar: 500 e nenhum link · resposta inesperada do banco nao vira permissao … |
 | `supabase/functions/voip-recommendations/__tests__/index.test.ts` | 8 | buildRecommendations - sistema saudável retorna lista vazia · buildRecommendations - capacidade saturada gera crítico de prioridade máxima · buildRecommendations - múltiplos sinais ordenados por prioridade descendente · buildRecommendations - jitter alto gera ação de função (testar conexão) … |
 | `src/components/accounts/__tests__/AccountJourneyControl.test.tsx` | 7 | AccountJourneyControl · mostra o nome da etapa, nao a chave crua · mantem a chave visivel quando a etapa nao esta cadastrada · confirma a troca com motivo e recarrega a lista … |
 | `src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx` | 7 | HealthScoreBadge — 100+ cenários · exibe ícone good (ShieldCheck) quando score >= 80 · exibe ícone warn (AlertTriangle) quando 50-79 · exibe ícone bad (Heart) quando < 50 … |
@@ -3245,6 +3267,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAlertHistory.coverage.test.tsx` | 7 | useAlertHistory · loads with empty stats when there are no alerts · computes severity counts, read rate, types and daily stats · applies search, severity and type filters … |
 | `src/hooks/__tests__/useAuditLog.coverage.test.tsx` | 7 | useAuditLog · logEvent chama rpc com os parâmetros corretos · logEvent registra erro quando rpc retorna error · logEvent captura exceção lançada … |
 | `src/hooks/__tests__/useBestTimeToContact.coverage.test.tsx` | 7 | useBestTimeToContact (coverage) · loads pattern and top patterns when contactId provided · does not query single pattern when no contactId (disabled) · recompute success path … |
+| `src/hooks/__tests__/useCallHistory.coverage.test.tsx` | 7 | useCallHistory · fetches sessions on mount and maps summary · handles fetch error branch · exercises filters, setters, presets and clearFilters … |
 | `src/hooks/__tests__/useCallMediaInfo.test.tsx` | 7 | rotuloCodec · normaliza mimeType para o rotulo curto · useCallMediaInfo · le codec e RTT reais do getStats … |
 | `src/hooks/__tests__/useCallMediaInjection.test.ts` | 7 | useCallMediaInjection · marca o audio como tocando quando a injecao funciona · tocar o mesmo audio de novo para a reproducao · troca de audio encerrando o anterior … |
 | `src/hooks/__tests__/useContactInteractionMetrics.test.tsx` | 7 | parseContactInteractionMetrics · converte o jsonb da RPC e ordena os mapas por quantidade · nao quebra com payload vazio, nulo ou com formato errado · useContactInteractionMetrics … |
@@ -3274,7 +3297,6 @@ _nenhum item encontrado_
 | `src/lib/mfa/__tests__/index.coverage.test.ts` | 7 | mfa (coverage) · returns disabled default when no settings row · maps existing settings row including backup codes · handles settings row with falsy/missing fields … |
 | `src/lib/session/__tests__/index.coverage.test.ts` | 7 | session/index · getActiveSessions maps rows · getActiveSessions handles null data and is_active falsy · terminateSession returns true when no error … |
 | `supabase/functions/score-call-attempt/__tests__/index.test.ts` | 7 | score-call-attempt: 401 sem Authorization · score-call-attempt: validação rejeita phone curto demais · score-call-attempt: DNC força score=0 e recommendation=block · score-call-attempt: fora de horário multiplica score por 0.1 … |
-| `supabase/functions/transcribe-recording/__tests__/transcricao.test.ts` | 7 | com permissao: registra o pedido, usa o arquivo do banco e guarda o texto · gravacao sem ligacao tambem fica guardada · sem permissao: 403, e o audio nao e baixado nem enviado · gravacao inexistente: 404 … |
 | `supabase/functions/translate-utterance/__tests__/index.test.ts` | 7 | translate-utterance: 401 sem Authorization · translate-utterance: 400 com body inválido (sem callSessionId) · translate-utterance: rejeita idioma não suportado · translate-utterance: trata 429 (rate limit) sem expor stack … |
 | `tests/e2e/legado/dashboard.spec.ts` | 7 | Dashboard · sem sessao redireciona para /login · com sessao · carrega a home com o titulo do app … |
 | `scripts/ci/__tests__/vigia-schema-producao.test.mjs` | 6 | objeto citado no texto nao e orfao · objeto que nenhuma migration cria e orfao, com motivo · CHECK inline so e orfao quando a tabela nao declara CHECK nenhum · CHECK de tabela com CHECK inline nunca vira orfao, mesmo com nome gerado … |
@@ -3320,8 +3342,7 @@ _nenhum item encontrado_
 | `src/pages/__tests__/SuccessPlans.test.tsx` | 6 | SuccessPlans · shows the read error instead of  · shows the genuine empty state when the read succeeded · admin ganha o caminho para criar plano: o estado vazio nao era beco sem saida … |
 | `src/pages/__tests__/VideoConference.duploClique.test.tsx` | 6 | VideoConference - duplo clique (etapa 218) · cria uma unica reuniao quando o botao e clicado duas vezes rapido · inicia uma unica vez quando o botao de iniciar e tocado duas vezes rapido · VideoConference - encerrar reuniao (fluxo completo) … |
 | `src/pages/admin/__tests__/ClientErrors.test.tsx` | 6 | pagina Erros do Cliente · mostra os KPIs e a tabela com rota, mensagem e trace · resolve o erro escolhido · estado vazio explica o filtro de nao resolvidos … |
-| `src/pages/roles/__tests__/RolesViewerLegado.test.tsx` | 6 | etapa 091 — papel viewer · nao esta na lista de papeis atribuiveis · todo papel atribuivel tem rotulo · o rotulo do viewer se declara legado … |
-| … +234 linhas — lista completa em `context.json` | | |
+| … +239 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

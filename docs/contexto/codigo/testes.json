@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 631,
+ "total": 637,
  "por_tipo": {
   "contrato": 1,
   "e2e": 18,
   "pytest": 2,
-  "unit": 522
+  "unit": 528
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 503
+   "arquivos": 509
   },
   {
    "padrao": "tests/",
@@ -193,11 +193,11 @@
   {
    "arquivo": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
    "tipo": "unit",
-   "linhas": 71,
+   "linhas": 77,
    "testa": [
     "src/components/call-history/CallDetailDialog.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/call-history/__tests__/CallSessionsList.test.tsx",
@@ -672,12 +672,12 @@
   {
    "arquivo": "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
    "tipo": "unit",
-   "linhas": 44,
+   "linhas": 51,
    "testa": [
     "src/components/recordings/TranscriptionDialog.tsx",
     "src/hooks/useRecordings.ts"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/components/renewals/__tests__/RenewalDialog.test.tsx",
@@ -1063,12 +1063,12 @@
   {
    "arquivo": "src/hooks/__tests__/useCallHistory.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 226,
+   "linhas": 201,
    "testa": [
     "src/hooks/useCallHistory.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 7
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useCallMediaInfo.test.tsx",
@@ -3653,7 +3653,7 @@
   {
    "arquivo": "src/pages/__tests__/CallHistory.deeplink.test.tsx",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 86,
    "testa": [
     "src/pages/CallHistory.tsx"
    ],
@@ -4079,6 +4079,13 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [],
+   "casos": 0
+  },
+  {
    "arquivo": "supabase/functions/_shared/__tests__/capture-handler.ts",
    "tipo": "unit",
    "linhas": 43,
@@ -4111,6 +4118,15 @@
     "supabase/functions/_shared/cron-db-token.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/__tests__/gravacao.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "supabase/functions/_shared/gravacao.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/local-supabase.ts",
@@ -4499,6 +4515,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/generate-meeting-summary/__tests__/acesso.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "supabase/functions/generate-meeting-summary/index.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/health-check/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 30,
@@ -4594,13 +4619,22 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/ocr-virtual-fax/__tests__/acesso.test.ts",
+   "tipo": "unit",
+   "linhas": 22,
+   "testa": [
+    "supabase/functions/ocr-virtual-fax/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 119,
    "testa": [
     "supabase/functions/ouvir-gravacao/index.ts"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/record-consent/__tests__/index.test.ts",
@@ -4610,6 +4644,15 @@
     "supabase/functions/record-consent/index.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/redact-sensitive-audio/__tests__/acesso.test.ts",
+   "tipo": "unit",
+   "linhas": 20,
+   "testa": [
+    "supabase/functions/redact-sensitive-audio/index.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/request-password-reset/__tests__/index.test.ts",
@@ -4635,6 +4678,15 @@
    "linhas": 60,
    "testa": [],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/score-call/__tests__/acesso.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "supabase/functions/score-call/index.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/score-call/index.test.ts",
@@ -4666,12 +4718,12 @@
   {
    "arquivo": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
    "tipo": "unit",
-   "linhas": 135,
+   "linhas": 189,
    "testa": [
     "supabase/functions/transcribe-recording/index.ts",
     "supabase/functions/transcribe-recording/trechos.ts"
    ],
-   "casos": 7
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/translate-utterance/__tests__/index.test.ts",
@@ -5498,6 +5550,7 @@
   "supabase/functions/_shared/constant-time.ts": 2,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
+  "supabase/functions/_shared/gravacao.ts": 1,
   "supabase/functions/_shared/promo-tarefas/api.ts": 2,
   "supabase/functions/_shared/promo-tarefas/assinatura.ts": 7,
   "supabase/functions/_shared/promo-tarefas/banco.ts": 3,
@@ -5527,17 +5580,20 @@
   "supabase/functions/embed-kb-article/index.ts": 1,
   "supabase/functions/enforce-sla/index.ts": 1,
   "supabase/functions/export-data-lake/csv.ts": 1,
+  "supabase/functions/generate-meeting-summary/index.ts": 1,
   "supabase/functions/health-check/index.ts": 2,
   "supabase/functions/health-check/slo-alerta-entrega.ts": 1,
   "supabase/functions/health-check/slo-alerta.ts": 2,
   "supabase/functions/health-check/slo-budget.ts": 1,
   "supabase/functions/notify-blocked-ip/index.ts": 2,
   "supabase/functions/notify-new-device/index.ts": 3,
+  "supabase/functions/ocr-virtual-fax/index.ts": 1,
   "supabase/functions/ouvir-gravacao/index.ts": 1,
   "supabase/functions/record-consent/index.ts": 1,
+  "supabase/functions/redact-sensitive-audio/index.ts": 1,
   "supabase/functions/request-password-reset/email.ts": 1,
   "supabase/functions/rls-audit/tabelas-criticas.ts": 1,
-  "supabase/functions/score-call/index.ts": 1,
+  "supabase/functions/score-call/index.ts": 2,
   "supabase/functions/search-calls/index.ts": 1,
   "supabase/functions/send-notification/index.ts": 1,
   "supabase/functions/transcribe-recording/index.ts": 1,
@@ -5683,15 +5739,12 @@
    "generate-coaching",
    "generate-coaching-plan",
    "generate-coaching-track",
-   "generate-meeting-summary",
    "generate-summary",
    "global-load-test",
    "ldap-sync",
    "login-attempt",
-   "ocr-virtual-fax",
    "process-digest",
    "realtime-analysis",
-   "redact-sensitive-audio",
    "send-survey",
    "sip-config",
    "suggest-shift-swaps",

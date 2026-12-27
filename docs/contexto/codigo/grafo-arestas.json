@@ -357,7 +357,6 @@
    "src/components/conversation-intelligence/LiveSentimentGraph.tsx",
    "src/components/conversation-intelligence/TalkRatioChart.tsx",
    "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -5547,6 +5546,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/gravacao.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/process-digest/index.ts": [
@@ -5645,6 +5645,7 @@
   "supabase/functions/transcribe-recording/index.ts": [
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/gravacao.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/tracker-detection.ts",
    "supabase/functions/_shared/validator.ts",

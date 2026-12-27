@@ -785,7 +785,7 @@
     "CallDetailDialog"
    ],
    "export_default": null,
-   "linhas": 296,
+   "linhas": 291,
    "dominio": "components/call-history",
    "hooks_locais": [
     "useKeyMoments",
@@ -3706,7 +3706,7 @@
     "TranscriptionDialog"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 222,
    "dominio": "components/recordings",
    "hooks_locais": [],
    "tabelas": [],
@@ -4353,7 +4353,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 257,
    "orfao": false
   },
   {

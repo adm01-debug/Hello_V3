@@ -133,11 +133,18 @@
   "get_user_role",
   "get_user_roles",
   "get_webhook_flush_daily",
+  "gravacao_arquivo",
   "gravacao_atendentes_visiveis",
+  "gravacao_caminho_valido",
   "gravacao_colaboradores_visiveis",
   "gravacao_define_atendente",
+  "gravacao_nao_muda",
+  "gravacao_papel",
   "gravacao_recusa_apagar",
   "gravacao_registrar_escuta",
+  "gravacao_ve_todas",
+  "gravacoes_lista_linhas",
+  "guard_ramal_com_gravacao",
   "guard_vinculo_colaborador",
   "handle_kb_article_change",
   "handle_kb_article_history",
@@ -156,7 +163,13 @@
   "is_supervisor",
   "ldap_bind_password_read",
   "ldap_bind_password_upsert",
+  "ligacao_arquivar",
+  "ligacao_arquivo_fixo",
   "ligacao_define_atendente",
+  "ligacao_mudar_arquivo",
+  "ligacao_ouvivel",
+  "ligacao_reabrir",
+  "ligacoes_arquivadas",
   "log_audit_event",
   "log_critical_rls_event",
   "log_index_drop_copy",
@@ -199,6 +212,9 @@
   "status_webhook_daily",
   "sync_profile_role_from_user_roles",
   "token_cron_valido",
+  "transcricao_concluir",
+  "transcricao_falhar",
+  "transcricao_reservar",
   "trg_recalc_deals_on_interaction",
   "trigger_auto_scorecard",
   "update_kb_article_search_vector",
@@ -295,9 +311,16 @@
    "funcao": "process_audit_log"
   },
   {
+   "nome": "guard_ramal_com_gravacao",
+   "quando": "before",
+   "evento": "delete or update of id",
+   "tabela": "agents",
+   "funcao": "guard_ramal_com_gravacao"
+  },
+  {
    "nome": "guard_vinculo_colaborador",
    "quando": "before",
-   "evento": "update of colaborador_origem_id",
+   "evento": "insert or update of colaborador_origem_id",
    "tabela": "agents",
    "funcao": "guard_vinculo_colaborador"
   },
@@ -414,6 +437,13 @@
    "funcao": "gravacao_define_atendente"
   },
   {
+   "nome": "gravacao_fixa",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "call_recordings",
+   "funcao": "gravacao_nao_muda"
+  },
+  {
    "nome": "gravacao_nao_apaga",
    "quando": "before",
    "evento": "delete",
@@ -442,13 +472,6 @@
    "funcao": "update_updated_at_column"
   },
   {
-   "nome": "ligacao_antiga_nao_apaga",
-   "quando": "before",
-   "evento": "delete",
-   "tabela": "call_sessions",
-   "funcao": "gravacao_recusa_apagar"
-  },
-  {
    "nome": "ligacao_atendente_entrada",
    "quando": "before",
    "evento": "insert",
@@ -463,6 +486,20 @@
    "funcao": "ligacao_define_atendente"
   },
   {
+   "nome": "ligacao_nao_apaga",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "call_sessions",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "ligacao_nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "call_sessions",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
    "nome": "z_ligacao_registrada_publica",
    "quando": "after",
    "evento": "insert or update of status",
@@ -475,6 +512,13 @@
    "evento": "insert",
    "tabela": "call_summaries",
    "funcao": "trigger_auto_scorecard"
+  },
+  {
+   "nome": "transcricao_de_gravacao_fixa",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "call_transcriptions",
+   "funcao": "gravacao_nao_muda"
   },
   {
    "nome": "transcricao_nao_apaga",
@@ -976,7 +1020,7 @@
   {
    "nome": "guard_vinculo_colaborador",
    "quando": "before",
-   "evento": "update of colaborador_origem_id",
+   "evento": "insert or update of colaborador_origem_id",
    "tabela": "user_profiles",
    "funcao": "guard_vinculo_colaborador"
   },
@@ -2866,6 +2910,7 @@
    "triggers": [
     "agents_optimistic_lock",
     "audit_agents_trigger",
+    "guard_ramal_com_gravacao",
     "guard_vinculo_colaborador",
     "trg_agents_status_history",
     "update_agents_updated_at"
@@ -3658,7 +3703,7 @@
     {
      "nome": "Admins can manage bitrix users",
      "comando": "all",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     }
    ],
@@ -5870,13 +5915,11 @@
    ],
    "criada_em": "20251223203951_8b86adf3-98b4-4cf4-8154-b1efb3cde4bd.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [
-    "ouvir-gravacao",
-    "transcribe-recording"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "audit_call_recordings_delete",
     "gravacao_atendente_entrada",
+    "gravacao_fixa",
     "gravacao_nao_apaga",
     "gravacao_nao_trunca"
    ],
@@ -6179,6 +6222,27 @@
      "default": null,
      "ref": null
     },
+    "arquivada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivo_motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "atendente_ref": {
      "tipo": "text",
      "nn": false,
@@ -6351,12 +6415,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Admins can delete call_sessions",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
      "nome": "Admins have full access to call_sessions",
      "comando": "all",
      "para": "authenticated",
@@ -6367,18 +6425,6 @@
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
-    },
-    {
-     "nome": "ligacoes_antigas_leitura",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "ligacoes_antigas_sem_delete",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "restrictive"
     },
     {
      "nome": "ligacoes_antigas_sem_insert",
@@ -6393,7 +6439,13 @@
      "tipo": "restrictive"
     },
     {
-     "nome": "ligacoes_antigas_so_do_papel",
+     "nome": "ligacoes_antigas_so_na_lista",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "ligacoes_arquivadas_fora_das_telas",
      "comando": "select",
      "para": "authenticated",
      "tipo": "restrictive"
@@ -6505,9 +6557,10 @@
     "voip-recommendations"
    ],
    "triggers": [
-    "ligacao_antiga_nao_apaga",
     "ligacao_atendente_entrada",
     "ligacao_atendente_fixo",
+    "ligacao_nao_apaga",
+    "ligacao_nao_trunca",
     "z_ligacao_registrada_publica"
    ],
    "sem_rls": false,
@@ -6708,12 +6761,6 @@
      "tipo": "permissive"
     },
     {
-     "nome": "transcricao_de_gravacao_nao_muda",
-     "comando": "update",
-     "para": "authenticated",
-     "tipo": "restrictive"
-    },
-    {
      "nome": "transcricao_de_gravacao_so_pela_edge",
      "comando": "insert",
      "para": "authenticated",
@@ -6728,6 +6775,12 @@
     {
      "nome": "transcricao_segue_a_ligacao",
      "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
+     "nome": "transcricao_so_a_propria",
+     "comando": "update",
      "para": "authenticated",
      "tipo": "restrictive"
     },
@@ -6768,6 +6821,7 @@
     "transcribe-recording"
    ],
    "triggers": [
+    "transcricao_de_gravacao_fixa",
     "transcricao_nao_apaga",
     "transcricao_nao_trunca"
    ],
@@ -12568,13 +12622,71 @@
    "fks": [
     "gravacao_id->call_recordings"
    ],
-   "criada_em": "20261226173000_gravacoes_acesso_por_papel.sql",
+   "criada_em": "20261227010000_gravacoes_acesso_por_papel.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
     "escuta_nao_muda",
     "escuta_nao_trunca"
    ],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "gravacao_transcricoes": {
+   "colunas": {
+    "concluida_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravacao_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "call_recordings"
+    },
+    "pedida_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "pedida_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reserva": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "situacao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [
+    "gravacao_id->call_recordings"
+   ],
+   "criada_em": "20261227010000_gravacoes_acesso_por_papel.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": true
   },
@@ -14519,6 +14631,18 @@
    },
    "rls": true,
    "policies": [
+    {
+     "nome": "resumo_de_quem_ouve",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "resumo_segue_o_audio",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
     {
      "nome": "summaries_delete_admin",
      "comando": "delete",
@@ -20340,6 +20464,18 @@
      "tipo": "permissive"
     },
     {
+     "nome": "alerta_de_quem_ouve",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "alerta_segue_o_audio",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Supervisors insert matches",
      "comando": "insert",
      "para": "public",
@@ -23478,6 +23614,11 @@
    "usada_em": 1
   },
   {
+   "nome": "gravacao_arquivo",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "gravacao_registrar_escuta",
    "definida": true,
    "usada_em": 2
@@ -23504,6 +23645,11 @@
   },
   {
    "nome": "ldap_bind_password_upsert",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "ligacao_ouvivel",
    "definida": true,
    "usada_em": 1
   },
@@ -23569,6 +23715,21 @@
   },
   {
    "nome": "token_cron_valido",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "transcricao_concluir",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "transcricao_falhar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "transcricao_reservar",
    "definida": true,
    "usada_em": 1
   },

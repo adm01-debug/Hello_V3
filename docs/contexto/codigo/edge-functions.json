@@ -29,10 +29,12 @@
  "shared": [
   "supabase/functions/_shared/__tests__/allowed-hosts.test.ts",
   "supabase/functions/_shared/__tests__/auth_test.ts",
+  "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
   "supabase/functions/_shared/__tests__/capture-handler.ts",
   "supabase/functions/_shared/__tests__/client-ip.test.ts",
   "supabase/functions/_shared/__tests__/cors.test.ts",
   "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
+  "supabase/functions/_shared/__tests__/gravacao.test.ts",
   "supabase/functions/_shared/__tests__/local-supabase.ts",
   "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
   "supabase/functions/_shared/__tests__/rate-limit.test.ts",
@@ -67,6 +69,7 @@
   "supabase/functions/_shared/external-payload-schemas_test.ts",
   "supabase/functions/_shared/fuso-operacao.ts",
   "supabase/functions/_shared/fuso-operacao_test.ts",
+  "supabase/functions/_shared/gravacao.ts",
   "supabase/functions/_shared/hmac.ts",
   "supabase/functions/_shared/html.ts",
   "supabase/functions/_shared/ip-range.ts",
@@ -1630,7 +1633,7 @@
    "nome": "generate-meeting-summary",
    "entrada": "supabase/functions/generate-meeting-summary/index.ts",
    "arquivos": 1,
-   "linhas": 306,
+   "linhas": 308,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1640,7 +1643,9 @@
     "call_transcriptions",
     "meeting_summaries"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "ligacao_ouvivel"
+   ],
    "env": [
     "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
@@ -1666,7 +1671,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "generate-summary",
@@ -1965,21 +1970,19 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "ouvir-gravacao",
    "entrada": "supabase/functions/ouvir-gravacao/index.ts",
    "arquivos": 1,
-   "linhas": 103,
+   "linhas": 98,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
-   "tabelas": [
-    "call_recordings"
-   ],
+   "tabelas": [],
    "rpcs": [
     "gravacao_registrar_escuta"
    ],
@@ -1994,6 +1997,7 @@
     "auth.ts",
     "cors.ts",
     "errors.ts",
+    "gravacao.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2145,7 +2149,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "request-password-reset",
@@ -2223,7 +2227,7 @@
    "nome": "score-call",
    "entrada": "supabase/functions/score-call/index.ts",
    "arquivos": 1,
-   "linhas": 146,
+   "linhas": 151,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2239,6 +2243,7 @@
    "rpcs": [],
    "env": [
     "DEEPSEEK_API_KEY",
+    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2259,7 +2264,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "score-call-attempt",
@@ -2588,19 +2593,21 @@
    "nome": "transcribe-recording",
    "entrada": "supabase/functions/transcribe-recording/index.ts",
    "arquivos": 2,
-   "linhas": 283,
+   "linhas": 294,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "call_recordings",
     "call_transcriptions",
     "tracker_matches",
     "trackers"
    ],
    "rpcs": [
-    "gravacao_registrar_escuta"
+    "gravacao_registrar_escuta",
+    "transcricao_concluir",
+    "transcricao_falhar",
+    "transcricao_reservar"
    ],
    "env": [
     "ELEVENLABS_API_KEY",
@@ -2616,6 +2623,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "cors.ts",
+    "gravacao.ts",
     "resilience.ts",
     "tracker-detection.ts",
     "validator.ts"

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4364dc2581` · branch `main` · 2026-12-27 04:45 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3bccbf426a` · branch `main` · 2026-12-27 13:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -111,6 +111,7 @@
 | `geo_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `goal_violations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `gravacao_escutas` | Quem ouviu (ou tentou ouvir) qual gravacao e quando. So recebe linha nova; nada e alterado nem apagado. | 11 colunas | migration |
+| `gravacao_transcricoes` | Situacao da transcricao de cada gravacao. Garante um envio so ao servico externo por vez. | 6 colunas | migration |
 | `gravacoes_lista` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | types.ts |
 | `hold_alert_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `hold_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -306,8 +307,7 @@
 | `VoipProvider` (TS) | nvoip \| directcall \| totalvoice \| generic \| wavoip |  | `src/hooks/useVoipTrunks.ts` |
 | `WavoipStatus` (TS) | disconnected \| connecting \| connected \| calling \| active \| error |  | `src/hooks/useWavoipCall.ts` |
 | `WEBHOOK_SECRETS_QUERY_KEY` (TS) | 'webhook-secrets' |  | `src/hooks/useWebhookSecrets.ts` |
-| `RewriteTone` (TS) | profissional \| amigavel \| conciso \| empatico |  | `src/hooks/useWhatsappRewrite.ts` |
-| … +59 linhas — lista completa em `context.json` | | | |
+| … +60 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -363,6 +363,7 @@
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCriticalAlertNotifications.ts`<br>`compara:src/hooks/useHoldSoundAlert.ts`<br>`compara:src/lib/call-audio.ts`<br>`compara:src/lib/incoming-call-alert.ts` |
 | status | valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactInsights.ts` |
 | status | valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRecordings.ts`<br>`compara:src/pages/Recordings.tsx` |
+| status | valor `reservada` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/index.ts` |
 | coluna | coluna `adherence_percent` usada no código não existe no schema de `agent_weekly_stats` |  |
 | coluna | coluna `avg_call_score` usada no código não existe no schema de `agent_weekly_stats` |  |
 | coluna | coluna `agent_id` usada no código não existe no schema de `agent_shifts` |  |
@@ -411,15 +412,23 @@
 | edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `carga_bitrix_gravacoes` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
+| rpc | RPC `carga_bitrix_ligacoes` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
+| rpc | RPC `carga_bitrix_usuarios` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
 | rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `fn` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `ghost_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `gravacao_arquivo` chamada mas não definida nas migrations/types | `supabase/functions/_shared/gravacao.ts` |
+| rpc | RPC `gravacao_registrar_escuta` chamada mas não definida nas migrations/types | `supabase/functions/ouvir-gravacao/index.ts`<br>`supabase/functions/transcribe-recording/index.ts` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `transcricao_concluir` chamada mas não definida nas migrations/types | `supabase/functions/transcribe-recording/index.ts` |
+| rpc | RPC `transcricao_falhar` chamada mas não definida nas migrations/types | `supabase/functions/transcribe-recording/index.ts` |
+| rpc | RPC `transcricao_reservar` chamada mas não definida nas migrations/types | `supabase/functions/transcribe-recording/index.ts` |
 | rpc | RPC `x` chamada mas não definida nas migrations/types | `scripts/inventario/gerar-rotas.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
@@ -430,6 +439,7 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/database-backup/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/export-data-lake/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/global-load-test/index.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/transcribe-recording/index.ts` |
 | segurança | função `check_rls_enabled` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260515172240_fa26b542-4abd-4df6-8bf6-37088ffbe1cb.sql` |
 | segurança | função `log_rls_event` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260522202120_9602a6a5-b48f-402b-a194-f1c009763fbc.sql` |
 
@@ -487,6 +497,7 @@
 - `rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `agent_status_history.status` tem valores ['available', 'away', 'busy', 'offline'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `outbox_entregas.status` tem valores ['entregue', 'enviando', 'erro', 'morto', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `gravacao_transcricoes.situacao` tem valores ['enviando', 'falhou', 'pronta'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
@@ -498,7 +509,7 @@
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `gravacoes_lista.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 207/223 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
+- 207/224 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

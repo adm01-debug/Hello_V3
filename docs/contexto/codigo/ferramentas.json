@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1525)",
-   "SQL (480)",
+   "TypeScript (1532)",
+   "SQL (481)",
    "Markdown (150)",
    "JavaScript (41)",
    "JSON (15)",
@@ -725,6 +725,10 @@
     "arquivos": 3
    },
    {
+    "host": "banco.invalid",
+    "arquivos": 2
+   },
+   {
     "host": "exemplo.com",
     "arquivos": 2
    },
@@ -774,10 +778,6 @@
    },
    {
     "host": "b.com",
-    "arquivos": 1
-   },
-   {
-    "host": "banco.invalid",
     "arquivos": 1
    },
    {

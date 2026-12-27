@@ -22,7 +22,7 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (503)",
+   "co-localizado (__tests__) (509)",
    "tests/ (18)",
    "co-localizado (*.test) (17)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "[NAO APLICAR AINDA] fix(gravacoes): regras de arquivo, vínculo e papel, e transcrição única (#946)",
    "fix(metas): progresso das metas volta a carregar (#948)",
    "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)",
    "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)",
-   "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)",
-   "docs: roteiro da migração de formato das chaves do Supabase (#928)"
+   "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)"
   ]
  },
  "pr_template": null,

@@ -1367,7 +1367,7 @@
    "hooks_exportados": [
     "useCallHistory"
    ],
-   "linhas": 240,
+   "linhas": 227,
    "dominio": "hooks",
    "tabelas": [
     "call_analyses",

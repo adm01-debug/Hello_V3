@@ -434,7 +434,7 @@
    "modulo": "components/call-history",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 448,
+   "linhas": 443,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2926,7 +2926,7 @@
    "modulo": "components/recordings",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 224,
+   "linhas": 222,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2968,8 +2968,7 @@
     "lib"
    ],
    "pacotes_externos": [
-    "lucide-react",
-    "sonner"
+    "lucide-react"
    ]
   },
   {
@@ -3883,7 +3882,7 @@
    "modulo": "hooks",
    "arquivos": 191,
    "testes": 0,
-   "linhas": 25582,
+   "linhas": 25569,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
