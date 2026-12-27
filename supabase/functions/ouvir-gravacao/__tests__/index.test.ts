@@ -29,7 +29,7 @@ function montar(
         },
       },
     })) as any,
-    caminho: () => { passos.push("caminho"); return Promise.resolve("recordings/a/b.webm"); },
+    arquivo: () => { passos.push("arquivo"); return Promise.resolve({ caminho: "recordings/b.webm" }); },
     assinar: (_c, s) => { passos.push(`assinar:${s}`); return Promise.resolve(LINK); },
     ...outras,
   };
@@ -42,7 +42,7 @@ Deno.test("permitido: registra a escuta e so entao entrega o link de 60 s", asyn
   assertEquals(res.status, 200);
   assertEquals(await res.json(), { url: LINK, expira_em_segundos: 60, escuta_id: "e1" });
   assertEquals(VALIDADE_SEGUNDOS, 60);
-  assertEquals(passos, ["caminho", "assinar:60", `gravacao_registrar_escuta:${ID}`]);
+  assertEquals(passos, ["arquivo", "assinar:60", `gravacao_registrar_escuta:${ID}`]);
   assertEquals(res.headers.get("Cache-Control"), "no-store");
 });
 
@@ -77,11 +77,18 @@ Deno.test("arquivo ausente: 404 SEM_AUDIO e nada registrado como ouvido", async 
   const res = await handler(pedir(), deps);
   assertEquals(res.status, 404);
   assertEquals((await res.json()).code, "SEM_AUDIO");
-  assertEquals(passos, ["caminho"]);
+  assertEquals(passos, ["arquivo"]);
+});
+
+Deno.test("sem caminho utilizavel: 404 e o armazenamento nem e consultado", async () => {
+  const { deps, passos } = montar({ data: { permitido: true } }, { arquivo: () => Promise.resolve({ caminho: null }) });
+  const res = await handler(pedir(), deps);
+  assertEquals([res.status, (await res.json()).code], [404, "SEM_AUDIO"]);
+  assertEquals(passos, []);
 });
 
 Deno.test("gravacao inexistente: 404; id invalido: 422; GET: 405; sem sessao: 401", async () => {
-  const semLinha = await handler(pedir(), montar({}, { caminho: () => Promise.resolve(null) }).deps);
+  const semLinha = await handler(pedir(), montar({}, { arquivo: () => Promise.resolve(null) }).deps);
   assertEquals(semLinha.status, 404);
   assertEquals((await semLinha.json()).code, "NAO_ENCONTRADA");
 

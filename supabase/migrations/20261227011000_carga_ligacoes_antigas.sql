@@ -14,10 +14,11 @@
 --     criado desde a vespera e copiaria o historico inteiro se a data fosse a da carga;
 --   * ligacao antiga nao sai no barramento: Singu ja tem esse historico, e reenviar criaria
 --     dezenas de milhares de eventos repetidos nos outros sistemas;
+--   * desempenho e ranking financeiro contam so as ligacoes do Hello: as antigas ficam de fora;
 --   * o usuario antigo e ligado a pessoa do DP sozinho, por e-mail E primeiro nome. Quem nao casar
 --     fica sem dono e so `admin` ouve.
 --
--- Idempotente. Depende de 20261226173000.
+-- Idempotente. Depende de 20261227010000.
 
 alter table public.call_sessions
   add column if not exists cliente_singu_contato_id uuid,
@@ -45,6 +46,111 @@ create trigger z_ligacao_registrada_publica
   when (new.status in ('completed', 'missed', 'abandoned')
         and new.origem_sistema is distinct from 'bitrix')
   execute function public.publica_ligacao_registrada();
+
+-- ---------------------------------------------------------------------------
+-- Relatorios: corpo igual ao que ja existia, menos as ligacoes antigas
+-- (as telas que leem call_sessions direto ja nao as recebem: 20261227010000, item 6)
+-- ---------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.get_agent_performance()
+ RETURNS json
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+DECLARE
+    result json;
+BEGIN
+    WITH perf AS (
+        SELECT 
+            agent_name,
+            COUNT(*) as total_calls,
+            AVG(duration_seconds) as avg_duration,
+            COUNT(*) FILTER (WHERE status = 'completed') as completed_calls
+        FROM public.call_sessions
+        WHERE agent_name IS NOT NULL
+          AND origem_sistema IS DISTINCT FROM 'bitrix'
+        GROUP BY agent_name
+    ),
+    summaries AS (
+        SELECT 
+            s.agent_name,
+            AVG(cs.customer_satisfaction) as avg_satisfaction,
+            AVG(cs.agent_performance_score) as avg_performance
+        FROM public.call_sessions s
+        JOIN public.call_summaries cs ON s.id = cs.call_session_id
+        WHERE s.agent_name IS NOT NULL
+          AND s.origem_sistema IS DISTINCT FROM 'bitrix'
+        GROUP BY s.agent_name
+    )
+    SELECT json_agg(json_build_object(
+        'name', p.agent_name,
+        'totalCalls', p.total_calls,
+        'avgDuration', COALESCE(ROUND(p.avg_duration), 0),
+        'completedCalls', p.completed_calls,
+        'avgSatisfaction', COALESCE(ROUND(s.avg_satisfaction, 1), 0),
+        'avgPerformance', COALESCE(ROUND(s.avg_performance, 1), 0)
+    )) INTO result
+    FROM perf p
+    LEFT JOIN summaries s ON p.agent_name = s.agent_name;
+    
+    RETURN COALESCE(result, '[]'::json);
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.get_agent_financial_leaderboard(p_days integer DEFAULT 30)
+ RETURNS TABLE(agent_name text, total_calls bigint, total_seconds bigint, estimated_cost_cents bigint, revenue_cents numeric, deals_won bigint, profit_cents numeric, cac_cents numeric, roi_percent numeric)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+BEGIN
+  IF auth.uid() IS NULL THEN
+    RAISE EXCEPTION 'authentication_required';
+  END IF;
+  IF NOT public.is_admin_or_supervisor() THEN
+    RAISE EXCEPTION 'admin_or_supervisor_only';
+  END IF;
+
+  RETURN QUERY
+  WITH calls AS (
+    SELECT
+      COALESCE(cs.agent_name, 'sem-agente') AS agent_name,
+      COUNT(*) AS total_calls,
+      COALESCE(SUM(cs.duration_seconds), 0)::bigint AS total_seconds,
+      COALESCE(SUM(cs.duration_seconds * 15 / 60), 0)::bigint AS estimated_cost_cents
+    FROM public.call_sessions cs
+    WHERE cs.started_at > now() - (p_days || ' days')::interval
+      AND cs.origem_sistema IS DISTINCT FROM 'bitrix'
+    GROUP BY 1
+  ),
+  revenue AS (
+    SELECT
+      COALESCE(d.owner_agent_name, 'sem-agente') AS agent_name,
+      COALESCE(SUM(d.value_cents), 0)::numeric AS revenue_cents,
+      COUNT(*)::bigint AS deals_won
+    FROM public.deals d
+    WHERE d.status = 'won' AND d.updated_at > now() - (p_days || ' days')::interval
+    GROUP BY 1
+  )
+  SELECT
+    COALESCE(c.agent_name, r.agent_name),
+    COALESCE(c.total_calls, 0),
+    COALESCE(c.total_seconds, 0),
+    COALESCE(c.estimated_cost_cents, 0),
+    COALESCE(r.revenue_cents, 0),
+    COALESCE(r.deals_won, 0),
+    COALESCE(r.revenue_cents, 0) - COALESCE(c.estimated_cost_cents, 0)::numeric,
+    CASE WHEN COALESCE(r.deals_won,0) > 0
+      THEN ROUND(COALESCE(c.estimated_cost_cents,0)::numeric / r.deals_won, 0)
+      ELSE 0 END,
+    CASE WHEN COALESCE(c.estimated_cost_cents,0) > 0
+      THEN ROUND(((COALESCE(r.revenue_cents,0) - c.estimated_cost_cents::numeric) / c.estimated_cost_cents::numeric) * 100, 1)
+      ELSE 0 END
+  FROM calls c
+  FULL JOIN revenue r ON r.agent_name = c.agent_name
+  ORDER BY 5 DESC NULLS LAST;
+END;
+$function$;
 
 -- ---------------------------------------------------------------------------
 -- Usuario antigo -> pessoa do DP

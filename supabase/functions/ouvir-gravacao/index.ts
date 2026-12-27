@@ -13,10 +13,10 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { requireUser } from "../_shared/auth.ts";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
+import { arquivoDaGravacao, BUCKET_GRAVACOES } from "../_shared/gravacao.ts";
 import { createErrorResponse, validateBody } from "../_shared/validator.ts";
 
 export const VALIDADE_SEGUNDOS = 60;
-const BUCKET = "call-recordings";
 const Corpo = z.object({ gravacao_id: z.string().uuid() });
 
 type Decisao = { permitido: boolean; motivo?: string; escuta_id?: string };
@@ -24,7 +24,7 @@ type Decisao = { permitido: boolean; motivo?: string; escuta_id?: string };
 /** O que a funcao precisa do mundo de fora; o teste troca por versoes locais. */
 export type Dependencias = {
   autenticar: typeof requireUser;
-  caminho: (gravacaoId: string) => Promise<string | null>;
+  arquivo: (gravacaoId: string) => Promise<{ caminho: string | null } | null>;
   /** `null` = o arquivo nao existe no armazenamento. */
   assinar: (caminho: string, segundos: number) => Promise<string | null>;
 };
@@ -36,14 +36,9 @@ function dependenciasReais(): Dependencias {
   );
   return {
     autenticar: requireUser,
-    async caminho(gravacaoId) {
-      const { data, error } = await admin
-        .from("call_recordings").select("file_path").eq("id", gravacaoId).maybeSingle();
-      if (error) throw error;
-      return data?.file_path ?? null;
-    },
+    arquivo: (gravacaoId) => arquivoDaGravacao(admin, gravacaoId),
     async assinar(caminho, segundos) {
-      const { data, error } = await admin.storage.from(BUCKET).createSignedUrl(caminho, segundos);
+      const { data, error } = await admin.storage.from(BUCKET_GRAVACOES).createSignedUrl(caminho, segundos);
       if (!error) return data.signedUrl;
       if (/not.?found/i.test(error.message)) return null;
       throw error;
@@ -70,11 +65,11 @@ export async function handler(
   if (errorResponse) return errorResponse;
 
   try {
-    const caminho = await deps.caminho(corpo!.gravacao_id);
-    if (!caminho) {
+    const arquivo = await deps.arquivo(corpo!.gravacao_id);
+    if (!arquivo) {
       return createErrorResponse("Gravação não encontrada", "NAO_ENCONTRADA", undefined, 404, cors);
     }
-    const url = await deps.assinar(caminho, VALIDADE_SEGUNDOS);
+    const url = arquivo.caminho && await deps.assinar(arquivo.caminho, VALIDADE_SEGUNDOS);
     if (!url) {
       return createErrorResponse("Esta ligação não tem áudio", "SEM_AUDIO", undefined, 404, cors);
     }

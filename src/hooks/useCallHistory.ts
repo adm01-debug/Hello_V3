@@ -46,7 +46,7 @@ export type SentimentFilter = 'all' | 'positive' | 'neutral' | 'negative';
 export type DurationFilter = 'all' | 'short' | 'medium' | 'long';
 
 export function useCallHistory() {
-  const { logCallTranscriptionAccess, logCallAnalysisAccess, logDataExport } = useAuditLog();
+  const { logCallTranscriptionAccess, logCallAnalysisAccess } = useAuditLog();
   const [sessions, setSessions] = useState<SessionWithSummary[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -213,19 +213,6 @@ export function useCallHistory() {
      setStatusFilter('all'); setSentimentFilter('all'); setDurationFilter('all'); setTopicFilter('');
   };
 
-  const exportTranscript = () => {
-    if (!selectedSession || sessionTranscripts.length === 0) return;
-    logDataExport('call_transcription', sessionTranscripts.length);
-    const text = sessionTranscripts.map(t => `[${t.speaker === 'agent' ? 'Agente' : 'Cliente'}]: ${t.text}`).join('\n\n');
-    const blob = new Blob([text], { type: 'text/plain' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `transcricao-${selectedSession.caller_name}-${new Date(selectedSession.started_at).toISOString().slice(0, 10)}.txt`;
-    a.click();
-    URL.revokeObjectURL(url);
-  };
-
   return {
     sessions: filteredSessions, isLoading, error, searchQuery, setSearchQuery,
     selectedSession, setSelectedSession, sessionTranscripts, sessionAnalyses, sessionSummary,
@@ -234,6 +221,6 @@ export function useCallHistory() {
      statusFilter, setStatusFilter, sentimentFilter, setSentimentFilter,
      durationFilter, setDurationFilter, topicFilter, setTopicFilter,
      allTopics, activeFiltersCount, clearFilters,
-    handleSessionClick, exportTranscript, fetchSessions, loadMore, hasMore,
+    handleSessionClick, fetchSessions, loadMore, hasMore,
   };
 }

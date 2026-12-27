@@ -27,9 +27,9 @@ import { CallDetailDialog } from '../CallDetailDialog';
 
 type Props = Parameters<typeof CallDetailDialog>[0];
 const sessao = { id: 's1', caller_name: 'Cliente', started_at: '2024-01-01T10:00:00Z', duration_seconds: 30 } as Props['selectedSession'];
-const montar = (selectedSession: Props['selectedSession'] = sessao) => (
+const montar = (selectedSession: Props['selectedSession'] = sessao, sessionTranscripts: Props['sessionTranscripts'] = []) => (
   <CallDetailDialog selectedSession={selectedSession} onClose={vi.fn()} isLoadingDetails={false}
-    sessionTranscripts={[]} sessionAnalyses={[]} sessionSummary={null} onExportTranscript={vi.fn()} />
+    sessionTranscripts={sessionTranscripts} sessionAnalyses={[]} sessionSummary={null} />
 );
 
 describe('CallDetailDialog: escuta', () => {
@@ -58,6 +58,12 @@ describe('CallDetailDialog: escuta', () => {
     render(montar());
     expect(await screen.findByText(/Áudio indisponível/)).toBeTruthy();
     expect(screen.queryByRole('button', { name: 'Ouvir a gravação' })).toBeNull();
+  });
+
+  it('com transcrição, não oferece exportar, baixar nem copiar o texto', async () => {
+    render(montar(sessao, [{ id: 't1', speaker: 'agent', text: 'bom dia', start_time: 0, end_time: 1, created_at: '' }] as unknown as Props['sessionTranscripts']));
+    await screen.findByRole('button', { name: 'Ouvir a gravação' });
+    expect(screen.queryByRole('button', { name: /exportar|baixar|copiar/i })).toBeNull();
   });
 
   it('escuta recusada mostra o motivo', async () => {
