@@ -45,6 +45,12 @@ corrigida na etapa 286 e tem teste em `_shared/__tests__/validate-schema_test.ts
 `schema.ts`) ou `_shared` importado (`scripts/ci/edges-a-publicar.mjs`). Função que não está no ar só entra se mudou a pasta
 dela: mexer em `_shared` não publica de carona. Mudar um `_shared` muito usado republica dezenas de funções.
 
+### Teto de IA por dia
+
+`ia_reservar(funcao)` reserva uma chamada de IA antes de gastar e recusa ao atingir o teto do dia, com aviso no sino dos
+administradores. Teto em `system_settings`, chave `ia_teto_diario`: `padrao` e exceções em `funcoes`; zero desliga. O uso
+fica em `ia_uso_diario`. Função nova que gasta IA pede vaga ali. Teste automático não chama função que gasta IA.
+
 ## Padrão de uma função nova
 
 1. **Autenticação explícita.** O padrão correto do repo é `verify-voice/index.ts:24-29`:

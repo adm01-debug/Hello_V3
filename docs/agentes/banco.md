@@ -178,6 +178,17 @@ asserta que a matriz contém os próprios valores (`contacts.test.ts:11-36`, `rl
 Não podem detectar regressão de RLS. Teste de RLS que vale lê a migration ou roda contra Postgres
 descartável — ao mexer em RLS, não aceite essas suítes como evidência.
 
+## O que se apaga e o que se guarda (27/12/2026)
+
+- **Registro não se apaga:** login, bloqueio de conta ou de pedido, alerta, auditoria, conferência de acesso, conflito de
+  edição, evento recebido de fora, qualidade da ligação.
+- **Contador técnico se limpa:** `performance_metrics`, `rate_limit_logs` não bloqueado, `voip_trunk_health_checks`,
+  `webhook_flush_metrics`, `cron.job_run_details`, `net._http_response`. Rotinas ligadas: `daily-cleanup-old-logs`,
+  `retencao_logs_diaria` (histórico do agendador: 7 dias) e as duas de infraestrutura.
+- Tabela nova que cresce entra em um dos dois grupos; na dúvida, é registro. Limpeza só por `retencao_apagar_lote`, que
+  recusa o que não estiver na lista. Prova: `supabase/tests/registros_nao_se_apagam_rls_test.sql`.
+- Pausadas pela `20261227020000`, com a volta em `supabase/voltas/20261227_registros.sql`.
+
 ## Teste de banco nunca escreve na produção (27/12/2026)
 
 - Todo `supabase/tests/*_rls_test.sql` roda no banco descartável (`ci.yml`). Na produção (`migrations.yml`: PR que mexe em
