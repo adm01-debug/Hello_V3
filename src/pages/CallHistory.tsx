@@ -29,7 +29,7 @@ export default function CallHistory() {
      sentimentFilter, setSentimentFilter, durationFilter, setDurationFilter,
      statusFilter, setStatusFilter,
      topicFilter, setTopicFilter, allTopics, activeFiltersCount, clearFilters,
-     handleSessionClick, exportTranscript, fetchSessions, loadMore, hasMore,
+     handleSessionClick, fetchSessions, loadMore, hasMore,
    } = useCallHistory();
 
    const {
@@ -222,7 +222,7 @@ export default function CallHistory() {
 
        <CallDetailDialog selectedSession={selectedSession} onClose={() => setSelectedSession(null)}
          isLoadingDetails={isLoadingDetails} sessionTranscripts={sessionTranscripts}
-         sessionAnalyses={sessionAnalyses} sessionSummary={sessionSummary} onExportTranscript={exportTranscript} />
+         sessionAnalyses={sessionAnalyses} sessionSummary={sessionSummary} />
        </div>
      </div>
    );

@@ -183,6 +183,14 @@ descartável — ao mexer em RLS, não aceite essas suítes como evidência.
   recusa o que não estiver na lista. Prova: `supabase/tests/registros_nao_se_apagam_rls_test.sql`.
 - Pausadas pela `20261227020000`, com a volta em `supabase/voltas/20261227_registros.sql`.
 
+## Teste de banco nunca escreve na produção (27/12/2026)
+
+- Todo `supabase/tests/*_rls_test.sql` roda no banco descartável (`ci.yml`). Na produção (`migrations.yml`: PR que mexe em
+  migration ou teste, toda segunda e modo `verificar`) rodam só os de `scripts/ci/testes-em-producao.txt`, com a sessão em
+  somente leitura.
+- Transação revertida não é desculpa: `drop`, `delete` e `alter` travam tabela em uso, e `dblink` grava fora dela.
+- Teste novo não entra na lista sozinho. Só entra se não escreve; o CI reprova o que escrever.
+
 ## Placar semanal da gamificação — contrato medido em 2026-11-27
 
 O placar de `agent_weekly_stats` é escrito por **uma** RPC, `public.increment_weekly_stats(...)`

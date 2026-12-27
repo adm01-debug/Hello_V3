@@ -11,16 +11,27 @@ import { assert, assertEquals } from 'jsr:@std/assert@1';
 
 const DIR = new URL('../../', import.meta.url);
 
+// Desde a migracao para o contrato 422 o handler pode morar em `handler.ts` (o
+// index.ts fica so com `serve(handler)`), entao ler so index.ts deixava a
+// chamada de IA de 8 edges invisivel para este teste.
+async function fonteDaEdge(nome: string): Promise<string | null> {
+  const partes: string[] = [];
+  for (const arquivo of ['index.ts', 'handler.ts']) {
+    try {
+      partes.push(await Deno.readTextFile(new URL(`${nome}/${arquivo}`, DIR)));
+    } catch (erro) {
+      if (!(erro instanceof Deno.errors.NotFound)) throw erro;
+    }
+  }
+  return partes.length ? partes.join('\n') : null;
+}
+
 async function edgesComIA(): Promise<string[]> {
   const encontradas: string[] = [];
   for await (const item of Deno.readDir(DIR)) {
     if (!item.isDirectory || item.name.startsWith('_') || item.name === '__tests__') continue;
-    let fonte: string;
-    try {
-      fonte = await Deno.readTextFile(new URL(`${item.name}/index.ts`, DIR));
-    } catch {
-      continue;
-    }
+    const fonte = await fonteDaEdge(item.name);
+    if (fonte === null) continue;
     if (!/openrouter|ai-gateway|gemini-|gpt-4o|claude-/.test(fonte)) continue;
     if (!fonte.includes('checkRateLimitDB')) continue;
     encontradas.push(item.name);
@@ -33,7 +44,7 @@ Deno.test('toda edge que paga IA fecha o rate limit quando a checagem cai', asyn
   assert(edges.length >= 10, `esperava pelo menos 10 edges de IA, achei ${edges.length}`);
   const semDeny: string[] = [];
   for (const edge of edges) {
-    const fonte = await Deno.readTextFile(new URL(`${edge}/index.ts`, DIR));
+    const fonte = (await fonteDaEdge(edge)) ?? '';
     if (!fonte.includes("onError: 'deny'")) semDeny.push(edge);
   }
   assertEquals(semDeny, [], `edges pagas sem onError:'deny': ${semDeny.join(', ')}`);

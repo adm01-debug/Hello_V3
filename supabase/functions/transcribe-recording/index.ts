@@ -2,6 +2,7 @@ import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supa
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { resilientFetch } from "../_shared/resilience.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { campo, VALIDATION_ERROR_CODE, VALIDATION_ERROR_MESSAGE } from "../_shared/contract.ts";
 import { TranscribeRecordingBodySchema } from "../_shared/ai-body-schemas.ts";
 import {
   detectTrackerMatches,
@@ -9,6 +10,7 @@ import {
   type TrackerRule,
   type TranscriptSegment,
 } from "../_shared/tracker-detection.ts";
+import { arquivoDaGravacao, BUCKET_GRAVACOES } from "../_shared/gravacao.ts";
 import { montarTrechos, type Trecho } from "./trechos.ts";
 
 
@@ -45,11 +47,20 @@ Deno.serve(async (req) => {
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
     const { recordingId } = bodyParsed.data!;
     
+    // `recordingId` e `.optional()` no schema compartilhado
+    // (`_shared/ai-body-schemas.ts:76`), entao a ausencia dele chega aqui DEPOIS do
+    // validateBody. O schema nao foi apertado (`ai-body-schemas_test.ts:114` cobra que
+    // `{}` passe), e a falta vira o 422 do formato unico apontando o campo, no lugar do
+    // 400 BAD_REQUEST sem `fields`.
     if (!recordingId || typeof recordingId !== 'string') {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Dados inválidos' }), {
-        status: 400,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
+      return new Response(
+        JSON.stringify({
+          code: VALIDATION_ERROR_CODE,
+          message: VALIDATION_ERROR_MESSAGE,
+          fields: [campo('recordingId', "O campo 'recordingId' e obrigatorio")],
+        }),
+        { status: 422, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } },
+      );
     }
     const ELEVENLABS_API_KEY = Deno.env.get('ELEVENLABS_API_KEY');
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
@@ -81,14 +92,12 @@ Deno.serve(async (req) => {
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }
-    const { data: gravacao, error: gravacaoError } = await supabaseAdmin
-      .from('call_recordings')
-      .select('file_path, call_session_id')
-      .eq('id', recordingId)
-      .single();
-    if (gravacaoError) throw gravacaoError;
-
-    const responder = (trechos: Trecho[], extras: Record<string, unknown> = {}) =>
+    const recusar = (status: number, code: string, error: string) =>
+      new Response(JSON.stringify({ code, error }), {
+        status,
+        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    const responder = (trechos: Trecho[], extras: Record<string, unknown>) =>
       new Response(
         JSON.stringify({
           success: true,
@@ -99,93 +108,105 @@ Deno.serve(async (req) => {
         { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } },
       );
 
-    // Gravacao ja transcrita: devolve o texto guardado, sem pagar nem enviar o audio de novo.
-    const { data: guardados, error: guardadosError } = await supabaseAdmin
-      .from('call_transcriptions')
-      .select('speaker, text, start_time, end_time')
-      .eq('gravacao_id', recordingId)
-      .order('start_time', { ascending: true });
-    if (guardadosError) throw guardadosError;
-    if (guardados && guardados.length > 0) {
+    const arquivo = await arquivoDaGravacao(supabaseAdmin, recordingId);
+    if (!arquivo?.caminho) return recusar(404, 'SEM_AUDIO', 'Esta ligação não tem áudio');
+    const caminho = arquivo.caminho;
+
+    // Um envio por gravacao: quem reserva paga; quem chega junto espera; quem chega depois recebe o
+    // texto guardado.
+    const { data: vaga, error: vagaError } = await supabaseAdmin.rpc('transcricao_reservar', {
+      p_gravacao: recordingId,
+      p_usuario: user.id,
+    });
+    if (vagaError) throw vagaError;
+    if (vaga?.situacao === 'pronta') {
+      const { data: guardados, error: guardadosError } = await supabaseAdmin
+        .from('call_transcriptions')
+        .select('speaker, text, start_time, end_time')
+        .eq('gravacao_id', recordingId)
+        .order('start_time', { ascending: true });
+      if (guardadosError) throw guardadosError;
       return responder(guardados as Trecho[], { trackerMatches: 0, reaproveitada: true });
     }
-
-    const { data: fileData, error: downloadError } = await supabaseAdmin.storage
-      .from('call-recordings')
-      .download(gravacao.file_path);
-
-    if (downloadError || !fileData) {
-      console.error('Failed to download file:', downloadError);
-      return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Arquivo não encontrado' }), {
-        status: 404,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
+    if (vaga?.situacao !== 'reservada') {
+      return recusar(409, 'TRANSCRICAO_EM_ANDAMENTO', 'Esta gravação já está sendo transcrita. Tente de novo em instantes.');
     }
 
-    // Teto de tamanho: o arquivo inteiro e enviado para o STT, entao o custo e o tempo
-    // de resposta sao proporcionais ao tamanho (A-129 / etapa 048).
-    const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
-    if (fileData.size > MAX_AUDIO_BYTES) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: 'Arquivo maior que o limite de 25MB' }), {
-        status: 413,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
-    }
-
-    const formData = new FormData();
-    formData.append('file', fileData, `gravacao.${gravacao.file_path.split('.').pop()}`);
-    formData.append('model_id', 'scribe_v3');
-    formData.append('language_code', 'por');
-    formData.append('diarize', 'true');
-    formData.append('tag_audio_events', 'true');
-
-    let response: Response;
+    let concluida = false;
     try {
-      response = await resilientFetch(
-        'elevenlabs:stt',
-        'https://api.elevenlabs.io/v1/speech-to-text',
-        { method: 'POST', headers: { 'xi-api-key': ELEVENLABS_API_KEY }, body: formData },
-        // Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo.
-        { timeoutMs: 120_000, retry: { retries: 0 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } },
-      );
-    } catch (err) {
-      console.error('ElevenLabs resilient error:', err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Erro no serviço de transcrição', circuit_open: true }), {
-        status: 503,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      const { data: fileData, error: downloadError } = await supabaseAdmin.storage
+        .from(BUCKET_GRAVACOES)
+        .download(caminho);
+      if (downloadError || !fileData) {
+        console.error('Failed to download file:', downloadError);
+        return recusar(404, 'NOT_FOUND', 'Arquivo não encontrado');
+      }
+
+      // Teto de tamanho: o arquivo inteiro e enviado para o STT, entao o custo e o tempo
+      // de resposta sao proporcionais ao tamanho (A-129 / etapa 048).
+      const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
+      if (fileData.size > MAX_AUDIO_BYTES) return recusar(413, 'BAD_REQUEST', 'Arquivo maior que o limite de 25MB');
+
+      const formData = new FormData();
+      formData.append('file', fileData, `gravacao.${caminho.split('.').pop()}`);
+      formData.append('model_id', 'scribe_v3');
+      formData.append('language_code', 'por');
+      formData.append('diarize', 'true');
+      formData.append('tag_audio_events', 'true');
+
+      let response: Response;
+      try {
+        response = await resilientFetch(
+          'elevenlabs:stt',
+          'https://api.elevenlabs.io/v1/speech-to-text',
+          { method: 'POST', headers: { 'xi-api-key': ELEVENLABS_API_KEY }, body: formData },
+          // Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo.
+          { timeoutMs: 120_000, retry: { retries: 0 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } },
+        );
+      } catch (err) {
+        console.error('ElevenLabs resilient error:', err);
+        return recusar(503, 'UPSTREAM_UNAVAILABLE', 'Erro no serviço de transcrição');
+      }
+      if (!response.ok) {
+        console.error('ElevenLabs API error:', response.status);
+        return recusar(503, 'UPSTREAM_UNAVAILABLE', 'Erro no serviço de transcrição');
+      }
+
+      const trechos = montarTrechos(await response.json());
+      if (trechos.length === 0) {
+        return recusar(502, 'TRANSCRICAO_VAZIA', 'O serviço não devolveu texto para esta gravação. Nada foi guardado.');
+      }
+
+      const { data: gravou, error: gravouError } = await supabaseAdmin.rpc('transcricao_concluir', {
+        p_gravacao: recordingId,
+        p_reserva: vaga.reserva,
+        p_trechos: trechos,
       });
-    }
-
-    if (!response.ok) {
-      console.error('ElevenLabs API error:', response.status);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Erro no serviço de transcrição' }), {
-        status: 503,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
-    }
-
-    const transcription = await response.json();
-
-    const trechos = montarTrechos(transcription);
-    let trackerMatches = 0;
-
-    if (trechos.length > 0) {
-      const { error: entriesErr } = await supabaseAdmin.from('call_transcriptions').insert(
-        trechos.map((t) => ({ ...t, call_session_id: gravacao.call_session_id, gravacao_id: recordingId })),
-      );
-      // Essencial: sem os trechos a transcricao fica inutilizavel na tela.
-      if (entriesErr) throw entriesErr;
+      if (gravouError) throw gravouError;
+      concluida = true;
+      // Outra chamada retomou a reserva (esta passou de 5 minutos): o texto que vale e o dela.
+      if (gravou !== true) {
+        return recusar(409, 'TRANSCRICAO_EM_ANDAMENTO', 'Esta gravação já está sendo transcrita. Tente de novo em instantes.');
+      }
 
       // Etapa 005: os trackers existiam sem detector - nada gravava
       // tracker_matches. A transcricao e o unico lugar com o texto da
       // conversa, entao a deteccao acontece aqui. Falhar aqui nunca derruba a
       // transcricao (o texto e o dado de negocio; o match e derivado).
-      if (gravacao.call_session_id) {
-        trackerMatches = await persistTrackerMatches(supabaseAdmin, gravacao.call_session_id, trechos);
+      const trackerMatches = arquivo.ligacaoId
+        ? await persistTrackerMatches(supabaseAdmin, arquivo.ligacaoId, trechos)
+        : 0;
+      return responder(trechos, { trackerMatches });
+    } finally {
+      // Qualquer saida sem texto guardado libera a vaga para uma nova tentativa.
+      if (!concluida) {
+        const { error: falharError } = await supabaseAdmin.rpc('transcricao_falhar', {
+          p_gravacao: recordingId,
+          p_reserva: vaga.reserva,
+        });
+        if (falharError) console.error('Falha ao liberar a vaga da transcricao:', falharError);
       }
     }
-
-    return responder(trechos, { trackerMatches });
   } catch (error) {
     console.error('Transcription error:', error);
     return new Response(

@@ -1,7 +1,9 @@
 -- Gate da E069: call_sessions.hold_time_seconds passa a refletir a soma de
 -- hold_events (insert ja fechado, update de ended_at, delete e re-soma sem dobrar).
--- Roda com a credencial de service_role do workflow: cria dados proprios e apaga no fim.
+-- Roda com a credencial de service_role do workflow: cria dados proprios e reverte tudo no fim
+-- (ligacao nao se apaga, 20261227010000).
 \set ON_ERROR_STOP on
+begin;
 
 DO $g$
 DECLARE
@@ -78,7 +80,7 @@ BEGIN
   END IF;
   RAISE NOTICE '5/6 e 6/6 re-soma idempotente: update de inicio e delete mantem o total correto';
 
-  DELETE FROM public.hold_events WHERE call_session_id = v_sessao;
-  DELETE FROM public.call_sessions WHERE id = v_sessao;
 END
 $g$;
+
+rollback;

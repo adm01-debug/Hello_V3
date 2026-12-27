@@ -134,7 +134,21 @@ Deno.serve(async (req) => {
       });
     }
 
+    // O resumo conta o que foi dito: so para quem pode ouvir a ligacao. O texto e lido com a sessao de
+    // quem pede; a chave de servico entra depois, para os dados da ligacao e para guardar o resumo.
+    const { data: podeOuvir, error: acessoErr } = await userClient.rpc("ligacao_ouvivel", { p_ligacao: callSessionId });
+    if (acessoErr) throw acessoErr;
     const admin = createClient(supabaseUrl, serviceKey);
+    const { data: session, error: sessionErr } = podeOuvir === true
+      ? await admin.from("call_sessions").select("*").eq("id", callSessionId).maybeSingle()
+      : { data: null, error: null };
+    if (sessionErr) throw sessionErr;
+    if (!session) {
+      return new Response(JSON.stringify({ code: "NOT_FOUND", error: "Sessão não encontrada" }), {
+        status: 404,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
 
     // Verifica se já existe resumo (idempotência)
     const { data: existing } = await admin
@@ -149,25 +163,13 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Busca sessão + transcrições
-    const [sessionRes, transcriptsRes] = await Promise.all([
-      admin.from("call_sessions").select("*").eq("id", callSessionId).single(),
-      admin
-        .from("call_transcriptions")
-        .select("speaker, text, start_time")
-        .eq("call_session_id", callSessionId)
-        .order("start_time", { ascending: true, nullsFirst: false }),
-    ]);
-
-    if (sessionRes.error || !sessionRes.data) {
-      return new Response(JSON.stringify({ code: "NOT_FOUND", error: "Sessão não encontrada" }), {
-        status: 404,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    const session = sessionRes.data;
-    const transcripts = transcriptsRes.data ?? [];
+    const { data: linhas, error: transcriptsErr } = await userClient
+      .from("call_transcriptions")
+      .select("speaker, text, start_time")
+      .eq("call_session_id", callSessionId)
+      .order("start_time", { ascending: true, nullsFirst: false });
+    if (transcriptsErr) throw transcriptsErr;
+    const transcripts = linhas ?? [];
 
     if (transcripts.length === 0) {
       return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "Sem transcrição disponível" }), {
