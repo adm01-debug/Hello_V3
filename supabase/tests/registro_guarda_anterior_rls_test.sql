@@ -25,7 +25,7 @@ begin
   perform set_config('request.jwt.claim.sub', p_quem::text, true);
   perform set_config('role', 'authenticated', true);
   select string_agg(distinct details ->> 'table', ',' order by details ->> 'table') into v from public.call_control_audit_logs
-   where event_type = 'table_modification' and details ->> 'table' in ('audit_logs', 'security_alerts', 'account_lockouts');
+   where event_type = 'table_modification' and details ->> 'table' in ('audit_logs', 'security_alerts', 'account_lockouts', 'call_control_audit_logs');
   perform set_config('role', 'none', true);
   return coalesce(v, '-');
 end $$;
@@ -69,7 +69,9 @@ begin
   perform pg_temp.cobrar('auditoria reescrita, com os gatilhos comuns desligados', pg_temp.trilha('audit_logs', 'action'), 'gua>gua gua>gua-reescrita');
   perform pg_temp.cobrar('a propria trilha reescrita', pg_temp.trilha('call_control_audit_logs', 'source'), 'gua>gua-reescrita');
 
-  perform pg_temp.cobrar('administrador ve tudo', pg_temp.ve(v_duda), 'account_lockouts,audit_logs,security_alerts');
+  -- Reescrever uma linha da trilha que fala da auditoria cria uma copia com a auditoria dentro.
+  update public.call_control_audit_logs set source = 'gua-aninhada' where event_type = 'table_modification' and details ->> 'table' = 'audit_logs';
+  perform pg_temp.cobrar('administrador ve tudo', pg_temp.ve(v_duda), 'account_lockouts,audit_logs,call_control_audit_logs,security_alerts');
   perform pg_temp.cobrar('supervisor so ve o que ja via na tabela', pg_temp.ve(v_suri), 'account_lockouts');
 
   raise notice 'OK registro_guarda_anterior: todos os casos';

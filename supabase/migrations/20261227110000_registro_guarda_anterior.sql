@@ -3,7 +3,8 @@
 -- A 20261227090000 impede apagar; alterar continua preciso (login certo zera a contagem, alerta se resolve, IP se
 -- desbloqueia, conta excluida perde o vinculo). Aqui cada alteracao dessas sete tabelas grava como a linha era e como
 -- ficou em `call_control_audit_logs`, que tambem nao se apaga. Supervisor le essa tabela, mas nao le auditoria nem alerta
--- de seguranca: a trilha dessas duas so administrador ve.
+-- de seguranca: a trilha dessas duas so administrador ve. A alteracao da propria trilha tambem, porque a copia da linha
+-- pode trazer uma delas dentro.
 --
 -- Usa a `audit_table_change()`, que ja faz isso para perfis e papeis. Alteracao que nao muda nada nao grava.
 -- Nada e apagado. Idempotente. Volta: supabase/voltas/20261227_registro_guarda_anterior.sql.
@@ -24,5 +25,5 @@ $trilha$;
 drop policy if exists trilha_de_registro_so_admin on public.call_control_audit_logs;
 create policy trilha_de_registro_so_admin on public.call_control_audit_logs
   as restrictive for select to authenticated
-  using (event_type <> 'table_modification' or coalesce(details ->> 'table', '') not in ('audit_logs', 'security_alerts')
+  using (event_type <> 'table_modification' or coalesce(details ->> 'table', '') not in ('audit_logs', 'security_alerts', 'call_control_audit_logs')
          or (select public.is_admin()));
