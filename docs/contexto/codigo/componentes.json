@@ -4024,7 +4024,7 @@
     "SystemMaintenancePanel"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 96,
    "dominio": "components/settings",
    "hooks_locais": [],
    "tabelas": [],

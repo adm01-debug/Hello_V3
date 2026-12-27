@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)",
    "feat(login): a função de login confere a senha e registra o resultado (#971)",
    "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)",
    "fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)",
-   "ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)",
-   "fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)"
+   "ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)"
   ]
  },
  "pr_template": null,

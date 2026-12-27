@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "21bd3827714cc2622900a6386c2287a85934986c",
+  "commit": "c5475a475b9bc09e74e55544b181fc8ec8c3ef7a",
   "branch": "main",
-  "data_commit": "2026-12-27T21:35:56Z",
+  "data_commit": "2026-12-27T21:48:28Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c5475a4",
+    "data": "2026-12-27",
+    "assunto": "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)"
+   },
    {
     "sha": "21bd382",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "9e3c090",
     "data": "2026-12-26",
     "assunto": "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)"
-   },
-   {
-    "sha": "ddeb0c7",
-    "data": "2026-12-26",
-    "assunto": "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)"
    }
   ],
-  "arquivos_mudados_7d": 460,
+  "arquivos_mudados_7d": 463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "pasta": "src/components/contacts",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 131
+    "mudancas": 130
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -238,16 +238,16 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 9
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": "docs/agentes/banco.md",
-    "mudancas": 8
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2407,
+  "arquivos_total": 2410,
   "arquivos_codigo": 1707,
-  "linhas_codigo": 232010,
+  "linhas_codigo": 232009,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 217,
   "edge_functions": 101,
   "tabelas": 184,
-  "migrations": 389,
+  "migrations": 390,
   "cron_jobs": 35,
-  "testes": 715,
+  "testes": 716,
   "workflows": 9,
   "scripts": 51,
   "docs_md": 153
@@ -412,7 +412,7 @@
   },
   "src/components": {
    "arquivos": 411,
-   "linhas": 49342
+   "linhas": 49341
   },
   "src/contexts": {
    "arquivos": 7,
@@ -627,6 +627,7 @@
    "Soluções -> /landing#solucoes"
   ],
   "edges_orfas": [
+   "database-cleanup",
    "voip-load-test"
   ],
   "edges_chamadas_sem_pasta": [],

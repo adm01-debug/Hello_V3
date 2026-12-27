@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "21bd3827714cc2622900a6386c2287a85934986c",
+  "sha": "c5475a475b9bc09e74e55544b181fc8ec8c3ef7a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 21:47 UTC",
-  "files_total": 2457,
-  "code_files": 2208,
-  "code_lines": 281875
+  "generated_at": "2026-12-27 21:54 UTC",
+  "files_total": 2460,
+  "code_files": 2211,
+  "code_lines": 281936
  },
  "version": "1.3.2",
- "facts_hash": "bc1f01855c86387c",
+ "facts_hash": "6925e908cd1306d8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -199,7 +199,7 @@
   "languages": {
    ".ts": 888,
    ".tsx": 765,
-   ".sql": 500,
+   ".sql": 503,
    ".mjs": 47,
    ".py": 6,
    ".js": 2
@@ -34489,6 +34489,7 @@
    "supabase/migrations/20261227060000_avaliacao_nasce_rascunho.sql",
    "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
    "supabase/migrations/20261227090000_registro_travado.sql",
+   "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -34574,6 +34575,7 @@
    "supabase/tests/registro_travado_rls_test.sql",
    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
    "supabase/tests/retencao_logs_rls_test.sql",
+   "supabase/tests/retencao_parada_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/role_source_of_truth_rls_test.sql",
@@ -34592,6 +34594,7 @@
    "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
    "supabase/voltas/20261227_registro_travado.sql",
    "supabase/voltas/20261227_registros.sql",
+   "supabase/voltas/20261227_retencao_parada.sql",
    "supabase/voltas/20261227_teto_diario_ia.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -37959,6 +37962,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "cleanup_old_logs",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227113000_retencao_parada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -39475,6 +39486,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_old_logs",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/voltas/20261227_retencao_parada.sql"
    }
   ],
   "raises": [
@@ -45950,7 +45969,7 @@
   {
    "module": "src/components",
    "files": 411,
-   "lines": 49342,
+   "lines": 49341,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47192,8 +47211,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 389,
-   "lines": 30316,
+   "files": 390,
+   "lines": 30343,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47301,8 +47320,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 93,
-   "lines": 11909,
+   "files": 94,
+   "lines": 11936,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47393,8 +47412,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 6,
-   "lines": 506,
+   "files": 7,
+   "lines": 514,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47406,6 +47425,7 @@
     "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
     "supabase/voltas/20261227_registro_travado.sql",
     "supabase/voltas/20261227_registros.sql",
+    "supabase/voltas/20261227_retencao_parada.sql",
     "supabase/voltas/20261227_teto_diario_ia.sql"
    ]
   },
@@ -114701,6 +114721,7 @@
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "supabase/migrations/20261227090000_registro_travado.sql",
+   "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -114721,10 +114742,12 @@
    "supabase/tests/redaction_log_rls_test.sql",
    "supabase/tests/registro_protegido_rls_test.sql",
    "supabase/tests/registro_travado_rls_test.sql",
+   "supabase/tests/retencao_parada_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/teto_diario_ia_rls_test.sql",
-   "supabase/tests/webhook_secrets_rls_test.sql"
+   "supabase/tests/webhook_secrets_rls_test.sql",
+   "supabase/voltas/20261227_retencao_parada.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -118133,6 +118156,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "cleanup_old_logs",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227113000_retencao_parada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -119649,6 +119680,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_old_logs",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/voltas/20261227_retencao_parada.sql"
    }
   ],
   "guards": [
@@ -128901,7 +128940,7 @@
   },
   "src/components/settings/SystemMaintenancePanel.tsx": {
    "path": "src/components/settings/SystemMaintenancePanel.tsx",
-   "lines": 97,
+   "lines": 96,
    "exports": [
     "function SystemMaintenancePanel"
    ],
@@ -165333,6 +165372,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261227113000_retencao_parada.sql": {
+   "path": "supabase/migrations/20261227113000_retencao_parada.sql",
+   "lines": 27,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -165899,7 +165943,7 @@
   },
   "supabase/tests/registros_nao_se_apagam_rls_test.sql": {
    "path": "supabase/tests/registros_nao_se_apagam_rls_test.sql",
-   "lines": 129,
+   "lines": 124,
    "is_test": true,
    "temporal": [
     "('192.0.2.1', 'registro-contagem', false, now() - interval '5 years');",
@@ -165924,6 +165968,12 @@
     "if not exists (select 1 from public.webhook_flush_metrics where created_at > now() - interval '2 days') then",
     "insert into public.webhook_flush_metrics (created_at) values (now() - interval '200 days'), (now() - interval '1 day');"
    ]
+  },
+  "supabase/tests/retencao_parada_rls_test.sql": {
+   "path": "supabase/tests/retencao_parada_rls_test.sql",
+   "lines": 32,
+   "is_test": true,
+   "uses_service_role": true
   },
   "supabase/tests/revoke_anon_role_helpers_rls_test.sql": {
    "path": "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
@@ -166032,6 +166082,11 @@
     "WHERE created_at < now() - interval '90 days'",
     "WHERE created_at < now() - interval '90 days';"
    ]
+  },
+  "supabase/voltas/20261227_retencao_parada.sql": {
+   "path": "supabase/voltas/20261227_retencao_parada.sql",
+   "lines": 8,
+   "uses_service_role": true
   },
   "supabase/voltas/20261227_teto_diario_ia.sql": {
    "path": "supabase/voltas/20261227_teto_diario_ia.sql",
@@ -166339,10 +166394,28 @@
   }
  },
  "git": {
-  "sha": "21bd3827714cc2622900a6386c2287a85934986c",
+  "sha": "c5475a475b9bc09e74e55544b181fc8ec8c3ef7a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c5475a4",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/edge-functions/README.md",
+     "scripts/ci/testes-em-producao.txt",
+     "src/components/settings/SystemMaintenancePanel.tsx",
+     "supabase/migrations/20261227113000_retencao_parada.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/registros_nao_se_apagam_rls_test.sql",
+     "supabase/tests/retencao_logs_rls_test.sql",
+     "supabase/tests/retencao_parada_rls_test.sql",
+     "supabase/voltas/20261227_retencao_parada.sql"
+    ]
+   },
    {
     "sha": "21bd382",
     "date": "2026-12-27",
@@ -167076,34 +167149,20 @@
      "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
      "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql"
     ]
-   },
-   {
-    "sha": "bd4e052",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(layout): devolve o respiro de 24px entre blocos do NeonPageLayout (#925)",
-    "files": [
-     "src/components/layout/NeonPageLayout.tsx",
-     "src/pages/AgentAssist.tsx",
-     "src/pages/BattleCards.tsx",
-     "src/pages/ExternalRecordingsImport.tsx",
-     "src/pages/FinancialImpact.tsx",
-     "src/pages/Knowledge.tsx",
-     "src/pages/MeetingSummaries.tsx",
-     "src/pages/SLAPolicies.tsx",
-     "src/pages/SlaViolations.tsx",
-     "src/pages/admin/DataExport.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    12
+    13
    ],
    [
     "supabase/migrations/manifest.json",
-    7
+    8
+   ],
+   [
+    "docs/agentes/banco.md",
+    5
    ],
    [
     ".github/workflows/ci.yml",
@@ -167122,12 +167181,20 @@
     5
    ],
    [
-    "docs/agentes/banco.md",
+    "scripts/ci/apply-migrations.sh",
     4
    ],
    [
-    "scripts/ci/apply-migrations.sh",
-    4
+    "scripts/ci/testes-em-producao.txt",
+    3
+   ],
+   [
+    "src/components/settings/SystemMaintenancePanel.tsx",
+    3
+   ],
+   [
+    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
+    3
    ],
    [
     "scripts/ci/seed-rls-fixtures.sh",
@@ -167140,6 +167207,10 @@
    [
     "src/pages/Recordings.tsx",
     3
+   ],
+   [
+    "supabase/tests/retencao_logs_rls_test.sql",
+    2
    ],
    [
     "supabase/functions/login-attempt/index.ts",
@@ -167159,22 +167230,6 @@
    ],
    [
     "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/whatsapp-inbound/index.ts",
-    2
-   ],
-   [
-    "scripts/ci/testes-em-producao.txt",
-    2
-   ],
-   [
-    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
-    2
-   ],
-   [
-    "src/components/settings/SystemMaintenancePanel.tsx",
     2
    ]
   ]
