@@ -8544,6 +8544,7 @@ export type Database = {
           telefone: string
         }[]
       }
+      minha_equipe: { Args: never; Returns: Json }
       log_audit_event: {
         Args: {
           p_action: string

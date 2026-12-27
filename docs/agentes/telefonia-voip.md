@@ -88,6 +88,9 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   ligação entra na mesma regra; função nova lê com a sessão de quem pede, não com a chave de serviço.
 - **Sem vínculo login, ramal e pessoa do DP, o gestor só vê o próprio.** Sumiu texto para alguém: confira o vínculo antes.
 - **Fax** (`virtual_fax` e o arquivo): autor, gestor dele e admin, por `pessoa_visivel(usuario)`. O banco preenche o autor.
+- **Histórico por equipe:** `call_sessions` e 17 tabelas que saem dela têm a regra `historico_por_equipe`. Gestor sem equipe
+  no DP vê só o próprio, e a tela avisa (`AvisoDeEquipe`, `minha_equipe()`). A equipe aparece sozinha quando o DP preenche
+  o superior. Quem criou a ligação pela tela a vê (`criada_por`). Tabela nova com dado de ligação entra na mesma regra.
 - **Exportação** (`data-lake-exports`): só administrador envia e lê. **Estacionada** (`parked_calls`): quem atende vê
   enquanto espera; depois, os envolvidos, o gestor deles e admin.
 - **Desligado no DP perde o papel de gestor** (`user_roles.is_active`) quando o espelho atualiza. Volta é manual, em Papéis.
