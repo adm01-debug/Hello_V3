@@ -3,37 +3,21 @@
 \set ON_ERROR_STOP on
 begin;
 
--- 1) login_attempts: apaga o antigo, preserva o recente
--- login_attempts tem policy "Deny direct insert" (dado entra por trigger/edge).
--- O setup do cenario desliga a RLS na sessao, grava as duas linhas e a retencao
--- valida o comportamento (a funcao de retencao nao depende de RLS).
-do $$ begin perform set_config('row_security','off',true); end $$;
-insert into public.login_attempts (email, success, created_at)
-values ('velho@retencao.test', false, now() - interval '200 days'),
-       ('novo@retencao.test',  false, now() - interval '1 day');
+-- Roda igual antes e depois da 20261227020000, que tirou os registros da limpeza: por isso so usa a tabela
+-- de contador tecnico. O que deixou de ser apagado esta em registros_nao_se_apagam_rls_test.sql.
 
-select public.retencao_apagar_lote('login_attempts', 90);
+-- 1) contador tecnico: apaga o antigo, preserva o recente
+insert into public.webhook_flush_metrics (created_at) values (now() - interval '200 days'), (now() - interval '1 day');
+
+select public.retencao_apagar_lote('webhook_flush_metrics', 30);
 
 do $$
 begin
-  if exists (select 1 from public.login_attempts where email = 'velho@retencao.test') then
-    raise exception 'FALHA 1: login_attempts antigo deveria ter sido apagado';
+  if exists (select 1 from public.webhook_flush_metrics where created_at < now() - interval '30 days') then
+    raise exception 'FALHA 1: contador antigo deveria ter sido apagado';
   end if;
-  if not exists (select 1 from public.login_attempts where email = 'novo@retencao.test') then
-    raise exception 'FALHA 1: login_attempts recente foi apagado indevidamente';
-  end if;
-end $$;
-
--- 2) call_quality_metrics: prazo de 180 dias
-insert into public.call_quality_metrics (created_at)
-values (now() - interval '400 days'), (now() - interval '10 days');
-
-select public.retencao_apagar_lote('call_quality_metrics', 180);
-
-do $$
-begin
-  if exists (select 1 from public.call_quality_metrics where created_at < now() - interval '180 days') then
-    raise exception 'FALHA 2: call_quality_metrics antiga deveria ter sido apagada';
+  if not exists (select 1 from public.webhook_flush_metrics where created_at > now() - interval '2 days') then
+    raise exception 'FALHA 1: contador recente foi apagado indevidamente';
   end if;
 end $$;
 
@@ -52,7 +36,7 @@ end $$;
 do $$
 begin
   begin
-    perform public.retencao_apagar_lote('login_attempts', 0);
+    perform public.retencao_apagar_lote('webhook_flush_metrics', 0);
   exception when others then
     return;
   end;
@@ -64,7 +48,7 @@ do $$
 declare v_antes integer; v_depois integer;
 begin
   select count(*) into v_antes from public.retencao_execucoes;
-  perform public.retencao_apagar_lote('login_attempts', 90);
+  perform public.retencao_apagar_lote('webhook_flush_metrics', 30);
   select count(*) into v_depois from public.retencao_execucoes;
   if v_depois <= v_antes then
     raise exception 'FALHA 5: retencao_execucoes nao registrou a rodada';
@@ -113,7 +97,7 @@ do $$
 declare v_antes integer; v_depois integer;
 begin
   select count(*) into v_antes from public.audit_logs;
-  perform public.retencao_apagar_lote('login_attempts', 90);
+  perform public.retencao_apagar_lote('webhook_flush_metrics', 30);
   perform public.retencao_limpar_cron_detalhes(7);
   select count(*) into v_depois from public.audit_logs;
   if v_antes <> v_depois then
@@ -124,10 +108,10 @@ end $$;
 -- 10) cron agendado
 do $$
 begin
-  if not exists (select 1 from cron.job where jobname = 'retencao-logs-diaria' and active) then
-    raise exception 'FALHA 10: cron retencao-logs-diaria ausente ou inativo';
+  if not exists (select 1 from cron.job where jobname = 'retencao_logs_diaria' and active) then
+    raise exception 'FALHA 10: a limpeza do contador tecnico deixou de rodar';
   end if;
 end $$;
 
-select 'retencao_logs: 10 cenarios OK' as resultado;
+select 'retencao_logs: 9 cenarios OK' as resultado;
 rollback;

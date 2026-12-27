@@ -59,33 +59,12 @@ Deno.serve(async (req) => {
     const { error: rateErr } = await supabase
       .from("rate_limit_logs")
       .delete()
+      // O pedido bloqueado e registro de seguranca: fica.
+      .not("is_blocked", "is", true)
       .lt("created_at", sevenDaysAgo);
     results.rate_limit_logs = rateErr ? `error: ${rateErr.message}` : "cleaned";
 
-    // 3. Clean resolved rate limit alerts (older than 30 days)
-    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString();
-    const { error: alertErr } = await supabase
-      .from("rate_limit_alerts")
-      .delete()
-      .eq("is_resolved", true)
-      .lt("created_at", thirtyDaysAgo);
-    results.rate_limit_alerts = alertErr ? `error: ${alertErr.message}` : "cleaned";
-
-    // 4. Clean old login attempts (older than 90 days)
-    const ninetyDaysAgo = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
-    const { error: loginErr } = await supabase
-      .from("login_attempts")
-      .delete()
-      .lt("created_at", ninetyDaysAgo);
-    results.login_attempts = loginErr ? `error: ${loginErr.message}` : "cleaned";
-
-    // 5. Clean expired account lockouts
-    const { error: lockoutErr } = await supabase
-      .from("account_lockouts")
-      .delete()
-      .lt("locked_until", new Date().toISOString())
-      .not("locked_until", "is", null);
-    results.account_lockouts = lockoutErr ? `error: ${lockoutErr.message}` : "cleaned";
+    // Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono).
 
     // Log cleanup event
     const { error: cleanupAuditErr } = await supabase.from("audit_logs").insert({
