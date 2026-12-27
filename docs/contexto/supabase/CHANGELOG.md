@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 20:08 UTC
+
+- **colunas** adicionado (6): `public.ia_uso_diario.avisado_em`, `public.ia_uso_diario.chamadas`, `public.ia_uso_diario.dia`, `public.ia_uso_diario.funcao`, `public.ia_uso_diario.recusadas`, `public.ia_uso_diario.teto`
+- **constraints** adicionado (5): `public.ia_uso_diario.ia_uso_diario_chamadas_check`, `public.ia_uso_diario.ia_uso_diario_funcao_check`, `public.ia_uso_diario.ia_uso_diario_pkey`, `public.ia_uso_diario.ia_uso_diario_recusadas_check`, `public.ia_uso_diario.ia_uso_diario_teto_check`
+- **cron jobs** alterado (4): `83:purge-webhook-inbox`, `86:retencao-logs-diaria`, `92:retencao_logs_diaria`, `93:cleanup-lock-conflicts-weekly`
+- **edge functions** alterado (6): `cleanup-lock-conflicts`, `database-cleanup`, `generate-coaching-plan`, `translate-summary`, `translate-utterance`, `voice-command`
+- **functions** adicionado (1): `public.ia_reservar(p_funcao text)`
+- **functions** alterado (9): `public.cleanup_old_data()`, `public.cleanup_old_logs()`, `public.is_admin()`, `public.is_admin_or_supervisor()`, `public.purgar_cron_job_run_details(p_dias integer)`, `public.purgar_logs_por_classe(p_lote integer)`, `public.purge_webhook_inbox(p_dias integer)`, `public.record_successful_login(p_email text, p_ip_address text, p_user_agent text)`, `public.retencao_apagar_lote(p_tabela text, p_prazo_dias integer, p_lote integer)`
+- **grants** adicionado (2): `public.ia_uso_diario:authenticated`, `public.ia_uso_diario:service_role`
+- **indexes** adicionado (1): `public.ia_uso_diario_pkey`
+- **policies (RLS)** adicionado (1): `public.ia_uso_diario.ia_uso_so_admin_le`
+- **tabelas** adicionado (1): `public.ia_uso_diario`
+
 ## 2026-12-27 15:19 UTC
 
 - **edge functions** alterado (12): `analyze-call`, `elevenlabs-conversation-token`, `export-data-lake`, `generate-coaching`, `generate-summary`, `ldap-sync`, `ocr-virtual-fax`, `sip-config`, `verify-voice`, `voip-failover-notifier`, `voip-trunks-manage`, `whatsapp-inbound`

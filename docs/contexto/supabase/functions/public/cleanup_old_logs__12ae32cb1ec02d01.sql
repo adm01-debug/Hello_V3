@@ -4,10 +4,9 @@ CREATE OR REPLACE FUNCTION public.cleanup_old_logs()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-BEGIN
-  -- audit_logs NAO entra: auditoria e guardada para sempre (regra do dono).
-  DELETE FROM public.performance_metrics WHERE created_at < now() - interval '30 days';
-  DELETE FROM public.rate_limit_logs WHERE created_at < now() - interval '7 days';
-  DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';
-END;
+begin
+  delete from public.performance_metrics where created_at < now() - interval '30 days';
+  -- O pedido bloqueado e registro de seguranca: fica.
+  delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;
+end;
 $function$

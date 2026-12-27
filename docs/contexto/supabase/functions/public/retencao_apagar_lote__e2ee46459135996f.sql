@@ -8,9 +8,8 @@ declare
   v_total integer := 0;
   v_lote integer;
 begin
-  if p_tabela not in ('login_attempts','call_quality_metrics','voip_trunk_health_checks',
-                      'rls_audit_logs','webhook_flush_metrics') then
-    raise exception 'retencao_apagar_lote: tabela nao permitida %', p_tabela;
+  if p_tabela not in ('voip_trunk_health_checks', 'webhook_flush_metrics') then
+    raise exception 'retencao_apagar_lote: % guarda registro e nao se apaga', p_tabela;
   end if;
   if p_prazo_dias < 1 then
     raise exception 'retencao_apagar_lote: prazo invalido %', p_prazo_dias;

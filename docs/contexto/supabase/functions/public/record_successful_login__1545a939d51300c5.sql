@@ -4,12 +4,12 @@ CREATE OR REPLACE FUNCTION public.record_successful_login(p_email text, p_ip_add
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-BEGIN
-  -- Record the attempt
-  INSERT INTO public.login_attempts (email, ip_address, user_agent, success)
-  VALUES (LOWER(p_email), p_ip_address, p_user_agent, true);
-  
-  -- Reset lockout
-  DELETE FROM public.account_lockouts WHERE email = LOWER(p_email);
-END;
+begin
+  insert into public.login_attempts (email, ip_address, user_agent, success)
+  values (lower(p_email), p_ip_address, p_user_agent, true);
+
+  update public.account_lockouts
+     set failed_attempts = 0, locked_until = null, updated_at = now()
+   where email = lower(p_email) and (failed_attempts <> 0 or locked_until is not null);
+end;
 $function$

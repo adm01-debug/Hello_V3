@@ -97,6 +97,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.hold_events](tables/public/hold_events.md) | table | sim | 8 | 7 | sim |  |
 | [public.holidays](tables/public/holidays.md) | table | sim | 2 | 7 | não |  |
 | [public.hot_desking_stations](tables/public/hot_desking_stations.md) | table | sim | 3 | 11 | não |  |
+| [public.ia_uso_diario](tables/public/ia_uso_diario.md) | table | sim | 1 | 6 | não | Chamadas de IA por funcao e dia (Sao Paulo). Quem escreve e so ia_reservar(). `teto` = o que valia na ultima chamada. |
 | [public.index_drop_audit](tables/public/index_drop_audit.md) | table | sim | 1 | 8 | não |  |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 2 | 6 | não |  |
 | [public.kb_article_history](tables/public/kb_article_history.md) | table | sim | 1 | 9 | não |  |

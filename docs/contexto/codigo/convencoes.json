@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(avaliacoes): servidor consegue gravar avaliação em rascunho (#960)",
    "fix(ia): quatro funções escolhem o provedor de IA por configuração, com reserva (#956)",
    "feat(ia): teto de chamadas de IA por função e por dia, com aviso ao administrador (#958)",
    "[NAO APLICAR AINDA] fix(banco): registro de login, auditoria e histórico deixa de ser apagado (#950)",
-   "docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)",
-   "fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)"
+   "docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)"
   ]
  },
  "pr_template": null,

@@ -258,6 +258,7 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.hot_desking_stations | Admins can manage stations | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` |  |
 | public.hot_desking_stations | Authenticated can view stations | SELECT | PERMISSIVE | authenticated | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.hot_desking_stations | Users can update own station or admins all | UPDATE | PERMISSIVE | authenticated | `(is_admin_or_supervisor() OR (current_user_name = ( SELECT user_profiles.full_name    FROM user_profiles   WHERE (user_profiles.id = ( SELECT auth.uid() AS uid)))))` |  |
+| public.ia_uso_diario | ia_uso_so_admin_le | SELECT | PERMISSIVE | authenticated | `( SELECT is_admin() AS is_admin)` |  |
 | public.index_drop_audit | Admins podem ler histórico de DROP INDEX | SELECT | PERMISSIVE | authenticated | `is_admin()` |  |
 | public.ip_whitelist | Admins can manage ip_whitelist | ALL | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |
 | public.ip_whitelist | Admins can view ip_whitelist | SELECT | PERMISSIVE | authenticated | `(get_user_role() = 'admin'::text)` |  |

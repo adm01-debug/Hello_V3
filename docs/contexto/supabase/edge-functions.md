@@ -20,7 +20,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | check-goals | check-goals | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/check-goals/index.ts |
 | check-hold-alerts | check-hold-alerts | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/check-hold-alerts/index.ts |
 | check-queue-metrics | check-queue-metrics | ACTIVE | 21 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/check-queue-metrics/index.ts |
-| cleanup-lock-conflicts | cleanup-lock-conflicts | ACTIVE | 71 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/cleanup-lock-conflicts/index.ts |
+| cleanup-lock-conflicts | cleanup-lock-conflicts | ACTIVE | 72 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/cleanup-lock-conflicts/index.ts |
 | cleanup-recordings | cleanup-recordings | ACTIVE | 53 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/cleanup-recordings/index.ts |
 | compute-account-health | compute-account-health | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/compute-account-health/index.ts |
 | compute-adherence | compute-adherence | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/compute-adherence/index.ts |
@@ -28,7 +28,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | compute-deal-health | compute-deal-health | ACTIVE | 20 | sim | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/compute-deal-health/index.ts |
 | data-lake-flush | data-lake-flush | ACTIVE | 68 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/data-lake-flush/index.ts |
 | database-backup | database-backup | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/database-backup/index.ts |
-| database-cleanup | database-cleanup | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/database-cleanup/index.ts |
+| database-cleanup | database-cleanup | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/database-cleanup/index.ts |
 | detect-churn-risk | detect-churn-risk | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/detect-churn-risk/index.ts |
 | detect-key-moments | detect-key-moments | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/detect-key-moments/index.ts |
 | dialer-pacing-tick | dialer-pacing-tick | ACTIVE | 66 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/dialer-pacing-tick/index.ts |
@@ -43,7 +43,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | forecast-deals | forecast-deals | ACTIVE | 23 | sim | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/forecast-deals/index.ts |
 | fuzz-test-runner | fuzz-test-runner | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/fuzz-test-runner/index.ts |
 | generate-coaching | generate-coaching | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching/index.ts |
-| generate-coaching-plan | generate-coaching-plan | ACTIVE | 19 | não | file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/generate-coaching-plan/index.ts |
+| generate-coaching-plan | generate-coaching-plan | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching-plan/index.ts |
 | generate-coaching-track | generate-coaching-track | ACTIVE | 25 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching-track/index.ts |
 | generate-meeting-summary | generate-meeting-summary | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-meeting-summary/index.ts |
 | generate-summary | generate-summary | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-summary/index.ts |
@@ -71,13 +71,13 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | sync-crm-queue | sync-crm-queue | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sync-crm-queue/index.ts |
 | teams-fetch-recordings | teams-fetch-recordings | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/teams-fetch-recordings/index.ts |
 | transcribe-recording | transcribe-recording | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/transcribe-recording/index.ts |
-| translate-summary | translate-summary | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/translate-summary/index.ts |
-| translate-utterance | translate-utterance | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/translate-utterance/index.ts |
+| translate-summary | translate-summary | ACTIVE | 26 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/translate-summary/index.ts |
+| translate-utterance | translate-utterance | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/translate-utterance/index.ts |
 | turn-credentials | turn-credentials | ACTIVE | 2 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/turn-credentials/index.ts |
 | validate-geo | validate-geo | ACTIVE | 26 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/validate-geo/index.ts |
 | validate-ip | validate-ip | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/validate-ip/index.ts |
 | verify-voice | verify-voice | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/verify-voice/index.ts |
-| voice-command | voice-command | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voice-command/index.ts |
+| voice-command | voice-command | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voice-command/index.ts |
 | voice-transcribe | voice-transcribe | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voice-transcribe/index.ts |
 | voip-anomaly-detector | voip-anomaly-detector | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-anomaly-detector/index.ts |
 | voip-anomaly-remediation | voip-anomaly-remediation | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-anomaly-remediation/index.ts |

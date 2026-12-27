@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c72bd0356c` · branch `main` · 2026-12-27 19:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e758e72de2` · branch `main` · 2026-12-27 20:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -829,7 +829,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `geo_settings_exige_lista` | Ative o bloqueio geografico so depois de cadastrar ao menos um pais na lista do modo | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
 | `geo_restrictions_protege_ultimo` | Desligue o bloqueio geografico antes de remover o ultimo pais da lista | `supabase/migrations/20261204180000_geo_bloqueio_exige_lista.sql` |
 | `ldap_bind_password_upsert` | ldap_bind_password_upsert: senha vazia | `supabase/migrations/20261204300000_ldap_bind_secret_vault.sql` |
-| `call_scorecards_valida_transicao` | Somente supervisor ou admin altera uma avaliacao ja enviada | `supabase/migrations/20261204320000_call_scorecards_transicao_status.sql` |
 | `voip_trunks_sem_senha_legada` | etapa 022: gravacao em sip_password_encrypted desativada; use voip_trunk_secret_upsert (Vault) | `supabase/migrations/20261204340000_voip_trunk_senha_pendente_etapa021.sql` |
 | `descartar_indice` | indice % nunca foi medido como sem uso; rode registrar_indices_sem_uso() antes | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
 | `descartar_indice` | indice % nao existe | `supabase/migrations/20261205005500_indices_sem_uso_drop_and_recreate.sql` |
@@ -910,6 +909,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_regras_semear` | sistema_sem_regra_na_semente: % | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `tarefas_regras_ligar` | chaves_obrigatorias | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/teto_diario_ia_rls_test.sql` |
+| `call_scorecards_valida_transicao` | Somente supervisor ou admin altera uma avaliacao ja enviada | `supabase/voltas/20261227_avaliacao_nasce_rascunho.sql` |
 | `get_agent_financial_leaderboard` | authentication_required | `supabase/voltas/20261227_gravacoes.sql` |
 | `get_agent_financial_leaderboard` | admin_or_supervisor_only | `supabase/voltas/20261227_gravacoes.sql` |
 | `retencao_apagar_lote` | retencao_apagar_lote: tabela nao permitida % | `supabase/voltas/20261227_registros.sql` |

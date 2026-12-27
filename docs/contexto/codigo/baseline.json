@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c72bd0356ce5490abdf716d5f81d854cb5982255",
+  "commit": "e758e72de25794639b34bc37e43fc4e740dacfa7",
   "branch": "main",
-  "data_commit": "2026-12-27T15:48:09-03:00",
+  "data_commit": "2026-12-27T18:59:53Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "e758e72",
+    "data": "2026-12-27",
+    "assunto": "fix(avaliacoes): servidor consegue gravar avaliação em rascunho (#960)"
+   },
    {
     "sha": "c72bd03",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "9130066",
     "data": "2026-12-23",
     "assunto": "chore(design): auditoria de design e plano de 150 etapas (#922)"
-   },
-   {
-    "sha": "3d119cd",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)"
    }
   ],
-  "arquivos_mudados_7d": 433,
+  "arquivos_mudados_7d": 436,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "pasta": "src/pages/__tests__",
@@ -192,8 +192,8 @@
     "mudancas": 25
    },
    {
-    "pasta": "src/components/dialer",
-    "mudancas": 23
+    "pasta": "supabase/migrations/manifest.json",
+    "mudancas": 24
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2393,
+  "arquivos_total": 2396,
   "arquivos_codigo": 1702,
   "linhas_codigo": 231506,
   "rotas": 110,
@@ -326,9 +326,9 @@
   "hooks": 217,
   "edge_functions": 101,
   "tabelas": 184,
-  "migrations": 386,
+  "migrations": 387,
   "cron_jobs": 35,
-  "testes": 708,
+  "testes": 709,
   "workflows": 9,
   "scripts": 50,
   "docs_md": 153

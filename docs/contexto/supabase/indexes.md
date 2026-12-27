@@ -334,6 +334,7 @@ Uso e tamanho em `stats.md`.
 | public.holidays | holidays_pkey | btree | id | sim | sim |  |
 | public.holidays | idx_holidays_date | btree | date | não | sim |  |
 | public.hot_desking_stations | hot_desking_stations_pkey | btree | id | sim | sim |  |
+| public.ia_uso_diario | ia_uso_diario_pkey | btree | funcao, dia | sim | sim |  |
 | public.index_drop_audit | idx_index_drop_audit_admin_time | btree | admin_id, created_at | não | sim | `(admin_id IS NOT NULL)` |
 | public.index_drop_audit | idx_index_drop_audit_created_at | btree | created_at | não | sim |  |
 | public.index_drop_audit | index_drop_audit_pkey | btree | id | sim | sim |  |

@@ -491,9 +491,9 @@
         "name": "cleanup-lock-conflicts",
         "slug": "cleanup-lock-conflicts",
         "status": "ACTIVE",
-        "updated_at": 1797027709721,
+        "updated_at": 1798394819262,
         "verify_jwt": false,
-        "version": 71
+        "version": 72
       },
       {
         "created_at": 1795363063644,
@@ -587,9 +587,9 @@
         "name": "database-cleanup",
         "slug": "database-cleanup",
         "status": "ACTIVE",
-        "updated_at": 1797028371003,
+        "updated_at": 1798394820937,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -761,15 +761,15 @@
       },
       {
         "created_at": 1785928545315,
-        "entrypoint_path": "file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/generate-coaching-plan/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching-plan/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "generate-coaching-plan",
         "slug": "generate-coaching-plan",
         "status": "ACTIVE",
-        "updated_at": 1795506930203,
-        "verify_jwt": false,
-        "version": 19
+        "updated_at": 1798398592743,
+        "verify_jwt": true,
+        "version": 20
       },
       {
         "created_at": 1785928545315,
@@ -1103,9 +1103,9 @@
         "name": "translate-summary",
         "slug": "translate-summary",
         "status": "ACTIVE",
-        "updated_at": 1797029249969,
+        "updated_at": 1798398594614,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -1115,9 +1115,9 @@
         "name": "translate-utterance",
         "slug": "translate-utterance",
         "status": "ACTIVE",
-        "updated_at": 1797029253106,
+        "updated_at": 1798398596672,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1796507475346,
@@ -1175,9 +1175,9 @@
         "name": "voice-command",
         "slug": "voice-command",
         "status": "ACTIVE",
-        "updated_at": 1797029263870,
+        "updated_at": 1798398598977,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -15383,6 +15383,84 @@
         "position": 11,
         "schema": "public",
         "table": "hot_desking_stations",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "funcao",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dia",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chamadas",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recusadas",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "teto",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "avisado_em",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "ia_uso_diario",
         "type": "timestamp with time zone"
       },
       {
@@ -32553,6 +32631,92 @@
       },
       {
         "columns": [
+          "chamadas"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (chamadas >= 0)",
+        "name": "ia_uso_diario_chamadas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "funcao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (funcao ~ '^[a-z0-9-]{3,60}$'::text)",
+        "name": "ia_uso_diario_funcao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "funcao",
+          "dia"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (funcao, dia)",
+        "name": "ia_uso_diario_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "recusadas"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (recusadas >= 0)",
+        "name": "ia_uso_diario_recusadas_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "teto"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (teto >= 0)",
+        "name": "ia_uso_diario_teto_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "action"
         ],
         "deferrable": false,
@@ -36856,7 +37020,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": " SELECT public.purge_webhook_inbox(30); ",
           "database": "postgres",
           "jobid": 83,
@@ -36874,7 +37038,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\n  select public.retencao_limpar_cron_detalhes(7);\n  select public.retencao_apagar_lote('login_attempts', 90);\n  select public.retencao_apagar_lote('call_quality_metrics', 180);\n  select public.retencao_apagar_lote('voip_trunk_health_checks', 30);\n  select public.retencao_apagar_lote('rls_audit_logs', 30);\n  select public.retencao_apagar_lote('webhook_flush_metrics', 30);\n  ",
           "database": "postgres",
           "jobid": 86,
@@ -36911,7 +37075,7 @@
         },
         {
           "active": true,
-          "command": "\n      SELECT public.purgar_logs_por_classe(5000);\n      SELECT public.purgar_cron_job_run_details(30);\n    ",
+          "command": "select public.purgar_logs_por_classe(5000); select public.purgar_cron_job_run_details(7);",
           "database": "postgres",
           "jobid": 92,
           "jobname": "retencao_logs_diaria",
@@ -36919,7 +37083,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('cleanup-lock-conflicts'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = 'cleanup_lock_conflicts_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron')\n  );\n  ",
           "database": "postgres",
           "jobid": 93,
@@ -38659,7 +38823,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "f89fcffa8ffe2868",
+        "definition_sha": "83cb71be0e69c735",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -38712,7 +38876,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "be1cf33c8de47c0a",
+        "definition_sha": "92405a5083bca011",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -41682,6 +41846,45 @@
         "volatility": "stable"
       },
       {
+        "args": "p_funcao text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/ai-chat.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227050000_teto_diario_ia.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Reserva uma chamada de IA para a funcao hoje: {permitido, chamadas, teto}. So o servidor chama.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "89f4c9b9edda799f",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ia_reservar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_agent_id uuid, p_week_start date, p_calls integer, p_duration_seconds integer, p_badges integer, p_points integer, p_avg_satisfaction numeric, p_avg_performance numeric",
         "callers": {
           "code": [
@@ -41846,9 +42049,13 @@
             {
               "file": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261227050000_teto_diario_ia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 16,
+          "code_total_files": 17,
           "cron": [],
           "db": [
             "public.get_cron_health",
@@ -42005,7 +42212,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 101,
+          "code_total_files": 102,
           "cron": [],
           "db": [
             "public.call_scorecards_valida_transicao",
@@ -43377,9 +43584,13 @@
             {
               "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "92:retencao_logs_diaria"
           ],
@@ -43418,9 +43629,13 @@
             {
               "file": "supabase/migrations/20261207233000_revoke_anon_definer_restantes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "92:retencao_logs_diaria"
           ],
@@ -43433,12 +43648,12 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "258d538d1b58f9b4",
+        "definition_sha": "93547cf89b31f198",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "plpgsql",
+        "language": "sql",
         "leakproof": false,
         "name": "purgar_logs_por_classe",
         "owner": "postgres",
@@ -43470,7 +43685,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4b8ea3c3bbdb24ca",
+        "definition_sha": "8cd0f33afb8aa561",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43677,7 +43892,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "232000e2aa78c910",
+        "definition_sha": "caa1acfc3f2b9da3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43922,13 +44137,19 @@
             {
               "file": "supabase/migrations/20261204240000_retencao_logs_em_lotes.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "86:retencao-logs-diaria"
           ],
-          "db": [],
+          "db": [
+            "public.purgar_logs_por_classe"
+          ],
           "triggers": [],
           "views": []
         },
@@ -43937,7 +44158,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "19eacfe91140f872",
+        "definition_sha": "921c8c56213e2d0d",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -47454,6 +47675,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "hot_desking_stations"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "ia_uso_diario"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "ia_uso_diario"
         },
         {
           "grantee": "anon",
@@ -53766,6 +53999,21 @@
         "predicate": null,
         "schema": "public",
         "table": "hot_desking_stations"
+      },
+      {
+        "columns": [
+          "funcao",
+          "dia"
+        ],
+        "definition": "CREATE UNIQUE INDEX ia_uso_diario_pkey ON public.ia_uso_diario USING btree (funcao, dia)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ia_uso_diario_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "ia_uso_diario"
       },
       {
         "columns": [
@@ -62259,6 +62507,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "ia_uso_so_admin_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ia_uso_diario",
+        "using": "( SELECT is_admin() AS is_admin)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "Admins podem ler histórico de DROP INDEX",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -66980,6 +67240,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "hot_desking_stations",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Chamadas de IA por funcao e dia (Sao Paulo). Quem escreve e so ia_reservar(). `teto` = o que valia na ultima chamada.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "ia_uso_diario",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
