@@ -25,8 +25,9 @@ permissions:
   contents: read
 
 concurrency:
-  # Grupo proprio: no de publicacao, uma remocao derrubaria a publicacao que espera a vez.
-  group: remover-edge-function
+  # A mesma fila de deploy-edge.yml: publicar e remover ao mesmo tempo deixaria o ar diferente da main.
+  group: deploy-edge
+  queue: max
   cancel-in-progress: false
 
 jobs:
@@ -38,6 +39,9 @@ jobs:
       CONFIRMAR: ${{ inputs.confirmar }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # A ponta de agora: a pasta pode ter voltado enquanto esta remocao esperava a vez.
+          ref: ${{ github.ref }}
 
       - name: Conferir pedido
         run: |
