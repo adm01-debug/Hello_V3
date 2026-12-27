@@ -205,6 +205,12 @@ Deno.test("teto do mes: 429 com o motivo, sem ler nem enviar o audio", async () 
   assertEquals(r.chamadas.some((c) => c.includes("elevenlabs") || c.includes("/storage/")), false);
 });
 
+Deno.test("teto mal configurado: 503 com o motivo, sem ler nem enviar o audio", async () => {
+  const r = await transcrever({ vaga: { situacao: "configuracao_invalida" } });
+  assertEquals([r.status, r.corpo.code], [503, "CONFIGURACAO_INVALIDA"]);
+  assertEquals(r.chamadas.some((c) => c.includes("elevenlabs") || c.includes("/storage/")), false);
+});
+
 const [G1, G2, G3] = ["1", "2", "3"].map((n) => `4444444${n}-4444-4444-8444-444444444444`);
 const enviados = (r: { chamadas: string[] }) => r.chamadas.filter((c) => c.includes("elevenlabs")).length;
 
@@ -224,6 +230,11 @@ Deno.test("tarefa agendada: arquivo ausente conta como tentativa e nao segura a 
 Deno.test("tarefa agendada: servico recusando para na primeira", async () => {
   const r = await transcrever({ tarefa: { fila: [G1, G2, G3] }, servico: () => new Response("x", { status: 401 }) });
   assertEquals([r.corpo, enviados(r)], [{ UPSTREAM_UNAVAILABLE: 1 }, 1]);
+});
+
+Deno.test("tarefa agendada: teto mal configurado para na primeira, sem enviar", async () => {
+  const r = await transcrever({ tarefa: { fila: [G1, G2, G3], vagas: { [G1]: { situacao: "configuracao_invalida" } } } });
+  assertEquals([r.corpo, enviados(r)], [{ CONFIGURACAO_INVALIDA: 1 }, 0]);
 });
 
 Deno.test("tarefa agendada: sem a chave do servico nao reserva nada", async () => {

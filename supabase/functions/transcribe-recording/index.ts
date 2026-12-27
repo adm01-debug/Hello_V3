@@ -157,7 +157,7 @@ async function atenderTarefa(admin: Admin, cors: Record<string, string>): Promis
 
 /**
  * Transcreve as ligacoes novas que estao na fila, uma por vez. Falha em uma nao segura as outras: o banco conta as
- * tentativas e desiste depois da terceira. No teto do mes, cada uma e marcada `sem_texto` sem gastar.
+ * tentativas, espaca uma da outra e desiste depois da terceira. No teto do mes, cada uma e marcada `sem_texto` sem gastar.
  */
 async function transcreverNovas(admin: Admin): Promise<Record<string, number | string>> {
   const chave = Deno.env.get('ELEVENLABS_API_KEY');
@@ -180,8 +180,8 @@ async function transcreverNovas(admin: Admin): Promise<Record<string, number | s
       console.error('transcrever-novas: falha em uma gravacao', erro);
     }
     contagem[desfecho] = (contagem[desfecho] ?? 0) + 1;
-    // Servico fora ou recusando: as outras teriam o mesmo destino.
-    if (desfecho === 'UPSTREAM_UNAVAILABLE') break;
+    // Servico fora ou recusando, ou teto mal configurado: as outras teriam o mesmo destino.
+    if (desfecho === 'UPSTREAM_UNAVAILABLE' || desfecho === 'CONFIGURACAO_INVALIDA') break;
   }
   return contagem;
 }

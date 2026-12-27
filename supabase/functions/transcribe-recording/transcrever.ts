@@ -52,6 +52,9 @@ export async function transcreverGravacao(
   if (vaga?.situacao === 'sem_texto') {
     return recusar(429, 'TETO_DO_MES', 'O limite de transcrição deste mês foi usado. Esta ligação pode ser transcrita no mês que vem.');
   }
+  if (vaga?.situacao === 'configuracao_invalida') {
+    return recusar(503, 'CONFIGURACAO_INVALIDA', 'A transcrição está parada: o limite do mês está mal configurado. Os administradores já foram avisados.');
+  }
   if (vaga?.situacao === 'sem_fala') return recusar(422, 'SEM_FALA', 'Esta ligação já foi analisada e não tem fala.');
   if (vaga?.situacao !== 'reservada') return EM_ANDAMENTO;
 
