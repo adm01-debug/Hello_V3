@@ -10,10 +10,31 @@
 -- Depende da 20261227010000 e da 20261227011000. So recebe dado depois da carga do registro das antigas.
 -- Nada e apagado. Idempotente. Volta: supabase/voltas/20261227_texto_das_ligacoes_antigas.sql.
 
+-- Cada fala e [quem, texto, inicio, fim]. O texto gravado nao se altera nem se substitui: o que entrasse errado ficaria
+-- errado para sempre, entao a tabela so aceita o que a leitura sabe abrir.
+create or replace function public.transcricao_trechos_validos(p_trechos jsonb)
+returns boolean
+language sql
+immutable
+set search_path = ''
+as $fn$
+  select case
+    when jsonb_typeof(p_trechos) is distinct from 'array' then false
+    when jsonb_array_length(p_trechos) = 0 then false
+    else (select bool_and(case
+        when jsonb_typeof(f) <> 'array' then false
+        when jsonb_array_length(f) <> 4 then false
+        when jsonb_typeof(f -> 0) <> 'string' or jsonb_typeof(f -> 1) <> 'string'
+          or jsonb_typeof(f -> 2) <> 'number' or jsonb_typeof(f -> 3) <> 'number' then false
+        else f ->> 1 ~ '\S' and (f ->> 2)::numeric >= 0 and (f ->> 3)::numeric >= (f ->> 2)::numeric end)
+      from jsonb_array_elements(p_trechos) f) end
+$fn$;
+revoke all on function public.transcricao_trechos_validos(jsonb) from public, anon, authenticated;
+
 create table if not exists public.transcricoes_antigas (
   ligacao_id    uuid primary key references public.call_sessions(id) on delete restrict,
   -- [[quem fala, texto, inicio, fim], ...] na ordem da conversa
-  trechos       jsonb not null check (jsonb_typeof(trechos) = 'array' and jsonb_array_length(trechos) > 0),
+  trechos       jsonb not null check (public.transcricao_trechos_validos(trechos)),
   segundos      numeric not null check (segundos > 0),
   modelo        text not null,
   audio_sha256  text not null check (audio_sha256 ~ '^[0-9a-f]{64}$'),
@@ -33,6 +54,10 @@ create trigger nao_trunca before truncate on public.transcricoes_antigas
 drop trigger if exists texto_fixo on public.transcricoes_antigas;
 create trigger texto_fixo before update on public.transcricoes_antigas
   for each row execute function public.gravacao_nao_muda('ligacao_id', 'trechos', 'audio_sha256');
+-- `always`: vale tambem em sessao que desliga gatilhos comuns.
+alter table public.transcricoes_antigas enable always trigger nao_apaga;
+alter table public.transcricoes_antigas enable always trigger nao_trunca;
+alter table public.transcricoes_antigas enable always trigger texto_fixo;
 
 -- ---------------------------------------------------------------------------
 -- Leitura
@@ -80,6 +105,7 @@ grant execute on function public.ligacoes_com_texto(uuid[]), public.transcricao_
 -- ---------------------------------------------------------------------------
 -- Carga
 -- ---------------------------------------------------------------------------
+-- Uma ligacao com dado invalido nao derruba as outras do lote: volta em `recusadas`, e nada dela e gravado.
 create or replace function public.carga_bitrix_textos(p_lote jsonb)
 returns jsonb
 language plpgsql
@@ -87,24 +113,33 @@ security definer
 set search_path = ''
 as $fn$
 declare
-  v_saida jsonb;
+  v_item        jsonb;
+  v_ligacao     uuid;
+  v_n           integer;
+  v_recebidas   integer := 0;
+  v_inseridas   integer := 0;
+  v_sem_ligacao jsonb := '[]';
+  v_recusadas   jsonb := '[]';
 begin
-  with entrada as (
-    select e.*, s.id as ligacao_id
-      from jsonb_to_recordset(p_lote) as e(ref text, trechos jsonb, segundos numeric, modelo text, audio_sha256 text, transcrita_em timestamptz)
-      left join public.call_sessions s on s.origem_sistema = 'bitrix' and s.origem_ref = e.ref
-  ), nova as (
-    insert into public.transcricoes_antigas (ligacao_id, trechos, segundos, modelo, audio_sha256, transcrita_em)
-    select ligacao_id, trechos, segundos, modelo, audio_sha256, transcrita_em from entrada where ligacao_id is not null
-    on conflict (ligacao_id) do nothing
-    returning 1
-  )
-  select jsonb_build_object(
-    'recebidas',   (select count(*) from entrada),
-    'inseridas',   (select count(*) from nova),
-    'sem_ligacao', coalesce((select jsonb_agg(ref) from entrada where ligacao_id is null), '[]'))
-    into v_saida;
-  return v_saida;
+  for v_item in select jsonb_array_elements(p_lote) loop
+    v_recebidas := v_recebidas + 1;
+    select s.id into v_ligacao from public.call_sessions s where s.origem_sistema = 'bitrix' and s.origem_ref = v_item ->> 'ref';
+    if not found then
+      v_sem_ligacao := v_sem_ligacao || jsonb_build_array(v_item ->> 'ref');
+      continue;
+    end if;
+    begin
+      insert into public.transcricoes_antigas (ligacao_id, trechos, segundos, modelo, audio_sha256, transcrita_em)
+      select v_ligacao, e.trechos, e.segundos, e.modelo, e.audio_sha256, e.transcrita_em
+        from jsonb_to_record(v_item) as e(trechos jsonb, segundos numeric, modelo text, audio_sha256 text, transcrita_em timestamptz)
+      on conflict (ligacao_id) do nothing;
+      get diagnostics v_n = row_count;
+      v_inseridas := v_inseridas + v_n;
+    exception when data_exception or integrity_constraint_violation then
+      v_recusadas := v_recusadas || jsonb_build_array(v_item ->> 'ref');
+    end;
+  end loop;
+  return jsonb_build_object('recebidas', v_recebidas, 'inseridas', v_inseridas, 'sem_ligacao', v_sem_ligacao, 'recusadas', v_recusadas);
 end;
 $fn$;
 

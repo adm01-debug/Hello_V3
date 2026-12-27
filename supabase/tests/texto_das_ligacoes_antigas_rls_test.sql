@@ -65,8 +65,17 @@ begin
   insert into public.call_sessions (id, caller_name, caller_phone, agent_name, status) values (pg_temp.id('s_hello'), 'Cliente ficticio', '0', 'Ana Vel', 'completed');
 
   -- ---- 1. carga: entra uma vez, e a que nao acha a ligacao volta pelo numero -------------------
-  perform pg_temp.cobrar('carga', public.carga_bitrix_textos(pg_temp.lote(array['vel-1','vel-2','vel-9'])), '{"recebidas":3,"inseridas":2,"sem_ligacao":["vel-9"]}'::jsonb);
-  perform pg_temp.cobrar('repetir nao duplica nem troca', public.carga_bitrix_textos(pg_temp.lote(array['vel-1','vel-2'])), '{"recebidas":2,"inseridas":0,"sem_ligacao":[]}'::jsonb);
+  perform pg_temp.cobrar('carga', public.carga_bitrix_textos(pg_temp.lote(array['vel-1','vel-2','vel-9'])), '{"recebidas":3,"inseridas":2,"sem_ligacao":["vel-9"],"recusadas":[]}'::jsonb);
+  perform pg_temp.cobrar('repetir nao duplica nem troca', public.carga_bitrix_textos(pg_temp.lote(array['vel-1','vel-2'])), '{"recebidas":2,"inseridas":0,"sem_ligacao":[],"recusadas":[]}'::jsonb);
+  -- O texto nao se altera depois: o que a leitura nao abriria nao pode entrar, e nao leva os outros junto.
+  for v_p in select * from (values
+      ('tempo em palavras', '{"trechos": [["a","x","tres",4]]}'), ('sem fim', '{"trechos": [["a","x",1,null]]}'), ('fala de 3 campos', '{"trechos": [["a","x",1]]}'),
+      ('texto em branco', '{"trechos": [["a"," \n ",1,2]]}'), ('fim antes do inicio', '{"trechos": [["a","x",2,1]]}'), ('uma fala boa e uma ruim', '{"trechos": [["a","x",1,2],"b"]}'),
+      ('sem falas', '{"trechos": []}'), ('falas ausentes', '{"trechos": null}'), ('duracao em palavras', '{"segundos": "um"}'), ('duracao zero', '{"segundos": 0}'),
+      ('data invalida', '{"transcrita_em": "ontem cedo"}'), ('sem modelo', '{"modelo": null}'), ('arquivo sem impressao digital', '{"audio_sha256": "x"}')) x(caso, troca) loop
+    perform pg_temp.cobrar('recusa ' || v_p.caso, public.carga_bitrix_textos(jsonb_build_array((pg_temp.lote(array['vel-3']) -> 0) || v_p.troca::jsonb) || pg_temp.lote(array['vel-1'])),
+      '{"recebidas":2,"inseridas":0,"sem_ligacao":[],"recusadas":["vel-3"]}'::jsonb);
+  end loop;
   perform pg_temp.cobrar('conferencia', (select count(*) || '/' || sum(segundos) from public.transcricoes_antigas where ligacao_id in (pg_temp.id('s_ana'), pg_temp.id('s_beto'))), '2/120');
   perform pg_temp.cobrar('soma da conferencia', (public.carga_bitrix_conferir_textos() ->> 'com_texto')::bigint, (select count(*) from public.transcricoes_antigas));
 
@@ -91,6 +100,9 @@ begin
 
   -- ---- 4. nao se apaga nem se altera ----------------------------------------------------------------------
   perform pg_temp.cobrar('nao apaga', pg_temp.tentar('delete from public.transcricoes_antigas'), '42501');
+  perform set_config('session_replication_role', 'replica', true);
+  perform pg_temp.cobrar('nem com os gatilhos comuns desligados', pg_temp.tentar('delete from public.transcricoes_antigas'), '42501');
+  perform set_config('session_replication_role', 'origin', true);
   perform pg_temp.cobrar('nao troca o texto', pg_temp.tentar(format('update public.transcricoes_antigas set trechos = ''[["x","y",0,1]]'' where ligacao_id = %L', pg_temp.id('s_ana'))) in ('-', '0'), false);
   perform pg_temp.cobrar('quem executa', (select string_agg(r || ':' || has_function_privilege(r, 'public.transcricao_antiga(uuid)', 'execute') || '/' || has_function_privilege(r, 'public.carga_bitrix_textos(jsonb)', 'execute'), ' ' order by r)
     from unnest(array['anon','authenticated','service_role']) r), 'anon:false/false authenticated:true/false service_role:false/true');
