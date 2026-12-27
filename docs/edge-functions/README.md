@@ -88,7 +88,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `redact-sensitive-audio` | `Deno.serve` no lugar do `serve` do std: o teste de acesso que a main trouxe | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 164 |
 | `request-password-reset` | — | publico | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | — | 177 |
 | `rls-audit` | RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor. | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 97 |
-| `score-call` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 4 / e2e 0 | `DEEPSEEK_API_KEY` | 151 |
+| `score-call` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 5 / e2e 0 | `DEEPSEEK_API_KEY` | 151 |
 | `score-call-attempt` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 165 |
 | `search-calls` | — | autenticado | — | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 223 |
 | `send-notification` | — | admin/supervisor | sim | sim | — | src 2 / mig 0 / edge 1 / e2e 0 | — | 258 |
@@ -99,7 +99,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `sync-crm-queue` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 136 |
 | `teams-fetch-recordings` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_TENANT_ID` | 207 |
 | `transcribe-recording` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 1 / e2e 0 | `ELEVENLABS_API_KEY` | 269 |
-| `translate-summary` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 103 |
+| `translate-summary` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 97 |
 | `translate-utterance` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 83 |
 | `turn-credentials` | TURN credentials — credencial efemera para o relay do softphone (etapa 024). | publico | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `TURN_SHARED_SECRET`, `TURN_URL` | 64 |
 | `validate-geo` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `IP_API_KEY` | 222 |

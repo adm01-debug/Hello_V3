@@ -1,6 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { resilientFetch } from '../_shared/resilience.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from '../_shared/validator.ts';
 import { TranslateSummaryBodySchema } from '../_shared/ai-body-schemas.ts';
@@ -66,15 +65,10 @@ Deno.serve(async (req) => {
 
     let aiRes: Response;
     try {
-      ({ resposta: aiRes } = await conversarComIa({
+      ({ resposta: aiRes } = await conversarComIa('translate-summary', {
         messages: [{ role: 'system', content: sys }, { role: 'user', content: usr }],
         response_format: { type: 'json_object' },
-      }, {
-        enviar: (url, init, provedor) => resilientFetch(`ia:translate-summary:${provedor}`, url, init, {
-          retry: { retries: 2, baseDelayMs: 400 },
-          breaker: { failureThreshold: 5, openDurationMs: 30_000 },
-        }),
-      }));
+      }, { insistir: true }));
     } catch (err) {
       if (!(err instanceof IaIndisponivelError)) throw err;
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });

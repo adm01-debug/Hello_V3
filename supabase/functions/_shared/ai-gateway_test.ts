@@ -54,3 +54,10 @@ Deno.test('chat de IA: toda edge usa o ponto unico, sem endereco nem modelo prop
     .map(({ nome }) => nome);
   assertEquals(foraDoPadrao, []);
 });
+
+Deno.test('chat de IA: cada edge pede vaga no teto do dia com o proprio nome', async () => {
+  const trocadas = (await fontesDasEdges()).flatMap(({ nome, fonte }) =>
+    [...fonte.matchAll(/conversarComIa\(\s*([^,\s]+)/g)].filter((m) => m[1].slice(1, -1) !== nome).map((m) => `${nome}: ${m[1]}`)
+  );
+  assertEquals(trocadas, []);
+});

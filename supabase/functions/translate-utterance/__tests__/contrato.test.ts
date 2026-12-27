@@ -19,7 +19,7 @@
 
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { capturarHandler } from "../../_shared/__tests__/capture-handler.ts";
-import { comBackendFalso } from "../../_shared/testing/backend-falso.ts";
+import { chamadasDe, comBackendFalso, type Registro } from "../../_shared/testing/backend-falso.ts";
 import {
   INVALID_JSON_CODE,
   INVALID_JSON_MESSAGE,
@@ -42,7 +42,7 @@ function semear(nome: string, valor: string) {
 }
 
 // Sem URL/ANON o `createClient` de `index.ts:22-26` estoura antes da validacao;
-// sem DEEPSEEK_API_KEY o caminho valido para no 500 de `index.ts:43-45`.
+// sem chave de IA nenhuma o caminho valido para em 503.
 semear("SUPABASE_URL", "https://test.invalid");
 semear("SUPABASE_ANON_KEY", "anon-obviamente-falsa");
 semear("SUPABASE_SERVICE_ROLE_KEY", "service-role-obviamente-falsa");
@@ -225,3 +225,22 @@ Deno.test("translate-utterance: corpo ausente devolve 400 INVALID_JSON", async (
   assertEquals(res.status, 400);
   assertEquals((await res.json()).code, INVALID_JSON_CODE);
 });
+
+for (const [caso, resposta, mensagem] of [
+  ["teto do dia atingido", { body: { permitido: false, teto: 100 } }, "limite de uso"],
+  ["contador fora do ar", { status: 500, body: { message: "fora" } }, "conferir o limite"],
+] as const) {
+  Deno.test(`translate-utterance: ${caso} responde 503 com a mensagem e nao chama a IA`, async () => {
+    let registro: Registro[] = [];
+    const res = await comBackendFalso({ rpc: { ia_reservar: resposta } }, (r) => {
+      registro = r;
+      return handler(post(VALIDO)) as Promise<Response>;
+    });
+    assertEquals(res.status, 503);
+    const corpo = await res.json();
+    assertEquals(corpo.code, "UPSTREAM_UNAVAILABLE");
+    assert(corpo.error.includes(mensagem), corpo.error);
+    assertEquals(chamadasDe(registro, "rpc/ia_reservar").map((r) => JSON.parse(r.corpo!)), [{ p_funcao: "translate-utterance" }]);
+    assertEquals(chamadasDe(registro, "chat/completions").length, 0);
+  });
+}

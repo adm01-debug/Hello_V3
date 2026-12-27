@@ -82,7 +82,7 @@ Responda em Markdown estruturado, tom motivador e direto.`;
 
     let aiRes: Response;
     try {
-      ({ resposta: aiRes } = await conversarComIa({ messages: [{ role: 'user', content: prompt }] }));
+      ({ resposta: aiRes } = await conversarComIa("generate-coaching-plan", { messages: [{ role: 'user', content: prompt }] }));
     } catch (err) {
       if (!(err instanceof IaIndisponivelError)) throw err;
       return json({ code: 'UPSTREAM_UNAVAILABLE', error: err.message }, 503);
