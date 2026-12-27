@@ -26,6 +26,11 @@ begin
   $q$ loop
     perform cron.alter_job(r.jobid, active := false);
   end loop;
+  -- O historico do agendador e contador tecnico: segue com 7 dias, como a rotina pausada fazia.
+  for r in execute $q$ select jobid from cron.job where jobname = 'retencao_logs_diaria' $q$ loop
+    perform cron.alter_job(r.jobid,
+      command := 'select public.purgar_logs_por_classe(5000); select public.purgar_cron_job_run_details(7);');
+  end loop;
 end
 $pausa$;
 
@@ -86,7 +91,36 @@ as $function$
     'webhook_flush_metrics',    public.retencao_apagar_lote('webhook_flush_metrics', 30, p_lote));
 $function$;
 
--- Sem agendamento e sem quem chame; so apagava registro.
+-- Login certo zera a contagem e solta a conta, sem apagar que ela ja foi bloqueada.
+create or replace function public.record_successful_login(
+  p_email text, p_ip_address text default null, p_user_agent text default null)
+returns void
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+begin
+  insert into public.login_attempts (email, ip_address, user_agent, success)
+  values (lower(p_email), p_ip_address, p_user_agent, true);
+
+  update public.account_lockouts
+     set failed_attempts = 0, locked_until = null, updated_at = now()
+   where email = lower(p_email) and (failed_attempts <> 0 or locked_until is not null);
+end;
+$function$;
+
+-- As duas de baixo so apagavam registro e nao tem mais o que fazer: recusam, para ninguem achar que limparam.
+create or replace function public.purge_webhook_inbox(p_dias integer default 30)
+returns integer
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+begin
+  raise exception 'purge_webhook_inbox: evento recebido nao se apaga (regra do dono)' using errcode = '0A000';
+end;
+$function$;
+
 create or replace function public.cleanup_old_data()
 returns void
 language plpgsql
@@ -100,6 +134,8 @@ end;
 $function$;
 
 revoke all on function public.cleanup_old_logs(), public.cleanup_old_data(), public.purgar_logs_por_classe(integer),
-                       public.retencao_apagar_lote(text, integer, integer) from public, anon, authenticated;
+                       public.retencao_apagar_lote(text, integer, integer), public.purge_webhook_inbox(integer),
+                       public.record_successful_login(text, text, text) from public, anon, authenticated;
 grant execute on function public.cleanup_old_logs(), public.cleanup_old_data(), public.purgar_logs_por_classe(integer),
-                          public.retencao_apagar_lote(text, integer, integer) to service_role;
+                          public.retencao_apagar_lote(text, integer, integer), public.purge_webhook_inbox(integer),
+                          public.record_successful_login(text, text, text) to service_role;

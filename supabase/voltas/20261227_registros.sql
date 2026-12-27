@@ -9,6 +9,10 @@ begin
       and jobname in ('purge-webhook-inbox', 'cleanup-lock-conflicts-weekly', 'retencao-logs-diaria') $q$ loop
     perform cron.alter_job(r.jobid, active := true);
   end loop;
+  for r in execute $q$ select jobid from cron.job where jobname = 'retencao_logs_diaria' $q$ loop
+    perform cron.alter_job(r.jobid,
+      command := 'select public.purgar_logs_por_classe(5000); select public.purgar_cron_job_run_details(30);');
+  end loop;
 end
 $religa$;
 
@@ -158,5 +162,47 @@ BEGIN
     WHERE created_at < now() - interval '90 days';
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION public.record_successful_login(
+  p_email TEXT,
+  p_ip_address TEXT DEFAULT NULL,
+  p_user_agent TEXT DEFAULT NULL
+)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $$
+BEGIN
+  -- Record the attempt
+  INSERT INTO public.login_attempts (email, ip_address, user_agent, success)
+  VALUES (LOWER(p_email), p_ip_address, p_user_agent, true);
+  
+  -- Reset lockout
+  DELETE FROM public.account_lockouts WHERE email = LOWER(p_email);
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION public.purge_webhook_inbox(p_dias integer DEFAULT 30)
+RETURNS integer
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $fn$
+DECLARE
+  v_removidas integer;
+BEGIN
+  IF p_dias < 1 THEN
+    RAISE EXCEPTION 'purge_webhook_inbox: retencao minima de 1 dia (recebido %)', p_dias;
+  END IF;
+
+  -- Nunca apaga o que ainda nao foi processado; isso esconderia falha.
+  DELETE FROM public.webhook_inbox
+   WHERE received_at < now() - make_interval(days => p_dias)
+     AND status IN ('processed', 'ignored', 'failed');
+  GET DIAGNOSTICS v_removidas = ROW_COUNT;
+  RETURN v_removidas;
+END;
+$fn$;
 
 commit;

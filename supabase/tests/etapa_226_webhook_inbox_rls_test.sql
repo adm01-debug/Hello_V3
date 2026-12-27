@@ -4,7 +4,7 @@
 --   2. o primeiro recebimento enfileira no CRM e marca 'queued';
 --   3. tipo sem mapeamento e guardado e marcado 'ignored' (nao se perde);
 --   4. anon/authenticated nao leem nem escrevem (RLS + grants);
---   5. a purga respeita a retencao e nao apaga o que ainda nao foi processado.
+--   5. a purga nunca apaga o que ainda nao foi processado e, depois da 20261227020000, recusa tudo.
 
 \set ON_ERROR_STOP on
 BEGIN;
@@ -88,10 +88,17 @@ BEGIN
   VALUES ('sonda226', 'evt-velho-processado', 'x', '{}'::jsonb, 'processed', now() - interval '40 days'),
          ('sonda226', 'evt-velho-recebido', 'x', '{}'::jsonb, 'received', now() - interval '40 days');
 
-  v_apagadas := public.purge_webhook_inbox(30);
-  IF v_apagadas < 1 THEN
-    RAISE EXCEPTION 'ETAPA_226: purga nao apagou o evento antigo ja processado';
-  END IF;
+  BEGIN
+    v_apagadas := public.purge_webhook_inbox(30);
+    IF v_apagadas < 1 THEN
+      RAISE EXCEPTION 'ETAPA_226: purga nao apagou o evento antigo ja processado';
+    END IF;
+  EXCEPTION WHEN feature_not_supported THEN
+    IF NOT EXISTS (SELECT 1 FROM public.webhook_inbox
+                    WHERE provider = 'sonda226' AND event_id = 'evt-velho-processado') THEN
+      RAISE EXCEPTION 'ETAPA_226: purga recusou mas o evento sumiu';
+    END IF;
+  END;
   IF NOT EXISTS (SELECT 1 FROM public.webhook_inbox
                   WHERE provider = 'sonda226' AND event_id = 'evt-velho-recebido') THEN
     RAISE EXCEPTION 'ETAPA_226: purga apagou evento ainda nao processado (esconde falha)';
