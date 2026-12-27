@@ -529,8 +529,8 @@ SQL
                where n.nspname = 'public' and c.relkind in ('r', 'p')
                  -- historico de migrations e deny-all: o gate testa esse revoke
                  and c.relname not in ('schema_migrations', 'migration_rollbacks')
-                 -- gravacao e registro de escuta: a 20261226173000 tira alteracao e exclusao
-                 and c.relname not in ('call_recordings', 'gravacao_escutas')
+                 -- gravacao e registro de escuta: a 20261227010000 tira alteracao e exclusao
+                 and c.relname not in ('call_recordings', 'gravacao_escutas', 'call_sessions')
                  -- tabelas fechadas por migration (webhook_inbox REVOKE ALL): o
                  -- default privilege entrega DML a authenticated, e devolver o
                  -- grant desfaria o revoke que o gate da etapa 226 confere.
