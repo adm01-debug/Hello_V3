@@ -1120,6 +1120,34 @@
       "observacao": "Entrada da carga unica das ligacoes antigas (scripts/carga-ligacoes-bitrix). Nao carrega dado. Substitui a 20261226174000, nunca aplicada."
     },
     {
+      "arquivo": "20261227020000_registros_nao_se_apagam.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "cleanup_old_logs"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "purgar_logs_por_classe"
+        }
+      ],
+      "observacao": "Pausa a exclusao de registro de login, auditoria e historico; a limpeza de contador tecnico continua."
+    },
+    {
+      "arquivo": "20261227050000_teto_diario_ia.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "ia_uso_diario"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ia_reservar"
+        }
+      ],
+      "observacao": "Teto de chamadas de IA por funcao e dia. Aplicar antes de publicar as funcoes que pedem vaga."
+    },
+    {
       "arquivo": "20261227060000_avaliacao_nasce_rascunho.sql",
       "objetos": [
         {
