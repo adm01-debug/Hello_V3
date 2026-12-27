@@ -7295,6 +7295,7 @@ export type Database = {
       user_profiles: {
         Row: {
           agent_id: string | null
+          colaborador_origem_id: string | null
           created_at: string
           dialer_filter_updated_at: string | null
           dialer_filter_updated_by_device: string | null
@@ -7318,6 +7319,7 @@ export type Database = {
         }
         Insert: {
           agent_id?: string | null
+          colaborador_origem_id?: string | null
           created_at?: string
           dialer_filter_updated_at?: string | null
           dialer_filter_updated_by_device?: string | null
@@ -7341,6 +7343,7 @@ export type Database = {
         }
         Update: {
           agent_id?: string | null
+          colaborador_origem_id?: string | null
           created_at?: string
           dialer_filter_updated_at?: string | null
           dialer_filter_updated_by_device?: string | null
