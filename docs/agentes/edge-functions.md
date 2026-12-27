@@ -43,6 +43,7 @@ corrigida na etapa 286 e tem teste em `_shared/__tests__/validate-schema_test.ts
 `deploy-edge.yml` publica a função quando muda qualquer arquivo que ela carrega: `index.ts`, vizinho (`handler.ts`,
 `schema.ts`) ou `_shared` importado (`scripts/ci/edges-a-publicar.mjs`). Função que não está no ar só entra se mudou a pasta
 dela: mexer em `_shared` não publica de carona. Mudar um `_shared` muito usado republica dezenas de funções.
+A conta parte da última publicação que deu certo: o que foi cancelado na fila ou falhou sobe na execução seguinte.
 
 ## Padrão de uma função nova
 

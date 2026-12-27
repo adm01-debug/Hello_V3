@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       funcao:
-        description: 'Função a publicar (com vazio, todas as que mudaram no último commit)'
+        description: 'Função a publicar (com vazio, todas as que mudaram desde a última publicação)'
         required: false
         default: ''
         type: string
@@ -33,9 +33,12 @@ on:
 
 permissions:
   contents: read
+  actions: read # le qual foi a ultima execucao que publicou
 
+# Uma por vez. O GitHub guarda uma em espera por grupo e cancela a anterior; o que ela publicaria entra na seguinte
+# (scripts/ci/base-da-publicacao.mjs). O disparo manual tem grupo proprio para nao derrubar a publicacao de um envio.
 concurrency:
-  group: deploy-edge
+  group: deploy-edge-${{ github.event_name }}
   cancel-in-progress: false
 
 jobs:
@@ -49,8 +52,7 @@ jobs:
           # job comeca -- nao o commit que disparou o run. Com dois merges em sequencia (05:37 e
           # 05:50 em 2026-12-13) o run do primeiro pegou o diff do segundo: as 4 edges de #860 foram
           # publicadas duas vezes e `request-password-reset` (#859) NUNCA foi publicada, ficando
-          # 500 em producao. `github.sha` e o commit que disparou, e o `git diff HEAD~1 HEAD` volta a
-          # ser exatamente o que esse push mudou.
+          # 500 em producao. `github.sha` e o commit que disparou.
           ref: ${{ inputs.ref || github.sha }}
           fetch-depth: 0
 
@@ -64,18 +66,24 @@ jobs:
           ENTRADA: ${{ inputs.funcao }}
           ANTES: ${{ github.event.before }}
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ -n "${ENTRADA:-}" ]; then
             lista="$(printf '%s' "$ENTRADA" | tr ',' ' ')"
           else
-            # O push pode trazer mais de um commit. Sem ponto de partida valido, vale o ultimo.
-            base=HEAD~1
-            if [ -n "${ANTES:-}" ] && git merge-base --is-ancestor "$ANTES" HEAD 2>/dev/null; then base="$ANTES"; fi
-            supabase functions list --project-ref cfmlmcdyjuotqobjapng -o json > /tmp/publicadas.json
-            # Entra a funcao que carrega qualquer arquivo mudado: index.ts, vizinho ou _shared importado.
-            lista="$(git diff --name-only "$base" HEAD -- supabase/functions \
-              | node scripts/ci/edges-a-publicar.mjs --publicadas /tmp/publicadas.json)"
+            # Tudo o que mudou desde o ultimo envio que publicou com sucesso, e nao so o que este mudou.
+            publicado="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-edge.yml/runs?branch=main&event=push&status=success&per_page=1" \
+              --jq '.workflow_runs[0].head_sha // ""')"
+            base="$(node scripts/ci/base-da-publicacao.mjs "$publicado" "${ANTES:-}")"
+            echo "ultima publicacao: ${publicado:-<nenhuma>} | comparando desde: ${base:-<nada>}"
+            lista=""
+            if [ -n "$base" ]; then
+              supabase functions list --project-ref cfmlmcdyjuotqobjapng -o json > /tmp/publicadas.json
+              # Entra a funcao que carrega qualquer arquivo mudado: index.ts, vizinho ou _shared importado.
+              lista="$(git diff --name-only "$base" HEAD -- supabase/functions \
+                | node scripts/ci/edges-a-publicar.mjs --publicadas /tmp/publicadas.json)"
+            fi
           fi
           echo "alvos: ${lista:-<nenhum>}"
           echo "lista=${lista}" >> "$GITHUB_OUTPUT"

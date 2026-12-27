@@ -25,7 +25,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-edge
+  # Grupo proprio: no de publicacao, uma remocao derrubaria a publicacao que espera a vez.
+  group: remover-edge-function
   cancel-in-progress: false
 
 jobs:

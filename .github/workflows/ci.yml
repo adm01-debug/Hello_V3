@@ -44,7 +44,7 @@ jobs:
         run: node scripts/ci/check-migrations.mjs
 
       - name: Escolha das funcoes a publicar
-        run: node --test scripts/ci/__tests__/edges-a-publicar.test.mjs
+        run: node --test scripts/ci/__tests__/edges-a-publicar.test.mjs scripts/ci/__tests__/base-da-publicacao.test.mjs
 
       # A copia vendor do kit promo-tarefas (supabase/functions/_shared/promo-tarefas,
       # eventos-despachante e supabase/promo-tarefas) e so copia: mudanca ali so
