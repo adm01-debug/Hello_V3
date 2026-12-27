@@ -1,7 +1,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.57.4';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, optional } from '../_shared/validator.ts';
+import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { ScoreCallAttemptBodySchema } from './schema.ts';
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -20,15 +21,17 @@ Deno.serve(async (req) => {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return json({ error: 'Unauthorized' }, 401, cors);
 
-    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400 do
-    // validador abaixo, nao no catch generico (500) do handler.
-    const body = await req.json().catch(() => null);
-    const result = validate(body, {
-      contact_id: optional(string()),
-      phone: string({ min: 6, max: 30 }),
-      region_code: optional(string({ max: 5 })),
-    });
-    if (!result.ok) return json({ error: 'Validation failed', details: result.errors }, 400, cors);
+    // Corpo ausente ou que nao seja JSON e pedido malformado: precisa cair no 400
+    // INVALID_JSON do contrato unico, nao no catch generico (500) do handler.
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return invalidJsonResponse(cors);
+    }
+
+    const result = parseContract(ScoreCallAttemptBodySchema, body, cors);
+    if (!result.ok) return result.response;
 
     const { contact_id, phone, region_code = 'BR' } = result.data;
 

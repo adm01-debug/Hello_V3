@@ -4,7 +4,8 @@
 // JWT obrigatório, CORS centralizado, dryRun opcional.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
-import { validate, string, oneOf, boolean, optional } from '../_shared/validator.ts';
+import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
+import { VoipAnomalyRemediationBodySchema } from './schema.ts';
 import { internalErrorResponse } from '../_shared/errors.ts';
 
 export type AnomalyKind = 'spike' | 'drift' | 'outage';
@@ -127,23 +128,17 @@ Deno.serve(async (req) => {
       });
     }
 
-    const body = await req.json().catch(() => ({}));
-    const parsed = validate(body, {
-      anomalyId: string({ min: 4, max: 128 }),
-      metric: oneOf('mos', 'jitter', 'volume'),
-      kind: oneOf('spike', 'drift', 'outage'),
-      dryRun: optional(boolean()),
-      notes: optional(string({ max: 500 })),
-    });
-    if (!parsed.ok) {
-      return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: 'Invalid params', details: parsed.errors, request_id: requestId }),
-        {
-          status: 400,
-          headers: { ...corsHeaders, 'Content-Type': 'application/json', 'x-request-id': requestId },
-        },
-      );
+    const errorHeaders = { ...corsHeaders, 'x-request-id': requestId };
+
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return invalidJsonResponse(errorHeaders, requestId);
     }
+
+    const parsed = parseContract(VoipAnomalyRemediationBodySchema, body, errorHeaders, requestId);
+    if (!parsed.ok) return parsed.response;
 
     const { anomalyId, metric, kind, dryRun, notes } = parsed.data;
     const plan = planRemediation(metric as AnomalyMetric, kind as AnomalyKind);

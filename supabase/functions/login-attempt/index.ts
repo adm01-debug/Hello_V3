@@ -3,12 +3,13 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { clientIpFromHeaders } from "../_shared/client-ip.ts";
 import { checkRateLimitDB } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
+import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { LoginAttemptBodySchema } from "./schema.ts";
 
 // A-019: as RPCs de lockout eram SECURITY DEFINER com EXECUTE para `anon`, entao
 // saber o email bastava para travar a conta de um operador (5 falhas) e para zerar
 // o contador. Elas passam a ser chamadas so aqui, com service role, e o unico
 // caminho publico fica limitado por IP.
-const ACOES = new Set(["check", "fail", "success"]);
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -27,16 +28,16 @@ Deno.serve(async (req) => {
       );
     }
 
-    const body = await req.json().catch(() => null) as { email?: unknown; action?: unknown } | null;
-    const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
-    const action = typeof body?.action === "string" ? body.action : "";
-
-    if (!email || email.length > 255 || !email.includes("@") || !ACOES.has(action)) {
-      return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: "Parametros invalidos" }),
-        { status: 400, headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" } },
-      );
+    let bruto: unknown;
+    try {
+      bruto = await req.json();
+    } catch {
+      return invalidJsonResponse(buildCorsHeaders(req));
     }
+
+    const validado = parseContract(LoginAttemptBodySchema, bruto, buildCorsHeaders(req));
+    if (!validado.ok) return validado.response;
+    const { email, action } = validado.data;
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,

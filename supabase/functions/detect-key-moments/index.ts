@@ -1,6 +1,7 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { optional, string, validate } from "../_shared/validator.ts";
+import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { DetectKeyMomentsBodySchema } from "./schema.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 
@@ -56,22 +57,17 @@ Deno.serve(async (req) => {
       );
     }
 
-    const body = await req.json();
-    const parsed = validate(body, {
-      callSessionId: string({ min: 1 }),
-      transcript: string({ min: 10, max: 50000 }),
-      persist: optional(string()),
-    });
-
-    if (!parsed.ok) {
-      return new Response(
-        JSON.stringify({ code: "BAD_REQUEST", error: "Invalid input", details: parsed.errors }),
-        {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-        },
-      );
+    // Corpo que nem chega a ser JSON responde 400 INVALID_JSON do contrato unico;
+    // antes o `await req.json()` cru estourava e caia no catch generico (500).
+    let corpoCru: unknown;
+    try {
+      corpoCru = await req.json();
+    } catch {
+      return invalidJsonResponse(corsHeaders);
     }
+
+    const parsed = parseContract(DetectKeyMomentsBodySchema, corpoCru, corsHeaders);
+    if (!parsed.ok) return parsed.response;
 
     const { callSessionId, transcript } = parsed.data;
     const persist = parsed.data.persist !== "false";

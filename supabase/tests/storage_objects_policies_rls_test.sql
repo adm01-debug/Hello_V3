@@ -76,11 +76,22 @@ declare
   v_bucket text;
   v_path text;
   v_lidas int;
+  v_le_de_volta int;
   v_chegou_ao_trigger int := 0;
   v_gravados int := 0;
 begin
   foreach v_bucket in array array['call-recordings', 'queue-audio', 'data-lake-exports', 'virtual-fax-docs'] loop
-    v_path := 'gate145/' || v_bucket || '/' || replace(gen_random_uuid()::text, '-', '') || '.txt';
+    -- Desde 20261227010000 a gravacao so entra em recordings/, nao se le de volta pelo cliente
+    -- (sai pela edge ouvir-gravacao), as exportacoes sao de admin e o fax e de quem enviou, gestor
+    -- ou admin (aqui a linha nasce sem dono). Antes dela, vale o de sempre.
+    v_path := case when v_bucket = 'call-recordings' then 'recordings/gate145-' else 'gate145/' || v_bucket || '/' end
+              || replace(gen_random_uuid()::text, '-', '') || '.txt';
+    v_le_de_volta := case
+      when to_regclass('public.gravacao_escutas') is null then 1
+      when v_bucket = 'call-recordings' then 0
+      when v_bucket = 'data-lake-exports' and not public.is_admin() then 0
+      when v_bucket = 'virtual-fax-docs' and not public.is_admin_or_supervisor() then 0
+      else 1 end;
 
     begin
       insert into storage.objects (bucket_id, name) values (v_bucket, v_path);
@@ -89,8 +100,8 @@ begin
     end;
 
     select count(*) into v_lidas from storage.objects where bucket_id = v_bucket and name = v_path;
-    if v_lidas <> 1 then
-      raise exception 'FALHA 3: authenticated nao le de volta o que gravou em %', v_bucket;
+    if v_lidas <> v_le_de_volta then
+      raise exception 'FALHA 3: leitura do que gravou em %: esperado %, obtido %', v_bucket, v_le_de_volta, v_lidas;
     end if;
 
     -- DELETE por SQL nunca chega a RLS: o trigger do storage recusa o comando para
@@ -117,7 +128,7 @@ begin
 
       -- Sem a exception acima, o DELETE passou: o trigger do storage nao bloqueou.
       select count(*) into v_lidas from storage.objects where bucket_id = v_bucket and name = v_path;
-      if v_lidas = 0 then
+      if v_lidas < v_le_de_volta then
         raise exception 'FALHA 3: DELETE por SQL passou em % — o trigger do storage deixou de bloquear', v_bucket;
       end if;
     else

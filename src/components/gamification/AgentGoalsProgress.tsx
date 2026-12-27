@@ -14,12 +14,6 @@ interface GoalProgress {
   current_performance: number | null;
 }
 
-interface SessionRow {
-  id: string;
-  agent_name: string | null;
-  agent_alias: string | null;
-}
-
 function average(values: number[]): number | null {
   if (values.length === 0) return null;
   return values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -50,7 +44,7 @@ export function AgentGoalsProgress() {
           { data: sessions, error: sessionsError },
           { data: summaries, error: summariesError },
         ] = await Promise.all([
-          supabase.from('call_sessions').select('id, agent_name, agent_alias'),
+          supabase.from('call_sessions').select('id, agent_name'),
           supabase
             .from('call_summaries')
             .select('call_session_id, customer_satisfaction, agent_performance_score'),
@@ -61,7 +55,7 @@ export function AgentGoalsProgress() {
           return;
         }
 
-        const sessionRows = (sessions ?? []) as unknown as SessionRow[];
+        const sessionRows = sessions ?? [];
         const scoresBySession = new Map(
           (summaries ?? []).map((summary) => [
             summary.call_session_id,
@@ -74,10 +68,7 @@ export function AgentGoalsProgress() {
 
         setGoals(
           data.map((goal) => {
-            const own = sessionRows.filter(
-              (session) =>
-                session.agent_name === goal.agent_name || session.agent_alias === goal.agent_name
-            );
+            const own = sessionRows.filter((session) => session.agent_name === goal.agent_name);
             const satisfaction = own
               .map((session) => scoresBySession.get(session.id)?.satisfaction ?? null)
               .filter((value): value is number => value !== null);
