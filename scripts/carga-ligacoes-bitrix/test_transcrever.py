@@ -1,10 +1,11 @@
-"""Ensaio de transcrever.py com servico falso e dado ficticio: python3 -m unittest discover -s scripts/carga-ligacoes-bitrix"""
+"""Ensaio de transcrever.py e da parte `textos` de carga.py com servico falso e dado ficticio: python3 -m unittest discover -s scripts/carga-ligacoes-bitrix"""
 import contextlib, gzip, hashlib, io, json, os, sqlite3, stat, sys, tempfile, threading, unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
+import carga
 import transcrever as t
 
 FONE, NOME, FALA = "5511900000001", "Cliente Ficticio", "fala ficticia"
@@ -20,7 +21,7 @@ class Servico(ThreadingHTTPServer):
     """`respostas`: status por ordem de chegada; acabou a lista, 200."""
 
     def __init__(self):
-        self.pedidos, self.respostas, self.texto, self.trava = [], [], FALA, threading.Lock()
+        self.pedidos, self.respostas, self.texto, self.palavras, self.trava = [], [], FALA, [], threading.Lock()
         super().__init__(("127.0.0.1", 0), Tratador)
         threading.Thread(target=self.serve_forever, daemon=True).start()
 
@@ -34,7 +35,7 @@ class Tratador(BaseHTTPRequestHandler):
         if status == "cai":
             return self.connection.close()
         som = corpo[corpo.index(b"ID3"):corpo.rindex(b"\r\n--")]
-        saida = json.dumps({"text": s.texto, "words": [], "audio_duration_secs": round(t.segundos_mp3(som), 3), "transcription_id": "x"}
+        saida = json.dumps({"text": s.texto, "words": s.palavras, "audio_duration_secs": round(t.segundos_mp3(som), 3), "transcription_id": "x"}
                            if status == 200 else {"detail": {"status": "quota_exceeded" if status == 401 else "erro"}}).encode()
         self.send_response(status)
         self.send_header("Content-Length", str(len(saida)))
@@ -221,6 +222,60 @@ class Ensaio(unittest.TestCase):
         (self.fonte / "transcricoes").mkdir()
         with t.uma_rodada_por_vez(self.fonte / "transcricoes"), self.assertRaises(SystemExit):
             self.rodar()
+
+    def carregar(self, *args):
+        """carga.py --parte textos contra um Hello de mentira, que so conhece as ligacoes 1 a 3."""
+        guardado, teste = self.guardado, self
+
+        class Hello:
+            def rpc(self, nome, p_lote=None):
+                if nome == "carga_bitrix_conferir_textos":
+                    return carga.resumo_textos(list(guardado.values()))
+                teste.assertEqual(nome, "carga_bitrix_textos")
+                novas = [x for x in p_lote if x["ref"] in "123" and x["ref"] not in guardado]
+                guardado.update({x["ref"]: x for x in novas})
+                return {"recebidas": len(p_lote), "inseridas": len(novas), "sem_ligacao": [x["ref"] for x in p_lote if x["ref"] not in "123"]}
+
+        saida = io.StringIO()
+        with mock.patch.object(carga, "Hello", Hello), mock.patch.object(sys, "argv", ["carga.py", "--fonte", str(self.fonte), "--parte", "textos", *args]), \
+                contextlib.redirect_stdout(saida):
+            codigo = carga.main()
+        for segredo in (FONE, NOME, FALA):
+            self.assertNotIn(segredo, saida.getvalue())
+        return codigo, saida.getvalue()
+
+    def test_leva_os_textos_prontos_ao_hello(self):
+        self.guardado = {}
+        self.origem([mp3(12), mp3(24, 1), mp3(12)])  # a 1 e a 3 tem o mesmo som
+        self.assertEqual(self.carregar("--gravar")[0], 2)  # nada transcrito ainda
+        self.servico.palavras = [{"text": "Bom dia.", "start": 0, "end": 1, "speaker_id": "speaker_0"}, {"text": "Oi.", "start": 1.2, "end": 1.5, "speaker_id": "speaker_1"}]
+        self.rodar("--gastar", "--teto-usd", "1")
+        codigo, saida = self.carregar()
+        self.assertEqual((codigo, self.guardado), (0, {}))
+        self.assertIn("simulacao", saida)
+        codigo, saida = self.carregar("--gravar")
+        self.assertIn("igual a origem", saida)
+        self.assertEqual((codigo, sorted(self.guardado)), (0, ["1", "2", "3"]))
+        self.assertEqual(self.guardado["1"]["trechos"], [["speaker_0", "Bom dia.", 0, 1], ["speaker_1", "Oi.", 1.2, 1.5]])
+        self.assertEqual(self.guardado["1"]["audio_sha256"], self.guardado["3"]["audio_sha256"])
+        self.assertIn("0 novos, 3 ja estavam", self.carregar("--gravar")[1])
+
+    def test_texto_sem_ligacao_no_hello_e_resposta_estragada_aparecem(self):
+        self.guardado = {}
+        self.origem([mp3(12), mp3(24, 1), mp3(36, 2), mp3(48, 3)])
+        self.rodar("--gastar", "--teto-usd", "1")
+        sha = hashlib.sha256(mp3(24, 1)).hexdigest()
+        (self.fonte / f"transcricoes/respostas/{sha[:2]}/{sha}.json.gz").write_bytes(b"x")
+        codigo, saida = self.carregar("--gravar")
+        self.assertEqual((codigo, sorted(self.guardado)), (1, ["1", "3"]))
+        self.assertIn("ligacao 4: sem ligacao no Hello", saida)
+        self.assertIn("ligacao 2: resposta guardada nao abre", saida)
+
+    def test_montar_trechos_como_na_edge(self):
+        # Os mesmos casos de supabase/functions/transcribe-recording/__tests__/transcricao.test.ts.
+        self.assertEqual(carga.montar_trechos({"text": " tudo junto ", "words": []}), [["Speaker", "tudo junto", 0, 0]])
+        self.assertEqual(carga.montar_trechos({"text": "", "words": None}), [])
+        self.assertEqual(carga.montar_trechos({"words": [{"text": "a", "start": 1, "end": 2}, {"text": " "}, {"text": "b", "start": 3, "end": 4}]}), [["Speaker", "a b", 1, 4]])
 
     def test_duracao_medida(self):
         self.assertAlmostEqual(t.segundos_mp3(mp3(60)), 60, 2)

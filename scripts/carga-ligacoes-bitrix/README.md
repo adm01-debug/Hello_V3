@@ -1,11 +1,12 @@
 # Carga das ligações antigas (Bitrix)
 
-Traz para o Hello, uma única vez, as ligações do sistema anterior. São duas partes, em dias diferentes se for o caso:
+Traz para o Hello, uma única vez, as ligações do sistema anterior. São três partes, em dias diferentes se for o caso:
 
 | Parte | O que traz | Quando |
 |---|---|---|
 | `registro` | todas as ligações, com e sem som; a que tem guarda o caminho da cópia local, o tamanho e o sha256 | cabe no plano atual |
 | `audios` | os sons, completando as mesmas linhas, sem duplicar | só com espaço liberado pelo dono |
+| `textos` | as transcrições feitas nesta máquina | depois do `registro`; não depende dos sons |
 
 Entre uma e outra, a lista (`gravacoes_lista`) mostra a ligação sem áudio e, em `audio_arquivado`, que o som existe na
 cópia local (`~/projetos/_arquivos/bitrix/anexos/`).
@@ -67,7 +68,9 @@ ELEVENLABS_API_KEY=... python3 -I scripts/carga-ligacoes-bitrix/transcrever.py \
 - **Registro por ligação:** visão `por_ligacao` em `transcricoes/registro.sqlite` (situação, segundos, custo, tentativas,
   motivo). A resposta inteira do serviço fica em `transcricoes/respostas/`, legível só pelo dono da máquina.
 
-O texto ainda não entra no Hello: falta a parte que o liga à ligação, depois da carga do registro.
+**Levar o texto ao Hello:** `carga.py --parte textos --gravar`, depois da parte `registro` e da migration `20261227080000`.
+Repetir não duplica, e a conferência compara ligações, segundos, falas e letras. O texto tem o acesso da gravação e uma
+porta só, `transcricao_antiga()`, que registra quem leu. Uma linha por ligação: cerca de 27 MB para as 626 horas.
 
 Ensaio com serviço falso: `python3 -m unittest discover -s scripts/carga-ligacoes-bitrix`.
 
