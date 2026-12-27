@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c958f3ca2` · branch `main` · 2026-12-27 18:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c72bd0356c` · branch `main` · 2026-12-27 19:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1112,7 +1112,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `codec` | compara | `src/hooks/useCallMediaInfo.ts` |
 | `type` | `critical` | compara | `src/hooks/useHoldSoundAlert.ts` |
 | `type` | `digest` | escreve | `supabase/functions/process-digest/index.ts` |
-| `type` | `disabled` | escreve | `supabase/functions/_shared/ai-gateway.ts`<br>`supabase/functions/_shared/ai-gateway_test.ts` |
+| `type` | `disabled` | escreve | `supabase/functions/_shared/ai-chat_test.ts`<br>`supabase/functions/_shared/ai-gateway.ts`<br>`supabase/functions/_shared/ai-gateway_test.ts` |
 | `type` | `email` | compara | `src/pages/VerifyEmail.tsx` |
 | `type` | `error` | compara, escreve | `src/components/observability/ErrorsTab.tsx`<br>`src/lib/error-tracking.ts` |
 | `type` | `event` | escreve | `src/lib/web-vitals.ts` |
@@ -1190,7 +1190,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `role` | `string` | compara | `src/pages/roles/RoleAuditTrail.tsx`<br>`supabase/functions/_shared/auth.ts` |
 | `role` | `supervisor` | compara | `src/components/layout/AppLayout.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/roles/RoleStatsCards.tsx` |
 | `role` | `system` | escreve | `supabase/functions/analyze-call/handler.ts`<br>`supabase/functions/analyze-live-utterance/handler.ts`<br>`supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>… +12 |
-| `role` | `user` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`supabase/functions/analyze-call/handler.ts`<br>`supabase/functions/analyze-contact-profile/handler.ts`<br>`supabase/functions/analyze-live-utterance/handler.ts`<br>… +18 |
+| `role` | `user` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`supabase/functions/_shared/ai-chat_test.ts`<br>`supabase/functions/analyze-call/handler.ts`<br>`supabase/functions/analyze-contact-profile/handler.ts`<br>… +19 |
 | `role` | `viewer` | compara | `src/pages/roles/RoleStatsCards.tsx` |
 | `system_status` | `optimal` | compara, escreve | `src/components/observability/LoadTestTab.tsx`<br>`src/components/observability/constants.tsx` |
 | `phase` | `error` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
@@ -2426,6 +2426,9 @@ _nenhum item encontrado_
 | `UTTERANCE_TEXT_MAX` | `5` | `supabase/functions/_shared/ai-body-schemas.ts` |
 | `VOICE_COMMAND_TEXT_MAX` | `4` | `supabase/functions/_shared/ai-body-schemas.ts` |
 | `ID_MAX` | `100` | `supabase/functions/_shared/ai-body-schemas.ts` |
+| `ORDEM_PADRAO` | `'deepseek,openrouter'` | `supabase/functions/_shared/ai-chat.ts` |
+| `MODELO_DA_RESERVA` | `'google/gemini-2.5-flash-lite'` | `supabase/functions/_shared/ai-chat.ts` |
+| `LITE` | `'google/gemini-2.5-flash-lite'` | `supabase/functions/_shared/ai-chat_test.ts` |
 | `AI_CHAT_MODEL` | `'deepseek-flash'` | `supabase/functions/_shared/ai-gateway.ts` |
 | `MINUTE_MS` | `60` | `supabase/functions/_shared/business-hours.ts` |
 | `MAX_ITERATIONS` | `400` | `supabase/functions/_shared/business-hours.ts` |
@@ -3128,7 +3131,7 @@ _nenhum item encontrado_
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +296 linhas — lista completa em `context.json` | |
+| … +299 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3180,7 +3183,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5349 testes em 608 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5350 testes em 608 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3247,6 +3250,7 @@ _nenhum item encontrado_
 | `supabase/functions/generate-summary/__tests__/contrato.test.ts` | 16 | generate-summary: payload valido passa no schema · generate-summary (handler): payload valido responde 200 com o resumo da IA · generate-summary (handler): corpo vazio e valido e responde 200 sem transcricao · generate-summary: callInfo de tipo errado devolve 422 … |
 | `supabase/functions/login-attempt/__tests__/contrato.test.ts` | 16 | login-attempt: payload valido e aceito nas tres acoes · login-attempt: email com maiusculas e espacos sai normalizado (trim + lowercase) · login-attempt: chave extra nao quebra chamador antigo · login-attempt: campo obrigatorio ausente aponta o campo … |
 | `supabase/functions/search-calls/__tests__/contrato.test.ts` | 16 | search-calls: payload valido passa no schema · search-calls: payload valido nao cai em 422 · search-calls: chave extra no corpo continua aceita · search-calls: query ausente devolve 422 apontando query … |
+| `supabase/functions/translate-utterance/__tests__/contrato.test.ts` | 16 | translate-utterance: payload valido passa no schema · translate-utterance (handler): payload valido responde 200 com a traducao · translate-utterance: corpo vazio passa no schema e para no guard 400 da edge · translate-utterance: text ausente tambem para no guard 400 da edge … |
 | `supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts` | 16 | voip-trunks-manage: sem Authorization o corpo invalido ainda devolve 401, nao 422 · voip-trunks-manage: sem papel admin o corpo invalido ainda devolve 403, nao 422 · voip-trunks-manage: payload valido passa no schema · voip-trunks-manage (handler): action list responde 200 com os troncos … |
 | `src/hooks/__tests__/useAvatar.test.ts` | 15 | useAvatar · does not request a signed url when there is no path · resolves a signed url for an existing avatar · clears the url when signing fails … |
 | `src/hooks/__tests__/useCrmFieldSuggestions.coverage.test.tsx` | 15 | useCrmFieldSuggestions · returns empty defaults when no callSessionId (query disabled, no channel) · fetches suggestions and computes pending, wires realtime channel · query error branch throws … |
@@ -3256,7 +3260,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/voipRecommendationCoaching.coverage.test.ts` | 15 | voipRecommendationCoaching · schedules a coaching check with mosBefore captured · does not schedule duplicates for the same recommendation · captures null mosBefore when supabase returns empty data … |
 | `supabase/functions/analyze-live-utterance/__tests__/contrato.test.ts` | 15 | analyze-live-utterance: payload valido passa no schema · analyze-live-utterance: opcionais ausentes ou null seguem aceitos · analyze-live-utterance: opcionais em null nao viram 422 no handler · analyze-live-utterance: timestampSeconds so aceita numero finito … |
 | `supabase/functions/analyze-talk-ratio/__tests__/contrato.test.ts` | 15 | analyze-talk-ratio: payload valido passa no schema · analyze-talk-ratio: totalDuration ausente ou null segue aceito · analyze-talk-ratio: segments vazio e role extra seguem aceitos · analyze-talk-ratio: payload valido nao cai em 422 nem 400 … |
-| `supabase/functions/translate-utterance/__tests__/contrato.test.ts` | 15 | translate-utterance: payload valido passa no schema · translate-utterance (handler): payload valido responde 200 com a traducao · translate-utterance: corpo vazio passa no schema e para no guard 400 da edge · translate-utterance: text ausente tambem para no guard 400 da edge … |
 | `supabase/functions/voip-recommendation-simulate/__tests__/contrato.test.ts` | 15 | voip-recommendation-simulate: payload valido passa no schema · voip-recommendation-simulate: deltas ausentes ou null contam como ausentes · voip-recommendation-simulate: string numerica segue aceita (criterio do number() legado) · voip-recommendation-simulate: chave extra segue ignorada (schema nao-estrito) … |
 | `supabase/functions/webauthn-authenticate/__tests__/contrato.test.ts` | 15 | webauthn-authenticate: payload valido passa no schema · webauthn-authenticate (handler): payload valido passa da validacao e chega a cripto · webauthn-authenticate: schema nao tem campo obrigatorio (os seis sao optional) · webauthn-authenticate (handler): corpo vazio nao e 422, e o 400  … |
 | `src/hooks/__tests__/useCallSession.coverage.test.tsx` | 14 | useCallSession · starts a session successfully · returns null on start error · addTranscript/addAnalysis no-op without session … |
@@ -3616,6 +3619,7 @@ _nenhum item encontrado_
 | `notify_voicemail` | `src/pages/Settings.tsx` |
 | `invoke(` | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | `invoke(` | `src/pages/admin/SloDashboard.tsx` |
+| `.add('sem_resposta'` | `supabase/functions/_shared/ai-chat.ts` |
 | `notify_on_critical` | `supabase/functions/check-goals/index.ts` |
 | `notify_on_warning` | `supabase/functions/check-goals/index.ts` |
 | `notify` | `supabase/functions/notify-blocked-ip/index.ts` |
@@ -3841,6 +3845,7 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | consumidor -- ela nao pode receber grant direto para `authenticated` porque le | `src/pages/admin/database-health/IndexUsageCard.tsx` |
 | * Historico deve vir ordenado por `changed_at` e pode incluir o ultimo ponto | `supabase/functions/_shared/adherence.ts` |
+| * Prazo de cada envio, em milissegundos. */ | `supabase/functions/_shared/ai-chat.ts` |
 | * Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração | `supabase/functions/_shared/allowed-hosts.ts` |
 | deve sair sem passar por `assertSafeOutboundUrl`. | `supabase/functions/_shared/allowed-hosts.ts` |
 | `allowPrivate` remove apenas o bloqueio de faixas privadas. | `supabase/functions/_shared/allowed-hosts.ts` |
@@ -3971,5 +3976,4 @@ _nenhum item encontrado_
 | (esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer | `supabase/functions/notify-blocked-ip/index.ts` |
 | Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-blocked-ip/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-new-device/index.ts` |
-| (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
-| … +70 linhas — lista completa em `context.json` | |
+| … +71 linhas — lista completa em `context.json` | |

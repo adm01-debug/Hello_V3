@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c958f3ca2` · branch `main` · 2026-12-27 18:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c72bd0356c` · branch `main` · 2026-12-27 19:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -422,6 +422,7 @@
 | rpc | RPC `ghost_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `gravacao_arquivo` chamada mas não definida nas migrations/types | `supabase/functions/_shared/gravacao.ts` |
 | rpc | RPC `gravacao_registrar_escuta` chamada mas não definida nas migrations/types | `supabase/functions/ouvir-gravacao/index.ts`<br>`supabase/functions/transcribe-recording/index.ts` |
+| rpc | RPC `ia_reservar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/ai-chat.ts` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |

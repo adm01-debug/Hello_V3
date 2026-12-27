@@ -1061,7 +1061,7 @@
     "MeetingSummaryCard"
    ],
    "export_default": null,
-   "linhas": 349,
+   "linhas": 351,
    "dominio": "components/calls",
    "hooks_locais": [
     "useMeetingSummary"
@@ -1274,7 +1274,7 @@
     "CoachingCopilotCard"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 98,
    "dominio": "components/coaching",
    "hooks_locais": [],
    "tabelas": [],

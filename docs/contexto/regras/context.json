@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0c958f3ca2bdf40a7cf66c67445ba01a77dbe320",
+  "sha": "c72bd0356ce5490abdf716d5f81d854cb5982255",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 18:41 UTC",
-  "files_total": 2441,
-  "code_files": 2192,
-  "code_lines": 280776
+  "generated_at": "2026-12-27 19:53 UTC",
+  "files_total": 2443,
+  "code_files": 2194,
+  "code_lines": 280995
  },
  "version": "1.3.2",
- "facts_hash": "aac75f9d96de47d0",
+ "facts_hash": "383b40529131e461",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -197,7 +197,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 884,
+   ".ts": 886,
    ".tsx": 765,
    ".sql": 491,
    ".mjs": 44,
@@ -40698,7 +40698,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "",
@@ -41139,7 +41139,7 @@
      "translate-summary"
     ],
     "rpc_transitive": [],
-    "deps_count": 25
+    "deps_count": 26
    },
    {
     "path": "",
@@ -42836,7 +42836,6 @@
      "call_sessions"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
@@ -43551,7 +43550,6 @@
      "call_summaries"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -43576,7 +43574,6 @@
      "call_translations"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -43701,7 +43698,6 @@
      "audit_logs"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -45762,7 +45758,7 @@
   {
    "module": "scripts",
    "files": 53,
-   "lines": 12827,
+   "lines": 12831,
    "tables": [
     "a",
     "contacts",
@@ -45935,7 +45931,7 @@
   {
    "module": "src/components",
    "files": 411,
-   "lines": 49334,
+   "lines": 49342,
    "tables": [
     "accounts",
     "agent_goals",
@@ -46940,8 +46936,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 416,
-   "lines": 51948,
+   "files": 418,
+   "lines": 52155,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47036,6 +47032,7 @@
    "exports": [
     "adherence.ts: ADHERENCE_PRESENT_STATUSES, ADHERENCE_AWAY_TOLERANCE_MINUTES, ADHERENCE_OFFLINE_TOLERANCE_MINUTES, AdherenceShift, AdherenceStatusPoint, AdherenceDeviation",
     "ai-body-schemas.ts: PROMPT_TEXT_MAX, UTTERANCE_TEXT_MAX, VOICE_COMMAND_TEXT_MAX, ID_MAX, STORAGE_PATH_MAX, ScoreCallBodySchema",
+    "ai-chat.ts: IaIndisponivelError, OpcoesDoChat, conversarComIa",
     "ai-gateway.ts: AI_CHAT_URL, AI_CHAT_MODEL, AI_CHAT_DEFAULTS",
     "allowed-hosts.ts: SsrfBlockedError, OutboundUrlOptions, classifyHost, isHostAllowed, assertSafeOutboundUrl",
     "auth.ts: AuthContext, RoleContext, requireUser, roleAllowed, requireRole, requireCronToken",
@@ -47072,16 +47069,15 @@
     "webhook-signature.ts: HmacResult, verifyHmac, hmacHex",
     "banco-por-acesso.ts: Cenario, chamar",
     "capture-handler.ts: capturarHandler",
-    "local-supabase.ts: edgeLocalDisponivel, MOTIVO_IGNORADO",
-    "api.ts: PedidoListarSchema, PedidoAtualizarSchema, PedidoApiSchema, PedidoApi, lerPedidoApi, criarHandlerApi"
+    "local-supabase.ts: edgeLocalDisponivel, MOTIVO_IGNORADO"
    ],
    "docs": [
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
     "optimistic-lock.test.ts: Guarda de contrato do trigger enforce_optimistic_lock. O trigger vive em SQL e e aplicado pelo banco, nao por codigo TypeScript, entao nao ha como exercita-lo sem uma conexao Postgres real. A versao anterior deste arquivo simulava o teste (runSql devolvia `{ sql }` e a assercao era `typeof result == …",
     "adherence.ts: Etapa 296 - Aderencia a escala calculada de historico real. `compute-adherence` lia `agent_status_history` (tabela inexistente), `statusHistory` vinha nulo e o codigo caia em \"assume aderencia total\": 100% para todo agente, todo dia. A tabela passou a existir com gatilho em `agents.status` (migratio …",
-    "ai-gateway.ts: Ponto unico do chat de IA das edge functions: DeepSeek, com o segredo DEEPSEEK_API_KEY. Embeddings e PDF embutido na mensagem o DeepSeek nao oferece: seguem no OpenRouter, com OPENROUTER_API_KEY. A lista dessas edges esta em `ai-gateway_test.ts`.",
-    "ai-gateway_test.ts: Trava o provedor do chat de IA: DeepSeek, so no Flash e com o raciocinio desligado. Trocar qualquer um dos tres muda a fatura, entao precisa quebrar aqui antes.",
-    "allowed-hosts.ts: Guarda contra SSRF para chamadas de saída feitas por Edge Functions. Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração deve sair sem passar por `assertSafeOutboundUrl`. Bloqueios sempre ativos: esquemas não HTTP(S), loopback, link-local (inclui 169.254.169.254 - metadata d …"
+    "ai-chat.ts: Chat de IA com reserva: tenta os provedores na ordem configurada e pula o que nao tem chave. AI_CHAT_PROVEDORES (opcional) muda a ordem ou desliga um deles: 'deepseek,openrouter' e o padrao. AI_CHAT_MODELO_RESERVA (opcional) troca o modelo do OpenRouter sem publicar: ele retira modelos de circulacao …",
+    "ai-chat_test.ts: Escolha do provedor de IA: ordem por configuracao, reserva quando falta chave ou resposta, e mensagem clara.",
+    "ai-gateway.ts: Ponto unico do chat de IA das edge functions: DeepSeek, com o segredo DEEPSEEK_API_KEY. Embeddings e PDF embutido na mensagem o DeepSeek nao oferece: seguem no OpenRouter, com OPENROUTER_API_KEY. A lista dessas edges esta em `ai-gateway_test.ts`."
    ],
    "deps": [
     "https:",
@@ -47096,6 +47092,8 @@
     "supabase/functions/_shared/adherence_test.ts",
     "supabase/functions/_shared/ai-body-schemas.ts",
     "supabase/functions/_shared/ai-body-schemas_test.ts",
+    "supabase/functions/_shared/ai-chat.ts",
+    "supabase/functions/_shared/ai-chat_test.ts",
     "supabase/functions/_shared/ai-gateway.ts",
     "supabase/functions/_shared/ai-gateway_test.ts",
     "supabase/functions/_shared/allowed-hosts.ts",
@@ -47167,9 +47165,7 @@
     "supabase/functions/_shared/__tests__/resilience.test.ts",
     "supabase/functions/_shared/__tests__/resilient-fetch.test.ts",
     "supabase/functions/_shared/__tests__/validate-schema_test.ts",
-    "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
-    "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
-    "supabase/functions/_shared/promo-tarefas/api.ts"
+    "supabase/functions/_shared/__tests__/validate.fuzz.test.ts"
    ]
   },
   {
@@ -50470,15 +50466,11 @@
     "supabase/functions/chatbot-respond/index.ts",
     "supabase/functions/detect-key-moments/index.ts",
     "supabase/functions/extract-crm-fields/handler.ts",
-    "supabase/functions/generate-coaching-plan/index.ts",
     "supabase/functions/generate-coaching/handler.ts",
     "supabase/functions/generate-meeting-summary/index.ts",
     "supabase/functions/generate-summary/handler.ts",
     "supabase/functions/realtime-analysis/handler.ts",
     "supabase/functions/score-call/index.ts",
-    "supabase/functions/translate-summary/index.ts",
-    "supabase/functions/translate-utterance/index.ts",
-    "supabase/functions/voice-command/index.ts",
     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
     "supabase/functions/voip-executive-narrative/index.ts",
     "supabase/functions/whatsapp-rewrite/handler.ts"
@@ -50727,6 +50719,7 @@
     "scripts/diagnostico/test-dashboard-rpcs.mjs",
     "scripts/diagnostico/test-validate-ip.mjs",
     "scripts/migracao-vault-trunks/migrar.mjs",
+    "supabase/functions/_shared/ai-chat.ts",
     "supabase/functions/_shared/hmac.ts",
     "supabase/functions/_shared/rate-limit.ts",
     "supabase/functions/_shared/validator.ts",
@@ -50815,6 +50808,7 @@
     "scripts/diagnostico/test-dashboard-rpcs.mjs",
     "scripts/diagnostico/test-validate-ip.mjs",
     "supabase/functions/_shared/__tests__/auth_test.ts",
+    "supabase/functions/_shared/ai-chat.ts",
     "supabase/functions/_shared/auth.ts",
     "supabase/functions/_shared/hmac.ts",
     "supabase/functions/_shared/rate-limit.ts",
@@ -51164,6 +51158,9 @@
    ],
    "hold_events_orfaos": [
     "src/hooks/useHoldEventsOrfaos.ts"
+   ],
+   "ia_reservar": [
+    "supabase/functions/_shared/ai-chat.ts"
    ],
    "increment_weekly_stats": [
     "src/hooks/useGamification.ts"
@@ -56091,6 +56088,18 @@
     "msg": ";\nimport { Loader2, ShieldCheck, Smartphone, Key, Copy, CheckCircle, QrCode } from "
    },
    {
+    "file": "supabase/functions/_shared/ai-chat.ts",
+    "msg": "sem_chave"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-chat.ts",
+    "msg": "sem_contagem"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-chat.ts",
+    "msg": "teto_do_dia"
+   },
+   {
     "file": "supabase/functions/_shared/allowed-hosts.ts",
     "msg": "URL inválida"
    },
@@ -57181,6 +57190,10 @@
    {
     "file": "supabase/functions/_shared/adherence.ts",
     "text": "* Historico deve vir ordenado por `changed_at` e pode incluir o ultimo ponto"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-chat.ts",
+    "text": "* Prazo de cada envio, em milissegundos. */"
    },
    {
     "file": "supabase/functions/_shared/allowed-hosts.ts",
@@ -67166,6 +67179,21 @@
     "value": "100"
    },
    {
+    "file": "supabase/functions/_shared/ai-chat.ts",
+    "name": "ORDEM_PADRAO",
+    "value": "'deepseek,openrouter'"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-chat.ts",
+    "name": "MODELO_DA_RESERVA",
+    "value": "'google/gemini-2.5-flash-lite'"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-chat_test.ts",
+    "name": "LITE",
+    "value": "'google/gemini-2.5-flash-lite'"
+   },
+   {
     "file": "supabase/functions/_shared/ai-gateway.ts",
     "name": "AI_CHAT_MODEL",
     "value": "'deepseek-flash'"
@@ -71610,6 +71638,18 @@
     "file": "supabase/functions/_shared/adherence_test.ts",
     "field": "type",
     "value": "away_too_long",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-chat_test.ts",
+    "field": "role",
+    "value": "user",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/ai-chat_test.ts",
+    "field": "type",
+    "value": "disabled",
     "kind": "escreve"
    },
    {
@@ -94243,6 +94283,10 @@
     "name": "translate-utterance: corpo ausente devolve 400 INVALID_JSON"
    },
    {
+    "file": "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
+    "name": "translate-utterance: ${caso} responde 503 com a mensagem e nao chama a IA"
+   },
+   {
     "file": "supabase/functions/translate-utterance/__tests__/index.test.ts",
     "name": "translate-utterance: 401 sem Authorization"
    },
@@ -96408,6 +96452,10 @@
    {
     "file": "src/pages/admin/SloDashboard.tsx",
     "call": "invoke("
+   },
+   {
+    "file": "supabase/functions/_shared/ai-chat.ts",
+    "call": ".add('sem_resposta'"
    },
    {
     "file": "supabase/functions/check-goals/index.ts",
@@ -110649,6 +110697,7 @@
       "escreve:supabase/functions/_shared/adherence_test.ts"
      ],
      "disabled": [
+      "escreve:supabase/functions/_shared/ai-chat_test.ts",
       "escreve:supabase/functions/_shared/ai-gateway.ts",
       "escreve:supabase/functions/_shared/ai-gateway_test.ts"
      ],
@@ -110788,6 +110837,7 @@
      "user": [
       "compara:src/components/calls/softphone/ActiveCallDisplay.tsx",
       "escreve:src/hooks/useMultiChannelCall.ts",
+      "escreve:supabase/functions/_shared/ai-chat_test.ts",
       "escreve:supabase/functions/analyze-call/handler.ts",
       "escreve:supabase/functions/analyze-contact-profile/handler.ts",
       "escreve:supabase/functions/analyze-live-utterance/handler.ts",
@@ -114247,6 +114297,7 @@
    "src/pages/ObservabilityDashboard.tsx",
    "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
    "supabase/functions/_shared/__tests__/rate-limit.test.ts",
+   "supabase/functions/_shared/ai-chat.ts",
    "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/hmac.ts",
    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
@@ -121268,6 +121319,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `ia_reservar` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/ai-chat.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `nome` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/supabase_snapshot/snapshot.py"
@@ -122679,7 +122737,7 @@
   },
   "scripts/inventario/gerar-catalogo-edges.mjs": {
    "path": "scripts/inventario/gerar-catalogo-edges.mjs",
-   "lines": 229,
+   "lines": 233,
    "params": [
     {
      "name": "SAIDA",
@@ -124525,7 +124583,7 @@
   },
   "src/components/calls/MeetingSummaryCard.tsx": {
    "path": "src/components/calls/MeetingSummaryCard.tsx",
-   "lines": 349,
+   "lines": 351,
    "exports": [
     "function MeetingSummaryCard"
    ],
@@ -124782,7 +124840,7 @@
   },
   "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx": {
    "path": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
-   "lines": 134,
+   "lines": 139,
    "is_test": true,
    "tests": [
     "MeetingSummaryCard — tradução do resumo (etapa 161)",
@@ -125096,7 +125154,7 @@
   },
   "src/components/coaching/CoachingCopilotCard.tsx": {
    "path": "src/components/coaching/CoachingCopilotCard.tsx",
-   "lines": 97,
+   "lines": 98,
    "exports": [
     "function CoachingCopilotCard"
    ],
@@ -150784,6 +150842,68 @@
    "path": "supabase/functions/_shared/ai-body-schemas_test.ts",
    "lines": 126
   },
+  "supabase/functions/_shared/ai-chat.ts": {
+   "path": "supabase/functions/_shared/ai-chat.ts",
+   "lines": 140,
+   "exports": [
+    "class IaIndisponivelError",
+    "interface OpcoesDoChat",
+    "function conversarComIa"
+   ],
+   "rpc": [
+    "ia_reservar"
+   ],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "errors": [
+    "sem_chave",
+    "sem_contagem",
+    "teto_do_dia"
+   ],
+   "params": [
+    {
+     "name": "ORDEM_PADRAO",
+     "value": "'deepseek,openrouter'"
+    },
+    {
+     "name": "MODELO_DA_RESERVA",
+     "value": "'google/gemini-2.5-flash-lite'"
+    }
+   ],
+   "rule_comments": [
+    "* Prazo de cada envio, em milissegundos. */"
+   ],
+   "doc": "Chat de IA com reserva: tenta os provedores na ordem configurada e pula o que nao tem chave. AI_CHAT_PROVEDORES (opcional) muda a ordem ou desliga um deles: 'deepseek,openrouter' e o padrao. AI_CHAT_MODELO_RESERVA (opcional) troca o modelo do OpenRouter sem publicar: ele retira modelos de circulacao …",
+   "side_effects": [
+    ".add('sem_resposta'"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/_shared/ai-chat_test.ts": {
+   "path": "supabase/functions/_shared/ai-chat_test.ts",
+   "lines": 117,
+   "params": [
+    {
+     "name": "LITE",
+     "value": "'google/gemini-2.5-flash-lite'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "user",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "disabled",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "Escolha do provedor de IA: ordem por configuracao, reserva quando falta chave ou resposta, e mensagem clara."
+  },
   "supabase/functions/_shared/ai-gateway.ts": {
    "path": "supabase/functions/_shared/ai-gateway.ts",
    "lines": 19,
@@ -150809,7 +150929,7 @@
   },
   "supabase/functions/_shared/ai-gateway_test.ts": {
    "path": "supabase/functions/_shared/ai-gateway_test.ts",
-   "lines": 57,
+   "lines": 64,
    "status_values": [
     {
      "field": "type",
@@ -152046,7 +152166,7 @@
   },
   "supabase/functions/_shared/__tests__/banco-por-acesso.ts": {
    "path": "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
-   "lines": 75,
+   "lines": 76,
    "is_test": true,
    "exports": [
     "type Cenario",
@@ -157055,7 +157175,7 @@
   },
   "supabase/functions/generate-coaching-plan/index.ts": {
    "path": "supabase/functions/generate-coaching-plan/index.ts",
-   "lines": 128,
+   "lines": 110,
    "tables": [
     {
      "table": "call_sessions",
@@ -157071,7 +157191,6 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -160016,7 +160135,7 @@
   },
   "supabase/functions/translate-summary/index.ts": {
    "path": "supabase/functions/translate-summary/index.ts",
-   "lines": 118,
+   "lines": 97,
    "tables": [
     {
      "table": "call_summaries",
@@ -160034,7 +160153,6 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -160089,7 +160207,7 @@
   },
   "supabase/functions/translate-utterance/index.ts": {
    "path": "supabase/functions/translate-utterance/index.ts",
-   "lines": 97,
+   "lines": 83,
    "tables": [
     {
      "table": "call_translations",
@@ -160097,7 +160215,6 @@
     }
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -160118,7 +160235,7 @@
   },
   "supabase/functions/translate-utterance/__tests__/contrato.test.ts": {
    "path": "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
-   "lines": 228,
+   "lines": 247,
    "is_test": true,
    "rule_comments": [
     "// A validacao de corpo acontece em `index.ts:32` (`validateBody` com",
@@ -160142,7 +160259,8 @@
     "translate-utterance: chave extra e opcionais ausentes seguem aceitos",
     "translate-utterance: corpo nao-objeto devolve 422 em _body",
     "translate-utterance: corpo nao-JSON devolve 400 INVALID_JSON",
-    "translate-utterance: corpo ausente devolve 400 INVALID_JSON"
+    "translate-utterance: corpo ausente devolve 400 INVALID_JSON",
+    "translate-utterance: ${caso} responde 503 com a mensagem e nao chama a IA"
    ],
    "uses_service_role": true
   },
@@ -160413,9 +160531,8 @@
   },
   "supabase/functions/voice-command/index.ts": {
    "path": "supabase/functions/voice-command/index.ts",
-   "lines": 118,
+   "lines": 94,
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -165824,10 +165941,36 @@
   }
  },
  "git": {
-  "sha": "0c958f3ca2bdf40a7cf66c67445ba01a77dbe320",
+  "sha": "c72bd0356ce5490abdf716d5f81d854cb5982255",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c72bd03",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ia): quatro funções escolhem o provedor de IA por configuração, com reserva (#956)",
+    "files": [
+     ".env.example",
+     "docs/agentes/edge-functions.md",
+     "docs/edge-functions/README.md",
+     "scripts/inventario/gerar-catalogo-edges.mjs",
+     "src/components/calls/MeetingSummaryCard.tsx",
+     "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
+     "src/components/coaching/CoachingCopilotCard.tsx",
+     "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
+     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
+     "supabase/functions/_shared/ai-chat.ts",
+     "supabase/functions/_shared/ai-chat_test.ts",
+     "supabase/functions/_shared/ai-gateway_test.ts",
+     "supabase/functions/_shared/testing/backend-falso.ts",
+     "supabase/functions/generate-coaching-plan/index.ts",
+     "supabase/functions/translate-summary/index.ts",
+     "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
+     "supabase/functions/translate-utterance/index.ts",
+     "supabase/functions/voice-command/index.ts"
+    ]
+   },
    {
     "sha": "0c958f3",
     "date": "2026-12-27",
@@ -166538,22 +166681,12 @@
      "docs/resgate-bd-docker/README.md",
      "docs/resgate-bd-docker/f7b8002e698c.sql"
     ]
-   },
-   {
-    "sha": "ba7b671",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(barramento): toda ligação que termina sai do Hello, inclusive a perdida (#914)",
-    "files": [
-     "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
-     "supabase/tests/barramento_eventos_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    8
+    9
    ],
    [
     "scripts/ci/README-contratos-edge.md",
@@ -166562,6 +166695,10 @@
    [
     "scripts/ci/check-contratos-edge.mjs",
     5
+   ],
+   [
+    "docs/agentes/edge-functions.md",
+    4
    ],
    [
     "supabase/migrations/manifest.json",
@@ -166574,10 +166711,6 @@
    [
     "package.json",
     4
-   ],
-   [
-    "docs/agentes/edge-functions.md",
-    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -166596,6 +166729,26 @@
     3
    ],
    [
+    "scripts/inventario/gerar-catalogo-edges.mjs",
+    2
+   ],
+   [
+    "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/ai-gateway_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
+    2
+   ],
+   [
     ".github/workflows/ci.yml",
     2
    ],
@@ -166609,26 +166762,6 @@
    ],
    [
     "supabase/functions/ocr-virtual-fax/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/chat-widget-session/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/chatbot-respond/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/embed-kb-article/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/notify-blocked-ip/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/notify-new-device/index.ts",
     2
    ]
   ]

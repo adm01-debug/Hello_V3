@@ -502,7 +502,7 @@
   {
    "arquivo": "scripts/inventario/gerar-catalogo-edges.mjs",
    "descricao": "* Catalogo publico das edge functions -> docs/edge-functions/README.md",
-   "linhas": 229,
+   "linhas": 233,
    "env": [],
    "npm_scripts": [],
    "workflows": [

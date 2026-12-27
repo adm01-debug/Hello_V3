@@ -49,6 +49,8 @@
   "supabase/functions/_shared/adherence_test.ts",
   "supabase/functions/_shared/ai-body-schemas.ts",
   "supabase/functions/_shared/ai-body-schemas_test.ts",
+  "supabase/functions/_shared/ai-chat.ts",
+  "supabase/functions/_shared/ai-chat_test.ts",
   "supabase/functions/_shared/ai-gateway.ts",
   "supabase/functions/_shared/ai-gateway_test.ts",
   "supabase/functions/_shared/allowed-hosts.ts",
@@ -1552,7 +1554,7 @@
    "nome": "generate-coaching-plan",
    "entrada": "supabase/functions/generate-coaching-plan/index.ts",
    "arquivos": 1,
-   "linhas": 128,
+   "linhas": 110,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1562,7 +1564,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -1571,10 +1572,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
     "errors.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2642,7 +2642,7 @@
    "nome": "translate-summary",
    "entrada": "supabase/functions/translate-summary/index.ts",
    "arquivos": 1,
-   "linhas": 118,
+   "linhas": 97,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2652,7 +2652,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -2662,10 +2661,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
     "errors.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2680,7 +2678,7 @@
    "nome": "translate-utterance",
    "entrada": "supabase/functions/translate-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 97,
+   "linhas": 83,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2690,7 +2688,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -2700,10 +2697,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
     "errors.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2870,7 +2866,7 @@
    "nome": "voice-command",
    "entrada": "supabase/functions/voice-command/index.ts",
    "arquivos": 1,
-   "linhas": 118,
+   "linhas": 94,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2878,7 +2874,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -2888,9 +2883,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [

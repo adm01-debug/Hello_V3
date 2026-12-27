@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0c958f3ca2` · branch `main` · 2026-12-27 18:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c72bd0356c` · branch `main` · 2026-12-27 19:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -244,7 +244,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 267 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 268 arquivo(s)
 
 - `docs/banco/aplicadas-sem-arquivo/20261127140000_create_geo_tables_retroativo.sql`
 - `docs/banco/aplicadas-sem-arquivo/20261205090000_hold_events_orfaos.sql`
@@ -268,6 +268,7 @@
 - `src/pages/ObservabilityDashboard.tsx`
 - `supabase/functions/_shared/__tests__/banco-por-acesso.ts`
 - `supabase/functions/_shared/__tests__/rate-limit.test.ts`
+- `supabase/functions/_shared/ai-chat.ts`
 - `supabase/functions/_shared/cron-db-token.ts`
 - `supabase/functions/_shared/hmac.ts`
 - `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts`
@@ -395,8 +396,7 @@
 - `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts`
 - `supabase/functions/voip-failover-notifier/handler.ts`
 - `supabase/functions/voip-load-test/index.ts`
-- `supabase/functions/voip-recommendations/index.ts`
-- … +117 (lista completa em `context.json`)
+- … +118 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

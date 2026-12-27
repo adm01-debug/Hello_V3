@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0c958f3ca2bdf40a7cf66c67445ba01a77dbe320",
+  "commit": "c72bd0356ce5490abdf716d5f81d854cb5982255",
   "branch": "main",
-  "data_commit": "2026-12-27T18:21:56Z",
+  "data_commit": "2026-12-27T15:48:09-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c72bd03",
+    "data": "2026-12-27",
+    "assunto": "fix(ia): quatro funções escolhem o provedor de IA por configuração, com reserva (#956)"
+   },
    {
     "sha": "0c958f3",
     "data": "2026-12-27",
@@ -126,26 +131,21 @@
     "sha": "3d119cd",
     "data": "2026-12-22",
     "assunto": "chore(deps): bump vite 8, @hookform/resolvers 7 e eslint 10 (#919)"
-   },
-   {
-    "sha": "473f1db",
-    "data": "2026-12-22",
-    "assunto": "chore(deps-dev): bump typescript-eslint 8.75.0 -> 8.76.0 (#918)"
    }
   ],
-  "arquivos_mudados_7d": 427,
+  "arquivos_mudados_7d": 433,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 276
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 136
+    "mudancas": 275
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 133
+    "mudancas": 138
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 135
    },
    {
     "pasta": "src/lib/__tests__",
@@ -156,12 +156,12 @@
     "mudancas": 75
    },
    {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 59
+    "pasta": "src/components/calls",
+    "mudancas": 60
    },
    {
-    "pasta": "src/components/calls",
-    "mudancas": 58
+    "pasta": "docs/edge-functions/README.md",
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 136
+    "mudancas": 135
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -242,19 +242,19 @@
     "mudancas": 9
    },
    {
+    "arquivo": ".env.example",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/agentes/edge-functions.md",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 8
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 7
-   },
-   {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2391,
-  "arquivos_codigo": 1700,
-  "linhas_codigo": 231287,
+  "arquivos_total": 2393,
+  "arquivos_codigo": 1702,
+  "linhas_codigo": 231506,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -392,7 +392,7 @@
   },
   "scripts/inventario": {
    "arquivos": 7,
-   "linhas": 1462
+   "linhas": 1466
   },
   "scripts/migracao-vault-trunks": {
    "arquivos": 1,
@@ -412,7 +412,7 @@
   },
   "src/components": {
    "arquivos": 411,
-   "linhas": 49334
+   "linhas": 49342
   },
   "src/contexts": {
    "arquivos": 7,
@@ -451,8 +451,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 416,
-   "linhas": 51948
+   "arquivos": 418,
+   "linhas": 52155
   },
   "tailwind.config.ts": {
    "arquivos": 1,

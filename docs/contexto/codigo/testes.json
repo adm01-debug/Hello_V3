@@ -301,7 +301,7 @@
   {
    "arquivo": "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 139,
    "testa": [
     "src/components/calls/MeetingSummaryCard.tsx"
    ],
@@ -4099,7 +4099,7 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 76,
    "testa": [],
    "casos": 0
   },
@@ -5335,14 +5335,14 @@
   {
    "arquivo": "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 228,
+   "linhas": 247,
    "testa": [
     "supabase/functions/_shared/ai-body-schemas.ts",
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/translate-utterance/index.ts"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "supabase/functions/translate-utterance/__tests__/index.test.ts",
