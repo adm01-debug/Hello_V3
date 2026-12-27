@@ -4,7 +4,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 
 | slug | nome | status | versão | verify_jwt | entrypoint |
 |---|---|---|---|---|---|
-| analyze-call | analyze-call | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-call/index.ts |
+| analyze-call | analyze-call | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-call/index.ts |
 | analyze-contact-profile | analyze-contact-profile | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-contact-profile/index.ts |
 | analyze-live-utterance | analyze-live-utterance | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-live-utterance/index.ts |
 | analyze-sentiment | analyze-sentiment | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-sentiment/index.ts |
@@ -32,28 +32,28 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | detect-churn-risk | detect-churn-risk | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/detect-churn-risk/index.ts |
 | detect-key-moments | detect-key-moments | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/detect-key-moments/index.ts |
 | dialer-pacing-tick | dialer-pacing-tick | ACTIVE | 66 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/dialer-pacing-tick/index.ts |
-| elevenlabs-conversation-token | elevenlabs-conversation-token | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/elevenlabs-conversation-token/index.ts |
+| elevenlabs-conversation-token | elevenlabs-conversation-token | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/elevenlabs-conversation-token/index.ts |
 | email-inbound | email-inbound | ACTIVE | 20 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/email-inbound/index.ts |
 | embed-kb-article | embed-kb-article | ACTIVE | 26 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/embed-kb-article/index.ts |
 | enforce-sla | enforce-sla | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/enforce-sla/index.ts |
 | enroll-voice | enroll-voice | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/enroll-voice/index.ts |
-| export-data-lake | export-data-lake | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/export-data-lake/index.ts |
+| export-data-lake | export-data-lake | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/export-data-lake/index.ts |
 | extract-crm-fields | extract-crm-fields | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/extract-crm-fields/index.ts |
 | forecast-call-volume | forecast-call-volume | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/forecast-call-volume/index.ts |
 | forecast-deals | forecast-deals | ACTIVE | 23 | sim | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/forecast-deals/index.ts |
 | fuzz-test-runner | fuzz-test-runner | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/fuzz-test-runner/index.ts |
-| generate-coaching | generate-coaching | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching/index.ts |
+| generate-coaching | generate-coaching | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching/index.ts |
 | generate-coaching-plan | generate-coaching-plan | ACTIVE | 19 | não | file:///home/joaquim_ataides/projetos/Github_Copilot/Hello_V3/supabase/functions/generate-coaching-plan/index.ts |
 | generate-coaching-track | generate-coaching-track | ACTIVE | 25 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching-track/index.ts |
 | generate-meeting-summary | generate-meeting-summary | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-meeting-summary/index.ts |
-| generate-summary | generate-summary | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-summary/index.ts |
+| generate-summary | generate-summary | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-summary/index.ts |
 | global-load-test | global-load-test | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/global-load-test/index.ts |
 | health-check | health-check | ACTIVE | 25 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/health-check/index.ts |
-| ldap-sync | ldap-sync | ACTIVE | 15 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ldap-sync/index.ts |
+| ldap-sync | ldap-sync | ACTIVE | 16 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ldap-sync/index.ts |
 | login-attempt | login-attempt | ACTIVE | 4 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/login-attempt/index.ts |
 | notify-blocked-ip | notify-blocked-ip | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/notify-blocked-ip/index.ts |
 | notify-new-device | notify-new-device | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/notify-new-device/index.ts |
-| ocr-virtual-fax | ocr-virtual-fax | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ocr-virtual-fax/index.ts |
+| ocr-virtual-fax | ocr-virtual-fax | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ocr-virtual-fax/index.ts |
 | ouvir-gravacao | ouvir-gravacao | ACTIVE | 1 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ouvir-gravacao/index.ts |
 | process-digest | process-digest | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/process-digest/index.ts |
 | realtime-analysis | realtime-analysis | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/realtime-analysis/index.ts |
@@ -66,7 +66,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | search-calls | search-calls | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/search-calls/index.ts |
 | send-notification | send-notification | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/send-notification/index.ts |
 | send-survey | send-survey | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/send-survey/index.ts |
-| sip-config | sip-config | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sip-config/index.ts |
+| sip-config | sip-config | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sip-config/index.ts |
 | suggest-shift-swaps | suggest-shift-swaps | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/suggest-shift-swaps/index.ts |
 | sync-crm-queue | sync-crm-queue | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sync-crm-queue/index.ts |
 | teams-fetch-recordings | teams-fetch-recordings | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/teams-fetch-recordings/index.ts |
@@ -76,7 +76,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | turn-credentials | turn-credentials | ACTIVE | 2 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/turn-credentials/index.ts |
 | validate-geo | validate-geo | ACTIVE | 26 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/validate-geo/index.ts |
 | validate-ip | validate-ip | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/validate-ip/index.ts |
-| verify-voice | verify-voice | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/verify-voice/index.ts |
+| verify-voice | verify-voice | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/verify-voice/index.ts |
 | voice-command | voice-command | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voice-command/index.ts |
 | voice-transcribe | voice-transcribe | ACTIVE | 20 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voice-transcribe/index.ts |
 | voip-anomaly-detector | voip-anomaly-detector | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-anomaly-detector/index.ts |
@@ -86,7 +86,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | voip-diagnostic-voice-qa | voip-diagnostic-voice-qa | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-diagnostic-voice-qa/index.ts |
 | voip-executive-narrative | voip-executive-narrative | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-executive-narrative/index.ts |
 | voip-executive-summary | voip-executive-summary | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-executive-summary/index.ts |
-| voip-failover-notifier | voip-failover-notifier | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-failover-notifier/index.ts |
+| voip-failover-notifier | voip-failover-notifier | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-failover-notifier/index.ts |
 | voip-load-test | voip-load-test | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-load-test/index.ts |
 | voip-quality-alerts-summary | voip-quality-alerts-summary | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-quality-alerts-summary/index.ts |
 | voip-quality-forecast | voip-quality-forecast | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-quality-forecast/index.ts |
@@ -97,12 +97,12 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | voip-recommendations | voip-recommendations | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-recommendations/index.ts |
 | voip-sla-report | voip-sla-report | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-sla-report/index.ts |
 | voip-trunks-healthcheck | voip-trunks-healthcheck | ACTIVE | 27 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-trunks-healthcheck/index.ts |
-| voip-trunks-manage | voip-trunks-manage | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-trunks-manage/index.ts |
+| voip-trunks-manage | voip-trunks-manage | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-trunks-manage/index.ts |
 | wavoip-call | wavoip-call | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/wavoip-call/index.ts |
 | webauthn-authenticate | webauthn-authenticate | ACTIVE | 20 | não | file:///home/joaquim_ataides/projetos/_worktrees/Hello_V3/a303/supabase/functions/webauthn-authenticate/index.ts |
 | webauthn-challenge | webauthn-challenge | ACTIVE | 9 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-challenge/index.ts |
 | webhook-handler | webhook-handler | ACTIVE | 21 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webhook-handler/index.ts |
-| whatsapp-inbound | whatsapp-inbound | ACTIVE | 22 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-inbound/index.ts |
+| whatsapp-inbound | whatsapp-inbound | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-inbound/index.ts |
 | whatsapp-rewrite | whatsapp-rewrite | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-rewrite/index.ts |
 
 

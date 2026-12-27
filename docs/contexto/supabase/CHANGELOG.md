@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 15:19 UTC
+
+- **edge functions** alterado (12): `analyze-call`, `elevenlabs-conversation-token`, `export-data-lake`, `generate-coaching`, `generate-summary`, `ldap-sync`, `ocr-virtual-fax`, `sip-config`, `verify-voice`, `voip-failover-notifier`, `voip-trunks-manage`, `whatsapp-inbound`
+- **functions** alterado (3): `public.is_admin_user(_user_id uuid)`, `public.ldap_bind_password_read()`, `public.ldap_bind_password_upsert(p_valor text)`
+
 ## 2026-12-27 14:27 UTC
 
 - **edge functions** alterado (32): `analyze-contact-profile`, `analyze-live-utterance`, `analyze-sentiment`, `analyze-talk-ratio`, `auto-scorecard`, `chat-widget-session`, `chatbot-respond`, `check-alerts`, `compute-best-time`, `detect-key-moments`, `embed-kb-article`, `enroll-voice`, `extract-crm-fields`, `login-attempt`, `notify-blocked-ip`, `notify-new-device`, `realtime-analysis`, `record-consent`, `redact-sensitive-audio`, `request-password-reset`, `score-call-attempt`, `search-calls`, `send-notification`, `teams-fetch-recordings`, `transcribe-recording`, `voip-anomaly-remediation`, `voip-diagnostic-voice-qa`, `voip-executive-narrative`, `voip-recommendation-simulate`, `webauthn-challenge`, `webhook-handler`, `whatsapp-rewrite`

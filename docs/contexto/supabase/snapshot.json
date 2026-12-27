@@ -299,9 +299,9 @@
         "name": "analyze-call",
         "slug": "analyze-call",
         "status": "ACTIVE",
-        "updated_at": 1797027674343,
+        "updated_at": 1798382336087,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -635,9 +635,9 @@
         "name": "elevenlabs-conversation-token",
         "slug": "elevenlabs-conversation-token",
         "status": "ACTIVE",
-        "updated_at": 1797028377760,
+        "updated_at": 1798382341534,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -695,9 +695,9 @@
         "name": "export-data-lake",
         "slug": "export-data-lake",
         "status": "ACTIVE",
-        "updated_at": 1797027747367,
+        "updated_at": 1798382345830,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -755,9 +755,9 @@
         "name": "generate-coaching",
         "slug": "generate-coaching",
         "status": "ACTIVE",
-        "updated_at": 1797028388940,
+        "updated_at": 1798382350090,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -803,9 +803,9 @@
         "name": "generate-summary",
         "slug": "generate-summary",
         "status": "ACTIVE",
-        "updated_at": 1797028397547,
+        "updated_at": 1798382354229,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -839,9 +839,9 @@
         "name": "ldap-sync",
         "slug": "ldap-sync",
         "status": "ACTIVE",
-        "updated_at": 1797028402933,
+        "updated_at": 1798382358284,
         "verify_jwt": false,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1795651991637,
@@ -887,9 +887,9 @@
         "name": "ocr-virtual-fax",
         "slug": "ocr-virtual-fax",
         "status": "ACTIVE",
-        "updated_at": 1798377357534,
+        "updated_at": 1798382362334,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1798377360196,
@@ -1043,9 +1043,9 @@
         "name": "sip-config",
         "slug": "sip-config",
         "status": "ACTIVE",
-        "updated_at": 1797028443711,
+        "updated_at": 1798382366400,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -1163,9 +1163,9 @@
         "name": "verify-voice",
         "slug": "verify-voice",
         "status": "ACTIVE",
-        "updated_at": 1797027800643,
+        "updated_at": 1798382370696,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1283,9 +1283,9 @@
         "name": "voip-failover-notifier",
         "slug": "voip-failover-notifier",
         "status": "ACTIVE",
-        "updated_at": 1797027832114,
+        "updated_at": 1798382374707,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -1415,9 +1415,9 @@
         "name": "voip-trunks-manage",
         "slug": "voip-trunks-manage",
         "status": "ACTIVE",
-        "updated_at": 1797083114649,
+        "updated_at": 1798382379006,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1475,9 +1475,9 @@
         "name": "whatsapp-inbound",
         "slug": "whatsapp-inbound",
         "status": "ACTIVE",
-        "updated_at": 1797027877936,
+        "updated_at": 1798383515827,
         "verify_jwt": false,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -42061,7 +42061,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/generate-coaching/index.ts",
+              "file": "supabase/functions/generate-coaching/handler.ts",
               "hits": 1
             },
             {
@@ -42069,7 +42069,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/ldap-sync/index.ts",
+              "file": "supabase/functions/ldap-sync/handler.ts",
               "hits": 1
             },
             {
@@ -42085,7 +42085,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/voip-trunks-manage/index.ts",
+              "file": "supabase/functions/voip-trunks-manage/handler.ts",
               "hits": 1
             },
             {
@@ -42302,7 +42302,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/ldap-sync/index.ts",
+              "file": "supabase/functions/ldap-sync/handler.ts",
               "hits": 1
             }
           ],
@@ -42337,7 +42337,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/ldap-sync/index.ts",
+              "file": "supabase/functions/ldap-sync/handler.ts",
               "hits": 1
             }
           ],

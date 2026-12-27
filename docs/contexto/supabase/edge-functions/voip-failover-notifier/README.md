@@ -4,7 +4,7 @@
 |---|---|
 | nome | voip-failover-notifier |
 | status | ACTIVE |
-| versão | 24 |
+| versão | 25 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-failover-notifier/index.ts |
 | import_map |  |
