@@ -10,6 +10,8 @@ export type Cenario = {
   linhas: Record<string, Linha[]>;
   /** A pessoa enxerga essas linhas? */
   enxerga: boolean;
+  /** Banco ainda sem a migration que cria a regra. */
+  semRegra?: boolean;
   /** Resposta do servico de IA. */
   ia?: unknown;
 };
@@ -40,6 +42,9 @@ export async function chamar(importar: () => Promise<unknown>, c: Cenario) {
     const pessoa = req.headers.get("Authorization") === USUARIO;
     if (u.pathname === "/auth/v1/user") return json({ id: "u1", aud: "authenticated" });
     if (u.pathname === "/rest/v1/rpc/check_rate_limit") return json({ allowed: true });
+    if (u.pathname === "/rest/v1/rpc/ligacao_ouvivel") return c.semRegra
+      ? json({ code: "PGRST202", message: "Could not find the function" }, 404)
+      : json(!pessoa || c.enxerga);
     if (u.pathname.startsWith("/storage/")) {
       return pessoa && !c.enxerga ? json({ error: "not_found", message: "Object not found" }, 400) : new Response("arquivo");
     }

@@ -134,10 +134,14 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Le com a sessao de quem pede: as regras das tabelas decidem quais ligacoes ela enxerga. A chave
-    // de servico fica so para guardar o resumo.
-    const { data: session, error: sessionErr } = await userClient
-      .from("call_sessions").select("*").eq("id", callSessionId).maybeSingle();
+    // O resumo conta o que foi dito: so para quem pode ouvir a ligacao. O texto e lido com a sessao de
+    // quem pede; a chave de servico entra depois, para os dados da ligacao e para guardar o resumo.
+    const { data: podeOuvir, error: acessoErr } = await userClient.rpc("ligacao_ouvivel", { p_ligacao: callSessionId });
+    if (acessoErr) throw acessoErr;
+    const admin = createClient(supabaseUrl, serviceKey);
+    const { data: session, error: sessionErr } = podeOuvir === true
+      ? await admin.from("call_sessions").select("*").eq("id", callSessionId).maybeSingle()
+      : { data: null, error: null };
     if (sessionErr) throw sessionErr;
     if (!session) {
       return new Response(JSON.stringify({ code: "NOT_FOUND", error: "Sessão não encontrada" }), {
@@ -145,8 +149,6 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-
-    const admin = createClient(supabaseUrl, serviceKey);
 
     // Verifica se já existe resumo (idempotência)
     const { data: existing } = await admin

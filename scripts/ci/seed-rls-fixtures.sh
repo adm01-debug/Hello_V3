@@ -156,12 +156,13 @@ end $$;
 -- Libera, só para os papeis da API, as tabelas em que a suíte precisa provar a
 -- barreira das policies (não do GRANT). As que as etapas fecharam por
 -- privilégio ficam de fora de propósito.
+-- `call_sessions` recebe tudo menos a exclusão, que a 20261227010000 tira.
 do $$
 declare t text;
 begin
   foreach t in array array[
     'call_queues', 'call_queue_members', 'conversations', 'conversation_messages',
-    'contacts', 'call_sessions', 'deals', 'user_profiles', 'user_roles', 'crm_sync_queue', 'dnc_list',
+    'contacts', 'deals', 'user_profiles', 'user_roles', 'crm_sync_queue', 'dnc_list',
     'geo_settings', 'geo_restrictions', 'notifications', 'hold_events',
     'learning_completions', 'call_quality_metrics', 'meeting_summaries',
     'agent_devices', 'redaction_log', 'webhook_secrets',
@@ -172,6 +173,7 @@ begin
       execute format('grant select, insert, update, delete on public.%I to anon, authenticated', t);
     end if;
   end loop;
+  grant select, insert, update on public.call_sessions to anon, authenticated;
   -- `rate_limit_logs` fica só com `authenticated`: a etapa 029 revoga o
   -- UPDATE/DELETE do anon e a suíte prova isso (rate_limit_logs_write_policies).
   if to_regclass('public.rate_limit_logs') is not null then

@@ -48,7 +48,7 @@ create trigger z_ligacao_registrada_publica
   execute function public.publica_ligacao_registrada();
 
 -- ---------------------------------------------------------------------------
--- Relatorios: corpo igual ao que ja existia, menos as ligacoes antigas
+-- Relatorios: corpo igual ao que ja existia, menos as ligacoes antigas e as arquivadas
 -- (as telas que leem call_sessions direto ja nao as recebem: 20261227010000, item 6)
 -- ---------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.get_agent_performance()
@@ -69,6 +69,7 @@ BEGIN
         FROM public.call_sessions
         WHERE agent_name IS NOT NULL
           AND origem_sistema IS DISTINCT FROM 'bitrix'
+          AND arquivada_em IS NULL
         GROUP BY agent_name
     ),
     summaries AS (
@@ -80,6 +81,7 @@ BEGIN
         JOIN public.call_summaries cs ON s.id = cs.call_session_id
         WHERE s.agent_name IS NOT NULL
           AND s.origem_sistema IS DISTINCT FROM 'bitrix'
+          AND s.arquivada_em IS NULL
         GROUP BY s.agent_name
     )
     SELECT json_agg(json_build_object(
@@ -121,6 +123,7 @@ BEGIN
     FROM public.call_sessions cs
     WHERE cs.started_at > now() - (p_days || ' days')::interval
       AND cs.origem_sistema IS DISTINCT FROM 'bitrix'
+      AND cs.arquivada_em IS NULL
     GROUP BY 1
   ),
   revenue AS (

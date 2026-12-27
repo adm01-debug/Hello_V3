@@ -53,6 +53,9 @@ end $$;
 do $teste$
 declare
   v_pessoa text;
+  v_alvo   text;
+  v_motivo text;
+  v_espera text;
   v_json   jsonb;
   v_n      bigint;
 begin
@@ -65,7 +68,7 @@ begin
   insert into t_ids (chave)
   select unnest(array['ana','beto','caio','gil','duda','vera','nilo','edu','ivo',
                       'c_ana','c_beto','c_caio','c_gil','c_edu','c_ivo','a_ana','a_beto','a_caio','a_gil','a_edu','a_vago',
-                      's_ana','s_beto','s_caio','s_edu','r_ana','r_beto','r_caio','r_edu','r_orfa']);
+                      't_x','m_ana','m_beto','m_caio','s_ana','s_beto','s_caio','s_edu','r_ana','r_beto','r_caio','r_edu','r_orfa']);
 
   -- ---- cenario ------------------------------------------------------------
   insert into auth.users (id, email, aud, role)
@@ -366,13 +369,13 @@ begin
   perform pg_temp.cobrar('dono apagar transcricao',    pg_temp.tentar('delete from public.call_transcriptions where text like ''gravtest%'''), '42501');
   perform pg_temp.cobrar('dono alterar escuta',        pg_temp.tentar(format('update public.gravacao_escutas set usuario_nome = ''x'' where usuario_id = %L', pg_temp.id('ana'))), '42501');
   -- TRUNCATE pelo catalogo: este arquivo tambem roda no banco real e o comando travaria a tabela.
-  perform pg_temp.cobrar('trava contra esvaziar as tres tabelas',
+  perform pg_temp.cobrar('trava contra esvaziar as quatro tabelas',
     (select count(*) from pg_trigger where tgenabled = 'O' and tgfoid = 'public.gravacao_recusa_apagar()'::regprocedure
-        and tgname in ('gravacao_nao_trunca', 'escuta_nao_trunca', 'transcricao_nao_trunca')), 3::bigint);
+        and tgname in ('gravacao_nao_trunca', 'escuta_nao_trunca', 'transcricao_nao_trunca', 'ligacao_nao_trunca')), 4::bigint);
   perform pg_temp.cobrar('dono apagar ligacao antiga',
     pg_temp.tentar('delete from public.call_sessions where origem_ref like ''gravtest-%'''), '42501');
   perform pg_temp.cobrar('dono apagar ligacao com gravacao',
-    pg_temp.tentar(format('delete from public.call_sessions where id = %L', pg_temp.id('s_caio'))), '23503');
+    pg_temp.tentar(format('delete from public.call_sessions where id = %L', pg_temp.id('s_caio'))), '42501');
 
   update public.user_profiles set agent_id = null where id = pg_temp.id('beto');
   perform pg_temp.cobrar('ramal com gravacao nao se apaga',
@@ -384,6 +387,92 @@ begin
   update public.user_profiles set agent_id = pg_temp.id('a_beto') where id = pg_temp.id('beto');
   perform pg_temp.cobrar('banco recusa caminho fora do formato, ate do servidor',
     pg_temp.tentar('insert into public.call_recordings (file_path) values (''bitrix/1999/01/../02/1.mp3'')'), '23514');
+
+  -- ---- resumo e alerta de palavra seguem a regra do audio --------------------
+  insert into public.trackers (id, name, keywords) values (pg_temp.id('t_x'), 'gravtest', array['x']);
+  insert into public.tracker_matches (tracker_id, call_session_id, matched_keyword, quote)
+  select pg_temp.id('t_x'), pg_temp.id('s_' || p), 'x', 'gravtest' from unnest(array['ana','beto']) p;
+  insert into public.meeting_summaries (call_session_id, summary, status)
+  select pg_temp.id('s_' || p), 'gravtest', 'completed' from unnest(array['ana','beto']) p;
+  v_json := '{}';
+  foreach v_pessoa in array array['ana','beto','gil','duda','vera','nilo'] loop
+    perform pg_temp.entrar(v_pessoa);
+    v_json := v_json || jsonb_build_object(v_pessoa, (
+      select string_agg(
+        (select count(*) from public.meeting_summaries where call_session_id = pg_temp.id('s_' || d)) || '/' ||
+        (select count(*) from public.tracker_matches where call_session_id = pg_temp.id('s_' || d)) || '/' ||
+        public.ligacao_ouvivel(pg_temp.id('s_' || d))::int, ' ' order by d)
+        from unnest(array['ana','beto']) d));
+    perform set_config('role', 'none', true);
+  end loop;
+  perform pg_temp.cobrar('quem ve resumo e alerta da ana e do beto', v_json,
+    '{"ana":"1/1/1 0/0/0","beto":"0/0/0 1/1/1","gil":"1/1/1 0/0/0","duda":"1/1/1 1/1/1","vera":"0/0/0 0/0/0","nilo":"0/0/0 0/0/0"}'::jsonb);
+  perform pg_temp.entrar('gil');
+  perform pg_temp.cobrar('gestora edita resumo da equipe',
+    pg_temp.tentar(format('update public.meeting_summaries set edited = true where call_session_id = %L', pg_temp.id('s_ana'))), 'linhas=1');
+  perform pg_temp.cobrar('gestora nao edita resumo de outra equipe',
+    pg_temp.tentar(format('update public.meeting_summaries set edited = true where call_session_id = %L', pg_temp.id('s_beto'))), 'linhas=0');
+  perform pg_temp.cobrar('gestora nao grava alerta em outra equipe',
+    pg_temp.tentar(format('insert into public.tracker_matches (tracker_id, call_session_id, matched_keyword, quote) values (%L, %L, ''x'', ''x'')',
+      pg_temp.id('t_x'), pg_temp.id('s_beto'))), '42501');
+  perform set_config('role', 'none', true);
+
+  -- ---- ligacao sem audio: arquiva com motivo e autor, nao apaga ----------------
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, started_at, status, duration_seconds)
+  select pg_temp.id('m_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', now(),
+         case when p = 'caio' then 'active' else 'missed' end, 0
+    from unnest(array['ana','beto','caio']) p;
+  foreach v_pessoa in array array['ana','gil','duda'] loop
+    perform pg_temp.entrar(v_pessoa);
+    perform pg_temp.cobrar(v_pessoa || ' apagar ligacao sem audio',
+      pg_temp.tentar(format('delete from public.call_sessions where id = %L', pg_temp.id('m_ana'))), '42501');
+    perform set_config('role', 'none', true);
+  end loop;
+  perform pg_temp.cobrar('dono apagar ligacao sem audio',
+    pg_temp.tentar(format('delete from public.call_sessions where id = %L', pg_temp.id('m_ana'))), '42501');
+  v_n := 0;
+  for v_pessoa, v_alvo, v_motivo, v_espera in values
+      ('ana',  'm_ana',  'ligacao de teste', '42501'),   ('beto', 'm_ana',  'ligacao de teste', '42501'),
+      ('vera', 'm_ana',  'ligacao de teste', '42501'),   ('gil',  'm_beto', 'ligacao de teste', '42501'),
+      ('gil',  'm_ana',  '   x  ',           '22023'),   ('gil',  'm_caio', 'ligacao de teste', '55000'),
+      ('gil',  'm_ana',  'ligacao de teste', 'linhas=1'), ('duda', 'm_ana',  'ligacao de teste', '55000') loop
+    perform pg_temp.entrar(v_pessoa);
+    perform pg_temp.cobrar(v_pessoa || ' arquivar ' || v_alvo,
+      pg_temp.tentar(format('select public.ligacao_arquivar(%L, %L)', pg_temp.id(v_alvo), v_motivo)), v_espera);
+    perform set_config('role', 'none', true);
+  end loop;
+  perform pg_temp.cobrar('fica o motivo e quem arquivou',
+    (select arquivo_motivo || ' ' || (arquivada_por = pg_temp.id('gil')) from public.call_sessions where id = pg_temp.id('m_ana')),
+    'ligacao de teste true');
+  v_json := '{}';
+  foreach v_pessoa in array array['ana','beto','gil','duda','vera'] loop
+    perform pg_temp.entrar(v_pessoa);
+    v_json := v_json || jsonb_build_object(v_pessoa,
+      (select count(*) from public.call_sessions where id = pg_temp.id('m_ana')) || '/' ||
+      (select count(*) from public.gravacoes_lista where ligacao_id = pg_temp.id('m_ana')) || '/' ||
+      (select count(*) from public.ligacoes_arquivadas() where ligacao_id = pg_temp.id('m_ana')));
+    perform set_config('role', 'none', true);
+  end loop;
+  perform pg_temp.cobrar('arquivada: tabela/lista/arquivadas', v_json,
+    '{"ana":"0/0/0","beto":"0/0/0","gil":"0/0/1","duda":"0/0/1","vera":"0/0/0"}'::jsonb);
+  perform pg_temp.entrar('ana');
+  perform pg_temp.cobrar('atendente grava o arquivamento direto na tabela', pg_temp.tentar(format(
+    'update public.call_sessions set arquivada_em = now(), arquivo_motivo = ''x'', caller_name = ''novo'' where id = %L', pg_temp.id('s_ana'))), 'linhas=1');
+  perform pg_temp.cobrar('o campo comum muda, o arquivamento nao',
+    (select caller_name || ' ' || (arquivada_em is null) || ' ' || (arquivo_motivo is null) from public.call_sessions where id = pg_temp.id('s_ana')),
+    'novo true true');
+  perform pg_temp.entrar('gil');
+  perform pg_temp.cobrar('gestora reabre', pg_temp.tentar(format('select public.ligacao_reabrir(%L, ''arquivada por engano'')', pg_temp.id('m_ana'))), 'linhas=1');
+  perform pg_temp.cobrar('volta para as telas', (select count(*) from public.call_sessions where id = pg_temp.id('m_ana')), 1::bigint);
+  perform set_config('role', 'none', true);
+  perform pg_temp.cobrar('auditoria dos dois passos',
+    (select string_agg(action || ':' || (details->>'motivo'), ' | ' order by action) from public.audit_logs where resource_id = pg_temp.id('m_ana')::text
+        and user_id = pg_temp.id('gil')), 'ligacao_arquivada:ligacao de teste | ligacao_reaberta:arquivada por engano');
+  -- Arquivadas de novo pelo administrador: as contas mais abaixo provam que elas nao entram nos relatorios.
+  perform pg_temp.entrar('duda');
+  perform pg_temp.cobrar('admin arquiva de qualquer equipe', pg_temp.tentar(format(
+    'select public.ligacao_arquivar(x, ''ligacao de teste'') from unnest(array[%L, %L]::uuid[]) x', pg_temp.id('m_ana'), pg_temp.id('m_beto'))), 'linhas=2');
+  perform set_config('role', 'none', true);
 
   -- ---- arquivo e transcricao, como as funcoes usam -------------------------
   perform pg_temp.cobrar('arquivo com o nome exato no armazenamento',

@@ -27,3 +27,9 @@ Deno.test("quem enxerga a ligacao continua recebendo o resumo", async () => {
   assertEquals([r.status, r.corpo.success], [200, true]);
   assertEquals(r.enviadoParaIa[0].includes("conteudo reservado"), true);
 });
+
+Deno.test("publicada antes da migration: recusa, sem enviar nem gravar nada", async () => {
+  const r = await chamar(funcao, { corpo: { callSessionId: LIGACAO }, linhas, enxerga: true, semRegra: true, ia });
+  assertEquals([r.status, r.texto.includes("reservado")], [500, false]);
+  assertEquals([r.enviadoParaIa, r.gravacoes], [[], []]);
+});

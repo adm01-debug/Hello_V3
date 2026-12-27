@@ -1,74 +1,44 @@
 -- Volta de 20261227010000_gravacoes_acesso_por_papel.sql e 20261227011000_carga_ligacoes_antigas.sql.
 --
 -- NAO e migration e nenhum workflow roda este arquivo: e para uma emergencia, com decisao do dono.
--- Devolve as regras de acesso e as funcoes ao que eram antes. Nao apaga nada: ficam as colunas novas,
--- `gravacao_escutas`, `gravacao_transcricoes`, as ligacoes antigas ja carregadas e os gatilhos que
--- recusam exclusao e alteracao (regra do dono, 26/12/2026).
 --
--- Antes de rodar:
---   * publique as versoes anteriores de ouvir-gravacao, transcribe-recording e da tela, que dependem
---     das funcoes removidas aqui;
---   * se as ligacoes antigas ja estiverem no banco, saiba que elas voltam a aparecer em call_sessions
---     para gestor e administrador e a somar nos relatorios.
--- Depois de rodar, para voltar a frente: reaplique as duas migrations (sao idempotentes).
+-- O que volta: a entrada de gravacao, o historico, os relatorios e a sincronia do DP como eram antes.
+-- O que NAO volta, de proposito: ouvir, baixar ou apagar audio pelo cliente, ler texto, resumo ou alerta
+-- de ligacao que a pessoa nao pode ouvir, e apagar ligacao. Sem as funcoes removidas aqui, NINGUEM ouve
+-- nem transcreve gravacao ate a frente ser reaplicada, e a tela mostra "Gravacoes em preparacao": o acesso
+-- fica fechado, nao aberto.
+-- Nada e apagado: ficam colunas, `gravacao_escutas`, `gravacao_transcricoes`, ligacoes antigas, o
+-- arquivamento (`ligacao_arquivar`) e os gatilhos que recusam exclusao e alteracao.
+--
+-- Antes de rodar: se as ligacoes antigas ja estiverem no banco, saiba que elas voltam a aparecer em
+-- call_sessions para gestor e administrador e a somar nos relatorios.
+-- Nao precisa publicar funcao nenhuma antes: ouvir-gravacao e transcribe-recording recusam o pedido.
+-- Depois, para voltar a frente: reaplique as duas migrations (sao idempotentes).
 
 begin;
 
--- call_recordings
-drop policy if exists gravacoes_leitura_por_papel on public.call_recordings;
-drop policy if exists gravacoes_entrada           on public.call_recordings;
-drop policy if exists "Admins can manage call_recordings"            on public.call_recordings;
-drop policy if exists "Strict isolation: Agents view own recordings" on public.call_recordings;
-drop policy if exists "Validated insert call_recordings"             on public.call_recordings;
-create policy "Admins can manage call_recordings" on public.call_recordings
-  for all to authenticated using (public.is_admin_or_supervisor());
-create policy "Strict isolation: Agents view own recordings" on public.call_recordings
-  for select to authenticated
-  using (public.is_admin_or_supervisor() or exists (
-    select 1 from public.call_sessions cs
-     where cs.id = call_recordings.call_session_id and cs.agent_name = public.get_user_agent_name()));
+-- call_recordings: volta a entrada antiga. A leitura continua por papel, e alterar ou apagar, fechado.
+drop policy if exists gravacoes_entrada               on public.call_recordings;
+drop policy if exists "Validated insert call_recordings" on public.call_recordings;
 create policy "Validated insert call_recordings" on public.call_recordings
   for insert to authenticated
   with check (public.is_admin_or_supervisor() or exists (
     select 1 from public.call_sessions cs
      where cs.id = call_recordings.call_session_id and cs.agent_name = public.get_user_agent_name()));
-grant all on public.call_recordings to anon, authenticated;
 
--- call_sessions e call_transcriptions: saem as regras novas, as antigas nunca foram tocadas
+-- call_sessions: saem as regras das ligacoes antigas. Ficam fechados: transcricao, resumo e alerta de
+-- palavra de quem nao pode ouvir, a ligacao arquivada e a exclusao.
 drop policy if exists ligacoes_antigas_so_na_lista on public.call_sessions;
 drop policy if exists ligacoes_antigas_sem_insert  on public.call_sessions;
 drop policy if exists ligacoes_antigas_sem_update  on public.call_sessions;
-drop policy if exists ligacoes_antigas_sem_delete  on public.call_sessions;
-drop policy if exists transcricao_segue_a_ligacao         on public.call_transcriptions;
-drop policy if exists transcricao_de_quem_ouve            on public.call_transcriptions;
-drop policy if exists transcricao_de_gravacao_so_pela_edge on public.call_transcriptions;
-drop policy if exists transcricao_so_a_propria            on public.call_transcriptions;
 
--- bitrix_users
-drop policy if exists "Admins can manage bitrix users" on public.bitrix_users;
-create policy "Admins can manage bitrix users" on public.bitrix_users
-  for all to authenticated
-  using (exists (select 1 from public.user_roles
-                  where user_roles.user_id = (select auth.uid()) and user_roles.role = 'admin'::public.app_role));
-
--- armazenamento
-drop policy if exists storage_select_authenticated on storage.objects;
+-- armazenamento: so a entrada volta. `call-recordings` continua sem leitura e sem exclusao pelo cliente.
 drop policy if exists storage_insert_authenticated on storage.objects;
-drop policy if exists storage_delete_authenticated on storage.objects;
-create policy storage_select_authenticated on storage.objects for select to authenticated
-  using (bucket_id in ('call-recordings', 'queue-audio', 'data-lake-exports', 'virtual-fax-docs'));
 create policy storage_insert_authenticated on storage.objects for insert to authenticated
   with check (bucket_id in ('call-recordings', 'queue-audio', 'data-lake-exports', 'virtual-fax-docs'));
-create policy storage_delete_authenticated on storage.objects for delete to authenticated
-  using (bucket_id in ('call-recordings', 'queue-audio', 'data-lake-exports', 'virtual-fax-docs')
-         and public.is_admin_or_supervisor());
 
--- preenchimento e vinculos: saem os gatilhos (ficam os que recusam exclusao e alteracao)
-drop trigger if exists ligacao_atendente_entrada  on public.call_sessions;
-drop trigger if exists ligacao_atendente_fixo     on public.call_sessions;
-drop trigger if exists gravacao_atendente_entrada on public.call_recordings;
-drop trigger if exists guard_vinculo_colaborador  on public.agents;
-drop trigger if exists guard_vinculo_colaborador  on public.user_profiles;
+-- vinculo automatico do usuario antigo. Ficam os gatilhos que preenchem o atendente e os que so deixam
+-- administrador ligar pessoa a ramal ou login: a leitura por papel, que continua, depende deles.
 drop trigger if exists bitrix_usuarios_vincular   on public.bitrix_users;
 drop trigger if exists bitrix_usuarios_vincular   on public.rh_colaboradores_espelho;
 
