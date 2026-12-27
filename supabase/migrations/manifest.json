@@ -1136,6 +1136,20 @@
         }
       ],
       "observacao": "Texto ao vivo e fax seguem a regra do audio; desligado perde o papel de gestor. Depende da 20261227010000."
+    },
+    {
+      "arquivo": "20261227040000_historico_por_equipe.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "minha_equipe"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "nomes_visiveis"
+        }
+      ],
+      "observacao": "Gestor ve o historico da propria equipe; sem equipe no DP, so o dele. Depende da 20261227030000."
     }
   ],
   "medicao20261209": {
