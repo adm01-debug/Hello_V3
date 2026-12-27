@@ -468,6 +468,11 @@ begin
   perform pg_temp.cobrar('auditoria dos dois passos',
     (select string_agg(action || ':' || (details->>'motivo'), ' | ' order by action) from public.audit_logs where resource_id = pg_temp.id('m_ana')::text
         and user_id = pg_temp.id('gil')), 'ligacao_arquivada:ligacao de teste | ligacao_reaberta:arquivada por engano');
+  -- Arquivadas de novo pelo administrador: as contas mais abaixo provam que elas nao entram nos relatorios.
+  perform pg_temp.entrar('duda');
+  perform pg_temp.cobrar('admin arquiva de qualquer equipe', pg_temp.tentar(format(
+    'select public.ligacao_arquivar(x, ''ligacao de teste'') from unnest(array[%L, %L]::uuid[]) x', pg_temp.id('m_ana'), pg_temp.id('m_beto'))), 'linhas=2');
+  perform set_config('role', 'none', true);
 
   -- ---- arquivo e transcricao, como as funcoes usam -------------------------
   perform pg_temp.cobrar('arquivo com o nome exato no armazenamento',

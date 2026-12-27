@@ -36,7 +36,7 @@ alter table public.rh_colaboradores_espelho add column if not exists supervisor_
 comment on column public.call_sessions.atendente_ref is
   'Quem atendeu, por identificador: agente:<agents.id> ou bitrix:<bitrix_users.id>. Preenchido pelo banco; o cliente nao altera.';
 comment on column public.call_sessions.arquivada_em is
-  'Ligacao fora das telas e dos relatorios. Ligacao nao se apaga: quem arquiva diz o motivo (ligacao_arquivar).';
+  'Ligacao fora das telas e dos relatorios por atendente. Nao se apaga: quem arquiva diz o motivo (ligacao_arquivar).';
 comment on column public.call_recordings.atendente_ref is
   'Quem atendeu a ligacao gravada, congelado na entrada. Decide quem pode ouvir. Nulo = so admin.';
 comment on column public.bitrix_users.colaborador_origem_id is
@@ -491,8 +491,9 @@ alter function public.get_call_history_with_summaries(integer, integer, text, te
 -- Ja existe em producao; escrito aqui para a funcao nao depender do privilegio padrao do projeto.
 grant select on public.call_summaries to authenticated;
 
--- Arquivar no lugar de apagar. A arquivada some das telas e relatorios para todos; gestor (da equipe) e
--- administrador a encontram em `ligacoes_arquivadas()` e podem reabrir. Cada passo fica na auditoria.
+-- Arquivar no lugar de apagar. A arquivada some das telas e dos relatorios por atendente para todos;
+-- gestor (da equipe) e administrador a encontram em `ligacoes_arquivadas()` e podem reabrir. Cada passo fica
+-- na auditoria. Os contadores do dia (painel, fila, volume de 24 h) seguem contando: a ligacao aconteceu.
 drop policy if exists "Admins can delete call_sessions" on public.call_sessions;
 revoke delete, truncate on public.call_sessions from anon, authenticated;
 -- Ja existe em producao; escrito aqui para nao depender do privilegio padrao do projeto.
