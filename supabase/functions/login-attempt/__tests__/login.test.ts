@@ -104,8 +104,25 @@ Deno.test("limite de pedidos do endereco: 429 antes de ler qualquer coisa", asyn
   assertEquals([r.status, r.feito], [429, []]);
 });
 
-Deno.test("Auth fora do ar nao conta como senha errada", async () => {
-  for (const auth of [recusa(500), recusa(503), recusa(429, "over_request_rate_limit"), () => Promise.reject(new TypeError("rede"))]) {
+Deno.test("Auth no formato antigo, sem codigo: 400 conta como senha errada", async () => {
+  const r = await entrar({ auth: () => Response.json({ error: "invalid_grant", error_description: "Invalid login credentials" }, { status: 400 }) });
+  assertEquals([r.status, r.feito.at(-1)], [401, "record_failed_login"]);
+});
+
+Deno.test("Auth fora do ar ou mal configurado nao conta como senha errada", async () => {
+  for (
+    const auth of [
+      recusa(500, "unexpected_failure"),
+      recusa(503, "x"),
+      recusa(429, "over_request_rate_limit"),
+      () => Promise.reject(new TypeError("rede")),
+      // Configuracao errada: a senha pode estar certa.
+      recusa(401, "no_authorization"),
+      recusa(422, "email_provider_disabled"),
+      recusa(400, "captcha_failed"),
+      () => Response.json({ message: "Invalid API key" }, { status: 401 }),
+    ]
+  ) {
     const r = await entrar({ auth });
     assertEquals([r.status, r.corpo.code], [503, "AUTH_UNAVAILABLE"]);
     assertEquals(r.feito.some((f) => f.startsWith("record_")), false);
