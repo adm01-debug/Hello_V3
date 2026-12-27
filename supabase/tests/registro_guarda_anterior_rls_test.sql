@@ -12,10 +12,11 @@ begin
   end if;
   raise notice 'OK %: %', p_nome, p_obtido;
 end $$;
--- O que a trilha guardou de uma tabela, na ordem, num campo so.
+-- O que a trilha guardou de uma tabela, em ordem alfabetica, num campo so.
 create function pg_temp.trilha(p_tabela text, p_campo text) returns text language sql volatile as $$
-  select string_agg(coalesce(details -> 'old_data' ->> p_campo, '-') || '>' || coalesce(details -> 'new_data' ->> p_campo, '-'), ' ' order by ctid)
-    from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' = p_tabela
+  select string_agg(x, ' ' order by x collate "C") from (
+    select coalesce(details -> 'old_data' ->> p_campo, '-') || '>' || coalesce(details -> 'new_data' ->> p_campo, '-') as x
+      from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' = p_tabela) t
 $$;
 create function pg_temp.ve(p_quem uuid) returns text language plpgsql as $$
 declare v text;
