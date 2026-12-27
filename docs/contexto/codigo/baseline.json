@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ef704fba0f520feb3cd32322abab11406bcfc8ac",
+  "commit": "824ada7b5e6fb347b9a21014c505b8e8b062b3ae",
   "branch": "main",
-  "data_commit": "2026-12-27T16:13:40Z",
+  "data_commit": "2026-12-27T13:22:16-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "824ada7",
+    "data": "2026-12-27",
+    "assunto": "docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)"
+   },
    {
     "sha": "ef704fb",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "68f5f79",
     "data": "2026-12-22",
     "assunto": "docs(bitrix): mapeia integração Hello_V3 para Champions e Singu (#915)"
-   },
-   {
-    "sha": "11dc7b9",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): atualiza jsdom para 27 e elimina parse5 vulneravel (#916)"
    }
   ],
-  "arquivos_mudados_7d": 402,
+  "arquivos_mudados_7d": 409,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 137
+    "mudancas": 136
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 137
+    "mudancas": 136
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -222,12 +222,12 @@
     "mudancas": 12
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
+    "arquivo": "package.json",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "bun.lock",
@@ -270,6 +270,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 6
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/extract-crm-fields/index.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2379,
+  "arquivos_total": 2385,
   "arquivos_codigo": 1700,
-  "linhas_codigo": 231429,
+  "linhas_codigo": 231444,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 706,
   "workflows": 9,
   "scripts": 50,
-  "docs_md": 152
+  "docs_md": 153
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -372,7 +372,7 @@
   },
   "scripts/ci": {
    "arquivos": 16,
-   "linhas": 1722
+   "linhas": 1737
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,

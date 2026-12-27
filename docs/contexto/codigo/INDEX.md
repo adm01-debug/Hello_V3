@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ef704fba0f520feb3cd32322abab11406bcfc8ac` (2026-12-27T16:13:40Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `824ada7b5e6fb347b9a21014c505b8e8b062b3ae` (2026-12-27T13:22:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1649), SQL (481), Markdown (152), JavaScript (46), JSON (15), YAML (10), Python (6), Shell (5)
+- linguagens: TypeScript (1649), SQL (485), Markdown (153), JavaScript (46), JSON (16), YAML (10), Python (6), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2379 |
+| arquivos_total | 2385 |
 | arquivos_codigo | 1700 |
-| linhas_codigo | 231429 |
+| linhas_codigo | 231444 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 706 |
 | workflows | 9 |
 | scripts | 50 |
-| docs_md | 152 |
+| docs_md | 153 |
 
 ## Onde ficam as coisas
 - telas: src/pages (109), src/routes (1)
@@ -402,20 +402,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 13967 nós · 35390 arestas · 1167 comunidades · grafo do commit `ef704fba`
-- comunidades maiores: comBackendFalso (369), lucide-react (325), vitest (319), supabase/client.ts (315), cn (259), buildCorsHeaders (245), traceHeaders (219), 5. Em uso por rota (216), react (208), button.tsx (186), @tanstack/react-query (171), Onda 6 — Performance (236–258, 23 etapas) (165)
+- 13992 nós · 35417 arestas · 1232 comunidades · grafo do commit `824ada7b`
+- comunidades maiores: lucide-react (363), comBackendFalso (343), react (336), vitest (249), cn (232), button.tsx (232), protectedRoutes.tsx (205), safe-date.ts (196), buildCorsHeaders (164), validateBody (149), 5. Em uso por rota (141), usePageTitle (136)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), getCorrelationId() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (137)
+- docs/qa/05-PROGRESSO.md (136)
 - docs/edge-functions/README.md (60)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (21)
 - docs/qa/04-PLANO.md (18)
 - src/integrations/supabase/types.ts (12)
-- .github/workflows/ci.yml (11)
 - package.json (11)
+- .github/workflows/ci.yml (10)
 - bun.lock (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - docs/agentes/telefonia-voip.md (8)
@@ -464,10 +464,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/bitrix-mapeamento-champions-singu.md` — Hello_V3 — Mapeamento Bitrix24 → Champions + Singu (291 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/auditoria-design (4), docs/contexto (2), docs/runbooks (2), docs/analises (1), docs/audit (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/auditoria-design (4), docs/contexto (2), docs/runbooks (2), docs/analises (1), docs/audit (1), docs/banco (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-27 `824ada7` docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)
 - 2026-12-27 `ef704fb` fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)
 - 2026-12-27 `f2bf197` fix(ci): guard de contrato aceita schema Zod declarado no modulo da propria edge (#953)
 - 2026-12-27 `2fbae98` feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)
@@ -482,7 +483,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `ddeb0c7` feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)
 - 2026-12-25 `da38a04` docs: roteiro da migração de formato das chaves do Supabase (#928)
 - 2026-12-25 `69a8ab0` fix(layout): botões do topo cabem na tela do celular em 35 páginas (#929)
-- 2026-12-23 `b24b4b1` chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)",
    "fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)",
    "fix(ci): guard de contrato aceita schema Zod declarado no modulo da propria edge (#953)",
    "feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)",
-   "test(edge): teste de contrato nas 28 edges restantes e allowlist de teste de 29 para 1 (#935)",
-   "fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)"
+   "test(edge): teste de contrato nas 28 edges restantes e allowlist de teste de 29 para 1 (#935)"
   ]
  },
  "pr_template": null,

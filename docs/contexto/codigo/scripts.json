@@ -176,7 +176,7 @@
   {
    "arquivo": "scripts/ci/check-migrations.mjs",
    "descricao": "* Guard das migrations de supabase/migrations/ (etapa 289, A-094/A-122).",
-   "linhas": 63,
+   "linhas": 78,
    "env": [],
    "npm_scripts": [],
    "workflows": [

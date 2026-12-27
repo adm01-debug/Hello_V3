@@ -20,7 +20,7 @@
   },
   "branches": [
     {
-      "git_branch": "main",
+      "git_branch": "",
       "id": "80aff264-97a3-4b39-a4dd-e74251775c80",
       "is_default": true,
       "name": "main",
