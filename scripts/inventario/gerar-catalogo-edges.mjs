@@ -3,10 +3,11 @@
  * Catalogo publico das edge functions -> docs/edge-functions/README.md
  *
  * Le o codigo, nao documentacao (mesma filosofia de scripts/inventario/*):
+ *  - fontes lidas por funcao: index.ts + handler.ts + schema.ts (os que existirem)
  *  - descricao: primeira linha de comentario do index.ts, quando existe
  *  - auth: getUser() do SDK, leitura do header Authorization, e gate de role
  *  - service_role: uso de SUPABASE_SERVICE_ROLE_KEY
- *  - validacao: validateBody / Zod
+ *  - validacao: validateBody / parseContract / validationErrorResponse / .safeParse( / Zod
  *  - rate limit: checkRateLimit*
  *  - segredos: Deno.env.get(...)
  *  - chamadores: functions.invoke / functions/v1/<slug> em src, migrations, outras edges e e2e
@@ -99,8 +100,21 @@ const slugs = readdirSync(FDIR, { withFileTypes: true })
 const linhas = [];
 let publicas = 0, autenticadas = 0, staff = 0, semChamador = 0;
 
+// A funcao nao mora so no index.ts: desde o contrato unico, o handler pode estar em
+// handler.ts (para ser testavel) e o schema Zod em schema.ts. Ler so o index faria o
+// catalogo declarar "sem validacao" e "publico" uma funcao que valida e autentica.
+const MODULOS_LOCAIS = ['index.ts', 'handler.ts', 'schema.ts'];
+
+function fontesDe(slug) {
+  return MODULOS_LOCAIS
+    .map((nome) => join(FDIR, slug, nome))
+    .filter((caminho) => existsSync(caminho))
+    .map((caminho) => readFileSync(caminho, 'utf8'));
+}
+
 for (const slug of slugs) {
-  const code = readFileSync(join(FDIR, slug, 'index.ts'), 'utf8');
+  const fontes = fontesDe(slug);
+  const code = fontes.join('\n');
   const q = esc(slug);
   const padrao = `functions\\.invoke\\(\\s*['"\`]${q}['"\`]|functions/v1/${q}\\b|['"\`]${q}['"\`]\\s*[,)]`;
 
@@ -121,15 +135,17 @@ for (const slug of slugs) {
 
   linhas.push({
     slug,
-    descricao: descricao(code),
+    descricao: descricao(fontes[0]),
     auth: classe,
     serviceRole: /SUPABASE_SERVICE_ROLE_KEY/.test(code),
-    validacao: /validateBody|Zod|z\.object/.test(code),
+    // `\.safeParse\(` com o ponto de proposito: `auto-scorecard/index.ts:141` tem uma funcao
+    // local chamada safeParse que le o JSON da IA, nao o corpo do request.
+    validacao: /validateBody|parseContract|validationErrorResponse|\.safeParse\(|Zod|z\.object/.test(code),
     rateLimit: /checkRateLimit/.test(code),
     segredos: segredos.filter((s) => !['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'SUPABASE_SERVICE_ROLE_KEY'].includes(s)),
     chamadores,
     totalChamadores,
-    linhas: code.split('\n').length,
+    linhas: fontes.reduce((total, fonte) => total + fonte.split('\n').length, 0),
   });
 }
 
@@ -141,7 +157,7 @@ out.push('<!-- Gerado por scripts/inventario/gerar-catalogo-edges.mjs — nao ed
 out.push('');
 out.push('# Catálogo de edge functions');
 out.push('');
-out.push('Fonte: leitura de `supabase/functions/*/index.ts` no próprio repositório. Cada coluna é derivada do código,');
+out.push('Fonte: leitura de `supabase/functions/*/{index,handler,schema}.ts` no próprio repositório. Cada coluna é derivada do código,');
 out.push('não de documentação — por isso o arquivo é regenerável e verificável por CI.');
 out.push('');
 out.push('Gerar de novo: `node scripts/inventario/gerar-catalogo-edges.mjs`  ');

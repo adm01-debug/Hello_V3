@@ -1,21 +1,14 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
-import { validate, string, uuid, optional, oneOf } from "../_shared/validator.ts";
+import {
+  campo,
+  invalidJsonResponse,
+  parseContract,
+  VALIDATION_ERROR_CODE,
+  VALIDATION_ERROR_MESSAGE,
+} from "../_shared/contract.ts";
+import { SendNotificationBodySchema } from "./schema.ts";
 import { requireRole } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
-const notificationSchema = {
-  user_id: uuid(),
-  title: string({ min: 1, max: 500 }),
-  message: string({ min: 1, max: 5000 }),
-  type: optional(oneOf('info', 'warning', 'error', 'success')),
-  category: optional(string({ max: 100 })),
-  severity: optional(oneOf('info', 'warning', 'critical')),
-  action_url: optional(string({ max: 2000 })),
-  action_label: optional(string({ max: 200 })),
-  source_type: optional(string({ max: 100 })),
-  source_id: optional(string({ max: 100 })),
-  expires_at: optional(string({ max: 50 })),
-};
 
 /**
  * Rejeita texto com tag HTML. Um titulo/mensagem de notificacao e conteudo
@@ -50,17 +43,41 @@ export async function handler(req: Request): Promise<Response> {
       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Não autorizado" }), { status: 401, headers });
     }
 
-    // Validate input with schema
-    const body = await req.json();
-    const parsed = validate(body, notificationSchema);
-    if (!parsed.ok) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "Dados inválidos", details: parsed.errors }), { status: 400, headers });
+    // Corpo que nem chega a ser JSON: 400 INVALID_JSON do formato unico. Antes o
+    // `await req.json()` cru estourava no catch generico e o cliente recebia
+    // 500 INTERNAL_ERROR por um corpo malformado que ele mesmo mandou.
+    let body: unknown;
+    try {
+      body = await req.json();
+    } catch {
+      return invalidJsonResponse(headers);
     }
+
+    // 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de
+    // `_shared/contract.ts`, no lugar do 400 { code: "BAD_REQUEST", details }
+    // que so esta edge falava.
+    const parsed = parseContract(SendNotificationBodySchema, body, headers);
+    if (!parsed.ok) return parsed.response;
 
     const payload = parsed.data;
 
-    if (contemHtml(payload.title) || contemHtml(payload.message)) {
-      return new Response(JSON.stringify({ code: "BAD_REQUEST", error: "Texto da notificação não pode conter HTML" }), { status: 400, headers });
+    // Regra de conteudo tambem e validacao de corpo: 422 do formato unico
+    // apontando o campo com markup. O 400 { code: "BAD_REQUEST", error } de antes
+    // vinha sem `message` e sem `fields`, entao o front nao tinha campo nenhum para
+    // destacar (`src/lib/edgeError.ts:126`, `asFields`).
+    const comHtml = [
+      ...(contemHtml(payload.title) ? [campo("title", "Texto da notificação não pode conter HTML")] : []),
+      ...(contemHtml(payload.message) ? [campo("message", "Texto da notificação não pode conter HTML")] : []),
+    ];
+    if (comHtml.length > 0) {
+      return new Response(
+        JSON.stringify({
+          code: VALIDATION_ERROR_CODE,
+          message: VALIDATION_ERROR_MESSAGE,
+          fields: comHtml,
+        }),
+        { status: 422, headers },
+      );
     }
 
     // Um agente comum só notifica a si mesmo; avisar outra pessoa exige papel de staff (E011).

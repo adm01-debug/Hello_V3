@@ -1048,7 +1048,7 @@
       "observacao": "Reagenda o job do despachante com o texto 'url := public.edge_function_url(' exigido pelo item 5 de supabase/tests/cron_credentials_rls_test.sql (o original usava espacos de alinhamento). Mesmo comando, mesmo agendamento."
     },
     {
-      "arquivo": "20261226173000_gravacoes_acesso_por_papel.sql",
+      "arquivo": "20261227010000_gravacoes_acesso_por_papel.sql",
       "objetos": [
         {
           "tipo": "tabela",
@@ -1065,12 +1065,40 @@
         {
           "tipo": "funcao",
           "nome": "dp_ler_superiores"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "gravacao_transcricoes"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "gravacao_papel"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ligacao_ouvivel"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ligacao_arquivar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "gravacao_arquivo"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_reservar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "gravacoes_lista_linhas"
         }
       ],
-      "observacao": "Gravacoes: leitura por papel, bucket call-recordings sem acesso direto pelo cliente, nada se apaga e cada escuta registrada. O audio sai so pela edge ouvir-gravacao."
+      "observacao": "Gravacoes: leitura por papel, bucket call-recordings sem acesso direto pelo cliente, nada se apaga nem troca de dono, cada escuta registrada e uma transcricao por gravacao. Substitui a 20261226173000, que entrou na main e nunca foi aplicada. Volta: supabase/voltas/20261227_gravacoes.sql."
     },
     {
-      "arquivo": "20261226174000_carga_ligacoes_antigas.sql",
+      "arquivo": "20261227011000_carga_ligacoes_antigas.sql",
       "objetos": [
         {
           "tipo": "funcao",
@@ -1089,7 +1117,7 @@
           "nome": "bitrix_usuarios_vincular"
         }
       ],
-      "observacao": "Entrada da carga unica das ligacoes antigas (scripts/carga-ligacoes-bitrix). Nao carrega dado."
+      "observacao": "Entrada da carga unica das ligacoes antigas (scripts/carga-ligacoes-bitrix). Nao carrega dado. Substitui a 20261226174000, nunca aplicada."
     },
     {
       "arquivo": "20261227020000_registros_nao_se_apagam.sql",
