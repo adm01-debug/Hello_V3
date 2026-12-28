@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "18e9f77a52ca2aadac9d31f6f0458a5f0177e858",
+  "sha": "eaa230218ad861c5b9f5f0b8132e996587f90a73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-28 11:11 UTC",
-  "files_total": 2460,
-  "code_files": 2211,
-  "code_lines": 281936
+  "generated_at": "2026-12-28 19:58 UTC",
+  "files_total": 2463,
+  "code_files": 2213,
+  "code_lines": 282090
  },
  "version": "1.3.2",
- "facts_hash": "6925e908cd1306d8",
+ "facts_hash": "8c843fd9263f8b17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -188,6 +188,13 @@
     ]
    },
    {
+    "file": ".github/workflows/prova-login.yml",
+    "name": "Prova de login",
+    "triggers": [
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/remover-edge-function.yml",
     "name": "Remover edge function publicada",
     "triggers": [
@@ -200,7 +207,7 @@
    ".ts": 888,
    ".tsx": 765,
    ".sql": 503,
-   ".mjs": 47,
+   ".mjs": 49,
    ".py": 6,
    ".js": 2
   },
@@ -45792,8 +45799,8 @@
   },
   {
    "module": "scripts",
-   "files": 55,
-   "lines": 13022,
+   "files": 57,
+   "lines": 13176,
    "tables": [
     "a",
     "contacts",
@@ -45817,6 +45824,7 @@
     "carga.py: ler_origem, montar, inteiro, resumo, Hello, Feito",
     "base-da-publicacao.mjs: escolherBase, arquivosDesde",
     "edges-a-publicar.mjs: RAIZ, importados, arquivosDaFuncao, funcoes, funcoesAPublicar",
+    "prova-login.mjs: provarLogin",
     "testes-em-producao.mjs: PASTA, LISTA, lerLista, motivosDeRecusa",
     "verificar-schema.mjs: avaliar, migrationsForaDoManifesto, montarRelatorio",
     "vigia-schema-producao.mjs: lerMigrations, blocosDeTabela, encontrarOrfaos",
@@ -45898,11 +45906,13 @@
     "scripts/ci/check-migrations.mjs",
     "scripts/ci/check-verify-jwt.mjs",
     "scripts/ci/edges-a-publicar.mjs",
+    "scripts/ci/prova-login.mjs",
     "scripts/ci/testes-em-producao.mjs",
     "scripts/ci/verificar-schema.mjs",
     "scripts/ci/vigia-schema-producao.mjs",
     "scripts/ci/__tests__/base-da-publicacao.test.mjs",
     "scripts/ci/__tests__/edges-a-publicar.test.mjs",
+    "scripts/ci/__tests__/prova-login.test.mjs",
     "scripts/ci/__tests__/testes-em-producao.test.mjs",
     "scripts/ci/__tests__/verificar-schema.test.mjs",
     "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
@@ -50578,6 +50588,9 @@
    ],
    "GEN_TYPES": [
     "scripts/supabase_snapshot/snapshot.py"
+   ],
+   "GITHUB_STEP_SUMMARY": [
+    "scripts/ci/prova-login.mjs"
    ],
    "HELLO_CHAVE_SERVICO": [
     "scripts/carga-ligacoes-bitrix/carga.py"
@@ -74725,6 +74738,26 @@
    {
     "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
     "name": "o deploy automatico usa este script"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-login.test.mjs",
+    "name": "entra uma vez, confere a sessao e encerra so ela"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-login.test.mjs",
+    "name": "aceita a sessao dentro de "
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-login.test.mjs",
+    "name": "cada recusa vira uma frase, sem segunda tentativa"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-login.test.mjs",
+    "name": "nenhuma frase leva dado da conta, da sessao ou da resposta"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-login.test.mjs",
+    "name": "sem configuracao nao chama nada e sai com erro"
    },
    {
     "file": "scripts/ci/__tests__/testes-em-producao.test.mjs",
@@ -122585,6 +122618,23 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/ci/prova-login.mjs": {
+   "path": "scripts/ci/prova-login.mjs",
+   "lines": 79,
+   "exports": [
+    "function provarLogin"
+   ],
+   "env": [
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "params": [
+    {
+     "name": "PRAZO_MS",
+     "value": "15"
+    }
+   ],
+   "doc": "Prova de login em producao: entra UMA vez com a conta de teste, pelo mesmo caminho da tela, confere que a sessao vale e a encerra. Usada por .github/workflows/prova-login.yml. O registro do GitHub e publico. Por isso este script so escreve frases fixas daqui de dentro: nunca o e-mail, a senha, a ses …"
+  },
   "scripts/ci/testes-em-producao.mjs": {
    "path": "scripts/ci/testes-em-producao.mjs",
    "lines": 96,
@@ -122701,6 +122751,31 @@
     "importados: estatico, dinamico, reexportado e so efeito; ignora comentario e pacote de fora",
     "no repositorio: toda funcao se carrega, e as de handler.ts o incluem",
     "o deploy automatico usa este script"
+   ]
+  },
+  "scripts/ci/__tests__/prova-login.test.mjs": {
+   "path": "scripts/ci/__tests__/prova-login.test.mjs",
+   "lines": 75,
+   "is_test": true,
+   "errors": [
+    "segredo-123",
+    "token-abc"
+   ],
+   "params": [
+    {
+     "name": "ORIGEM",
+     "value": "'https://sistema.exemplo'"
+    }
+   ],
+   "rule_comments": [
+    "outro.exemplo' } }) }, /permissão/],"
+   ],
+   "tests": [
+    "entra uma vez, confere a sessao e encerra so ela",
+    "aceita a sessao dentro de ",
+    "cada recusa vira uma frase, sem segunda tentativa",
+    "nenhuma frase leva dado da conta, da sessao ou da resposta",
+    "sem configuracao nao chama nada e sai com erro"
    ]
   },
   "scripts/ci/__tests__/testes-em-producao.test.mjs": {
@@ -166394,10 +166469,22 @@
   }
  },
  "git": {
-  "sha": "18e9f77a52ca2aadac9d31f6f0458a5f0177e858",
+  "sha": "eaa230218ad861c5b9f5f0b8132e996587f90a73",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "eaa2302",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "ci(login): rotina manual que prova o login com a conta de teste (#975)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/prova-login.yml",
+     "scripts/ci/__tests__/prova-login.test.mjs",
+     "scripts/ci/prova-login.mjs"
+    ]
+   },
    {
     "sha": "18e9f77",
     "date": "2026-12-28",
@@ -167092,16 +167179,6 @@
      "src/pages/admin/SecurityAuditDashboard.tsx",
      "src/pages/admin/VoipTrunksAdmin.tsx"
     ]
-   },
-   {
-    "sha": "b24b4b1",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "chore(deps): atualiza @types/node para 26 e eleva target/lib para ES2022 (#927)",
-    "files": [
-     "package.json",
-     "tsconfig.json"
-    ]
    }
   ],
   "hot_files": [
@@ -167114,11 +167191,11 @@
     8
    ],
    [
-    "docs/agentes/banco.md",
-    5
+    ".github/workflows/ci.yml",
+    6
    ],
    [
-    ".github/workflows/ci.yml",
+    "docs/agentes/banco.md",
     5
    ],
    [

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "18e9f77a52ca2aadac9d31f6f0458a5f0177e858",
+  "commit": "eaa230218ad861c5b9f5f0b8132e996587f90a73",
   "branch": "main",
-  "data_commit": "2026-12-28T07:52:40-03:00",
+  "data_commit": "2026-12-28T19:52:48Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "eaa2302",
+    "data": "2026-12-28",
+    "assunto": "ci(login): rotina manual que prova o login com a conta de teste (#975)"
+   },
    {
     "sha": "18e9f77",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "4364dc2",
     "data": "2026-12-27",
     "assunto": "fix(metas): progresso das metas volta a carregar (#948)"
-   },
-   {
-    "sha": "920e2b0",
-    "data": "2026-12-27",
-    "assunto": "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)"
    }
   ],
-  "arquivos_mudados_7d": 466,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 274
+    "mudancas": 273
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "pasta": "src/pages/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "package.json",
@@ -230,15 +230,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 9
-   },
-   {
     "arquivo": "bun.lock",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/agentes/banco.md",
     "mudancas": 9
    },
    {
@@ -250,11 +242,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/telefonia-voip.md",
+    "arquivo": ".env.example",
     "mudancas": 8
    },
    {
-    "arquivo": "scripts/ci/apply-migrations.sh",
+    "arquivo": "docs/agentes/banco.md",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 8
    },
    {
@@ -266,16 +262,12 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 6
    },
    {
     "arquivo": "deno.lock",
@@ -294,7 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2410,
-  "arquivos_codigo": 1707,
-  "linhas_codigo": 232009,
+  "arquivos_total": 2413,
+  "arquivos_codigo": 1709,
+  "linhas_codigo": 232163,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 184,
   "migrations": 390,
   "cron_jobs": 35,
-  "testes": 716,
-  "workflows": 9,
-  "scripts": 51,
+  "testes": 717,
+  "workflows": 10,
+  "scripts": 52,
   "docs_md": 153
  },
  "por_pasta": {
@@ -371,8 +371,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 18,
-   "linhas": 1928
+   "arquivos": 20,
+   "linhas": 2082
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -575,7 +575,7 @@
  ],
  "qualidade": {
   "any": 147,
-  "console_log": 195,
+  "console_log": 196,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18e9f77a52ca2aadac9d31f6f0458a5f0177e858` (2026-12-28T07:52:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eaa230218ad861c5b9f5f0b8132e996587f90a73` (2026-12-28T19:52:48Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1653), SQL (503), Markdown (153), JavaScript (49), JSON (16), YAML (10), Python (6), Shell (5)
+- linguagens: TypeScript (1653), SQL (503), Markdown (153), JavaScript (51), JSON (16), YAML (11), Python (6), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2410 |
-| arquivos_codigo | 1707 |
-| linhas_codigo | 232009 |
+| arquivos_total | 2413 |
+| arquivos_codigo | 1709 |
+| linhas_codigo | 232163 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,9 +48,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 184 |
 | migrations | 390 |
 | cron_jobs | 35 |
-| testes | 716 |
-| workflows | 9 |
-| scripts | 51 |
+| testes | 717 |
+| workflows | 10 |
+| scripts | 52 |
 | docs_md | 153 |
 
 ## Onde ficam as coisas
@@ -58,10 +58,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (320), src/pages (132), src/contexts (6)
 - hooks: src/hooks (197), src/components (11), src/contexts (6)
 - servicos_logica: src/lib (89), src/integrations (3), scripts/regras_negocio (2)
-- testes: co-localizado (__tests__) (582), tests/ (19), co-localizado (*.test) (16)
+- testes: co-localizado (__tests__) (583), tests/ (19), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (16), scripts/diagnostico (12), scripts/inventario (7)
+- scripts: scripts/ci (17), scripts/diagnostico (12), scripts/inventario (7)
 - docs: (raiz) (5), docs (4), .github (1)
 - nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"kebab-case (51%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -402,27 +402,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14105 nós · 35556 arestas · 1190 comunidades · grafo do commit `18e9f77a`
-- comunidades maiores: comBackendFalso (360), lucide-react (343), react (333), button.tsx (313), vitest (298), 5. Em uso por rota (250), buildCorsHeaders (202), badge.tsx (194), cn (180), @tanstack/react-query (169), resilience.ts (164), UnifiedSoftphone.tsx (125)
+- 14115 nós · 35573 arestas · 1186 comunidades · grafo do commit `eaa23021`
+- comunidades maiores: comBackendFalso (337), lucide-react (337), vitest (279), supabase/client.ts (240), buildCorsHeaders (216), resilience.ts (181), @tanstack/react-query (170), react (164), safeFormatDatePtBR (160), safe-date.ts (147), cn (126), sonner (120)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), getCorrelationId() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (130)
-- docs/edge-functions/README.md (59)
+- docs/edge-functions/README.md (58)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (27)
 - docs/qa/04-PLANO.md (17)
-- .github/workflows/ci.yml (13)
+- .github/workflows/ci.yml (14)
 - package.json (11)
 - src/integrations/supabase/types.ts (10)
-- .env.example (9)
 - bun.lock (9)
-- docs/agentes/banco.md (9)
 - docs/agentes/edge-functions.md (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
+- .env.example (8)
+- docs/agentes/banco.md (8)
 - docs/agentes/telefonia-voip.md (8)
-- scripts/ci/apply-migrations.sh (8)
+- .github/workflows/deploy-edge.yml (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -433,6 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `deploy-edge.yml` — Deploy edge functions (push, workflow_dispatch)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 23 10 * * 1)
 - `migrations.yml` — Aplicar migration (manual) (pull_request, schedule, workflow_dispatch; cron 0 12 * * 1)
+- `prova-login.yml` — Prova de login (workflow_dispatch)
 - `remover-edge-function.yml` — Remover edge function publicada (workflow_dispatch)
 
 ## Scripts npm
@@ -468,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `eaa2302` ci(login): rotina manual que prova o login com a conta de teste (#975)
 - 2026-12-28 `18e9f77` chore: inventario do estado real [auto] (#973)
 - 2026-12-27 `c5475a4` fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)
 - 2026-12-27 `21bd382` feat(login): a função de login confere a senha e registra o resultado (#971)
@@ -482,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `c72bd03` fix(ia): quatro funções escolhem o provedor de IA por configuração, com reserva (#956)
 - 2026-12-27 `0c958f3` feat(ia): teto de chamadas de IA por função e por dia, com aviso ao administrador (#958)
 - 2026-12-27 `5318ba9` [NAO APLICAR AINDA] fix(banco): registro de login, auditoria e histórico deixa de ser apagado (#950)
-- 2026-12-27 `824ada7` docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

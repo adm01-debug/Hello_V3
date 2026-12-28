@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 51,
+ "total": 52,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -212,6 +212,19 @@
    "npm_scripts": [],
    "workflows": [
     "deploy-edge.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/prova-login.mjs",
+   "descricao": "Prova de login em producao: entra UMA vez com a conta de teste, pelo mesmo caminho da tela, confere que a sessao vale e a encerra. Usada por .github/workflows/prova-login.yml.",
+   "linhas": 79,
+   "env": [
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "prova-login.yml"
    ],
    "orfao": false
   },

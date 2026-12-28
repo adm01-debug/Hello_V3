@@ -6,9 +6,9 @@
    "TypeScript (1653)",
    "SQL (503)",
    "Markdown (153)",
-   "JavaScript (49)",
+   "JavaScript (51)",
    "JSON (16)",
-   "YAML (10)",
+   "YAML (11)",
    "Python (6)",
    "Shell (5)"
   ],
@@ -377,6 +377,34 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/prova-login.yml",
+   "nome": "Prova de login",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "provar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/prova-login.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "E2E_ADMIN_EMAIL",
+    "E2E_ADMIN_PASSWORD",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
    "arquivo": ".github/workflows/remover-edge-function.yml",
    "nome": "Remover edge function publicada",
    "gatilhos": [
@@ -642,6 +670,8 @@
    "DEV"
   ],
   "secrets_em_workflows": [
+   "E2E_ADMIN_EMAIL",
+   "E2E_ADMIN_PASSWORD",
    "GITHUB_TOKEN",
    "SUPABASE_ACCESS_TOKEN",
    "SUPABASE_DB_URL",
@@ -787,6 +817,10 @@
     "arquivos": 1
    },
    {
+    "host": "banco.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "destino.invalid",
     "arquivos": 1
    },
@@ -827,6 +861,10 @@
     "arquivos": 1
    },
    {
+    "host": "outro.exemplo",
+    "arquivos": 1
+   },
+   {
     "host": "outro.exemplo.com",
     "arquivos": 1
    },
@@ -840,6 +878,10 @@
    },
    {
     "host": "qualquer-coisa.lovable.app",
+    "arquivos": 1
+   },
+   {
+    "host": "sistema.exemplo",
     "arquivos": 1
    },
    {

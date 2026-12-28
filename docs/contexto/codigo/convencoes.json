@@ -22,14 +22,14 @@
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (582)",
+   "co-localizado (__tests__) (583)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (16)",
+   "scripts/ci (17)",
    "scripts/diagnostico (12)",
    "scripts/inventario (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci(login): rotina manual que prova o login com a conta de teste (#975)",
    "chore: inventario do estado real [auto] (#973)",
    "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)",
    "feat(login): a função de login confere a senha e registra o resultado (#971)",
-   "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)",
-   "fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)"
+   "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)"
   ]
  },
  "pr_template": null,
