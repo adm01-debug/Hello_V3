@@ -129,6 +129,7 @@
     "analyze-talk-ratio",
     "detect-key-moments",
     "generate-meeting-summary",
+    "login-attempt",
     "sip-config",
     "turn-credentials",
     "voice-command",
@@ -146,7 +147,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 85
   },
   {
    "protegida": false,
@@ -413,7 +414,9 @@
    "rpcs": [
     "log_audit_event"
    ],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [
     "extensions-overview-realtime"
    ],
@@ -421,7 +424,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 51
   },
   {
    "protegida": false,
@@ -528,6 +531,7 @@
     "get_webhook_flush_daily"
    ],
    "edges": [
+    "login-attempt",
     "rls-audit"
    ],
    "canais_realtime": [],
@@ -535,7 +539,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -870,7 +874,8 @@
    ],
    "rpcs": [],
    "edges": [
-    "check-contact-alerts"
+    "check-contact-alerts",
+    "login-attempt"
    ],
    "canais_realtime": [
     "alerts_page_calls",
@@ -880,7 +885,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -957,14 +962,16 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "status"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -1303,7 +1310,8 @@
    "edges": [
     "analyze-talk-ratio",
     "detect-key-moments",
-    "generate-meeting-summary"
+    "generate-meeting-summary",
+    "login-attempt"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -1312,7 +1320,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 39
   },
   {
    "protegida": false,
@@ -1423,6 +1431,7 @@
     "analyze-talk-ratio",
     "detect-key-moments",
     "generate-meeting-summary",
+    "login-attempt",
     "sip-config",
     "turn-credentials"
    ],
@@ -1433,7 +1442,7 @@
     "alert",
     "user"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 62
   },
   {
    "protegida": false,
@@ -1481,7 +1490,9 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [
     "scheduled-callbacks-changes"
    ],
@@ -1489,7 +1500,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -1621,6 +1632,7 @@
     "detect-key-moments",
     "elevenlabs-conversation-token",
     "generate-meeting-summary",
+    "login-attempt",
     "sip-config",
     "translate-utterance",
     "turn-credentials",
@@ -1638,7 +1650,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 90
   },
   {
    "protegida": false,
@@ -1734,7 +1746,8 @@
    "edges": [
     "generate-coaching",
     "generate-coaching-plan",
-    "generate-coaching-track"
+    "generate-coaching-track",
+    "login-attempt"
    ],
    "canais_realtime": [
     "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
@@ -1744,7 +1757,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": false,
@@ -2079,7 +2092,8 @@
     "get_queue_stats"
    ],
    "edges": [
-    "check-goals"
+    "check-goals",
+    "login-attempt"
    ],
    "canais_realtime": [
     "active-calls-realtime",
@@ -2101,7 +2115,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 84
   },
   {
    "protegida": false,
@@ -2243,6 +2257,7 @@
     "analyze-talk-ratio",
     "detect-key-moments",
     "generate-meeting-summary",
+    "login-attempt",
     "sip-config",
     "turn-credentials"
    ],
@@ -2254,7 +2269,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 61
   },
   {
    "protegida": false,
@@ -2817,11 +2832,13 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
@@ -2924,14 +2941,16 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -2997,7 +3016,8 @@
     "match_kb_articles"
    ],
    "edges": [
-    "embed-kb-article"
+    "embed-kb-article",
+    "login-attempt"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -3006,7 +3026,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -3110,11 +3130,13 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -3179,7 +3201,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -3301,11 +3323,13 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 26
   },
   {
    "protegida": false,
@@ -3442,11 +3466,13 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -3590,11 +3616,13 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 19
   },
   {
    "protegida": false,
@@ -3688,6 +3716,7 @@
    ],
    "rpcs": [],
    "edges": [
+    "login-attempt",
     "webauthn-authenticate",
     "webauthn-challenge"
    ],
@@ -3696,7 +3725,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 28
   },
   {
    "protegida": false,
@@ -3743,12 +3772,13 @@
    ],
    "rpcs": [],
    "edges": [
-    "approve-password-reset"
+    "approve-password-reset",
+    "login-attempt"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -4093,11 +4123,13 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 17
+   "arquivos_puxados": 19
   },
   {
    "protegida": false,
@@ -4144,14 +4176,15 @@
    "rpcs": [],
    "edges": [
     "compute-account-health",
-    "detect-churn-risk"
+    "detect-churn-risk",
+    "login-attempt"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -4304,14 +4337,16 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin",
     "alert"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -4356,7 +4391,9 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
@@ -4367,7 +4404,7 @@
     "supervisor",
     "viewer"
    ],
-   "arquivos_puxados": 31
+   "arquivos_puxados": 33
   },
   {
    "protegida": false,
@@ -4553,6 +4590,7 @@
    ],
    "rpcs": [],
    "edges": [
+    "login-attempt",
     "notify-new-device",
     "validate-geo"
    ],
@@ -4566,7 +4604,7 @@
     "alert",
     "status"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -4614,7 +4652,9 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [
     "audit-logs-realtime",
     "security-alerts-realtime"
@@ -4624,7 +4664,7 @@
     "admin",
     "status"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -4666,13 +4706,15 @@
    "rpcs": [
     "check_all_tables_rls_status"
    ],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 18
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,
@@ -4724,6 +4766,7 @@
    ],
    "rpcs": [],
    "edges": [
+    "login-attempt",
     "notify-new-device",
     "validate-geo"
    ],
@@ -4732,7 +4775,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 23
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -4793,6 +4836,7 @@
     "log_audit_event"
    ],
    "edges": [
+    "login-attempt",
     "sync-crm-queue"
    ],
    "canais_realtime": [
@@ -4800,7 +4844,7 @@
    ],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 37
+   "arquivos_puxados": 39
   },
   {
    "protegida": false,
@@ -5053,7 +5097,8 @@
    "rpcs": [],
    "edges": [
     "compute-account-health",
-    "detect-churn-risk"
+    "detect-churn-risk",
+    "login-attempt"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -5061,7 +5106,7 @@
     "admin",
     "status"
    ],
-   "arquivos_puxados": 28
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -5240,13 +5285,15 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -5288,11 +5335,13 @@
     "user_roles"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 16
   },
   {
    "protegida": false,

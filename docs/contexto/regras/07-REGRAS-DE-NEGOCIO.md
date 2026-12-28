@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `eaa230218a` · branch `main` · 2026-12-28 19:58 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `090154bc26` · branch `main` · 2026-12-28 20:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3138,7 +3138,7 @@ _nenhum item encontrado_
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +300 linhas — lista completa em `context.json` | |
+| … +299 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3190,7 +3190,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5385 testes em 612 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5386 testes em 613 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3339,7 +3339,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
 | `src/hooks/__tests__/useDNCCompliance.coverage.test.tsx` | 11 | useDNCCompliance · loads queries and getSettingValue parses values · checkDNC success and error branches · checkCallingHours success and error branches … |
 | `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 11 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
-| `src/hooks/__tests__/useLoginLockout.coverage.test.tsx` | 11 | useLoginLockout · checkLockout success returns parsed status · checkLockout handles error from rpc · checkLockout handles thrown exception … |
 | `src/hooks/__tests__/usePersistedTagFilter.test.tsx` | 11 | usePersistedTagFilter · comeca em  · sem login mantem o valor do escopo anonimo · hidrata do escopo do usuario quando logado … |
 | `src/hooks/__tests__/usePredictivePacing.test.tsx` | 11 | useCampaignPacing · nao consulta o banco sem campanha selecionada · passa o id da campanha para a funcao do banco · propaga erro do banco em vez de devolver dado vazio … |
 | `src/hooks/__tests__/useTrackers.coverage.test.tsx` | 11 | useTrackers · loads trackers on mount (success) · logs error when load fails · createTracker success path … |
@@ -3377,7 +3376,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useScorecards.coverage.test.tsx` | 10 | useScorecards · loads templates and criteria without callSessionId · exposes the template read error instead of an empty model list · clears the template error on the next successful read … |
 | `src/hooks/__tests__/useSessionManager.coverage.test.tsx` | 10 | useSessionManager · loads sessions and creates current session · revokes a non-current session · revokes the current session and signs out … |
 | `src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx` | 10 | useVoipQualityMonitor · returns unknown state when no peer connection · collects stats and computes MOS for a good connection · uses candidate-pair RTT fallback and tolerates packet loss … |
-| `src/hooks/auth/__tests__/useAuthActions.coverage.test.tsx` | 10 | useAuthActions · signIn success returns data and loads profile · signIn returns supabase error branch · signIn catch branch when request throws … |
 | `src/lib/__tests__/dialing-gate.test.ts` | 10 | dialing-gate (etapa 297) · normaliza o numero para digitos · reconhece os numeros de emergencia · emergencia disca sem consultar nada … |
 | `src/lib/__tests__/hash-endpoint.test.ts` | 10 | hashEndpoint · gera hash de exatamente 12 caracteres hexadecimais · é determinístico (mesma URL → mesmo hash) · diferencia URLs quase idênticas (path) … |
 | `src/lib/__tests__/language-detection.test.ts` | 10 | language-detection · detects Portuguese with diacritics · detects English stopwords · detects Spanish via ñ … |
@@ -3421,6 +3419,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useShiftSwapSuggestions.test.tsx` | 9 | useShiftSwapSuggestions · lista as 50 sugestoes mais recentes · sem linhas devolve lista vazia · erro do banco vira isError … |
 | `src/hooks/__tests__/useShifts.coverage.test.tsx` | 9 | useShifts coverage · loads shifts and templates without weekStart · loads shifts with weekStart (gte/lt branch) · exposes CRUD mutations and runs createShift success … |
 | `src/hooks/__tests__/useWebhookHistory.test.tsx` | 9 | useWebhookHistory · carrega o historico persistido na montagem · refreshKey positivo recarrega o historico · refreshKey 0 nao recarrega … |
+| `src/hooks/auth/__tests__/useAuthActions.coverage.test.tsx` | 9 | useAuthActions · signIn success returns data and loads profile · signIn catch branch when request throws · signIn catch branch with non-Error rejection … |
 | `src/lib/__tests__/device-identity.test.ts` | 9 | device-identity · sanitize sempre respeita o CHECK do banco (trim + limite) · sanitize é idempotente · sanitize rejeita não-strings … |
 | `src/lib/__tests__/errorReporter.test.ts` | 9 | errorReporter · nao monta linha sem usuario autenticado · grava so o pathname da rota (query e hash ficam de fora) · trunca mensagem e stack nos limites da tabela … |
 | `src/pages/__tests__/SlaViolations.test.tsx` | 9 | SlaViolations · mostra os indicadores do periodo · lista contato, motivo e atraso de cada violacao · mostra vazio quando nao ha violacao … |
@@ -3494,7 +3493,8 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHoldReminder.coverage.test.tsx` | 7 | useHoldReminder (coverage) · exposes settings and toggles · triggers warning then critical alerts as hold time crosses thresholds · requestBrowserNotifications resolves to granted … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| … +312 linhas — lista completa em `context.json` | | |
+| `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
+| … +313 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3601,6 +3601,7 @@ _nenhum item encontrado_
 | `notify_on_warning` | `src/integrations/supabase/types.ts` |
 | `notify_sound` | `src/integrations/supabase/types.ts` |
 | `notify_voicemail` | `src/integrations/supabase/types.ts` |
+| `invoke(` | `src/lib/entrar.ts` |
 | `invoke(` | `src/lib/geo.ts` |
 | `enqueue(` | `src/lib/pendingCallWrites.ts` |
 | `notifySessionExpired` | `src/lib/session-expiry.ts` |
@@ -3727,8 +3728,6 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(100); | `src/hooks/useIPWhitelist.ts` |
 | o comportamento historico (somente publicados). | `src/hooks/useKnowledgeBase.ts` |
 | * mínimo de palavras para disparar tradução */ | `src/hooks/useLiveTranslation.ts` |
-| * A RPC falhou: não sabemos se a conta está bloqueada. Quem consome deve recusar a tentativa. */ | `src/hooks/useLoginLockout.ts` |
-| rate limit por IP (lido do request, não do corpo) e chama as RPCs com | `src/hooks/useLoginLockout.ts` |
 | * Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`, | `src/hooks/useMultiChannelCall.ts` |
 | nao a regra. Sem agente configurado, vale o teto. | `src/hooks/useMultiChannelCall.ts` |
 | Etapa 118: limite do agente logado, recarregado quando ele troca. | `src/hooks/useMultiChannelCall.ts` |
@@ -3983,4 +3982,6 @@ _nenhum item encontrado_
 | Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-blocked-ip/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-new-device/index.ts` |
 | (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
-| … +68 linhas — lista completa em `context.json` | |
+| Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-new-device/schema.ts` |
+| A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir. | `supabase/functions/redact-sensitive-audio/handler.ts` |
+| … +66 linhas — lista completa em `context.json` | |

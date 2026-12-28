@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 717,
+ "total": 718,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 2,
-  "unit": 601
+  "unit": 602
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 583
+   "arquivos": 584
   },
   {
    "padrao": "tests/",
@@ -1788,13 +1788,13 @@
   {
    "arquivo": "src/hooks/__tests__/useLoginLockout.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 116,
+   "linhas": 58,
    "testa": [
     "src/hooks/useLoginLockout.ts",
     "src/integrations/supabase/client.ts",
     "src/lib/logger.ts"
    ],
-   "casos": 10
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useLoginLockout.test.ts",
@@ -2732,12 +2732,12 @@
   {
    "arquivo": "src/hooks/auth/__tests__/useAuthActions.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 154,
+   "linhas": 137,
    "testa": [
     "src/hooks/auth/useAuthActions.ts",
     "src/hooks/auth/useAuthState.ts"
    ],
-   "casos": 9
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/auth/__tests__/useAuthProfile.coverage.test.tsx",
@@ -2977,6 +2977,15 @@
     "src/lib/edgeError.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/lib/__tests__/entrar.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/lib/entrar.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/error-boundaries.test.tsx",
@@ -3790,11 +3799,12 @@
   {
    "arquivo": "src/pages/__tests__/Login.lockout.test.tsx",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 93,
    "testa": [
+    "src/lib/entrar.ts",
     "src/pages/Login.tsx"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/Onboarding.persistencia.test.tsx",
@@ -5776,9 +5786,9 @@
   {
    "arquivo": "tests/e2e/auth.spec.ts",
    "tipo": "e2e",
-   "linhas": 34,
+   "linhas": 47,
    "testa": [],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "tests/e2e/helpers/adminSession.ts",
@@ -5797,7 +5807,7 @@
   {
    "arquivo": "tests/e2e/helpers/supabase-ficticio.mjs",
    "tipo": "e2e",
-   "linhas": 105,
+   "linhas": 115,
    "testa": [],
    "casos": 0
   },
@@ -6306,6 +6316,7 @@
   "src/lib/dialerLink.ts": 1,
   "src/lib/dnc/reconcile.ts": 1,
   "src/lib/edgeError.ts": 1,
+  "src/lib/entrar.ts": 2,
   "src/lib/error-message.ts": 1,
   "src/lib/error-tracking.ts": 2,
   "src/lib/errorReporter.ts": 1,

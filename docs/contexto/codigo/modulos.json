@@ -280,7 +280,9 @@
     "useAuthState"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "tabelas": [
     "call_alerts",
     "contact_alerts",
@@ -350,6 +352,7 @@
     "usePasswordStrength"
    ],
    "edges": [
+    "login-attempt",
     "webauthn-authenticate",
     "webauthn-challenge"
    ],
@@ -580,7 +583,9 @@
     "useScheduledCallbacks"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "tabelas": [
     "scheduled_callbacks",
     "user_profiles",
@@ -690,6 +695,7 @@
     "extract-crm-fields",
     "generate-meeting-summary",
     "generate-summary",
+    "login-attempt",
     "realtime-analysis",
     "redact-sensitive-audio",
     "sip-config",
@@ -859,7 +865,8 @@
    "edges": [
     "generate-coaching",
     "generate-coaching-plan",
-    "generate-coaching-track"
+    "generate-coaching-track",
+    "login-attempt"
    ],
    "tabelas": [
     "agents",
@@ -1158,7 +1165,8 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "health-check"
+    "health-check",
+    "login-attempt"
    ],
    "tabelas": [
     "call_sessions",
@@ -1268,6 +1276,7 @@
     "analyze-talk-ratio",
     "detect-key-moments",
     "generate-meeting-summary",
+    "login-attempt",
     "sip-config",
     "turn-credentials"
    ],
@@ -1995,6 +2004,7 @@
     "global-load-test",
     "health-check",
     "ldap-sync",
+    "login-attempt",
     "notify-new-device",
     "ocr-virtual-fax",
     "realtime-analysis",
@@ -2554,7 +2564,8 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "check-contact-alerts"
+    "check-contact-alerts",
+    "login-attempt"
    ],
    "tabelas": [
     "call_alerts",
@@ -2812,6 +2823,7 @@
     "analyze-talk-ratio",
     "detect-key-moments",
     "generate-meeting-summary",
+    "login-attempt",
     "sip-config",
     "turn-credentials"
    ],
@@ -3125,7 +3137,9 @@
     "useSecurityNotifications"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "tabelas": [
     "user_profiles",
     "user_roles"
@@ -3225,6 +3239,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "login-attempt",
     "sync-crm-queue"
    ],
    "tabelas": [
@@ -3757,6 +3772,7 @@
     "analyze-talk-ratio",
     "detect-key-moments",
     "generate-meeting-summary",
+    "login-attempt",
     "sip-config",
     "turn-credentials"
    ],
@@ -3882,7 +3898,7 @@
    "modulo": "hooks",
    "arquivos": 191,
    "testes": 0,
-   "linhas": 25550,
+   "linhas": 25458,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4997,7 +5013,7 @@
    "modulo": "hooks/auth",
    "arquivos": 5,
    "testes": 3,
-   "linhas": 285,
+   "linhas": 281,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5019,7 +5035,9 @@
     "useAuthSession",
     "useAuthState"
    ],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "tabelas": [
     "user_profiles",
     "user_roles"
@@ -5119,7 +5137,9 @@
    "hooks_definidos": [
     "useTelemetry"
    ],
-   "edges": [],
+   "edges": [
+    "login-attempt"
+   ],
    "tabelas": [
     "performance_metrics",
     "user_profiles",
@@ -5261,9 +5281,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 62,
+   "arquivos": 63,
    "testes": 0,
-   "linhas": 7362,
+   "linhas": 7423,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5432,6 +5452,7 @@
     "generate-coaching-plan",
     "generate-coaching-track",
     "generate-meeting-summary",
+    "login-attempt",
     "realtime-analysis",
     "sip-config",
     "sync-crm-queue",
@@ -5609,6 +5630,7 @@
    ],
    "diretos": {
     "edges": [
+     "login-attempt",
      "turn-credentials",
      "validate-geo"
     ],
@@ -5683,6 +5705,7 @@
    ],
    "pacotes_externos": [
     "@hookform/resolvers",
+    "@supabase/supabase-js",
     "clsx",
     "date-fns",
     "jspdf",
@@ -5695,7 +5718,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 83,
+   "testes": 84,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -6311,7 +6334,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19361,
+   "linhas": 19357,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7282,6 +7305,7 @@
    "edges": [
     "export-data-lake",
     "health-check",
+    "login-attempt",
     "rls-audit",
     "voip-trunks-healthcheck",
     "voip-trunks-manage"

@@ -1847,7 +1847,8 @@
     "rate-limit.ts"
    ],
    "chamada_pelo_front": [
-    "src/hooks/useLoginLockout.ts"
+    "src/hooks/useLoginLockout.ts",
+    "src/lib/entrar.ts"
    ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,

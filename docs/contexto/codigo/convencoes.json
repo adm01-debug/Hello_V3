@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (89)",
+   "src/lib (90)",
    "src/integrations (3)",
    "scripts/regras_negocio (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (583)",
+   "co-localizado (__tests__) (584)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "kebab-case (51%)",
+  "servicos": "camelCase (50%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(login): a tela entra pela função de login (#974)",
    "ci(login): rotina manual que prova o login com a conta de teste (#975)",
    "chore: inventario do estado real [auto] (#973)",
    "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)",
-   "feat(login): a função de login confere a senha e registra o resultado (#971)",
-   "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)"
+   "feat(login): a função de login confere a senha e registra o resultado (#971)"
   ]
  },
  "pr_template": null,

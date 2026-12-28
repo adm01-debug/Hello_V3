@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "eaa230218ad861c5b9f5f0b8132e996587f90a73",
+  "commit": "090154bc2642aad8c143687281b5a86f520f5b34",
   "branch": "main",
-  "data_commit": "2026-12-28T19:52:48Z",
+  "data_commit": "2026-12-28T17:02:03-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "090154b",
+    "data": "2026-12-28",
+    "assunto": "feat(login): a tela entra pela função de login (#974)"
+   },
    {
     "sha": "eaa2302",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "3bccbf4",
     "data": "2026-12-27",
     "assunto": "[NAO APLICAR AINDA] fix(gravacoes): regras de arquivo, vínculo e papel, e transcrição única (#946)"
-   },
-   {
-    "sha": "4364dc2",
-    "data": "2026-12-27",
-    "assunto": "fix(metas): progresso das metas volta a carregar (#948)"
    }
   ],
-  "arquivos_mudados_7d": 464,
+  "arquivos_mudados_7d": 473,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 273
+    "mudancas": 274
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 90
+    "mudancas": 91
    },
    {
     "pasta": "src/components/ui",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2413,
-  "arquivos_codigo": 1709,
-  "linhas_codigo": 232163,
+  "arquivos_total": 2415,
+  "arquivos_codigo": 1711,
+  "linhas_codigo": 232155,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 184,
   "migrations": 390,
   "cron_jobs": 35,
-  "testes": 717,
+  "testes": 718,
   "workflows": 10,
   "scripts": 52,
   "docs_md": 153
@@ -424,15 +424,15 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 54943
+   "linhas": 54772
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8890
   },
   "src/lib": {
-   "arquivos": 187,
-   "linhas": 21974
+   "arquivos": 189,
+   "linhas": 22091
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 27648
+   "linhas": 27671
   },
   "src/routes": {
    "arquivos": 5,
@@ -460,7 +460,7 @@
   },
   "tests/e2e": {
    "arquivos": 19,
-   "linhas": 1729
+   "linhas": 1752
   },
   "vite.config.ts": {
    "arquivos": 1,
