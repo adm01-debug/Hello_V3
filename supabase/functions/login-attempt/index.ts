@@ -1,6 +1,6 @@
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { clientIpFromHeaders } from "../_shared/client-ip.ts";
+import { isIpLiteral } from "../_shared/client-ip.ts";
 import { checkRateLimitDB } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
@@ -27,6 +27,15 @@ function recusouCredencial(erro: { status?: number; code?: string } | null): boo
   return erro !== null && (erro.code ? RECUSAS.has(erro.code) : erro.status === 400);
 }
 
+/**
+ * De onde veio, para contar erros. So vale o endereco que o Cloudflare viu, na entrada do Supabase: `x-forwarded-for` e o que
+ * o cliente quiser escrever, e serviria para fugir da contagem ou para se passar pelo endereco da dona da conta.
+ */
+function enderecoVisto(req: Request): string {
+  const visto = req.headers.get("cf-connecting-ip")?.trim() ?? "";
+  return isIpLiteral(visto) ? visto : "0.0.0.0";
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: buildCorsHeaders(req) });
@@ -42,7 +51,7 @@ Deno.serve(async (req) => {
     responder(429, { code: "RATE_LIMITED", error: "Limite excedido, tente novamente em instantes." });
 
   try {
-    const ip = clientIpFromHeaders(req.headers) ?? "0.0.0.0";
+    const ip = enderecoVisto(req);
     const rl = await checkRateLimitDB(ip, "login-attempt", undefined, { onError: "deny" });
     if (!rl.allowed) return limiteExcedido();
 

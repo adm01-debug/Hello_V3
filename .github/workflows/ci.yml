@@ -48,6 +48,9 @@ jobs:
       - name: Escolha das funcoes a publicar
         run: node --test scripts/ci/__tests__/edges-a-publicar.test.mjs scripts/ci/__tests__/base-da-publicacao.test.mjs
 
+      - name: Prova de login (script)
+        run: node --test scripts/ci/__tests__/prova-login.test.mjs
+
       # A copia vendor do kit promo-tarefas (supabase/functions/_shared/promo-tarefas,
       # eventos-despachante e supabase/promo-tarefas) e so copia: mudanca ali so
       # entra por PR no adm01-debug/promo-tarefas e volta pelo vendor-sync. O guard
