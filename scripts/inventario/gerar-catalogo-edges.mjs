@@ -127,7 +127,11 @@ for (const slug of slugs) {
   const totalChamadores = chamadores.src + chamadores.migrations + chamadores.outras;
   if (totalChamadores === 0) semChamador += 1;
 
-  const segredos = [...new Set([...code.matchAll(/Deno\.env\.get\(\s*['"]([A-Z0-9_]+)['"]/g)].map((m) => m[1]))].sort();
+  const segredos = [...new Set([
+    ...[...code.matchAll(/Deno\.env\.get\(\s*['"]([A-Z0-9_]+)['"]/g)].map((m) => m[1]),
+    // Quem conversa com a IA pelo ai-chat.ts nao le a chave: basta uma das duas existir.
+    ...(/_shared\/ai-chat\.ts/.test(code) ? ['DEEPSEEK_API_KEY', 'OPENROUTER_API_KEY'] : []),
+  ])].sort();
   const classe = auth(code);
   if (classe === 'publico') publicas += 1;
   else if (classe === 'admin/supervisor') staff += 1;

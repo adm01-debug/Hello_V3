@@ -11,10 +11,10 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 ## Resumo
 
 - **101** edge functions
-- **21** públicas (sem leitura de JWT no código)
-- **78** exigem usuário autenticado
+- **22** públicas (sem leitura de JWT no código)
+- **77** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
-- **1** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
+- **2** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
 ## Colunas
 
@@ -47,7 +47,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `check-goals` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 300 |
 | `check-hold-alerts` | — | header-only | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 114 |
 | `check-queue-metrics` | — | autenticado | sim | — | — | src 1 / mig 1 / edge 0 / e2e 0 | — | 260 |
-| `cleanup-lock-conflicts` | — | header-only | sim | — | — | src 0 / mig 1 / edge 0 / e2e 0 | — | 100 |
+| `cleanup-lock-conflicts` | Desativada de proposito: conflito de edicao e registro e nao se apaga (regra do dono, 12/2026). | publico | — | — | — | src 0 / mig 1 / edge 0 / e2e 0 | — | 16 |
 | `cleanup-recordings` | Desativada de proposito: gravacao de ligacao nao se apaga (regra do dono, 12/2026). | publico | — | — | — | src 0 / mig 1 / edge 0 / e2e 0 | — | 22 |
 | `compute-account-health` | Compute account health score 0-100 from deterministic signals | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 176 |
 | `compute-adherence` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 1 / e2e 0 | — | 101 |
@@ -55,7 +55,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `compute-deal-health` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 115 |
 | `data-lake-flush` | edge-public-ok — invocado por cron (`pg_cron` com service_role) ou admin autenticado. | header-only | sim | sim | — | src 0 / mig 2 / edge 1 / e2e 0 | — | 190 |
 | `database-backup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 101 |
-| `database-cleanup` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 112 |
+| `database-cleanup` | — | autenticado | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 85 |
 | `detect-churn-risk` | Detect churn risk signals deterministically + persist + bump churn score | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 194 |
 | `detect-key-moments` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 224 |
 | `dialer-pacing-tick` | Tick do discador preditivo — invocado por pg_cron a cada minuto ou manualmente. | autenticado | sim | — | — | src 2 / mig 1 / edge 0 / e2e 0 | — | 74 |
@@ -70,14 +70,14 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `forecast-deals` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 89 |
 | `fuzz-test-runner` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 142 |
 | `generate-coaching` | — | autenticado | sim | sim | — | src 1 / mig 1 / edge 1 / e2e 0 | `DEEPSEEK_API_KEY` | 292 |
-| `generate-coaching-plan` | Coaching Copilot — Gera plano semanal de coaching baseado nas últimas chamadas do agente | header-only | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 128 |
+| `generate-coaching-plan` | Coaching Copilot — Gera plano semanal de coaching baseado nas últimas chamadas do agente | header-only | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 110 |
 | `generate-coaching-track` | — | header-only | sim | — | — | src 1 / mig 1 / edge 0 / e2e 0 | — | 167 |
 | `generate-meeting-summary` | — | autenticado | sim | sim | sim | src 3 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 308 |
 | `generate-summary` | — | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 110 |
 | `global-load-test` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `ALLOW_LOAD_TEST` | 154 |
 | `health-check` | Health check consolidado — endpoint publico de status dos componentes (so leitura agregada) | publico | sim | — | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 194 |
 | `ldap-sync` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `LDAP_ALLOW_SELF_SIGNED` | 392 |
-| `login-attempt` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | — | 105 |
+| `login-attempt` | — | publico | sim | sim | sim | src 5 / mig 0 / edge 1 / e2e 1 | — | 154 |
 | `notify-blocked-ip` | — | publico | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `ADMIN_EMAIL`, `FROM_EMAIL`, `RESEND_API_KEY` | 228 |
 | `notify-new-device` | — | publico | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `FROM_EMAIL`, `RESEND_API_KEY` | 261 |
 | `ocr-virtual-fax` | `Deno.serve` no lugar do `serve` do std: o harness de teste (`capturarHandler`) so | autenticado | sim | sim | — | src 2 / mig 0 / edge 2 / e2e 0 | `OPENROUTER_API_KEY` | 124 |
@@ -88,7 +88,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `redact-sensitive-audio` | `Deno.serve` no lugar do `serve` do std: o teste de acesso que a main trouxe | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 164 |
 | `request-password-reset` | — | publico | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | — | 177 |
 | `rls-audit` | RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor. | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 97 |
-| `score-call` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 4 / e2e 0 | `DEEPSEEK_API_KEY` | 151 |
+| `score-call` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 5 / e2e 0 | `DEEPSEEK_API_KEY` | 151 |
 | `score-call-attempt` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 165 |
 | `search-calls` | — | autenticado | — | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 223 |
 | `send-notification` | — | admin/supervisor | sim | sim | — | src 2 / mig 0 / edge 1 / e2e 0 | — | 258 |
@@ -99,13 +99,13 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `sync-crm-queue` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 136 |
 | `teams-fetch-recordings` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_TENANT_ID` | 207 |
 | `transcribe-recording` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 1 / e2e 0 | `ELEVENLABS_API_KEY` | 269 |
-| `translate-summary` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 118 |
-| `translate-utterance` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 97 |
+| `translate-summary` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 97 |
+| `translate-utterance` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 83 |
 | `turn-credentials` | TURN credentials — credencial efemera para o relay do softphone (etapa 024). | publico | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `TURN_SHARED_SECRET`, `TURN_URL` | 64 |
 | `validate-geo` | — | autenticado | sim | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `IP_API_KEY` | 222 |
-| `validate-ip` | — | autenticado | sim | — | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 119 |
+| `validate-ip` | — | autenticado | sim | — | — | src 3 / mig 0 / edge 0 / e2e 1 | — | 119 |
 | `verify-voice` | — | autenticado | sim | sim | sim | src 3 / mig 0 / edge 0 / e2e 0 | — | 108 |
-| `voice-command` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 118 |
+| `voice-command` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 94 |
 | `voice-transcribe` | — | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_API_KEY` | 134 |
 | `voip-anomaly-detector` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 191 |
 | `voip-anomaly-remediation` | Edge Function: voip-anomaly-remediation | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 293 |
@@ -130,13 +130,14 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `webauthn-authenticate` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `WEBAUTHN_ALLOWED_ORIGINS` | 232 |
 | `webauthn-challenge` | Emite o desafio de autenticacao WebAuthn para um login SEM sessao ativa. | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 137 |
 | `webhook-handler` | — | publico | sim | sim | — | src 2 / mig 0 / edge 2 / e2e 0 | — | 238 |
-| `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | sim | sim | — | src 0 / mig 0 / edge 2 / e2e 0 | `WEBHOOK_ENFORCE_WAVOIP_SIGNATURE` | 310 |
+| `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | sim | sim | — | src 0 / mig 0 / edge 2 / e2e 0 | — | 310 |
 | `whatsapp-rewrite` | — | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 196 |
 
 ## Funções sem chamador no repositório
 
 Invocadas fora do repositório (cron, webhook de terceiro) ou disponíveis apenas para operação manual.
 
+- `database-cleanup`
 - `sync-colaboradores-dp`
 
 ## Funções públicas que usam `service_role`
