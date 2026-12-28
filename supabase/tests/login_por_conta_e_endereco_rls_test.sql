@@ -70,6 +70,16 @@ begin
   perform pg_temp.cobrar('trinta erros do mesmo endereco param o endereco', pg_temp.tentar('nova', '192.0.2.50'), 'parou: endereco');
   perform pg_temp.cobrar('e so ele', pg_temp.tentar('nova', '192.0.2.51'), '1/4');
 
+  -- ---- 3b. IPv6: trocar de endereco dentro da mesma rede nao escapa nem trava a conta alheia ---------------
+  perform pg_temp.cobrar('o que e o mesmo endereco', (select string_agg(coalesce(public.login_rede(x), 'nulo'), ' ' order by n) from unnest(array['192.0.2.1', '::ffff:192.0.2.1', '2001:db8:1:2::1', '2001:DB8:1:2:ffff:1:2:3', '2001:db8:1:3::1', 'nao-e-ip', '', null]) with ordinality t(x, n)),
+    '192.0.2.1 192.0.2.1 2001:db8:1:2::/64 2001:db8:1:2::/64 2001:db8:1:3::/64 nao-e-ip desconhecido desconhecido');
+  for i in 1..5 loop v := pg_temp.tentar('gil', '2001:db8:1:2::' || i); end loop;
+  perform pg_temp.cobrar('cinco enderecos da mesma rede sao um so', v, '5/bloqueou conta_e_endereco 60');
+  for i in 6..40 loop v := pg_temp.tentar('gil', '2001:db8:1:2::' || i); end loop;
+  perform pg_temp.cobrar('insistir trocando de endereco continua parado', v, 'parou: conta_e_endereco 60');
+  perform pg_temp.cobrar('e a dona entra da rede dela', pg_temp.tentar('gil', '2001:db8:9:9::1', 'certa'), '0/5');
+  perform pg_temp.cobrar('o endereco completo fica no registro', (select count(distinct ip_address) from public.login_attempts where email = 'gil@teste.local' and not success), 5::bigint);
+
   -- ---- 4. Auth fora do ar, reserva sem conclusao e conclusao repetida ------------------------------------
   for i in 1..8 loop v := pg_temp.tentar('davi', '192.0.2.60', 'indisponivel'); end loop;
   perform pg_temp.cobrar('Auth fora do ar nao conta', v, '0/5');

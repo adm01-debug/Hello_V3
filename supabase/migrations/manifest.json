@@ -1262,6 +1262,15 @@
           "nome": "situacao"
         },
         {
+          "tipo": "coluna",
+          "tabela": "login_attempts",
+          "nome": "rede"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "login_rede"
+        },
+        {
           "tipo": "funcao",
           "nome": "login_situacao"
         },
