@@ -1186,6 +1186,20 @@
         }
       ],
       "observacao": "Pausa a retencao por prazo e desliga a limpeza manual. Regra do dono: guardar tudo."
+    },
+    {
+      "arquivo": "20261228100000_historico_do_agendador_arquivado.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "agendador_historico"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "agendador_arquivar"
+        }
+      ],
+      "observacao": "O vigia do agendador move o historico com mais de 30 dias para arquivo, em vez de apagar."
     }
   ],
   "medicao20261209": {
