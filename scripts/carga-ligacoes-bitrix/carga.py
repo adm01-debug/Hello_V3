@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Carga unica das ligacoes antigas (Bitrix) no Hello, em duas partes independentes.
+"""Carga unica das ligacoes antigas (Bitrix) no Hello, em partes independentes.
 
   --parte registro   todas as ligacoes; a que tem som guarda onde esta a copia local
   --parte audios     os sons, depois, quando houver espaco; completa o que a primeira deixou
+  --parte textos     as transcricoes que `transcrever.py` guardou nesta maquina
 
 Sem --gravar so le a origem e mostra o que faria (nao abre rede). Qualquer parte pode ser
 interrompida e repetida: o que ja entrou nao entra de novo. Detalhe no README.md ao lado.
@@ -19,6 +20,7 @@ CONFERE = {
     "registro": ["ligacoes", "segundos_ligacao", "recebidas", "sem_atendente", "usuarios",
                  "audio_na_copia", "bytes_na_copia"],
     "audios": ["ligacoes", "com_audio", "bytes_audio", "segundos_audio", "arquivos_no_bucket"],
+    "textos": ["com_texto", "segundos_texto", "falas", "letras"],
 }
 # 304 e 480/486/408/603: tocou e nao virou conversa. 603-S: quem ligou desistiu.
 SITUACAO = {"200": "completed", "304": "missed", "480": "missed", "486": "missed", "408": "missed",
@@ -209,15 +211,70 @@ def carregar_audios(hello, feito, linhas, paralelo):
     return erros
 
 
+def ler_textos(pasta: Path, linhas):
+    """As ligacoes com transcricao pronta, na forma que o Hello guarda: [[quem fala, texto, inicio, fim], ...]."""
+    registro = sqlite3.connect(f"file:{pasta}/registro.sqlite?mode=ro", uri=True)
+    prontas = {ref: resto for ref, *resto in registro.execute(
+        "select ref, sha256, segundos, modelo, concluido_em from por_ligacao where situacao = 'pronta'")}
+    textos, erros = [], []
+    for l in linhas:
+        if l["ref"] not in prontas:
+            continue
+        sha, segundos, modelo, quando = prontas[l["ref"]]
+        try:
+            trechos = montar_trechos(json.loads(gzip.open(pasta / "respostas" / sha[:2] / f"{sha}.json.gz").read()))
+        except (OSError, ValueError) as e:
+            erros.append((l["ref"], f"resposta guardada nao abre: {type(e).__name__}"))
+            continue
+        if trechos:
+            textos.append({"ref": l["ref"], "trechos": trechos, "segundos": round(segundos, 3), "modelo": modelo,
+                           "audio_sha256": sha, "transcrita_em": quando.replace(" ", "T") + "Z"})
+        else:
+            erros.append((l["ref"], "resposta guardada sem texto"))
+    return textos, erros
+
+
+def montar_trechos(resposta):
+    """Junta as palavras por pessoa, na ordem da conversa. A mesma regra de `transcribe-recording/trechos.ts`."""
+    trechos = []
+    for p in resposta.get("words") or []:
+        quem = p.get("speaker_id") or (trechos[-1][0] if trechos else "Speaker")
+        inicio, fim = p.get("start"), p.get("end")
+        if trechos and trechos[-1][0] == quem:
+            trechos[-1][1] += p["text"]
+            trechos[-1][3] = fim if fim is not None else trechos[-1][3]
+        else:
+            trechos.append([quem, p["text"], inicio or 0, fim if fim is not None else inicio or 0])
+    limpos = [[q, t.strip(), i, f] for q, t, i, f in trechos if t.strip()]
+    inteiro = (resposta.get("text") or "").strip()
+    return limpos or ([["Speaker", inteiro, 0, 0]] if inteiro else [])
+
+
+def carregar_textos(hello, textos):
+    novos, erros = 0, []
+    for lote in lotes(textos, 100):
+        r = hello.rpc("carga_bitrix_textos", p_lote=lote)
+        novos += r["inseridas"]
+        erros += [(ref, "sem ligacao no Hello") for ref in r["sem_ligacao"]]
+    print(f"textos: {novos} novos, {len(textos) - novos - len(erros)} ja estavam", flush=True)
+    return erros
+
+
+def resumo_textos(textos):
+    return {"com_texto": len(textos), "segundos_texto": round(sum(t["segundos"] for t in textos)),
+            "falas": sum(len(t["trechos"]) for t in textos), "letras": sum(len(f[1]) for t in textos for f in t["trechos"])}
+
+
 def conferir(hello, esperado, parte):
-    obtido, iguais = hello.rpc("carga_bitrix_conferir"), True
+    obtido, iguais = hello.rpc("carga_bitrix_conferir_textos" if parte == "textos" else "carga_bitrix_conferir"), True
     print(f"{'':20}{'origem':>16}{'Hello':>16}")
     for campo in CONFERE[parte]:
         valor = esperado[campo]
         ok = obtido[campo] == valor
         iguais &= ok
         print(f"{campo:20}{valor:>16}{obtido[campo]:>16}  {'igual' if ok else 'DIFERENTE'}")
-    print(f"usuarios ligados a uma pessoa do DP: {obtido['usuarios_vinculados']}")
+    if "usuarios_vinculados" in obtido:
+        print(f"usuarios ligados a uma pessoa do DP: {obtido['usuarios_vinculados']}")
     return iguais
 
 
@@ -229,11 +286,12 @@ def main():
     p.add_argument("--amostra", type=int, help="so N ligacoes, espalhadas pelo periodo")
     p.add_argument("--espaco-autorizado-gb", type=float, default=0,
                    help="espaco liberado para os audios; sem ele a parte audios nao roda")
+    p.add_argument("--transcricoes", type=Path, help="pasta do transcrever.py (padrao: <fonte>/transcricoes)")
     p.add_argument("--paralelo", type=int, default=4)
     p.add_argument("--estado", type=Path, default=Path.home() / "projetos/_arquivos/hello-carga/feito.sqlite")
     a = p.parse_args()
     if a.gravar and not a.parte:
-        p.error("com --gravar, diga a parte: registro ou audios")
+        p.error("com --gravar, diga a parte: registro, audios ou textos")
 
     linhas, usuarios, erros, no_registro = ler_origem(a.fonte)
     if a.amostra:
@@ -251,15 +309,27 @@ def main():
     print(f"  problemas          {len(erros)}")
     for ref, motivo in erros[:20]:
         print(f"    ligacao {ref}: {motivo}")
+    textos, falhas_texto = [], []
+    if a.parte == "textos":
+        pasta = a.transcricoes or a.fonte / "transcricoes"
+        if not (pasta / "registro.sqlite").is_file():
+            print("PARADO: nenhuma transcricao guardada. Rode antes transcrever.py.")
+            return 2
+        textos, falhas_texto = ler_textos(pasta, linhas)
+        esperado = resumo_textos(textos)
+        print("  textos prontos     " + str(esperado))
 
+    if not a.gravar and a.parte == "textos":
+        print("simulacao: nada foi enviado. Para enviar, acrescente --gravar")
+        return 1 if falhas_texto else 0
     if not a.gravar:
         faltando = sum(not Path(l["audio"]["arquivo"]).is_file() for l in linhas if l["audio"])
         print(f"  arquivos ausentes  {faltando}")
         print("simulacao: nada foi enviado. Para enviar, acrescente --gravar")
         return 1 if faltando or erros else 0
 
-    gb = esperado["bytes_audio"] / 1e9
-    if a.parte == "audios" and gb > a.espaco_autorizado_gb:
+    gb = esperado["bytes_audio"] / 1e9 if a.parte == "audios" else 0
+    if gb > a.espaco_autorizado_gb:
         print(f"PARADO: os audios somam {gb:.2f} GB e o espaco autorizado e {a.espaco_autorizado_gb:.2f} GB."
               " Confirme o plano do Supabase e informe --espaco-autorizado-gb.")
         return 2
@@ -269,6 +339,10 @@ def main():
     if a.parte == "registro":
         print(f"usuarios: {hello.rpc('carga_bitrix_usuarios', p_lote=usuarios)} enviados")
         carregar_ligacoes(hello, linhas)
+    elif a.parte == "textos":
+        falhas = falhas_texto + carregar_textos(hello, textos)
+        for ref, motivo in falhas[:50]:
+            print(f"  ligacao {ref}: {motivo}")
     else:
         # Audio sem ligacao seria recusado um a um depois de enviado: confere antes de gastar espaco.
         no_hello = hello.rpc("carga_bitrix_conferir")["ligacoes"]
