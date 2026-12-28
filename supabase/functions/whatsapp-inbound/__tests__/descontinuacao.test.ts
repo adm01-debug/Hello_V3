@@ -24,6 +24,7 @@ import {
   VALIDATION_ERROR_MESSAGE,
   versaoEncerrada,
 } from "../../_shared/contract.ts";
+import { hmacHex } from "../../_shared/webhook-signature.ts";
 import { handler } from "../index.ts";
 
 /** Isola o ambiente: o valor semeado volta ao original no unload. */
@@ -38,6 +39,8 @@ function semear(nome: string, valor: string) {
 
 semear("SUPABASE_URL", "https://test.invalid");
 semear("SUPABASE_SERVICE_ROLE_KEY", "service-role-obviamente-falsa");
+const SEGREDO = "segredo-de-teste";
+semear("WAVOIP_WEBHOOK_SECRET", SEGREDO);
 
 const URL_FN = "https://test.invalid/functions/v1/whatsapp-inbound";
 const CONV_ID = "conv-descontinuacao-1";
@@ -68,10 +71,11 @@ async function chamar(
   return await comBackendFalso(
     { insercoes: { conversations: { id: CONV_ID } } },
     async () => {
+      const texto = typeof corpo === "string" ? corpo : JSON.stringify(corpo);
       const res = await handler(new Request(URL_FN + query, {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...headers },
-        body: typeof corpo === "string" ? corpo : JSON.stringify(corpo),
+        headers: { "Content-Type": "application/json", "x-signature": hmacHex(texto, SEGREDO), ...headers },
+        body: texto,
       }));
       return {
         status: res.status,
@@ -161,7 +165,7 @@ Deno.test("descontinuacao: a mensagem continua sendo GRAVADA com a v1 descontinu
       async (reg) => ({
         res: await handler(new Request(URL_FN, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-signature": hmacHex(JSON.stringify(VALIDO_V1), SEGREDO) },
           body: JSON.stringify(VALIDO_V1),
         })),
         registro: reg,
