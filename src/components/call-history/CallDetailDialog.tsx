@@ -1,6 +1,7 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
  import { Phone, MessageSquare, Brain, Loader2, TrendingUp, TrendingDown, Minus, BarChart3, Sparkles, Lightbulb, Activity, PlayCircle, FileText, Search, Archive } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { MotivoDoArquivo } from './MotivoDoArquivo';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent } from '@/components/ui/card';
@@ -24,8 +25,6 @@ import { MeetingSummaryCard } from '@/components/calls/MeetingSummaryCard';
 import { safeFormatDate, safeFormatDatePtBR } from "@/lib/safe-date";
 import { carregarGravacao } from '@/lib/recordings/ouvirGravacao';
 import { toast } from 'sonner';
-
-const MotivoDoArquivo = lazy(() => import('./MotivoDoArquivo').then((m) => ({ default: m.MotivoDoArquivo })));
 
 const log = logger.create('CallDetailDialog');
 
@@ -155,10 +154,8 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
         </DialogHeader>
 
         {sessionId && podeArquivar && (arquivando ? (
-          <Suspense fallback={null}>
-            <MotivoDoArquivo ligacaoId={sessionId} arquivar onCancelar={() => setArquivando(false)}
-              onFeito={() => { setArquivando(false); onClose(); onArquivada?.(); }} />
-          </Suspense>
+          <MotivoDoArquivo ligacaoId={sessionId} arquivar onCancelar={() => setArquivando(false)}
+            onFeito={() => { setArquivando(false); onClose(); onArquivada?.(); }} />
         ) : (
           <div className="flex justify-end">
             <Button variant="outline" size="sm" className="gap-2" onClick={() => setArquivando(true)}>

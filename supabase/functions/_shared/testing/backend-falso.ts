@@ -85,7 +85,7 @@ export async function comBackendFalso<T>(
 
     const rpc = /\/rest\/v1\/rpc\/([\w.-]+)/.exec(url);
     if (rpc) {
-      const r = cenario.rpc?.[rpc[1]] ?? { body: { allowed: true, remaining: 9 } };
+      const r = cenario.rpc?.[rpc[1]] ?? { body: { allowed: true, remaining: 9, permitido: true } };
       return json(r.body ?? {}, r.status ?? 200);
     }
 

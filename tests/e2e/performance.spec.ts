@@ -27,46 +27,23 @@ test.describe('Dashboard Performance and Lists', () => {
 });
 
 test.describe('Edge Function Resilience', () => {
-  test('should handle rapid requests to analyze-call', async ({ request }) => {
-    // A edge function so existe em um Supabase real; sem credenciais o guard
-    // abaixo pula, preservando o CI sem secrets.
-    if (!hasAdminCredentials()) {
-      test.skip(true, 'Sem credenciais admin — não há edge function deployada para validar.');
-      return;
-    }
+  // Sem login de proposito: com login, cada execucao do CI pagava dez analises de IA na conta de producao.
+  test('should refuse rapid requests to analyze-call without session', async ({ request }) => {
     const supabaseUrl = process.env.VITE_SUPABASE_URL ?? process.env.E2E_SUPABASE_URL;
     const anonKey = process.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? process.env.E2E_SUPABASE_ANON_KEY;
-    const email = process.env.E2E_ADMIN_EMAIL;
-    const password = process.env.E2E_ADMIN_PASSWORD;
-    if (!supabaseUrl || !anonKey || !email || !password) {
-      test.skip(true, 'Credenciais incompletas — não é possível autenticar para a edge function.');
+    // A edge function so existe em um Supabase real; sem o endereco dele, pula.
+    if (!hasAdminCredentials() || !supabaseUrl || !anonKey) {
+      test.skip(true, 'Sem Supabase real configurado — não há edge function para validar.');
       return;
     }
 
-    // Autentica de verdade para obter o JWT exigido pela edge function.
-    const login = await request.post(`${supabaseUrl}/auth/v1/token?grant_type=password`, {
-      headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
-      data: { email, password },
-    });
-    const tokenJson = await login.json();
-    const accessToken = tokenJson?.access_token;
-    if (!accessToken) {
-      test.skip(true, 'Login admin falhou — não é possível validar a edge function.');
-      return;
-    }
-
-    const promises = Array.from({ length: 10 }, () =>
+    const responses = await Promise.all(Array.from({ length: 10 }, () =>
       request.post(`${supabaseUrl}/functions/v1/analyze-call`, {
-        headers: { apikey: anonKey, Authorization: `Bearer ${accessToken}` },
+        headers: { apikey: anonKey },
         data: { transcript: 'Test transcript', callInfo: { phone: '123' } },
       }),
-    );
+    ));
 
-    const responses = await Promise.all(promises);
-    const statuses = responses.map((r) => r.status());
-
-    // A edge retorna 200 (sucesso), 429 (rate limit) ou 503 (se a IA
-    // upstream estiver indisponível — guard legítimo do serviço).
-    expect(statuses.every((s) => s === 200 || s === 429 || s === 503)).toBe(true);
+    expect(responses.map((r) => r.status())).toEqual(Array(10).fill(401));
   });
 });

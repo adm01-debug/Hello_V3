@@ -27,6 +27,7 @@ Supabase. Ao criar função nova, **versione o `verify_jwt` dela** em `supabase/
 | `contract.ts` | **formato único de erro** (422 `VALIDATION_ERROR` / 400 `INVALID_JSON`), resolução da versão do contrato (`resolveContractVersionDetalhada`) e o registro de descontinuação (`DESCONTINUACOES`, `descontinuacaoHeaders`) — ver a seção *Descontinuar uma versão de contrato* |
 | `validator.ts` | **o único validador** (etapa 286). Tem `validateBody` (Zod, envelope `{ code, message, fields }`, 422) e, reexportados, os helpers declarativos `string`/`uuid`/`number`/`boolean`/`optional`/`array`/`oneOf`/`validate` (contrato `{ ok, data }` ou `{ ok, errors }`). Importe sempre daqui — `validate.ts` foi apagado e o `deno check` reprova quem tentar usá-lo |
 | `numeric-schemas.ts` (12 exports) · `external-payload-schemas.ts` | schemas Zod numéricos e de payload externo, com testes Deno ao lado |
+| `ai-chat.ts` | **chat de IA**: `conversarComIa('<nome da função>', corpo)`. Escolhe o provedor (DeepSeek, OpenRouter de reserva), pede vaga no teto do dia e lança `IaIndisponivelError` com o texto para a pessoa |
 | `hmac.ts` | assinatura/validação HMAC de webhook |
 | `rate-limit.ts` (3 exports) | limite de taxa |
 | `resilience.ts` (12 exports) | retry / circuit breaker / timeout |
@@ -43,6 +44,15 @@ corrigida na etapa 286 e tem teste em `_shared/__tests__/validate-schema_test.ts
 `deploy-edge.yml` publica a função quando muda qualquer arquivo que ela carrega: `index.ts`, vizinho (`handler.ts`,
 `schema.ts`) ou `_shared` importado (`scripts/ci/edges-a-publicar.mjs`). Função que não está no ar só entra se mudou a pasta
 dela: mexer em `_shared` não publica de carona. Mudar um `_shared` muito usado republica dezenas de funções.
+A conta parte da última publicação que deu certo: o que falhou sobe na execução seguinte, sempre na versão atual da main.
+Publicar e remover usam a mesma fila, uma de cada vez. Não repita execução criada antes de 27/12/2026: ela usa o fluxo
+antigo e põe a versão velha no ar.
+
+### Teto de IA por dia
+
+`ia_reservar(funcao)` reserva uma chamada de IA antes de gastar e recusa ao atingir o teto do dia, com aviso no sino dos
+administradores. Teto em `system_settings`, chave `ia_teto_diario`: `padrao` e exceções em `funcoes`; zero desliga. O uso
+fica em `ia_uso_diario`. Função nova que gasta IA pede vaga ali. Teste automático não chama função que gasta IA.
 
 ## Padrão de uma função nova
 

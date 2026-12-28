@@ -4441,6 +4441,12 @@ export type Database = {
         }
         Relationships: []
       }
+      ia_uso_diario: {
+        Row: { chamadas: number; dia: string; funcao: string; recusadas: number; teto: number }
+        Insert: { chamadas?: number; dia: string; funcao: string; recusadas?: number; teto: number }
+        Update: { chamadas?: number; dia?: string; funcao?: string; recusadas?: number; teto?: number }
+        Relationships: []
+      }
       ip_whitelist: {
         Row: {
           created_at: string
@@ -8497,6 +8503,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      ia_reservar: { Args: { p_funcao: string }; Returns: Json }
       increment_weekly_stats: {
         Args: {
           p_agent_id: string

@@ -29,6 +29,12 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  # A mesma fila de deploy-edge.yml.
+  group: deploy-edge
+  queue: max
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
