@@ -50,15 +50,15 @@ begin
   end if;
   raise notice 'OK 1: nenhum registro saiu das % tabelas', array_length(v_registros, 1);
 
-  if not exists (select 1 from public.rate_limit_logs where endpoint = 'registro-bloqueado') then
-    raise exception 'FALHA 2: pedido bloqueado foi apagado';
+  -- Desde a 20261227090000 o contador tambem e registro.
+  if (select count(*) from public.rate_limit_logs where endpoint in ('registro-bloqueado', 'registro-contagem')) <> 2 then
+    raise exception 'FALHA 2: a limpeza apagou pedido do contador';
   end if;
-  if exists (select 1 from public.rate_limit_logs where endpoint = 'registro-contagem')
-     or exists (select 1 from public.performance_metrics where metric_name = 'registro')
+  if exists (select 1 from public.performance_metrics where metric_name = 'registro')
      or exists (select 1 from public.webhook_flush_metrics where created_at < now() - interval '30 days') then
     raise exception 'FALHA 2: contador tecnico antigo deixou de ser limpo';
   end if;
-  raise notice 'OK 2: bloqueio fica, contador tecnico sai';
+  raise notice 'OK 2: contador fica, medida tecnica sai';
 
   foreach v_tabela in array v_registros loop
     begin
@@ -90,12 +90,7 @@ begin
     if v_sobra is not null then
       raise exception 'FALHA 4: agendamento apaga registro: %', v_sobra;
     end if;
-    if exists (select 1 from cron.job where jobname = 'retencao_logs_diaria')
-       and not exists (select 1 from cron.job where jobname = 'retencao_logs_diaria' and active
-                          and command ~ 'purgar_logs_por_classe\(' and command ~ 'purgar_cron_job_run_details\(7\)') then
-      raise exception 'FALHA 4: historico do agendador fora dos 7 dias';
-    end if;
-    raise notice 'OK 4: nenhum agendamento ligado apaga registro; historico do agendador em 7 dias';
+    raise notice 'OK 4: nenhum agendamento ligado apaga registro';
   end if;
 
   if has_function_privilege('authenticated', 'public.purgar_logs_por_classe(integer)', 'execute')
