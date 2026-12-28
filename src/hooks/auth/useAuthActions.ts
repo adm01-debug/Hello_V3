@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
+import { entrar } from '@/lib/entrar';
 import type { AuthState } from './useAuthState';
 import type { UserProfile } from './useAuthState';
 import { withTimeout } from './useAuthSession';
@@ -13,16 +14,11 @@ export function useAuthActions(
     try {
       setAuthState(prev => ({ ...prev, loading: true, error: null }));
 
-      const { data, error } = await withTimeout(
-        supabase.auth.signInWithPassword({ email, password }),
-        8000,
-        'Login request timed out',
+      const data = await withTimeout(
+        entrar(email, password),
+        15000,
+        'O login demorou demais. Tente de novo.',
       );
-
-      if (error) {
-        setAuthState(prev => ({ ...prev, error, loading: false }));
-        return { data: { user: null, session: null }, error };
-      }
 
       const profile = await getProfile(data.user.id);
 
