@@ -6,7 +6,7 @@
     "rotas_publicas": 12,
     "rotas_protegidas": 98,
     "paginas_orfas": 0,
-    "hooks_distintos": 230,
+    "hooks_distintos": 235,
     "problemas": 0
   },
   "rotas": [
@@ -47,7 +47,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 61,
+      "arquivos_lidos": 57,
       "hooks": [
         {
           "nome": "useAtalhosChamada",
@@ -80,10 +80,6 @@
         {
           "nome": "useAuthState",
           "arquivo": "src/hooks/auth/useAuthState.ts"
-        },
-        {
-          "nome": "useBitrix",
-          "arquivo": "src/hooks/useBitrix.ts"
         },
         {
           "nome": "useCallContext",
@@ -149,7 +145,6 @@
       "buckets": [],
       "edges": [
         "analyze-talk-ratio",
-        "bitrix-api",
         "detect-key-moments",
         "generate-meeting-summary",
         "voice-command",
@@ -165,8 +160,6 @@
       ],
       "tabelas": [
         "agents",
-        "bitrix_departments",
-        "bitrix_users",
         "call_analyses",
         "call_sessions",
         "call_summaries",
@@ -175,7 +168,6 @@
         "calling_hours_config",
         "compliance_settings",
         "consent_history",
-        "crm_sync_queue",
         "dialer_favorites",
         "dnc_list",
         "hold_events",
@@ -195,7 +187,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useAccountJourney",
@@ -310,7 +302,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -323,6 +315,7 @@
         "check_idle_indexes",
         "get_cron_health",
         "get_database_health_snapshot",
+        "get_index_usage",
         "get_top_slow_queries",
         "log_index_drop_copy"
       ],
@@ -345,6 +338,10 @@
         {
           "nome": "useAuthContext",
           "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useColaborador",
+          "arquivo": "src/hooks/useColaboradores.ts"
         },
         {
           "nome": "useColaboradores",
@@ -470,7 +467,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -523,11 +520,18 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 1,
-      "hooks": [],
+      "arquivos_lidos": 2,
+      "hooks": [
+        {
+          "nome": "useAgentQualityRanking",
+          "arquivo": "src/hooks/useAgentQualityRanking.ts"
+        }
+      ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "get_agent_quality_ranking"
+      ],
       "tabelas": [
         "call_quality_metrics"
       ],
@@ -542,7 +546,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useDeleteAssignment",
@@ -693,7 +697,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useCallTriage",
@@ -733,7 +737,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useAlertHistory",
@@ -846,7 +850,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -936,7 +940,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useBlockedAccessLogs",
@@ -965,7 +969,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useAgentStatus",
@@ -1012,7 +1016,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 4,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -1166,7 +1170,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1197,6 +1201,10 @@
           "arquivo": "src/hooks/useCallQueues.ts"
         },
         {
+          "nome": "useCallQueuesOverview",
+          "arquivo": "src/hooks/useCallQueuesOverview.ts"
+        },
+        {
           "nome": "usePageTitle",
           "arquivo": "src/hooks/usePageTitle.ts"
         },
@@ -1221,7 +1229,9 @@
         "queue-audio"
       ],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "get_call_queues_overview"
+      ],
       "tabelas": [
         "agent_skills",
         "agents",
@@ -1284,7 +1294,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 56,
+      "arquivos_lidos": 53,
       "hooks": [
         {
           "nome": "useAgentStatus",
@@ -1321,10 +1331,6 @@
         {
           "nome": "useAuthState",
           "arquivo": "src/hooks/auth/useAuthState.ts"
-        },
-        {
-          "nome": "useBitrix",
-          "arquivo": "src/hooks/useBitrix.ts"
         },
         {
           "nome": "useCallContext",
@@ -1408,7 +1414,6 @@
       ],
       "edges": [
         "analyze-talk-ratio",
-        "bitrix-api",
         "charge",
         "detect-key-moments",
         "elevenlabs-conversation-token",
@@ -1421,8 +1426,6 @@
       "rpcs": [],
       "tabelas": [
         "agents",
-        "bitrix_departments",
-        "bitrix_users",
         "call_analyses",
         "call_recordings",
         "call_sessions",
@@ -1430,7 +1433,6 @@
         "call_transcriptions",
         "call_transcripts_searchable",
         "contacts",
-        "crm_sync_queue",
         "cultural_hints",
         "hold_events",
         "live_sentiment_snapshots",
@@ -1467,7 +1469,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAgentStatus",
@@ -1647,23 +1649,23 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuditLog",
           "arquivo": "src/hooks/useAuditLog.ts"
         },
         {
-          "nome": "useBitrix",
-          "arquivo": "src/hooks/useBitrix.ts"
-        },
-        {
-          "nome": "useBitrixSync",
-          "arquivo": "src/components/contacts/useBitrixSync.ts"
-        },
-        {
           "nome": "useContacts",
           "arquivo": "src/hooks/useContacts.ts"
+        },
+        {
+          "nome": "useContatosCrm",
+          "arquivo": "src/hooks/useContatosCrm.ts"
+        },
+        {
+          "nome": "useContatosSync",
+          "arquivo": "src/components/contacts/useContatosSync.ts"
         },
         {
           "nome": "useDebouncedSearchParam",
@@ -1680,18 +1682,14 @@
       ],
       "buckets": [],
       "edges": [
-        "analyze-contact-profile",
-        "bitrix-api"
+        "analyze-contact-profile"
       ],
       "rpcs": [
         "log_audit_event"
       ],
       "tabelas": [
-        "bitrix_departments",
-        "bitrix_users",
         "contact_interactions",
         "contacts",
-        "crm_sync_queue",
         "saved_filters"
       ],
       "imports_quebrados": []
@@ -1706,11 +1704,15 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useContactInsights",
           "arquivo": "src/hooks/useContactInsights.ts"
+        },
+        {
+          "nome": "useContactInteractionMetrics",
+          "arquivo": "src/hooks/useContactInteractionMetrics.ts"
         },
         {
           "nome": "useContacts",
@@ -1724,7 +1726,8 @@
       "buckets": [],
       "edges": [],
       "rpcs": [
-        "contact_insights_metrics"
+        "contact_insights_metrics",
+        "get_contact_interaction_metrics"
       ],
       "tabelas": [
         "contact_interactions",
@@ -1844,7 +1847,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useDeals",
@@ -2212,7 +2215,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuditLog",
@@ -2247,9 +2250,7 @@
           "arquivo": "src/hooks/useTalkRatio.ts"
         }
       ],
-      "buckets": [
-        "call-recordings"
-      ],
+      "buckets": [],
       "edges": [
         "analyze-talk-ratio",
         "charge",
@@ -2264,10 +2265,10 @@
       "tabelas": [
         "call_analyses",
         "call_key_moments",
-        "call_recordings",
         "call_summaries",
         "call_transcriptions",
         "coaching_timestamps",
+        "gravacoes_lista",
         "live_sentiment_snapshots",
         "meeting_summaries"
       ],
@@ -2308,8 +2309,12 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 9,
       "hooks": [
+        {
+          "nome": "useHoldEventsOrfaos",
+          "arquivo": "src/hooks/useHoldEventsOrfaos.ts"
+        },
         {
           "nome": "useHoldMetrics",
           "arquivo": "src/hooks/useHoldMetrics.ts"
@@ -2321,7 +2326,9 @@
       ],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
+      "rpcs": [
+        "hold_events_orfaos"
+      ],
       "tabelas": [
         "agents",
         "call_sessions",
@@ -2338,7 +2345,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useHoldSoundAlert",
@@ -2450,7 +2457,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 6,
+      "arquivos_lidos": 8,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -2566,7 +2573,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useLDAPSync",
@@ -2694,7 +2701,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useDebouncedSearchParam",
@@ -2736,7 +2743,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 3,
+      "arquivos_lidos": 5,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -2880,7 +2887,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2931,7 +2938,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 3,
+      "arquivos_lidos": 5,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -2955,7 +2962,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useHealthCheck",
@@ -3163,7 +3170,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 3,
+      "arquivos_lidos": 5,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -3204,7 +3211,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 2,
+      "arquivos_lidos": 4,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -3274,7 +3281,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -3349,7 +3356,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -3376,19 +3383,16 @@
       "arquivo": "src/pages/Recordings.tsx",
       "protegida": true,
       "papeis": [
+        "agent",
         "supervisor",
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuditLog",
           "arquivo": "src/hooks/useAuditLog.ts"
-        },
-        {
-          "nome": "useDebouncedSearchParam",
-          "arquivo": "src/hooks/useDebouncedSearchParam.ts"
         },
         {
           "nome": "usePageTitle",
@@ -3399,9 +3403,7 @@
           "arquivo": "src/hooks/useRecordings.ts"
         }
       ],
-      "buckets": [
-        "call-recordings"
-      ],
+      "buckets": [],
       "edges": [
         "analyze-sentiment",
         "transcribe-recording"
@@ -3410,7 +3412,7 @@
         "log_audit_event"
       ],
       "tabelas": [
-        "call_recordings"
+        "gravacoes_lista"
       ],
       "imports_quebrados": []
     },
@@ -3637,7 +3639,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -3791,7 +3793,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 13,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -3846,7 +3848,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 12,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3902,7 +3904,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3998,7 +4000,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAudioOutputDevices",
@@ -4011,10 +4013,6 @@
         {
           "nome": "useAvatar",
           "arquivo": "src/hooks/useAvatar.ts"
-        },
-        {
-          "nome": "useBitrix",
-          "arquivo": "src/hooks/useBitrix.ts"
         },
         {
           "nome": "useNotificationPreferences",
@@ -4033,7 +4031,6 @@
         "avatars"
       ],
       "edges": [
-        "bitrix-api",
         "sync-crm-queue"
       ],
       "rpcs": [
@@ -4041,8 +4038,6 @@
       ],
       "tabelas": [
         "audit_logs",
-        "bitrix_departments",
-        "bitrix_users",
         "crm_sync_queue",
         "system_settings",
         "user_preferences",
@@ -4346,7 +4341,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [
         {
           "nome": "useLockedWrite",
@@ -4413,7 +4408,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuthContext",
@@ -4499,7 +4494,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 7,
       "hooks": [
         {
           "nome": "useLockedWrite",
@@ -4529,7 +4524,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "usePageTitle",
@@ -4559,7 +4554,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 12,
       "hooks": [
         {
           "nome": "useFraudSignals",
@@ -4608,7 +4603,7 @@
         "admin"
       ],
       "declarada_em": "src/routes/protectedRoutes.tsx",
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useDebouncedSearchParam",
@@ -4681,6 +4676,12 @@
       "arquivo": "src/hooks/useAgentFinancialLeaderboard.ts",
       "rotas": [
         "/financial-impact"
+      ]
+    },
+    "useAgentQualityRanking": {
+      "arquivo": "src/hooks/useAgentQualityRanking.ts",
+      "rotas": [
+        "/admin/voice-quality"
       ]
     },
     "useAgentRanking": {
@@ -4898,21 +4899,6 @@
         "/outbound-compliance"
       ]
     },
-    "useBitrix": {
-      "arquivo": "src/hooks/useBitrix.ts",
-      "rotas": [
-        "/",
-        "/calls",
-        "/contacts",
-        "/settings"
-      ]
-    },
-    "useBitrixSync": {
-      "arquivo": "src/components/contacts/useBitrixSync.ts",
-      "rotas": [
-        "/contacts"
-      ]
-    },
     "useBlfBoard": {
       "arquivo": "src/hooks/useBlfBoard.ts",
       "rotas": [
@@ -4988,6 +4974,12 @@
       "rotas": [
         "/call-queues",
         "/ring-groups"
+      ]
+    },
+    "useCallQueuesOverview": {
+      "arquivo": "src/hooks/useCallQueuesOverview.ts",
+      "rotas": [
+        "/call-queues"
       ]
     },
     "useCallRecording": {
@@ -5096,6 +5088,12 @@
         "/coaching"
       ]
     },
+    "useColaborador": {
+      "arquivo": "src/hooks/useColaboradores.ts",
+      "rotas": [
+        "/admin/extensions"
+      ]
+    },
     "useColaboradores": {
       "arquivo": "src/hooks/useColaboradores.ts",
       "rotas": [
@@ -5127,6 +5125,12 @@
         "/contacts/insights"
       ]
     },
+    "useContactInteractionMetrics": {
+      "arquivo": "src/hooks/useContactInteractionMetrics.ts",
+      "rotas": [
+        "/contacts/insights"
+      ]
+    },
     "useContacts": {
       "arquivo": "src/hooks/useContacts.ts",
       "rotas": [
@@ -5134,6 +5138,18 @@
         "/contacts",
         "/contacts/insights",
         "/dialer"
+      ]
+    },
+    "useContatosCrm": {
+      "arquivo": "src/hooks/useContatosCrm.ts",
+      "rotas": [
+        "/contacts"
+      ]
+    },
+    "useContatosSync": {
+      "arquivo": "src/components/contacts/useContatosSync.ts",
+      "rotas": [
+        "/contacts"
       ]
     },
     "useConversation": {
@@ -5231,7 +5247,6 @@
         "/contacts",
         "/history",
         "/meeting-summaries",
-        "/recordings",
         "/voicemail"
       ]
     },
@@ -5361,6 +5376,12 @@
       "arquivo": "src/hooks/useHealthCheck.ts",
       "rotas": [
         "/observability"
+      ]
+    },
+    "useHoldEventsOrfaos": {
+      "arquivo": "src/hooks/useHoldEventsOrfaos.ts",
+      "rotas": [
+        "/hold-metrics"
       ]
     },
     "useHoldMetrics": {

@@ -17,7 +17,7 @@ import { isWebAuthnSupported } from '@/lib/webauthn/webauthn-utils';
 import { lovable } from '@/integrations/lovable/index';
 import { motion } from 'framer-motion';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { logger } from '@/lib/logger';
+import { LoginRecusado } from '@/lib/entrar';
 import { fetchGeoInfo } from '@/lib/geo';
 
 export default function Login() {
@@ -33,7 +33,7 @@ export default function Login() {
   const [countdown, setCountdown] = useState(0);
   const { signIn, signOut, isAuthenticated, loading: authLoading } = useAuthContext();
   const { validateIP } = useIPValidation();
-  const { lockoutStatus, checkLockout, recordFailedAttempt, recordSuccessfulLogin, formatRemainingTime } = useLoginLockout();
+  const { lockoutStatus, setLockoutStatus, checkLockout, formatRemainingTime } = useLoginLockout();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from?.pathname || '/';
@@ -72,20 +72,17 @@ export default function Login() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const currentLockout = await checkLockout(email);
-    if (currentLockout.locked) { toast.error('Conta temporariamente bloqueada', { description: `Tente novamente em ${formatRemainingTime(currentLockout.remainingSeconds || 60)}` }); return; }
-    if (currentLockout.unknown) {
-      logger.error('LoginLockout: não foi possível verificar o bloqueio da conta; tentativa recusada', { email });
-      toast.error('Não foi possível verificar a segurança da conta', { description: 'Tente novamente em instantes.', duration: 8000 });
-      return;
-    }
     setIsLoading(true); setIpBlocked(false);
     try {
       const { data, error } = await signIn(email, password);
       if (error) {
-        const lockResult = await recordFailedAttempt(email, ipInfo?.ip);
-        if (lockResult.locked) toast.error('Conta bloqueada', { description: `Muitas tentativas falhas. Tente novamente em ${formatRemainingTime(lockResult.remainingSeconds || 60)}`, duration: 10000 });
-        else { const r = lockResult.remainingAttempts || (5 - lockResult.attempts); toast.error('Erro ao fazer login', { description: r > 0 ? `Email ou senha incorretos. ${r} tentativa${r > 1 ? 's' : ''} restante${r > 1 ? 's' : ''}.` : 'Email ou senha incorretos.' }); }
+        const conta = error instanceof LoginRecusado ? error.situacao : null;
+        if (conta) setLockoutStatus(conta);
+        if (conta?.locked) toast.error('Conta bloqueada', { description: `Muitas tentativas falhas. Tente novamente em ${formatRemainingTime(conta.remainingSeconds || 60)}`, duration: 10000 });
+        else {
+          const r = conta?.remainingAttempts ?? 0;
+          toast.error('Erro ao fazer login', { description: r > 0 ? `${error.message}. ${r} tentativa${r > 1 ? 's' : ''} restante${r > 1 ? 's' : ''}.` : error.message });
+        }
         return;
       }
       if (data?.user) {
@@ -106,7 +103,6 @@ export default function Login() {
           await signOut(); setIpBlocked(true);
           toast.error('Acesso bloqueado', { description: 'Seu IP não está autorizado para acessar o sistema.', duration: 10000 }); return;
         }
-        await recordSuccessfulLogin(email, ipInfo?.ip);
       }
       toast.success('Login realizado com sucesso'); navigate(from, { replace: true });
     } catch { toast.error('Erro inesperado'); } finally { setIsLoading(false); }

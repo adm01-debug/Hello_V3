@@ -1254,6 +1254,16 @@
       "observacao": "Transcricao automatica das ligacoes novas, com teto de US$ por mes. Aplicar antes de publicar a transcribe-recording nova."
     },
     {
+      "arquivo": "20261227113000_retencao_parada.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "retencao_logs_diaria"
+        }
+      ],
+      "observacao": "Pausa a retencao por prazo e desliga a limpeza manual. Regra do dono: guardar tudo."
+    },
+    {
       "arquivo": "20261227120000_login_por_conta_e_endereco.sql",
       "objetos": [
         {
@@ -1269,6 +1279,10 @@
         {
           "tipo": "funcao",
           "nome": "login_rede"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "login_rede_conhecida"
         },
         {
           "tipo": "funcao",

@@ -68,6 +68,14 @@ function autenticacao(caminho, corpo) {
   return [200, {}];
 }
 
+/** O login entra pela função: mesma regra do Auth fictício, no formato de `login-attempt`. */
+function login(corpo) {
+  if (corpo.action !== 'login') return [200, { locked: false, attempts: 0 }];
+  if (!corpo.email?.endsWith(DOMINIO)) return [401, { code: 'INVALID_CREDENTIALS', error: 'Email ou senha incorretos', locked: false, attempts: 1, remaining_attempts: 4 }];
+  const { access_token, refresh_token } = sessao();
+  return [200, { access_token, refresh_token }];
+}
+
 function tabela(nome, url, req) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return [req.method === 'POST' ? 201 : 200, []];
   // Só o filtro de igualdade, que é o que as telas usam para achar a própria linha.
@@ -96,6 +104,8 @@ createServer(async (req, res) => {
     familia === 'auth' ? autenticacao(url.pathname, corpo)
     : familia === 'rest' && nome === 'rpc' ? [200, FUNCOES[funcao] ?? null]
     : familia === 'rest' && nome ? tabela(nome, url, req)
+    : familia === 'functions' && nome === 'login-attempt' ? login(corpo)
+    : familia === 'functions' && nome === 'validate-ip' ? [200, { allowed: true }]
     : familia === 'functions' ? (req.headers.authorization ? [503, { code: 'UPSTREAM_UNAVAILABLE', error: 'Função fictícia' }] : [401, { code: 'UNAUTHORIZED', error: 'Não autorizado' }])
     : familia === 'storage' ? [200, []]
     : [200, {}];

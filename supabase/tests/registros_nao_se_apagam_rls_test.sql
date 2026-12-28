@@ -90,12 +90,7 @@ begin
     if v_sobra is not null then
       raise exception 'FALHA 4: agendamento apaga registro: %', v_sobra;
     end if;
-    if exists (select 1 from cron.job where jobname = 'retencao_logs_diaria')
-       and not exists (select 1 from cron.job where jobname = 'retencao_logs_diaria' and active
-                          and command ~ 'purgar_logs_por_classe\(' and command ~ 'purgar_cron_job_run_details\(7\)') then
-      raise exception 'FALHA 4: historico do agendador fora dos 7 dias';
-    end if;
-    raise notice 'OK 4: nenhum agendamento ligado apaga registro; historico do agendador em 7 dias';
+    raise notice 'OK 4: nenhum agendamento ligado apaga registro';
   end if;
 
   if has_function_privilege('authenticated', 'public.purgar_logs_por_classe(integer)', 'execute')
