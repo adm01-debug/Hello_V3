@@ -7,36 +7,36 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:05:00 | succeeded | 0.05 | 1 row |
 | 2026-12-27 03:05:00 | succeeded | 0.07 | 1 row |
 | 2026-12-26 03:05:00 | succeeded | 0.05 | 1 row |
-| 2026-12-25 03:05:00 | succeeded | 0.07 | 1 row |
 
 
 ## 67 · crm-sync-queue
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-28 02:15:00 | succeeded | 0.08 | 0 rows |
-| 2026-12-28 02:10:00 | succeeded | 0.02 | 0 rows |
-| 2026-12-28 02:05:00 | succeeded | 0.02 | 0 rows |
+| 2026-12-28 04:15:00 | succeeded | 0.03 | 0 rows |
+| 2026-12-28 04:10:00 | succeeded | 0.02 | 0 rows |
+| 2026-12-28 04:05:00 | succeeded | 0.03 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-28 02:15:00 | succeeded | 0.09 | 1 row |
-| 2026-12-28 02:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-28 01:45:00 | succeeded | 0.05 | 1 row |
+| 2026-12-28 04:15:00 | succeeded | 0.06 | 1 row |
+| 2026-12-28 04:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 03:45:00 | succeeded | 0.04 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 04:05:00 | succeeded | 2.39 | 1 row |
+| 2026-12-28 03:05:00 | succeeded | 2.77 | 1 row |
 | 2026-12-28 02:05:00 | succeeded | 2.72 | 1 row |
-| 2026-12-28 01:05:00 | succeeded | 2.62 | 1 row |
-| 2026-12-28 00:05:00 | succeeded | 2.60 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
@@ -52,9 +52,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-28 02:15:00 | succeeded | 0.09 | 1 row |
-| 2026-12-28 02:10:00 | succeeded | 0.01 | 1 row |
-| 2026-12-28 02:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 04:15:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 04:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 04:05:00 | succeeded | 0.01 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
@@ -70,27 +70,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:00:00 | succeeded | 0.00 | 1 row |
 | 2026-12-27 03:00:00 | succeeded | 0.01 | 1 row |
 | 2026-12-26 03:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-25 03:00:00 | succeeded | 0.02 | 1 row |
 
 
 ## 90 · enforce-sla
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-28 02:10:00 | succeeded | 0.02 | 1 row |
-| 2026-12-28 02:00:00 | succeeded | 0.02 | 1 row |
-| 2026-12-28 01:50:00 | succeeded | 0.01 | 1 row |
+| 2026-12-28 04:10:00 | succeeded | 0.01 | 1 row |
+| 2026-12-28 04:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 03:50:00 | succeeded | 0.01 | 1 row |
 
 
 ## 91 · voip-trunks-healthcheck
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-28 02:15:00 | succeeded | 0.10 | 1 row |
-| 2026-12-28 02:10:00 | succeeded | 0.01 | 1 row |
-| 2026-12-28 02:05:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 04:15:00 | succeeded | 0.03 | 1 row |
+| 2026-12-28 04:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 04:05:00 | succeeded | 0.03 | 1 row |
 
 
 ## 92 · retencao_logs_diaria
@@ -113,27 +113,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-28 02:18:00 | succeeded | 0.02 | 1 row |
-| 2026-12-28 02:17:00 | succeeded | 0.02 | 1 row |
-| 2026-12-28 02:16:00 | succeeded | 0.02 | 1 row |
+| 2026-12-28 04:16:00 | succeeded | 0.01 | 1 row |
+| 2026-12-28 04:15:00 | succeeded | 0.04 | 1 row |
+| 2026-12-28 04:14:00 | succeeded | 0.05 | 1 row |
 
 
 ## 96 · generate-coaching-tracks-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:15:00 | succeeded | 0.02 | 1 row |
 | 2026-12-27 03:15:00 | succeeded | 0.01 | 1 row |
 | 2026-12-26 03:15:00 | succeeded | 0.02 | 1 row |
-| 2026-12-25 03:15:00 | succeeded | 0.03 | 1 row |
 
 
 ## 98 · sync-colaboradores-dp-limpar-respostas
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:25:00 | succeeded | 0.03 | DELETE 0 |
+| 2026-12-28 02:25:00 | succeeded | 0.01 | DELETE 0 |
 | 2026-12-28 01:25:00 | succeeded | 0.01 | DELETE 0 |
-| 2026-12-28 00:25:00 | succeeded | 0.01 | DELETE 0 |
-| 2026-12-27 23:25:00 | succeeded | 0.02 | DELETE 0 |
 
 
 ## 131 · daily-cleanup-old-logs
@@ -149,9 +149,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:50:00 | succeeded | 0.16 | 1 row |
 | 2026-12-27 03:50:00 | succeeded | 0.12 | 1 row |
 | 2026-12-26 03:50:00 | succeeded | 0.15 | 1 row |
-| 2026-12-25 03:50:00 | succeeded | 0.14 | 1 row |
 
 
 ## 133 · weekly-pgss-reset
@@ -254,15 +254,15 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-28 03:20:00 | succeeded | 0.28 | 1 row |
+| 2026-12-28 02:20:00 | succeeded | 0.24 | 1 row |
 | 2026-12-28 01:20:00 | succeeded | 0.29 | 1 row |
-| 2026-12-28 00:20:00 | succeeded | 0.34 | 1 row |
-| 2026-12-27 23:20:00 | succeeded | 0.33 | 1 row |
 
 
 ## 150 · hello-eventos-despachante-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-28 02:18:00 | succeeded | 0.01 | 0 rows |
-| 2026-12-28 02:17:00 | succeeded | 0.01 | 0 rows |
-| 2026-12-28 02:16:00 | succeeded | 0.00 | 0 rows |
+| 2026-12-28 04:16:00 | succeeded | 0.00 | 0 rows |
+| 2026-12-28 04:15:00 | succeeded | 0.01 | 0 rows |
+| 2026-12-28 04:14:00 | succeeded | 0.02 | 0 rows |
