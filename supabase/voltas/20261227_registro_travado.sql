@@ -27,4 +27,18 @@ begin
   delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;
 end;
 $function$;
+
+-- Esta versao da limpeza tira do contador pedido que nao tem copia: a rotina fica pausada. Religar e outra decisao.
+do $pausa$
+declare
+  r record;
+begin
+  if to_regclass('cron.job') is null then
+    return;
+  end if;
+  for r in execute $q$ select jobid from cron.job where jobname = 'daily-cleanup-old-logs' and active $q$ loop
+    perform cron.alter_job(r.jobid, active := false);
+  end loop;
+end
+$pausa$;
 commit;
