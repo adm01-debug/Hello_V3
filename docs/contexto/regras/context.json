@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c5475a475b9bc09e74e55544b181fc8ec8c3ef7a",
+  "sha": "18e9f77a52ca2aadac9d31f6f0458a5f0177e858",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-27 21:54 UTC",
+  "generated_at": "2026-12-28 11:11 UTC",
   "files_total": 2460,
   "code_files": 2211,
   "code_lines": 281936
@@ -166394,10 +166394,21 @@
   }
  },
  "git": {
-  "sha": "c5475a475b9bc09e74e55544b181fc8ec8c3ef7a",
+  "sha": "18e9f77a52ca2aadac9d31f6f0458a5f0177e858",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "18e9f77",
+    "date": "2026-12-28",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#973)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
    {
     "sha": "c5475a4",
     "date": "2026-12-27",
@@ -167091,70 +167102,12 @@
      "package.json",
      "tsconfig.json"
     ]
-   },
-   {
-    "sha": "db82265",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(crm): remove o Bitrix24 e usa o CRM proprio do ecossistema (#923)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "src/components/contacts/ContactCard.tsx",
-     "src/components/contacts/ContactFilters.tsx",
-     "src/components/contacts/SavedFiltersBar.tsx",
-     "src/components/contacts/__tests__/SavedFiltersBar.test.tsx",
-     "src/components/contacts/contactFiltersState.ts",
-     "src/components/contacts/useBitrixSync.ts",
-     "src/components/contacts/useContatosSync.ts",
-     "src/components/settings/BitrixIntegration.tsx",
-     "src/components/settings/BitrixSyncStatus.tsx",
-     "src/components/settings/FilaCrmStatus.tsx",
-     "src/components/settings/IntegracoesCrm.tsx",
-     "src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx",
-     "src/hooks/__tests__/useBitrix.coverage.test.tsx",
-     "src/hooks/__tests__/useBitrixAndWebAuthn.test.ts",
-     "src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx",
-     "src/hooks/__tests__/useMultiChannelCall.origemExterna.test.tsx",
-     "src/hooks/__tests__/useSavedFilters.coverage.test.tsx",
-     "src/hooks/useBitrix.ts",
-     "src/hooks/useCallTransfer.ts",
-     "src/hooks/useContatosCrm.ts",
-     "src/hooks/useDeepLinkTelefone.ts",
-     "src/hooks/useMultiChannelCall.ts",
-     "src/lib/__tests__/bitrix-sync-status.test.ts",
-     "src/lib/bitrix/__tests__/retry.test.ts",
-     "src/lib/bitrix/circuit-breaker.ts",
-     "src/lib/bitrix/retry.ts",
-     "src/lib/bitrix/sync-log.ts",
-     "src/lib/phone-normalization.ts",
-     "src/pages/Contacts.tsx",
-     "src/pages/Marketplace.tsx",
-     "src/pages/Settings.tsx",
-     "src/pages/Status.tsx",
-     "src/pages/__tests__/Contacts.ligar.test.tsx",
-     "src/pages/__tests__/Settings.duploClique.test.tsx",
-     "src/pages/marketing/Landing.tsx",
-     "src/pages/marketing/Pricing.tsx",
-     "src/pages/marketing/VsThreeCPlus.tsx",
-     "supabase/config.toml",
-     "supabase/functions/_shared/__tests__/allowed-hosts.test.ts",
-     "supabase/functions/_shared/external-payload-schemas.ts",
-     "supabase/functions/_shared/external-payload-schemas_test.ts",
-     "supabase/functions/bitrix-api/__tests__/index.test.ts",
-     "supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts",
-     "supabase/functions/bitrix-api/index.test.ts",
-     "supabase/functions/bitrix-api/index.ts",
-     "supabase/functions/fuzz-test-runner/index.ts",
-     "supabase/functions/sync-crm-queue/index.ts",
-     "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
-     "supabase/tests/call_sessions_bitrix_call_id_rls_test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    13
+    12
    ],
    [
     "supabase/migrations/manifest.json",

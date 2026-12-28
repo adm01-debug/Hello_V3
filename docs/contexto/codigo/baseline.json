@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c5475a475b9bc09e74e55544b181fc8ec8c3ef7a",
+  "commit": "18e9f77a52ca2aadac9d31f6f0458a5f0177e858",
   "branch": "main",
-  "data_commit": "2026-12-27T21:48:28Z",
+  "data_commit": "2026-12-28T07:52:40-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "18e9f77",
+    "data": "2026-12-28",
+    "assunto": "chore: inventario do estado real [auto] (#973)"
+   },
    {
     "sha": "c5475a4",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "920e2b0",
     "data": "2026-12-27",
     "assunto": "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)"
-   },
-   {
-    "sha": "9e3c090",
-    "data": "2026-12-26",
-    "assunto": "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)"
    }
   ],
-  "arquivos_mudados_7d": 463,
+  "arquivos_mudados_7d": 466,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "inventario/estado/banco.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 7
    },
@@ -282,7 +286,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "inventario/estado/banco.json",
+    "arquivo": "inventario/estado/edges.json",
     "mudancas": 6
    },
    {
@@ -292,16 +296,12 @@
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/chatbot-respond/index.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 289
    },
    {
     "autor": "dependabot[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 4
+    "commits": 5
    }
   ]
  },
