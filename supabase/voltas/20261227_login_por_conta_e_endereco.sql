@@ -7,6 +7,7 @@ begin;
 drop function if exists public.login_concluir(uuid, text);
 drop function if exists public.login_reservar(text, text, text);
 drop function if exists public.login_situacao(text, text);
+drop function if exists public.login_rede_conhecida(text, text);
 drop function if exists public.login_rede(text);
 drop trigger if exists registro_guarda_anterior on public.login_attempts;
 create trigger registro_guarda_anterior after update on public.login_attempts for each row

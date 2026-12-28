@@ -27,60 +27,40 @@ function post(headers: Record<string, string>): Request {
   });
 }
 
-Deno.test('whatsapp-inbound: assinatura errada com enforce ligado devolve 401 invalid_signature', async () => {
-  const restaurar = comAmbiente({ WAVOIP_WEBHOOK_SECRET: 'segredo', WEBHOOK_ENFORCE_WAVOIP_SIGNATURE: 'true' });
+const SEGREDO = 'segredo';
+const semBanco = { SUPABASE_URL: undefined, SUPABASE_SERVICE_ROLE_KEY: undefined };
+
+async function responder(segredo: string | undefined, headers: Record<string, string>): Promise<Response> {
+  // Sem banco: quem passa da assinatura para no 500, e nada e gravado.
+  const restaurar = comAmbiente({ WAVOIP_WEBHOOK_SECRET: segredo, ...semBanco });
   try {
     const { handler } = await import('./index.ts');
-    const res = await handler(post({ 'x-signature': 'nao-e-a-assinatura' }));
+    return await handler(post(headers));
+  } finally {
+    restaurar();
+  }
+}
 
+for (const [caso, segredo, headers] of [
+  ['assinatura errada', SEGREDO, { 'x-signature': 'nao-e-a-assinatura' }],
+  ['assinatura feita com outro segredo', SEGREDO, { 'x-signature': hmacHex(CORPO, 'outro') }],
+  ['assinatura de outro corpo', SEGREDO, { 'x-signature': hmacHex(CORPO + ' ', SEGREDO) }],
+  ['sem cabecalho de assinatura', SEGREDO, {}],
+  ['segredo nao cadastrado', undefined, { 'x-signature': hmacHex(CORPO, '') }],
+  ['segredo vazio', '', { 'x-signature': hmacHex(CORPO, '') }],
+  ['segredo nao cadastrado e sem cabecalho', undefined, {}],
+] as [string, string | undefined, Record<string, string>][]) {
+  Deno.test(`whatsapp-inbound: ${caso} devolve 401`, async () => {
+    const res = await responder(segredo, headers);
     assertEquals(res.status, 401);
     assertEquals((await res.json()).code, 'invalid_signature');
-  } finally {
-    restaurar();
-  }
-});
-
-Deno.test('whatsapp-inbound: sem cabecalho de assinatura e enforce ligado devolve 401', async () => {
-  const restaurar = comAmbiente({ WAVOIP_WEBHOOK_SECRET: 'segredo', WEBHOOK_ENFORCE_WAVOIP_SIGNATURE: 'true' });
-  try {
-    const { handler } = await import('./index.ts');
-    assertEquals((await handler(post({}))).status, 401);
-  } finally {
-    restaurar();
-  }
-});
-
-Deno.test('whatsapp-inbound: sem segredo configurado o modo observacao nao bloqueia', async () => {
-  const restaurar = comAmbiente({ WAVOIP_WEBHOOK_SECRET: undefined, WEBHOOK_ENFORCE_WAVOIP_SIGNATURE: undefined });
-  try {
-    const { handler } = await import('./index.ts');
-    const res = await handler(post({ 'x-signature': 'qualquer' }));
-    // Segue para validacao de schema/banco: nao e 401 de assinatura.
-    assertEquals(res.status === 401, false);
-  } finally {
-    restaurar();
-  }
-});
-
-Deno.test('whatsapp-inbound: enforce ligado sem segredo configurado devolve 401 (nao vira no-op)', async () => {
-  const restaurar = comAmbiente({ WAVOIP_WEBHOOK_SECRET: undefined, WEBHOOK_ENFORCE_WAVOIP_SIGNATURE: 'true' });
-  try {
-    const { handler } = await import('./index.ts');
-    const res = await handler(post({ 'x-signature': 'qualquer' }));
-    assertEquals(res.status, 401);
-    assertEquals((await res.json()).code, 'invalid_signature');
-  } finally {
-    restaurar();
-  }
-});
+  });
+}
 
 Deno.test('whatsapp-inbound: assinatura correta passa pela verificacao', async () => {
-  const restaurar = comAmbiente({ WAVOIP_WEBHOOK_SECRET: 'segredo', WEBHOOK_ENFORCE_WAVOIP_SIGNATURE: 'true' });
-  try {
-    const { handler } = await import('./index.ts');
-    const res = await handler(post({ 'x-signature': hmacHex(CORPO, 'segredo') }));
-    assertEquals(res.status === 401, false);
-  } finally {
-    restaurar();
+  for (const sinal of [hmacHex(CORPO, SEGREDO), `sha256=${hmacHex(CORPO, SEGREDO)}`]) {
+    const res = await responder(SEGREDO, { 'x-signature': sinal });
+    assertEquals(res.status, 500);
+    await res.body?.cancel();
   }
 });

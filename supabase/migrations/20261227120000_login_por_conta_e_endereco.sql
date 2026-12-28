@@ -6,6 +6,9 @@
 --   conta             20 erros em 15 min, de qualquer endereco, bloqueiam a conta ate a janela andar
 --   endereco          30 erros em 15 min, em qualquer conta, param aquele endereco
 --
+-- Os dois ultimos nao valem para a conta no endereco de onde ela entrou nos ultimos 30 dias: ninguem de fora tranca a dona
+-- da conta, e os erros de um colega nao param o escritorio, que sai por um endereco so. Ali vale o limite de 5.
+--
 -- Em IPv6, "endereco" e a rede /64: um computador so tem uma rede inteira e troca de endereco a vontade. O endereco
 -- completo continua em `ip_address`; a contagem usa `rede`.
 --
@@ -47,6 +50,21 @@ end;
 $fn$;
 comment on function public.login_rede(text) is 'O que conta como um mesmo endereco no login.';
 
+create or replace function public.login_rede_conhecida(p_email text, p_rede text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $fn$
+  -- Sem saber de onde veio, todos pareceriam estar no mesmo lugar.
+  select p_rede not in ('desconhecido', '0.0.0.0') and exists (
+    select 1 from public.login_attempts a
+     where a.email = p_email and a.success and a.created_at > clock_timestamp() - interval '30 days'
+       and coalesce(a.rede, public.login_rede(a.ip_address)) = p_rede);
+$fn$;
+comment on function public.login_rede_conhecida(text, text) is 'Esta conta entrou deste endereco nos ultimos 30 dias?';
+
 -- Dizer o resultado de uma tentativa em curso nao e reescrever registro: a trilha guarda so a mudanca depois disso.
 drop trigger if exists registro_guarda_anterior on public.login_attempts;
 create trigger registro_guarda_anterior after update on public.login_attempts for each row
@@ -86,6 +104,10 @@ begin
             from public.login_attempts a
            where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;
 
+  if public.login_rede_conhecida(v_email, v_rede) then
+    v_conta := 0; v_conta_fim := null;
+  end if;
+
   v_fim := greatest(v_par_fim, v_conta_fim);
   if v_fim > v_agora then
     return jsonb_build_object('locked', true, 'attempts', v_par, 'locked_until', v_fim,
@@ -119,7 +141,8 @@ begin
   end if;
   if (select count(*) from public.login_attempts a
        where a.rede = v_rede and not a.success and a.situacao is distinct from 'indisponivel'
-         and a.created_at > clock_timestamp() - interval '15 minutes') >= 30 then
+         and a.created_at > clock_timestamp() - interval '15 minutes') >= 30
+     and not public.login_rede_conhecida(v_email, v_rede) then
     return v_situacao || jsonb_build_object('permitido', false, 'motivo', 'endereco');
   end if;
 
@@ -165,7 +188,7 @@ end;
 $fn$;
 comment on function public.login_concluir(uuid, text) is 'Diz o resultado de uma tentativa reservada. Cada reserva se conclui uma vez.';
 
-revoke all on function public.login_rede(text), public.login_situacao(text, text), public.login_reservar(text, text, text), public.login_concluir(uuid, text)
+revoke all on function public.login_rede(text), public.login_rede_conhecida(text, text), public.login_situacao(text, text), public.login_reservar(text, text, text), public.login_concluir(uuid, text)
   from public, anon, authenticated;
 grant execute on function public.login_situacao(text, text), public.login_reservar(text, text, text), public.login_concluir(uuid, text)
   to service_role;
