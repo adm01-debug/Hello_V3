@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Loader2, Shield, AlertTriangle, CheckCircle, Clock, Ban, Activity, TrendingUp, RefreshCw, Search, Trash2 } from 'lucide-react';
+import { Loader2, Shield, AlertTriangle, CheckCircle, Clock, Ban, Activity, TrendingUp, RefreshCw, Search } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useRateLimitData } from '@/hooks/useRateLimitData';
@@ -21,7 +21,7 @@ export default function RateLimitDashboard() {
   const {
     isLoading, alerts, settings, searchTerm, setSearchTerm, refreshing,
     stats, chartData, filteredLogs,
-    refresh, resolveAlert, unblockIP, cleanOldLogs,
+    refresh, resolveAlert, unblockIP,
   } = useRateLimitData();
 
   if (isLoading) {
@@ -32,11 +32,10 @@ export default function RateLimitDashboard() {
     <div className="container py-8 space-y-8">
       <NeonPageHeader
         title="Rate Limiting Dashboard"
-        description="Monitore e gerencie limites de requisições"
+        description="Monitore e gerencie limites de requisições. Todo pedido fica guardado."
         icon={<Shield className="h-5 w-5" />}
         actions={
           <>
-            <Button variant="outline" onClick={cleanOldLogs}><Trash2 className="mr-2 h-4 w-4" />Limpar Antigos</Button>
             <Button onClick={refresh} disabled={refreshing}><RefreshCw className={`mr-2 h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />Atualizar</Button>
           </>
         }

@@ -2,9 +2,14 @@
   "alertas": [
     {
       "detalhe": [
-        "sync-colaboradores-dp-hourly (5.6% em 7d)"
+        "evento_destinos",
+        "evento_inbox",
+        "evento_publicacao_falha",
+        "gravacao_transcricoes",
+        "outbox",
+        "outbox_entregas"
       ],
-      "tipo": "cron_falhando"
+      "tipo": "rls_sem_policy"
     },
     {
       "detalhe": [
@@ -26,10 +31,10 @@
       "max_worker_processes": "6"
     },
     "historico": {
-      "bytes": 13033472,
-      "linhas": 18755,
-      "mais_antigo": "2026-12-08T04:05:00Z",
-      "mais_de_7_dias": 402
+      "bytes": 25010176,
+      "linhas": 33130,
+      "mais_antigo": "2026-12-20T04:05:00Z",
+      "mais_de_7_dias": 4672
     },
     "horas_paradas_7d": [],
     "jobs": [
@@ -39,7 +44,7 @@
         "chama": [
           "public.cadence_tick"
         ],
-        "duracao_max_s_7d": 1,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 96,
         "execucoes_7d": 672,
         "falhas_24h": 0,
@@ -51,7 +56,7 @@
       },
       {
         "agenda": "0 3 * * 0",
-        "ativo": true,
+        "ativo": false,
         "chama": [
           "net.http_post",
           "public.edge_function_url"
@@ -62,23 +67,6 @@
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "cleanup-lock-conflicts-weekly",
-        "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 0,
-        "ultima_falha": null
-      },
-      {
-        "agenda": "45 3 * * *",
-        "ativo": true,
-        "chama": [
-          "net.http_post",
-          "public.edge_function_url"
-        ],
-        "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
-        "falhas_24h": 0,
-        "falhas_7d": 0,
-        "nome": "cleanup-recordings-daily",
         "startup_timeout_7d": 0,
         "taxa_falha_7d_pct": 0,
         "ultima_falha": null
@@ -107,7 +95,7 @@
           "public.check_cron_health",
           "public.check_queue_health"
         ],
-        "duracao_max_s_7d": 12,
+        "duracao_max_s_7d": 15,
         "execucoes_24h": 24,
         "execucoes_7d": 168,
         "falhas_24h": 0,
@@ -119,13 +107,13 @@
       },
       {
         "agenda": "15 3 * * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [
           "public.cleanup_old_logs"
         ],
         "duracao_max_s_7d": 1,
-        "execucoes_24h": 1,
-        "execucoes_7d": 3,
+        "execucoes_24h": 0,
+        "execucoes_7d": 6,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "daily-cleanup-old-logs",
@@ -141,7 +129,7 @@
         ],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 1,
-        "execucoes_7d": 3,
+        "execucoes_7d": 7,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "daily-indices-sem-uso",
@@ -234,14 +222,31 @@
         "ultima_falha": null
       },
       {
-        "agenda": "20 4 * * *",
+        "agenda": "* * * * *",
         "ativo": true,
+        "chama": [
+          "net.http_post",
+          "public.edge_function_url"
+        ],
+        "duracao_max_s_7d": 1,
+        "execucoes_24h": 1440,
+        "execucoes_7d": 10080,
+        "falhas_24h": 0,
+        "falhas_7d": 0,
+        "nome": "hello-eventos-despachante-1min",
+        "startup_timeout_7d": 0,
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
+      },
+      {
+        "agenda": "20 4 * * *",
+        "ativo": false,
         "chama": [
           "public.purge_webhook_inbox"
         ],
         "duracao_max_s_7d": 0,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
+        "execucoes_24h": 0,
+        "execucoes_7d": 6,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "purge-webhook-inbox",
@@ -284,14 +289,14 @@
       },
       {
         "agenda": "20 4 * * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [
           "public.purgar_cron_job_run_details",
           "public.purgar_logs_por_classe"
         ],
         "duracao_max_s_7d": 5,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
+        "execucoes_24h": 0,
+        "execucoes_7d": 6,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "retencao_logs_diaria",
@@ -301,14 +306,14 @@
       },
       {
         "agenda": "5 4 * * *",
-        "ativo": true,
+        "ativo": false,
         "chama": [
           "public.retencao_apagar_lote",
           "public.retencao_limpar_cron_detalhes"
         ],
-        "duracao_max_s_7d": 5,
-        "execucoes_24h": 1,
-        "execucoes_7d": 7,
+        "duracao_max_s_7d": 3,
+        "execucoes_24h": 0,
+        "execucoes_7d": 6,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "retencao-logs-diaria",
@@ -322,15 +327,15 @@
         "chama": [
           "public.rh_espelho_sincronizar"
         ],
-        "duracao_max_s_7d": 119,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 71,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
-        "falhas_7d": 4,
+        "falhas_7d": 0,
         "nome": "sync-colaboradores-dp-hourly",
         "startup_timeout_7d": 0,
-        "taxa_falha_7d_pct": 5.6,
-        "ultima_falha": "2026-12-12T12:20:00Z"
+        "taxa_falha_7d_pct": 0,
+        "ultima_falha": null
       },
       {
         "agenda": "25 * * * *",
@@ -338,7 +343,7 @@
         "chama": [],
         "duracao_max_s_7d": 0,
         "execucoes_24h": 24,
-        "execucoes_7d": 154,
+        "execucoes_7d": 168,
         "falhas_24h": 0,
         "falhas_7d": 0,
         "nome": "sync-colaboradores-dp-limpar-respostas",
@@ -462,7 +467,7 @@
         "agenda": "36 4 * * 0",
         "ativo": true,
         "chama": [],
-        "duracao_max_s_7d": 1,
+        "duracao_max_s_7d": 0,
         "execucoes_24h": 0,
         "execucoes_7d": 1,
         "falhas_24h": 0,
@@ -558,39 +563,39 @@
     ],
     "publicadas": [
       {
-        "atualizada_em": "2026-12-11T22:21Z",
+        "atualizada_em": "2026-12-27T14:38Z",
         "slug": "analyze-call",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 24
+        "versao": 25
       },
       {
-        "atualizada_em": "2026-12-11T22:21Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "analyze-contact-profile",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 22
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T22:21Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "analyze-live-utterance",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 24
+        "versao": 25
       },
       {
-        "atualizada_em": "2026-12-13T05:50Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "analyze-sentiment",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 24
+        "versao": 25
       },
       {
-        "atualizada_em": "2026-12-11T23:53Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "analyze-talk-ratio",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 20
+        "versao": 21
       },
       {
         "atualizada_em": "2026-12-11T23:42Z",
@@ -600,39 +605,32 @@
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T22:21Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "auto-scorecard",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 22
-      },
-      {
-        "atualizada_em": "2026-12-11T22:32Z",
-        "slug": "bitrix-api",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 22
-      },
-      {
-        "atualizada_em": "2026-12-11T22:21Z",
-        "slug": "chat-widget-session",
-        "status": "ACTIVE",
-        "verify_jwt": false,
-        "versao": 21
-      },
-      {
-        "atualizada_em": "2026-12-11T22:21Z",
-        "slug": "chatbot-respond",
-        "status": "ACTIVE",
-        "verify_jwt": true,
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T23:53Z",
+        "atualizada_em": "2026-12-27T14:08Z",
+        "slug": "chat-widget-session",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 23
+      },
+      {
+        "atualizada_em": "2026-12-27T14:08Z",
+        "slug": "chatbot-respond",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 25
+      },
+      {
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "check-alerts",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 20
+        "versao": 21
       },
       {
         "atualizada_em": "2026-12-07T21:48Z",
@@ -677,18 +675,18 @@
         "versao": 21
       },
       {
-        "atualizada_em": "2026-12-11T22:21Z",
+        "atualizada_em": "2026-12-27T18:06Z",
         "slug": "cleanup-lock-conflicts",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 71
+        "versao": 72
       },
       {
-        "atualizada_em": "2026-12-11T22:21Z",
+        "atualizada_em": "2026-12-27T12:44Z",
         "slug": "cleanup-recordings",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 52
+        "versao": 53
       },
       {
         "atualizada_em": "2026-12-11T22:21Z",
@@ -705,11 +703,11 @@
         "versao": 21
       },
       {
-        "atualizada_em": "2026-12-11T22:32Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "compute-best-time",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 20
+        "versao": 21
       },
       {
         "atualizada_em": "2026-12-07T21:48Z",
@@ -733,11 +731,11 @@
         "versao": 20
       },
       {
-        "atualizada_em": "2026-12-11T22:32Z",
+        "atualizada_em": "2026-12-27T20:21Z",
         "slug": "database-cleanup",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 20
+        "versao": 22
       },
       {
         "atualizada_em": "2026-12-11T22:22Z",
@@ -747,11 +745,11 @@
         "versao": 22
       },
       {
-        "atualizada_em": "2026-12-11T22:32Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "detect-key-moments",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
         "atualizada_em": "2026-12-11T22:22Z",
@@ -761,25 +759,18 @@
         "versao": 66
       },
       {
-        "atualizada_em": "2026-12-11T22:32Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "elevenlabs-conversation-token",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 21
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-12-11T22:22Z",
-        "slug": "email-inbound",
-        "status": "ACTIVE",
-        "verify_jwt": false,
-        "versao": 20
-      },
-      {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "embed-kb-article",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 24
+        "versao": 26
       },
       {
         "atualizada_em": "2026-12-11T22:22Z",
@@ -789,25 +780,32 @@
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T22:22Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "enroll-voice",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 21
-      },
-      {
-        "atualizada_em": "2026-12-11T22:22Z",
-        "slug": "export-data-lake",
         "status": "ACTIVE",
         "verify_jwt": true,
         "versao": 22
       },
       {
-        "atualizada_em": "2026-12-11T22:22Z",
-        "slug": "extract-crm-fields",
+        "atualizada_em": "2026-12-27T21:26Z",
+        "slug": "eventos-despachante",
+        "status": "ACTIVE",
+        "verify_jwt": false,
+        "versao": 1
+      },
+      {
+        "atualizada_em": "2026-12-27T14:39Z",
+        "slug": "export-data-lake",
         "status": "ACTIVE",
         "verify_jwt": true,
         "versao": 23
+      },
+      {
+        "atualizada_em": "2026-12-27T14:08Z",
+        "slug": "extract-crm-fields",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 24
       },
       {
         "atualizada_em": "2026-12-11T22:33Z",
@@ -831,18 +829,18 @@
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "generate-coaching",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-11-24T07:55Z",
+        "atualizada_em": "2026-12-27T19:09Z",
         "slug": "generate-coaching-plan",
         "status": "ACTIVE",
-        "verify_jwt": false,
-        "versao": 19
+        "verify_jwt": true,
+        "versao": 20
       },
       {
         "atualizada_em": "2026-12-11T22:33Z",
@@ -852,18 +850,18 @@
         "versao": 25
       },
       {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T13:15Z",
         "slug": "generate-meeting-summary",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "generate-summary",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
         "atualizada_em": "2026-12-12T13:45Z",
@@ -880,39 +878,46 @@
         "versao": 25
       },
       {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "ldap-sync",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 15
+        "versao": 16
       },
       {
-        "atualizada_em": "2026-12-06T20:19Z",
+        "atualizada_em": "2026-12-27T21:47Z",
         "slug": "login-attempt",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 3
+        "versao": 6
       },
       {
-        "atualizada_em": "2026-12-12T19:22Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "notify-blocked-ip",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 25
       },
       {
-        "atualizada_em": "2026-12-12T19:22Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "notify-new-device",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 25
       },
       {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "ocr-virtual-fax",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 25
+      },
+      {
+        "atualizada_em": "2026-12-27T13:16Z",
+        "slug": "ouvir-gravacao",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 1
       },
       {
         "atualizada_em": "2026-12-11T23:53Z",
@@ -922,32 +927,32 @@
         "versao": 20
       },
       {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "realtime-analysis",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 24
+      },
+      {
+        "atualizada_em": "2026-12-27T14:08Z",
+        "slug": "record-consent",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 26
+      },
+      {
+        "atualizada_em": "2026-12-27T14:08Z",
+        "slug": "redact-sensitive-audio",
         "status": "ACTIVE",
         "verify_jwt": true,
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-13T06:17Z",
-        "slug": "record-consent",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 25
-      },
-      {
-        "atualizada_em": "2026-12-11T22:33Z",
-        "slug": "redact-sensitive-audio",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 21
-      },
-      {
-        "atualizada_em": "2026-12-13T06:33Z",
+        "atualizada_em": "2026-12-27T13:42Z",
         "slug": "request-password-reset",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 25
+        "versao": 26
       },
       {
         "atualizada_em": "2026-12-12T07:36Z",
@@ -957,32 +962,32 @@
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T13:16Z",
         "slug": "score-call",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-12-13T06:17Z",
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "score-call-attempt",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 22
-      },
-      {
-        "atualizada_em": "2026-12-13T05:50Z",
-        "slug": "search-calls",
-        "status": "ACTIVE",
-        "verify_jwt": true,
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T22:33Z",
+        "atualizada_em": "2026-12-27T14:08Z",
+        "slug": "search-calls",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 24
+      },
+      {
+        "atualizada_em": "2026-12-27T14:08Z",
         "slug": "send-notification",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 20
+        "versao": 21
       },
       {
         "atualizada_em": "2026-12-11T22:34Z",
@@ -992,11 +997,11 @@
         "versao": 22
       },
       {
-        "atualizada_em": "2026-12-11T22:34Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "sip-config",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
         "atualizada_em": "2026-12-11T22:34Z",
@@ -1006,39 +1011,39 @@
         "versao": 21
       },
       {
-        "atualizada_em": "2026-12-11T22:47Z",
+        "atualizada_em": "2026-12-27T12:45Z",
         "slug": "sync-crm-queue",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 22
-      },
-      {
-        "atualizada_em": "2026-12-11T22:47Z",
-        "slug": "teams-fetch-recordings",
-        "status": "ACTIVE",
-        "verify_jwt": true,
-        "versao": 24
-      },
-      {
-        "atualizada_em": "2026-12-11T22:47Z",
-        "slug": "transcribe-recording",
-        "status": "ACTIVE",
-        "verify_jwt": true,
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T22:47Z",
-        "slug": "translate-summary",
+        "atualizada_em": "2026-12-27T13:42Z",
+        "slug": "teams-fetch-recordings",
         "status": "ACTIVE",
         "verify_jwt": true,
         "versao": 25
       },
       {
-        "atualizada_em": "2026-12-11T22:47Z",
+        "atualizada_em": "2026-12-27T14:09Z",
+        "slug": "transcribe-recording",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 25
+      },
+      {
+        "atualizada_em": "2026-12-27T19:09Z",
+        "slug": "translate-summary",
+        "status": "ACTIVE",
+        "verify_jwt": true,
+        "versao": 26
+      },
+      {
+        "atualizada_em": "2026-12-27T19:09Z",
         "slug": "translate-utterance",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
         "atualizada_em": "2026-12-11T22:47Z",
@@ -1062,18 +1067,18 @@
         "versao": 22
       },
       {
-        "atualizada_em": "2026-12-11T22:23Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "verify-voice",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 21
+        "versao": 22
       },
       {
-        "atualizada_em": "2026-12-11T22:47Z",
+        "atualizada_em": "2026-12-27T19:09Z",
         "slug": "voice-command",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 22
+        "versao": 23
       },
       {
         "atualizada_em": "2026-12-11T22:47Z",
@@ -1090,11 +1095,11 @@
         "versao": 21
       },
       {
-        "atualizada_em": "2026-12-11T22:23Z",
+        "atualizada_em": "2026-12-27T14:09Z",
         "slug": "voip-anomaly-remediation",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 21
+        "versao": 22
       },
       {
         "atualizada_em": "2026-12-11T22:23Z",
@@ -1111,18 +1116,18 @@
         "versao": 23
       },
       {
-        "atualizada_em": "2026-12-11T22:23Z",
+        "atualizada_em": "2026-12-27T14:09Z",
         "slug": "voip-diagnostic-voice-qa",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 22
+        "versao": 23
       },
       {
-        "atualizada_em": "2026-12-12T06:52Z",
+        "atualizada_em": "2026-12-27T14:09Z",
         "slug": "voip-executive-narrative",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       },
       {
         "atualizada_em": "2026-12-11T22:23Z",
@@ -1132,11 +1137,11 @@
         "versao": 21
       },
       {
-        "atualizada_em": "2026-12-11T22:23Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "voip-failover-notifier",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 24
+        "versao": 25
       },
       {
         "atualizada_em": "2026-12-13T04:30Z",
@@ -1181,11 +1186,11 @@
         "versao": 22
       },
       {
-        "atualizada_em": "2026-12-11T22:24Z",
+        "atualizada_em": "2026-12-27T14:09Z",
         "slug": "voip-recommendation-simulate",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 21
+        "versao": 22
       },
       {
         "atualizada_em": "2026-12-11T22:24Z",
@@ -1209,11 +1214,11 @@
         "versao": 27
       },
       {
-        "atualizada_em": "2026-12-12T13:45Z",
+        "atualizada_em": "2026-12-27T14:39Z",
         "slug": "voip-trunks-manage",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 22
+        "versao": 23
       },
       {
         "atualizada_em": "2026-12-11T22:24Z",
@@ -1230,53 +1235,53 @@
         "versao": 20
       },
       {
-        "atualizada_em": "2026-12-11T22:47Z",
+        "atualizada_em": "2026-12-27T14:09Z",
         "slug": "webauthn-challenge",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 8
+        "versao": 9
       },
       {
-        "atualizada_em": "2026-12-11T22:47Z",
+        "atualizada_em": "2026-12-27T13:42Z",
         "slug": "webhook-handler",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 20
+        "versao": 21
       },
       {
-        "atualizada_em": "2026-12-11T22:24Z",
+        "atualizada_em": "2026-12-27T21:47Z",
         "slug": "whatsapp-inbound",
         "status": "ACTIVE",
         "verify_jwt": false,
-        "versao": 22
+        "versao": 24
       },
       {
-        "atualizada_em": "2026-12-11T22:24Z",
+        "atualizada_em": "2026-12-27T14:09Z",
         "slug": "whatsapp-rewrite",
         "status": "ACTIVE",
         "verify_jwt": true,
-        "versao": 23
+        "versao": 24
       }
     ],
     "publicadas_sem_codigo_no_repo": []
   },
   "fonte": "scripts/inventario/banco.sql + GET /functions + .from() em src/ e supabase/functions/ (scripts/inventario/gerar-banco.mjs)",
   "format_version": 1,
-  "medido_em": "2026-12-15T07:47:16Z",
+  "medido_em": "2026-12-28T10:26:14Z",
   "resumo": {
-    "cron_ativos": 33,
+    "cron_ativos": 28,
     "cron_jobs": 33,
-    "funcoes_public": 325,
-    "ledger_registros": 150,
-    "ledger_versao_max": "20261213240000",
+    "funcoes_public": 370,
+    "ledger_registros": 168,
+    "ledger_versao_max": "20261227113000",
     "max_connections": 60,
-    "policies": 466,
+    "policies": 476,
     "postgres": "17.6",
-    "tabelas_public": 173,
+    "tabelas_public": 181,
     "tabelas_sem_rls": 0,
-    "tamanho_bytes": 150727827,
-    "triggers_public": 120,
-    "views_public": 4
+    "tamanho_bytes": 174517395,
+    "triggers_public": 155,
+    "views_public": 6
   },
   "tabelas": [
     {
@@ -1295,17 +1300,17 @@
       }
     },
     {
-      "bytes": 409600,
+      "bytes": 458752,
       "citada_no_banco": true,
-      "linhas": 782,
+      "linhas": 908,
       "linhas_exatas": true,
       "nome": "account_lockouts",
       "policies": 4,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 3,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 0,
         "src": 0
       }
     },
@@ -1430,7 +1435,7 @@
       }
     },
     {
-      "bytes": 98304,
+      "bytes": 114688,
       "citada_no_banco": true,
       "linhas": 1,
       "linhas_exatas": true,
@@ -1483,14 +1488,14 @@
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 4,
+      "triggers": 6,
       "uso_no_codigo": {
-        "edges": 6,
+        "edges": 5,
         "src": 17
       }
     },
     {
-      "bytes": 24576,
+      "bytes": 40960,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -1505,15 +1510,15 @@
       }
     },
     {
-      "bytes": 4505600,
+      "bytes": 10633216,
       "citada_no_banco": true,
-      "linhas": 2389,
+      "linhas": 6166,
       "linhas_exatas": true,
       "nome": "audit_logs",
       "policies": 3,
       "rls": true,
       "rls_forcado": true,
-      "triggers": 1,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 9,
         "src": 5
@@ -1580,7 +1585,7 @@
       }
     },
     {
-      "bytes": 49152,
+      "bytes": 65536,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -1591,22 +1596,22 @@
       "triggers": 0,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 1
+        "src": 0
       }
     },
     {
       "bytes": 16384,
-      "citada_no_banco": false,
+      "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "bitrix_users",
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 0,
-        "src": 1
+        "src": 0
       }
     },
     {
@@ -1655,7 +1660,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 90112,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -1738,7 +1743,7 @@
       "policies": 4,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 3,
         "src": 2
@@ -1775,7 +1780,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 81920,
       "citada_no_banco": true,
       "linhas": 1,
       "linhas_exatas": true,
@@ -1805,7 +1810,7 @@
       }
     },
     {
-      "bytes": 23019520,
+      "bytes": 23011328,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -1850,18 +1855,18 @@
       }
     },
     {
-      "bytes": 65536,
-      "citada_no_banco": false,
+      "bytes": 81920,
+      "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "call_recordings",
-      "policies": 3,
+      "policies": 2,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 1,
+      "triggers": 5,
       "uso_no_codigo": {
-        "edges": 3,
-        "src": 5
+        "edges": 0,
+        "src": 2
       }
     },
     {
@@ -1880,7 +1885,7 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 90112,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -1895,18 +1900,18 @@
       }
     },
     {
-      "bytes": 344064,
+      "bytes": 376832,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "call_sessions",
-      "policies": 5,
+      "policies": 8,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 6,
       "uso_no_codigo": {
         "edges": 21,
-        "src": 31
+        "src": 30
       }
     },
     {
@@ -1925,15 +1930,15 @@
       }
     },
     {
-      "bytes": 40960,
-      "citada_no_banco": false,
+      "bytes": 49152,
+      "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "call_transcriptions",
-      "policies": 3,
+      "policies": 7,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 3,
       "uso_no_codigo": {
         "edges": 4,
         "src": 4
@@ -1987,7 +1992,7 @@
     {
       "bytes": 98304,
       "citada_no_banco": false,
-      "linhas": 9,
+      "linhas": 10,
       "linhas_exatas": true,
       "nome": "chat_sessions",
       "policies": 3,
@@ -2015,9 +2020,9 @@
       }
     },
     {
-      "bytes": 7249920,
+      "bytes": 8765440,
       "citada_no_banco": false,
-      "linhas": 4928,
+      "linhas": 5681,
       "linhas_exatas": true,
       "nome": "client_errors",
       "policies": 3,
@@ -2030,7 +2035,7 @@
       }
     },
     {
-      "bytes": 131072,
+      "bytes": 147456,
       "citada_no_banco": false,
       "linhas": 4,
       "linhas_exatas": true,
@@ -2188,10 +2193,10 @@
       "policies": 4,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 3,
+      "triggers": 4,
       "uso_no_codigo": {
-        "edges": 10,
-        "src": 8
+        "edges": 9,
+        "src": 9
       }
     },
     {
@@ -2205,7 +2210,7 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 8,
+        "edges": 7,
         "src": 2
       }
     },
@@ -2220,7 +2225,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 16,
+        "edges": 12,
         "src": 9
       }
     },
@@ -2251,7 +2256,7 @@
       "triggers": 1,
       "uso_no_codigo": {
         "edges": 4,
-        "src": 6
+        "src": 1
       }
     },
     {
@@ -2302,7 +2307,7 @@
     {
       "bytes": 98304,
       "citada_no_banco": false,
-      "linhas": 106,
+      "linhas": 148,
       "linhas_exatas": true,
       "nome": "data_lake_exports",
       "policies": 1,
@@ -2317,7 +2322,7 @@
     {
       "bytes": 57344,
       "citada_no_banco": true,
-      "linhas": 20,
+      "linhas": 33,
       "linhas_exatas": true,
       "nome": "deal_pipeline_snapshots",
       "policies": 1,
@@ -2360,7 +2365,7 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 65536,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2390,7 +2395,7 @@
       }
     },
     {
-      "bytes": 122880,
+      "bytes": 131072,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2445,17 +2450,62 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 4,
+        "edges": 0,
         "src": 0
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 90112,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "entity_versions",
       "policies": 2,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 2,
+      "linhas_exatas": true,
+      "nome": "evento_destinos",
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 24576,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "evento_inbox",
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 81920,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "evento_publicacao_falha",
+      "policies": 0,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -2540,6 +2590,36 @@
       }
     },
     {
+      "bytes": 32768,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "gravacao_escutas",
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 2,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 16384,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "gravacao_transcricoes",
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
       "bytes": 8192,
       "citada_no_banco": false,
       "linhas": 0,
@@ -2600,9 +2680,24 @@
       }
     },
     {
-      "bytes": 122880,
+      "bytes": 16384,
       "citada_no_banco": true,
-      "linhas": 225,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "ia_uso_diario",
+      "policies": 1,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 131072,
+      "citada_no_banco": true,
+      "linhas": 251,
       "linhas_exatas": true,
       "nome": "index_drop_audit",
       "policies": 1,
@@ -2750,15 +2845,15 @@
       }
     },
     {
-      "bytes": 2334720,
+      "bytes": 2670592,
       "citada_no_banco": true,
-      "linhas": 4705,
+      "linhas": 5454,
       "linhas_exatas": true,
       "nome": "login_attempts",
       "policies": 4,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 1,
         "src": 1
@@ -2785,7 +2880,7 @@
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "meeting_summaries",
-      "policies": 7,
+      "policies": 9,
       "rls": true,
       "rls_forcado": false,
       "triggers": 1,
@@ -2825,9 +2920,9 @@
       }
     },
     {
-      "bytes": 1794048,
+      "bytes": 2908160,
       "citada_no_banco": true,
-      "linhas": 1800,
+      "linhas": 3152,
       "linhas_exatas": true,
       "nome": "notifications",
       "policies": 4,
@@ -2870,9 +2965,9 @@
       }
     },
     {
-      "bytes": 114688,
+      "bytes": 147456,
       "citada_no_banco": true,
-      "linhas": 201,
+      "linhas": 255,
       "linhas_exatas": true,
       "nome": "optimistic_lock_conflicts",
       "policies": 2,
@@ -2880,12 +2975,42 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 2,
+        "edges": 0,
         "src": 2
       }
     },
     {
-      "bytes": 114688,
+      "bytes": 106496,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "outbox",
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 65536,
+      "citada_no_banco": true,
+      "linhas": 0,
+      "linhas_exatas": true,
+      "nome": "outbox_entregas",
+      "policies": 0,
+      "rls": true,
+      "rls_forcado": false,
+      "triggers": 0,
+      "uso_no_codigo": {
+        "edges": 0,
+        "src": 0
+      }
+    },
+    {
+      "bytes": 122880,
       "citada_no_banco": true,
       "linhas": 0,
       "linhas_exatas": true,
@@ -2908,16 +3033,16 @@
       "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 5,
         "src": 2
       }
     },
     {
-      "bytes": 37036032,
+      "bytes": 37576704,
       "citada_no_banco": true,
-      "linhas": 103725,
+      "linhas": 83842,
       "linhas_exatas": true,
       "nome": "performance_metrics",
       "policies": 2,
@@ -3030,23 +3155,23 @@
       "rls_forcado": false,
       "triggers": 0,
       "uso_no_codigo": {
-        "edges": 1,
+        "edges": 0,
         "src": 2
       }
     },
     {
-      "bytes": 9527296,
+      "bytes": 7241728,
       "citada_no_banco": true,
-      "linhas": 12013,
+      "linhas": 3290,
       "linhas_exatas": true,
       "nome": "rate_limit_logs",
-      "policies": 4,
+      "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 2,
       "uso_no_codigo": {
-        "edges": 2,
-        "src": 3
+        "edges": 1,
+        "src": 2
       }
     },
     {
@@ -3097,7 +3222,7 @@
     {
       "bytes": 73728,
       "citada_no_banco": true,
-      "linhas": 72,
+      "linhas": 144,
       "linhas_exatas": true,
       "nome": "retencao_execucoes",
       "policies": 1,
@@ -3110,7 +3235,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 73728,
       "citada_no_banco": true,
       "linhas": 16,
       "linhas_exatas": true,
@@ -3118,7 +3243,7 @@
       "policies": 1,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 1,
       "uso_no_codigo": {
         "edges": 1,
         "src": 2
@@ -3210,7 +3335,7 @@
       "rls_forcado": false,
       "triggers": 1,
       "uso_no_codigo": {
-        "edges": 4,
+        "edges": 3,
         "src": 3
       }
     },
@@ -3245,9 +3370,9 @@
       }
     },
     {
-      "bytes": 81920,
+      "bytes": 90112,
       "citada_no_banco": true,
-      "linhas": 150,
+      "linhas": 168,
       "linhas_exatas": true,
       "nome": "schema_migrations",
       "policies": 0,
@@ -3310,10 +3435,10 @@
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "security_alerts",
-      "policies": 4,
+      "policies": 3,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 0,
+      "triggers": 2,
       "uso_no_codigo": {
         "edges": 2,
         "src": 3
@@ -3441,8 +3566,8 @@
     },
     {
       "bytes": 32768,
-      "citada_no_banco": false,
-      "linhas": 1,
+      "citada_no_banco": true,
+      "linhas": 2,
       "linhas_exatas": true,
       "nome": "system_settings",
       "policies": 2,
@@ -3520,7 +3645,7 @@
       "linhas": 0,
       "linhas_exatas": true,
       "nome": "tracker_matches",
-      "policies": 3,
+      "policies": 5,
       "rls": true,
       "rls_forcado": false,
       "triggers": 0,
@@ -3628,9 +3753,9 @@
       "policies": 6,
       "rls": true,
       "rls_forcado": false,
-      "triggers": 4,
+      "triggers": 5,
       "uso_no_codigo": {
-        "edges": 7,
+        "edges": 5,
         "src": 20
       }
     },
@@ -3740,7 +3865,7 @@
       }
     },
     {
-      "bytes": 65536,
+      "bytes": 81920,
       "citada_no_banco": false,
       "linhas": 0,
       "linhas_exatas": true,
@@ -3755,9 +3880,9 @@
       }
     },
     {
-      "bytes": 638976,
+      "bytes": 1695744,
       "citada_no_banco": true,
-      "linhas": 2146,
+      "linhas": 5922,
       "linhas_exatas": true,
       "nome": "voip_trunk_health_checks",
       "policies": 2,
@@ -3878,8 +4003,10 @@
   "tabelas_orfas": {
     "criterio": "0 linhas + nao citada em funcao/view do banco + nenhum .from() em src/ ou supabase/functions/",
     "lista": [
+      "bitrix_departments",
       "call_records",
       "deal_revenue_snapshots",
+      "email_tickets",
       "entity_versions",
       "queue_items"
     ]
@@ -3905,9 +4032,9 @@
       },
       {
         "ativo": true,
-        "atualizado_em": "2026-12-15T07:45:05Z",
+        "atualizado_em": "2026-12-28T10:25:06Z",
         "failovers": 0,
-        "health_latencia_ms": 4001,
+        "health_latencia_ms": 4002,
         "health_status": "degraded",
         "max_canais": 1,
         "nome": "Tronco FaleFacilVoip (producao)",
@@ -3916,7 +4043,7 @@
         "servidor_sip": "sip.falefacilvoip.com.br",
         "transporte": "tcp",
         "ultimo_failover": null,
-        "ultimo_health_check": "2026-12-15T07:45:05Z"
+        "ultimo_health_check": "2026-12-28T10:25:06Z"
       }
     ]
   }

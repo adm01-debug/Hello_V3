@@ -25,10 +25,15 @@ export const LoginAttemptBodySchema = z.object({
     .max(255, "O campo 'email' deve ter no maximo 255 caracteres")
     .toLowerCase()
     .refine((valor) => valor.includes("@"), "O campo 'email' deve conter '@'"),
-  action: z.enum(["check", "fail", "success"], {
+  action: z.enum(["login", "check", "fail", "success"], {
     required_error: "O campo 'action' e obrigatorio",
-    invalid_type_error: "O campo 'action' deve ser 'check', 'fail' ou 'success'",
+    invalid_type_error: "O campo 'action' deve ser 'login' ou 'check'",
   }),
+  // So a acao `login` usa. Vai direto ao Auth: nunca para log, banco ou resposta.
+  password: z.string().min(1, "O campo 'password' e obrigatorio").max(256, "O campo 'password' deve ter no maximo 256 caracteres").optional(),
+}).refine((c) => c.action !== "login" || c.password !== undefined, {
+  path: ["password"],
+  message: "O campo 'password' e obrigatorio",
 });
 
 export type LoginAttemptBody = z.infer<typeof LoginAttemptBodySchema>;

@@ -175,9 +175,10 @@ begin
   end loop;
   grant select, insert, update on public.call_sessions to anon, authenticated;
   -- `rate_limit_logs` fica só com `authenticated`: a etapa 029 revoga o
-  -- UPDATE/DELETE do anon e a suíte prova isso (rate_limit_logs_write_policies).
+  -- UPDATE/DELETE do anon e a suíte prova isso (rate_limit_logs_write_policies). DELETE ninguém tem desde a
+  -- 20261227090000: o contador não se apaga.
   if to_regclass('public.rate_limit_logs') is not null then
-    execute 'grant select, insert, update, delete on public.rate_limit_logs to authenticated';
+    execute 'grant select, insert, update on public.rate_limit_logs to authenticated';
   end if;
 end $$;
 alter default privileges in schema public

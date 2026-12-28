@@ -117,25 +117,6 @@ export function useRateLimitData() {
     } catch { toast.error('Erro ao desbloquear IP'); }
   };
 
-  const cleanOldLogs = async () => {
-    try {
-      const oneWeekAgo = new Date();
-      oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
-      const { error, count } = await supabase
-        .from('rate_limit_logs')
-        .delete({ count: 'exact' })
-        .lt('created_at', oneWeekAgo.toISOString());
-      if (error) throw error;
-      if (count === 0) {
-        toast.info('Nenhum log com mais de 7 dias para remover');
-        await loadData();
-        return;
-      }
-      toast.success(`${count ?? ''} log(s) antigo(s) removidos`.trim());
-      await loadData();
-    } catch { toast.error('Erro ao limpar logs'); }
-  };
-
   const stats = {
     totalRequests: logs.reduce((acc, log) => acc + (log.request_count ?? 0), 0),
     blockedIPs: new Set(logs.filter(l => l.is_blocked).map(l => l.ip_address)).size,
@@ -154,6 +135,6 @@ export function useRateLimitData() {
   return {
     isLoading, logs, alerts, settings, searchTerm, setSearchTerm, refreshing,
     stats, chartData, filteredLogs,
-    refresh, resolveAlert, unblockIP, cleanOldLogs,
+    refresh, resolveAlert, unblockIP,
   };
 }

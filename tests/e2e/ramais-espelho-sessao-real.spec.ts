@@ -20,9 +20,8 @@ import { hasAdminCredentials, shouldSkipNoSession } from './helpers/skipGuard';
  * Somente leitura: a tela só faz SELECT ao abrir. Nenhuma escrita, nenhum DDL —
  * `AGENTS.md`: "Diagnóstico = produção só leitura".
  *
- * Pula sem credencial (`E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD` ou
- * `E2E_SUPABASE_SESSION_JSON`), que é o caso de qualquer máquina local; no CI as
- * credenciais existem e o teste roda de verdade.
+ * Só roda à mão, com `E2E_BANCO_REAL=1` e credencial de quem está testando. O CI não entra mais em produção: lá, a
+ * mesma regra é conferida no banco por `supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql`.
  */
 
 /** Rótulos do enum `status` em `public.colaboradores` no DP, medidos em 2026-12-17. */
@@ -33,6 +32,7 @@ test.describe('Ramais — espelho do DP com sessão real', () => {
     page,
     context,
   }) => {
+    test.skip(process.env.E2E_BANCO_REAL !== '1', 'prova de RLS só vale no banco real: rode à mão com E2E_BANCO_REAL=1');
     test.skip(!hasAdminCredentials(), 'sem E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD nem E2E_SUPABASE_SESSION_JSON');
 
     const respostasDoEspelho: Response[] = [];

@@ -1,0 +1,44 @@
+# Prova de login: entra uma vez em producao com a conta de teste e diz so "entrou" ou "nao entrou".
+# So roda a mao: Actions > Prova de login > Run workflow, ou `gh workflow run prova-login.yml`.
+#
+# Rode antes e logo depois de publicar mudanca no login, na tela ou na funcao.
+#
+# Para copiar em outro sistema: leve este arquivo, scripts/ci/prova-login.mjs e o teste dele, e ajuste o bloco `env`.
+#   FUNCAO      nome da funcao de login publicada
+#   CORPO_FIXO  o que a funcao espera alem de `email` e `password`
+#   ORIGEM      endereco do sistema em producao, sem barra no fim
+#   segredos    a conta de teste e a chave publica daquele sistema
+# A funcao deve devolver `access_token` e `refresh_token`, soltos ou dentro de `session`.
+name: Prova de login
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uma por vez: senha errada conta como tentativa e bloquearia a conta de teste.
+concurrency:
+  group: prova-login
+  cancel-in-progress: false
+
+jobs:
+  provar:
+    name: Entrar com a conta de teste
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Entrar uma vez e sair
+        run: node scripts/ci/prova-login.mjs
+        env:
+          FUNCAO: login-attempt
+          CORPO_FIXO: '{"action":"login"}'
+          ORIGEM: https://hello-v3.vercel.app
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          CHAVE_PUBLICA: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          SENHA: ${{ secrets.E2E_ADMIN_PASSWORD }}
