@@ -523,7 +523,7 @@ begin
     (has_table_privilege('authenticated', 'public.gravacao_transcricoes', 'select')),
     (has_function_privilege('authenticated', 'public.gravacao_arquivo(uuid)', 'execute')),
     (has_function_privilege('authenticated', 'public.transcricao_reservar(uuid,uuid)', 'execute')),
-    (has_function_privilege('authenticated', 'public.transcricao_concluir(uuid,uuid,jsonb)', 'execute')),
+    (has_function_privilege('authenticated', 'public.transcricao_concluir(uuid,uuid,jsonb,numeric)', 'execute')),
     (has_function_privilege('anon', 'public.gravacoes_lista_linhas()', 'execute')),
     (has_function_privilege('authenticated', 'public.gravacao_colaboradores_visiveis()', 'execute')),
     (has_function_privilege('authenticated', 'public.dp_ler_superiores()', 'execute'))) x(pode) where pode;
