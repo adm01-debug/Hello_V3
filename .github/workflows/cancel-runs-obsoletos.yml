@@ -20,6 +20,8 @@ permissions:
 jobs:
   cancelar:
     name: Cancelar o anterior da mesma branch
+    # Na main nao: e o run dela que prova o que ja entrou.
+    if: github.event.workflow_run.head_branch != github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - name: Cancelar runs pendentes do mesmo workflow na mesma branch

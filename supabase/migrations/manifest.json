@@ -1156,6 +1156,36 @@
         }
       ],
       "observacao": "Avaliacao em rascunho pode ser gravada pelo servidor. Aplicar antes de publicar score-call e auto-scorecard."
+    },
+    {
+      "arquivo": "20261227085000_limpeza_diaria_pausada.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "daily-cleanup-old-logs"
+        }
+      ],
+      "observacao": "Plano B da 20261227090000: pausa a limpeza da noite. A 20261227090000 religa."
+    },
+    {
+      "arquivo": "20261227090000_registro_travado.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "registro_recusa_apagar"
+        }
+      ],
+      "observacao": "Registro de login, bloqueio, auditoria e seguranca nao se apaga nem com a chave do servidor."
+    },
+    {
+      "arquivo": "20261227113000_retencao_parada.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "retencao_logs_diaria"
+        }
+      ],
+      "observacao": "Pausa a retencao por prazo e desliga a limpeza manual. Regra do dono: guardar tudo."
     }
   ],
   "medicao20261209": {
