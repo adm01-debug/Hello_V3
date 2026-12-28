@@ -6,6 +6,7 @@ const { loadMoreMock, useRecordingsMock } = vi.hoisted(() => ({
   useRecordingsMock: vi.fn(),
 }));
 
+vi.mock('@/hooks/useSituacaoDaTranscricao', () => ({ useSituacaoDaTranscricao: () => ({}) }));
 vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: vi.fn() }));
 vi.mock('@/hooks/useRecordings', () => ({
   useRecordings: useRecordingsMock,
