@@ -1,11 +1,12 @@
 # Carga das ligações antigas (Bitrix)
 
-Traz para o Hello, uma única vez, as ligações do sistema anterior. São duas partes, em dias diferentes se for o caso:
+Traz para o Hello, uma única vez, as ligações do sistema anterior. São três partes, em dias diferentes se for o caso:
 
 | Parte | O que traz | Quando |
 |---|---|---|
 | `registro` | todas as ligações, com e sem som; a que tem guarda o caminho da cópia local, o tamanho e o sha256 | cabe no plano atual |
 | `audios` | os sons, completando as mesmas linhas, sem duplicar | só com espaço liberado pelo dono |
+| `textos` | as transcrições feitas nesta máquina | depois do `registro`; não depende dos sons |
 
 Entre uma e outra, a lista (`gravacoes_lista`) mostra a ligação sem áudio e, em `audio_arquivado`, que o som existe na
 cópia local (`~/projetos/_arquivos/bitrix/anexos/`).
@@ -38,6 +39,40 @@ python3 -I scripts/carga-ligacoes-bitrix/carga.py --fonte ~/projetos/_arquivos/b
 ```
 
 `HELLO_CHAVE_SERVICO` é a chave de serviço: só na variável de ambiente, nunca em arquivo do repositório.
+
+## Transcrever as antigas sem levar o áudio
+
+`transcrever.py` lê o som da cópia local, envia ao serviço de transcrição (o mesmo modelo da edge
+`transcribe-recording`) e guarda o texto em `<fonte>/transcricoes/`. Não fala com o Hello nem com o Supabase.
+**Gastar é decisão do dono.**
+
+```bash
+# 1. A conta: quantas faltam e quanto custa. Não abre rede.
+python3 -I scripts/carga-ligacoes-bitrix/transcrever.py --fonte ~/projetos/_arquivos/bitrix
+
+# 2. Amostra paga: envia 20, espalhadas pelo período, e para
+ELEVENLABS_API_KEY=... python3 -I scripts/carga-ligacoes-bitrix/transcrever.py \
+  --fonte ~/projetos/_arquivos/bitrix --gastar --teto-usd 1
+
+# 3. Depois de o dono aprovar a qualidade: todas, da mais recente para a mais antiga
+... --gastar --teto-usd 130 --qualidade-aprovada
+```
+
+- **O teto vale para a soma de todas as rodadas**, e o custo é contado antes do envio. O programa não aceita mais de
+  US$ 130, o valor autorizado pelo dono.
+- **Sem `--qualidade-aprovada` ele para em 20 áudios**, somando todas as rodadas.
+- **Nada é pago duas vezes:** o controle é pelo conteúdo do áudio. Pode interromper e rodar de novo.
+- **Falha sem cobrança certa** (queda ou erro do serviço depois do envio) fica `incerta`: conta no gasto e só repete com
+  `--repetir-incertas`.
+- **Para sozinho** se a chave for recusada, o crédito acabar ou houver 10 falhas seguidas.
+- **Registro por ligação:** visão `por_ligacao` em `transcricoes/registro.sqlite` (situação, segundos, custo, tentativas,
+  motivo). A resposta inteira do serviço fica em `transcricoes/respostas/`, legível só pelo dono da máquina.
+
+**Levar o texto ao Hello:** `carga.py --parte textos --gravar`, depois da parte `registro` e da migration `20261227080000`.
+Repetir não duplica, e a conferência compara ligações, segundos, falas e letras. O texto tem o acesso da gravação e uma
+porta só, `transcricao_antiga()`, que registra quem leu. Uma linha por ligação: cerca de 27 MB para as 626 horas.
+
+Ensaio com serviço falso: `python3 -m unittest discover -s scripts/carga-ligacoes-bitrix`.
 
 ## O que ele garante
 
