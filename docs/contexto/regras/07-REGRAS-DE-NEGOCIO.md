@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `090154bc26` · branch `main` · 2026-12-28 20:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbeab163a9` · branch `main` · 2026-12-28 20:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `customer_journey_stages` | Admin/supervisor manage journey stages | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `account_journey_history` | Admin/supervisor view all journey history | SELECT | authenticated | permissive | `is_admin_or_supervisor()` |  |
 | `account_journey_history` | CSM views history for their accounts | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = account_journey_history.account_id AND a.csm_agent_name = get_user_agent_name() )` |  |
-| … +284 linhas — lista completa em `context.json` | | | | | | |
+| … +286 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| … +1380 linhas — lista completa em `context.json` | | |
+| … +1396 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -759,6 +759,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | transcricao_nao_trunca | BEFORE TRUNCATE | `call_transcriptions` | `gravacao_recusa_apagar` |  |
 | escuta_nao_muda | BEFORE UPDATE OR DELETE | `gravacao_escutas` | `gravacao_recusa_apagar` |  |
 | escuta_nao_trunca | BEFORE TRUNCATE | `gravacao_escutas` | `gravacao_recusa_apagar` |  |
+| nao_apaga | BEFORE DELETE | `transcricoes_antigas` | `gravacao_recusa_apagar` |  |
+| nao_trunca | BEFORE TRUNCATE | `transcricoes_antigas` | `gravacao_recusa_apagar` |  |
+| texto_fixo | BEFORE UPDATE | `transcricoes_antigas` | `gravacao_nao_muda` |  |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -846,9 +849,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ligacao_mudar_arquivo` | Ligacao nao encontrada | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `ligacao_mudar_arquivo` | A ligacao ja esta % | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `ligacao_mudar_arquivo` | Ligacao em andamento nao se arquiva | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
-| `transcricao_concluir` | transcricao sem texto | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `gravacao_registrar_escuta` | sessao ausente | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `transcricao_antiga` | Seu acesso nao inclui esta ligacao | `supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql` |
 | `registro_recusa_apagar` | %.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026) | `supabase/migrations/20261227090000_registro_travado.sql` |
+| `auditoria_recuperar` | auditoria_recuperar: o conteudo nao e o da copia de 01/12/2026 | `supabase/migrations/20261227100000_auditoria_recuperada.sql` |
+| `auditoria_recuperar` | auditoria_recuperar: a trava que impede apagar auditoria precisa estar ligada antes | `supabase/migrations/20261227100000_auditoria_recuperada.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -909,13 +914,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_robo_acao` | ação de robô desconhecida: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_regras_semear` | sistema_sem_regra_na_semente: % | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `tarefas_regras_ligar` | chaves_obrigatorias | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
-| `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/teto_diario_ia_rls_test.sql` |
+| `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/transcricao_automatica_rls_test.sql` |
 | `call_scorecards_valida_transicao` | Somente supervisor ou admin altera uma avaliacao ja enviada | `supabase/voltas/20261227_avaliacao_nasce_rascunho.sql` |
 | `get_agent_financial_leaderboard` | authentication_required | `supabase/voltas/20261227_gravacoes.sql` |
 | `get_agent_financial_leaderboard` | admin_or_supervisor_only | `supabase/voltas/20261227_gravacoes.sql` |
 | `retencao_apagar_lote` | retencao_apagar_lote: tabela nao permitida % | `supabase/voltas/20261227_registros.sql` |
 | `retencao_apagar_lote` | retencao_apagar_lote: prazo invalido % | `supabase/voltas/20261227_registros.sql` |
 | `purge_webhook_inbox` | purge_webhook_inbox: retencao minima de 1 dia (recebido %) | `supabase/voltas/20261227_registros.sql` |
+| `transcricao_concluir` | transcricao sem texto | `supabase/voltas/20261227_transcricao_automatica.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -974,7 +980,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `rh_colaboradores_espelho` | `status` | **livre (sem enum/CHECK)** |  |
 | `agent_status_history` | `status` | `available`, `away`, `busy`, `offline` |  |
 | `outbox_entregas` | `status` | `entregue`, `enviando`, `erro`, `morto`, `pendente` | `pendente` |
-| `gravacao_transcricoes` | `situacao` | `enviando`, `falhou`, `pronta` |  |
+| `gravacao_transcricoes` | `situacao` | `enviando`, `falhou`, `pronta`, `sem_fala`, `sem_texto` |  |
+| `transcricao_gastos` | `situacao` | `cobrado`, `incerto`, `nao_cobrado`, `reservado`, `servico_recusou` | `reservado` |
 | `acesso_usuario` | `situacao` | **livre (sem enum/CHECK)** |  |
 | `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
 | `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
@@ -2683,6 +2690,14 @@ _nenhum item encontrado_
 | `or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')` | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `delete from public.performance_metrics where created_at < now() - interval '30 days';` | `supabase/migrations/20261227020000_registros_nao_se_apagam.sql` |
 | `delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;` | `supabase/migrations/20261227020000_registros_nao_se_apagam.sql` |
+| `and not (t.situacao in ('falhou', 'sem_texto') or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes'));` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
+| `or ((t.situacao = 'falhou' or (t.situacao = 'enviando' and t.pedida_em < now() - interval '15 minutes'))` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
+| `when 'config' then avisado_config_em is null or avisado_config_em < now() - interval '1 day'` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
+| `when 'desistiu' then avisado_desistiu_em is null or avisado_desistiu_em < now() - interval '1 day' end;` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
+| `when 'servico' then avisado_servico_em is null or avisado_servico_em < now() - interval '1 day'` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
+| `when 1 then max(g.criado_em) < now() - interval '1 hour'` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
+| `when 2 then max(g.criado_em) < now() - interval '6 hours'` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
+| `where g.situacao = 'servico_recusou' and g.criado_em > now() - interval '30 minutes')` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
 | `delete from public.performance_metrics where created_at < now() - interval '30 days';` | `supabase/migrations/20261227090000_registro_travado.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
@@ -2705,6 +2720,7 @@ _nenhum item encontrado_
 | `WHERE created_at < now() - interval '30 days'` | `supabase/voltas/20261227_registros.sql` |
 | `WHERE created_at < now() - interval '90 days'` | `supabase/voltas/20261227_registros.sql` |
 | `WHERE created_at < now() - interval '90 days';` | `supabase/voltas/20261227_registros.sql` |
+| `or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')` | `supabase/voltas/20261227_transcricao_automatica.sql` |
 
 ### H.3 Limites de paginação
 

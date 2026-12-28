@@ -4,14 +4,15 @@
  "nota": "Reconstruído de migrations/schemas/types do repo — visão do CÓDIGO, não do banco vivo. `drift` compara colunas (migrations) com colunas_types (types.ts).",
  "fonte": [
   "drizzle",
+  "python-models",
   "src/integrations/supabase/types.ts",
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 390,
+ "migrations": 394,
  "seeds": [],
  "avisos": [
-  "52 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "54 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -56,6 +57,8 @@
   "audit_role_change",
   "audit_table_change",
   "audit_trigger_func",
+  "auditoria_recuperar",
+  "auditoria_recuperar_linhas",
   "bitrix_usuarios_vincular",
   "bridge_voip_alert_to_notification",
   "cadence_tick",
@@ -65,8 +68,10 @@
   "call_scorecards_valida_transicao",
   "can_access_agent_data",
   "carga_bitrix_conferir",
+  "carga_bitrix_conferir_textos",
   "carga_bitrix_gravacoes",
   "carga_bitrix_ligacoes",
+  "carga_bitrix_textos",
   "carga_bitrix_usuarios",
   "cascade_user_deletion",
   "check_all_tables_rls_status",
@@ -171,6 +176,7 @@
   "ligacao_ouvivel",
   "ligacao_reabrir",
   "ligacoes_arquivadas",
+  "ligacoes_com_texto",
   "log_audit_event",
   "log_critical_rls_event",
   "log_index_drop_copy",
@@ -214,9 +220,16 @@
   "status_webhook_daily",
   "sync_profile_role_from_user_roles",
   "token_cron_valido",
+  "transcricao_antiga",
+  "transcricao_avisar",
   "transcricao_concluir",
+  "transcricao_conferir_config",
+  "transcricao_config",
   "transcricao_falhar",
+  "transcricao_fechar_gasto",
+  "transcricao_pendentes",
   "transcricao_reservar",
+  "transcricao_trechos_validos",
   "trg_recalc_deals_on_interaction",
   "trigger_auto_scorecard",
   "update_kb_article_search_vector",
@@ -873,6 +886,27 @@
    "funcao": "enforce_optimistic_lock"
   },
   {
+   "nome": "nao_apaga",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "public",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "public",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "registro_guarda_anterior",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "public",
+   "funcao": "audit_table_change"
+  },
+  {
    "nome": "registro_nao_apaga",
    "quando": "before",
    "evento": "delete",
@@ -997,6 +1031,27 @@
    "evento": "update",
    "tabela": "trackers",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "nao_apaga",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "transcricoes_antigas",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "transcricoes_antigas",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "texto_fixo",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "transcricoes_antigas",
+   "funcao": "gravacao_nao_muda"
   },
   {
    "nome": "update_user_ip_restrictions_updated_at",
@@ -1253,6 +1308,11 @@
    "migration": "20261206210000_espelho_colaboradores_dp.sql"
   },
   {
+   "nome": "transcrever-novas",
+   "agenda": "*/5 * * * *",
+   "migration": "20261227070000_transcricao_automatica.sql"
+  },
+  {
    "nome": "vacuum-hot-audit-logs",
    "agenda": "30 4 * * 0",
    "migration": "20261212150000_reagendar_jobs_manutencao.sql"
@@ -1351,6 +1411,19 @@
   }
  ],
  "tabelas": {
+  "Tratador": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "scripts/carga-ligacoes-bitrix/test_transcrever.py",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "account_journey_history": {
    "colunas": {
     "account_id": {
@@ -4729,6 +4802,12 @@
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "trilha_de_registro_so_admin",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -12692,7 +12771,14 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "transcricao_situacao_de_quem_ouve",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [],
    "fks": [
     "gravacao_id->call_recordings"
@@ -16350,6 +16436,25 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "public": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "nao_apaga",
+    "nao_trunca",
+    "registro_guarda_anterior",
+    "registro_nao_apaga",
+    "registro_nao_trunca"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "queue_audio_prompts": {
    "colunas": {
@@ -20685,6 +20790,207 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "transcricao_gastos": {
+   "colunas": {
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "custo_usd": {
+     "tipo": "numeric(12, 6)",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravacao_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "call_recordings"
+    },
+    "mes": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "reserva": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "segundos": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "situacao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'reservado'",
+     "ref": null
+    }
+   },
+   "rls": false,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_transcricao_gastos_gravacao",
+     "colunas": "gravacao_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_transcricao_gastos_mes",
+     "colunas": "mes",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "gravacao_id->call_recordings"
+   ],
+   "criada_em": "20261227070000_transcricao_automatica.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": true,
+   "nao_usada": true
+  },
+  "transcricao_meses": {
+   "colunas": {
+    "avisado_config_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "avisado_desistiu_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "avisado_perto_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "avisado_servico_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "avisado_teto_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "mes": {
+     "tipo": "date",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20261227070000_transcricao_automatica.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": true,
+   "nao_usada": true
+  },
+  "transcricoes_antigas": {
+   "colunas": {
+    "audio_sha256": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "ligacao_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "call_sessions"
+    },
+    "modelo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "segundos": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "transcrita_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "trechos": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [
+    "ligacao_id->call_sessions"
+   ],
+   "criada_em": "20261227080000_texto_das_ligacoes_antigas.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "nao_apaga",
+    "nao_trunca",
+    "texto_fixo"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "user_allowed_ips": {
    "colunas": {

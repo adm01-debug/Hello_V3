@@ -4,12 +4,12 @@
  "stack": {
   "linguagens": [
    "TypeScript (1655)",
-   "SQL (503)",
+   "SQL (515)",
    "Markdown (153)",
    "JavaScript (51)",
    "JSON (16)",
    "YAML (11)",
-   "Python (6)",
+   "Python (9)",
    "Shell (5)"
   ],
   "linguagem_principal": "TypeScript",
@@ -651,6 +651,7 @@
    "AI_CONTEXT_SCHEMA_SNAPSHOT",
    "ANTHROPIC_API_KEY",
    "CODE_SCAN_DIRS",
+   "ELEVENLABS_API_KEY",
    "GEN_TYPES",
    "HELLO_CHAVE_SERVICO",
    "HELLO_URL",
@@ -1247,7 +1248,9 @@
   ],
   "menu_com_papeis": [],
   "tabelas_sem_rls": [
-   "migration_rollbacks"
+   "migration_rollbacks",
+   "transcricao_gastos",
+   "transcricao_meses"
   ]
  },
  "feature_flags": {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "090154bc2642aad8c143687281b5a86f520f5b34",
+  "sha": "bbeab163a951b539276a5131872acd3c9f876393",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-28 20:19 UTC",
-  "files_total": 2465,
-  "code_files": 2215,
-  "code_lines": 282082
+  "generated_at": "2026-12-28 20:26 UTC",
+  "files_total": 2480,
+  "code_files": 2230,
+  "code_lines": 284151
  },
  "version": "1.3.2",
- "facts_hash": "c91471e2493314f2",
+ "facts_hash": "eb45859481c9555c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -206,9 +206,9 @@
   "languages": {
    ".ts": 890,
    ".tsx": 765,
-   ".sql": 503,
+   ".sql": 515,
    ".mjs": 49,
-   ".py": 6,
+   ".py": 9,
    ".js": 2
   },
   "monorepo_packages": [],
@@ -15044,7 +15044,9 @@
       "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint gravacao_transcricoes_situacao_check check (situacao in ('enviando', 'pronta', 'falhou', 'sem_texto', 'sem_fala'))"
+    ],
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
     "comment": "Situacao da transcricao de cada gravacao. Garante um envio so ao servico externo por vez.",
     "origin": "migration"
@@ -15184,6 +15186,170 @@
     ],
     "src": "supabase/migrations/20261227050000_teto_diario_ia.sql",
     "comment": "Chamadas de IA por funcao e dia (Sao Paulo). Quem escreve e so ia_reservar(). `teto` = o que valia na ultima chamada.",
+    "origin": "migration"
+   },
+   "transcricao_gastos": {
+    "columns": [
+     {
+      "name": "reserva",
+      "type": "uuid primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "gravacao_id",
+      "type": "uuid not null references public.call_recordings(id) on delete restrict",
+      "fk": "call_recordings.id on delete restrict",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "mes",
+      "type": "date not null check (mes = date_trunc('month', mes)::date)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "segundos",
+      "type": "numeric not null check (segundos >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "custo_usd",
+      "type": "numeric(12, 6) not null check (custo_usd >= 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "situacao",
+      "type": "text not null default 'reservado' check (situacao in ('reservado', 'cobrado', 'incerto', 'nao_cobrado', 'servico_recusou'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "comment": "Um registro por envio ao servico de transcricao. Reservado e incerto contam no teto do mes: na duvida, foi cobrado.",
+    "origin": "migration"
+   },
+   "transcricao_meses": {
+    "columns": [
+     {
+      "name": "mes",
+      "type": "date primary key check (mes = date_trunc('month', mes)::date)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "avisado_perto_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "avisado_teto_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "avisado_servico_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "avisado_config_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     },
+     {
+      "name": "avisado_desistiu_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "comment": "Avisos de transcricao ja enviados. Um por mes: perto do teto e no teto. Um por dia: servico recusando, teto mal configurado e ligacao que falhou tres vezes.",
+    "origin": "migration"
+   },
+   "transcricoes_antigas": {
+    "columns": [
+     {
+      "name": "ligacao_id",
+      "type": "uuid primary key references public.call_sessions(id) on delete restrict",
+      "fk": "call_sessions.id on delete restrict",
+      "generated": "",
+      "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+     },
+     {
+      "name": "trechos",
+      "type": "jsonb not null check (public.transcricao_trechos_validos(trechos))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+     },
+     {
+      "name": "segundos",
+      "type": "numeric not null check (segundos > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+     },
+     {
+      "name": "modelo",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+     },
+     {
+      "name": "audio_sha256",
+      "type": "text not null check (audio_sha256 ~ '^[0-9a-f]{64}$')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+     },
+     {
+      "name": "transcrita_em",
+      "type": "timestamptz not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
+    "comment": "Texto das ligacoes do sistema anterior. Leitura so por transcricao_antiga(); escrita so pela carga.",
     "origin": "migration"
    },
    "chave_mestra_registro": {
@@ -18055,18 +18221,18 @@
       "type": "text primary key",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
+      "src": "supabase/tests/transcricao_automatica_rls_test.sql"
      },
      {
       "name": "id",
       "type": "uuid not null default gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql"
+      "src": "supabase/tests/transcricao_automatica_rls_test.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -23950,6 +24116,26 @@
     "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
    },
    {
+    "name": "transcricao_situacao_de_quem_ouve",
+    "table": "gravacao_transcricoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "exists (select 1 from public.call_recordings r where r.id = gravacao_transcricoes.gravacao_id)",
+    "check": "",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "name": "trilha_de_registro_so_admin",
+    "table": "call_control_audit_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "event_type <> 'table_modification' or coalesce(details ->> 'table', '') not in ('audit_logs', 'security_alerts', 'call_control_audit_logs') or (select public.is_admin())",
+    "check": "",
+    "src": "supabase/migrations/20261227110000_registro_guarda_anterior.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -25494,6 +25680,33 @@
     "condition": "",
     "each": "statement",
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "transcricoes_antigas",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
+    "name": "nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "transcricoes_antigas",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
+    "name": "texto_fixo",
+    "when": "BEFORE UPDATE",
+    "table": "transcricoes_antigas",
+    "function": "gravacao_nao_muda",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -28202,6 +28415,91 @@
      "storage"
     ]
    },
+   "transcricao_config": {
+    "args": "",
+    "returns": "table (usd numeric, preco_hora numeric, aviso_percentual numeric, automatica_desde timestamptz, valida boolean)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v jsonb; begin select s.value into v from public.system_settings s where s.key = 'transcricao_teto_mensal'; if jsonb_typeof(v) = 'object' and jsonb_typeof(v -> 'usd') = 'number' and jsonb_typeof(v -> 'preco_hora') = 'number' and (v ->> 'usd')::numeric >= 0 and (v ->> 'preco_hora')::numeric > 0 then usd := (v ->> 'usd')::numeric; preco_hora := (v ->> 'preco_hora')::numeric; valida := true; else usd := 0; preco_hora := 0; valida := false; end if; aviso_percentual := case when jsonb_typeof(v -> 'aviso_percentual') = 'number' then (v ->> 'aviso_percentual')::numeric else 80 end; begin automatica_desde := (v ->> 'automatica_desde')::timestamptz; exception when others then automatica_desde …",
+    "raises": [],
+    "tables": [
+     "system_settings",
+     "v"
+    ]
+   },
+   "transcricao_avisar": {
+    "args": "p_tipo text, p_titulo text, p_mensagem text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_mes constant date := date_trunc('month', now() at time zone 'America/Sao_Paulo')::date; begin insert into public.transcricao_meses (mes) values (v_mes) on conflict do nothing; update public.transcricao_meses set avisado_perto_em = case when p_tipo = 'perto' then now() else avisado_perto_em end, avisado_teto_em = case when p_tipo = 'teto' then now() else avisado_teto_em end, avisado_servico_em = case when p_tipo = 'servico' then now() else avisado_servico_em end, avisado_config_em = case when p_tipo = 'config' then now() else avisado_config_em end, avisado_desistiu_em = case when p_tipo = 'desistiu' then now() else avisado_desistiu_em end where mes = v_mes and case p_tipo when 'pert …",
+    "raises": [],
+    "tables": [
+     "notifications",
+     "transcricao_meses",
+     "user_roles"
+    ]
+   },
+   "transcricao_conferir_config": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_valida boolean := (select c.valida from public.transcricao_config() c); begin if not v_valida then perform public.transcricao_avisar('config', 'Transcrição parada: teto mal configurado', 'O valor de transcricao_teto_mensal não é válido. As ligações esperam na fila até ele ser corrigido, e nada é cobrado.'); end if; return v_valida; end;",
+    "raises": [],
+    "tables": [
+     "transcricao_config"
+    ]
+   },
+   "transcricao_fechar_gasto": {
+    "args": "p_reserva uuid, p_situacao text, p_segundos numeric",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "update public.transcricao_gastos g set situacao = p_situacao, custo_usd = case when p_situacao in ('nao_cobrado', 'servico_recusou') then 0 when p_segundos > 0 and g.segundos > 0 then round(g.custo_usd * p_segundos / g.segundos, 6) else g.custo_usd end, segundos = case when p_segundos > 0 then p_segundos else g.segundos end where g.reserva = p_reserva and g.situacao = 'reservado'",
+    "raises": [],
+    "tables": [
+     "transcricao_gastos"
+    ]
+   },
+   "transcricao_pendentes": {
+    "args": "p_limite integer default 5",
+    "returns": "setof uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select r.id from public.transcricao_config() c join public.call_recordings r on r.created_at >= c.automatica_desde and coalesce(r.file_path, '') <> '' left join public.call_sessions cs on cs.id = r.call_session_id left join public.gravacao_transcricoes t on t.gravacao_id = r.id where cs.origem_sistema is distinct from 'bitrix' and cs.arquivada_em is null and (t.gravacao_id is null or ((t.situacao = 'falhou' or (t.situacao = 'enviando' and t.pedida_em < now() - interval '15 minutes')) and (select case count(*) when 0 then true when 1 then max(g.criado_em) < now() - interval '1 hour' when 2 then max(g.criado_em) < now() - interval '6 hours' else false end from public.transcricao_gastos g where …",
+    "raises": [],
+    "tables": [
+     "call_recordings",
+     "call_sessions",
+     "gravacao_transcricoes",
+     "transcricao_config",
+     "transcricao_gastos"
+    ]
+   },
+   "transcricao_trechos_validos": {
+    "args": "p_trechos jsonb",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select case when jsonb_typeof(p_trechos) is distinct from 'array' then false when jsonb_array_length(p_trechos) = 0 then false else (select bool_and(case when jsonb_typeof(f) <> 'array' then false when jsonb_array_length(f) <> 4 then false when jsonb_typeof(f -> 0) <> 'string' or jsonb_typeof(f -> 1) <> 'string' or jsonb_typeof(f -> 2) <> 'number' or jsonb_typeof(f -> 3) <> 'number' then false else f ->> 1 ~ '\\S' and (f ->> 2)::numeric >= 0 and (f ->> 3)::numeric >= (f ->> 2)::numeric end) from jsonb_array_elements(p_trechos) f) end",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements"
+    ]
+   },
    "registro_recusa_apagar": {
     "args": "",
     "returns": "trigger",
@@ -29656,7 +29954,7 @@
     "args": "p_nome text, p_obtido anyelement, p_esperado anyelement",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin if p_obtido is distinct from p_esperado then raise exception 'FALHA %: esperado %, obtido %', p_nome, p_esperado, p_obtido; end if; raise notice 'OK %: %', p_nome, p_obtido; end",
@@ -29671,7 +29969,7 @@
     "args": "p_sql text",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "declare v_n bigint; begin execute p_sql; get diagnostics v_n = row_count; return 'linhas=' || v_n; exception when others then return sqlstate; end",
@@ -29710,7 +30008,7 @@
     "args": "p text",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "select id from pg_temp.t_ids where chave = p",
@@ -29730,14 +30028,41 @@
     "raises": [],
     "tables": []
    },
-   "avisos": {
-    "args": "p_funcao text",
-    "returns": "bigint",
+   "trilha": {
+    "args": "p_tabela text, p_campo text",
+    "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "select count(distinct created_at) from public.notifications where source_id like 'ia\\_teto:' || p_funcao || ':%'",
+    "body": "select string_agg(x, ' ' order by x collate \"C\") from ( select coalesce(details -> 'old_data' ->> p_campo, '-') || '>' || coalesce(details -> 'new_data' ->> p_campo, '-') as x from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' = p_tabela) t",
+    "raises": [],
+    "tables": [
+     "call_control_audit_logs"
+    ]
+   },
+   "ve": {
+    "args": "p_quem uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_quem, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_quem::text, true); perform set_config('role', 'authenticated', true); select string_agg(distinct details ->> 'table', ',' order by details ->> 'table') into v from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' in ('audit_logs', 'security_alerts', 'account_lockouts', 'call_control_audit_logs'); perform set_config('role', 'none', true); return coalesce(v, '-'); end",
+    "raises": [],
+    "tables": [
+     "call_control_audit_logs",
+     "v"
+    ]
+   },
+   "avisos": {
+    "args": "p_tipo text",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select count(*) from public.notifications where source_id like 'transcricao\\_' || p_tipo || ':%' and user_id = pg_temp.id('duda')",
     "raises": [],
     "tables": [
      "notifications"
@@ -29753,6 +30078,156 @@
     "body": "declare v text := ''; begin for i in 1..p_vezes loop v := v || case when (public.ia_reservar(p_funcao) ->> 'permitido')::boolean then 'S' else 'n' end; end loop; return v; end",
     "raises": [],
     "tables": []
+   },
+   "como": {
+    "args": "p text, p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); execute p_sql into v; perform set_config('role', 'none', true); return v; end",
+    "raises": [],
+    "tables": [
+     "v"
+    ]
+   },
+   "lote": {
+    "args": "p_refs text[]",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select jsonb_agg(jsonb_build_object('ref', r, 'segundos', 60, 'modelo', 'scribe_v3', 'audio_sha256', repeat('a', 64), 'transcrita_em', now(), 'trechos', jsonb_build_array(jsonb_build_array('speaker_0', 'bom dia ' || r, 0, 1.5), jsonb_build_array('speaker_1', 'fala ficticia', 1.6, 3)))) from unnest(p_refs) r",
+    "raises": [],
+    "tables": [
+     "unnest"
+    ]
+   },
+   "reservar": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v jsonb := public.transcricao_reservar(pg_temp.id(p), null); begin if v ? 'reserva' then insert into pg_temp.t_ids values ('reserva_' || p, (v ->> 'reserva')::uuid) on conflict (chave) do update set id = excluded.id; end if; return v ->> 'situacao'; end",
+    "raises": [],
+    "tables": [
+     "pg_temp",
+     "set"
+    ]
+   },
+   "estado": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select situacao from public.gravacao_transcricoes where gravacao_id = pg_temp.id(p)",
+    "raises": [],
+    "tables": [
+     "gravacao_transcricoes"
+    ]
+   },
+   "gasto": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select sum(custo_usd)::numeric(12,2)::text from public.transcricao_gastos where mes = date_trunc('month', now() at time zone 'America/Sao_Paulo')::date",
+    "raises": [],
+    "tables": [
+     "transcricao_gastos"
+    ]
+   },
+   "fila": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select coalesce(string_agg(i.chave, ',' order by n), '-') from public.transcricao_pendentes(50) with ordinality f(id, n) join pg_temp.t_ids i on i.id = f.id",
+    "raises": [],
+    "tables": [
+     "pg_temp",
+     "transcricao_pendentes"
+    ]
+   },
+   "passou": {
+    "args": "p interval",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "update public.transcricao_gastos set criado_em = criado_em - p",
+    "raises": [],
+    "tables": [
+     "transcricao_gastos"
+    ]
+   },
+   "texto": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select '[{\"speaker\":\"a\",\"text\":\"fala ficticia\",\"start_time\":0,\"end_time\":1}]'::jsonb",
+    "raises": [],
+    "tables": []
+   },
+   "transcricao_reservar": {
+    "args": "p_gravacao uuid, p_usuario uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_reserva uuid; v_situacao text; begin insert into public.gravacao_transcricoes as t (gravacao_id, situacao, pedida_por) values (p_gravacao, 'enviando', p_usuario) on conflict (gravacao_id) do update set situacao = 'enviando', reserva = gen_random_uuid(), pedida_por = excluded.pedida_por, pedida_em = now(), concluida_em = null where t.situacao = 'falhou' or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes') returning t.reserva into v_reserva; if v_reserva is not null then return jsonb_build_object('situacao', 'reservada', 'reserva', v_reserva); end if; select t.situacao into v_situacao from public.gravacao_transcricoes t where t.gravacao_id = p_gravacao; return …",
+    "raises": [],
+    "tables": [
+     "gravacao_transcricoes",
+     "set",
+     "v_reserva",
+     "v_situacao"
+    ]
+   },
+   "transcricao_concluir": {
+    "args": "p_gravacao uuid, p_reserva uuid, p_trechos jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if jsonb_array_length(p_trechos) = 0 then raise exception 'transcricao sem texto' using errcode = '22023'; end if; update public.gravacao_transcricoes set situacao = 'pronta', concluida_em = now() where gravacao_id = p_gravacao and reserva = p_reserva and situacao = 'enviando'; if not found then return false; end if; insert into public.call_transcriptions (gravacao_id, call_session_id, speaker, text, start_time, end_time) select r.id, r.call_session_id, t.speaker, t.text, t.start_time, t.end_time from public.call_recordings r, jsonb_to_recordset(p_trechos) as t(speaker text, text text, start_time numeric, end_time numeric) where r.id = p_gravacao; return true; end;",
+    "raises": [
+     "transcricao sem texto"
+    ],
+    "tables": [
+     "call_recordings",
+     "call_transcriptions",
+     "gravacao_transcricoes"
+    ]
+   },
+   "transcricao_falhar": {
+    "args": "p_gravacao uuid, p_reserva uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "update public.gravacao_transcricoes set situacao = 'falhou', concluida_em = now() where gravacao_id = p_gravacao and reserva = p_reserva and situacao = 'enviando'",
+    "raises": [],
+    "tables": [
+     "gravacao_transcricoes"
+    ]
    },
    "graphql": {
     "args": "",
@@ -33356,6 +33831,22 @@
     "src": "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql"
    },
    {
+    "name": "idx_transcricao_gastos_mes",
+    "table": "transcricao_gastos",
+    "columns": "mes",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "name": "idx_transcricao_gastos_gravacao",
+    "table": "transcricao_gastos",
+    "columns": "gravacao_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -34494,8 +34985,12 @@
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "supabase/migrations/20261227060000_avaliacao_nasce_rascunho.sql",
+   "supabase/migrations/20261227070000_transcricao_automatica.sql",
+   "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
    "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
    "supabase/migrations/20261227090000_registro_travado.sql",
+   "supabase/migrations/20261227100000_auditoria_recuperada.sql",
+   "supabase/migrations/20261227110000_registro_guarda_anterior.sql",
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -34505,6 +35000,7 @@
    "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
+   "supabase/tests/auditoria_recuperada_rls_test.sql",
    "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
    "supabase/tests/barramento_eventos_rls_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
@@ -34578,6 +35074,7 @@
    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
    "supabase/tests/recurring_holidays_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
+   "supabase/tests/registro_guarda_anterior_rls_test.sql",
    "supabase/tests/registro_protegido_rls_test.sql",
    "supabase/tests/registro_travado_rls_test.sql",
    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
@@ -34590,19 +35087,25 @@
    "supabase/tests/storage_objects_policies_rls_test.sql",
    "supabase/tests/sync_colaboradores_dp_rls_test.sql",
    "supabase/tests/teto_diario_ia_rls_test.sql",
+   "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
+   "supabase/tests/transcricao_automatica_rls_test.sql",
    "supabase/tests/unique_conversation_message_id_rls_test.sql",
    "supabase/tests/user_preferences_rls_test.sql",
    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
    "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
    "supabase/tests/voip_remediacao_trilha_rls_test.sql",
    "supabase/tests/webhook_secrets_rls_test.sql",
+   "supabase/voltas/20261227_auditoria_recuperada.sql",
    "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
    "supabase/voltas/20261227_gravacoes.sql",
    "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
+   "supabase/voltas/20261227_registro_guarda_anterior.sql",
    "supabase/voltas/20261227_registro_travado.sql",
    "supabase/voltas/20261227_registros.sql",
    "supabase/voltas/20261227_retencao_parada.sql",
    "supabase/voltas/20261227_teto_diario_ia.sql",
+   "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
+   "supabase/voltas/20261227_transcricao_automatica.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -34782,6 +35285,7 @@
    "gravacao_transcricoes": "enabled",
    "gravacao_escutas": "enabled",
    "ia_uso_diario": "enabled",
+   "transcricoes_antigas": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -37961,10 +38465,90 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "transcricao_config",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "transcricao_config",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_avisar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_conferir_config",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_fechar_gasto",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_trechos_validos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricoes_antigas",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registro_recusa_apagar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261227090000_registro_travado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "auditoria_recuperar_linhas",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "auditoria_recuperar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auditoria_recuperar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
    },
    {
     "kind": "revoke",
@@ -39496,11 +40080,59 @@
    },
    {
     "kind": "grant",
+    "privs": "select",
+    "object": "call_control_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "cleanup_old_logs",
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/voltas/20261227_retencao_parada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_reservar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_concluir",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_falhar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql"
    }
   ],
   "raises": [
@@ -39860,19 +40492,29 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
-    "function": "transcricao_concluir",
-    "msg": "transcricao sem texto",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
-   },
-   {
     "function": "gravacao_registrar_escuta",
     "msg": "sessao ausente",
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "function": "transcricao_antiga",
+    "msg": "Seu acesso nao inclui esta ligacao",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
     "function": "registro_recusa_apagar",
     "msg": "%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)",
     "src": "supabase/migrations/20261227090000_registro_travado.sql"
+   },
+   {
+    "function": "auditoria_recuperar",
+    "msg": "auditoria_recuperar: o conteudo nao e o da copia de 01/12/2026",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
+   },
+   {
+    "function": "auditoria_recuperar",
+    "msg": "auditoria_recuperar: a trava que impede apagar auditoria precisa estar ligada antes",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
    },
    {
     "function": "acesso_pode",
@@ -40177,7 +40819,7 @@
    {
     "function": "cobrar",
     "msg": "FALHA %: esperado %, obtido %",
-    "src": "supabase/tests/teto_diario_ia_rls_test.sql"
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql"
    },
    {
     "function": "call_scorecards_valida_transicao",
@@ -40208,6 +40850,11 @@
     "function": "purge_webhook_inbox",
     "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
     "src": "supabase/voltas/20261227_registros.sql"
+   },
+   {
+    "function": "transcricao_concluir",
+    "msg": "transcricao sem texto",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql"
    }
   ],
   "seed": [
@@ -40326,6 +40973,10 @@
    "column:call_sessions.origem_detalhe": "Ligacao antiga: codigo de encerramento, ramal, atividade e cliente como estavam na origem; em \"audio\", a copia local do som.",
    "column:call_recordings.sha256": "Impressao digital do arquivo na origem, para conferir a carga.",
    "table:ia_uso_diario": "Chamadas de IA por funcao e dia (Sao Paulo). Quem escreve e so ia_reservar(). `teto` = o que valia na ultima chamada.",
+   "column:gravacao_transcricoes.situacao": "sem_texto = o teto do mes nao deixou; um clique no mes seguinte transcreve. sem_fala = o servico ouviu e nao achou fala.",
+   "table:transcricao_gastos": "Um registro por envio ao servico de transcricao. Reservado e incerto contam no teto do mes: na duvida, foi cobrado.",
+   "table:transcricao_meses": "Avisos de transcricao ja enviados. Um por mes: perto do teto e no teto. Um por dia: servico recusando, teto mal configurado e ligacao que falhou tres vezes.",
+   "table:transcricoes_antigas": "Texto das ligacoes do sistema anterior. Leitura so por transcricao_antiga(); escrita so pela carga.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -45822,8 +46473,8 @@
   },
   {
    "module": "scripts",
-   "files": 57,
-   "lines": 13176,
+   "files": 60,
+   "lines": 13960,
    "tables": [
     "a",
     "contacts",
@@ -45845,6 +46496,8 @@
     "check-promo-tarefas.mjs: NOME_DO_LOCK, listarArquivos, hashDoArquivo, hashDaPasta, conferir, conferirContraManifesto",
     "gerar.unit.mjs: AppRoutes, useContacts",
     "carga.py: ler_origem, montar, inteiro, resumo, Hello, Feito",
+    "test_transcrever.py: mp3, Servico, Tratador, Ensaio",
+    "transcrever.py: Parar, segundos_mp3, Registro, pedir, nem_saiu, transcrever",
     "base-da-publicacao.mjs: escolherBase, arquivosDesde",
     "edges-a-publicar.mjs: RAIZ, importados, arquivosDaFuncao, funcoes, funcoesAPublicar",
     "prova-login.mjs: provarLogin",
@@ -45855,6 +46508,7 @@
     "gerar-rotas.mjs: resolverImport, extrairImports, extrairChamadas, MAX_SALTOS_FEATURE, fechoDaTela, ARQUIVOS_DE_ROTA",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
     "gerar-rotas.test.mjs: protectedRoutes, publicRoutes",
+    "auditoria_da_copia.py: valor, ler, main",
     "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql",
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
     "test_generate.py: CurrentSqlSourcesTests",
@@ -45919,6 +46573,8 @@
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/carga-ligacoes-bitrix/carga.py",
+    "scripts/carga-ligacoes-bitrix/test_transcrever.py",
+    "scripts/carga-ligacoes-bitrix/transcrever.py",
     "scripts/ci/base-da-publicacao.mjs",
     "scripts/ci/check-claude-md-integrity.mjs",
     "scripts/ci/check-contratos-edge.mjs",
@@ -45959,6 +46615,7 @@
     "scripts/inventario/mudou-conteudo.mjs",
     "scripts/inventario/__tests__/gerar-rotas.test.mjs",
     "scripts/migracao-vault-trunks/migrar.mjs",
+    "scripts/recuperacao/auditoria_da_copia.py",
     "scripts/regras_negocio/generate.py",
     "scripts/regras_negocio/indice.py",
     "scripts/regras_negocio/test_generate.py",
@@ -47245,8 +47902,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 390,
-   "lines": 30343,
+   "files": 394,
+   "lines": 30999,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47354,8 +48011,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 94,
-   "lines": 11936,
+   "files": 98,
+   "lines": 12430,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -47365,6 +48022,7 @@
     "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
     "supabase/tests/add_missing_fks_rls_test.sql",
     "supabase/tests/agents_status_vocabulario_rls_test.sql",
+    "supabase/tests/auditoria_recuperada_rls_test.sql",
     "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
     "supabase/tests/barramento_eventos_rls_test.sql",
     "supabase/tests/cadence_tick_rls_test.sql",
@@ -47438,29 +48096,32 @@
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     "supabase/tests/recurring_holidays_rls_test.sql",
     "supabase/tests/redaction_log_rls_test.sql",
+    "supabase/tests/registro_guarda_anterior_rls_test.sql",
     "supabase/tests/registro_protegido_rls_test.sql",
-    "supabase/tests/registro_travado_rls_test.sql",
-    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
-    "supabase/tests/retencao_logs_rls_test.sql"
+    "supabase/tests/registro_travado_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 7,
-   "lines": 514,
+   "files": 11,
+   "lines": 649,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/voltas/20261227_auditoria_recuperada.sql",
     "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
     "supabase/voltas/20261227_gravacoes.sql",
     "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
+    "supabase/voltas/20261227_registro_guarda_anterior.sql",
     "supabase/voltas/20261227_registro_travado.sql",
     "supabase/voltas/20261227_registros.sql",
     "supabase/voltas/20261227_retencao_parada.sql",
-    "supabase/voltas/20261227_teto_diario_ia.sql"
+    "supabase/voltas/20261227_teto_diario_ia.sql",
+    "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
+    "supabase/voltas/20261227_transcricao_automatica.sql"
    ]
   },
   {
@@ -50599,6 +51260,7 @@
     "supabase/functions/elevenlabs-conversation-token/handler.ts"
    ],
    "ELEVENLABS_API_KEY": [
+    "scripts/carga-ligacoes-bitrix/transcrever.py",
     "supabase/functions/elevenlabs-conversation-token/handler.ts",
     "supabase/functions/transcribe-recording/index.ts",
     "supabase/functions/voice-transcribe/index.ts"
@@ -50617,10 +51279,12 @@
     "scripts/ci/prova-login.mjs"
    ],
    "HELLO_CHAVE_SERVICO": [
-    "scripts/carga-ligacoes-bitrix/carga.py"
+    "scripts/carga-ligacoes-bitrix/carga.py",
+    "scripts/recuperacao/auditoria_da_copia.py"
    ],
    "HELLO_URL": [
-    "scripts/carga-ligacoes-bitrix/carga.py"
+    "scripts/carga-ligacoes-bitrix/carga.py",
+    "scripts/recuperacao/auditoria_da_copia.py"
    ],
    "INVENTARIO_PERMITIR_OUTRO_PROJETO": [
     "scripts/inventario/gerar-banco.mjs"
@@ -51106,10 +51770,16 @@
    "carga_bitrix_conferir": [
     "scripts/carga-ligacoes-bitrix/carga.py"
    ],
+   "carga_bitrix_conferir_textos": [
+    "scripts/carga-ligacoes-bitrix/carga.py"
+   ],
    "carga_bitrix_gravacoes": [
     "scripts/carga-ligacoes-bitrix/carga.py"
    ],
    "carga_bitrix_ligacoes": [
+    "scripts/carga-ligacoes-bitrix/carga.py"
+   ],
+   "carga_bitrix_textos": [
     "scripts/carga-ligacoes-bitrix/carga.py"
    ],
    "carga_bitrix_usuarios": [
@@ -52079,6 +52749,9 @@
    "tarefa_rodizio_posicao",
    "tarefa_times_dp",
    "tarefas",
+   "transcricao_gastos",
+   "transcricao_meses",
+   "transcricoes_antigas",
    "unused_indexes",
    "webhook_inbox"
   ],
@@ -65209,6 +65882,11 @@
     "rule": "default now()"
    },
    {
+    "table": "gravacao_transcricoes",
+    "column": "(tabela)",
+    "rule": "constraint gravacao_transcricoes_situacao_check check (situacao in ('enviando', 'pronta', 'falhou', 'sem_texto', 'sem_fala'))"
+   },
+   {
     "table": "gravacao_escutas",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -65272,6 +65950,81 @@
     "table": "ia_uso_diario",
     "column": "(tabela)",
     "rule": "primary key (funcao, dia)"
+   },
+   {
+    "table": "transcricao_gastos",
+    "column": "reserva",
+    "rule": "PK"
+   },
+   {
+    "table": "transcricao_gastos",
+    "column": "gravacao_id",
+    "rule": "obrigatório; FK → call_recordings.id on delete restrict"
+   },
+   {
+    "table": "transcricao_gastos",
+    "column": "mes",
+    "rule": "obrigatório; CHECK mes = date_trunc('month', mes)::date"
+   },
+   {
+    "table": "transcricao_gastos",
+    "column": "segundos",
+    "rule": "obrigatório; CHECK segundos >= 0"
+   },
+   {
+    "table": "transcricao_gastos",
+    "column": "custo_usd",
+    "rule": "obrigatório; CHECK custo_usd >= 0"
+   },
+   {
+    "table": "transcricao_gastos",
+    "column": "situacao",
+    "rule": "default 'reservado'; CHECK situacao in ('reservado', 'cobrado', 'incerto', 'nao_cobrado', 'servico_recusou')"
+   },
+   {
+    "table": "transcricao_gastos",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "transcricao_meses",
+    "column": "mes",
+    "rule": "PK; CHECK mes = date_trunc('month', mes)::date"
+   },
+   {
+    "table": "transcricoes_antigas",
+    "column": "ligacao_id",
+    "rule": "PK; FK → call_sessions.id on delete restrict"
+   },
+   {
+    "table": "transcricoes_antigas",
+    "column": "trechos",
+    "rule": "obrigatório; CHECK public.transcricao_trechos_validos(trechos)"
+   },
+   {
+    "table": "transcricoes_antigas",
+    "column": "segundos",
+    "rule": "obrigatório; CHECK segundos > 0"
+   },
+   {
+    "table": "transcricoes_antigas",
+    "column": "modelo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "transcricoes_antigas",
+    "column": "audio_sha256",
+    "rule": "obrigatório; CHECK audio_sha256 ~ '^[0-9a-f]{64}$'"
+   },
+   {
+    "table": "transcricoes_antigas",
+    "column": "transcrita_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "transcricoes_antigas",
+    "column": "created_at",
+    "rule": "default now()"
    },
    {
     "table": "chave_mestra_registro",
@@ -74365,6 +75118,38 @@
     "line": "delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;"
    },
    {
+    "file": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "line": "and not (t.situacao in ('falhou', 'sem_texto') or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes'));"
+   },
+   {
+    "file": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "line": "or ((t.situacao = 'falhou' or (t.situacao = 'enviando' and t.pedida_em < now() - interval '15 minutes'))"
+   },
+   {
+    "file": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "line": "when 'config' then avisado_config_em is null or avisado_config_em < now() - interval '1 day'"
+   },
+   {
+    "file": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "line": "when 'desistiu' then avisado_desistiu_em is null or avisado_desistiu_em < now() - interval '1 day' end;"
+   },
+   {
+    "file": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "line": "when 'servico' then avisado_servico_em is null or avisado_servico_em < now() - interval '1 day'"
+   },
+   {
+    "file": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "line": "when 1 then max(g.criado_em) < now() - interval '1 hour'"
+   },
+   {
+    "file": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "line": "when 2 then max(g.criado_em) < now() - interval '6 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "line": "where g.situacao = 'servico_recusou' and g.criado_em > now() - interval '30 minutes')"
+   },
+   {
     "file": "supabase/migrations/20261227090000_registro_travado.sql",
     "line": "delete from public.performance_metrics where created_at < now() - interval '30 days';"
    },
@@ -74451,6 +75236,10 @@
    {
     "file": "supabase/voltas/20261227_registros.sql",
     "line": "WHERE created_at < now() - interval '90 days';"
+   },
+   {
+    "file": "supabase/voltas/20261227_transcricao_automatica.sql",
+    "line": "or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')"
    }
   ],
   "percents": [
@@ -102442,6 +103231,26 @@
     "src": "supabase/migrations/20261227050000_teto_diario_ia.sql"
    },
    {
+    "name": "transcricao_situacao_de_quem_ouve",
+    "table": "gravacao_transcricoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "exists (select 1 from public.call_recordings r where r.id = gravacao_transcricoes.gravacao_id)",
+    "check": "",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "name": "trilha_de_registro_so_admin",
+    "table": "call_control_audit_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "event_type <> 'table_modification' or coalesce(details ->> 'table', '') not in ('audit_logs', 'security_alerts', 'call_control_audit_logs') or (select public.is_admin())",
+    "check": "",
+    "src": "supabase/migrations/20261227110000_registro_guarda_anterior.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -103986,6 +104795,33 @@
     "condition": "",
     "each": "statement",
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
+   },
+   {
+    "name": "nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "transcricoes_antigas",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
+    "name": "nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "transcricoes_antigas",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
+    "name": "texto_fixo",
+    "when": "BEFORE UPDATE",
+    "table": "transcricoes_antigas",
+    "function": "gravacao_nao_muda",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
    },
    {
     "name": "trg_evento_inbox_processar",
@@ -106694,6 +107530,91 @@
      "storage"
     ]
    },
+   "transcricao_config": {
+    "args": "",
+    "returns": "table (usd numeric, preco_hora numeric, aviso_percentual numeric, automatica_desde timestamptz, valida boolean)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v jsonb; begin select s.value into v from public.system_settings s where s.key = 'transcricao_teto_mensal'; if jsonb_typeof(v) = 'object' and jsonb_typeof(v -> 'usd') = 'number' and jsonb_typeof(v -> 'preco_hora') = 'number' and (v ->> 'usd')::numeric >= 0 and (v ->> 'preco_hora')::numeric > 0 then usd := (v ->> 'usd')::numeric; preco_hora := (v ->> 'preco_hora')::numeric; valida := true; else usd := 0; preco_hora := 0; valida := false; end if; aviso_percentual := case when jsonb_typeof(v -> 'aviso_percentual') = 'number' then (v ->> 'aviso_percentual')::numeric else 80 end; begin automatica_desde := (v ->> 'automatica_desde')::timestamptz; exception when others then automatica_desde …",
+    "raises": [],
+    "tables": [
+     "system_settings",
+     "v"
+    ]
+   },
+   "transcricao_avisar": {
+    "args": "p_tipo text, p_titulo text, p_mensagem text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_mes constant date := date_trunc('month', now() at time zone 'America/Sao_Paulo')::date; begin insert into public.transcricao_meses (mes) values (v_mes) on conflict do nothing; update public.transcricao_meses set avisado_perto_em = case when p_tipo = 'perto' then now() else avisado_perto_em end, avisado_teto_em = case when p_tipo = 'teto' then now() else avisado_teto_em end, avisado_servico_em = case when p_tipo = 'servico' then now() else avisado_servico_em end, avisado_config_em = case when p_tipo = 'config' then now() else avisado_config_em end, avisado_desistiu_em = case when p_tipo = 'desistiu' then now() else avisado_desistiu_em end where mes = v_mes and case p_tipo when 'pert …",
+    "raises": [],
+    "tables": [
+     "notifications",
+     "transcricao_meses",
+     "user_roles"
+    ]
+   },
+   "transcricao_conferir_config": {
+    "args": "",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_valida boolean := (select c.valida from public.transcricao_config() c); begin if not v_valida then perform public.transcricao_avisar('config', 'Transcrição parada: teto mal configurado', 'O valor de transcricao_teto_mensal não é válido. As ligações esperam na fila até ele ser corrigido, e nada é cobrado.'); end if; return v_valida; end;",
+    "raises": [],
+    "tables": [
+     "transcricao_config"
+    ]
+   },
+   "transcricao_fechar_gasto": {
+    "args": "p_reserva uuid, p_situacao text, p_segundos numeric",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "update public.transcricao_gastos g set situacao = p_situacao, custo_usd = case when p_situacao in ('nao_cobrado', 'servico_recusou') then 0 when p_segundos > 0 and g.segundos > 0 then round(g.custo_usd * p_segundos / g.segundos, 6) else g.custo_usd end, segundos = case when p_segundos > 0 then p_segundos else g.segundos end where g.reserva = p_reserva and g.situacao = 'reservado'",
+    "raises": [],
+    "tables": [
+     "transcricao_gastos"
+    ]
+   },
+   "transcricao_pendentes": {
+    "args": "p_limite integer default 5",
+    "returns": "setof uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select r.id from public.transcricao_config() c join public.call_recordings r on r.created_at >= c.automatica_desde and coalesce(r.file_path, '') <> '' left join public.call_sessions cs on cs.id = r.call_session_id left join public.gravacao_transcricoes t on t.gravacao_id = r.id where cs.origem_sistema is distinct from 'bitrix' and cs.arquivada_em is null and (t.gravacao_id is null or ((t.situacao = 'falhou' or (t.situacao = 'enviando' and t.pedida_em < now() - interval '15 minutes')) and (select case count(*) when 0 then true when 1 then max(g.criado_em) < now() - interval '1 hour' when 2 then max(g.criado_em) < now() - interval '6 hours' else false end from public.transcricao_gastos g where …",
+    "raises": [],
+    "tables": [
+     "call_recordings",
+     "call_sessions",
+     "gravacao_transcricoes",
+     "transcricao_config",
+     "transcricao_gastos"
+    ]
+   },
+   "transcricao_trechos_validos": {
+    "args": "p_trechos jsonb",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "select case when jsonb_typeof(p_trechos) is distinct from 'array' then false when jsonb_array_length(p_trechos) = 0 then false else (select bool_and(case when jsonb_typeof(f) <> 'array' then false when jsonb_array_length(f) <> 4 then false when jsonb_typeof(f -> 0) <> 'string' or jsonb_typeof(f -> 1) <> 'string' or jsonb_typeof(f -> 2) <> 'number' or jsonb_typeof(f -> 3) <> 'number' then false else f ->> 1 ~ '\\S' and (f ->> 2)::numeric >= 0 and (f ->> 3)::numeric >= (f ->> 2)::numeric end) from jsonb_array_elements(p_trechos) f) end",
+    "raises": [],
+    "tables": [
+     "jsonb_array_elements"
+    ]
+   },
    "registro_recusa_apagar": {
     "args": "",
     "returns": "trigger",
@@ -108148,7 +109069,7 @@
     "args": "p_nome text, p_obtido anyelement, p_esperado anyelement",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin if p_obtido is distinct from p_esperado then raise exception 'FALHA %: esperado %, obtido %', p_nome, p_esperado, p_obtido; end if; raise notice 'OK %: %', p_nome, p_obtido; end",
@@ -108163,7 +109084,7 @@
     "args": "p_sql text",
     "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "declare v_n bigint; begin execute p_sql; get diagnostics v_n = row_count; return 'linhas=' || v_n; exception when others then return sqlstate; end",
@@ -108202,7 +109123,7 @@
     "args": "p text",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "select id from pg_temp.t_ids where chave = p",
@@ -108222,14 +109143,41 @@
     "raises": [],
     "tables": []
    },
-   "avisos": {
-    "args": "p_funcao text",
-    "returns": "bigint",
+   "trilha": {
+    "args": "p_tabela text, p_campo text",
+    "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/teto_diario_ia_rls_test.sql",
+    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "select count(distinct created_at) from public.notifications where source_id like 'ia\\_teto:' || p_funcao || ':%'",
+    "body": "select string_agg(x, ' ' order by x collate \"C\") from ( select coalesce(details -> 'old_data' ->> p_campo, '-') || '>' || coalesce(details -> 'new_data' ->> p_campo, '-') as x from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' = p_tabela) t",
+    "raises": [],
+    "tables": [
+     "call_control_audit_logs"
+    ]
+   },
+   "ve": {
+    "args": "p_quem uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_quem, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_quem::text, true); perform set_config('role', 'authenticated', true); select string_agg(distinct details ->> 'table', ',' order by details ->> 'table') into v from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' in ('audit_logs', 'security_alerts', 'account_lockouts', 'call_control_audit_logs'); perform set_config('role', 'none', true); return coalesce(v, '-'); end",
+    "raises": [],
+    "tables": [
+     "call_control_audit_logs",
+     "v"
+    ]
+   },
+   "avisos": {
+    "args": "p_tipo text",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select count(*) from public.notifications where source_id like 'transcricao\\_' || p_tipo || ':%' and user_id = pg_temp.id('duda')",
     "raises": [],
     "tables": [
      "notifications"
@@ -108245,6 +109193,156 @@
     "body": "declare v text := ''; begin for i in 1..p_vezes loop v := v || case when (public.ia_reservar(p_funcao) ->> 'permitido')::boolean then 'S' else 'n' end; end loop; return v; end",
     "raises": [],
     "tables": []
+   },
+   "como": {
+    "args": "p text, p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); execute p_sql into v; perform set_config('role', 'none', true); return v; end",
+    "raises": [],
+    "tables": [
+     "v"
+    ]
+   },
+   "lote": {
+    "args": "p_refs text[]",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select jsonb_agg(jsonb_build_object('ref', r, 'segundos', 60, 'modelo', 'scribe_v3', 'audio_sha256', repeat('a', 64), 'transcrita_em', now(), 'trechos', jsonb_build_array(jsonb_build_array('speaker_0', 'bom dia ' || r, 0, 1.5), jsonb_build_array('speaker_1', 'fala ficticia', 1.6, 3)))) from unnest(p_refs) r",
+    "raises": [],
+    "tables": [
+     "unnest"
+    ]
+   },
+   "reservar": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v jsonb := public.transcricao_reservar(pg_temp.id(p), null); begin if v ? 'reserva' then insert into pg_temp.t_ids values ('reserva_' || p, (v ->> 'reserva')::uuid) on conflict (chave) do update set id = excluded.id; end if; return v ->> 'situacao'; end",
+    "raises": [],
+    "tables": [
+     "pg_temp",
+     "set"
+    ]
+   },
+   "estado": {
+    "args": "p text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select situacao from public.gravacao_transcricoes where gravacao_id = pg_temp.id(p)",
+    "raises": [],
+    "tables": [
+     "gravacao_transcricoes"
+    ]
+   },
+   "gasto": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select sum(custo_usd)::numeric(12,2)::text from public.transcricao_gastos where mes = date_trunc('month', now() at time zone 'America/Sao_Paulo')::date",
+    "raises": [],
+    "tables": [
+     "transcricao_gastos"
+    ]
+   },
+   "fila": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select coalesce(string_agg(i.chave, ',' order by n), '-') from public.transcricao_pendentes(50) with ordinality f(id, n) join pg_temp.t_ids i on i.id = f.id",
+    "raises": [],
+    "tables": [
+     "pg_temp",
+     "transcricao_pendentes"
+    ]
+   },
+   "passou": {
+    "args": "p interval",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "update public.transcricao_gastos set criado_em = criado_em - p",
+    "raises": [],
+    "tables": [
+     "transcricao_gastos"
+    ]
+   },
+   "texto": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select '[{\"speaker\":\"a\",\"text\":\"fala ficticia\",\"start_time\":0,\"end_time\":1}]'::jsonb",
+    "raises": [],
+    "tables": []
+   },
+   "transcricao_reservar": {
+    "args": "p_gravacao uuid, p_usuario uuid",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_reserva uuid; v_situacao text; begin insert into public.gravacao_transcricoes as t (gravacao_id, situacao, pedida_por) values (p_gravacao, 'enviando', p_usuario) on conflict (gravacao_id) do update set situacao = 'enviando', reserva = gen_random_uuid(), pedida_por = excluded.pedida_por, pedida_em = now(), concluida_em = null where t.situacao = 'falhou' or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes') returning t.reserva into v_reserva; if v_reserva is not null then return jsonb_build_object('situacao', 'reservada', 'reserva', v_reserva); end if; select t.situacao into v_situacao from public.gravacao_transcricoes t where t.gravacao_id = p_gravacao; return …",
+    "raises": [],
+    "tables": [
+     "gravacao_transcricoes",
+     "set",
+     "v_reserva",
+     "v_situacao"
+    ]
+   },
+   "transcricao_concluir": {
+    "args": "p_gravacao uuid, p_reserva uuid, p_trechos jsonb",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if jsonb_array_length(p_trechos) = 0 then raise exception 'transcricao sem texto' using errcode = '22023'; end if; update public.gravacao_transcricoes set situacao = 'pronta', concluida_em = now() where gravacao_id = p_gravacao and reserva = p_reserva and situacao = 'enviando'; if not found then return false; end if; insert into public.call_transcriptions (gravacao_id, call_session_id, speaker, text, start_time, end_time) select r.id, r.call_session_id, t.speaker, t.text, t.start_time, t.end_time from public.call_recordings r, jsonb_to_recordset(p_trechos) as t(speaker text, text text, start_time numeric, end_time numeric) where r.id = p_gravacao; return true; end;",
+    "raises": [
+     "transcricao sem texto"
+    ],
+    "tables": [
+     "call_recordings",
+     "call_transcriptions",
+     "gravacao_transcricoes"
+    ]
+   },
+   "transcricao_falhar": {
+    "args": "p_gravacao uuid, p_reserva uuid",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "update public.gravacao_transcricoes set situacao = 'falhou', concluida_em = now() where gravacao_id = p_gravacao and reserva = p_reserva and situacao = 'enviando'",
+    "raises": [],
+    "tables": [
+     "gravacao_transcricoes"
+    ]
    },
    "graphql": {
     "args": "",
@@ -108627,19 +109725,29 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
-    "function": "transcricao_concluir",
-    "msg": "transcricao sem texto",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
-   },
-   {
     "function": "gravacao_registrar_escuta",
     "msg": "sessao ausente",
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "function": "transcricao_antiga",
+    "msg": "Seu acesso nao inclui esta ligacao",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
     "function": "registro_recusa_apagar",
     "msg": "%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)",
     "src": "supabase/migrations/20261227090000_registro_travado.sql"
+   },
+   {
+    "function": "auditoria_recuperar",
+    "msg": "auditoria_recuperar: o conteudo nao e o da copia de 01/12/2026",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
+   },
+   {
+    "function": "auditoria_recuperar",
+    "msg": "auditoria_recuperar: a trava que impede apagar auditoria precisa estar ligada antes",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
    },
    {
     "function": "acesso_pode",
@@ -108944,7 +110052,7 @@
    {
     "function": "cobrar",
     "msg": "FALHA %: esperado %, obtido %",
-    "src": "supabase/tests/teto_diario_ia_rls_test.sql"
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql"
    },
    {
     "function": "call_scorecards_valida_transicao",
@@ -108975,6 +110083,11 @@
     "function": "purge_webhook_inbox",
     "msg": "purge_webhook_inbox: retencao minima de 1 dia (recebido %)",
     "src": "supabase/voltas/20261227_registros.sql"
+   },
+   {
+    "function": "transcricao_concluir",
+    "msg": "transcricao sem texto",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql"
    }
   ],
   "db_generated": [],
@@ -110031,10 +111144,26 @@
      "allowed": [
       "enviando",
       "falhou",
-      "pronta"
+      "pronta",
+      "sem_fala",
+      "sem_texto"
      ],
      "default": "",
      "type": "text not null check (situacao in ('enviando', 'pronta', 'falhou'))"
+    },
+    {
+     "table": "transcricao_gastos",
+     "column": "situacao",
+     "enum": "",
+     "allowed": [
+      "cobrado",
+      "incerto",
+      "nao_cobrado",
+      "reservado",
+      "servico_recusou"
+     ],
+     "default": "reservado",
+     "type": "text not null default 'reservado' check (situacao in ('reservado', 'cobrado', 'incerto', 'nao_cobrado', 'servico_recusou'))"
     },
     {
      "table": "acesso_usuario",
@@ -111871,7 +113000,8 @@
     "SELECT": [
      "public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'supervisor'))",
      "authenticated: public.is_admin()",
-     "public: is_admin_or_supervisor() OR source = (auth.jwt() ->> 'email')"
+     "public: is_admin_or_supervisor() OR source = (auth.jwt() ->> 'email')",
+     "authenticated: event_type <> 'table_modification' or coalesce(details ->> 'table', '') not in ('audit_logs', 'security_alerts', 'call_contro"
     ],
     "INSERT": [
      "authenticated: public.is_admin()",
@@ -112812,7 +113942,9 @@
    },
    "gravacao_transcricoes": {
     "rls": "enabled",
-    "SELECT": [],
+    "SELECT": [
+     "authenticated: exists (select 1 from public.call_recordings r where r.id = gravacao_transcricoes.gravacao_id)"
+    ],
     "INSERT": [],
     "UPDATE": [],
     "DELETE": []
@@ -114076,6 +115208,27 @@
      "public: is_admin_or_supervisor()"
     ]
    },
+   "transcricao_gastos": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "transcricao_meses": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "transcricoes_antigas": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "unused_indexes": {
     "rls": "não encontrado",
     "SELECT": [],
@@ -114774,7 +115927,10 @@
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "supabase/migrations/20261227050000_teto_diario_ia.sql",
+   "supabase/migrations/20261227070000_transcricao_automatica.sql",
+   "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
    "supabase/migrations/20261227090000_registro_travado.sql",
+   "supabase/migrations/20261227100000_auditoria_recuperada.sql",
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -114782,6 +115938,7 @@
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
    "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
+   "supabase/tests/auditoria_recuperada_rls_test.sql",
    "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
@@ -114800,8 +115957,10 @@
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/teto_diario_ia_rls_test.sql",
+   "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
    "supabase/tests/webhook_secrets_rls_test.sql",
-   "supabase/voltas/20261227_retencao_parada.sql"
+   "supabase/voltas/20261227_retencao_parada.sql",
+   "supabase/voltas/20261227_transcricao_automatica.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -115015,6 +116174,14 @@
    "tarefas_trata_tipo",
    "tarefas_varrer_atrasos",
    "token_cron_valido",
+   "transcricao_avisar",
+   "transcricao_concluir",
+   "transcricao_conferir_config",
+   "transcricao_config",
+   "transcricao_falhar",
+   "transcricao_fechar_gasto",
+   "transcricao_pendentes",
+   "transcricao_reservar",
    "trg_recalc_deals_on_interaction",
    "trigger_auto_scorecard",
    "user_roles_guard_ultimo_admin",
@@ -118202,10 +119369,90 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "transcricao_config",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "transcricao_config",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_avisar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_conferir_config",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_fechar_gasto",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_trechos_validos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricoes_antigas",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registro_recusa_apagar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261227090000_registro_travado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "auditoria_recuperar_linhas",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "auditoria_recuperar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auditoria_recuperar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
    },
    {
     "kind": "revoke",
@@ -119737,11 +120984,59 @@
    },
    {
     "kind": "grant",
+    "privs": "select",
+    "object": "call_control_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "cleanup_old_logs",
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/voltas/20261227_retencao_parada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_reservar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_concluir",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "transcricao_falhar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261227_transcricao_automatica.sql"
    }
   ],
   "guards": [
@@ -120586,6 +121881,13 @@
    "gravacao_transcricoes": [],
    "gravacao_escutas": [],
    "ia_uso_diario": [],
+   "transcricao_gastos": [
+    "criado_em"
+   ],
+   "transcricao_meses": [],
+   "transcricoes_antigas": [
+    "created_at"
+   ],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -120870,6 +122172,11 @@
     "deal_pipeline_snapshots",
     "total_value_cents",
     "BIGINT"
+   ],
+   [
+    "transcricao_gastos",
+    "custo_usd",
+    "numeric(12,"
    ],
    [
     "tarefa_config",
@@ -121531,6 +122838,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `carga_bitrix_conferir_textos` chamada mas não definida nas migrations/types",
+    "where": [
+     "scripts/carga-ligacoes-bitrix/carga.py"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `carga_bitrix_gravacoes` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/carga-ligacoes-bitrix/carga.py"
@@ -121539,6 +122853,13 @@
    {
     "kind": "rpc",
     "msg": "RPC `carga_bitrix_ligacoes` chamada mas não definida nas migrations/types",
+    "where": [
+     "scripts/carga-ligacoes-bitrix/carga.py"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `carga_bitrix_textos` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/carga-ligacoes-bitrix/carga.py"
     ]
@@ -121633,27 +122954,6 @@
     "msg": "RPC `tools_rpc` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `transcricao_concluir` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/transcribe-recording/index.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `transcricao_falhar` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/transcribe-recording/index.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `transcricao_reservar` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/transcribe-recording/index.ts"
     ]
    },
    {
@@ -121801,7 +123101,8 @@
    "`rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`agent_status_history.status` tem valores ['available', 'away', 'busy', 'offline'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`outbox_entregas.status` tem valores ['entregue', 'enviando', 'erro', 'morto', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
-   "`gravacao_transcricoes.situacao` tem valores ['enviando', 'falhou', 'pronta'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`gravacao_transcricoes.situacao` tem valores ['enviando', 'falhou', 'pronta', 'sem_fala', 'sem_texto'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`transcricao_gastos.situacao` tem valores ['cobrado', 'incerto', 'nao_cobrado', 'reservado', 'servico_recusou'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -121813,7 +123114,7 @@
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`gravacoes_lista.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "207/225 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
+   "207/228 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -122435,7 +123736,7 @@
   },
   "scripts/carga-ligacoes-bitrix/carga.py": {
    "path": "scripts/carga-ligacoes-bitrix/carga.py",
-   "lines": 288,
+   "lines": 362,
    "exports": [
     "def ler_origem",
     "def montar",
@@ -122446,13 +123747,19 @@
     "def lotes",
     "def carregar_ligacoes",
     "def carregar_audios",
+    "def ler_textos",
+    "def montar_trechos",
+    "def carregar_textos",
+    "def resumo_textos",
     "def conferir",
     "def main"
    ],
    "rpc": [
     "carga_bitrix_conferir",
+    "carga_bitrix_conferir_textos",
     "carga_bitrix_gravacoes",
     "carga_bitrix_ligacoes",
+    "carga_bitrix_textos",
     "carga_bitrix_usuarios"
    ],
    "env": [
@@ -122462,6 +123769,42 @@
    "doc": "!/usr/bin/env python3",
    "temporal": [
     "with urllib.request.urlopen(req, timeout=300) as r:"
+   ]
+  },
+  "scripts/carga-ligacoes-bitrix/test_transcrever.py": {
+   "path": "scripts/carga-ligacoes-bitrix/test_transcrever.py",
+   "lines": 287,
+   "exports": [
+    "def mp3",
+    "class Servico",
+    "class Tratador",
+    "class Ensaio"
+   ],
+   "doc": "Ensaio de transcrever.py e da parte `textos` de carga.py com servico falso e dado ficticio: python3 -m unittest discover -s scripts/carga-ligacoes-bitrix"
+  },
+  "scripts/carga-ligacoes-bitrix/transcrever.py": {
+   "path": "scripts/carga-ligacoes-bitrix/transcrever.py",
+   "lines": 343,
+   "exports": [
+    "class Parar",
+    "def segundos_mp3",
+    "class Registro",
+    "def pedir",
+    "def nem_saiu",
+    "def transcrever",
+    "def segundos_previstos",
+    "def escolher",
+    "def espalhar",
+    "def rodar",
+    "def uma_rodada_por_vez",
+    "def main"
+   ],
+   "env": [
+    "ELEVENLABS_API_KEY"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "with urllib.request.urlopen(pedido, timeout=900) as r:"
    ]
   },
   "scripts/ci/base-da-publicacao.mjs": {
@@ -123236,6 +124579,23 @@
    ],
    "doc": "!/usr/bin/env node Etapa 021 (A-070) — move as senhas de tronco SIP do XOR antigo para o Vault. A senha antiga esta em voip_trunks.sip_password_encrypted (XOR base64 com a SUPABASE_SERVICE_ROLE_KEY como chave). Decifrar exige a chave viva, por isso este script e rodado pelo dono e nao por migration …",
    "uses_service_role": true
+  },
+  "scripts/recuperacao/auditoria_da_copia.py": {
+   "path": "scripts/recuperacao/auditoria_da_copia.py",
+   "lines": 80,
+   "exports": [
+    "def valor",
+    "def ler",
+    "def main"
+   ],
+   "env": [
+    "HELLO_CHAVE_SERVICO",
+    "HELLO_URL"
+   ],
+   "doc": "!/usr/bin/env python3",
+   "temporal": [
+    "with urllib.request.urlopen(pedido, timeout=60) as r:"
+   ]
   },
   "scripts/regras_negocio/generate.py": {
    "path": "scripts/regras_negocio/generate.py",
@@ -165479,6 +166839,26 @@
    "path": "supabase/migrations/20261227060000_avaliacao_nasce_rascunho.sql",
    "lines": 41
   },
+  "supabase/migrations/20261227070000_transcricao_automatica.sql": {
+   "path": "supabase/migrations/20261227070000_transcricao_automatica.sql",
+   "lines": 392,
+   "temporal": [
+    "and not (t.situacao in ('falhou', 'sem_texto') or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes'));",
+    "or ((t.situacao = 'falhou' or (t.situacao = 'enviando' and t.pedida_em < now() - interval '15 minutes'))",
+    "when 'config' then avisado_config_em is null or avisado_config_em < now() - interval '1 day'",
+    "when 'desistiu' then avisado_desistiu_em is null or avisado_desistiu_em < now() - interval '1 day' end;",
+    "when 'servico' then avisado_servico_em is null or avisado_servico_em < now() - interval '1 day'",
+    "when 1 then max(g.criado_em) < now() - interval '1 hour'",
+    "when 2 then max(g.criado_em) < now() - interval '6 hours'",
+    "where g.situacao = 'servico_recusou' and g.criado_em > now() - interval '30 minutes')"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql": {
+   "path": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
+   "lines": 162,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql": {
    "path": "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
    "lines": 21
@@ -165490,6 +166870,15 @@
     "delete from public.performance_metrics where created_at < now() - interval '30 days';"
    ],
    "uses_service_role": true
+  },
+  "supabase/migrations/20261227100000_auditoria_recuperada.sql": {
+   "path": "supabase/migrations/20261227100000_auditoria_recuperada.sql",
+   "lines": 72,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227110000_registro_guarda_anterior.sql": {
+   "path": "supabase/migrations/20261227110000_registro_guarda_anterior.sql",
+   "lines": 30
   },
   "supabase/migrations/20261227113000_retencao_parada.sql": {
    "path": "supabase/migrations/20261227113000_retencao_parada.sql",
@@ -165552,6 +166941,12 @@
    "path": "supabase/tests/agents_status_vocabulario_rls_test.sql",
    "lines": 59,
    "is_test": true
+  },
+  "supabase/tests/auditoria_recuperada_rls_test.sql": {
+   "path": "supabase/tests/auditoria_recuperada_rls_test.sql",
+   "lines": 71,
+   "is_test": true,
+   "uses_service_role": true
   },
   "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql": {
    "path": "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
@@ -166042,9 +167437,14 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/registro_guarda_anterior_rls_test.sql": {
+   "path": "supabase/tests/registro_guarda_anterior_rls_test.sql",
+   "lines": 82,
+   "is_test": true
+  },
   "supabase/tests/registro_protegido_rls_test.sql": {
    "path": "supabase/tests/registro_protegido_rls_test.sql",
-   "lines": 41,
+   "lines": 47,
    "is_test": true,
    "uses_service_role": true
   },
@@ -166132,6 +167532,29 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql": {
+   "path": "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
+   "lines": 115,
+   "is_test": true,
+   "uses_service_role": true
+  },
+  "supabase/tests/transcricao_automatica_rls_test.sql": {
+   "path": "supabase/tests/transcricao_automatica_rls_test.sql",
+   "lines": 220,
+   "is_test": true,
+   "temporal": [
+    "perform pg_temp.cobrar('ligada so dali em diante', (select automatica_desde <= now() and automatica_desde > now() - interval '1 day' from public.transcricao_con …",
+    "select pg_temp.id('g' || n), pg_temp.id(case when n % 2 = 1 then 's_ana' else 's_beto' end), format('recordings/tra-g%s.webm', n), 400, now() - interval '30 min …",
+    "update public.gravacao_transcricoes set pedida_em = now() - interval '20 minutes' where gravacao_id = pg_temp.id('g6');",
+    "update public.system_settings set value = jsonb_build_object('usd', 0.01, 'preco_hora', 0.36, 'automatica_desde', now() - interval '1 hour') where key = 'transc …",
+    "update public.system_settings set value = jsonb_build_object('usd', 0.16, 'preco_hora', 0.36, 'aviso_percentual', 70, 'automatica_desde', now() - interval '1 ho …",
+    "update public.transcricao_gastos set criado_em = now() - interval '31 minutes' where situacao = 'servico_recusou';",
+    "update public.transcricao_gastos set mes = (v_mes - interval '1 month')::date;",
+    "update public.transcricao_meses set avisado_config_em = now() - interval '25 hours';",
+    "update public.transcricao_meses set avisado_servico_em = now() - interval '25 hours';",
+    "values (pg_temp.id('g_antes'), pg_temp.id('s_ana'), 'recordings/tra-antes.webm', 400, null, now() - interval '2 hours'),"
+   ]
+  },
   "supabase/tests/unique_conversation_message_id_rls_test.sql": {
    "path": "supabase/tests/unique_conversation_message_id_rls_test.sql",
    "lines": 125,
@@ -166169,6 +167592,10 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/voltas/20261227_auditoria_recuperada.sql": {
+   "path": "supabase/voltas/20261227_auditoria_recuperada.sql",
+   "lines": 9
+  },
   "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql": {
    "path": "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
    "lines": 27
@@ -166181,9 +167608,13 @@
    "path": "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
    "lines": 6
   },
+  "supabase/voltas/20261227_registro_guarda_anterior.sql": {
+   "path": "supabase/voltas/20261227_registro_guarda_anterior.sql",
+   "lines": 14
+  },
   "supabase/voltas/20261227_registro_travado.sql": {
    "path": "supabase/voltas/20261227_registro_travado.sql",
-   "lines": 31,
+   "lines": 45,
    "temporal": [
     "delete from public.performance_metrics where created_at < now() - interval '30 days';",
     "delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;"
@@ -166210,6 +167641,18 @@
   "supabase/voltas/20261227_teto_diario_ia.sql": {
    "path": "supabase/voltas/20261227_teto_diario_ia.sql",
    "lines": 10
+  },
+  "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql": {
+   "path": "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
+   "lines": 11
+  },
+  "supabase/voltas/20261227_transcricao_automatica.sql": {
+   "path": "supabase/voltas/20261227_transcricao_automatica.sql",
+   "lines": 87,
+   "temporal": [
+    "or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')"
+   ],
+   "uses_service_role": true
   },
   "tests/e2e/auth.spec.ts": {
    "path": "tests/e2e/auth.spec.ts",
@@ -166515,10 +167958,47 @@
   }
  },
  "git": {
-  "sha": "090154bc2642aad8c143687281b5a86f520f5b34",
+  "sha": "bbeab163a951b539276a5131872acd3c9f876393",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "bbeab16",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)",
+    "files": [
+     "scripts/recuperacao/auditoria_da_copia.py",
+     "supabase/migrations/20261227070000_transcricao_automatica.sql",
+     "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
+     "supabase/migrations/20261227100000_auditoria_recuperada.sql",
+     "supabase/migrations/20261227110000_registro_guarda_anterior.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/auditoria_recuperada_rls_test.sql",
+     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+     "supabase/tests/registro_guarda_anterior_rls_test.sql",
+     "supabase/tests/registro_protegido_rls_test.sql",
+     "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
+     "supabase/tests/transcricao_automatica_rls_test.sql",
+     "supabase/voltas/20261227_auditoria_recuperada.sql",
+     "supabase/voltas/20261227_registro_guarda_anterior.sql",
+     "supabase/voltas/20261227_registro_travado.sql",
+     "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
+     "supabase/voltas/20261227_transcricao_automatica.sql"
+    ]
+   },
+   {
+    "sha": "76b34e9",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)",
+    "files": [
+     "scripts/carga-ligacoes-bitrix/README.md",
+     "scripts/carga-ligacoes-bitrix/carga.py",
+     "scripts/carga-ligacoes-bitrix/test_transcrever.py",
+     "scripts/carga-ligacoes-bitrix/transcrever.py"
+    ]
+   },
    {
     "sha": "090154b",
     "date": "2026-12-28",
@@ -167164,43 +168644,6 @@
      "supabase/tests/storage_objects_policies_rls_test.sql",
      "vercel.json"
     ]
-   },
-   {
-    "sha": "ddeb0c7",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): sobe o kit promo-tarefas da 0.19.28 para a 0.23.0 (#942)",
-    "files": [
-     ".promo-tarefas.lock",
-     "deno.lock",
-     "supabase/functions/_shared/promo-tarefas/api.ts",
-     "supabase/functions/_shared/promo-tarefas/banco.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/_shared/promo-tarefas/envelope.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-     "supabase/functions/_shared/promo-tarefas/validacao.ts",
-     "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
-     "supabase/functions/_shared/promo-tarefas/versionamento.ts",
-     "supabase/promo-tarefas/promo_acessos_modelo.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
-    ]
-   },
-   {
-    "sha": "da38a04",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs: roteiro da migração de formato das chaves do Supabase (#928)",
-    "files": [
-     "docs/runbooks/chaves-api-supabase.md"
-    ]
    }
   ],
   "hot_files": [
@@ -167210,7 +168653,7 @@
    ],
    [
     "supabase/migrations/manifest.json",
-    8
+    9
    ],
    [
     ".github/workflows/ci.yml",
@@ -167237,6 +168680,14 @@
     4
    ],
    [
+    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    3
+   ],
+   [
+    "scripts/carga-ligacoes-bitrix/README.md",
+    3
+   ],
+   [
     "scripts/ci/testes-em-producao.txt",
     3
    ],
@@ -167257,31 +168708,23 @@
     3
    ],
    [
+    "supabase/tests/registro_protegido_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/voltas/20261227_registro_travado.sql",
+    2
+   ],
+   [
+    "scripts/carga-ligacoes-bitrix/carga.py",
+    2
+   ],
+   [
     "tests/e2e/helpers/supabase-ficticio.mjs",
     2
    ],
    [
     "supabase/tests/retencao_logs_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/schema.ts",
-    2
-   ],
-   [
-    ".env.example",
-    2
-   ],
-   [
-    "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
     2
    ]
   ]

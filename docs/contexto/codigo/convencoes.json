@@ -19,7 +19,7 @@
   "servicos_logica": [
    "src/lib (90)",
    "src/integrations (3)",
-   "scripts/regras_negocio (2)"
+   "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
    "co-localizado (__tests__) (584)",
@@ -44,7 +44,7 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (50%)",
   "edge_functions": "kebab-case (100%)",
-  "tabelas": "snake_case (90%)"
+  "tabelas": "snake_case (89%)"
  },
  "barrels_index": 18,
  "extensao_componentes": [
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)",
+   "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)",
    "feat(login): a tela entra pela função de login (#974)",
    "ci(login): rotina manual que prova o login com a conta de teste (#975)",
-   "chore: inventario do estado real [auto] (#973)",
-   "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)",
-   "feat(login): a função de login confere a senha e registra o resultado (#971)"
+   "chore: inventario do estado real [auto] (#973)"
   ]
  },
  "pr_template": null,

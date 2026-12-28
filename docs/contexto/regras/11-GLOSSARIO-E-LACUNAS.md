@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `090154bc26` · branch `main` · 2026-12-28 20:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbeab163a9` · branch `main` · 2026-12-28 20:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -209,6 +209,9 @@
 | `topic_trends` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `tracker_matches` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `trackers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `transcricao_gastos` | Um registro por envio ao servico de transcricao. Reservado e incerto contam no teto do mes: na duvida, foi cobrado. | 7 colunas | migration |
+| `transcricao_meses` | Avisos de transcricao ja enviados. Um por mes: perto do teto e no teto. Um por dia: servico recusando, teto mal configurado e ligacao que falhou tres vezes. | 6 colunas | migration |
+| `transcricoes_antigas` | Texto das ligacoes do sistema anterior. Leitura so por transcricao_antiga(); escrita so pela carga. | 7 colunas | migration |
 | `unused_indexes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | types.ts |
 | `user_allowed_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `user_ip_restrictions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -304,10 +307,7 @@
 | `RecPeriod` (TS) | day \| week |  | `src/hooks/useVoipRecommendations.ts` |
 | `RecSeverity` (TS) | info \| warning \| critical |  | `src/hooks/useVoipRecommendations.ts` |
 | `RecCategory` (TS) | capacity \| quality \| infra \| process |  | `src/hooks/useVoipRecommendations.ts` |
-| `RecActionType` (TS) | link \| function \| acknowledge |  | `src/hooks/useVoipRecommendations.ts` |
-| `VoipProvider` (TS) | nvoip \| directcall \| totalvoice \| generic \| wavoip |  | `src/hooks/useVoipTrunks.ts` |
-| `WavoipStatus` (TS) | disconnected \| connecting \| connected \| calling \| active \| error |  | `src/hooks/useWavoipCall.ts` |
-| … +63 linhas — lista completa em `context.json` | | | |
+| … +66 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -412,8 +412,10 @@
 | edge | edge function `runtime-missing` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `send-email` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
 | edge | edge function `tools-edge` invocada mas não existe em supabase/functions/ | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `carga_bitrix_conferir_textos` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
 | rpc | RPC `carga_bitrix_gravacoes` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
 | rpc | RPC `carga_bitrix_ligacoes` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
+| rpc | RPC `carga_bitrix_textos` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
 | rpc | RPC `carga_bitrix_usuarios` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
 | rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
@@ -427,9 +429,6 @@
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
-| rpc | RPC `transcricao_concluir` chamada mas não definida nas migrations/types | `supabase/functions/transcribe-recording/index.ts` |
-| rpc | RPC `transcricao_falhar` chamada mas não definida nas migrations/types | `supabase/functions/transcribe-recording/index.ts` |
-| rpc | RPC `transcricao_reservar` chamada mas não definida nas migrations/types | `supabase/functions/transcribe-recording/index.ts` |
 | rpc | RPC `x` chamada mas não definida nas migrations/types | `scripts/inventario/gerar-rotas.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |
@@ -498,7 +497,8 @@
 - `rh_colaboradores_espelho.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `agent_status_history.status` tem valores ['available', 'away', 'busy', 'offline'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `outbox_entregas.status` tem valores ['entregue', 'enviando', 'erro', 'morto', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
-- `gravacao_transcricoes.situacao` tem valores ['enviando', 'falhou', 'pronta'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `gravacao_transcricoes.situacao` tem valores ['enviando', 'falhou', 'pronta', 'sem_fala', 'sem_texto'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `transcricao_gastos.situacao` tem valores ['cobrado', 'incerto', 'nao_cobrado', 'reservado', 'servico_recusou'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
@@ -510,7 +510,7 @@
 - `_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `gravacoes_lista.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 207/225 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
+- 207/228 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

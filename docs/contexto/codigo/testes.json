@@ -5,11 +5,11 @@
   "vitest",
   "playwright"
  ],
- "total": 718,
+ "total": 723,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
-  "pytest": 2,
+  "pytest": 3,
   "unit": 602
  },
  "onde_ficam": [
@@ -27,7 +27,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 5
+   "arquivos": 6
   }
  ],
  "arquivos": [
@@ -41,6 +41,13 @@
     "src/pages/Login.tsx"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "scripts/carga-ligacoes-bitrix/test_transcrever.py",
+   "tipo": "pytest",
+   "linhas": 287,
+   "testa": [],
+   "casos": 0
   },
   {
    "arquivo": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
@@ -5921,6 +5928,7 @@
   "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
   "supabase/tests/add_missing_fks_rls_test.sql",
   "supabase/tests/agents_status_vocabulario_rls_test.sql",
+  "supabase/tests/auditoria_recuperada_rls_test.sql",
   "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
   "supabase/tests/barramento_eventos_rls_test.sql",
   "supabase/tests/cadence_tick_rls_test.sql",
@@ -5994,6 +6002,7 @@
   "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
   "supabase/tests/recurring_holidays_rls_test.sql",
   "supabase/tests/redaction_log_rls_test.sql",
+  "supabase/tests/registro_guarda_anterior_rls_test.sql",
   "supabase/tests/registro_protegido_rls_test.sql",
   "supabase/tests/registro_travado_rls_test.sql",
   "supabase/tests/registros_nao_se_apagam_rls_test.sql",
@@ -6006,6 +6015,8 @@
   "supabase/tests/storage_objects_policies_rls_test.sql",
   "supabase/tests/sync_colaboradores_dp_rls_test.sql",
   "supabase/tests/teto_diario_ia_rls_test.sql",
+  "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
+  "supabase/tests/transcricao_automatica_rls_test.sql",
   "supabase/tests/unique_conversation_message_id_rls_test.sql",
   "supabase/tests/user_preferences_rls_test.sql",
   "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",

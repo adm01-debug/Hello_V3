@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 98,
+ "total": 100,
  "por_camada": {
   "data": 1,
   "integrations": 3,
   "lib": 90,
-  "python": 4
+  "python": 6
  },
  "arquivos": [
   {
@@ -15,17 +15,21 @@
    "exports": [
     "carregar_audios",
     "carregar_ligacoes",
+    "carregar_textos",
     "conferir",
     "inteiro",
     "ler_origem",
+    "ler_textos",
     "lotes",
     "main",
     "montar",
+    "montar_trechos",
     "resumo",
+    "resumo_textos",
     "Feito",
     "Hello"
    ],
-   "linhas": 288,
+   "linhas": 362,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -37,6 +41,69 @@
     "argparse",
     "pathlib",
     "urllib"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/carga-ligacoes-bitrix/transcrever.py",
+   "camada": "python",
+   "exports": [
+    "escolher",
+    "espalhar",
+    "main",
+    "nem_saiu",
+    "pedir",
+    "rodar",
+    "segundos_mp3",
+    "segundos_previstos",
+    "transcrever",
+    "uma_rodada_por_vez",
+    "Parar",
+    "Registro"
+   ],
+   "linhas": 343,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "ELEVENLABS_API_KEY"
+   ],
+   "externos": [
+    "argparse",
+    "carga",
+    "collections",
+    "pathlib",
+    "threading"
+   ],
+   "rotas_http": 0,
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
+  },
+  {
+   "arquivo": "scripts/recuperacao/auditoria_da_copia.py",
+   "camada": "python",
+   "exports": [
+    "ler",
+    "main",
+    "valor"
+   ],
+   "linhas": 80,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "HELLO_CHAVE_SERVICO",
+    "HELLO_URL"
+   ],
+   "externos": [
+    "argparse",
+    "pathlib"
    ],
    "rotas_http": 0,
    "usado_por": 0,

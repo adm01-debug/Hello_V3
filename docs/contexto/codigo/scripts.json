@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 52,
+ "total": 54,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -56,8 +56,17 @@
   },
   {
    "arquivo": "scripts/carga-ligacoes-bitrix/carga.py",
-   "descricao": "Carga unica das ligacoes antigas (Bitrix) no Hello, em duas partes independentes.",
-   "linhas": 288,
+   "descricao": "Carga unica das ligacoes antigas (Bitrix) no Hello, em partes independentes.",
+   "linhas": 362,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/carga-ligacoes-bitrix/transcrever.py",
+   "descricao": "Transcreve as ligacoes antigas (Bitrix) direto da copia local, sem levar o audio para o Hello.",
+   "linhas": 343,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -591,6 +600,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": false
+  },
+  {
+   "arquivo": "scripts/recuperacao/auditoria_da_copia.py",
+   "descricao": "Devolve ao Hello as linhas de auditoria que so existem na copia de 01/12/2026.",
+   "linhas": 80,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": true
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
