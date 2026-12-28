@@ -70,6 +70,30 @@ begin
   perform pg_temp.cobrar('trinta erros do mesmo endereco param o endereco', pg_temp.tentar('nova', '192.0.2.50'), 'parou: endereco');
   perform pg_temp.cobrar('e so ele', pg_temp.tentar('nova', '192.0.2.51'), '1/4');
 
+  -- ---- 3a. de onde a conta ja entrou, valem so os cinco erros dali -----------------------------------------
+  perform pg_temp.cobrar('hugo entra de casa', pg_temp.tentar('hugo', '192.0.2.70', 'certa'), '0/5');
+  for i in 71..74 loop v := pg_temp.quinto('hugo', '192.0.2.' || i); end loop;
+  perform pg_temp.cobrar('ataque de fora fecha a conta', v, '5/bloqueou conta 900');
+  perform pg_temp.cobrar('para quem chega de lugar novo', pg_temp.tentar('hugo', '192.0.2.75'), 'parou: conta 900');
+  perform pg_temp.cobrar('de casa, ela ve a conta aberta', public.login_situacao('hugo@teste.local', '192.0.2.70') - 'attempts', '{"locked": false, "remaining_attempts": 5}'::jsonb);
+  perform pg_temp.cobrar('de casa, errar continua contando', pg_temp.quinto('hugo', '192.0.2.70'), '5/bloqueou conta_e_endereco 60');
+  perform pg_temp.passou('61 seconds');
+  perform pg_temp.cobrar('de casa, ela entra', pg_temp.tentar('hugo', '192.0.2.70', 'certa'), '0/5');
+
+  perform pg_temp.tentar('iris', '192.0.2.80', 'certa');
+  for i in 1..30 loop perform pg_temp.tentar('y' || i, '192.0.2.80'); end loop;
+  perform pg_temp.cobrar('escritorio com trinta erros: conta sem historico ali para', pg_temp.tentar('novata', '192.0.2.80'), 'parou: endereco');
+  perform pg_temp.cobrar('quem entra sempre dali entra', pg_temp.tentar('iris', '192.0.2.80', 'certa'), '0/5');
+  perform pg_temp.cobrar('com os cinco erros de sempre', pg_temp.quinto('iris', '192.0.2.80') || ' ' || pg_temp.tentar('iris', '192.0.2.80'), '5/bloqueou conta_e_endereco 60 parou: conta_e_endereco 60');
+
+  insert into public.login_attempts (email, ip_address, success) values ('julia@teste.local', '2001:db8:7:7::5', true);
+  perform pg_temp.cobrar('acerto antigo, sem rede gravada, conta pela rede do endereco', (select string_agg(public.login_rede_conhecida('julia@teste.local', x)::text, ' ' order by n)
+    from unnest(array['2001:db8:7:7::/64', '2001:db8:7:8::/64']) with ordinality t(x, n)), 'true false');
+  perform pg_temp.tentar('julia', '0.0.0.0', 'certa'); perform pg_temp.tentar('julia', null, 'certa');
+  perform pg_temp.cobrar('sem saber de onde veio, nao e conhecido', public.login_rede_conhecida('julia@teste.local', '0.0.0.0') or public.login_rede_conhecida('julia@teste.local', 'desconhecido'), false);
+  perform pg_temp.passou('31 days');
+  perform pg_temp.cobrar('depois de trinta dias deixa de valer', public.login_rede_conhecida('julia@teste.local', '2001:db8:7:7::/64') or public.login_rede_conhecida('iris@teste.local', '192.0.2.80'), false);
+
   -- ---- 3b. IPv6: trocar de endereco dentro da mesma rede nao escapa nem trava a conta alheia ---------------
   perform pg_temp.cobrar('o que e o mesmo endereco', (select string_agg(coalesce(public.login_rede(x), 'nulo'), ' ' order by n) from unnest(array['192.0.2.1', '::ffff:192.0.2.1', '2001:db8:1:2::1', '2001:DB8:1:2:ffff:1:2:3', '2001:db8:1:3::1', 'nao-e-ip', '', null]) with ordinality t(x, n)),
     '192.0.2.1 192.0.2.1 2001:db8:1:2::/64 2001:db8:1:2::/64 2001:db8:1:3::/64 nao-e-ip desconhecido desconhecido');
@@ -108,6 +132,7 @@ begin
   perform pg_temp.cobrar('so o servidor chama', (select string_agg(r || ':' || has_function_privilege(r, f, 'execute'), ' ' order by r, f) from unnest(array['anon', 'authenticated', 'service_role']) r,
     unnest(array['public.login_reservar(text,text,text)', 'public.login_concluir(uuid,text)', 'public.login_situacao(text,text)']) f),
     'anon:false anon:false anon:false authenticated:false authenticated:false authenticated:false service_role:true service_role:true service_role:true');
+  perform pg_temp.cobrar('ninguem de fora pergunta de onde a conta entra', has_function_privilege('anon', 'public.login_rede_conhecida(text,text)', 'execute') or has_function_privilege('authenticated', 'public.login_rede_conhecida(text,text)', 'execute'), false);
 
   raise notice 'OK login_por_conta_e_endereco: todos os casos';
 end
