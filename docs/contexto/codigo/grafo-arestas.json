@@ -1867,6 +1867,9 @@
    "src/components/ui/card.tsx",
    "src/hooks/useAgentRanking.ts"
   ],
+  "src/components/recordings/MarcaDaTranscricao.tsx": [
+   "src/components/ui/badge.tsx"
+  ],
   "src/components/recordings/TranscriptionDialog.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -3021,6 +3024,10 @@
    "src/lib/dialer/dialing-gate.ts",
    "src/lib/logger.ts",
    "src/lib/webrtc-config.ts"
+  ],
+  "src/hooks/useSituacaoDaTranscricao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useSkills.ts": [
    "src/integrations/supabase/client.ts",
@@ -4253,6 +4260,7 @@
   ],
   "src/pages/Recordings.tsx": [
    "src/components/layout/NeonPageHeader.tsx",
+   "src/components/recordings/MarcaDaTranscricao.tsx",
    "src/components/recordings/TranscriptionDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4263,6 +4271,7 @@
    "src/components/ui/table.tsx",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useRecordings.ts",
+   "src/hooks/useSituacaoDaTranscricao.ts",
    "src/lib/safe-date.ts",
    "src/lib/utils.ts"
   ],
@@ -5741,10 +5750,16 @@
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/cron-db-token.ts",
    "supabase/functions/_shared/gravacao.ts",
-   "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/tracker-detection.ts",
    "supabase/functions/_shared/validator.ts",
+   "supabase/functions/transcribe-recording/transcrever.ts",
+   "supabase/functions/transcribe-recording/trechos.ts"
+  ],
+  "supabase/functions/transcribe-recording/transcrever.ts": [
+   "supabase/functions/_shared/gravacao.ts",
+   "supabase/functions/_shared/resilience.ts",
    "supabase/functions/transcribe-recording/trechos.ts"
   ],
   "supabase/functions/translate-summary/index.ts": [

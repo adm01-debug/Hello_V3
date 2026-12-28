@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7ec5ea67cae72c6c0c32ba1464508d3af08c79b2",
+  "sha": "41e3dfaaac2be5a1675dfcbdd25e2097761abb9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-28 21:08 UTC",
-  "files_total": 2483,
-  "code_files": 2233,
-  "code_lines": 284505
+  "generated_at": "2026-12-28 21:16 UTC",
+  "files_total": 2487,
+  "code_files": 2237,
+  "code_lines": 284786
  },
  "version": "1.3.2",
- "facts_hash": "0f527a3e5215794e",
+ "facts_hash": "a4b432b74e20d665",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,8 +204,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 890,
-   ".tsx": 765,
+   ".ts": 892,
+   ".tsx": 767,
    ".sql": 518,
    ".mjs": 49,
    ".py": 9,
@@ -42194,6 +42194,7 @@
     "file": "src/pages/Recordings.tsx",
     "component": "Recordings",
     "tables_transitive": [
+     "gravacao_transcricoes",
      "gravacoes_lista"
     ],
     "invokes_transitive": [
@@ -42204,7 +42205,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 25
+    "deps_count": 27
    },
    {
     "path": "",
@@ -45418,7 +45419,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 411,
+  "components_count": 413,
   "hooks": [
    {
     "name": "useContacts",
@@ -46201,6 +46202,10 @@
     "file": "src/hooks/useShifts.ts"
    },
    {
+    "name": "useSituacaoDaTranscricao",
+    "file": "src/hooks/useSituacaoDaTranscricao.ts"
+   },
+   {
     "name": "useSkills",
     "file": "src/hooks/useSkills.ts"
    },
@@ -46717,8 +46722,8 @@
   },
   {
    "module": "src/components",
-   "files": 411,
-   "lines": 49341,
+   "files": 413,
+   "lines": 49399,
    "tables": [
     "accounts",
     "agent_goals",
@@ -46986,8 +46991,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 415,
-   "lines": 54772,
+   "files": 416,
+   "lines": 54804,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -47059,6 +47064,7 @@
     "geo_restrictions",
     "geo_settings",
     "goal_violations",
+    "gravacao_transcricoes",
     "gravacoes_lista",
     "hold_alert_settings",
     "hold_events",
@@ -47174,10 +47180,10 @@
    "docs": [
     "useColaboradores.ts: Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.",
     "usePageVisibility.ts: usePageVisibility — retorna `true` quando a aba está visível. Fonte: Page Visibility API (document.visibilityState). Uso típico: const isVisible = usePageVisibility(); useEffect(() => { if (!isVisible) return; // subscribe... }, [isVisible]); SSR-safe: assume visível quando `document` não existe.",
+    "useSituacaoDaTranscricao.ts: Situação da transcrição de cada gravação da tela: `pronta`, `enviando`, `falhou`, `sem_texto` ou `sem_fala`.",
     "useVoicePreferences.ts: Preferências do assistente de voz sincronizadas com o perfil do usuário. Estratégia local-first: o estado local responde imediatamente e a persistência remota (`public.user_profiles`) acontece em segundo plano. O histórico de comandos é fundido entre estação local e perfil, para que um agente veja s …",
     "useFinancialImpact.property.test.ts: Property-based tests para os helpers puros do módulo Financial Impact. Invariantes cobertos: linearidade de summarize, aditividade parcial, coerência de ROI/CAC/lucro e propriedades de `pct` (identidade, simetria de sinal, robustez a previous=0, monotonicidade).",
-    "useSLA.compliance.test.ts: Etapa 112 (A-039): adiar ou fechar a conversa atrasada nao pode \"subir\" a conformidade. A conta passa a considerar so o que tinha prazo e ja venceu.",
-    "useScorecards.transicao.test.tsx: Etapa 125 (A-126): a transicao de status do scorecard e draft -> submitted -> approved. Antes o hook mandava qualquer valor para o banco e o fluxo pulava etapa ou voltava sem aviso."
+    "useSLA.compliance.test.ts: Etapa 112 (A-039): adiar ou fechar a conversa atrasada nao pode \"subir\" a conformidade. A conta passa a considerar so o que tinha prazo e ja venceu."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -47287,7 +47293,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8890,
+   "lines": 8896,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -47489,7 +47495,7 @@
   {
    "module": "src/pages",
    "files": 176,
-   "lines": 27671,
+   "lines": 27677,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -47726,8 +47732,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 419,
-   "lines": 52340,
+   "files": 420,
+   "lines": 52519,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48790,7 +48796,7 @@
      "supabase/functions/generate-coaching/handler.ts",
      "supabase/functions/generate-meeting-summary/index.ts",
      "supabase/functions/redact-sensitive-audio/handler.ts",
-     "supabase/functions/transcribe-recording/index.ts"
+     "supabase/functions/transcribe-recording/transcrever.ts"
     ],
     "ref": [
      "src/hooks/useCallSession.ts"
@@ -49259,6 +49265,11 @@
     ],
     "insert": [
      "supabase/functions/check-goals/index.ts"
+    ]
+   },
+   "gravacao_transcricoes": {
+    "select": [
+     "src/hooks/useSituacaoDaTranscricao.ts"
     ]
    },
    "gravacoes_lista": {
@@ -50714,6 +50725,10 @@
    "geo_settings": [
     "id"
    ],
+   "gravacao_transcricoes": [
+    "gravacao_id",
+    "situacao"
+   ],
    "gravacoes_lista": [
     "gravacao_id",
     "ligacao_id",
@@ -52082,13 +52097,16 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "transcricao_concluir": [
-    "supabase/functions/transcribe-recording/index.ts"
+    "supabase/functions/transcribe-recording/transcrever.ts"
    ],
    "transcricao_falhar": [
+    "supabase/functions/transcribe-recording/transcrever.ts"
+   ],
+   "transcricao_pendentes": [
     "supabase/functions/transcribe-recording/index.ts"
    ],
    "transcricao_reservar": [
-    "supabase/functions/transcribe-recording/index.ts"
+    "supabase/functions/transcribe-recording/transcrever.ts"
    ],
    "voip_trunk_secret_delete": [
     "supabase/functions/_shared/sip-secret.ts"
@@ -52581,10 +52599,6 @@
    {
     "file": "supabase/functions/global-load-test/index.ts",
     "count": 1
-   },
-   {
-    "file": "supabase/functions/transcribe-recording/index.ts",
-    "count": 1
    }
   ],
   "cascade_chains": {
@@ -52776,7 +52790,6 @@
    "evento_publicacao_falha",
    "gate_ctx",
    "gravacao_escutas",
-   "gravacao_transcricoes",
    "ia_uso_diario",
    "index_usage",
    "migration_rollbacks",
@@ -58628,15 +58641,23 @@
    },
    {
     "file": "supabase/functions/transcribe-recording/index.ts",
+    "text": "* A tarefa roda a cada 5 minutos e a funcao vive no maximo 150 s: depois disto nao comeca outra. */"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/index.ts",
     "text": "Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo"
    },
    {
-    "file": "supabase/functions/transcribe-recording/index.ts",
-    "text": "Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo."
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "text": "limite do servico: ninguem perde a vez · sem_fala = cobrado, e nao adianta repetir."
    },
    {
-    "file": "supabase/functions/transcribe-recording/index.ts",
-    "text": "transcricao (o texto e o dado de negocio; o match e derivado)."
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "text": "Quem chama ja conferiu a permissao."
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "text": "Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo."
    },
    {
     "file": "supabase/functions/validate-geo/decide.ts",
@@ -67689,6 +67710,11 @@
     "value": "30"
    },
    {
+    "file": "src/hooks/useSituacaoDaTranscricao.ts",
+    "name": "POR_PEDIDO",
+    "value": "100"
+   },
+   {
     "file": "src/hooks/useSurveys.ts",
     "name": "SURVEY_COLUMNS",
     "value": "'id, name, survey_type, description, questions, is_active'"
@@ -68420,6 +68446,21 @@
    },
    {
     "file": "supabase/functions/transcribe-recording/index.ts",
+    "name": "SEGREDO_CRON",
+    "value": "'transcricao_cron_token'"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/index.ts",
+    "name": "PRAZO_DA_FILA_MS",
+    "value": "25"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/index.ts",
+    "name": "POR_RODADA",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
     "name": "MAX_AUDIO_BYTES",
     "value": "25"
    },
@@ -73739,11 +73780,77 @@
    {
     "file": "supabase/functions/transcribe-recording/index.ts",
     "field": "situacao",
+    "value": "recusada",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/index.ts",
+    "field": "situacao",
     "value": "pronta",
     "kind": "compara"
    },
    {
     "file": "supabase/functions/transcribe-recording/index.ts",
+    "field": "situacao",
+    "value": "pronta",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "pronta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "recusada",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "recusada",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "pronta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "pronta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "pronta",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "sem_texto",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "configuracao_invalida",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
+    "field": "situacao",
+    "value": "sem_fala",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/transcrever.ts",
     "field": "situacao",
     "value": "reservada",
     "kind": "compara"
@@ -76933,6 +77040,30 @@
    {
     "file": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
     "name": "usuario sem permissao nao ve o formulario de adicao"
+   },
+   {
+    "file": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+    "name": "MarcaDaTranscricao"
+   },
+   {
+    "file": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+    "name": "teto do mês: explica e diz o que fazer"
+   },
+   {
+    "file": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+    "name": "%s: sem marca"
+   },
+   {
+    "file": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+    "name": "useSituacaoDaTranscricao"
+   },
+   {
+    "file": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+    "name": "junta os pedidos de 100 em 100"
+   },
+   {
+    "file": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+    "name": "banco sem a tabela liberada: a lista segue sem marca"
    },
    {
     "file": "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
@@ -95280,11 +95411,43 @@
    },
    {
     "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
-    "name": "resposta vazia do servico e falha: nada guardado e a vaga volta"
+    "name": "sem fala: diz isso, guarda como cobrada e nao repete"
    },
    {
     "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
-    "name": "servico recusa: 503 e a vaga volta para nova tentativa"
+    "name": "falha do servico: a vaga volta, e o gasto so conta quando pode ter sido cobrado"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "teto do mes: 429 com o motivo, sem ler nem enviar o audio"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "teto mal configurado: 503 com o motivo, sem ler nem enviar o audio"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "tarefa agendada: transcreve a fila sem pessoa, e o teto so marca"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "tarefa agendada: arquivo ausente conta como tentativa e nao segura a fila"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "tarefa agendada: servico recusando para na primeira"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "tarefa agendada: teto mal configurado para na primeira, sem enviar"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "tarefa agendada: sem a chave do servico nao reserva nada"
+   },
+   {
+    "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "name": "token que o banco nao reconhece cai no caminho de quem esta logado"
    },
    {
     "file": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
@@ -112479,11 +112642,26 @@
      "erro": [
       "compara:src/pages/Recordings.tsx"
      ],
+     "recusada": [
+      "compara:supabase/functions/transcribe-recording/index.ts",
+      "escreve:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
      "pronta": [
-      "compara:supabase/functions/transcribe-recording/index.ts"
+      "compara:supabase/functions/transcribe-recording/index.ts",
+      "compara:supabase/functions/transcribe-recording/transcrever.ts",
+      "escreve:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
+     "sem_texto": [
+      "compara:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
+     "configuracao_invalida": [
+      "compara:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
+     "sem_fala": [
+      "compara:supabase/functions/transcribe-recording/transcrever.ts"
      ],
      "reservada": [
-      "compara:supabase/functions/transcribe-recording/index.ts"
+      "compara:supabase/functions/transcribe-recording/transcrever.ts"
      ]
     },
     "stage": {
@@ -122631,9 +122809,24 @@
    },
    {
     "kind": "status",
+    "msg": "valor `recusada` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/transcribe-recording/index.ts",
+     "escreve:supabase/functions/transcribe-recording/transcrever.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `configuracao_invalida` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/transcribe-recording/transcrever.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `reservada` para `situacao` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:supabase/functions/transcribe-recording/index.ts"
+     "compara:supabase/functions/transcribe-recording/transcrever.ts"
     ]
    },
    {
@@ -123158,13 +123351,6 @@
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/global-load-test/index.ts"
-    ]
-   },
-   {
-    "kind": "dinâmico",
-    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
-     "supabase/functions/transcribe-recording/index.ts"
     ]
    },
    {
@@ -130122,9 +130308,30 @@
     "function PerformanceEvolutionChart"
    ]
   },
+  "src/components/recordings/MarcaDaTranscricao.tsx": {
+   "path": "src/components/recordings/MarcaDaTranscricao.tsx",
+   "lines": 14,
+   "exports": [
+    "function MarcaDaTranscricao"
+   ]
+  },
   "src/components/recordings/TranscriptionDialog.tsx": {
    "path": "src/components/recordings/TranscriptionDialog.tsx",
    "lines": 222
+  },
+  "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx": {
+   "path": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "doc": "A ligação que passou do teto do mês diz por quê, e a falta da marca nunca derruba a lista.",
+   "tests": [
+    "MarcaDaTranscricao",
+    "teto do mês: explica e diz o que fazer",
+    "%s: sem marca",
+    "useSituacaoDaTranscricao",
+    "junta os pedidos de 100 em 100",
+    "banco sem a tabela liberada: a lista segue sem marca"
+   ]
   },
   "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx": {
    "path": "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
@@ -138632,6 +138839,35 @@
     "invoke("
    ]
   },
+  "src/hooks/useSituacaoDaTranscricao.ts": {
+   "path": "src/hooks/useSituacaoDaTranscricao.ts",
+   "lines": 32,
+   "exports": [
+    "function useSituacaoDaTranscricao"
+   ],
+   "tables": [
+    {
+     "table": "gravacao_transcricoes",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "gravacao_transcricoes": [
+     "gravacao_id",
+     "situacao"
+    ]
+   },
+   "params": [
+    {
+     "name": "POR_PEDIDO",
+     "value": "100"
+    }
+   ],
+   "doc": "Situação da transcrição de cada gravação da tela: `pronta`, `enviando`, `falhou`, `sem_texto` ou `sem_fala`.",
+   "hooks": [
+    "useSituacaoDaTranscricao"
+   ]
+  },
   "src/hooks/useSkills.ts": {
    "path": "src/hooks/useSkills.ts",
    "lines": 103,
@@ -144122,7 +144358,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8756,
+   "lines": 8762,
    "exports": [
     "type Json",
     "type Database",
@@ -150370,7 +150606,7 @@
   },
   "src/pages/Recordings.tsx": {
    "path": "src/pages/Recordings.tsx",
-   "lines": 193,
+   "lines": 197,
    "exports": [
     "function Recordings"
    ],
@@ -151471,7 +151707,7 @@
   },
   "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx": {
    "path": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-   "lines": 128,
+   "lines": 129,
    "is_test": true,
    "errors": [
     ")).toBeNull();\n  });\n\n  it(",
@@ -151492,7 +151728,7 @@
   },
   "src/pages/__tests__/Recordings.pagination.test.tsx": {
    "path": "src/pages/__tests__/Recordings.pagination.test.tsx",
-   "lines": 56,
+   "lines": 57,
    "is_test": true,
    "rule_comments": [
     "A regra de quem ouve o quê é do banco; a tela só respeita o campo."
@@ -161940,12 +162176,8 @@
   },
   "supabase/functions/transcribe-recording/index.ts": {
    "path": "supabase/functions/transcribe-recording/index.ts",
-   "lines": 269,
+   "lines": 239,
    "tables": [
-    {
-     "table": "call_transcriptions",
-     "op": "select"
-    },
     {
      "table": "trackers",
      "op": "select"
@@ -161960,13 +162192,6 @@
     }
    ],
    "table_cols": {
-    "call_transcriptions": [
-     "end_time",
-     "gravacao_id",
-     "speaker",
-     "start_time",
-     "text"
-    ],
     "trackers": [
      "id",
      "is_active",
@@ -161981,18 +162206,80 @@
      "tracker_id"
     ]
    },
-   "dyn_from": 1,
    "rpc": [
     "gravacao_registrar_escuta",
-    "transcricao_concluir",
-    "transcricao_falhar",
-    "transcricao_reservar"
+    "transcricao_pendentes"
    ],
    "env": [
     "ELEVENLABS_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "SEGREDO_CRON",
+     "value": "'transcricao_cron_token'"
+    },
+    {
+     "name": "PRAZO_DA_FILA_MS",
+     "value": "25"
+    },
+    {
+     "name": "POR_RODADA",
+     "value": "5"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "recusada",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "pronta",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "pronta",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* A tarefa roda a cada 5 minutos e a funcao vive no maximo 150 s: depois disto nao comeca outra. */",
+    "Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/transcribe-recording/transcrever.ts": {
+   "path": "supabase/functions/transcribe-recording/transcrever.ts",
+   "lines": 134,
+   "exports": [
+    "type Admin",
+    "type Resultado",
+    "function transcreverGravacao"
+   ],
+   "tables": [
+    {
+     "table": "call_transcriptions",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "call_transcriptions": [
+     "end_time",
+     "gravacao_id",
+     "speaker",
+     "start_time",
+     "text"
+    ]
+   },
+   "rpc": [
+    "transcricao_concluir",
+    "transcricao_falhar",
+    "transcricao_reservar"
    ],
    "params": [
     {
@@ -162004,6 +162291,46 @@
     {
      "field": "situacao",
      "value": "pronta",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "recusada",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "recusada",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "pronta",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "pronta",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "pronta",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "sem_texto",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "configuracao_invalida",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "sem_fala",
      "kind": "compara"
     },
     {
@@ -162013,11 +162340,10 @@
     }
    ],
    "rule_comments": [
-    "Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo",
-    "Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo.",
-    "transcricao (o texto e o dado de negocio; o match e derivado)."
-   ],
-   "uses_service_role": true
+    "limite do servico: ninguem perde a vez · sem_fala = cobrado, e nao adianta repetir.",
+    "Quem chama ja conferiu a permissao.",
+    "Ligacao longa passa dos 15 s do prazo padrao, e cada nova tentativa seria cobrada de novo."
+   ]
   },
   "supabase/functions/transcribe-recording/trechos.ts": {
    "path": "supabase/functions/transcribe-recording/trechos.ts",
@@ -162058,7 +162384,7 @@
   },
   "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts": {
    "path": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
-   "lines": 189,
+   "lines": 264,
    "is_test": true,
    "params": [
     {
@@ -162088,8 +162414,16 @@
     "sem a chave do servico: 503 claro, sem ler o audio",
     "montarTrechos: sem words guarda o texto inteiro; resposta vazia nao inventa trecho",
     "pedido simultaneo: 409, sem ler nem enviar o audio e sem mexer na vaga de quem chegou antes",
-    "resposta vazia do servico e falha: nada guardado e a vaga volta",
-    "servico recusa: 503 e a vaga volta para nova tentativa",
+    "sem fala: diz isso, guarda como cobrada e nao repete",
+    "falha do servico: a vaga volta, e o gasto so conta quando pode ter sido cobrado",
+    "teto do mes: 429 com o motivo, sem ler nem enviar o audio",
+    "teto mal configurado: 503 com o motivo, sem ler nem enviar o audio",
+    "tarefa agendada: transcreve a fila sem pessoa, e o teto so marca",
+    "tarefa agendada: arquivo ausente conta como tentativa e nao segura a fila",
+    "tarefa agendada: servico recusando para na primeira",
+    "tarefa agendada: teto mal configurado para na primeira, sem enviar",
+    "tarefa agendada: sem a chave do servico nao reserva nada",
+    "token que o banco nao reconhece cai no caminho de quem esta logado",
     "reserva perdida para outra chamada: nao diz que transcreveu",
     "caminho que sobe de pasta ou arquivo ausente: 404, sem reservar nem ler"
    ],
@@ -168116,10 +168450,30 @@
   }
  },
  "git": {
-  "sha": "7ec5ea67cae72c6c0c32ba1464508d3af08c79b2",
+  "sha": "41e3dfaaac2be5a1675dfcbdd25e2097761abb9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "41e3dfa",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)",
+    "files": [
+     "docs/agentes/telefonia-voip.md",
+     "docs/edge-functions/README.md",
+     "src/components/recordings/MarcaDaTranscricao.tsx",
+     "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+     "src/hooks/useSituacaoDaTranscricao.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/Recordings.tsx",
+     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+     "src/pages/__tests__/Recordings.pagination.test.tsx",
+     "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+     "supabase/functions/transcribe-recording/index.ts",
+     "supabase/functions/transcribe-recording/transcrever.ts"
+    ]
+   },
    {
     "sha": "7ec5ea6",
     "date": "2026-12-28",
@@ -168752,25 +169106,12 @@
      "src/components/gamification/AgentGoalsProgress.tsx",
      "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx"
     ]
-   },
-   {
-    "sha": "920e2b0",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(gravacoes): tela diz \"em preparação\" enquanto a lista não existe no banco (#947)",
-    "files": [
-     "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-     "src/hooks/useRecordings.ts",
-     "src/pages/Recordings.tsx",
-     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-     "src/pages/__tests__/Recordings.pagination.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    12
+    13
    ],
    [
     "supabase/migrations/manifest.json",
@@ -168797,6 +169138,10 @@
     5
    ],
    [
+    "supabase/functions/transcribe-recording/index.ts",
+    3
+   ],
+   [
     "scripts/ci/testes-em-producao.txt",
     3
    ],
@@ -168811,6 +169156,18 @@
    [
     "scripts/ci/apply-migrations.sh",
     3
+   ],
+   [
+    "docs/agentes/telefonia-voip.md",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    2
    ],
    [
     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
@@ -168830,22 +169187,6 @@
    ],
    [
     "tests/e2e/helpers/supabase-ficticio.mjs",
-    2
-   ],
-   [
-    "supabase/tests/retencao_logs_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/schema.ts",
-    2
-   ],
-   [
-    ".env.example",
     2
    ]
   ]

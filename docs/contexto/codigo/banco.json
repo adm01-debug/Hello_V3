@@ -12796,11 +12796,11 @@
     "gravacao_id->call_recordings"
    ],
    "criada_em": "20261227010000_gravacoes_acesso_por_papel.sql",
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "hold_alert_settings": {
    "colunas": {
@@ -24133,6 +24133,11 @@
   },
   {
    "nome": "transcricao_falhar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "transcricao_pendentes",
    "definida": true,
    "usada_em": 1
   },

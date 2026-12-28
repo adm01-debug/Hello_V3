@@ -2595,8 +2595,8 @@
   {
    "nome": "transcribe-recording",
    "entrada": "supabase/functions/transcribe-recording/index.ts",
-   "arquivos": 2,
-   "linhas": 304,
+   "arquivos": 3,
+   "linhas": 408,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2610,6 +2610,7 @@
     "gravacao_registrar_escuta",
     "transcricao_concluir",
     "transcricao_falhar",
+    "transcricao_pendentes",
     "transcricao_reservar"
    ],
    "env": [
@@ -2627,6 +2628,7 @@
     "ai-body-schemas.ts",
     "contract.ts",
     "cors.ts",
+    "cron-db-token.ts",
     "gravacao.ts",
     "resilience.ts",
     "tracker-detection.ts",

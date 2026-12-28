@@ -7,12 +7,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (320)",
+   "src/components (321)",
    "src/pages (132)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (197)",
+   "src/hooks (198)",
    "src/components (11)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (584)",
+   "co-localizado (__tests__) (585)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 18,
  "extensao_componentes": [
-  ".tsx (460)"
+  ".tsx (461)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)",
    "feat(banco): tentativas de login contadas por conta e endereço (#976)",
    "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)",
    "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)",
-   "feat(login): a tela entra pela função de login (#974)",
-   "ci(login): rotina manual que prova o login com a conta de teste (#975)"
+   "feat(login): a tela entra pela função de login (#974)"
   ]
  },
  "pr_template": null,

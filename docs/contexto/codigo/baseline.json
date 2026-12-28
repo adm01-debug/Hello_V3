@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7ec5ea67cae72c6c0c32ba1464508d3af08c79b2",
+  "commit": "41e3dfaaac2be5a1675dfcbdd25e2097761abb9a",
   "branch": "main",
-  "data_commit": "2026-12-28T20:56:08Z",
+  "data_commit": "2026-12-28T21:01:09Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "41e3dfa",
+    "data": "2026-12-28",
+    "assunto": "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)"
+   },
    {
     "sha": "7ec5ea6",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "59b07fe",
     "data": "2026-12-27",
     "assunto": "test(edge): teste de contrato nas 28 edges restantes e allowlist de teste de 29 para 1 (#935)"
-   },
-   {
-    "sha": "a7d8380",
-    "data": "2026-12-27",
-    "assunto": "fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)"
    }
   ],
-  "arquivos_mudados_7d": 490,
+  "arquivos_mudados_7d": 494,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 274
+    "mudancas": 273
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 55
+    "mudancas": 57
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "bun.lock",
@@ -238,15 +238,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "docs/agentes/telefonia-voip.md",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 8
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/Recordings.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2433,
-  "arquivos_codigo": 1714,
-  "linhas_codigo": 232939,
+  "arquivos_total": 2437,
+  "arquivos_codigo": 1718,
+  "linhas_codigo": 233220,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 88,
-  "componentes": 460,
-  "hooks": 217,
+  "componentes": 461,
+  "hooks": 218,
   "edge_functions": 101,
   "tabelas": 189,
   "migrations": 395,
   "cron_jobs": 36,
-  "testes": 724,
+  "testes": 725,
   "workflows": 10,
   "scripts": 54,
   "docs_md": 153
@@ -415,8 +415,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 411,
-   "linhas": 49341
+   "arquivos": 413,
+   "linhas": 49399
   },
   "src/contexts": {
    "arquivos": 7,
@@ -427,12 +427,12 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 415,
-   "linhas": 54772
+   "arquivos": 416,
+   "linhas": 54804
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8890
+   "linhas": 8896
   },
   "src/lib": {
    "arquivos": 189,
@@ -444,7 +444,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 27671
+   "linhas": 27677
   },
   "src/routes": {
    "arquivos": 5,
@@ -455,8 +455,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 419,
-   "linhas": 52340
+   "arquivos": 420,
+   "linhas": 52519
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -478,7 +478,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8756
+   "linhas": 8762
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -579,7 +579,7 @@
  ],
  "qualidade": {
   "any": 147,
-  "console_log": 196,
+  "console_log": 197,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

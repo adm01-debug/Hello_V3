@@ -4050,17 +4050,21 @@
     "useEffect",
     "useMemo",
     "usePageTitle",
+    "useQuery",
     "useRecordings",
     "useRef",
     "useSearchParams",
+    "useSituacaoDaTranscricao",
     "useState"
    ],
    "hooks_locais": [
     "useAuditLog",
     "usePageTitle",
-    "useRecordings"
+    "useRecordings",
+    "useSituacaoDaTranscricao"
    ],
    "tabelas": [
+    "gravacao_transcricoes",
     "gravacoes_lista"
    ],
    "rpcs": [
@@ -4078,7 +4082,7 @@
     "searchbox",
     "status"
    ],
-   "arquivos_puxados": 25
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 724,
+ "total": 725,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 602
+  "unit": 603
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 584
+   "arquivos": 585
   },
   {
    "padrao": "tests/",
@@ -711,6 +711,16 @@
     "src/components/queues/QueueSkillRequirements.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "src/components/recordings/MarcaDaTranscricao.tsx",
+    "src/hooks/useSituacaoDaTranscricao.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
@@ -3862,7 +3872,7 @@
   {
    "arquivo": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 129,
    "testa": [
     "src/pages/Recordings.tsx"
    ],
@@ -3871,7 +3881,7 @@
   {
    "arquivo": "src/pages/__tests__/Recordings.pagination.test.tsx",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 57,
    "testa": [
     "src/pages/Recordings.tsx"
    ],
@@ -5364,12 +5374,12 @@
   {
    "arquivo": "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 264,
    "testa": [
     "supabase/functions/transcribe-recording/index.ts",
     "supabase/functions/transcribe-recording/trechos.ts"
    ],
-   "casos": 13
+   "casos": 21
   },
   {
    "arquivo": "supabase/functions/translate-summary/__tests__/contrato.test.ts",
@@ -6094,6 +6104,7 @@
   "src/components/notification-center/useNotificationCenter.ts": 1,
   "src/components/queues/QueueAudioLibrary.tsx": 1,
   "src/components/queues/QueueSkillRequirements.tsx": 1,
+  "src/components/recordings/MarcaDaTranscricao.tsx": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
   "src/components/renewals/RenewalDialog.tsx": 1,
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
@@ -6258,6 +6269,7 @@
   "src/hooks/useShiftSwapSuggestions.ts": 1,
   "src/hooks/useShifts.ts": 2,
   "src/hooks/useSipCall.ts": 1,
+  "src/hooks/useSituacaoDaTranscricao.ts": 1,
   "src/hooks/useSkills.ts": 2,
   "src/hooks/useSuccessPlans.ts": 2,
   "src/hooks/useSupervisorPanel.ts": 1,

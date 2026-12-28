@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ec5ea67ca` · branch `main` · 2026-12-28 21:08 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41e3dfaaac` · branch `main` · 2026-12-28 21:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1211,11 +1211,15 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `phase` | `processing` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `phase` | `speaking` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `relationship_status` | `vip` | compara | `src/hooks/useContactInsights.ts` |
+| `situacao` | `configuracao_invalida` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
 | `situacao` | `em_preparo` | compara | `src/hooks/useRecordings.ts`<br>`src/pages/Recordings.tsx` |
 | `situacao` | `erro` | compara | `src/pages/Recordings.tsx` |
 | `situacao` | `ok` | compara | `src/pages/Recordings.tsx` |
-| `situacao` | `pronta` | compara | `supabase/functions/transcribe-recording/index.ts` |
-| `situacao` | `reservada` | compara | `supabase/functions/transcribe-recording/index.ts` |
+| `situacao` | `pronta` | compara, escreve | `supabase/functions/transcribe-recording/index.ts`<br>`supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `recusada` | compara, escreve | `supabase/functions/transcribe-recording/index.ts`<br>`supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `reservada` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `sem_fala` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `sem_texto` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
 | `stage` | `proposal` | escreve | `supabase/functions/global-load-test/index.ts` |
 | `stage` | `prospecting` | escreve | `src/pages/Deals.tsx` |
 | `tipo` | `abort` | compara | `supabase/functions/_shared/testing/backend-falso.ts` |
@@ -2360,6 +2364,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `50` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `SESSION_DURATION_HOURS` | `24` | `src/hooks/useSessionManager.ts` |
 | `REFRESH_THRESHOLD_MINUTES` | `30` | `src/hooks/useSessionManager.ts` |
+| `POR_PEDIDO` | `100` | `src/hooks/useSituacaoDaTranscricao.ts` |
 | `SURVEY_COLUMNS` | `'id, name, survey_type, description, questions, is_active'` | `src/hooks/useSurveys.ts` |
 | `COLLECT_INTERVAL_MS` | `2000` | `src/hooks/useVoipQualityMonitor.ts` |
 | `WEBHOOK_METRICS_PAGE_SIZE` | `1000` | `src/hooks/useWebhookHealthData.ts` |
@@ -2506,7 +2511,10 @@ _nenhum item encontrado_
 | `SEGREDO_CRON` | `"colaboradores_dp_cron_token"` | `supabase/functions/sync-colaboradores-dp/index.ts` |
 | `TAMANHO_LOTE` | `500` | `supabase/functions/sync-colaboradores-dp/index.ts` |
 | `ITENS_POR_EXECUCAO` | `50` | `supabase/functions/sync-crm-queue/index.ts` |
-| `MAX_AUDIO_BYTES` | `25` | `supabase/functions/transcribe-recording/index.ts` |
+| `SEGREDO_CRON` | `'transcricao_cron_token'` | `supabase/functions/transcribe-recording/index.ts` |
+| `PRAZO_DA_FILA_MS` | `25` | `supabase/functions/transcribe-recording/index.ts` |
+| `POR_RODADA` | `5` | `supabase/functions/transcribe-recording/index.ts` |
+| `MAX_AUDIO_BYTES` | `25` | `supabase/functions/transcribe-recording/transcrever.ts` |
 | `VALIDADE_SEGUNDOS` | `3600` | `supabase/functions/turn-credentials/index.ts` |
 | `MOS_RISK_THRESHOLD` | `3.5` | `supabase/functions/voip-quality-forecast/index.ts` |
 | `EFFECTIVENESS_WINDOW_MS` | `2` | `supabase/functions/voip-recommendation-insights/index.ts` |
@@ -3216,7 +3224,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5386 testes em 613 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5400 testes em 614 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3254,6 +3262,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/blf.test.ts` | 21 | blf: helpers puros · safeText normaliza tipos inesperados · agentKey ignora acentos, caixa e espaços múltiplos · maskPhone preserva no máximo os 4 últimos dígitos … |
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
 | `supabase/functions/ldap-sync/__tests__/contrato.test.ts` | 21 | ldap-sync: payload valido passa no schema · ldap-sync (handler): action get-config responde 200 com a configuracao · ldap-sync (handler): action save-config com config aninhada responde 200 · ldap-sync: chave extra dentro de config segue aceita (passthrough, A-129) … |
+| `supabase/functions/transcribe-recording/__tests__/transcricao.test.ts` | 21 | com permissao: registra o pedido, usa o arquivo do banco e guarda o texto · gravacao sem ligacao tambem fica guardada · sem permissao: 403, e o audio nao e baixado nem enviado · publicada antes da migration: 500, sem ler, enviar nem guardar nada … |
 | `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 20 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
 | `src/hooks/__tests__/useExtensionsAdmin.test.tsx` | 19 | useExtensionsAdmin · sem filtro devolve todos os ramais · repassa o estado de carregamento · estatisticas separam online, sem trunk e media de saude … |
@@ -3329,7 +3338,6 @@ _nenhum item encontrado_
 | `supabase/functions/analyze-call/__tests__/contrato.test.ts` | 13 | analyze-call: payload valido passa no schema · analyze-call: callInfo ausente segue aceito (optional) · analyze-call (handler): payload valido responde 200 com a analise · analyze-call: transcript ausente devolve 422 apontando transcript … |
 | `supabase/functions/enroll-voice/__tests__/contrato.test.ts` | 13 | enroll-voice: payload valido passa no schema nas duas formas · enroll-voice: payload valido nao cai em 422 · enroll-voice: uma amostra simples tambem passa no handler · enroll-voice: embedding ausente devolve 422 apontando embedding … |
 | `supabase/functions/score-call/__tests__/contrato.test.ts` | 13 | score-call: payload valido passa no schema · score-call: chave extra segue ignorada (schema nao-estrito) · score-call (handler): payload valido responde 200 com o scorecard gravado · score-call: corpo vazio aponta os dois obrigatorios … |
-| `supabase/functions/transcribe-recording/__tests__/transcricao.test.ts` | 13 | com permissao: registra o pedido, usa o arquivo do banco e guarda o texto · gravacao sem ligacao tambem fica guardada · sem permissao: 403, e o audio nao e baixado nem enviado · publicada antes da migration: 500, sem ler, enviar nem guardar nada … |
 | `supabase/functions/voip-anomaly-remediation/__tests__/contrato.test.ts` | 13 | voip-anomaly-remediation: payload valido passa no schema · voip-anomaly-remediation: chave extra segue ignorada (schema nao-estrito) · voip-anomaly-remediation: null nos opcionais conta como ausente (como o legado) · voip-anomaly-remediation (handler): payload valido responde 200 com o plano … |
 | `supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts` | 13 | voip-executive-narrative: payload valido passa no schema · voip-executive-narrative: format ausente ou null segue opcional · voip-executive-narrative: chave extra segue ignorada (schema nao-estrito) · voip-executive-narrative (handler): payload valido responde 200, nao 422 … |
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
@@ -3520,7 +3528,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| … +313 linhas — lista completa em `context.json` | | |
+| … +314 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4010,4 +4018,4 @@ _nenhum item encontrado_
 | (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
 | Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-new-device/schema.ts` |
 | A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir. | `supabase/functions/redact-sensitive-audio/handler.ts` |
-| … +66 linhas — lista completa em `context.json` | |
+| … +68 linhas — lista completa em `context.json` | |
