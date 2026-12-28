@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(banco): tentativas de login contadas por conta e endereço (#976)",
    "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)",
    "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)",
    "feat(login): a tela entra pela função de login (#974)",
-   "ci(login): rotina manual que prova o login com a conta de teste (#975)",
-   "chore: inventario do estado real [auto] (#973)"
+   "ci(login): rotina manual que prova o login com a conta de teste (#975)"
   ]
  },
  "pr_template": null,

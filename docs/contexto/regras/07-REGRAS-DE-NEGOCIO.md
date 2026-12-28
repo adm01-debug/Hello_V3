@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbeab163a9` · branch `main` · 2026-12-28 20:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ec5ea67ca` · branch `main` · 2026-12-28 21:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| … +1396 linhas — lista completa em `context.json` | | |
+| … +1397 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -773,6 +773,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tarefas_robos_disparar | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_robos_disparar` |  |
 | tarefas_robos_disparar_comentario | AFTER INSERT | `tarefa_comentarios` | `tarefas_robos_disparar_comentario` |  |
 | z_ligacao_registrada_publica | AFTER INSERT OR UPDATE OF STATUS | `call_sessions` | `publica_ligacao_registrada` | `new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'` |
+| registro_guarda_anterior | AFTER UPDATE | `login_attempts` | `audit_table_change` | `old.* is distinct from new.*` |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -854,6 +855,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registro_recusa_apagar` | %.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026) | `supabase/migrations/20261227090000_registro_travado.sql` |
 | `auditoria_recuperar` | auditoria_recuperar: o conteudo nao e o da copia de 01/12/2026 | `supabase/migrations/20261227100000_auditoria_recuperada.sql` |
 | `auditoria_recuperar` | auditoria_recuperar: a trava que impede apagar auditoria precisa estar ligada antes | `supabase/migrations/20261227100000_auditoria_recuperada.sql` |
+| `login_concluir` | situacao invalida: % | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `login_concluir` | reserva inexistente ou ja concluida | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -939,6 +942,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `dialer_queue` | `status` | `completed`, `dialing`, `failed`, `pending`, `skipped` | `pending` |
 | `coaching_recommendations` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `password_reset_requests` | `status` | `approved`, `completed`, `expired`, `pending`, `rejected` | `pending` |
+| `login_attempts` | `situacao` | `certa`, `conferindo`, `errada`, `indisponivel` |  |
 | `dnc_import_logs` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `video_conferences` | `status` | **livre (sem enum/CHECK)** | `scheduled` |
 | `virtual_fax` | `status` | **livre (sem enum/CHECK)** | `pending` |
@@ -2699,6 +2703,12 @@ _nenhum item encontrado_
 | `when 2 then max(g.criado_em) < now() - interval '6 hours'` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
 | `where g.situacao = 'servico_recusou' and g.criado_em > now() - interval '30 minutes')` | `supabase/migrations/20261227070000_transcricao_automatica.sql` |
 | `delete from public.performance_metrics where created_at < now() - interval '30 days';` | `supabase/migrations/20261227090000_registro_travado.sql` |
+| `and a.created_at > clock_timestamp() - interval '15 minutes') >= 30` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `and a.created_at > greatest(v_agora - interval '24 hours', coalesce((` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `select count(*), min(x.created_at) filter (where x.ordem = 20) + interval '15 minutes' into v_conta, v_conta_fim` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `v_par_fim := case when v_par >= 5 then v_par_fim + least(power(2, least(v_par - 5, 10)), 30) * interval '1 minute' end;` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `where a.email = p_email and a.success and a.created_at > clock_timestamp() - interval '30 days'` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |

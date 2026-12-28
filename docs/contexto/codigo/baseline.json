@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bbeab163a951b539276a5131872acd3c9f876393",
+  "commit": "7ec5ea67cae72c6c0c32ba1464508d3af08c79b2",
   "branch": "main",
-  "data_commit": "2026-12-28T17:13:25-03:00",
+  "data_commit": "2026-12-28T20:56:08Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7ec5ea6",
+    "data": "2026-12-28",
+    "assunto": "feat(banco): tentativas de login contadas por conta e endereço (#976)"
+   },
    {
     "sha": "bbeab16",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "a7d8380",
     "data": "2026-12-27",
     "assunto": "fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)"
-   },
-   {
-    "sha": "a8b887f",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): teste que escreve roda só no banco descartável (#952)"
    }
   ],
-  "arquivos_mudados_7d": 488,
+  "arquivos_mudados_7d": 490,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 130
+    "mudancas": 129
    },
    {
     "pasta": "src/lib/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 130
+    "mudancas": 129
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2430,
+  "arquivos_total": 2433,
   "arquivos_codigo": 1714,
   "linhas_codigo": 232939,
   "rotas": 110,
@@ -326,9 +326,9 @@
   "hooks": 217,
   "edge_functions": 101,
   "tabelas": 189,
-  "migrations": 394,
+  "migrations": 395,
   "cron_jobs": 36,
-  "testes": 723,
+  "testes": 724,
   "workflows": 10,
   "scripts": 54,
   "docs_md": 153

@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 394,
+ "migrations": 395,
  "seeds": [],
  "avisos": [
   "54 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -181,6 +181,11 @@
   "log_critical_rls_event",
   "log_index_drop_copy",
   "log_rls_event",
+  "login_concluir",
+  "login_rede",
+  "login_rede_conhecida",
+  "login_reservar",
+  "login_situacao",
   "match_kb_articles",
   "notify_bloat_hotspots",
   "notify_critical_event",
@@ -835,6 +840,13 @@
    "evento": "update",
    "tabela": "learning_modules",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "registro_guarda_anterior",
+   "quando": "after",
+   "evento": "update",
+   "tabela": "login_attempts",
+   "funcao": "audit_table_change"
   },
   {
    "nome": "trg_meeting_summaries_updated_at",
@@ -14440,6 +14452,20 @@
      "default": null,
      "ref": null
     },
+    "rede": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "situacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "success": {
      "tipo": "boolean",
      "nn": true,
@@ -14497,6 +14523,11 @@
      "nome": "idx_login_attempts_ip_created",
      "colunas": "ip_address, created_at DESC",
      "unico": false
+    },
+    {
+     "nome": "idx_login_attempts_rede_created",
+     "colunas": "rede, created_at desc",
+     "unico": false
     }
    ],
    "fks": [],
@@ -14505,7 +14536,9 @@
    "usada_em_edges": [
     "login-attempt"
    ],
-   "triggers": [],
+   "triggers": [
+    "registro_guarda_anterior"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },

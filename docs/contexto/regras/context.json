@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "bbeab163a951b539276a5131872acd3c9f876393",
+  "sha": "7ec5ea67cae72c6c0c32ba1464508d3af08c79b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-28 20:26 UTC",
-  "files_total": 2480,
-  "code_files": 2230,
-  "code_lines": 284151
+  "generated_at": "2026-12-28 21:08 UTC",
+  "files_total": 2483,
+  "code_files": 2233,
+  "code_lines": 284505
  },
  "version": "1.3.2",
- "facts_hash": "eb45859481c9555c",
+ "facts_hash": "0f527a3e5215794e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -206,7 +206,7 @@
   "languages": {
    ".ts": 890,
    ".tsx": 765,
-   ".sql": 515,
+   ".sql": 518,
    ".mjs": 49,
    ".py": 9,
    ".js": 2
@@ -4164,9 +4164,25 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251231132751_524f6c03-6c9f-4b16-aae7-d38bb6903fda.sql"
+     },
+     {
+      "name": "situacao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
+     },
+     {
+      "name": "rede",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint login_attempts_situacao_check check (situacao in ('conferindo', 'certa', 'errada', 'indisponivel'))"
+    ],
     "src": "supabase/migrations/20251231132751_524f6c03-6c9f-4b16-aae7-d38bb6903fda.sql",
     "comment": "",
     "origin": "migration"
@@ -25806,6 +25822,15 @@
     "condition": "new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'",
     "each": "row",
     "src": "supabase/voltas/20261227_gravacoes.sql"
+   },
+   {
+    "name": "registro_guarda_anterior",
+    "when": "AFTER UPDATE",
+    "table": "login_attempts",
+    "function": "audit_table_change",
+    "condition": "old.* is distinct from new.*",
+    "each": "row",
+    "src": "supabase/voltas/20261227_login_por_conta_e_endereco.sql"
    }
   ],
   "functions": {
@@ -30028,6 +30053,30 @@
     "raises": [],
     "tables": []
    },
+   "passou": {
+    "args": "p interval",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "update public.transcricao_gastos set criado_em = criado_em - p",
+    "raises": [],
+    "tables": [
+     "transcricao_gastos"
+    ]
+   },
+   "quinto": {
+    "args": "p_conta text, p_endereco text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin for i in 1..5 loop v := pg_temp.tentar(p_conta, p_endereco); end loop; return v; end",
+    "raises": [],
+    "tables": []
+   },
    "trilha": {
     "args": "p_tabela text, p_campo text",
     "returns": "text",
@@ -30157,19 +30206,6 @@
     "tables": [
      "pg_temp",
      "transcricao_pendentes"
-    ]
-   },
-   "passou": {
-    "args": "p interval",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "update public.transcricao_gastos set criado_em = criado_em - p",
-    "raises": [],
-    "tables": [
-     "transcricao_gastos"
     ]
    },
    "texto": {
@@ -33847,6 +33883,14 @@
     "src": "supabase/migrations/20261227070000_transcricao_automatica.sql"
    },
    {
+    "name": "idx_login_attempts_rede_created",
+    "table": "login_attempts",
+    "columns": "rede, created_at desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -34992,6 +35036,7 @@
    "supabase/migrations/20261227100000_auditoria_recuperada.sql",
    "supabase/migrations/20261227110000_registro_guarda_anterior.sql",
    "supabase/migrations/20261227113000_retencao_parada.sql",
+   "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35057,6 +35102,7 @@
    "supabase/tests/kb_article_history_rls_test.sql",
    "supabase/tests/learning_completions_update_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
+   "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
    "supabase/tests/permissoes_matriz_rls_test.sql",
    "supabase/tests/policies_anon_restantes_rls_test.sql",
    "supabase/tests/policies_to_authenticated_lote1_rls_test.sql",
@@ -35099,6 +35145,7 @@
    "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
    "supabase/voltas/20261227_gravacoes.sql",
    "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
+   "supabase/voltas/20261227_login_por_conta_e_endereco.sql",
    "supabase/voltas/20261227_registro_guarda_anterior.sql",
    "supabase/voltas/20261227_registro_travado.sql",
    "supabase/voltas/20261227_registros.sql",
@@ -40517,6 +40564,16 @@
     "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
    },
    {
+    "function": "login_concluir",
+    "msg": "situacao invalida: %",
+    "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
+   },
+   {
+    "function": "login_concluir",
+    "msg": "reserva inexistente ou ja concluida",
+    "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -40977,6 +41034,8 @@
    "table:transcricao_gastos": "Um registro por envio ao servico de transcricao. Reservado e incerto contam no teto do mes: na duvida, foi cobrado.",
    "table:transcricao_meses": "Avisos de transcricao ja enviados. Um por mes: perto do teto e no teto. Um por dia: servico recusando, teto mal configurado e ligacao que falhou tres vezes.",
    "table:transcricoes_antigas": "Texto das ligacoes do sistema anterior. Leitura so por transcricao_antiga(); escrita so pela carga.",
+   "column:login_attempts.situacao": "Nulo nas tentativas anteriores a 27/12/2026. indisponivel = o Auth nao respondeu, e nao conta como senha errada.",
+   "column:login_attempts.rede": "De onde veio, para contar erros: o proprio IPv4, ou a rede /64 do IPv6. Nula nas tentativas anteriores a 27/12/2026.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -47902,8 +47961,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 394,
-   "lines": 30999,
+   "files": 395,
+   "lines": 31194,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48011,8 +48070,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 98,
-   "lines": 12430,
+   "files": 99,
+   "lines": 12572,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48079,6 +48138,7 @@
     "supabase/tests/kb_article_history_rls_test.sql",
     "supabase/tests/learning_completions_update_rls_test.sql",
     "supabase/tests/login_lockout_acl_rls_test.sql",
+    "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
     "supabase/tests/permissoes_matriz_rls_test.sql",
     "supabase/tests/policies_anon_restantes_rls_test.sql",
     "supabase/tests/policies_to_authenticated_lote1_rls_test.sql",
@@ -48097,14 +48157,13 @@
     "supabase/tests/recurring_holidays_rls_test.sql",
     "supabase/tests/redaction_log_rls_test.sql",
     "supabase/tests/registro_guarda_anterior_rls_test.sql",
-    "supabase/tests/registro_protegido_rls_test.sql",
-    "supabase/tests/registro_travado_rls_test.sql"
+    "supabase/tests/registro_protegido_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 11,
-   "lines": 649,
+   "files": 12,
+   "lines": 666,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48115,6 +48174,7 @@
     "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
     "supabase/voltas/20261227_gravacoes.sql",
     "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
+    "supabase/voltas/20261227_login_por_conta_e_endereco.sql",
     "supabase/voltas/20261227_registro_guarda_anterior.sql",
     "supabase/voltas/20261227_registro_travado.sql",
     "supabase/voltas/20261227_registros.sql",
@@ -60605,6 +60665,11 @@
     "table": "login_attempts",
     "column": "created_at",
     "rule": "default now()"
+   },
+   {
+    "table": "login_attempts",
+    "column": "(tabela)",
+    "rule": "constraint login_attempts_situacao_check check (situacao in ('conferindo', 'certa', 'errada', 'indisponivel'))"
    },
    {
     "table": "account_lockouts",
@@ -75152,6 +75217,30 @@
    {
     "file": "supabase/migrations/20261227090000_registro_travado.sql",
     "line": "delete from public.performance_metrics where created_at < now() - interval '30 days';"
+   },
+   {
+    "file": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+    "line": "and a.created_at > clock_timestamp() - interval '15 minutes') >= 30"
+   },
+   {
+    "file": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+    "line": "and a.created_at > greatest(v_agora - interval '24 hours', coalesce(("
+   },
+   {
+    "file": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+    "line": "select count(*), min(x.created_at) filter (where x.ordem = 20) + interval '15 minutes' into v_conta, v_conta_fim"
+   },
+   {
+    "file": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+    "line": "v_par_fim := case when v_par >= 5 then v_par_fim + least(power(2, least(v_par - 5, 10)), 30) * interval '1 minute' end;"
+   },
+   {
+    "file": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+    "line": "where a.email = p_email and a.success and a.created_at > clock_timestamp() - interval '30 days'"
+   },
+   {
+    "file": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+    "line": "where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -104921,6 +105010,15 @@
     "condition": "new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'",
     "each": "row",
     "src": "supabase/voltas/20261227_gravacoes.sql"
+   },
+   {
+    "name": "registro_guarda_anterior",
+    "when": "AFTER UPDATE",
+    "table": "login_attempts",
+    "function": "audit_table_change",
+    "condition": "old.* is distinct from new.*",
+    "each": "row",
+    "src": "supabase/voltas/20261227_login_por_conta_e_endereco.sql"
    }
   ],
   "db_functions": {
@@ -109143,6 +109241,30 @@
     "raises": [],
     "tables": []
    },
+   "passou": {
+    "args": "p interval",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "update public.transcricao_gastos set criado_em = criado_em - p",
+    "raises": [],
+    "tables": [
+     "transcricao_gastos"
+    ]
+   },
+   "quinto": {
+    "args": "p_conta text, p_endereco text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin for i in 1..5 loop v := pg_temp.tentar(p_conta, p_endereco); end loop; return v; end",
+    "raises": [],
+    "tables": []
+   },
    "trilha": {
     "args": "p_tabela text, p_campo text",
     "returns": "text",
@@ -109272,19 +109394,6 @@
     "tables": [
      "pg_temp",
      "transcricao_pendentes"
-    ]
-   },
-   "passou": {
-    "args": "p interval",
-    "returns": "void",
-    "lang": "sql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "update public.transcricao_gastos set criado_em = criado_em - p",
-    "raises": [],
-    "tables": [
-     "transcricao_gastos"
     ]
    },
    "texto": {
@@ -109748,6 +109857,16 @@
     "function": "auditoria_recuperar",
     "msg": "auditoria_recuperar: a trava que impede apagar auditoria precisa estar ligada antes",
     "src": "supabase/migrations/20261227100000_auditoria_recuperada.sql"
+   },
+   {
+    "function": "login_concluir",
+    "msg": "situacao invalida: %",
+    "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
+   },
+   {
+    "function": "login_concluir",
+    "msg": "reserva inexistente ou ja concluida",
+    "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
    },
    {
     "function": "acesso_pode",
@@ -110752,6 +110871,19 @@
      ],
      "default": "pending",
      "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'completed', 'expired'))"
+    },
+    {
+     "table": "login_attempts",
+     "column": "situacao",
+     "enum": "",
+     "allowed": [
+      "certa",
+      "conferindo",
+      "errada",
+      "indisponivel"
+     ],
+     "default": "",
+     "type": "text"
     },
     {
      "table": "dnc_import_logs",
@@ -115932,6 +116064,7 @@
    "supabase/migrations/20261227090000_registro_travado.sql",
    "supabase/migrations/20261227100000_auditoria_recuperada.sql",
    "supabase/migrations/20261227113000_retencao_parada.sql",
+   "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -115950,6 +116083,7 @@
    "supabase/tests/hold_time_from_events_rls_test.sql",
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
+   "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
    "supabase/tests/redaction_log_rls_test.sql",
    "supabase/tests/registro_protegido_rls_test.sql",
    "supabase/tests/registro_travado_rls_test.sql",
@@ -123060,6 +123194,7 @@
    "`dialer_queue.status` tem valores ['completed', 'dialing', 'failed', 'pending', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`coaching_recommendations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`password_reset_requests.status` tem valores ['approved', 'completed', 'expired', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`login_attempts.situacao` tem valores ['certa', 'conferindo', 'errada', 'indisponivel'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`dnc_import_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`video_conferences.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`virtual_fax.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -166885,6 +167020,19 @@
    "lines": 27,
    "uses_service_role": true
   },
+  "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql": {
+   "path": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+   "lines": 195,
+   "temporal": [
+    "and a.created_at > clock_timestamp() - interval '15 minutes') >= 30",
+    "and a.created_at > greatest(v_agora - interval '24 hours', coalesce((",
+    "select count(*), min(x.created_at) filter (where x.ordem = 20) + interval '15 minutes' into v_conta, v_conta_fim",
+    "v_par_fim := case when v_par >= 5 then v_par_fim + least(power(2, least(v_par - 5, 10)), 30) * interval '1 minute' end;",
+    "where a.email = p_email and a.success and a.created_at > clock_timestamp() - interval '30 days'",
+    "where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;"
+   ],
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -167329,6 +167477,12 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/login_por_conta_e_endereco_rls_test.sql": {
+   "path": "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
+   "lines": 142,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/permissoes_matriz_rls_test.sql": {
    "path": "supabase/tests/permissoes_matriz_rls_test.sql",
    "lines": 180,
@@ -167607,6 +167761,10 @@
   "supabase/voltas/20261227_limpeza_diaria_pausada.sql": {
    "path": "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
    "lines": 6
+  },
+  "supabase/voltas/20261227_login_por_conta_e_endereco.sql": {
+   "path": "supabase/voltas/20261227_login_por_conta_e_endereco.sql",
+   "lines": 17
   },
   "supabase/voltas/20261227_registro_guarda_anterior.sql": {
    "path": "supabase/voltas/20261227_registro_guarda_anterior.sql",
@@ -167958,10 +168116,22 @@
   }
  },
  "git": {
-  "sha": "bbeab163a951b539276a5131872acd3c9f876393",
+  "sha": "7ec5ea67cae72c6c0c32ba1464508d3af08c79b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "7ec5ea6",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "feat(banco): tentativas de login contadas por conta e endereço (#976)",
+    "files": [
+     "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
+     "supabase/voltas/20261227_login_por_conta_e_endereco.sql"
+    ]
+   },
    {
     "sha": "bbeab16",
     "date": "2026-12-28",
@@ -168595,61 +168765,12 @@
      "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
      "src/pages/__tests__/Recordings.pagination.test.tsx"
     ]
-   },
-   {
-    "sha": "9e3c090",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(gravacoes): escuta e transcrição por papel, tela e entrada das ligações antigas (#944)",
-    "files": [
-     "docs/agentes/telefonia-voip.md",
-     "docs/edge-functions/README.md",
-     "docs/qa/01-INVENTARIO.md",
-     "docs/qa/02-CENARIOS.md",
-     "scripts/carga-ligacoes-bitrix/README.md",
-     "scripts/carga-ligacoes-bitrix/carga.py",
-     "scripts/ci/apply-migrations.sh",
-     "scripts/ci/seed-rls-fixtures.sh",
-     "src/components/call-history/CallDetailDialog.tsx",
-     "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
-     "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx",
-     "src/components/executive/ConversationIntelligenceCard.tsx",
-     "src/components/recordings/TranscriptionDialog.tsx",
-     "src/hooks/__tests__/useCallRecording.coverage.test.tsx",
-     "src/hooks/__tests__/useRecordings.coverage.test.tsx",
-     "src/hooks/useCallHistory.ts",
-     "src/hooks/useCallRecording.ts",
-     "src/hooks/useRecordings.ts",
-     "src/integrations/supabase/types.ts",
-     "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
-     "src/lib/recordings/ouvirGravacao.ts",
-     "src/pages/Recordings.tsx",
-     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-     "src/pages/__tests__/Recordings.pagination.test.tsx",
-     "src/routes/__tests__/protectedRoutes.roles.test.tsx",
-     "src/routes/protectedRoutes.tsx",
-     "supabase/config.toml",
-     "supabase/functions/cleanup-recordings/__tests__/desativada_test.ts",
-     "supabase/functions/cleanup-recordings/__tests__/retencao_test.ts",
-     "supabase/functions/cleanup-recordings/index.ts",
-     "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
-     "supabase/functions/ouvir-gravacao/index.ts",
-     "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
-     "supabase/functions/transcribe-recording/index.ts",
-     "supabase/functions/transcribe-recording/trechos.ts",
-     "supabase/migrations/20261226173000_gravacoes_acesso_por_papel.sql",
-     "supabase/migrations/20261226174000_carga_ligacoes_antigas.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-     "supabase/tests/storage_objects_policies_rls_test.sql",
-     "vercel.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    13
+    12
    ],
    [
     "supabase/migrations/manifest.json",
@@ -168676,18 +168797,6 @@
     5
    ],
    [
-    "scripts/ci/apply-migrations.sh",
-    4
-   ],
-   [
-    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-    3
-   ],
-   [
-    "scripts/carga-ligacoes-bitrix/README.md",
-    3
-   ],
-   [
     "scripts/ci/testes-em-producao.txt",
     3
    ],
@@ -168700,12 +168809,12 @@
     3
    ],
    [
-    "scripts/ci/seed-rls-fixtures.sh",
+    "scripts/ci/apply-migrations.sh",
     3
    ],
    [
-    "supabase/functions/transcribe-recording/index.ts",
-    3
+    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    2
    ],
    [
     "supabase/tests/registro_protegido_rls_test.sql",
@@ -168716,7 +168825,7 @@
     2
    ],
    [
-    "scripts/carga-ligacoes-bitrix/carga.py",
+    "scripts/carga-ligacoes-bitrix/README.md",
     2
    ],
    [
@@ -168725,6 +168834,18 @@
    ],
    [
     "supabase/tests/retencao_logs_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/functions/login-attempt/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/login-attempt/schema.ts",
+    2
+   ],
+   [
+    ".env.example",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbeab163a9` · branch `main` · 2026-12-28 20:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ec5ea67ca` · branch `main` · 2026-12-28 21:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -247,7 +247,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 283 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 285 arquivo(s)
 
 - `docs/banco/aplicadas-sem-arquivo/20261127140000_create_geo_tables_retroativo.sql`
 - `docs/banco/aplicadas-sem-arquivo/20261205090000_hold_events_orfaos.sql`
@@ -399,7 +399,7 @@
 - `supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts`
 - `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts`
 - `supabase/functions/voip-failover-notifier/handler.ts`
-- … +133 (lista completa em `context.json`)
+- … +135 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

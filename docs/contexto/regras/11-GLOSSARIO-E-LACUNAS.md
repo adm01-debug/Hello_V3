@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `bbeab163a9` · branch `main` · 2026-12-28 20:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7ec5ea67ca` · branch `main` · 2026-12-28 21:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -129,7 +129,7 @@
 | `learning_modules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `live_assist_signals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `live_sentiment_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `login_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `login_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `manager_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `meeting_summaries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
 | `migration_rollbacks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -456,6 +456,7 @@
 - `dialer_queue.status` tem valores ['completed', 'dialing', 'failed', 'pending', 'skipped'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `coaching_recommendations.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `password_reset_requests.status` tem valores ['approved', 'completed', 'expired', 'pending', 'rejected'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
+- `login_attempts.situacao` tem valores ['certa', 'conferindo', 'errada', 'indisponivel'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.
 - `dnc_import_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `video_conferences.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `virtual_fax.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
