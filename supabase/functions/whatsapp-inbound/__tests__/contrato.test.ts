@@ -19,6 +19,7 @@ import {
   VALIDATION_ERROR_CODE,
   VALIDATION_ERROR_MESSAGE,
 } from "../../_shared/contract.ts";
+import { hmacHex } from "../../_shared/webhook-signature.ts";
 import { handler } from "../index.ts";
 
 /** Isola o ambiente: o valor semeado volta ao original no unload. */
@@ -35,6 +36,8 @@ function semear(nome: string, valor: string) {
 // e todo caso viraria 500, sem nenhum 422 exercitado.
 semear("SUPABASE_URL", "https://test.invalid");
 semear("SUPABASE_SERVICE_ROLE_KEY", "service-role-obviamente-falsa");
+const SEGREDO = "segredo-de-teste";
+semear("WAVOIP_WEBHOOK_SECRET", SEGREDO);
 
 const URL_FN = "https://test.invalid/functions/v1/whatsapp-inbound";
 const CONV_ID = "conv-de-teste-1";
@@ -58,10 +61,11 @@ const QUERIES_V1 = ["", "?v=v1"] as const;
 const QUERY_V2 = "?v=v2";
 
 function post(query: string, corpo: unknown): Request {
+  const texto = typeof corpo === "string" ? corpo : JSON.stringify(corpo);
   return new Request(URL_FN + query, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: typeof corpo === "string" ? corpo : JSON.stringify(corpo),
+    headers: { "Content-Type": "application/json", "x-signature": hmacHex(texto, SEGREDO) },
+    body: texto,
   });
 }
 
@@ -300,7 +304,7 @@ Deno.test("whatsapp-inbound: corpo ausente devolve 400 INVALID_JSON nas duas ver
   for (const query of [...QUERIES_V1, QUERY_V2]) {
     const res = await comBackendFalso(
       {},
-      () => handler(new Request(URL_FN + query, { method: "POST" })),
+      () => handler(new Request(URL_FN + query, { method: "POST", headers: { "x-signature": hmacHex("", SEGREDO) } })),
     );
     assertEquals(res.status, 400, `corpo ausente em "${query}" nao virou 400`);
     assertEquals((await res.json()).code, INVALID_JSON_CODE);

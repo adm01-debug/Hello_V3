@@ -1,9 +1,7 @@
--- Gate da etapa 029 (achado A-065): as acoes de escrita do painel de rate limit
--- precisam existir de verdade.
+-- Gate da etapa 029 (achado A-065): o que o painel de rate limit oferece precisa existir de verdade.
 --
--- Antes: 3 policies de INSERT e 1 de SELECT; nenhuma de UPDATE/DELETE. RLS sem
--- policy nao devolve erro: devolve 0 linhas afetadas, entao "Desbloquear IP" e
--- "Limpar logs antigos" mostravam sucesso e nao gravavam nada.
+-- RLS sem policy nao devolve erro: devolve 0 linhas afetadas, e a tela mostrava sucesso sem gravar nada.
+-- Desbloquear IP existe. Apagar o contador deixou de existir em 27/12/2026 (20261227090000): ele e registro e fica.
 --
 -- Roda dentro de transacao revertida no fim (nada fica gravado no banco).
 -- Rodar com: psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -f <este arquivo>
@@ -32,20 +30,10 @@ begin
     raise exception 'FALHA 1: policy de UPDATE sem is_admin() (qual=%, check=%)', v_qual, v_check;
   end if;
 
-  select roles, qual, with_check into v_roles, v_qual, v_check
-  from pg_policies
-  where schemaname = 'public' and tablename = 'rate_limit_logs' and cmd = 'DELETE';
-
-  if not found then
-    raise exception 'FALHA 1: nenhuma policy de DELETE em rate_limit_logs (Limpar logs antigos nao grava)';
+  if exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'rate_limit_logs' and cmd in ('DELETE', 'ALL')) then
+    raise exception 'FALHA 1: ha policy que deixa apagar rate_limit_logs pela tela';
   end if;
-  if v_roles <> array['authenticated']::name[] then
-    raise exception 'FALHA 1: policy de DELETE vale para % e nao apenas para authenticated', v_roles;
-  end if;
-  if coalesce(v_qual, '') not like '%is_admin%' then
-    raise exception 'FALHA 1: policy de DELETE sem is_admin() (qual=%)', v_qual;
-  end if;
-  raise notice 'OK 1: policies de UPDATE e DELETE presentes, TO authenticated, com is_admin()';
+  raise notice 'OK 1: policy de UPDATE presente, TO authenticated, com is_admin(); nenhuma de DELETE';
 end $$;
 
 -- 2. Privilegio de tabela alcancavel pelo role da policy.
@@ -57,24 +45,21 @@ begin
   if not has_table_privilege('authenticated', 'public.rate_limit_logs', 'UPDATE') then
     raise exception 'FALHA 2: authenticated sem GRANT UPDATE (a policy de UPDATE fica inalcancavel)';
   end if;
-  if not has_table_privilege('authenticated', 'public.rate_limit_logs', 'DELETE') then
-    raise exception 'FALHA 2: authenticated sem GRANT DELETE (a policy de DELETE fica inalcancavel)';
-  end if;
   if exists (
     select 1
       from pg_class c,
            aclexplode(c.relacl) a
       join pg_roles r on r.oid = a.grantee
      where c.oid = 'public.rate_limit_logs'::regclass
-       and r.rolname = 'anon'
-       and a.privilege_type in ('UPDATE', 'DELETE')
+       and ((r.rolname = 'anon' and a.privilege_type in ('UPDATE', 'DELETE'))
+         or (r.rolname = 'authenticated' and a.privilege_type = 'DELETE'))
   ) then
-    raise exception 'FALHA 2: anon com UPDATE/DELETE em rate_limit_logs';
+    raise exception 'FALHA 2: anon com UPDATE/DELETE, ou authenticated com DELETE, em rate_limit_logs';
   end if;
-  raise notice 'OK 2: authenticated com UPDATE/DELETE, anon sem';
+  raise notice 'OK 2: authenticated so com UPDATE, anon sem nada';
 end $$;
 
--- 3. Efeito real: admin desbloqueia e apaga; nao-admin nao consegue nada.
+-- 3. Efeito real: admin desbloqueia, e nao apaga.
 -- O filtro repete o que public.is_admin() exige (is_active e expires_at): um
 -- papel vencido nao passa na policy, e usar um vencido aqui faria o passo 3
 -- falhar com as policies corretas.
@@ -103,6 +88,7 @@ values ('203.0.113.90', 'gate-etapa-029', true, now() - interval '30 days'),
        ('203.0.113.91', 'gate-etapa-029', true, now());
 
 select set_config('request.jwt.claims', json_build_object('sub', :'admin_user_id')::text, true);
+select set_config('request.jwt.claim.sub', :'admin_user_id', true);
 set local role authenticated;
 
 do $$
@@ -115,12 +101,16 @@ begin
     raise exception 'FALHA 3: o admin desbloqueou % linha(s); o esperado e 1 (RLS sem policy devolve 0 e a tela mente)', v_n;
   end if;
 
-  delete from public.rate_limit_logs where endpoint = 'gate-etapa-029' and created_at < now() - interval '7 days';
-  get diagnostics v_n = row_count;
-  if v_n <> 1 then
-    raise exception 'FALHA 3: o admin apagou % linha(s) de log antigo; o esperado e 1', v_n;
+  begin
+    delete from public.rate_limit_logs where endpoint = 'gate-etapa-029';
+    get diagnostics v_n = row_count;
+  exception when insufficient_privilege then
+    v_n := 0;
+  end;
+  if v_n <> 0 then
+    raise exception 'FALHA 3: o admin apagou % linha(s) do contador pela tela', v_n;
   end if;
-  raise notice 'OK 3: admin desbloqueia IP e apaga log antigo (1 linha cada)';
+  raise notice 'OK 3: admin desbloqueia IP e nao apaga o contador';
 end $$;
 
 reset role;
