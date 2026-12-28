@@ -6,7 +6,7 @@ import { validateBody, createErrorResponse } from '../_shared/validator.ts';
 import { type ContractVersion, descontinuacaoHeaders } from '../_shared/contract.ts';
 import { verifyHmac } from '../_shared/webhook-signature.ts';
 
-const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_WAVOIP_SIGNATURE') === 'true';
+// Quem escreve aqui e o provedor: todo pedido vem assinado com o WAVOIP_WEBHOOK_SECRET.
 import { WhatsAppInboundV1Schema, WhatsAppInboundV2Schema } from './schema.ts';
 import { detectReplay, normalizePhone, isDuplicateMessageError } from './idempotency.ts';
 import { loadAgentSkills, matchRoutingRules, pickAgent, recordRuleMatch } from '../_shared/routing-rules.ts';
@@ -34,9 +34,9 @@ export async function handler(req: Request): Promise<Response> {
     // Corpo cru lido uma vez: HMAC do provedor so bate sobre os bytes originais.
     const rawBody = await req.text();
     const assinatura = await verifyHmac(req, rawBody, 'WAVOIP_WEBHOOK_SECRET');
-    // Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true,
-    // senao bastava o segredo nunca ser configurado para o enforcement virar um no-op (etapa 013).
-    if (assinaturaObrigatoria() && assinatura !== 'valid') {
+    // So 'valid' segue. Segredo ainda nao cadastrado responde igual a assinatura errada; o motivo
+    // fica no log da funcao.
+    if (assinatura !== 'valid') {
       return createErrorResponse('Assinatura do webhook inválida', 'invalid_signature', undefined, 401, cors);
     }
 
