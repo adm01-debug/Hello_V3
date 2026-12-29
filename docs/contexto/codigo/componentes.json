@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 461,
+ "total": 464,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -785,7 +785,7 @@
     "CallDetailDialog"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 312,
    "dominio": "components/call-history",
    "hooks_locais": [
     "useKeyMoments",
@@ -812,6 +812,38 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/call-history/LigacoesArquivadas.tsx",
+   "exports": [
+    "LigacoesArquivadas"
+   ],
+   "export_default": null,
+   "linhas": 73,
+   "dominio": "components/call-history",
+   "hooks_locais": [
+    "useLigacoesArquivadas"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/call-history/MotivoDoArquivo.tsx",
+   "exports": [
+    "MotivoDoArquivo"
+   ],
+   "export_default": null,
+   "linhas": 59,
+   "dominio": "components/call-history",
+   "hooks_locais": [
+    "useMudarArquivo"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -946,6 +978,22 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/calls/AvisoDeEquipe.tsx",
+   "exports": [
+    "AvisoDeEquipe"
+   ],
+   "export_default": null,
+   "linhas": 18,
+   "dominio": "components/calls",
+   "hooks_locais": [
+    "useMinhaEquipe"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 3,
    "orfao": false
   },
   {
@@ -4225,7 +4273,7 @@
     "SupervisorPanel"
    ],
    "export_default": null,
-   "linhas": 44,
+   "linhas": 46,
    "dominio": "components/supervisor",
    "hooks_locais": [
     "useSupervisorPanel"
@@ -4306,7 +4354,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "orfao": false
   },
   {
@@ -4367,7 +4415,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 257,
+   "usado_por": 260,
    "orfao": false
   },
   {
@@ -4461,7 +4509,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "orfao": false
   },
   {
@@ -4511,7 +4559,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -4641,7 +4689,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -4795,7 +4843,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -4890,7 +4938,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -5854,9 +5902,10 @@
     "CallHistory"
    ],
    "export_default": "CallHistory",
-   "linhas": 230,
+   "linhas": 251,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuth",
     "useCallHistory",
     "useDebouncedSearchParam",
     "usePageTitle"
@@ -6812,7 +6861,7 @@
     "Recordings"
    ],
    "export_default": "Recordings",
-   "linhas": 197,
+   "linhas": 200,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",

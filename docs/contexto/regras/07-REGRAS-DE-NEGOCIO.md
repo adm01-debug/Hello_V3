@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b45f3a828c` · branch `main` · 2026-12-29 10:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a6687f6b42` · branch `main` · 2026-12-29 14:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `customer_journey_stages` | Admin/supervisor manage journey stages | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `account_journey_history` | Admin/supervisor view all journey history | SELECT | authenticated | permissive | `is_admin_or_supervisor()` |  |
 | `account_journey_history` | CSM views history for their accounts | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = account_journey_history.account_id AND a.csm_agent_name = get_user_agent_name() )` |  |
-| … +286 linhas — lista completa em `context.json` | | | | | | |
+| … +287 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| … +1397 linhas — lista completa em `context.json` | | |
+| … +1398 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -759,6 +759,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | transcricao_nao_trunca | BEFORE TRUNCATE | `call_transcriptions` | `gravacao_recusa_apagar` |  |
 | escuta_nao_muda | BEFORE UPDATE OR DELETE | `gravacao_escutas` | `gravacao_recusa_apagar` |  |
 | escuta_nao_trunca | BEFORE TRUNCATE | `gravacao_escutas` | `gravacao_recusa_apagar` |  |
+| gravacao_transcricao_nao_apaga | BEFORE DELETE | `gravacao_transcricoes` | `gravacao_recusa_apagar` |  |
+| gravacao_transcricao_nao_trunca | BEFORE TRUNCATE | `gravacao_transcricoes` | `gravacao_recusa_apagar` |  |
 | nao_apaga | BEFORE DELETE | `transcricoes_antigas` | `gravacao_recusa_apagar` |  |
 | nao_trunca | BEFORE TRUNCATE | `transcricoes_antigas` | `gravacao_recusa_apagar` |  |
 | texto_fixo | BEFORE UPDATE | `transcricoes_antigas` | `gravacao_nao_muda` |  |
@@ -808,9 +810,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `validate_parked_call` | Vaga % fora da faixa da órbita (%-%) | `supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql` |
 | `edge_function_url` | segredo edge_functions_base_url ausente no Vault | `supabase/migrations/20261126100000_edge_function_urls_from_vault.sql` |
 | `get_cron_health` | apenas administradores podem consultar a saude do cron | `supabase/migrations/20261126170000_cron_watchdog.sql` |
-| `increment_weekly_stats` | increment_weekly_stats: p_agent_id obrigatorio | `supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql` |
-| `increment_weekly_stats` | increment_weekly_stats: p_week_start obrigatorio | `supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql` |
-| `increment_weekly_stats` | increment_weekly_stats: incremento negativo nao e aceito | `supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql` |
 | `assert_voip_trunk_admin` | voip_trunk_secret: chamada sem usuario autenticado | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
 | `assert_voip_trunk_admin` | voip_trunk_secret: somente admin | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
 | `voip_trunk_secret_upsert` | voip_trunk_secret_upsert: nome invalido (%) | `supabase/migrations/20261129120000_voip_trunk_vault.sql` |
@@ -925,6 +924,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `retencao_apagar_lote` | retencao_apagar_lote: prazo invalido % | `supabase/voltas/20261227_registros.sql` |
 | `purge_webhook_inbox` | purge_webhook_inbox: retencao minima de 1 dia (recebido %) | `supabase/voltas/20261227_registros.sql` |
 | `transcricao_concluir` | transcricao sem texto | `supabase/voltas/20261227_transcricao_automatica.sql` |
+| `increment_weekly_stats` | increment_weekly_stats: p_agent_id obrigatorio | `supabase/voltas/20261229_numeros_e_segredos.sql` |
+| `increment_weekly_stats` | increment_weekly_stats: p_week_start obrigatorio | `supabase/voltas/20261229_numeros_e_segredos.sql` |
+| `increment_weekly_stats` | increment_weekly_stats: incremento negativo nao e aceito | `supabase/voltas/20261229_numeros_e_segredos.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1946,6 +1948,10 @@ _nenhum item encontrado_
   ```
   
   ```
+- **motivoValido(motivo: string)** — `src/hooks/useArquivarLigacao.ts`
+  ```
+  const tamanho = motivo.trim().length; return tamanho >= 5 && tamanho <= 500;
+  ```
 - **invalidate()** — `src/hooks/useBlfBoard.ts`
   ```
   queryClient.invalidateQueries({ queryKey: ['blf-board'] });
@@ -2584,6 +2590,7 @@ _nenhum item encontrado_
 | `const timer = setTimeout(() => settle(() => { throw new Error('Timeout'); }), 5000);` | `src/hooks/useHealthCheck.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useHoldEventsOrfaos.ts` |
 | `if (alert.severity !== 'critical') setTimeout(() => n.close(), 10000);` | `src/hooks/useHoldReminder.ts` |
+| `staleTime: 10 * 60 * 1000,` | `src/hooks/useMinhaEquipe.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/useOptimisticLockConflicts.ts` |
 | `dialerIntervalRef.current = setTimeout(dial, 2000);` | `src/hooks/usePredictiveDialer.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/useQueueAudioPrompts.ts` |
@@ -2935,6 +2942,7 @@ _nenhum item encontrado_
 | A chamada foi encerrada, mas não foi possível salvar o histórico | `src/components/calls/ActiveCallBar.tsx` |
 | Erro ao gerar resumo, salvando sem resumo | `src/components/calls/ActiveCallBar.tsx` |
 | Não foi possível alterar a saída de áudio | `src/components/calls/AudioOutputSelector.tsx` |
+| ; import { avisoDeEquipe, useMinhaEquipe } from  | `src/components/calls/AvisoDeEquipe.tsx` |
 |  className= | `src/components/calls/CrmSuggestionsCard.tsx` |
 | Não foi possível ler a transcrição desta chamada | `src/components/calls/CrmSuggestionsCard.tsx` |
 | Não foi possível traduzir o resumo | `src/components/calls/MeetingSummaryCard.tsx` |
@@ -3170,8 +3178,7 @@ _nenhum item encontrado_
 | Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +298 linhas — lista completa em `context.json` | |
+| … +299 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3198,6 +3205,7 @@ _nenhum item encontrado_
 | `agent` | `src/lib/talkRatio.ts` |
 | `customer` | `src/lib/talkRatio.ts` |
 | `role` | `src/lib/talkRatio.ts` |
+| `supervisor` | `src/pages/CallHistory.tsx` |
 | `supervisor` | `src/pages/CallPark.tsx` |
 | `supervisor` | `src/pages/CallQueues.tsx` |
 | `admin` | `src/pages/Knowledge.tsx` |
@@ -3223,7 +3231,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5401 testes em 614 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5415 testes em 617 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3527,7 +3535,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| … +314 linhas — lista completa em `context.json` | | |
+| … +317 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3722,6 +3730,7 @@ _nenhum item encontrado_
 | Envia apenas os primeiros 5 caracteres (k-anonymity) | `src/components/auth/PasswordStrength.tsx` |
 | Requer mínimo de 8 caracteres e caractere especial como obrigatórios | `src/components/auth/PasswordStrength.tsx` |
 | Etapa 279: a tela de "sem permissão" precisa dizer o que fazer. Ela recebe | `src/components/auth/ProtectedRoute.tsx` |
+| So quem arquiva baixa o formulario: a tela do historico ja esta no limite de tamanho. | `src/components/call-history/CallDetailDialog.tsx` |
 | Mesma lista da tela de gravações: sem linha com áudio, a pessoa não pode ouvir esta | `src/components/call-history/CallDetailDialog.tsx` |
 | prazo das acoes (due_suggestion), sentimento por participante e o follow-up. | `src/components/calls/MeetingSummaryCard.tsx` |
 | A-212: "Ignorar" nao pode chamar markUsed — o botao registrava a sugestao como | `src/components/calls/NextBestActionPanel.tsx` |
@@ -3873,6 +3882,7 @@ _nenhum item encontrado_
 | * Zod schemas for runtime validation of API responses and form inputs. | `src/lib/validation/schemas.ts` |
 | Extraído do componente para a camada central de validação. | `src/lib/validation/voip-trunk.ts` |
 | Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor. | `src/pages/AgentRanking.tsx` |
+| So quem abre a lista de arquivadas baixa a lista: a tela ja esta no limite de tamanho. | `src/pages/CallHistory.tsx` |
 | * Fica fora do AppLayout de propósito: dentro de um iframe o cliente não deve ver | `src/pages/ChatWidget.tsx` |
 | (etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa. | `src/pages/Permissions.tsx` |
 | Gesto do usuário: momento válido para pedir permissão de notificação. | `src/pages/PhoneDialer.tsx` |
@@ -4015,6 +4025,4 @@ _nenhum item encontrado_
 | (esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer | `supabase/functions/notify-blocked-ip/index.ts` |
 | Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-blocked-ip/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-new-device/index.ts` |
-| (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
-| Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-new-device/schema.ts` |
-| … +69 linhas — lista completa em `context.json` | |
+| … +71 linhas — lista completa em `context.json` | |

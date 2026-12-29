@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 395,
+ "migrations": 398,
  "seeds": [],
  "avisos": [
-  "54 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -115,6 +115,7 @@
   "expire_parked_calls",
   "geo_restrictions_protege_ultimo",
   "geo_settings_exige_lista",
+  "gestor_desligado_perde_papel",
   "get_agent_financial_leaderboard",
   "get_agent_performance",
   "get_agent_quality_ranking",
@@ -170,6 +171,7 @@
   "ldap_bind_password_read",
   "ldap_bind_password_upsert",
   "ligacao_arquivar",
+  "ligacao_arquivo_auditado",
   "ligacao_arquivo_fixo",
   "ligacao_define_atendente",
   "ligacao_mudar_arquivo",
@@ -186,7 +188,9 @@
   "login_rede_conhecida",
   "login_reservar",
   "login_situacao",
+  "logins_visiveis",
   "match_kb_articles",
+  "minha_equipe",
   "notify_bloat_hotspots",
   "notify_critical_event",
   "notify_idle_indexes",
@@ -194,6 +198,9 @@
   "notify_suspicious_index_drop_activity",
   "notify_trunk_offline",
   "notify_webhook_failure_spike",
+  "pessoa_visivel",
+  "preenche_atendente_ref",
+  "preenche_criada_por",
   "prevent_active_call_deletion",
   "prevent_role_escalation",
   "primeiro_nome_normalizado",
@@ -329,6 +336,13 @@
    "evento": "insert or update or delete",
    "tabela": "agents",
    "funcao": "process_audit_log"
+  },
+  {
+   "nome": "gestor_desligado_perde_papel",
+   "quando": "after",
+   "evento": "update of colaborador_origem_id",
+   "tabela": "agents",
+   "funcao": "gestor_desligado_perde_papel"
   },
   {
    "nome": "guard_ramal_com_gravacao",
@@ -800,6 +814,20 @@
    "funcao": "gravacao_recusa_apagar"
   },
   {
+   "nome": "gravacao_transcricao_nao_apaga",
+   "quando": "before",
+   "evento": "delete",
+   "tabela": "gravacao_transcricoes",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "gravacao_transcricao_nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "gravacao_transcricoes",
+   "funcao": "gravacao_recusa_apagar"
+  },
+  {
    "nome": "update_hold_alert_settings_updated_at",
    "quando": "before",
    "evento": "update",
@@ -912,6 +940,13 @@
    "funcao": "gravacao_recusa_apagar"
   },
   {
+   "nome": "preenche_criada_por",
+   "quando": "before",
+   "evento": "insert or update of criada_por",
+   "tabela": "public",
+   "funcao": "preenche_criada_por"
+  },
+  {
    "nome": "registro_guarda_anterior",
    "quando": "after",
    "evento": "update",
@@ -933,6 +968,13 @@
    "funcao": "registro_recusa_apagar"
   },
   {
+   "nome": "zz_preenche_atendente_ref",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "public",
+   "funcao": "preenche_atendente_ref"
+  },
+  {
    "nome": "update_queue_metrics_settings_updated_at",
    "quando": "before",
    "evento": "update",
@@ -945,6 +987,13 @@
    "evento": "update",
    "tabela": "rate_limit_settings",
    "funcao": "update_security_updated_at"
+  },
+  {
+   "nome": "gestor_desligado_perde_papel",
+   "quando": "after",
+   "evento": "insert or update",
+   "tabela": "rh_colaboradores_espelho",
+   "funcao": "gestor_desligado_perde_papel"
   },
   {
    "nome": "trg_ring_group_members_updated_at",
@@ -3009,6 +3058,7 @@
    "triggers": [
     "agents_optimistic_lock",
     "audit_agents_trigger",
+    "gestor_desligado_perde_papel",
     "guard_ramal_com_gravacao",
     "guard_vinculo_colaborador",
     "trg_agents_status_history",
@@ -4794,7 +4844,7 @@
     {
      "nome": "Admins can view call control audit",
      "comando": "select",
-     "para": "public",
+     "para": "authenticated",
      "tipo": "permissive"
     },
     {
@@ -6864,6 +6914,12 @@
      "comando": "select",
      "para": "public",
      "tipo": "permissive"
+    },
+    {
+     "nome": "texto_segue_o_audio",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "transcricao_de_gravacao_so_pela_edge",
@@ -11523,6 +11579,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "historico_por_equipe",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Supervisors can manage dnc_list",
      "comando": "all",
      "para": "public",
@@ -12798,7 +12860,10 @@
    "criada_em": "20261227010000_gravacoes_acesso_por_papel.sql",
    "usada_no_front": 1,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "gravacao_transcricao_nao_apaga",
+    "gravacao_transcricao_nao_trunca"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -15964,10 +16029,10 @@
    "rls": true,
    "policies": [
     {
-     "nome": "parked_calls_delete_admin",
-     "comando": "delete",
+     "nome": "estacionada_de_quem_atende",
+     "comando": "all",
      "para": "authenticated",
-     "tipo": "permissive"
+     "tipo": "restrictive"
     },
     {
      "nome": "parked_calls_insert_self",
@@ -16480,9 +16545,11 @@
    "triggers": [
     "nao_apaga",
     "nao_trunca",
+    "preenche_criada_por",
     "registro_guarda_anterior",
     "registro_nao_apaga",
-    "registro_nao_trunca"
+    "registro_nao_trunca",
+    "zz_preenche_atendente_ref"
    ],
    "sem_rls": false,
    "nao_usada": true
@@ -17705,7 +17772,9 @@
    "usada_em_edges": [
     "sync-colaboradores-dp"
    ],
-   "triggers": [],
+   "triggers": [
+    "gestor_desligado_perde_papel"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -19454,18 +19523,6 @@
    "colunas": {},
    "rls": false,
    "policies": [
-    {
-     "nome": "Admin/Supervisor manage fax docs",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Admins manage data lake files",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
     {
      "nome": "avatars_delete_own",
      "comando": "delete",
@@ -22090,7 +22147,7 @@
      "tipo": "text",
      "nn": false,
      "pk": false,
-     "default": null,
+     "default": "(auth.uid())::text",
      "ref": null
     },
     "direction": {
@@ -22218,6 +22275,12 @@
      "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "fax_segue_o_audio",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
     },
     {
      "nome": "Users can view own fax records",
@@ -24057,6 +24120,11 @@
   {
    "nome": "ligacao_ouvivel",
    "definida": true,
+   "usada_em": 2
+  },
+  {
+   "nome": "ligacoes_arquivadas",
+   "definida": true,
    "usada_em": 1
   },
   {
@@ -24071,6 +24139,11 @@
   },
   {
    "nome": "match_kb_articles",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "minha_equipe",
    "definida": true,
    "usada_em": 1
   },

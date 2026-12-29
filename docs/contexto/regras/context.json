@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b45f3a828c0dedac80df99c88f40658de44272d4",
+  "sha": "a6687f6b4272104f8679c1f1ab9a963a589d7f07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 10:38 UTC",
-  "files_total": 2487,
-  "code_files": 2237,
-  "code_lines": 284797
+  "generated_at": "2026-12-29 14:20 UTC",
+  "files_total": 2503,
+  "code_files": 2253,
+  "code_lines": 286356
  },
  "version": "1.3.2",
- "facts_hash": "f166b0d516e977fb",
+ "facts_hash": "78396cc0513bfd2e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -204,9 +204,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 892,
-   ".tsx": 767,
-   ".sql": 518,
+   ".ts": 895,
+   ".tsx": 772,
+   ".sql": 526,
    ".mjs": 49,
    ".py": 9,
    ".js": 2
@@ -5814,7 +5814,7 @@
      },
      {
       "name": "created_by",
-      "type": "TEXT",
+      "type": "TEXT set default (auth.uid())::text",
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260315194850_5c156b99-5d85-4b43-9e09-74edf363cd91.sql"
@@ -22952,16 +22952,6 @@
     "src": "supabase/migrations/20260509184955_dfe329e5-9241-40ed-8f9d-28cef0cffb1f.sql"
    },
    {
-    "name": "Admins can view call control audit",
-    "table": "call_control_audit_logs",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'supervisor'))",
-    "check": "",
-    "src": "supabase/migrations/20260509184955_dfe329e5-9241-40ed-8f9d-28cef0cffb1f.sql"
-   },
-   {
     "name": "Admins have full access to voip_trunks",
     "table": "voip_trunks",
     "cmd": "ALL",
@@ -23210,26 +23200,6 @@
     "using": "public.is_admin()",
     "check": "public.is_admin()",
     "src": "supabase/migrations/20260711153050_e3d3822b-d711-42cf-8514-1f348c336641.sql"
-   },
-   {
-    "name": "Admins manage data lake files",
-    "table": "storage.objects",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'data-lake-exports' AND public.is_admin()",
-    "check": "bucket_id = 'data-lake-exports' AND public.is_admin()",
-    "src": "supabase/migrations/20260711153407_cd8b054f-91fe-49ba-973c-f99797f42aef.sql"
-   },
-   {
-    "name": "Admin/Supervisor manage fax docs",
-    "table": "storage.objects",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'virtual-fax-docs' AND public.is_admin_or_supervisor()",
-    "check": "bucket_id = 'virtual-fax-docs' AND public.is_admin_or_supervisor()",
-    "src": "supabase/migrations/20260711153407_cd8b054f-91fe-49ba-973c-f99797f42aef.sql"
    },
    {
     "name": "Admins podem ler histórico de DROP INDEX",
@@ -23504,16 +23474,6 @@
    {
     "name": "park_orbits_delete_admin",
     "table": "call_park_orbits",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql"
-   },
-   {
-    "name": "parked_calls_delete_admin",
-    "table": "parked_calls",
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
@@ -24102,14 +24062,34 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "name": "texto_segue_o_audio",
+    "table": "call_transcriptions",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id and cs.atendente_ref in (select public.gravacao_atendentes_visiveis()))",
+    "check": "true",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "fax_segue_o_audio",
+    "table": "virtual_fax",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pessoa_visivel(created_by)",
+    "check": "true",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
     "name": "storage_select_authenticated",
     "table": "storage.objects",
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "bucket_id = 'queue-audio' or (bucket_id = 'data-lake-exports' and (select public.is_admin())) or (bucket_id = 'virtual-fax-docs' and ((select public.is_admin_or_supervisor()) or owner_id = (select auth.uid())::text))",
+    "using": "bucket_id = 'queue-audio' or (bucket_id = 'data-lake-exports' and (select public.is_admin())) or (bucket_id = 'virtual-fax-docs' and public.pessoa_visivel(owner_id))",
     "check": "",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
    },
    {
     "name": "storage_delete_authenticated",
@@ -24117,9 +24097,39 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "bucket_id in ('queue-audio', 'data-lake-exports', 'virtual-fax-docs') and (select public.is_admin_or_supervisor())",
+    "using": "bucket_id = 'queue-audio' and (select public.is_admin_or_supervisor())",
     "check": "",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "estacionada_de_quem_atende",
+    "table": "parked_calls",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(status = 'parked' and (select public.gravacao_papel()) is not null) or public.pessoa_visivel(parked_by::text) or public.pessoa_visivel(retrieved_by::text)",
+    "check": "true",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "Admins can view call control audit",
+    "table": "call_control_audit_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(select public.is_admin_or_supervisor())",
+    "check": "",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "historico_por_equipe",
+    "table": "dnc_list",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(select public.gravacao_papel()) is not null",
+    "check": "",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
    },
    {
     "name": "ia_uso_so_admin_le",
@@ -25698,6 +25708,24 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "name": "gravacao_transcricao_nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "gravacao_transcricoes",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "gravacao_transcricao_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "gravacao_transcricoes",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
     "name": "nao_apaga",
     "when": "BEFORE DELETE",
     "table": "transcricoes_antigas",
@@ -26566,7 +26594,7 @@
     "args": "",
     "returns": "json",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260507210947_d778a772-2c9d-490b-ad07-4c019a6eaa44.sql",
+    "src": "supabase/voltas/20261227_historico_por_equipe.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE result json; BEGIN SELECT json_agg(json_build_object( 'id', a.id, 'name', a.name, 'status', a.status, 'avatar_url', a.avatar_url, 'extension', a.extension, 'active_call_started_at', s.started_at, 'active_call_caller', s.caller_name )) INTO result FROM public.agents a LEFT JOIN ( SELECT DISTINCT ON (agent_name) agent_name, started_at, caller_name FROM public.call_sessions WHERE status = 'active' ORDER BY agent_name, started_at DESC ) s ON a.name = s.agent_name; RETURN COALESCE(result, '[]'::json); END;",
@@ -27291,10 +27319,10 @@
     ]
    },
    "increment_weekly_stats": {
-    "args": "p_agent_id uuid, p_week_start date, p_calls integer default 0, p_duration_seconds integer default 0, p_badges integer default 0, p_points integer default 0, p_avg_satisfaction numeric default null, p_ …",
-    "returns": "public.agent_weekly_stats",
+    "args": "p_agent_id uuid, p_week_start date, p_calls integer DEFAULT 0, p_duration_seconds integer DEFAULT 0, p_badges integer DEFAULT 0, p_points integer DEFAULT 0, p_avg_satisfaction numeric DEFAULT NULL::nu …",
+    "returns": "agent_weekly_stats",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql",
+    "src": "supabase/voltas/20261229_numeros_e_segredos.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_row public.agent_weekly_stats; begin if p_agent_id is null then raise exception 'increment_weekly_stats: p_agent_id obrigatorio'; end if; if p_week_start is null then raise exception 'increment_weekly_stats: p_week_start obrigatorio'; end if; if coalesce(p_calls, 0) < 0 or coalesce(p_duration_seconds, 0) < 0 or coalesce(p_badges, 0) < 0 or coalesce(p_points, 0) < 0 then raise exception 'increment_weekly_stats: incremento negativo nao e aceito'; end if; insert into public.agent_weekly_stats as s ( agent_id, week_start, total_calls, total_duration_seconds, badges_earned, points_earned, avg_satisfaction, avg_performance, updated_at ) values ( p_agent_id, p_week_start, coalesce(p_calls …",
@@ -28438,6 +28466,100 @@
      "call_recordings",
      "call_sessions",
      "storage"
+    ]
+   },
+   "pessoa_visivel": {
+    "args": "p_usuario text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select public.gravacao_ve_todas() or (p_usuario = auth.uid()::text and public.gravacao_papel() is not null) or exists ( select 1 from public.user_profiles p left join public.agents a on a.id = p.agent_id where p.id::text = p_usuario and coalesce(p.colaborador_origem_id, a.colaborador_origem_id) in (select public.gravacao_colaboradores_visiveis()))",
+    "raises": [],
+    "tables": [
+     "agents",
+     "user_profiles"
+    ]
+   },
+   "gestor_desligado_perde_papel": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin update public.user_roles ur set is_active = false from public.user_profiles p left join public.agents a on a.id = p.agent_id join public.rh_colaboradores_espelho e on e.origem_id = coalesce(p.colaborador_origem_id, a.colaborador_origem_id) where ur.user_id = p.id and ur.role = 'supervisor' and ur.is_active is not false and (lower(e.status) ~ '^(deslig|inativ|demit)' or e.data_desligamento <= current_date); return null; end;",
+    "raises": [],
+    "tables": [
+     "agents",
+     "rh_colaboradores_espelho",
+     "user_profiles",
+     "user_roles"
+    ]
+   },
+   "ligacao_arquivo_auditado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if coalesce(current_setting('app.arquivando_ligacao', true), '') <> new.id::text then perform public.log_audit_event( case when new.arquivada_em is null then 'ligacao_reaberta' else 'ligacao_arquivada' end, 'call_session', new.id::text, jsonb_build_object('motivo', new.arquivo_motivo, 'arquivada_por', new.arquivada_por, 'direto_na_tabela', true, 'motivo_anterior', old.arquivo_motivo, 'arquivada_por_anterior', old.arquivada_por)); end if; return null; end;",
+    "raises": [],
+    "tables": []
+   },
+   "preenche_criada_por": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin if coalesce(current_setting('role', true), '') in ('authenticated', 'anon') then if tg_op = 'INSERT' then new.criada_por := auth.uid(); else new.criada_por := old.criada_por; end if; end if; return new; end;",
+    "raises": [],
+    "tables": []
+   },
+   "preenche_atendente_ref": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_api constant boolean := coalesce(current_setting('role', true), '') in ('authenticated', 'anon'); v_nome constant text := to_jsonb(new) ->> tg_argv[0]; begin if tg_op = 'UPDATE' then if v_nome is not distinct from (to_jsonb(old) ->> tg_argv[0]) then if v_api then new.atendente_ref := old.atendente_ref; end if; return new; elsif not v_api and new.atendente_ref is distinct from old.atendente_ref then return new; end if; elsif not v_api and new.atendente_ref is not null then return new; end if; new.atendente_ref := (select 'agente:' || min(a.id::text) from public.agents a where a.name = v_nome having count(*) = 1); return new; end;",
+    "raises": [],
+    "tables": [
+     "agents"
+    ]
+   },
+   "logins_visiveis": {
+    "args": "",
+    "returns": "setof uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select auth.uid() where public.gravacao_papel() is not null union select p.id from public.user_profiles p left join public.agents a on a.id = p.agent_id where coalesce(p.colaborador_origem_id, a.colaborador_origem_id) in (select public.gravacao_colaboradores_visiveis())",
+    "raises": [],
+    "tables": [
+     "agents",
+     "user_profiles"
+    ]
+   },
+   "minha_equipe": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select jsonb_build_object( 'papel', public.gravacao_papel(), 'ligado', exists (select 1 from public.user_profiles p left join public.agents a on a.id = p.agent_id where p.id = auth.uid() and coalesce(p.colaborador_origem_id, a.colaborador_origem_id) is not null), 'pessoas', greatest((select count(*) from public.gravacao_colaboradores_visiveis()) - 1, 0))",
+    "raises": [],
+    "tables": [
+     "agents",
+     "gravacao_colaboradores_visiveis",
+     "user_profiles"
     ]
    },
    "transcricao_config": {
@@ -30046,12 +30168,38 @@
     "args": "p text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/texto_segue_o_audio_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); end",
     "raises": [],
     "tables": []
+   },
+   "como": {
+    "args": "p text, p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); execute p_sql into v; perform set_config('role', 'none', true); return v; end",
+    "raises": [],
+    "tables": [
+     "v"
+    ]
+   },
+   "quem_ve": {
+    "args": "p_tabela text, p_coluna text, p_ana text, p_beto text, p_lia text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/tests/historico_por_equipe_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v jsonb := '{}'; p text; begin foreach p in array array['ana','beto','gil','sol','lia','duda','vera'] loop v := v || jsonb_build_object(p, pg_temp.como(p, format( 'select count(*) filter (where %1$I::text = %2$L) || ''/'' || count(*) filter (where %1$I::text = %3$L) || ''/'' || count(*) filter (where %1$I::text = %4$L) from public.%5$I', p_coluna, p_ana, p_beto, p_lia, p_tabela))); end loop; return v; end",
+    "raises": [],
+    "tables": [
+     "public"
+    ]
    },
    "passou": {
     "args": "p interval",
@@ -30127,19 +30275,6 @@
     "body": "declare v text := ''; begin for i in 1..p_vezes loop v := v || case when (public.ia_reservar(p_funcao) ->> 'permitido')::boolean then 'S' else 'n' end; end loop; return v; end",
     "raises": [],
     "tables": []
-   },
-   "como": {
-    "args": "p text, p_sql text",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); execute p_sql into v; perform set_config('role', 'none', true); return v; end",
-    "raises": [],
-    "tables": [
-     "v"
-    ]
    },
    "lote": {
     "args": "p_refs text[]",
@@ -35027,6 +35162,8 @@
    "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+   "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+   "supabase/migrations/20261227040000_historico_por_equipe.sql",
    "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "supabase/migrations/20261227060000_avaliacao_nasce_rascunho.sql",
    "supabase/migrations/20261227070000_transcricao_automatica.sql",
@@ -35037,6 +35174,7 @@
    "supabase/migrations/20261227110000_registro_guarda_anterior.sql",
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+   "supabase/migrations/20261229100000_numeros_e_segredos.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35093,6 +35231,7 @@
    "supabase/tests/goals_achieved_notification_rls_test.sql",
    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
+   "supabase/tests/historico_por_equipe_rls_test.sql",
    "supabase/tests/hold_events_orfaos_rls_test.sql",
    "supabase/tests/hold_events_write_rls_test.sql",
    "supabase/tests/hold_time_from_events_rls_test.sql",
@@ -35134,6 +35273,7 @@
    "supabase/tests/sync_colaboradores_dp_rls_test.sql",
    "supabase/tests/teto_diario_ia_rls_test.sql",
    "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
+   "supabase/tests/texto_segue_o_audio_rls_test.sql",
    "supabase/tests/transcricao_automatica_rls_test.sql",
    "supabase/tests/unique_conversation_message_id_rls_test.sql",
    "supabase/tests/user_preferences_rls_test.sql",
@@ -35144,6 +35284,7 @@
    "supabase/voltas/20261227_auditoria_recuperada.sql",
    "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
    "supabase/voltas/20261227_gravacoes.sql",
+   "supabase/voltas/20261227_historico_por_equipe.sql",
    "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
    "supabase/voltas/20261227_login_por_conta_e_endereco.sql",
    "supabase/voltas/20261227_registro_guarda_anterior.sql",
@@ -35152,7 +35293,9 @@
    "supabase/voltas/20261227_retencao_parada.sql",
    "supabase/voltas/20261227_teto_diario_ia.sql",
    "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
+   "supabase/voltas/20261227_texto_segue_o_audio.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
+   "supabase/voltas/20261229_numeros_e_segredos.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -38480,6 +38623,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pessoa_visivel",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pessoa_visivel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "virtual_fax",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "parked_calls",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "delete, truncate",
+    "object": "parked_calls",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gestor_desligado_perde_papel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "call_control_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_arquivo_auditado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "delete, truncate",
+    "object": "gravacao_transcricoes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "gravacoes_lista",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "preenche_criada_por",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "preenche_atendente_ref",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "logins_visiveis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "logins_visiveis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "minha_equipe",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "minha_equipe",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "ia_uso_diario",
     "objkind": "table",
     "roles": "public, anon, authenticated, service_role",
@@ -40128,6 +40399,14 @@
    {
     "kind": "grant",
     "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/historico_por_equipe_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
     "object": "call_control_audit_logs",
     "objkind": "table",
     "roles": "authenticated",
@@ -40140,6 +40419,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/texto_segue_o_audio_rls_test.sql"
    },
    {
     "kind": "grant",
@@ -40327,21 +40614,6 @@
     "function": "get_cron_health",
     "msg": "apenas administradores podem consultar a saude do cron",
     "src": "supabase/migrations/20261126170000_cron_watchdog.sql"
-   },
-   {
-    "function": "increment_weekly_stats",
-    "msg": "increment_weekly_stats: p_agent_id obrigatorio",
-    "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql"
-   },
-   {
-    "function": "increment_weekly_stats",
-    "msg": "increment_weekly_stats: p_week_start obrigatorio",
-    "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql"
-   },
-   {
-    "function": "increment_weekly_stats",
-    "msg": "increment_weekly_stats: incremento negativo nao e aceito",
-    "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql"
    },
    {
     "function": "assert_voip_trunk_admin",
@@ -40912,6 +41184,21 @@
     "function": "transcricao_concluir",
     "msg": "transcricao sem texto",
     "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "function": "increment_weekly_stats",
+    "msg": "increment_weekly_stats: p_agent_id obrigatorio",
+    "src": "supabase/voltas/20261229_numeros_e_segredos.sql"
+   },
+   {
+    "function": "increment_weekly_stats",
+    "msg": "increment_weekly_stats: p_week_start obrigatorio",
+    "src": "supabase/voltas/20261229_numeros_e_segredos.sql"
+   },
+   {
+    "function": "increment_weekly_stats",
+    "msg": "increment_weekly_stats: incremento negativo nao e aceito",
+    "src": "supabase/voltas/20261229_numeros_e_segredos.sql"
    }
   ],
   "seed": [
@@ -41256,20 +41543,24 @@
      "coaching_timestamps",
      "gravacoes_lista",
      "live_sentiment_snapshots",
-     "meeting_summaries"
+     "meeting_summaries",
+     "user_profiles",
+     "user_roles"
     ],
     "invokes_transitive": [
      "analyze-talk-ratio",
      "charge",
      "detect-key-moments",
      "generate-meeting-summary",
+     "login-attempt",
      "translate-summary"
     ],
     "rpc_transitive": [
      "get_call_history_with_summaries",
-     "log_audit_event"
+     "log_audit_event",
+     "minha_equipe"
     ],
-    "deps_count": 45
+    "deps_count": 54
    },
    {
     "path": "",
@@ -41821,9 +42112,10 @@
      "get_agents_with_active_calls",
      "get_call_volume_stats",
      "get_dashboard_stats",
-     "get_queue_stats"
+     "get_queue_stats",
+     "minha_equipe"
     ],
-    "deps_count": 79
+    "deps_count": 82
    },
    {
     "path": "",
@@ -42203,9 +42495,10 @@
      "transcribe-recording"
     ],
     "rpc_transitive": [
-     "log_audit_event"
+     "log_audit_event",
+     "minha_equipe"
     ],
-    "deps_count": 27
+    "deps_count": 30
    },
    {
     "path": "",
@@ -42779,7 +43072,7 @@
     "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "`Deno.serve`, e nao o `serve` do std: o teste de acesso pega o handler por `capturarHandler`.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -45417,7 +45710,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 413,
+  "components_count": 418,
   "hooks": [
    {
     "name": "useContacts",
@@ -45574,6 +45867,14 @@
    {
     "name": "useAnomalyRemediationHistory",
     "file": "src/hooks/useAnomalyRemediationHistory.ts"
+   },
+   {
+    "name": "useLigacoesArquivadas",
+    "file": "src/hooks/useArquivarLigacao.ts"
+   },
+   {
+    "name": "useMudarArquivo",
+    "file": "src/hooks/useArquivarLigacao.ts"
    },
    {
     "name": "useAtalhosChamada",
@@ -45994,6 +46295,10 @@
    {
     "name": "usePendingActionItems",
     "file": "src/hooks/useMeetingSummary.ts"
+   },
+   {
+    "name": "useMinhaEquipe",
+    "file": "src/hooks/useMinhaEquipe.ts"
    },
    {
     "name": "useMultiChannelCall",
@@ -46720,8 +47025,8 @@
   },
   {
    "module": "src/components",
-   "files": 413,
-   "lines": 49399,
+   "files": 418,
+   "lines": 49695,
    "tables": [
     "accounts",
     "agent_goals",
@@ -46808,9 +47113,9 @@
     "SeletorColaborador.badge.test.tsx: Badge de cargo/departamento no seletor de colaborador do DP. `useColaborador` existia desde 2026-04 documentado \"para usar em badges\" e nenhum componente o importava (auditoria de órfãos, `docs/audits/orfaos-src-2026-12-17.md`). Aqui o hook roda de verdade: o mock é do cliente Supabase, não do hook, …",
     "CallAlertsList.botaoTestes.test.tsx: O botão \"Criar Testes\" não pode existir em produção. `useAlerts.createTestAlerts` (`src/hooks/useAlerts.ts:241`) insere `call_sessions` e `call_alerts` fictícios na mesma base da produção, sem coluna que separe o fabricado do real depois. Papel de admin/supervisor não resolve isso. O botão gêmeo em …",
     "PasswordStrength.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
+    "ArquivarLigacao.test.tsx: Arquivar no lugar de apagar: motivo obrigatório, recusa do banco visível, lista com autor e volta.",
     "CallDetailDialog.escuta.test.tsx: Abrir o detalhe da chamada não é ouvir: a escuta só é pedida (e registrada) no botão.",
-    "VoicePreferencesPanel.tsx: Painel de preferências do assistente de voz exposto nas configurações rápidas do discador (fora do overlay do assistente). Reutiliza `useVoicePreferences`, garantindo que qualquer alteração feita aqui siga o mesmo caminho de persistência no perfil e de registro no histórico de sincronização usado pe …",
-    "phone-utils.ts: Utilidades puras do discador estilo telefone. Mantidas fora dos componentes para permitir testes unitários diretos."
+    "AvisoDeEquipe.test.tsx: O gestor sem equipe precisa saber por que a tela encolheu; ninguém mais vê o aviso."
    ],
    "deps": [
     "@dnd-kit/sortable",
@@ -46911,6 +47216,9 @@
     "src/components/blf/BlfSummaryBar.tsx",
     "src/components/call-history/CallDetailDialog.tsx",
     "src/components/call-history/CallSessionsList.tsx",
+    "src/components/call-history/LigacoesArquivadas.tsx",
+    "src/components/call-history/MotivoDoArquivo.tsx",
+    "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
     "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
     "src/components/call-history/__tests__/CallSessionsList.test.tsx",
     "src/components/call-library/CallPlaylistsPanel.tsx",
@@ -46924,10 +47232,7 @@
     "src/components/calls/ActiveCallBar.tsx",
     "src/components/calls/ActiveCallsIndicator.tsx",
     "src/components/calls/AtalhosChamadaDialog.tsx",
-    "src/components/calls/AudioOutputSelector.tsx",
-    "src/components/calls/ConferenceSection.tsx",
-    "src/components/calls/CrmSuggestionsCard.tsx",
-    "src/components/calls/HoldEventsIntegridadeCard.tsx"
+    "src/components/calls/AudioOutputSelector.tsx"
    ]
   },
   {
@@ -46989,8 +47294,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 416,
-   "lines": 54804,
+   "files": 418,
+   "lines": 54901,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -47152,6 +47457,7 @@
     "useAnimatedCounter.ts: useAnimatedCounter",
     "useAnomalyRemediation.ts: RemediationPlan, useAnomalyRemediation",
     "useAnomalyRemediationHistory.ts: RemediationRecord, RemediationHistory, useAnomalyRemediationHistory",
+    "useArquivarLigacao.ts: LigacaoArquivada, motivoValido, mensagemDeArquivo, useLigacoesArquivadas, useMudarArquivo",
     "useAtalhosChamada.ts: AcaoAtalhoChamada, AcoesAtalhoChamada, ATALHOS_CHAMADA, useAtalhosChamada",
     "useAudioOutputDevices.ts: AudioOutputDevice, useAudioOutputDevices",
     "useAuditLog.ts: useAuditLog",
@@ -47172,16 +47478,15 @@
     "useCallQueuesOverview.ts: CALL_QUEUES_OVERVIEW_KEY, CallQueueOverviewRow, parseCallQueuesOverview, useCallQueuesOverview",
     "useCallRecording.ts: useCallRecording",
     "useCallScoring.ts: CallScoreResult, ScoreCallInput, useCallScoring",
-    "useCallSearch.ts: CallSearchResult, CallSearchFilters, useCallSearch",
-    "useCallSession.ts: useCallSession"
+    "useCallSearch.ts: CallSearchResult, CallSearchFilters, useCallSearch"
    ],
    "docs": [
+    "useArquivarLigacao.ts: Ligação não se apaga: sai das telas com motivo e autor, e pode voltar. O banco decide quem pode (gestor da equipe e administrador) e guarda cada passo na auditoria.",
     "useColaboradores.ts: Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.",
+    "useMinhaEquipe.ts: Papel de quem está logado, se o login tem pessoa do DP e quantas pessoas há na equipe.",
     "usePageVisibility.ts: usePageVisibility — retorna `true` quando a aba está visível. Fonte: Page Visibility API (document.visibilityState). Uso típico: const isVisible = usePageVisibility(); useEffect(() => { if (!isVisible) return; // subscribe... }, [isVisible]); SSR-safe: assume visível quando `document` não existe.",
     "useSituacaoDaTranscricao.ts: Situação da transcrição de cada gravação da tela: `pronta`, `enviando`, `falhou`, `sem_texto` ou `sem_fala`.",
-    "useVoicePreferences.ts: Preferências do assistente de voz sincronizadas com o perfil do usuário. Estratégia local-first: o estado local responde imediatamente e a persistência remota (`public.user_profiles`) acontece em segundo plano. O histórico de comandos é fundido entre estação local e perfil, para que um agente veja s …",
-    "useFinancialImpact.property.test.ts: Property-based tests para os helpers puros do módulo Financial Impact. Invariantes cobertos: linearidade de summarize, aditividade parcial, coerência de ROI/CAC/lucro e propriedades de `pct` (identidade, simetria de sinal, robustez a previous=0, monotonicidade).",
-    "useSLA.compliance.test.ts: Etapa 112 (A-039): adiar ou fechar a conversa atrasada nao pode \"subir\" a conformidade. A conta passa a considerar so o que tinha prazo e ja venceu."
+    "useVoicePreferences.ts: Preferências do assistente de voz sincronizadas com o perfil do usuário. Estratégia local-first: o estado local responde imediatamente e a persistência remota (`public.user_profiles`) acontece em segundo plano. O histórico de comandos é fundido entre estação local e perfil, para que um agente veja s …"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -47224,6 +47529,7 @@
     "src/hooks/useAnimatedCounter.ts",
     "src/hooks/useAnomalyRemediation.ts",
     "src/hooks/useAnomalyRemediationHistory.ts",
+    "src/hooks/useArquivarLigacao.ts",
     "src/hooks/useAtalhosChamada.ts",
     "src/hooks/useAudioOutputDevices.ts",
     "src/hooks/useAuditLog.ts",
@@ -47284,14 +47590,13 @@
     "src/hooks/useExecutiveDashboard.ts",
     "src/hooks/useExtensionAudit.ts",
     "src/hooks/useExtensionAuditHistory.ts",
-    "src/hooks/useExtensionsAdmin.ts",
-    "src/hooks/useExtensionsOverview.ts"
+    "src/hooks/useExtensionsAdmin.ts"
    ]
   },
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8896,
+   "lines": 8914,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -47493,7 +47798,7 @@
   {
    "module": "src/pages",
    "files": 176,
-   "lines": 27677,
+   "lines": 27706,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -47730,8 +48035,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 420,
-   "lines": 52530,
+   "files": 421,
+   "lines": 52565,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47964,8 +48269,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 395,
-   "lines": 31194,
+   "files": 398,
+   "lines": 31769,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48073,8 +48378,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 99,
-   "lines": 12572,
+   "files": 101,
+   "lines": 12949,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48132,6 +48437,7 @@
     "supabase/tests/goals_achieved_notification_rls_test.sql",
     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
+    "supabase/tests/historico_por_equipe_rls_test.sql",
     "supabase/tests/hold_events_orfaos_rls_test.sql",
     "supabase/tests/hold_events_write_rls_test.sql",
     "supabase/tests/hold_time_from_events_rls_test.sql",
@@ -48159,14 +48465,13 @@
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     "supabase/tests/recurring_holidays_rls_test.sql",
     "supabase/tests/redaction_log_rls_test.sql",
-    "supabase/tests/registro_guarda_anterior_rls_test.sql",
-    "supabase/tests/registro_protegido_rls_test.sql"
+    "supabase/tests/registro_guarda_anterior_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 12,
-   "lines": 666,
+   "files": 15,
+   "lines": 798,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48176,6 +48481,7 @@
     "supabase/voltas/20261227_auditoria_recuperada.sql",
     "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql",
     "supabase/voltas/20261227_gravacoes.sql",
+    "supabase/voltas/20261227_historico_por_equipe.sql",
     "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
     "supabase/voltas/20261227_login_por_conta_e_endereco.sql",
     "supabase/voltas/20261227_registro_guarda_anterior.sql",
@@ -48184,7 +48490,9 @@
     "supabase/voltas/20261227_retencao_parada.sql",
     "supabase/voltas/20261227_teto_diario_ia.sql",
     "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
-    "supabase/voltas/20261227_transcricao_automatica.sql"
+    "supabase/voltas/20261227_texto_segue_o_audio.sql",
+    "supabase/voltas/20261227_transcricao_automatica.sql",
+    "supabase/voltas/20261229_numeros_e_segredos.sql"
    ]
   },
   {
@@ -52022,7 +52330,11 @@
     "supabase/functions/ldap-sync/handler.ts"
    ],
    "ligacao_ouvivel": [
+    "supabase/functions/analyze-sentiment/handler.ts",
     "supabase/functions/generate-meeting-summary/index.ts"
+   ],
+   "ligacoes_arquivadas": [
+    "src/hooks/useArquivarLigacao.ts"
    ],
    "log_audit_event": [
     "src/components/settings/SystemMaintenancePanel.tsx",
@@ -52038,6 +52350,9 @@
    ],
    "match_kb_articles": [
     "src/hooks/useKnowledgeBase.ts"
+   ],
+   "minha_equipe": [
+    "src/hooks/useMinhaEquipe.ts"
    ],
    "nome": [
     "scripts/supabase_snapshot/snapshot.py"
@@ -55031,6 +55346,10 @@
     "msg": "Não foi possível alterar a saída de áudio"
    },
    {
+    "file": "src/components/calls/AvisoDeEquipe.tsx",
+    "msg": ";\nimport { avisoDeEquipe, useMinhaEquipe } from "
+   },
+   {
     "file": "src/components/calls/CrmSuggestionsCard.tsx",
     "msg": " className="
    },
@@ -57253,6 +57572,10 @@
     "value": "role"
    },
    {
+    "file": "src/pages/CallHistory.tsx",
+    "value": "supervisor"
+   },
+   {
     "file": "src/pages/CallPark.tsx",
     "value": "supervisor"
    },
@@ -57369,6 +57692,10 @@
    {
     "file": "src/components/auth/ProtectedRoute.tsx",
     "text": "Etapa 279: a tela de \"sem permissão\" precisa dizer o que fazer. Ela recebe"
+   },
+   {
+    "file": "src/components/call-history/CallDetailDialog.tsx",
+    "text": "So quem arquiva baixa o formulario: a tela do historico ja esta no limite de tamanho."
    },
    {
     "file": "src/components/call-history/CallDetailDialog.tsx",
@@ -57973,6 +58300,10 @@
    {
     "file": "src/pages/AgentRanking.tsx",
     "text": "Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor."
+   },
+   {
+    "file": "src/pages/CallHistory.tsx",
+    "text": "So quem abre a lista de arquivadas baixa a lista: a tela ja esta no limite de tamanho."
    },
    {
     "file": "src/pages/ChatWidget.tsx",
@@ -61432,6 +61763,11 @@
     "table": "virtual_fax",
     "column": "status",
     "rule": "default 'pending'"
+   },
+   {
+    "table": "virtual_fax",
+    "column": "created_by",
+    "rule": "default (auth.uid())::text"
    },
    {
     "table": "virtual_fax",
@@ -74157,6 +74493,12 @@
     "body": ""
    },
    {
+    "file": "src/hooks/useArquivarLigacao.ts",
+    "name": "motivoValido",
+    "params": "motivo: string",
+    "body": "const tamanho = motivo.trim().length; return tamanho >= 5 && tamanho <= 500;"
+   },
+   {
     "file": "src/hooks/useBlfBoard.ts",
     "name": "invalidate",
     "params": "",
@@ -74807,6 +75149,10 @@
    {
     "file": "src/hooks/useHoldReminder.ts",
     "line": "if (alert.severity !== 'critical') setTimeout(() => n.close(), 10000);"
+   },
+   {
+    "file": "src/hooks/useMinhaEquipe.ts",
+    "line": "staleTime: 10 * 60 * 1000,"
    },
    {
     "file": "src/hooks/useOptimisticLockConflicts.ts",
@@ -76081,6 +76427,30 @@
     "name": "renova sozinho quando o refresh token ainda vale"
    },
    {
+    "file": "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
+    "name": "arquivar ligação"
+   },
+   {
+    "file": "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
+    "name": "só libera com motivo de verdade, e manda sem espaços nas pontas"
+   },
+   {
+    "file": "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
+    "name": "recusa do banco aparece, e nada é dado como feito"
+   },
+   {
+    "file": "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
+    "name": "ligações arquivadas"
+   },
+   {
+    "file": "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
+    "name": "fechada não consulta; aberta mostra motivo e autor, e reabre com motivo"
+   },
+   {
+    "file": "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
+    "name": "falha de leitura não vira lista vazia"
+   },
+   {
     "file": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
     "name": "CallDetailDialog: escuta"
    },
@@ -76099,6 +76469,10 @@
    {
     "file": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
     "name": "escuta recusada mostra o motivo"
+   },
+   {
+    "file": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
+    "name": "o botão de arquivar só aparece para quem pode"
    },
    {
     "file": "src/components/call-history/__tests__/CallSessionsList.test.tsx",
@@ -76235,6 +76609,22 @@
    {
     "file": "src/components/calls/__tests__/AudioOutputSelector.test.tsx",
     "name": "chama toast.error quando onChange lança"
+   },
+   {
+    "file": "src/components/calls/__tests__/AvisoDeEquipe.test.tsx",
+    "name": "AvisoDeEquipe"
+   },
+   {
+    "file": "src/components/calls/__tests__/AvisoDeEquipe.test.tsx",
+    "name": "gestor ligado e sem equipe: falta o Departamento Pessoal informar"
+   },
+   {
+    "file": "src/components/calls/__tests__/AvisoDeEquipe.test.tsx",
+    "name": "gestor sem vínculo: pede para um administrador ligar"
+   },
+   {
+    "file": "src/components/calls/__tests__/AvisoDeEquipe.test.tsx",
+    "name": "%s: sem aviso"
    },
    {
     "file": "src/components/calls/__tests__/CrmSuggestionsCard.test.tsx",
@@ -92469,6 +92859,18 @@
     "name": "analyze-live-utterance: corpo ausente devolve 400 INVALID_JSON"
    },
    {
+    "file": "supabase/functions/analyze-sentiment/__tests__/acesso.test.ts",
+    "name": "ligacao de outra pessoa: 404, sem gastar IA nem mudar o resumo dela"
+   },
+   {
+    "file": "supabase/functions/analyze-sentiment/__tests__/acesso.test.ts",
+    "name": "quem pode ouvir recebe a analise e o resumo e guardado"
+   },
+   {
+    "file": "supabase/functions/analyze-sentiment/__tests__/acesso.test.ts",
+    "name": "texto sem ligacao continua sendo analisado, sem guardar nada"
+   },
+   {
     "file": "supabase/functions/analyze-sentiment/__tests__/contrato.test.ts",
     "name": "analyze-sentiment: payload valido passa no schema"
    },
@@ -102294,16 +102696,6 @@
     "src": "supabase/migrations/20260509184955_dfe329e5-9241-40ed-8f9d-28cef0cffb1f.sql"
    },
    {
-    "name": "Admins can view call control audit",
-    "table": "call_control_audit_logs",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'supervisor'))",
-    "check": "",
-    "src": "supabase/migrations/20260509184955_dfe329e5-9241-40ed-8f9d-28cef0cffb1f.sql"
-   },
-   {
     "name": "Admins have full access to voip_trunks",
     "table": "voip_trunks",
     "cmd": "ALL",
@@ -102552,26 +102944,6 @@
     "using": "public.is_admin()",
     "check": "public.is_admin()",
     "src": "supabase/migrations/20260711153050_e3d3822b-d711-42cf-8514-1f348c336641.sql"
-   },
-   {
-    "name": "Admins manage data lake files",
-    "table": "storage.objects",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'data-lake-exports' AND public.is_admin()",
-    "check": "bucket_id = 'data-lake-exports' AND public.is_admin()",
-    "src": "supabase/migrations/20260711153407_cd8b054f-91fe-49ba-973c-f99797f42aef.sql"
-   },
-   {
-    "name": "Admin/Supervisor manage fax docs",
-    "table": "storage.objects",
-    "cmd": "ALL",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id = 'virtual-fax-docs' AND public.is_admin_or_supervisor()",
-    "check": "bucket_id = 'virtual-fax-docs' AND public.is_admin_or_supervisor()",
-    "src": "supabase/migrations/20260711153407_cd8b054f-91fe-49ba-973c-f99797f42aef.sql"
    },
    {
     "name": "Admins podem ler histórico de DROP INDEX",
@@ -102846,16 +103218,6 @@
    {
     "name": "park_orbits_delete_admin",
     "table": "call_park_orbits",
-    "cmd": "DELETE",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.is_admin_or_supervisor()",
-    "check": "",
-    "src": "supabase/migrations/20260726202218_619850bb-a4f2-4112-96d7-872649f70b37.sql"
-   },
-   {
-    "name": "parked_calls_delete_admin",
-    "table": "parked_calls",
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
@@ -103444,14 +103806,34 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "name": "texto_segue_o_audio",
+    "table": "call_transcriptions",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id and cs.atendente_ref in (select public.gravacao_atendentes_visiveis()))",
+    "check": "true",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "fax_segue_o_audio",
+    "table": "virtual_fax",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.pessoa_visivel(created_by)",
+    "check": "true",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
     "name": "storage_select_authenticated",
     "table": "storage.objects",
     "cmd": "SELECT",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "bucket_id = 'queue-audio' or (bucket_id = 'data-lake-exports' and (select public.is_admin())) or (bucket_id = 'virtual-fax-docs' and ((select public.is_admin_or_supervisor()) or owner_id = (select auth.uid())::text))",
+    "using": "bucket_id = 'queue-audio' or (bucket_id = 'data-lake-exports' and (select public.is_admin())) or (bucket_id = 'virtual-fax-docs' and public.pessoa_visivel(owner_id))",
     "check": "",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
    },
    {
     "name": "storage_delete_authenticated",
@@ -103459,9 +103841,39 @@
     "cmd": "DELETE",
     "roles": "authenticated",
     "mode": "permissive",
-    "using": "bucket_id in ('queue-audio', 'data-lake-exports', 'virtual-fax-docs') and (select public.is_admin_or_supervisor())",
+    "using": "bucket_id = 'queue-audio' and (select public.is_admin_or_supervisor())",
     "check": "",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "estacionada_de_quem_atende",
+    "table": "parked_calls",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(status = 'parked' and (select public.gravacao_papel()) is not null) or public.pessoa_visivel(parked_by::text) or public.pessoa_visivel(retrieved_by::text)",
+    "check": "true",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "Admins can view call control audit",
+    "table": "call_control_audit_logs",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(select public.is_admin_or_supervisor())",
+    "check": "",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "historico_por_equipe",
+    "table": "dnc_list",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(select public.gravacao_papel()) is not null",
+    "check": "",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
    },
    {
     "name": "ia_uso_so_admin_le",
@@ -105040,6 +105452,24 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "name": "gravacao_transcricao_nao_apaga",
+    "when": "BEFORE DELETE",
+    "table": "gravacao_transcricoes",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "name": "gravacao_transcricao_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "gravacao_transcricoes",
+    "function": "gravacao_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
     "name": "nao_apaga",
     "when": "BEFORE DELETE",
     "table": "transcricoes_antigas",
@@ -105908,7 +106338,7 @@
     "args": "",
     "returns": "json",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260507210947_d778a772-2c9d-490b-ad07-4c019a6eaa44.sql",
+    "src": "supabase/voltas/20261227_historico_por_equipe.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE result json; BEGIN SELECT json_agg(json_build_object( 'id', a.id, 'name', a.name, 'status', a.status, 'avatar_url', a.avatar_url, 'extension', a.extension, 'active_call_started_at', s.started_at, 'active_call_caller', s.caller_name )) INTO result FROM public.agents a LEFT JOIN ( SELECT DISTINCT ON (agent_name) agent_name, started_at, caller_name FROM public.call_sessions WHERE status = 'active' ORDER BY agent_name, started_at DESC ) s ON a.name = s.agent_name; RETURN COALESCE(result, '[]'::json); END;",
@@ -106633,10 +107063,10 @@
     ]
    },
    "increment_weekly_stats": {
-    "args": "p_agent_id uuid, p_week_start date, p_calls integer default 0, p_duration_seconds integer default 0, p_badges integer default 0, p_points integer default 0, p_avg_satisfaction numeric default null, p_ …",
-    "returns": "public.agent_weekly_stats",
+    "args": "p_agent_id uuid, p_week_start date, p_calls integer DEFAULT 0, p_duration_seconds integer DEFAULT 0, p_badges integer DEFAULT 0, p_points integer DEFAULT 0, p_avg_satisfaction numeric DEFAULT NULL::nu …",
+    "returns": "agent_weekly_stats",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql",
+    "src": "supabase/voltas/20261229_numeros_e_segredos.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_row public.agent_weekly_stats; begin if p_agent_id is null then raise exception 'increment_weekly_stats: p_agent_id obrigatorio'; end if; if p_week_start is null then raise exception 'increment_weekly_stats: p_week_start obrigatorio'; end if; if coalesce(p_calls, 0) < 0 or coalesce(p_duration_seconds, 0) < 0 or coalesce(p_badges, 0) < 0 or coalesce(p_points, 0) < 0 then raise exception 'increment_weekly_stats: incremento negativo nao e aceito'; end if; insert into public.agent_weekly_stats as s ( agent_id, week_start, total_calls, total_duration_seconds, badges_earned, points_earned, avg_satisfaction, avg_performance, updated_at ) values ( p_agent_id, p_week_start, coalesce(p_calls …",
@@ -107780,6 +108210,100 @@
      "call_recordings",
      "call_sessions",
      "storage"
+    ]
+   },
+   "pessoa_visivel": {
+    "args": "p_usuario text",
+    "returns": "boolean",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select public.gravacao_ve_todas() or (p_usuario = auth.uid()::text and public.gravacao_papel() is not null) or exists ( select 1 from public.user_profiles p left join public.agents a on a.id = p.agent_id where p.id::text = p_usuario and coalesce(p.colaborador_origem_id, a.colaborador_origem_id) in (select public.gravacao_colaboradores_visiveis()))",
+    "raises": [],
+    "tables": [
+     "agents",
+     "user_profiles"
+    ]
+   },
+   "gestor_desligado_perde_papel": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin update public.user_roles ur set is_active = false from public.user_profiles p left join public.agents a on a.id = p.agent_id join public.rh_colaboradores_espelho e on e.origem_id = coalesce(p.colaborador_origem_id, a.colaborador_origem_id) where ur.user_id = p.id and ur.role = 'supervisor' and ur.is_active is not false and (lower(e.status) ~ '^(deslig|inativ|demit)' or e.data_desligamento <= current_date); return null; end;",
+    "raises": [],
+    "tables": [
+     "agents",
+     "rh_colaboradores_espelho",
+     "user_profiles",
+     "user_roles"
+    ]
+   },
+   "ligacao_arquivo_auditado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "begin if coalesce(current_setting('app.arquivando_ligacao', true), '') <> new.id::text then perform public.log_audit_event( case when new.arquivada_em is null then 'ligacao_reaberta' else 'ligacao_arquivada' end, 'call_session', new.id::text, jsonb_build_object('motivo', new.arquivo_motivo, 'arquivada_por', new.arquivada_por, 'direto_na_tabela', true, 'motivo_anterior', old.arquivo_motivo, 'arquivada_por_anterior', old.arquivada_por)); end if; return null; end;",
+    "raises": [],
+    "tables": []
+   },
+   "preenche_criada_por": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "begin if coalesce(current_setting('role', true), '') in ('authenticated', 'anon') then if tg_op = 'INSERT' then new.criada_por := auth.uid(); else new.criada_por := old.criada_por; end if; end if; return new; end;",
+    "raises": [],
+    "tables": []
+   },
+   "preenche_atendente_ref": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_api constant boolean := coalesce(current_setting('role', true), '') in ('authenticated', 'anon'); v_nome constant text := to_jsonb(new) ->> tg_argv[0]; begin if tg_op = 'UPDATE' then if v_nome is not distinct from (to_jsonb(old) ->> tg_argv[0]) then if v_api then new.atendente_ref := old.atendente_ref; end if; return new; elsif not v_api and new.atendente_ref is distinct from old.atendente_ref then return new; end if; elsif not v_api and new.atendente_ref is not null then return new; end if; new.atendente_ref := (select 'agente:' || min(a.id::text) from public.agents a where a.name = v_nome having count(*) = 1); return new; end;",
+    "raises": [],
+    "tables": [
+     "agents"
+    ]
+   },
+   "logins_visiveis": {
+    "args": "",
+    "returns": "setof uuid",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select auth.uid() where public.gravacao_papel() is not null union select p.id from public.user_profiles p left join public.agents a on a.id = p.agent_id where coalesce(p.colaborador_origem_id, a.colaborador_origem_id) in (select public.gravacao_colaboradores_visiveis())",
+    "raises": [],
+    "tables": [
+     "agents",
+     "user_profiles"
+    ]
+   },
+   "minha_equipe": {
+    "args": "",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select jsonb_build_object( 'papel', public.gravacao_papel(), 'ligado', exists (select 1 from public.user_profiles p left join public.agents a on a.id = p.agent_id where p.id = auth.uid() and coalesce(p.colaborador_origem_id, a.colaborador_origem_id) is not null), 'pessoas', greatest((select count(*) from public.gravacao_colaboradores_visiveis()) - 1, 0))",
+    "raises": [],
+    "tables": [
+     "agents",
+     "gravacao_colaboradores_visiveis",
+     "user_profiles"
     ]
    },
    "transcricao_config": {
@@ -109388,12 +109912,38 @@
     "args": "p text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    "src": "supabase/tests/texto_segue_o_audio_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); end",
     "raises": [],
     "tables": []
+   },
+   "como": {
+    "args": "p text, p_sql text",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); execute p_sql into v; perform set_config('role', 'none', true); return v; end",
+    "raises": [],
+    "tables": [
+     "v"
+    ]
+   },
+   "quem_ve": {
+    "args": "p_tabela text, p_coluna text, p_ana text, p_beto text, p_lia text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/tests/historico_por_equipe_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v jsonb := '{}'; p text; begin foreach p in array array['ana','beto','gil','sol','lia','duda','vera'] loop v := v || jsonb_build_object(p, pg_temp.como(p, format( 'select count(*) filter (where %1$I::text = %2$L) || ''/'' || count(*) filter (where %1$I::text = %3$L) || ''/'' || count(*) filter (where %1$I::text = %4$L) from public.%5$I', p_coluna, p_ana, p_beto, p_lia, p_tabela))); end loop; return v; end",
+    "raises": [],
+    "tables": [
+     "public"
+    ]
    },
    "passou": {
     "args": "p interval",
@@ -109469,19 +110019,6 @@
     "body": "declare v text := ''; begin for i in 1..p_vezes loop v := v || case when (public.ia_reservar(p_funcao) ->> 'permitido')::boolean then 'S' else 'n' end; end loop; return v; end",
     "raises": [],
     "tables": []
-   },
-   "como": {
-    "args": "p text, p_sql text",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); execute p_sql into v; perform set_config('role', 'none', true); return v; end",
-    "raises": [],
-    "tables": [
-     "v"
-    ]
    },
    "lote": {
     "args": "p_refs text[]",
@@ -109776,21 +110313,6 @@
     "function": "get_cron_health",
     "msg": "apenas administradores podem consultar a saude do cron",
     "src": "supabase/migrations/20261126170000_cron_watchdog.sql"
-   },
-   {
-    "function": "increment_weekly_stats",
-    "msg": "increment_weekly_stats: p_agent_id obrigatorio",
-    "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql"
-   },
-   {
-    "function": "increment_weekly_stats",
-    "msg": "increment_weekly_stats: p_week_start obrigatorio",
-    "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql"
-   },
-   {
-    "function": "increment_weekly_stats",
-    "msg": "increment_weekly_stats: incremento negativo nao e aceito",
-    "src": "supabase/migrations/20261127260000_increment_weekly_stats_rpc_null_media_fix.sql"
    },
    {
     "function": "assert_voip_trunk_admin",
@@ -110361,6 +110883,21 @@
     "function": "transcricao_concluir",
     "msg": "transcricao sem texto",
     "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "function": "increment_weekly_stats",
+    "msg": "increment_weekly_stats: p_agent_id obrigatorio",
+    "src": "supabase/voltas/20261229_numeros_e_segredos.sql"
+   },
+   {
+    "function": "increment_weekly_stats",
+    "msg": "increment_weekly_stats: p_week_start obrigatorio",
+    "src": "supabase/voltas/20261229_numeros_e_segredos.sql"
+   },
+   {
+    "function": "increment_weekly_stats",
+    "msg": "increment_weekly_stats: incremento negativo nao e aceito",
+    "src": "supabase/voltas/20261229_numeros_e_segredos.sql"
    }
   ],
   "db_generated": [],
@@ -112749,6 +113286,7 @@
    "get_user_agent_name",
    "get_user_role",
    "gravacao_atendentes_visiveis",
+   "gravacao_papel",
    "gravacao_ve_todas",
    "has_role",
    "is_active_agent",
@@ -112758,6 +113296,7 @@
    "is_own_call_session",
    "is_supervisor",
    "ligacao_ouvivel",
+   "pessoa_visivel",
    "tarefas_meu_colaborador_id",
    "tarefas_pode",
    "tarefas_pode_na_tarefa",
@@ -113302,9 +113841,9 @@
    "call_control_audit_logs": {
     "rls": "enabled",
     "SELECT": [
-     "public: EXISTS (SELECT 1 FROM user_roles WHERE user_id = auth.uid() AND role IN ('admin', 'supervisor'))",
      "authenticated: public.is_admin()",
      "public: is_admin_or_supervisor() OR source = (auth.jwt() ->> 'email')",
+     "authenticated: (select public.is_admin_or_supervisor())",
      "authenticated: event_type <> 'table_modification' or coalesce(details ->> 'table', '') not in ('audit_logs', 'security_alerts', 'call_contro"
     ],
     "INSERT": [
@@ -113521,19 +114060,23 @@
      "public: public.is_admin_or_supervisor()",
      "public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_",
      "authenticated: case when gravacao_id is not null then exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravac",
-     "authenticated: gravacao_id is not null and exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id)"
+     "authenticated: gravacao_id is not null and exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id)",
+     "authenticated: gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id "
     ],
     "INSERT": [
      "public: public.is_admin_or_supervisor()",
      "public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_",
-     "authenticated: gravacao_id is null"
+     "authenticated: gravacao_id is null",
+     "authenticated: gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id "
     ],
     "UPDATE": [
      "public: public.is_admin_or_supervisor()",
-     "authenticated: gravacao_id is null and exists ( select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id and "
+     "authenticated: gravacao_id is null and exists ( select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id and ",
+     "authenticated: gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id "
     ],
     "DELETE": [
-     "public: public.is_admin_or_supervisor()"
+     "public: public.is_admin_or_supervisor()",
+     "authenticated: gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id "
     ]
    },
    "call_transcripts_searchable": {
@@ -114069,7 +114612,8 @@
     "rls": "enabled",
     "SELECT": [
      "public: auth.uid() IS NOT NULL",
-     "public: is_admin_or_supervisor()"
+     "public: is_admin_or_supervisor()",
+     "authenticated: (select public.gravacao_papel()) is not null"
     ],
     "INSERT": [
      "public: is_admin_or_supervisor()"
@@ -114645,16 +115189,19 @@
    "parked_calls": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: true"
+     "authenticated: true",
+     "authenticated: (status = 'parked' and (select public.gravacao_papel()) is not null) or public.pessoa_visivel(parked_by::text) or public.pess"
     ],
     "INSERT": [
-     "authenticated: parked_by = auth.uid() AND status = 'parked'"
+     "authenticated: parked_by = auth.uid() AND status = 'parked'",
+     "authenticated: (status = 'parked' and (select public.gravacao_papel()) is not null) or public.pessoa_visivel(parked_by::text) or public.pess"
     ],
     "UPDATE": [
-     "authenticated: status = 'parked' OR public.is_admin_or_supervisor()"
+     "authenticated: status = 'parked' OR public.is_admin_or_supervisor()",
+     "authenticated: (status = 'parked' and (select public.gravacao_papel()) is not null) or public.pessoa_visivel(parked_by::text) or public.pess"
     ],
     "DELETE": [
-     "authenticated: public.is_admin_or_supervisor()"
+     "authenticated: (status = 'parked' and (select public.gravacao_papel()) is not null) or public.pessoa_visivel(parked_by::text) or public.pess"
     ]
    },
    "password_reset_requests": {
@@ -115675,17 +116222,21 @@
     "SELECT": [
      "public: is_admin_or_supervisor()",
      "authenticated: is_admin_or_supervisor()",
-     "authenticated: is_admin_or_supervisor() OR created_by = auth.uid()::text"
+     "authenticated: is_admin_or_supervisor() OR created_by = auth.uid()::text",
+     "authenticated: public.pessoa_visivel(created_by)"
     ],
     "INSERT": [
      "public: is_admin_or_supervisor()",
-     "authenticated: created_by = auth.uid()::text"
+     "authenticated: created_by = auth.uid()::text",
+     "authenticated: public.pessoa_visivel(created_by)"
     ],
     "UPDATE": [
-     "public: is_admin_or_supervisor()"
+     "public: is_admin_or_supervisor()",
+     "authenticated: public.pessoa_visivel(created_by)"
     ],
     "DELETE": [
-     "public: is_admin_or_supervisor()"
+     "public: is_admin_or_supervisor()",
+     "authenticated: public.pessoa_visivel(created_by)"
     ]
    },
    "voice_prints": {
@@ -116230,6 +116781,8 @@
    "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
+   "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+   "supabase/migrations/20261227040000_historico_por_equipe.sql",
    "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "supabase/migrations/20261227070000_transcricao_automatica.sql",
    "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
@@ -116264,6 +116817,7 @@
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/teto_diario_ia_rls_test.sql",
    "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
+   "supabase/tests/texto_segue_o_audio_rls_test.sql",
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_retencao_parada.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql"
@@ -116337,6 +116891,7 @@
    "expire_parked_calls",
    "geo_restrictions_protege_ultimo",
    "geo_settings_exige_lista",
+   "gestor_desligado_perde_papel",
    "get_agent_financial_leaderboard",
    "get_agent_performance",
    "get_agent_quality_ranking",
@@ -116383,6 +116938,7 @@
    "ldap_bind_password_read",
    "ldap_bind_password_upsert",
    "ligacao_arquivar",
+   "ligacao_arquivo_auditado",
    "ligacao_define_atendente",
    "ligacao_mudar_arquivo",
    "ligacao_ouvivel",
@@ -116392,12 +116948,16 @@
    "log_critical_rls_event",
    "log_index_drop_copy",
    "log_rls_event",
+   "logins_visiveis",
+   "minha_equipe",
    "notify_bloat_hotspots",
    "notify_idle_indexes",
    "notify_lock_conflict_hotspot",
    "notify_suspicious_index_drop_activity",
    "notify_trunk_offline",
    "notify_webhook_failure_spike",
+   "pessoa_visivel",
+   "preenche_atendente_ref",
    "prevent_role_escalation",
    "process_audit_log",
    "promo_tarefas_agenda_saude",
@@ -119643,6 +120203,134 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pessoa_visivel",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pessoa_visivel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "virtual_fax",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "parked_calls",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "delete, truncate",
+    "object": "parked_calls",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "gestor_desligado_perde_papel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "call_control_audit_logs",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_arquivo_auditado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "delete, truncate",
+    "object": "gravacao_transcricoes",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "gravacoes_lista",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261227030000_texto_segue_o_audio.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "preenche_criada_por",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "preenche_atendente_ref",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "logins_visiveis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "logins_visiveis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "minha_equipe",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "minha_equipe",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227040000_historico_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "ia_uso_diario",
     "objkind": "table",
     "roles": "public, anon, authenticated, service_role",
@@ -121291,6 +121979,14 @@
    {
     "kind": "grant",
     "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/historico_por_equipe_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
     "object": "call_control_audit_logs",
     "objkind": "table",
     "roles": "authenticated",
@@ -121303,6 +121999,14 @@
     "objkind": "table",
     "roles": "authenticated",
     "src": "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/texto_segue_o_audio_rls_test.sql"
    },
    {
     "kind": "grant",
@@ -126187,7 +126891,7 @@
   },
   "src/components/call-history/CallDetailDialog.tsx": {
    "path": "src/components/call-history/CallDetailDialog.tsx",
-   "lines": 291,
+   "lines": 312,
    "exports": [
     "function CallDetailDialog"
    ],
@@ -126228,6 +126932,7 @@
     }
    ],
    "rule_comments": [
+    "So quem arquiva baixa o formulario: a tela do historico ja esta no limite de tamanho.",
     "Mesma lista da tela de gravações: sem linha com áudio, a pessoa não pode ouvir esta"
    ],
    "pagination": [
@@ -126253,9 +126958,37 @@
     }
    ]
   },
+  "src/components/call-history/LigacoesArquivadas.tsx": {
+   "path": "src/components/call-history/LigacoesArquivadas.tsx",
+   "lines": 73,
+   "exports": [
+    "function LigacoesArquivadas"
+   ]
+  },
+  "src/components/call-history/MotivoDoArquivo.tsx": {
+   "path": "src/components/call-history/MotivoDoArquivo.tsx",
+   "lines": 59,
+   "exports": [
+    "function MotivoDoArquivo"
+   ]
+  },
+  "src/components/call-history/__tests__/ArquivarLigacao.test.tsx": {
+   "path": "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
+   "lines": 74,
+   "is_test": true,
+   "doc": "Arquivar no lugar de apagar: motivo obrigatório, recusa do banco visível, lista com autor e volta.",
+   "tests": [
+    "arquivar ligação",
+    "só libera com motivo de verdade, e manda sem espaços nas pontas",
+    "recusa do banco aparece, e nada é dado como feito",
+    "ligações arquivadas",
+    "fechada não consulta; aberta mostra motivo e autor, e reabre com motivo",
+    "falha de leitura não vira lista vazia"
+   ]
+  },
   "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx": {
    "path": "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
-   "lines": 77,
+   "lines": 86,
    "is_test": true,
    "errors": [
     "storage direto"
@@ -126266,7 +126999,8 @@
     "abrir não pede a escuta; o botão pede uma vez, toca e fechar libera",
     "sem gravação que a pessoa possa ouvir, não oferece o botão",
     "com transcrição, não oferece exportar, baixar nem copiar o texto",
-    "escuta recusada mostra o motivo"
+    "escuta recusada mostra o motivo",
+    "o botão de arquivar só aparece para quem pode"
    ]
   },
   "src/components/call-history/__tests__/CallSessionsList.test.tsx": {
@@ -126566,6 +127300,16 @@
     "Não foi possível alterar a saída de áudio"
    ]
   },
+  "src/components/calls/AvisoDeEquipe.tsx": {
+   "path": "src/components/calls/AvisoDeEquipe.tsx",
+   "lines": 18,
+   "exports": [
+    "function AvisoDeEquipe"
+   ],
+   "errors": [
+    ";\nimport { avisoDeEquipe, useMinhaEquipe } from "
+   ]
+  },
   "src/components/calls/ConferenceSection.tsx": {
    "path": "src/components/calls/ConferenceSection.tsx",
    "lines": 83,
@@ -126862,6 +127606,18 @@
     "renderiza o combobox quando suportado",
     "desabilita quando não há dispositivos disponíveis (usa fallback padrão)",
     "chama toast.error quando onChange lança"
+   ]
+  },
+  "src/components/calls/__tests__/AvisoDeEquipe.test.tsx": {
+   "path": "src/components/calls/__tests__/AvisoDeEquipe.test.tsx",
+   "lines": 40,
+   "is_test": true,
+   "doc": "O gestor sem equipe precisa saber por que a tela encolheu; ninguém mais vê o aviso.",
+   "tests": [
+    "AvisoDeEquipe",
+    "gestor ligado e sem equipe: falta o Departamento Pessoal informar",
+    "gestor sem vínculo: pede para um administrador ligar",
+    "%s: sem aviso"
    ]
   },
   "src/components/calls/__tests__/CrmSuggestionsCard.test.tsx": {
@@ -130806,7 +131562,7 @@
   },
   "src/components/supervisor/SupervisorPanel.tsx": {
    "path": "src/components/supervisor/SupervisorPanel.tsx",
-   "lines": 44,
+   "lines": 46,
    "exports": [
     "const SupervisorPanel"
    ],
@@ -132520,6 +133276,32 @@
    ],
    "pagination": [
     "200"
+   ]
+  },
+  "src/hooks/useArquivarLigacao.ts": {
+   "path": "src/hooks/useArquivarLigacao.ts",
+   "lines": 66,
+   "exports": [
+    "interface LigacaoArquivada",
+    "const motivoValido",
+    "function mensagemDeArquivo",
+    "function useLigacoesArquivadas",
+    "function useMudarArquivo"
+   ],
+   "rpc": [
+    "ligacoes_arquivadas"
+   ],
+   "doc": "Ligação não se apaga: sai das telas com motivo e autor, e pode voltar. O banco decide quem pode (gestor da equipe e administrador) e guarda cada passo na auditoria.",
+   "hooks": [
+    "useLigacoesArquivadas",
+    "useMudarArquivo"
+   ],
+   "calc_fns": [
+    {
+     "name": "motivoValido",
+     "params": "motivo: string",
+     "body": "const tamanho = motivo.trim().length; return tamanho >= 5 && tamanho <= 500;"
+    }
    ]
   },
   "src/hooks/useAtalhosChamada.ts": {
@@ -136502,6 +137284,25 @@
    ],
    "pagination": [
     "100"
+   ]
+  },
+  "src/hooks/useMinhaEquipe.ts": {
+   "path": "src/hooks/useMinhaEquipe.ts",
+   "lines": 31,
+   "exports": [
+    "interface MinhaEquipe",
+    "function useMinhaEquipe",
+    "function avisoDeEquipe"
+   ],
+   "rpc": [
+    "minha_equipe"
+   ],
+   "doc": "Papel de quem está logado, se o login tem pessoa do DP e quantas pessoas há na equipe.",
+   "hooks": [
+    "useMinhaEquipe"
+   ],
+   "temporal": [
+    "staleTime: 10 * 60 * 1000,"
    ]
   },
   "src/hooks/useMultiChannelCall.ts": {
@@ -144352,7 +145153,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8762,
+   "lines": 8780,
    "exports": [
     "type Json",
     "type Database",
@@ -149556,7 +150357,7 @@
   },
   "src/pages/CallHistory.tsx": {
    "path": "src/pages/CallHistory.tsx",
-   "lines": 230,
+   "lines": 251,
    "exports": [
     "function CallHistory"
    ],
@@ -149579,6 +150380,12 @@
      "value": "abandoned",
      "kind": "compara"
     }
+   ],
+   "role_checks": [
+    "supervisor"
+   ],
+   "rule_comments": [
+    "So quem abre a lista de arquivadas baixa a lista: a tela ja esta no limite de tamanho."
    ]
   },
   "src/pages/CallLibrary.tsx": {
@@ -150600,7 +151407,7 @@
   },
   "src/pages/Recordings.tsx": {
    "path": "src/pages/Recordings.tsx",
-   "lines": 197,
+   "lines": 200,
    "exports": [
     "function Recordings"
    ],
@@ -151521,7 +152328,7 @@
   },
   "src/pages/__tests__/CallHistory.deeplink.test.tsx": {
    "path": "src/pages/__tests__/CallHistory.deeplink.test.tsx",
-   "lines": 86,
+   "lines": 89,
    "is_test": true,
    "tests": [
     "CallHistory - deep link dos acertos (etapa 157)",
@@ -151701,7 +152508,7 @@
   },
   "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx": {
    "path": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-   "lines": 129,
+   "lines": 130,
    "is_test": true,
    "errors": [
     ")).toBeNull();\n  });\n\n  it(",
@@ -151722,7 +152529,7 @@
   },
   "src/pages/__tests__/Recordings.pagination.test.tsx": {
    "path": "src/pages/__tests__/Recordings.pagination.test.tsx",
-   "lines": 57,
+   "lines": 58,
    "is_test": true,
    "rule_comments": [
     "A regra de quem ouve o quê é do banco; a tela só respeita o campo."
@@ -156086,7 +156893,7 @@
   },
   "supabase/functions/analyze-sentiment/handler.ts": {
    "path": "supabase/functions/analyze-sentiment/handler.ts",
-   "lines": 99,
+   "lines": 108,
    "exports": [
     "function handler"
    ],
@@ -156095,6 +156902,9 @@
      "table": "call_summaries",
      "op": "upsert"
     }
+   ],
+   "rpc": [
+    "ligacao_ouvivel"
    ],
    "env": [
     "DEEPSEEK_API_KEY",
@@ -156117,7 +156927,8 @@
   },
   "supabase/functions/analyze-sentiment/index.ts": {
    "path": "supabase/functions/analyze-sentiment/index.ts",
-   "lines": 5
+   "lines": 5,
+   "doc": "`Deno.serve`, e nao o `serve` do std: o teste de acesso pega o handler por `capturarHandler`."
   },
   "supabase/functions/analyze-sentiment/schema.ts": {
    "path": "supabase/functions/analyze-sentiment/schema.ts",
@@ -156137,6 +156948,23 @@
    ],
    "rule_comments": [
     "// Cada regra saiu do validador declarativo que estava embutido no handler"
+   ]
+  },
+  "supabase/functions/analyze-sentiment/__tests__/acesso.test.ts": {
+   "path": "supabase/functions/analyze-sentiment/__tests__/acesso.test.ts",
+   "lines": 26,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LIGACAO",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "doc": "O sentimento so vai para o resumo de uma ligacao que quem pede pode ouvir.",
+   "tests": [
+    "ligacao de outra pessoa: 404, sem gastar IA nem mudar o resumo dela",
+    "quem pode ouvir recebe a analise e o resumo e guardado",
+    "texto sem ligacao continua sendo analisado, sem guardar nada"
    ]
   },
   "supabase/functions/analyze-sentiment/__tests__/contrato.test.ts": {
@@ -167278,6 +168106,16 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261227030000_texto_segue_o_audio.sql": {
+   "path": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+   "lines": 233,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261227040000_historico_por_equipe.sql": {
+   "path": "supabase/migrations/20261227040000_historico_por_equipe.sql",
+   "lines": 269,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261227050000_teto_diario_ia.sql": {
    "path": "supabase/migrations/20261227050000_teto_diario_ia.sql",
    "lines": 105,
@@ -167345,6 +168183,10 @@
     "where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;"
    ],
    "uses_service_role": true
+  },
+  "supabase/migrations/20261229100000_numeros_e_segredos.sql": {
+   "path": "supabase/migrations/20261229100000_numeros_e_segredos.sql",
+   "lines": 73
   },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -167737,6 +168579,11 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/historico_por_equipe_rls_test.sql": {
+   "path": "supabase/tests/historico_por_equipe_rls_test.sql",
+   "lines": 163,
+   "is_test": true
+  },
   "supabase/tests/hold_events_orfaos_rls_test.sql": {
    "path": "supabase/tests/hold_events_orfaos_rls_test.sql",
    "lines": 66,
@@ -168005,6 +168852,15 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/texto_segue_o_audio_rls_test.sql": {
+   "path": "supabase/tests/texto_segue_o_audio_rls_test.sql",
+   "lines": 214,
+   "is_test": true,
+   "temporal": [
+    "(select count(*) > 0 from public.audit_logs where created_at > now() - interval '1 minute' and details::text like '%' || pg_temp.id('gil') || '%'), true);"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/transcricao_automatica_rls_test.sql": {
    "path": "supabase/tests/transcricao_automatica_rls_test.sql",
    "lines": 220,
@@ -168071,6 +168927,10 @@
    "path": "supabase/voltas/20261227_gravacoes.sql",
    "lines": 223
   },
+  "supabase/voltas/20261227_historico_por_equipe.sql": {
+   "path": "supabase/voltas/20261227_historico_por_equipe.sql",
+   "lines": 49
+  },
   "supabase/voltas/20261227_limpeza_diaria_pausada.sql": {
    "path": "supabase/voltas/20261227_limpeza_diaria_pausada.sql",
    "lines": 6
@@ -168117,6 +168977,10 @@
    "path": "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
    "lines": 11
   },
+  "supabase/voltas/20261227_texto_segue_o_audio.sql": {
+   "path": "supabase/voltas/20261227_texto_segue_o_audio.sql",
+   "lines": 30
+  },
   "supabase/voltas/20261227_transcricao_automatica.sql": {
    "path": "supabase/voltas/20261227_transcricao_automatica.sql",
    "lines": 87,
@@ -168124,6 +168988,10 @@
     "or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')"
    ],
    "uses_service_role": true
+  },
+  "supabase/voltas/20261229_numeros_e_segredos.sql": {
+   "path": "supabase/voltas/20261229_numeros_e_segredos.sql",
+   "lines": 53
   },
   "tests/e2e/auth.spec.ts": {
    "path": "tests/e2e/auth.spec.ts",
@@ -168429,10 +169297,51 @@
   }
  },
  "git": {
-  "sha": "b45f3a828c0dedac80df99c88f40658de44272d4",
+  "sha": "a6687f6b4272104f8679c1f1ab9a963a589d7f07",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a6687f6",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)",
+    "files": [
+     "docs/agentes/telefonia-voip.md",
+     "docs/edge-functions/README.md",
+     "src/components/call-history/CallDetailDialog.tsx",
+     "src/components/call-history/LigacoesArquivadas.tsx",
+     "src/components/call-history/MotivoDoArquivo.tsx",
+     "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
+     "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
+     "src/components/calls/AvisoDeEquipe.tsx",
+     "src/components/calls/__tests__/AvisoDeEquipe.test.tsx",
+     "src/components/supervisor/SupervisorPanel.tsx",
+     "src/hooks/useArquivarLigacao.ts",
+     "src/hooks/useMinhaEquipe.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/CallHistory.tsx",
+     "src/pages/Recordings.tsx",
+     "src/pages/__tests__/CallHistory.deeplink.test.tsx",
+     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+     "src/pages/__tests__/Recordings.pagination.test.tsx",
+     "supabase/functions/analyze-sentiment/__tests__/acesso.test.ts",
+     "supabase/functions/analyze-sentiment/handler.ts",
+     "supabase/functions/analyze-sentiment/index.ts",
+     "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
+     "supabase/migrations/20261227040000_historico_por_equipe.sql",
+     "supabase/migrations/20261229100000_numeros_e_segredos.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+     "supabase/tests/historico_por_equipe_rls_test.sql",
+     "supabase/tests/texto_segue_o_audio_rls_test.sql",
+     "supabase/tests/transcricao_automatica_rls_test.sql",
+     "supabase/tests/webhook_secrets_rls_test.sql",
+     "supabase/voltas/20261227_historico_por_equipe.sql",
+     "supabase/voltas/20261227_texto_segue_o_audio.sql",
+     "supabase/voltas/20261229_numeros_e_segredos.sql"
+    ]
+   },
    {
     "sha": "b45f3a8",
     "date": "2026-12-29",
@@ -169042,50 +169951,6 @@
      "supabase/functions/webhook-handler/index.ts",
      "supabase/functions/webhook-handler/schema.ts"
     ]
-   },
-   {
-    "sha": "3bccbf4",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "[NAO APLICAR AINDA] fix(gravacoes): regras de arquivo, vínculo e papel, e transcrição única (#946)",
-    "files": [
-     "docs/agentes/telefonia-voip.md",
-     "docs/edge-functions/README.md",
-     "scripts/carga-ligacoes-bitrix/README.md",
-     "scripts/ci/apply-migrations.sh",
-     "scripts/ci/seed-rls-fixtures.sh",
-     "src/components/call-history/CallDetailDialog.tsx",
-     "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
-     "src/components/recordings/TranscriptionDialog.tsx",
-     "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
-     "src/hooks/__tests__/useCallHistory.coverage.test.tsx",
-     "src/hooks/useCallHistory.ts",
-     "src/pages/CallHistory.tsx",
-     "src/pages/__tests__/CallHistory.deeplink.test.tsx",
-     "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
-     "supabase/functions/_shared/__tests__/gravacao.test.ts",
-     "supabase/functions/_shared/gravacao.ts",
-     "supabase/functions/generate-meeting-summary/__tests__/acesso.test.ts",
-     "supabase/functions/generate-meeting-summary/index.ts",
-     "supabase/functions/ocr-virtual-fax/__tests__/acesso.test.ts",
-     "supabase/functions/ocr-virtual-fax/index.ts",
-     "supabase/functions/ouvir-gravacao/__tests__/index.test.ts",
-     "supabase/functions/ouvir-gravacao/index.ts",
-     "supabase/functions/redact-sensitive-audio/__tests__/acesso.test.ts",
-     "supabase/functions/redact-sensitive-audio/index.ts",
-     "supabase/functions/score-call/__tests__/acesso.test.ts",
-     "supabase/functions/score-call/index.ts",
-     "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
-     "supabase/functions/transcribe-recording/index.ts",
-     "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
-     "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/call_sessions_status_check_rls_test.sql",
-     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-     "supabase/tests/hold_time_from_events_rls_test.sql",
-     "supabase/tests/storage_objects_policies_rls_test.sql",
-     "supabase/voltas/20261227_gravacoes.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -169118,11 +169983,11 @@
     5
    ],
    [
-    "supabase/functions/login-attempt/index.ts",
+    "src/integrations/supabase/types.ts",
     3
    ],
    [
-    "supabase/functions/transcribe-recording/index.ts",
+    "supabase/functions/login-attempt/index.ts",
     3
    ],
    [
@@ -169138,27 +170003,27 @@
     3
    ],
    [
-    "scripts/ci/apply-migrations.sh",
-    3
-   ],
-   [
-    "supabase/functions/login-attempt/__tests__/contrato.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/__tests__/login.test.ts",
-    2
-   ],
-   [
     "docs/agentes/telefonia-voip.md",
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "src/pages/Recordings.tsx",
     2
    ],
    [
-    "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
+    "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    2
+   ],
+   [
+    "src/pages/__tests__/Recordings.pagination.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/analyze-sentiment/handler.ts",
+    2
+   ],
+   [
+    "supabase/functions/analyze-sentiment/index.ts",
     2
    ],
    [
@@ -169166,7 +170031,7 @@
     2
    ],
    [
-    "supabase/tests/registro_protegido_rls_test.sql",
+    "supabase/tests/transcricao_automatica_rls_test.sql",
     2
    ]
   ]

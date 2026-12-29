@@ -7,12 +7,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (321)",
+   "src/components (324)",
    "src/pages (132)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (198)",
+   "src/hooks (200)",
    "src/components (11)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (585)",
+   "co-localizado (__tests__) (588)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 18,
  "extensao_componentes": [
-  ".tsx (461)"
+  ".tsx (464)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)",
    "feat(login): a tentativa é reservada antes de conferir a senha (#977)",
    "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)",
    "feat(banco): tentativas de login contadas por conta e endereço (#976)",
-   "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)",
-   "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)"
+   "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)"
   ]
  },
  "pr_template": null,

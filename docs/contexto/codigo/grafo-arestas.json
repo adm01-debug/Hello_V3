@@ -350,6 +350,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/call-history/CallDetailDialog.tsx": [
+   "src/components/call-history/MotivoDoArquivo.tsx",
    "src/components/calls/MeetingSummaryCard.tsx",
    "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx",
    "src/components/conversation-intelligence/CoachingTimeline.tsx",
@@ -357,6 +358,7 @@
    "src/components/conversation-intelligence/LiveSentimentGraph.tsx",
    "src/components/conversation-intelligence/TalkRatioChart.tsx",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -382,6 +384,21 @@
    "src/lib/a11y-clickable.ts",
    "src/lib/safe-date.ts",
    "src/lib/utils.ts"
+  ],
+  "src/components/call-history/LigacoesArquivadas.tsx": [
+   "src/components/call-history/MotivoDoArquivo.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/scroll-area.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useArquivarLigacao.ts",
+   "src/lib/safe-date.ts"
+  ],
+  "src/components/call-history/MotivoDoArquivo.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useArquivarLigacao.ts"
   ],
   "src/components/call-library/CallPlaylistsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -462,6 +479,10 @@
   "src/components/calls/AudioOutputSelector.tsx": [
    "src/components/ui/select.tsx",
    "src/hooks/useAudioOutputDevices.ts"
+  ],
+  "src/components/calls/AvisoDeEquipe.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/hooks/useMinhaEquipe.ts"
   ],
   "src/components/calls/ConferenceSection.tsx": [
    "src/components/ui/button.tsx",
@@ -2068,6 +2089,7 @@
    "src/hooks/useCriticalAlertNotifications.ts"
   ],
   "src/components/supervisor/SupervisorPanel.tsx": [
+   "src/components/calls/AvisoDeEquipe.tsx",
    "src/components/supervisor/panel/ActiveCallsList.tsx",
    "src/components/supervisor/panel/BargeInBanner.tsx",
    "src/components/supervisor/panel/CallActionTabs.tsx",
@@ -2429,6 +2451,9 @@
   "src/hooks/useAnomalyRemediationHistory.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
+  ],
+  "src/hooks/useArquivarLigacao.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useAudioOutputDevices.ts": [
    "src/lib/logger.ts"
@@ -2817,6 +2842,9 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/tracing.ts"
+  ],
+  "src/hooks/useMinhaEquipe.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useMultiChannelCall.ts": [
    "src/contexts/AuthContext.tsx",
@@ -3599,6 +3627,8 @@
   "src/pages/CallHistory.tsx": [
    "src/components/call-history/CallDetailDialog.tsx",
    "src/components/call-history/CallSessionsList.tsx",
+   "src/components/call-history/LigacoesArquivadas.tsx",
+   "src/components/calls/AvisoDeEquipe.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
@@ -3607,6 +3637,7 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/search-input.tsx",
    "src/components/ui/select.tsx",
+   "src/hooks/useAuth.ts",
    "src/hooks/useCallHistory.ts",
    "src/hooks/useDebouncedSearchParam.ts",
    "src/hooks/usePageTitle.ts",
@@ -4259,6 +4290,7 @@
    "src/lib/safe-date.ts"
   ],
   "src/pages/Recordings.tsx": [
+   "src/components/calls/AvisoDeEquipe.tsx",
    "src/components/layout/NeonPageHeader.tsx",
    "src/components/recordings/MarcaDaTranscricao.tsx",
    "src/components/recordings/TranscriptionDialog.tsx",

@@ -435,20 +435,22 @@
   },
   {
    "modulo": "components/call-history",
-   "arquivos": 2,
-   "testes": 2,
-   "linhas": 443,
+   "arquivos": 4,
+   "testes": 3,
+   "linhas": 596,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 4,
    "hooks_locais": [
     "useAuditLog",
     "useCallHistory",
     "useKeyMoments",
+    "useLigacoesArquivadas",
     "useLiveSentiment",
     "useMeetingSummariesList",
     "useMeetingSummary",
+    "useMudarArquivo",
     "usePendingActionItems",
     "useTalkRatio"
    ],
@@ -471,6 +473,7 @@
    ],
    "rpcs": [
     "get_call_history_with_summaries",
+    "ligacoes_arquivadas",
     "log_audit_event"
    ],
    "buckets": [],
@@ -627,13 +630,13 @@
   },
   {
    "modulo": "components/calls",
-   "arquivos": 25,
-   "testes": 13,
-   "linhas": 3598,
+   "arquivos": 26,
+   "testes": 14,
+   "linhas": 3616,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 22,
+   "componentes": 23,
    "hooks_locais": [
     "useAgentAssistHistory",
     "useAgentStatus",
@@ -668,6 +671,7 @@
     "useLockedWrite",
     "useMeetingSummariesList",
     "useMeetingSummary",
+    "useMinhaEquipe",
     "useMultiChannelCall",
     "useNetworkMonitor",
     "usePendingActionItems",
@@ -742,6 +746,7 @@
     "check_calling_hours",
     "check_dnc",
     "hold_events_orfaos",
+    "minha_equipe",
     "record_trunk_usage"
    ],
    "buckets": [
@@ -762,6 +767,8 @@
     "alert",
     "button",
     "dialog",
+    "status",
+    "supervisor",
     "user"
    ],
    "diretos": {
@@ -780,6 +787,7 @@
    "importado_por_outros_modulos": [
     "components/call-history",
     "components/layout",
+    "components/supervisor",
     "pages"
    ],
    "depende_de_modulos": [
@@ -1836,6 +1844,7 @@
     "useKeyboardNavigation",
     "useLDAPSync",
     "useLearning",
+    "useLigacoesArquivadas",
     "useLiveAssist",
     "useLiveInsights",
     "useLiveSentiment",
@@ -1846,6 +1855,8 @@
     "useMFA",
     "useMeetingSummariesList",
     "useMeetingSummary",
+    "useMinhaEquipe",
+    "useMudarArquivo",
     "useMultiChannelCall",
     "useMultiDeviceRing",
     "useNetworkMonitor",
@@ -2243,9 +2254,11 @@
     "get_webhook_flush_daily",
     "hold_events_orfaos",
     "increment_weekly_stats",
+    "ligacoes_arquivadas",
     "log_audit_event",
     "log_index_drop_copy",
     "match_kb_articles",
+    "minha_equipe",
     "record_trunk_usage",
     "reorder_dialer_favorites",
     "security_alert_sources"
@@ -3345,7 +3358,7 @@
    "modulo": "components/supervisor",
    "arquivos": 11,
    "testes": 1,
-   "linhas": 594,
+   "linhas": 596,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3353,6 +3366,7 @@
    "hooks_locais": [
     "useCriticalAlertNotifications",
     "useDashboardGoals",
+    "useMinhaEquipe",
     "usePageVisibility",
     "useQueueMetrics",
     "useSupervisorPanel"
@@ -3371,7 +3385,9 @@
     "user_profiles",
     "whisper_messages"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "minha_equipe"
+   ],
    "buckets": [],
    "canais_realtime": [
     "critical-alerts-notifications",
@@ -3386,7 +3402,9 @@
    "flags": [],
    "papeis": [
     "alert",
-    "button"
+    "button",
+    "status",
+    "supervisor"
    ],
    "diretos": {
     "edges": [],
@@ -3397,6 +3415,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/calls",
     "components/ui",
     "hooks",
     "lib"
@@ -3898,9 +3917,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 192,
+   "arquivos": 194,
    "testes": 0,
-   "linhas": 25490,
+   "linhas": 25587,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4026,6 +4045,7 @@
     "useKeyMoments",
     "useLDAPSync",
     "useLearning",
+    "useLigacoesArquivadas",
     "useLiveAssist",
     "useLiveSentiment",
     "useLiveTranslation",
@@ -4034,6 +4054,8 @@
     "useMFA",
     "useMeetingSummariesList",
     "useMeetingSummary",
+    "useMinhaEquipe",
+    "useMudarArquivo",
     "useMultiChannelCall",
     "useMultiDeviceRing",
     "useNetworkMonitor",
@@ -4169,6 +4191,8 @@
     "useAnimatedCounter",
     "useAnomalyRemediation",
     "useAnomalyRemediationHistory",
+    "useLigacoesArquivadas",
+    "useMudarArquivo",
     "useAtalhosChamada",
     "useAudioOutputDevices",
     "useAuditLog",
@@ -4279,6 +4303,7 @@
     "useMeetingSummary",
     "usePendingActionItems",
     "useMFA",
+    "useMinhaEquipe",
     "useMultiChannelCall",
     "useMultiDeviceRing",
     "useNetworkMonitor",
@@ -4618,8 +4643,10 @@
     "get_sla_compliance",
     "hold_events_orfaos",
     "increment_weekly_stats",
+    "ligacoes_arquivadas",
     "log_audit_event",
     "match_kb_articles",
+    "minha_equipe",
     "record_trunk_usage",
     "reorder_dialer_favorites",
     "security_alert_sources"
@@ -4904,8 +4931,10 @@
      "get_sla_compliance",
      "hold_events_orfaos",
      "increment_weekly_stats",
+     "ligacoes_arquivadas",
      "log_audit_event",
      "match_kb_articles",
+     "minha_equipe",
      "record_trunk_usage",
      "reorder_dialer_favorites",
      "security_alert_sources"
@@ -5219,7 +5248,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 8794,
+   "linhas": 8812,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5372,6 +5401,7 @@
     "useKbArticles",
     "useKbCategories",
     "useKeyMoments",
+    "useLigacoesArquivadas",
     "useLiveAssist",
     "useLiveInsights",
     "useLiveSentiment",
@@ -5379,6 +5409,8 @@
     "useLockedWrite",
     "useMeetingSummariesList",
     "useMeetingSummary",
+    "useMinhaEquipe",
+    "useMudarArquivo",
     "useMultiChannelCall",
     "useNetworkMonitor",
     "useNotificationPreferences",
@@ -5579,8 +5611,10 @@
     "get_queue_stats",
     "get_sla_compliance",
     "increment_weekly_stats",
+    "ligacoes_arquivadas",
     "log_audit_event",
     "match_kb_articles",
+    "minha_equipe",
     "record_trunk_usage",
     "reorder_dialer_favorites"
    ],
@@ -6342,7 +6376,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19361,
+   "linhas": 19385,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6646,6 +6680,7 @@
     "useKeyMoments",
     "useLDAPSync",
     "useLearning",
+    "useLigacoesArquivadas",
     "useLiveAssist",
     "useLiveInsights",
     "useLiveSentiment",
@@ -6656,6 +6691,8 @@
     "useMFA",
     "useMeetingSummariesList",
     "useMeetingSummary",
+    "useMinhaEquipe",
+    "useMudarArquivo",
     "useMultiChannelCall",
     "useMultiDeviceRing",
     "useNetworkMonitor",
@@ -7013,8 +7050,10 @@
     "get_sla_compliance",
     "hold_events_orfaos",
     "increment_weekly_stats",
+    "ligacoes_arquivadas",
     "log_audit_event",
     "match_kb_articles",
+    "minha_equipe",
     "record_trunk_usage",
     "reorder_dialer_favorites",
     "status_trunk_daily",
@@ -7737,6 +7776,7 @@
     "useKeyMoments",
     "useLDAPSync",
     "useLearning",
+    "useLigacoesArquivadas",
     "useLiveAssist",
     "useLiveInsights",
     "useLiveSentiment",
@@ -7747,6 +7787,8 @@
     "useMFA",
     "useMeetingSummariesList",
     "useMeetingSummary",
+    "useMinhaEquipe",
+    "useMudarArquivo",
     "useMultiChannelCall",
     "useMultiDeviceRing",
     "useNetworkMonitor",
@@ -8137,9 +8179,11 @@
     "get_webhook_flush_daily",
     "hold_events_orfaos",
     "increment_weekly_stats",
+    "ligacoes_arquivadas",
     "log_audit_event",
     "log_index_drop_copy",
     "match_kb_articles",
+    "minha_equipe",
     "record_trunk_usage",
     "reorder_dialer_favorites",
     "security_alert_sources",

@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1092,
- "arestas": 4252,
+ "nos": 1097,
+ "arestas": 4274,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 300
+   "importado_por": 302
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 258
+   "importado_por": 261
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/lib/safe-date.ts",
-   "importado_por": 108
+   "importado_por": 109
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -66,11 +66,11 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 68
+   "importado_por": 69
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 57
+   "importado_por": 58
   },
   {
    "arquivo": "src/components/layout/NeonPageHeader.tsx",
@@ -81,12 +81,12 @@
    "importado_por": 54
   },
   {
-   "arquivo": "src/components/ui/tabs.tsx",
+   "arquivo": "src/components/ui/scroll-area.tsx",
    "importado_por": 46
   },
   {
-   "arquivo": "src/components/ui/scroll-area.tsx",
-   "importado_por": 45
+   "arquivo": "src/components/ui/tabs.tsx",
+   "importado_por": 46
   },
   {
    "arquivo": "src/contexts/AuthContext.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -105,15 +105,15 @@
    "importado_por": 31
   },
   {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 31
+  },
+  {
    "arquivo": "supabase/functions/_shared/resilience.ts",
    "importado_por": 31
   },
   {
    "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 30
-  },
-  {
-   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 30
   },
   {
@@ -133,16 +133,16 @@
    "importado_por": 25
   },
   {
+   "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 25
+  },
+  {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 25
   },
   {
    "arquivo": "supabase/functions/_shared/ai-body-schemas.ts",
    "importado_por": 25
-  },
-  {
-   "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 24
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit.ts",
@@ -154,7 +154,7 @@
   },
   {
    "arquivo": "src/hooks/useAuth.ts",
-   "importado_por": 19
+   "importado_por": 20
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
@@ -244,7 +244,7 @@
   {
    "modulo": "components/calls",
    "depende_de": 8,
-   "importado_por": 3
+   "importado_por": 4
   },
   {
    "modulo": "pages/admin",

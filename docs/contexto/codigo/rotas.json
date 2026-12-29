@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "lazy": 115
+  "lazy": 117
  },
  "urls": [
   {
@@ -2027,9 +2027,11 @@
     "useHoldSoundAlert",
     "useLockedWrite",
     "useMemo",
+    "useMinhaEquipe",
     "useNavigate",
     "usePageTitle",
     "usePageVisibility",
+    "useQuery",
     "useQueryClient",
     "useQueueMetrics",
     "useQueueStatsData",
@@ -2061,6 +2063,7 @@
     "useDashboardStats",
     "useHoldSoundAlert",
     "useLockedWrite",
+    "useMinhaEquipe",
     "usePageTitle",
     "usePageVisibility",
     "useQueueMetrics",
@@ -2089,7 +2092,8 @@
     "get_agents_with_active_calls",
     "get_call_volume_stats",
     "get_dashboard_stats",
-    "get_queue_stats"
+    "get_queue_stats",
+    "minha_equipe"
    ],
    "edges": [
     "check-goals",
@@ -2113,9 +2117,10 @@
     "article",
     "button",
     "img",
-    "status"
+    "status",
+    "supervisor"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 87
   },
   {
    "protegida": false,
@@ -2624,15 +2629,23 @@
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
     "useAuditLog",
+    "useAuth",
+    "useAuthActions",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
     "useCallHistory",
     "useCallback",
     "useDebouncedSearchParam",
     "useEffect",
     "useKeyMoments",
+    "useLigacoesArquivadas",
     "useLiveSentiment",
     "useMeetingSummariesList",
     "useMeetingSummary",
     "useMemo",
+    "useMinhaEquipe",
+    "useMudarArquivo",
     "useMutation",
     "usePageTitle",
     "usePendingActionItems",
@@ -2646,12 +2659,20 @@
    ],
    "hooks_locais": [
     "useAuditLog",
+    "useAuth",
+    "useAuthActions",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
     "useCallHistory",
     "useDebouncedSearchParam",
     "useKeyMoments",
+    "useLigacoesArquivadas",
     "useLiveSentiment",
     "useMeetingSummariesList",
     "useMeetingSummary",
+    "useMinhaEquipe",
+    "useMudarArquivo",
     "usePageTitle",
     "usePendingActionItems",
     "useTalkRatio"
@@ -2664,16 +2685,21 @@
     "coaching_timestamps",
     "gravacoes_lista",
     "live_sentiment_snapshots",
-    "meeting_summaries"
+    "meeting_summaries",
+    "user_profiles",
+    "user_roles"
    ],
    "rpcs": [
     "get_call_history_with_summaries",
-    "log_audit_event"
+    "ligacoes_arquivadas",
+    "log_audit_event",
+    "minha_equipe"
    ],
    "edges": [
     "analyze-talk-ratio",
     "detect-key-moments",
     "generate-meeting-summary",
+    "login-attempt",
     "translate-summary"
    ],
    "canais_realtime": [
@@ -2681,11 +2707,14 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
+    "alert",
     "button",
     "searchbox",
-    "status"
+    "status",
+    "supervisor"
    ],
-   "arquivos_puxados": 45
+   "arquivos_puxados": 57
   },
   {
    "protegida": false,
@@ -4049,6 +4078,7 @@
     "useCallback",
     "useEffect",
     "useMemo",
+    "useMinhaEquipe",
     "usePageTitle",
     "useQuery",
     "useRecordings",
@@ -4059,6 +4089,7 @@
    ],
    "hooks_locais": [
     "useAuditLog",
+    "useMinhaEquipe",
     "usePageTitle",
     "useRecordings",
     "useSituacaoDaTranscricao"
@@ -4068,7 +4099,8 @@
     "gravacoes_lista"
    ],
    "rpcs": [
-    "log_audit_event"
+    "log_audit_event",
+    "minha_equipe"
    ],
    "edges": [
     "analyze-sentiment",
@@ -4080,9 +4112,10 @@
     "alert",
     "region",
     "searchbox",
-    "status"
+    "status",
+    "supervisor"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -6734,10 +6767,12 @@
   "LDAPSync": "src/pages/LDAPSync.tsx",
   "Landing": "src/pages/marketing/Landing.tsx",
   "Learning": "src/pages/Learning.tsx",
+  "LigacoesArquivadas": "src/components/call-history/LigacoesArquivadas.tsx",
   "LiveTranslationPanel": "src/components/translation/LiveTranslationPanel.tsx",
   "Login": "src/pages/Login.tsx",
   "Marketplace": "src/pages/Marketplace.tsx",
   "MeetingSummaries": "src/pages/MeetingSummaries.tsx",
+  "MotivoDoArquivo": "src/components/call-history/MotivoDoArquivo.tsx",
   "MultiDeviceRing": "src/pages/MultiDeviceRing.tsx",
   "NetworkDiagnostics": "src/pages/NetworkDiagnostics.tsx",
   "NotFound": "src/pages/NotFound.tsx",

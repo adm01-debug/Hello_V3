@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b45f3a828c0dedac80df99c88f40658de44272d4",
+  "commit": "a6687f6b4272104f8679c1f1ab9a963a589d7f07",
   "branch": "main",
-  "data_commit": "2026-12-29T07:35:46-03:00",
+  "data_commit": "2026-12-29T13:59:26Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a6687f6",
+    "data": "2026-12-29",
+    "assunto": "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)"
+   },
    {
     "sha": "b45f3a8",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "f2bf197",
     "data": "2026-12-27",
     "assunto": "fix(ci): guard de contrato aceita schema Zod declarado no modulo da propria edge (#953)"
-   },
-   {
-    "sha": "2fbae98",
-    "data": "2026-12-27",
-    "assunto": "feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)"
    }
   ],
-  "arquivos_mudados_7d": 490,
+  "arquivos_mudados_7d": 506,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,15 +157,15 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 60
+    "mudancas": 62
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 57
+    "mudancas": 60
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -181,18 +181,18 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/components/network",
     "mudancas": 26
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 25
+    "pasta": "src/components/compliance",
+    "mudancas": 24
    },
    {
-    "pasta": "src/components/compliance",
+    "pasta": "src/components/contacts",
     "mudancas": 24
    }
   ],
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -222,12 +222,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 12
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 11
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "arquivo": "docs/agentes/telefonia-voip.md",
+    "mudancas": 10
    },
    {
     "arquivo": "bun.lock",
@@ -235,10 +239,6 @@
    },
    {
     "arquivo": "docs/agentes/edge-functions.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 9
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/Recordings.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "deno.lock",
     "mudancas": 6
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "src/hooks/useSipCall.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Recordings.tsx",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2437,
-  "arquivos_codigo": 1718,
-  "linhas_codigo": 233231,
+  "arquivos_total": 2453,
+  "arquivos_codigo": 1726,
+  "linhas_codigo": 233706,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 88,
-  "componentes": 461,
-  "hooks": 218,
+  "componentes": 464,
+  "hooks": 220,
   "edge_functions": 101,
   "tabelas": 189,
-  "migrations": 395,
+  "migrations": 398,
   "cron_jobs": 36,
-  "testes": 725,
+  "testes": 730,
   "workflows": 10,
   "scripts": 54,
   "docs_md": 153
@@ -415,8 +415,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 413,
-   "linhas": 49399
+   "arquivos": 418,
+   "linhas": 49695
   },
   "src/contexts": {
    "arquivos": 7,
@@ -427,12 +427,12 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 416,
-   "linhas": 54804
+   "arquivos": 418,
+   "linhas": 54901
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8896
+   "linhas": 8914
   },
   "src/lib": {
    "arquivos": 189,
@@ -444,7 +444,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 27677
+   "linhas": 27706
   },
   "src/routes": {
    "arquivos": 5,
@@ -455,8 +455,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 420,
-   "linhas": 52530
+   "arquivos": 421,
+   "linhas": 52565
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -478,7 +478,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8762
+   "linhas": 8780
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

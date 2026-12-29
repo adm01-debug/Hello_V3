@@ -255,7 +255,7 @@
    "nome": "analyze-sentiment",
    "entrada": "supabase/functions/analyze-sentiment/index.ts",
    "arquivos": 3,
-   "linhas": 138,
+   "linhas": 147,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -263,7 +263,9 @@
    "tabelas": [
     "call_summaries"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "ligacao_ouvivel"
+   ],
    "env": [
     "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
@@ -286,7 +288,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "analyze-talk-ratio",

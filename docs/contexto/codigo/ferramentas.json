@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1659)",
-   "SQL (518)",
+   "TypeScript (1667)",
+   "SQL (526)",
    "Markdown (153)",
    "JavaScript (51)",
    "JSON (16)",
@@ -996,11 +996,11 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 41
+    "ocorrencias": 43
    },
    {
     "papel": "agent",
-    "ocorrencias": 28
+    "ocorrencias": 29
    },
    {
     "papel": "user",
@@ -1020,14 +1020,14 @@
    },
    {
     "papel": "supervisor",
-    "ocorrencias": 8
-   },
-   {
-    "papel": "group",
-    "ocorrencias": 6
+    "ocorrencias": 10
    },
    {
     "papel": "status",
+    "ocorrencias": 7
+   },
+   {
+    "papel": "group",
     "ocorrencias": 6
    },
    {

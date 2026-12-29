@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 218,
+ "total": 220,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -1064,6 +1064,32 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useArquivarLigacao.ts",
+   "hooks_exportados": [
+    "useLigacoesArquivadas",
+    "useMudarArquivo"
+   ],
+   "linhas": 66,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "ligacoes_arquivadas"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/call-history/LigacoesArquivadas.tsx",
+    "src/components/call-history/MotivoDoArquivo.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useAtalhosChamada.ts",
    "hooks_exportados": [
     "useAtalhosChamada"
@@ -1155,7 +1181,7 @@
     "useMemo"
    ],
    "canais_realtime": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_arquivos": [
     "src/components/alerts/CallAlertsList.tsx",
     "src/components/dialer/phone/SyncHistoryPanel.tsx",
@@ -1164,6 +1190,7 @@
     "src/hooks/useNotifications.ts",
     "src/hooks/useTodayCallStats.ts",
     "src/lib/labels.ts",
+    "src/pages/CallHistory.tsx",
     "src/pages/CallPark.tsx",
     "src/pages/CallQueues.tsx",
     "src/pages/NotificationCenter.tsx",
@@ -3324,6 +3351,28 @@
     "src/pages/TwoFactorAuth.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useMinhaEquipe.ts",
+   "hooks_exportados": [
+    "useMinhaEquipe"
+   ],
+   "linhas": 31,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [
+    "minha_equipe"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/calls/AvisoDeEquipe.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
