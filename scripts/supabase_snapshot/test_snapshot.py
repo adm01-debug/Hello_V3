@@ -82,7 +82,7 @@ class SnapshotFixture(unittest.TestCase):
 
         self.source_files = [("src/client.ts", "supabase.rpc('demo')")]
 
-    def collect(self, *, failures=(), functions=None, migrations=None):
+    def collect(self, *, failures=(), functions=None, migrations=None, structural=None):
         snapshot = self.snapshot
         snapshot.ERRORS.clear()
         snapshot.CARRIED.clear()
@@ -92,6 +92,7 @@ class SnapshotFixture(unittest.TestCase):
             "functions": [function()] if functions is None else functions,
             "migrations": [migration()] if migrations is None else migrations,
         }
+        records.update(structural or {})
 
         def section(name):
             @snapshot.section(name)
@@ -277,6 +278,19 @@ class SnapshotSQLRecoveryTests(SnapshotFixture):
         self.assertEqual(self.metadata()["carried"], ["functions"])
         self.assertEqual(self.collect(functions=entries), 0)
         self.assertEqual(self.error_sections(), set())
+
+    def test_table_page_shows_column_grants_using_the_collected_rows(self):
+        grants = {"tables": [], "columns": [
+            {"schema": "public", "table": "demo_table", "column_name": "id",
+             "grantee": "authenticated", "privileges": "SELECT, UPDATE"}]}
+        tables = [{"schema": "public", "name": "demo_table", "kind": "r", "owner": "postgres",
+                   "rls_enabled": True, "rls_forced": False, "replica_identity": "d",
+                   "from_extension": None, "partition_key": None, "is_partition": False}]
+        self.assertEqual(self.collect(functions=[], migrations=[],
+                                      structural={"grants": grants, "tables": tables}), 0)
+        page = (self.out / "tables" / "public" / "demo_table.md").read_text(encoding="utf-8")
+        self.assertIn("Grants por coluna", page)
+        self.assertIn("| id | authenticated | SELECT, UPDATE |", page)
 
 
 class SnapshotFailureMatrixTests(SnapshotFixture):
