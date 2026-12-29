@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 730,
+ "total": 731,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 606
+  "unit": 607
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 588
+   "arquivos": 589
   },
   {
    "padrao": "tests/",
@@ -1871,7 +1871,7 @@
   {
    "arquivo": "src/hooks/__tests__/useMFA.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 135,
    "testa": [
     "src/hooks/useMFA.ts"
    ],
@@ -3835,12 +3835,12 @@
   {
    "arquivo": "src/pages/__tests__/Login.lockout.test.tsx",
    "tipo": "unit",
-   "linhas": 93,
+   "linhas": 120,
    "testa": [
     "src/lib/entrar.ts",
     "src/pages/Login.tsx"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/pages/__tests__/Onboarding.persistencia.test.tsx",
@@ -4023,6 +4023,15 @@
     "src/pages/Trackers.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/TwoFactorAuth.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/pages/TwoFactorAuth.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/pages/__tests__/Unauthorized.test.tsx",
@@ -6458,6 +6467,7 @@
   "src/pages/Status.tsx": 1,
   "src/pages/SuccessPlans.tsx": 1,
   "src/pages/Trackers.tsx": 1,
+  "src/pages/TwoFactorAuth.tsx": 1,
   "src/pages/Unauthorized.tsx": 1,
   "src/pages/VideoConference.tsx": 1,
   "src/pages/admin/ClientErrors.tsx": 1,
@@ -6683,7 +6693,6 @@
    "src/pages/TollFreeNumbers.tsx",
    "src/pages/TopicDetection.tsx",
    "src/pages/TranslationCenter.tsx",
-   "src/pages/TwoFactorAuth.tsx",
    "src/pages/VerifyEmail.tsx",
    "src/pages/VirtualFax.tsx",
    "src/pages/VoiceSecurity.tsx",

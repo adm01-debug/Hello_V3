@@ -4629,7 +4629,9 @@
    "src/hooks/useMFA.ts",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useReauth.ts",
+   "src/integrations/supabase/client.ts",
    "src/pages/two-factor/BackupCodesCard.tsx",
+   "src/pages/two-factor/ConfirmLoginCard.tsx",
    "src/pages/two-factor/DevicesCard.tsx",
    "src/pages/two-factor/SmsCard.tsx",
    "src/pages/two-factor/TotpCard.tsx"
@@ -4969,6 +4971,12 @@
    "src/components/ui/alert.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx"
+  ],
+  "src/pages/two-factor/ConfirmLoginCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx"
   ],
   "src/pages/two-factor/DevicesCard.tsx": [
    "src/components/ui/button.tsx",

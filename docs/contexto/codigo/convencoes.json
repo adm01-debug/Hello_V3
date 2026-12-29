@@ -8,7 +8,7 @@
   ],
   "componentes": [
    "src/components (324)",
-   "src/pages (131)",
+   "src/pages (132)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (588)",
+   "co-localizado (__tests__) (589)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 18,
  "extensao_componentes": [
-  ".tsx (463)"
+  ".tsx (464)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: senha sozinha nao entra mais em conta com segundo fator (#984)",
    "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)",
    "fix(alertas): falha de leitura aparece como erro, nao como zero (#982)",
    "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)",
-   "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)",
-   "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)"
+   "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)"
   ]
  },
  "pr_template": null,

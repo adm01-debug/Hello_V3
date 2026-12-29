@@ -5257,6 +5257,7 @@
     "useEffect",
     "useMFA",
     "useMemo",
+    "useNavigate",
     "usePageTitle",
     "useReauth",
     "useReauthContext",
@@ -5289,7 +5290,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,

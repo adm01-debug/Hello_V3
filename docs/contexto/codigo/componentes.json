@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 463,
+ "total": 464,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -4415,7 +4415,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 259,
+   "usado_por": 260,
    "orfao": false
   },
   {
@@ -4450,7 +4450,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 244,
+   "usado_por": 245,
    "orfao": false
   },
   {
@@ -4596,7 +4596,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 105,
+   "usado_por": 106,
    "orfao": false
   },
   {
@@ -4629,7 +4629,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 81,
    "orfao": false
   },
   {
@@ -6422,7 +6422,7 @@
     "Login"
    ],
    "export_default": "Login",
-   "linhas": 190,
+   "linhas": 197,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -7368,6 +7368,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/two-factor/ConfirmLoginCard.tsx",
+   "exports": [
+    "ConfirmLoginCard"
+   ],
+   "export_default": null,
+   "linhas": 54,
+   "dominio": "pages/two-factor",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/two-factor/DevicesCard.tsx",
    "exports": [
     "DevicesCard"
@@ -7415,7 +7429,7 @@
     "TwoFactorAuth"
    ],
    "export_default": "TwoFactorAuth",
-   "linhas": 224,
+   "linhas": 261,
    "dominio": "pages",
    "hooks_locais": [
     "useMFA",
