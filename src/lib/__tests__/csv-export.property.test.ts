@@ -40,8 +40,8 @@ describe('exportToCSV — a exportacao esta desativada (E163)', () => {
     expect(arquivosGerados).toBe(0);
   });
 
-  it('lista vazia nao gera arquivo nem erro', () => {
-    expect(() => exportToCSV([], cols, 'test')).not.toThrow();
+  it('lista vazia tambem nao vira arquivo', () => {
+    expect(() => exportToCSV([], cols, 'test')).toThrow(/desativada/i);
     expect(arquivosGerados).toBe(0);
   });
 

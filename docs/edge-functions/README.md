@@ -14,7 +14,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 - **22** públicas (sem leitura de JWT no código)
 - **77** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
-- **2** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
+- **3** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
 ## Colunas
 
@@ -64,7 +64,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `enforce-sla` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 250 |
 | `enroll-voice` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 183 |
 | `eventos-despachante` | Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. | publico | sim | — | — | src 0 / mig 0 / edge 1 / e2e 0 | `PROMO_EVENTOS_CRON_SECRET` | 42 |
-| `export-data-lake` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 103 |
+| `export-data-lake` | — | autenticado | sim | sim | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 49 |
 | `extract-crm-fields` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 225 |
 | `forecast-call-volume` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 86 |
 | `forecast-deals` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 89 |
@@ -138,6 +138,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 Invocadas fora do repositório (cron, webhook de terceiro) ou disponíveis apenas para operação manual.
 
 - `database-cleanup`
+- `export-data-lake`
 - `sync-colaboradores-dp`
 
 ## Funções públicas que usam `service_role`

@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { CheckCircle2, RefreshCw, ShieldAlert } from "lucide-react";
+import { CheckCircle2, RefreshCw, ShieldAlert, Webhook } from "lucide-react";
 
 interface AlertsHeaderProps {
   onRefresh: () => void;
+  onOpenWebhookDialog: () => void;
+  webhookConfigured: boolean;
   onMarkAllRead: () => void;
   unreadCount: number;
   hasActiveFilters: boolean;
@@ -10,6 +12,8 @@ interface AlertsHeaderProps {
 
 export function AlertsHeader({
   onRefresh,
+  onOpenWebhookDialog,
+  webhookConfigured,
   onMarkAllRead,
   unreadCount,
   hasActiveFilters,
@@ -29,6 +33,10 @@ export function AlertsHeader({
         <Button variant="outline" size="sm" onClick={onRefresh}>
           <RefreshCw className="w-4 h-4 mr-2" />
           Atualizar
+        </Button>
+        <Button variant="outline" size="sm" onClick={onOpenWebhookDialog}>
+          <Webhook className="w-4 h-4 mr-2" />
+          {webhookConfigured ? "Configurar webhook" : "Configurar webhook…"}
         </Button>
         <Button
           variant="secondary"
