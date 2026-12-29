@@ -116,9 +116,6 @@ export function SlaReportCards({ period = 'week' }: { period?: 'day' | 'week' | 
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-display">SLA dos últimos {PERIOD_LABEL[report.period]}</h2>
-        <Button variant="outline" size="sm" onClick={exportCsv} disabled={!report.current.total_calls}>
-          <Download className="mr-2 h-4 w-4" /> Exportar CSV
-        </Button>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">

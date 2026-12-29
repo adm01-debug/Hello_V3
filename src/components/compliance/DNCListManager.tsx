@@ -25,21 +25,6 @@ export function DNCListManager() {
   const activeCount = dncList.filter(item => item.is_active).length;
   const complaintCount = dncList.filter(item => item.reason === 'complaint').length;
 
-  const handleExport = () => {
-    const csv = [
-      'Telefone,Telefone Normalizado,Motivo,Fonte,Adicionado Por,Notas,Data',
-      ...dncList.map(item =>
-        `"${item.phone}","${item.phone_normalized}","${item.reason}","${item.source}","${item.added_by || ''}","${item.notes || ''}","${safeFormatDate(item.created_at, 'dd/MM/yyyy HH:mm')}"`
-      ),
-    ].join('\n');
-
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.download = `lista_dnc_${format(new Date(), 'yyyy-MM-dd')}.csv`;
-    link.click();
-  };
-
   return (
     <div className="space-y-6">
       <DNCStats total={dncList.length} active={activeCount} complaints={complaintCount} />
@@ -62,10 +47,6 @@ export function DNCListManager() {
               <ReconcileDNCDialog
                 onResend={(phones) => bulkImportDNC(phones, 'reconcile', 'reconcile')}
               />
-              <Button variant="outline" size="sm" onClick={handleExport}>
-                <Download className="h-4 w-4 mr-2" />
-                Exportar
-              </Button>
               <AddDNCDialog
                 isAdding={isAddingToDNC}
                 onAdd={(payload) => addToDNC(payload)}
