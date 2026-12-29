@@ -1160,10 +1160,10 @@
         },
         {
           "tipo": "funcao",
-          "nome": "nomes_visiveis"
+          "nome": "logins_visiveis"
         }
       ],
-      "observacao": "Gestor ve o historico da propria equipe; sem equipe no DP, so o dele. Depende da 20261227030000."
+      "observacao": "Ligacao e dado de cliente: a propria atendente, o gestor dela e o administrador, sempre por codigo e nunca por nome. Depende da 20261227030000."
     },
     {
       "arquivo": "20261227050000_teto_diario_ia.sql",
