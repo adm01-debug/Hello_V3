@@ -81,7 +81,7 @@ export default function TwoFactorAuth() {
     if (!enrollmentData?.factorId || verificationCode.length !== 6) return;
     setVerifying(true);
     const success = await verifyFactor(enrollmentData.factorId, verificationCode);
-    if (success) {
+    if (success === true) {
       await saveSettings({
         mfa_enabled: true,
         mfa_method:
