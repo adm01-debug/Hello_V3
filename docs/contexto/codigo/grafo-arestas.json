@@ -4714,19 +4714,6 @@
    "src/hooks/useClientErrors.ts",
    "src/hooks/usePageTitle.ts"
   ],
-  "src/pages/admin/DataExport.tsx": [
-   "src/components/layout/NeonPageHeader.tsx",
-   "src/components/layout/NeonPageLayout.tsx",
-   "src/components/ui/badge.tsx",
-   "src/components/ui/button.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/empty-state.tsx",
-   "src/components/ui/select.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/hooks/useDataLakeExports.ts",
-   "src/hooks/usePageTitle.ts",
-   "src/lib/safe-date.ts"
-  ],
   "src/pages/admin/DatabaseHealth.tsx": [
    "src/components/layout/NeonPageHeader.tsx",
    "src/components/ui/button.tsx",
@@ -5090,7 +5077,6 @@
    "src/pages/VoiceSecurity.tsx",
    "src/pages/Voicemail.tsx",
    "src/pages/admin/ClientErrors.tsx",
-   "src/pages/admin/DataExport.tsx",
    "src/pages/admin/DatabaseHealth.tsx",
    "src/pages/admin/ExtensionsAdmin.tsx",
    "src/pages/admin/SecurityAlerts.tsx",

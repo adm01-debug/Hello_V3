@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "25e200704133bd1f677e67ac414bcbdba67c5a95",
+  "sha": "95e63d33acdc60d32b0c20c46aa74a2a83b900b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 19:43 UTC",
-  "files_total": 2507,
-  "code_files": 2257,
-  "code_lines": 286725
+  "generated_at": "2026-12-29 19:52 UTC",
+  "files_total": 2506,
+  "code_files": 2256,
+  "code_lines": 286602
  },
  "version": "1.3.2",
- "facts_hash": "642ef2745c6cbcb8",
+ "facts_hash": "24229606ec4507d8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -205,7 +205,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 895,
-   ".tsx": 772,
+   ".tsx": 771,
    ".sql": 530,
    ".mjs": 49,
    ".py": 9,
@@ -47149,7 +47149,7 @@
   {
    "module": "src/components",
    "files": 418,
-   "lines": 49716,
+   "lines": 49715,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47920,8 +47920,8 @@
   },
   {
    "module": "src/pages",
-   "files": 176,
-   "lines": 27718,
+   "files": 175,
+   "lines": 27598,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -48112,7 +48112,7 @@
   {
    "module": "src/routes",
    "files": 5,
-   "lines": 382,
+   "lines": 380,
    "tables": [],
    "exports": [
     "CallHistoryAlias.tsx: CallHistoryAlias",
@@ -72866,12 +72866,6 @@
     "file": "src/pages/VirtualFax.tsx",
     "field": "status",
     "value": "pending",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/admin/DataExport.tsx",
-    "field": "status",
-    "value": "completed",
     "kind": "compara"
    },
    {
@@ -112393,7 +112387,6 @@
       "compara:src/pages/NumberPorting.tsx",
       "compara:src/pages/PasswordResetApproval.tsx",
       "compara:src/pages/SuccessPlans.tsx",
-      "compara:src/pages/admin/DataExport.tsx",
       "compara:supabase/functions/generate-coaching/handler.ts",
       "compara:supabase/functions/generate-meeting-summary/index.ts",
       "escreve:src/data/mockData.ts",
@@ -130088,7 +130081,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 398,
+   "lines": 397,
    "exports": [
     "const sidebarNavItems",
     "function AppSidebar"
@@ -152971,20 +152964,6 @@
     "function ClientErrors"
    ]
   },
-  "src/pages/admin/DataExport.tsx": {
-   "path": "src/pages/admin/DataExport.tsx",
-   "lines": 120,
-   "exports": [
-    "function DataExport"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "compara"
-    }
-   ]
-  },
   "src/pages/admin/DatabaseHealth.tsx": {
    "path": "src/pages/admin/DatabaseHealth.tsx",
    "lines": 151,
@@ -153691,7 +153670,7 @@
   },
   "src/routes/protectedRoutes.tsx": {
    "path": "src/routes/protectedRoutes.tsx",
-   "lines": 222,
+   "lines": 220,
    "exports": [
     "interface RouteConfig",
     "const protectedRoutes",
@@ -169555,10 +169534,21 @@
   }
  },
  "git": {
-  "sha": "25e200704133bd1f677e67ac414bcbdba67c5a95",
+  "sha": "95e63d33acdc60d32b0c20c46aa74a2a83b900b9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "95e63d3",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)",
+    "files": [
+     "src/components/layout/AppSidebar.tsx",
+     "src/pages/admin/DataExport.tsx",
+     "src/routes/protectedRoutes.tsx"
+    ]
+   },
    {
     "sha": "25e2007",
     "date": "2026-12-29",
@@ -170030,26 +170020,6 @@
      "scripts/ci/check-contratos-edge.mjs",
      "supabase/functions/ouvir-gravacao/__tests__/contrato.test.ts"
     ]
-   },
-   {
-    "sha": "2fbae98",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)",
-    "files": [
-     "docs/agentes/edge-functions.md",
-     "docs/audits/auditoria-pendencias-2026-12-05.md",
-     "docs/edge-functions/README.md",
-     "scripts/ci/README-contratos-edge.md",
-     "scripts/ci/check-contratos-edge.mjs",
-     "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
-     "supabase/functions/_shared/contract.ts",
-     "supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts",
-     "supabase/functions/webhook-handler/handler.ts",
-     "supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts",
-     "supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts",
-     "supabase/functions/whatsapp-inbound/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -170059,7 +170029,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    10
+    9
    ],
    [
     "docs/agentes/banco.md",
@@ -170071,7 +170041,7 @@
    ],
    [
     "docs/agentes/edge-functions.md",
-    5
+    4
    ],
    [
     "docs/agentes/telefonia-voip.md",

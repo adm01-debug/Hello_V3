@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1667)",
+   "TypeScript (1666)",
    "SQL (530)",
    "Markdown (153)",
    "JavaScript (51)",
@@ -1139,7 +1139,6 @@
    "/*",
    "/accounts",
    "/admin/client-errors",
-   "/admin/data-export",
    "/admin/database-health",
    "/admin/extensions",
    "/admin/security-alerts",

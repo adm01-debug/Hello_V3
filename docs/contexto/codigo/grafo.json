@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1097,
- "arestas": 4274,
+ "nos": 1096,
+ "arestas": 4262,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 261
+   "importado_por": 260
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 245
+   "importado_por": 244
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 212
+   "importado_por": 211
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/lib/safe-date.ts",
-   "importado_por": 109
+   "importado_por": 108
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -41,19 +41,19 @@
    "importado_por": 105
   },
   {
-   "arquivo": "src/hooks/usePageTitle.ts",
-   "importado_por": 101
-  },
-  {
    "arquivo": "supabase/functions/_shared/contract.ts",
    "importado_por": 101
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 81
+   "arquivo": "src/hooks/usePageTitle.ts",
+   "importado_por": 100
   },
   {
    "arquivo": "src/components/ui/label.tsx",
+   "importado_por": 80
+  },
+  {
+   "arquivo": "src/components/ui/select.tsx",
    "importado_por": 80
   },
   {
@@ -66,19 +66,19 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 69
+   "importado_por": 68
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
    "importado_por": 58
   },
   {
-   "arquivo": "src/components/layout/NeonPageHeader.tsx",
+   "arquivo": "supabase/functions/_shared/validator.ts",
    "importado_por": 54
   },
   {
-   "arquivo": "supabase/functions/_shared/validator.ts",
-   "importado_por": 54
+   "arquivo": "src/components/layout/NeonPageHeader.tsx",
+   "importado_por": 53
   },
   {
    "arquivo": "src/components/ui/scroll-area.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 35
+   "importado_por": 34
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -129,10 +129,6 @@
    "importado_por": 26
   },
   {
-   "arquivo": "src/components/layout/NeonPageLayout.tsx",
-   "importado_por": 25
-  },
-  {
    "arquivo": "src/components/ui/alert.tsx",
    "importado_por": 25
   },
@@ -143,6 +139,10 @@
   {
    "arquivo": "supabase/functions/_shared/ai-body-schemas.ts",
    "importado_por": 25
+  },
+  {
+   "arquivo": "src/components/layout/NeonPageLayout.tsx",
+   "importado_por": 24
   },
   {
    "arquivo": "supabase/functions/_shared/rate-limit.ts",
@@ -188,6 +188,7 @@
  "orfaos": [
   "src/data/mockData.ts",
   "src/hooks/auth/index.ts",
+  "src/hooks/useDataLakeExports.ts",
   "src/lib/audit/index.ts",
   "src/lib/dialer/predictive-pace.ts",
   "src/lib/mfa/index.ts",

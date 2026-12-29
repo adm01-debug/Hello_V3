@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 110,
+  "urls": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
-  "itens_menu": 105,
-  "lazy": 117
+  "itens_menu": 104,
+  "lazy": 116
  },
  "urls": [
   {
@@ -262,44 +262,6 @@
    "flags": [],
    "papeis": [],
    "arquivos_puxados": 15
-  },
-  {
-   "protegida": false,
-   "wrappers": [],
-   "pai": null,
-   "indice": false,
-   "lazy": false,
-   "tipo": "tela",
-   "caminho": "/admin/data-export",
-   "componente": "DataExport",
-   "arquivo": "src/pages/admin/DataExport.tsx",
-   "definida_em": "src/routes/protectedRoutes.tsx",
-   "hooks": [
-    "useCreateExport",
-    "useDataLakeExports",
-    "useEffect",
-    "useMutation",
-    "usePageTitle",
-    "useQueryClient"
-   ],
-   "hooks_locais": [
-    "useCreateExport",
-    "useDataLakeExports",
-    "usePageTitle"
-   ],
-   "tabelas": [
-    "data_lake_exports"
-   ],
-   "rpcs": [],
-   "edges": [
-    "export-data-lake"
-   ],
-   "canais_realtime": [],
-   "flags": [],
-   "papeis": [
-    "status"
-   ],
-   "arquivos_puxados": 16
   },
   {
    "protegida": false,
@@ -6162,15 +6124,6 @@
    "resolve_para": "src/pages/ExecutiveDashboard.tsx"
   },
   {
-   "rotulo": "Exportação Data Lake",
-   "destino": "/admin/data-export",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
-   "resolve_para": "src/pages/admin/DataExport.tsx"
-  },
-  {
    "rotulo": "FAQ",
    "destino": "/landing#faq",
    "grupo": null,
@@ -6741,7 +6694,6 @@
   "ContactInsights": "src/pages/ContactInsights.tsx",
   "Contacts": "src/pages/Contacts.tsx",
   "CreateContactDialog": "src/components/contacts/CreateContactDialog.tsx",
-  "DataExport": "src/pages/admin/DataExport.tsx",
   "DatabaseHealth": "src/pages/admin/DatabaseHealth.tsx",
   "DealPipelineTrendCard": "src/components/executive/DealPipelineTrendCard.tsx",
   "Deals": "src/pages/Deals.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25e200704133bd1f677e67ac414bcbdba67c5a95",
+  "commit": "95e63d33acdc60d32b0c20c46aa74a2a83b900b9",
   "branch": "main",
-  "data_commit": "2026-12-29T19:40:40Z",
+  "data_commit": "2026-12-29T19:52:22Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "95e63d3",
+    "data": "2026-12-29",
+    "assunto": "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)"
+   },
    {
     "sha": "25e2007",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "c72bd03",
     "data": "2026-12-27",
     "assunto": "fix(ia): quatro funções escolhem o provedor de IA por configuração, com reserva (#956)"
-   },
-   {
-    "sha": "0c958f3",
-    "data": "2026-12-27",
-    "assunto": "feat(ia): teto de chamadas de IA por função e por dia, com aviso ao administrador (#958)"
    }
   ],
-  "arquivos_mudados_7d": 502,
+  "arquivos_mudados_7d": 503,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "supabase/migrations/manifest.json",
@@ -246,15 +246,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": ".github/workflows/deploy-edge.yml",
     "mudancas": 7
    },
    {
     "arquivo": "inventario/estado/banco.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 7
    },
    {
@@ -264,10 +264,6 @@
    {
     "arquivo": "src/pages/Recordings.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 6
    },
    {
     "arquivo": "deno.lock",
@@ -296,12 +292,16 @@
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/analyze-sentiment/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 293
    },
    {
     "autor": "github-actions[bot]",
@@ -309,20 +309,20 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 3
+    "commits": 2
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2457,
-  "arquivos_codigo": 1726,
-  "linhas_codigo": 233730,
-  "rotas": 110,
+  "arquivos_total": 2456,
+  "arquivos_codigo": 1725,
+  "linhas_codigo": 233607,
+  "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
-  "itens_menu": 105,
+  "itens_menu": 104,
   "modulos": 88,
-  "componentes": 464,
+  "componentes": 463,
   "hooks": 220,
   "edge_functions": 101,
   "tabelas": 189,
@@ -416,7 +416,7 @@
   },
   "src/components": {
    "arquivos": 418,
-   "linhas": 49716
+   "linhas": 49715
   },
   "src/contexts": {
    "arquivos": 7,
@@ -443,12 +443,12 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 176,
-   "linhas": 27718
+   "arquivos": 175,
+   "linhas": 27598
   },
   "src/routes": {
    "arquivos": 5,
-   "linhas": 382
+   "linhas": 380
   },
   "src/test": {
    "arquivos": 2,

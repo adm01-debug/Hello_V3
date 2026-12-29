@@ -1710,7 +1710,7 @@
    "modulo": "components/layout",
    "arquivos": 9,
    "testes": 1,
-   "linhas": 1061,
+   "linhas": 1060,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1790,7 +1790,6 @@
     "useConversation",
     "useConversationMessages",
     "useConversations",
-    "useCreateExport",
     "useCriticalAlertNotifications",
     "useCrmFieldSuggestions",
     "useCulturalHints",
@@ -1798,7 +1797,6 @@
     "useDashboardGoals",
     "useDashboardLayout",
     "useDashboardStats",
-    "useDataLakeExports",
     "useDealForecast",
     "useDealPipelineTrend",
     "useDeals",
@@ -2001,7 +1999,6 @@
     "embed-kb-article",
     "enforce-sla",
     "enroll-voice",
-    "export-data-lake",
     "extract-crm-fields",
     "forecast-call-volume",
     "forecast-deals",
@@ -2121,7 +2118,6 @@
     "cultural_hints",
     "customer_journey_stages",
     "dashboard_goals",
-    "data_lake_exports",
     "deal_pipeline_snapshots",
     "deals",
     "dialer_campaigns",
@@ -2261,8 +2257,7 @@
     "security_alert_sources"
    ],
    "buckets": [
-    "call-recordings",
-    "data-lake-exports"
+    "call-recordings"
    ],
    "canais_realtime": [
     "active-calls-realtime",
@@ -7267,14 +7262,13 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 19,
+   "arquivos": 18,
    "testes": 3,
-   "linhas": 2805,
+   "linhas": 2685,
    "itens_menu": [
     "Alertas de Segurança",
     "Auditoria de Segurança",
     "Erros do Cliente",
-    "Exportação Data Lake",
     "Linhas VoIP",
     "Qualidade de Voz",
     "Ramais",
@@ -7284,7 +7278,6 @@
    ],
    "telas": [
     "/admin/client-errors",
-    "/admin/data-export",
     "/admin/database-health",
     "/admin/extensions",
     "/admin/security-alerts",
@@ -7295,7 +7288,7 @@
     "/admin/webhook-health"
    ],
    "rotas_http": [],
-   "componentes": 18,
+   "componentes": 17,
    "hooks_locais": [
     "useAgentQualityRanking",
     "useAlertPresets",
@@ -7310,8 +7303,6 @@
     "useClientErrors",
     "useColaborador",
     "useColaboradores",
-    "useCreateExport",
-    "useDataLakeExports",
     "useDebouncedSearchParam",
     "useDeleteAssignment",
     "useDeleteTrunk",
@@ -7345,7 +7336,6 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "export-data-lake",
     "health-check",
     "login-attempt",
     "rls-audit",
@@ -7360,7 +7350,6 @@
     "call_quality_metrics",
     "call_sessions",
     "client_errors",
-    "data_lake_exports",
     "index_drop_audit",
     "notifications",
     "rh_colaboradores_espelho",
@@ -7388,9 +7377,7 @@
     "log_index_drop_copy",
     "security_alert_sources"
    ],
-   "buckets": [
-    "data-lake-exports"
-   ],
+   "buckets": [],
    "canais_realtime": [
     "admin-security-alerts",
     "extensions-overview-realtime",
@@ -7446,7 +7433,6 @@
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
-    "date-fns",
     "lucide-react",
     "react-router-dom",
     "recharts",
@@ -7641,7 +7627,7 @@
    "modulo": "routes",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 267,
+   "linhas": 265,
    "itens_menu": [],
    "telas": [
     "/call-history"
@@ -7721,14 +7707,12 @@
     "useConversation",
     "useConversationMessages",
     "useConversations",
-    "useCreateExport",
     "useCriticalAlertNotifications",
     "useCulturalHints",
     "useDNCCompliance",
     "useDashboardGoals",
     "useDashboardLayout",
     "useDashboardStats",
-    "useDataLakeExports",
     "useDealForecast",
     "useDealPipelineTrend",
     "useDeals",
@@ -7922,7 +7906,6 @@
     "embed-kb-article",
     "enforce-sla",
     "enroll-voice",
-    "export-data-lake",
     "forecast-call-volume",
     "forecast-deals",
     "fuzz-test-runner",
@@ -8042,7 +8025,6 @@
     "cultural_hints",
     "customer_journey_stages",
     "dashboard_goals",
-    "data_lake_exports",
     "deal_pipeline_snapshots",
     "deals",
     "dialer_campaigns",
@@ -8183,8 +8165,7 @@
     "status_webhook_daily"
    ],
    "buckets": [
-    "call-recordings",
-    "data-lake-exports"
+    "call-recordings"
    ],
    "canais_realtime": [
     "active-calls-realtime",

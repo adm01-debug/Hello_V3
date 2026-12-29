@@ -2340,10 +2340,8 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/pages/admin/DataExport.tsx"
-   ],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 1
   },
   {
@@ -3605,7 +3603,7 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 100,
+   "usado_por": 99,
    "usado_por_arquivos": [
     "src/pages/AIAssistant.tsx",
     "src/pages/Accounts.tsx",

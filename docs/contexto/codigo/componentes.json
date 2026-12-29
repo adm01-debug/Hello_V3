@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 464,
+ "total": 463,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -2815,7 +2815,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 398,
+   "linhas": 397,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuthContext",
@@ -2868,7 +2868,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 54,
+   "usado_por": 53,
    "orfao": false
   },
   {
@@ -2882,7 +2882,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 25,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -4385,7 +4385,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 212,
+   "usado_por": 211,
    "orfao": false
   },
   {
@@ -4415,7 +4415,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 260,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -4450,7 +4450,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 245,
+   "usado_por": 244,
    "orfao": false
   },
   {
@@ -4559,7 +4559,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -4727,7 +4727,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 80,
    "orfao": false
   },
   {
@@ -4843,7 +4843,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 68,
    "orfao": false
   },
   {
@@ -5424,24 +5424,6 @@
    "tabelas": [
     "index_drop_audit"
    ],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/pages/admin/DataExport.tsx",
-   "exports": [
-    "DataExport"
-   ],
-   "export_default": "DataExport",
-   "linhas": 120,
-   "dominio": "pages/admin",
-   "hooks_locais": [
-    "useCreateExport",
-    "useDataLakeExports",
-    "usePageTitle"
-   ],
-   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false

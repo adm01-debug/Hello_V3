@@ -3,12 +3,12 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (109)",
+   "src/pages (108)",
    "src/routes (1)"
   ],
   "componentes": [
    "src/components (324)",
-   "src/pages (132)",
+   "src/pages (131)",
    "src/contexts (6)"
   ],
   "hooks": [
@@ -48,7 +48,7 @@
  },
  "barrels_index": 18,
  "extensao_componentes": [
-  ".tsx (464)"
+  ".tsx (463)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)",
    "fix(alertas): falha de leitura aparece como erro, nao como zero (#982)",
    "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)",
    "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)",
-   "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)",
-   "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)"
+   "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)"
   ]
  },
  "pr_template": null,
