@@ -113,7 +113,6 @@ const settingsNavItems = [
   { title: 'Filas de Atendimento', url: '/call-queues', icon: ListChecks },
   { title: 'Grupos de Toque', url: '/ring-groups', icon: BellRing },
   { title: 'Sugestões de Escala IA', url: '/shift-swap-suggestions', icon: CalendarDays },
-  { title: 'Exportação Data Lake', url: '/admin/data-export', icon: Cloud },
   { title: 'Configurações', url: '/settings', icon: Settings },
 ];
 
