@@ -21,11 +21,18 @@ const channelObj = {
   subscribe: vi.fn(() => channelObj),
 };
 
+// Quando ligado, a leitura das duas tabelas falha (ex.: sem permissao ou banco fora).
+let leituraFalhando = false;
+
 const makeFrom = (table: string) => {
   const finalData = table === 'call_alerts' ? callAlertsData : contactAlertsData;
   const q: Record<string, unknown> = {
     select: vi.fn(() => q),
-    order: vi.fn(() => Promise.resolve({ data: finalData, error: null })),
+    order: vi.fn(() => Promise.resolve(
+      leituraFalhando
+        ? { data: null, error: { message: 'permission denied' } }
+        : { data: finalData, error: null },
+    )),
     update: vi.fn(() => q),
     delete: vi.fn(() => q),
     insert: vi.fn(() => q),
@@ -59,6 +66,21 @@ describe('useAlerts', () => {
     vi.clearAllMocks();
     invokeResult = { data: { alerts_created: 2 }, error: null };
     limitResult = { data: { id: 'session1' }, error: null };
+    leituraFalhando = false;
+  });
+
+  it('mostra a falha de leitura em vez de dizer que nao ha alerta', async () => {
+    leituraFalhando = true;
+    const { result } = renderHook(() => useAlerts());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.readError).toBeTruthy();
+    expect(result.current.callAlerts).toEqual([]);
+
+    // A leitura volta a funcionar: o aviso some e a lista aparece.
+    leituraFalhando = false;
+    await act(async () => { await result.current.fetchAllAlerts(); });
+    await waitFor(() => expect(result.current.readError).toBeNull());
+    expect(result.current.callAlerts.length).toBe(2);
   });
 
   it('loads alerts and computes counts', async () => {
