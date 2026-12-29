@@ -10,7 +10,7 @@ import { SystemIntegrityDashboard } from '@/components/dashboard/SystemIntegrity
 import { QualityTrunkDashboard } from '@/components/executive/QualityTrunkDashboard';
 import { useHealthCheck } from '@/hooks/useHealthCheck';
 import { getErrorReports } from '@/lib/error-tracking';
-import { Heart, RefreshCw, FileDown, ShieldCheck } from 'lucide-react';
+import { Heart, RefreshCw, ShieldCheck } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
@@ -113,10 +113,6 @@ export default function ObservabilityDashboard() {
               {statusIcons[overallStatus]}
               <span className="ml-1 capitalize">{overallStatus}</span>
             </Badge>
-            <Button variant="outline" onClick={() => window.print()} className="hidden sm:flex">
-              <FileDown className="mr-2 h-4 w-4" />
-              Exportar Auditoria
-            </Button>
             <Button variant="outline" onClick={() => { refreshVitals(); runChecks(); }} disabled={isChecking}>
               <RefreshCw className={`mr-2 h-4 w-4 ${isChecking ? 'animate-spin' : ''}`} />
               Sincronizar

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { RefreshCw, Trash2, Download, AlertCircle, AlertTriangle } from "lucide-react";
+import { RefreshCw, Trash2, AlertCircle, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   WEBHOOK_MAX_ATTEMPTS_MIN,
@@ -48,8 +48,6 @@ export interface WebhookConfigDialogProps {
   onTest: () => void;
   onFlushQueue: () => void;
   onClearQueue: () => void;
-  onExportHistory: () => void;
-  onExportHistoryNdjson?: () => void;
   onClearHistory: () => void;
 
 }
@@ -100,7 +98,7 @@ export function WebhookConfigDialog(props: WebhookConfigDialogProps) {
     webhookValidation,
     webhookHistory, webhookPendingCount,
     isTestingWebhook, isFlushingQueue,
-    onSave, onTest, onFlushQueue, onClearQueue, onExportHistory, onExportHistoryNdjson, onClearHistory,
+    onSave, onTest, onFlushQueue, onClearQueue, onClearHistory,
   } = props;
   const blocked = hasBlockingErrors(webhookValidation);
   const canTest = !blocked && webhookValidation.normalizedUrl.length > 0;
@@ -267,14 +265,6 @@ export function WebhookConfigDialog(props: WebhookConfigDialogProps) {
               </Label>
               {webhookHistory.length > 0 && (
                 <div className="flex items-center gap-1">
-                  <Button variant="ghost" size="sm" onClick={onExportHistory} className="h-7 px-2">
-                    <Download className="w-3 h-3 mr-1" /> CSV
-                  </Button>
-                  {onExportHistoryNdjson && (
-                    <Button variant="ghost" size="sm" onClick={onExportHistoryNdjson} className="h-7 px-2">
-                      <Download className="w-3 h-3 mr-1" /> NDJSON
-                    </Button>
-                  )}
                   <Button variant="ghost" size="sm" onClick={onClearHistory} className="h-7 px-2">
                     <Trash2 className="w-3 h-3 mr-1" /> Limpar
                   </Button>

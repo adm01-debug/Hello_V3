@@ -3,7 +3,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
-import { exportToCSV } from '@/lib/export';
 import { useExtensionsOverview, type ExtensionOverview } from '@/hooks/useExtensionsOverview';
 import { useExtensionAudit } from '@/hooks/useExtensionAudit';
 import type { HealthFilter } from '@/components/admin/extensions/ExtensionsFilters';
@@ -89,51 +88,6 @@ export function useExtensionsAdmin() {
     }
   };
 
-  const handleExportCsv = () => {
-    const rows = selectedIds.size > 0 ? filtered.filter(e => selectedIds.has(e.agent_id)) : filtered;
-    if (rows.length === 0) {
-      toast.warning('Nada para exportar');
-      return;
-    }
-    exportToCSV(
-      rows.map(e => ({
-        ramal: e.extension,
-        nome: e.name,
-        email: e.email ?? '',
-        status: e.status,
-        dispositivos: e.device_count,
-        trunk: e.primary_trunk_name ?? '',
-        provedor: e.primary_trunk_provider ?? '',
-        saude_trunk: e.primary_trunk_health ?? '',
-        score: e.health_score,
-        chamadas_7d: e.call_count_7d,
-        ultima_chamada: e.last_call_at ?? '',
-        problemas: e.health_issues.join(' | '),
-      })),
-      [
-        { key: 'ramal', label: 'Ramal' },
-        { key: 'nome', label: 'Nome' },
-        { key: 'email', label: 'E-mail' },
-        { key: 'status', label: 'Status' },
-        { key: 'dispositivos', label: 'Dispositivos' },
-        { key: 'trunk', label: 'Trunk Primário' },
-        { key: 'provedor', label: 'Provedor' },
-        { key: 'saude_trunk', label: 'Saúde Trunk' },
-        { key: 'score', label: 'Score' },
-        { key: 'chamadas_7d', label: 'Chamadas 7d' },
-        { key: 'ultima_chamada', label: 'Última Chamada' },
-        { key: 'problemas', label: 'Problemas' },
-      ],
-      `ramais-${new Date().toISOString().slice(0, 10)}`,
-    );
-    logBulk({
-      action: 'bulk_export_csv',
-      agentIds: rows.map(r => r.agent_id),
-      details: { source: selectedIds.size > 0 ? 'selection' : 'filtered' },
-    });
-    toast.success(`Exportados ${rows.length} ramais`);
-  };
-
   return {
     extensions,
     filtered,
@@ -151,7 +105,6 @@ export function useExtensionsAdmin() {
     clearSelection,
     bulkOffline,
     handleBulkOffline,
-    handleExportCsv,
   };
 }
 

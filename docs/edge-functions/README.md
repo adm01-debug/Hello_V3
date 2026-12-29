@@ -14,7 +14,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 - **38** públicas (sem leitura de JWT no código)
 - **61** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
-- **2** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
+- **3** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
 ## Colunas
 

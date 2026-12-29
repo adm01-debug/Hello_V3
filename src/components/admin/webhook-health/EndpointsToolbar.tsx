@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { logger } from "@/lib/logger";
-import { endpointsToCsv, type EndpointStat, type SortMode } from "@/lib/webhook-health-utils";
+import { type EndpointStat, type SortMode } from "@/lib/webhook-health-utils";
 
 interface Props {
   autoRefresh: boolean;
@@ -24,24 +24,10 @@ export function EndpointsToolbar({
   onRefresh,
   sortMode,
   onSortChange,
-  endpoints,
   endpointFilter,
   onClearFilter,
   onReset,
 }: Props) {
-  const handleExport = () => {
-    const csv = endpointsToCsv(endpoints);
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `webhook-endpoints-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  };
-
   const handleCopyLink = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -100,9 +86,6 @@ export function EndpointsToolbar({
           </Button>
         ))}
       </div>
-      <Button size="sm" variant="outline" disabled={endpoints.length === 0} onClick={handleExport}>
-        Exportar CSV
-      </Button>
       {endpointFilter !== "all" && (
         <>
           <Button size="sm" variant="outline" onClick={handleCopyLink} title="Copiar link do drill-down">
