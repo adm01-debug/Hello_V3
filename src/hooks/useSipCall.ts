@@ -148,9 +148,9 @@ export interface SipCallState {
         return false;
       }
 
-      // Etapa 020: a senha vem do cofre do servidor. Sem ela (tronco sem credencial
+      // Etapa 020: a senha mora no cofre do servidor. Sem ela (tronco sem credencial
       // gravada), avisa aqui em vez de falhar mais adiante no registro SIP.
-      if (data.connectable === false || (!data.password && data.credential_source !== 'secret')) {
+      if (data.connectable === false) {
         setState(prev => ({
           ...prev,
           status: 'error',
@@ -160,6 +160,17 @@ export interface SipCallState {
         toast.error('Linha sem credencial', {
           description: 'O servidor não encontrou a senha deste tronco. Regrave a senha em Configurações › VoIP.',
         });
+        return false;
+      }
+
+      // E381: o servidor nao entrega mais a senha ao navegador. O registro do ramal
+      // depende da edge `sip-websocket`, que resolve a credencial no servidor; ate
+      // ela existir, o softphone avisa em vez de tentar registrar sem senha e
+      // mostrar um erro de SIP sem causa.
+      if (!data.password) {
+        const aviso = 'O navegador não recebe mais a senha do tronco (o servidor guarda). A linha ainda não pode ser aberta por aqui — avise a TI.';
+        setState(prev => ({ ...prev, status: 'error', isConfigured: false, error: aviso }));
+        toast.error('Softphone indisponível nesta versão', { description: aviso });
         return false;
       }
 

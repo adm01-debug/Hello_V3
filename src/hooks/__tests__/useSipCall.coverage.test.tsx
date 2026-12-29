@@ -136,6 +136,36 @@ describe('useSipCall (coverage)', () => {
     expect(result.current.status).toBe('error');
   });
 
+  // E381: o servidor parou de entregar a senha do tronco ao navegador. Sem senha,
+  // o softphone avisa em vez de tentar registrar e mostrar erro de SIP sem causa.
+  it('sem senha no navegador nao tenta registrar e explica o motivo', async () => {
+    setInvoke({
+      data: { configured: true, connectable: true, has_password: true, credential_source: 'vault', server: 'sip.example.com', username: 'u' },
+      error: null,
+    });
+    const { result } = renderHook(() => useSipCall());
+    let ok: boolean | undefined;
+    await act(async () => { ok = await result.current.connect(); });
+    expect(ok).toBe(false);
+    expect(result.current.status).toBe('error');
+    expect(result.current.error).toMatch(/senha do tronco/);
+    expect(MockUA.lastInstance).toBeNull();
+    expect(startTracking).not.toHaveBeenCalled();
+  });
+
+  it('tronco sem credencial no servidor nao tenta registrar', async () => {
+    setInvoke({
+      data: { configured: true, connectable: false, has_password: false, server: 'sip.example.com', username: 'u' },
+      error: null,
+    });
+    const { result } = renderHook(() => useSipCall());
+    let ok: boolean | undefined;
+    await act(async () => { ok = await result.current.connect(); });
+    expect(ok).toBe(false);
+    expect(result.current.error).toMatch(/sem credencial/i);
+    expect(MockUA.lastInstance).toBeNull();
+  });
+
   it('connect throws -> error state', async () => {
     invokeMock.mockRejectedValue(new Error('network'));
     const { result } = renderHook(() => useSipCall());
