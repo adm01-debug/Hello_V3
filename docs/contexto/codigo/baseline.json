@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b7f93d66493b5d69f8d03a8630ab630aab8e5925",
+  "commit": "6d70f02f4d9278d58fd43c7b01f4c16dd45135dd",
   "branch": "main",
-  "data_commit": "2026-12-29T21:08:41Z",
+  "data_commit": "2026-12-29T18:36:22-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6d70f02",
+    "data": "2026-12-29",
+    "assunto": "feat: prova no ar que a resposta do ramal nao traz a senha (#988)"
+   },
    {
     "sha": "b7f93d6",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "3063acb",
     "data": "2026-12-27",
     "assunto": "fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)"
-   },
-   {
-    "sha": "e54eb1f",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): testes de navegador usam banco fictício, e a foto da tela só sai na falha (#962)"
    }
   ],
-  "arquivos_mudados_7d": 513,
+  "arquivos_mudados_7d": 516,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2462,
-  "arquivos_codigo": 1727,
-  "linhas_codigo": 233917,
+  "arquivos_total": 2465,
+  "arquivos_codigo": 1729,
+  "linhas_codigo": 234056,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 189,
   "migrations": 401,
   "cron_jobs": 36,
-  "testes": 732,
-  "workflows": 10,
-  "scripts": 54,
+  "testes": 733,
+  "workflows": 11,
+  "scripts": 55,
   "docs_md": 154
  },
  "por_pasta": {
@@ -371,8 +371,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 20,
-   "linhas": 2082
+   "arquivos": 22,
+   "linhas": 2221
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,
@@ -579,7 +579,7 @@
  ],
  "qualidade": {
   "any": 147,
-  "console_log": 197,
+  "console_log": 198,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,

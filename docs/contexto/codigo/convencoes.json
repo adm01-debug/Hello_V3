@@ -22,14 +22,14 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (589)",
+   "co-localizado (__tests__) (590)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (17)",
+   "scripts/ci (18)",
    "scripts/diagnostico (12)",
    "scripts/inventario (7)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: prova no ar que a resposta do ramal nao traz a senha (#988)",
    "fix(sip): a senha do tronco nao sai mais para o navegador (#987)",
    "chore(banco): completa a pausa da exportação diária em arquivo (#979)",
    "doc: runbook de reversao de migration com o ensaio de 29/12 (#985)",
-   "fix: senha sozinha nao entra mais em conta com segundo fator (#984)",
-   "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)"
+   "fix: senha sozinha nao entra mais em conta com segundo fator (#984)"
   ]
  },
  "pr_template": null,

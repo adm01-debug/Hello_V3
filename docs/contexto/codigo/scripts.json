@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 54,
+ "total": 55,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -234,6 +234,19 @@
    "npm_scripts": [],
    "workflows": [
     "prova-login.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/prova-ramal.mjs",
+   "descricao": "Prova em producao: a resposta da funcao de configuracao do ramal NAO pode trazer a senha do tronco. Roda em .github/workflows/prova-ramal.yml, com a conta de teste, pelo mesmo caminho da tela.",
+   "linhas": 66,
+   "env": [
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "prova-ramal.yml"
    ],
    "orfao": false
   },

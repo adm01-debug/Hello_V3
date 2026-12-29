@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 732,
+ "total": 733,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 607
+  "unit": 608
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 589
+   "arquivos": 590
   },
   {
    "padrao": "tests/",
@@ -75,6 +75,15 @@
     "scripts/ci/prova-login.mjs"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/ci/__tests__/prova-ramal.test.mjs",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "scripts/ci/prova-ramal.mjs"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "scripts/ci/__tests__/testes-em-producao.test.mjs",
@@ -6079,6 +6088,7 @@
   "scripts/ci/base-da-publicacao.mjs": 1,
   "scripts/ci/edges-a-publicar.mjs": 1,
   "scripts/ci/prova-login.mjs": 1,
+  "scripts/ci/prova-ramal.mjs": 1,
   "scripts/ci/testes-em-producao.mjs": 1,
   "scripts/ci/verificar-schema.mjs": 1,
   "scripts/ci/vigia-schema-producao.mjs": 1,

@@ -6,9 +6,9 @@
    "TypeScript (1668)",
    "SQL (533)",
    "Markdown (154)",
-   "JavaScript (51)",
+   "JavaScript (53)",
    "JSON (16)",
-   "YAML (11)",
+   "YAML (12)",
    "Python (9)",
    "Shell (5)"
   ],
@@ -392,6 +392,34 @@
    ],
    "scripts_usados": [
     "scripts/ci/prova-login.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "E2E_ADMIN_EMAIL",
+    "E2E_ADMIN_PASSWORD",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "actions": [
+    "actions/checkout"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/prova-ramal.yml",
+   "nome": "Prova do ramal",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "provar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/prova-ramal.mjs"
    ],
    "npm_scripts": [],
    "secrets": [
@@ -835,6 +863,14 @@
    },
    {
     "host": "example.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.app",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.supabase.co",
     "arquivos": 1
    },
    {

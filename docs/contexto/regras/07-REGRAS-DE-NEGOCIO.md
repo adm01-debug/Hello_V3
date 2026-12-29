@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7f93d6649` · branch `main` · 2026-12-29 21:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d70f02f4d` · branch `main` · 2026-12-29 21:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3234,7 +3234,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5425 testes em 618 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5436 testes em 619 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3377,6 +3377,7 @@ _nenhum item encontrado_
 | `supabase/functions/send-survey/__tests__/contrato.test.ts` | 12 | send-survey: payload valido passa no schema · send-survey (handler): payload valido responde 200 com o response_id · send-survey (handler): corpo vazio nao vira 422 — cai no 400 de negocio · send-survey (handler): survey_id de tipo errado devolve 422 apontando survey_id … |
 | `supabase/functions/voice-command/__tests__/contrato.test.ts` | 12 | voice-command: payload valido passa no schema · voice-command (handler): payload valido responde 200 com o comando interpretado · voice-command: corpo vazio passa no schema e para no guard 400 da edge · voice-command: audio de tipo errado devolve 422 … |
 | `supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts` | 12 | whatsapp-rewrite: payload valido passa no schema · whatsapp-rewrite: payload valido nao cai em 422 · whatsapp-rewrite: message ausente devolve 422 apontando message · whatsapp-rewrite: message numero devolve 422 … |
+| `scripts/ci/__tests__/prova-ramal.test.mjs` | 11 | prova do ramal · acha a senha solta no corpo · acha a senha aninhada na credencial · acha mesmo com outro nome … |
 | `src/components/ui/__tests__/search-input.test.tsx` | 11 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 11 | useAccounts coverage · handles load error · create success · create error returns null … |
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 11 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
@@ -3537,8 +3538,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHoldReminder.coverage.test.tsx` | 7 | useHoldReminder (coverage) · exposes settings and toggles · triggers warning then critical alerts as hold time crosses thresholds · requestBrowserNotifications resolves to granted … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| … +318 linhas — lista completa em `context.json` | | |
+| … +319 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

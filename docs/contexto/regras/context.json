@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b7f93d66493b5d69f8d03a8630ab630aab8e5925",
+  "sha": "6d70f02f4d9278d58fd43c7b01f4c16dd45135dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 21:09 UTC",
-  "files_total": 2512,
-  "code_files": 2261,
-  "code_lines": 286971
+  "generated_at": "2026-12-29 21:40 UTC",
+  "files_total": 2515,
+  "code_files": 2263,
+  "code_lines": 287110
  },
  "version": "1.3.2",
- "facts_hash": "3ef67f0eca4aa971",
+ "facts_hash": "1db2116cbec9deea",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -195,6 +195,13 @@
     ]
    },
    {
+    "file": ".github/workflows/prova-ramal.yml",
+    "name": "Prova do ramal",
+    "triggers": [
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/remover-edge-function.yml",
     "name": "Remover edge function publicada",
     "triggers": [
@@ -207,7 +214,7 @@
    ".ts": 895,
    ".tsx": 773,
    ".sql": 533,
-   ".mjs": 49,
+   ".mjs": 51,
    ".py": 9,
    ".js": 2
   },
@@ -46966,8 +46973,8 @@
   },
   {
    "module": "scripts",
-   "files": 60,
-   "lines": 13975,
+   "files": 62,
+   "lines": 14114,
    "tables": [
     "a",
     "contacts",
@@ -46994,6 +47001,7 @@
     "base-da-publicacao.mjs: escolherBase, arquivosDesde",
     "edges-a-publicar.mjs: RAIZ, importados, arquivosDaFuncao, funcoes, funcoesAPublicar",
     "prova-login.mjs: provarLogin",
+    "prova-ramal.mjs: achouSenha, provarRamal",
     "testes-em-producao.mjs: PASTA, LISTA, lerLista, motivosDeRecusa",
     "verificar-schema.mjs: avaliar, migrationsForaDoManifesto, montarRelatorio",
     "vigia-schema-producao.mjs: lerMigrations, blocosDeTabela, encontrarOrfaos",
@@ -47079,12 +47087,14 @@
     "scripts/ci/check-verify-jwt.mjs",
     "scripts/ci/edges-a-publicar.mjs",
     "scripts/ci/prova-login.mjs",
+    "scripts/ci/prova-ramal.mjs",
     "scripts/ci/testes-em-producao.mjs",
     "scripts/ci/verificar-schema.mjs",
     "scripts/ci/vigia-schema-producao.mjs",
     "scripts/ci/__tests__/base-da-publicacao.test.mjs",
     "scripts/ci/__tests__/edges-a-publicar.test.mjs",
     "scripts/ci/__tests__/prova-login.test.mjs",
+    "scripts/ci/__tests__/prova-ramal.test.mjs",
     "scripts/ci/__tests__/testes-em-producao.test.mjs",
     "scripts/ci/__tests__/verificar-schema.test.mjs",
     "scripts/ci/__tests__/vigia-schema-producao.test.mjs",
@@ -51779,7 +51789,8 @@
     "scripts/supabase_snapshot/snapshot.py"
    ],
    "GITHUB_STEP_SUMMARY": [
-    "scripts/ci/prova-login.mjs"
+    "scripts/ci/prova-login.mjs",
+    "scripts/ci/prova-ramal.mjs"
    ],
    "HELLO_CHAVE_SERVICO": [
     "scripts/carga-ligacoes-bitrix/carga.py",
@@ -76238,6 +76249,50 @@
    {
     "file": "scripts/ci/__tests__/prova-login.test.mjs",
     "name": "sem configuracao nao chama nada e sai com erro"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "prova do ramal"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "acha a senha solta no corpo"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "acha a senha aninhada na credencial"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "acha mesmo com outro nome"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "campo vazio nao conta como senha"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "a resposta correta passa"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "aprova quando a resposta nao traz senha"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "reprova quando a resposta traz a senha"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "reprova quando a funcao nao responde 200"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "reprova quando falta configuracao"
+   },
+   {
+    "file": "scripts/ci/__tests__/prova-ramal.test.mjs",
+    "name": "encerra a sessao da prova"
    },
    {
     "file": "scripts/ci/__tests__/testes-em-producao.test.mjs",
@@ -125313,6 +125368,27 @@
    ],
    "doc": "Prova de login em producao: entra UMA vez com a conta de teste, pelo mesmo caminho da tela, confere que a sessao vale e a encerra. Usada por .github/workflows/prova-login.yml. O registro do GitHub e publico. Por isso este script so escreve frases fixas daqui de dentro: nunca o e-mail, a senha, a ses …"
   },
+  "scripts/ci/prova-ramal.mjs": {
+   "path": "scripts/ci/prova-ramal.mjs",
+   "lines": 66,
+   "exports": [
+    "function achouSenha",
+    "function provarRamal"
+   ],
+   "env": [
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "params": [
+    {
+     "name": "PRAZO_MS",
+     "value": "15"
+    }
+   ],
+   "rule_comments": [
+    "Prova em producao: a resposta da funcao de configuracao do ramal NAO pode trazer a senha do tronco."
+   ],
+   "doc": "Prova em producao: a resposta da funcao de configuracao do ramal NAO pode trazer a senha do tronco. Roda em .github/workflows/prova-ramal.yml, com a conta de teste, pelo mesmo caminho da tela. O registro do GitHub e publico. Por isso este script so escreve frases fixas daqui de dentro: nunca a sessa …"
+  },
   "scripts/ci/testes-em-producao.mjs": {
    "path": "scripts/ci/testes-em-producao.mjs",
    "lines": 96,
@@ -125454,6 +125530,24 @@
     "cada recusa vira uma frase, sem segunda tentativa",
     "nenhuma frase leva dado da conta, da sessao ou da resposta",
     "sem configuracao nao chama nada e sai com erro"
+   ]
+  },
+  "scripts/ci/__tests__/prova-ramal.test.mjs": {
+   "path": "scripts/ci/__tests__/prova-ramal.test.mjs",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "prova do ramal",
+    "acha a senha solta no corpo",
+    "acha a senha aninhada na credencial",
+    "acha mesmo com outro nome",
+    "campo vazio nao conta como senha",
+    "a resposta correta passa",
+    "aprova quando a resposta nao traz senha",
+    "reprova quando a resposta traz a senha",
+    "reprova quando a funcao nao responde 200",
+    "reprova quando falta configuracao",
+    "encerra a sessao da prova"
    ]
   },
   "scripts/ci/__tests__/testes-em-producao.test.mjs": {
@@ -169660,10 +169754,22 @@
   }
  },
  "git": {
-  "sha": "b7f93d66493b5d69f8d03a8630ab630aab8e5925",
+  "sha": "6d70f02f4d9278d58fd43c7b01f4c16dd45135dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6d70f02",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat: prova no ar que a resposta do ramal nao traz a senha (#988)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/prova-ramal.yml",
+     "scripts/ci/__tests__/prova-ramal.test.mjs",
+     "scripts/ci/prova-ramal.mjs"
+    ]
+   },
    {
     "sha": "b7f93d6",
     "date": "2026-12-29",
@@ -170117,31 +170223,20 @@
      "supabase/functions/translate-utterance/index.ts",
      "supabase/functions/voice-command/index.ts"
     ]
-   },
-   {
-    "sha": "0c958f3",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(ia): teto de chamadas de IA por função e por dia, com aviso ao administrador (#958)",
-    "files": [
-     "docs/agentes/edge-functions.md",
-     "src/integrations/supabase/types.ts",
-     "supabase/migrations/20261227050000_teto_diario_ia.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/teto_diario_ia_rls_test.sql",
-     "supabase/voltas/20261227_teto_diario_ia.sql",
-     "tests/e2e/performance.spec.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/migrations/manifest.json",
-    10
-   ],
-   [
     "docs/edge-functions/README.md",
     9
+   ],
+   [
+    "supabase/migrations/manifest.json",
+    9
+   ],
+   [
+    ".github/workflows/ci.yml",
+    5
    ],
    [
     "docs/agentes/banco.md",
@@ -170149,10 +170244,6 @@
    ],
    [
     "docs/agentes/telefonia-voip.md",
-    4
-   ],
-   [
-    ".github/workflows/ci.yml",
     4
    ],
    [
@@ -170165,14 +170256,6 @@
    ],
    [
     "supabase/tests/transcricao_automatica_rls_test.sql",
-    3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "docs/agentes/edge-functions.md",
     3
    ],
    [
@@ -170196,6 +170279,10 @@
     2
    ],
    [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
     "src/pages/Recordings.tsx",
     2
    ],
@@ -170213,6 +170300,10 @@
    ],
    [
     "supabase/functions/login-attempt/index.ts",
+    2
+   ],
+   [
+    "supabase/tests/registro_protegido_rls_test.sql",
     2
    ]
   ]
