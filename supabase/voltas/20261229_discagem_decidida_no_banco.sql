@@ -25,3 +25,9 @@ as $$
    )
   returning q.*;
 $$;
+
+-- Contato que a reivindicacao nova afastou por bloqueio volta ao texto anterior
+-- (ela era a unica que gravava esses motivos em result_notes).
+update public.dialer_queue
+   set result_notes = null
+ where result_notes ~ '^(Número na lista|Número vazio|Titular pediu|Fora do hor)';
