@@ -113,6 +113,64 @@ Deno.test("sip-config (handler): action check responde 200 com o trunk do agente
   assertEquals(corpo.password, undefined);
 });
 
+// E381: a senha do tronco nao pode sair no corpo da resposta.
+//
+// O cenario de CENARIO nao tem senha no Vault. Estes dois casos usam um tronco com
+// `vault_secret_name` e o RPC do Vault respondendo uma senha, que e o caminho que
+// antes devolvia `password` em claro para quem tivesse aberto o painel.
+const CENARIO_COM_SENHA = {
+  ...CENARIO,
+  tabelas: {
+    ...CENARIO.tabelas,
+    agent_trunk_assignments: {
+      body: [{
+        trunk_id: "tr-1",
+        is_primary: true,
+        voip_trunks: {
+          id: "tr-1",
+          name: "Trunk Teste",
+          sip_server: "sip.test.invalid",
+          sip_username: "ramal-1",
+          vault_secret_name: "sip_trunk_tr-1",
+          sip_realm: null,
+          transport: "wss",
+          is_active: true,
+          last_health_status: "online",
+        },
+      }],
+    },
+  },
+  rpc: { voip_trunk_secret_read: { body: "senha-secreta-do-tronco" } },
+};
+
+function chamarComSenha(body?: unknown): Promise<Response> {
+  const req = new Request(URL_FN, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: "Bearer token-de-teste" },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+  return comBackendFalso(CENARIO_COM_SENHA, () => handler(req));
+}
+
+Deno.test("sip-config (handler): a senha do Vault nao vai no corpo e a linha e registravel", async () => {
+  const res = await chamarComSenha({ action: "connect" });
+  assertEquals(res.status, 200);
+  const corpo = await res.json();
+  assertEquals(corpo.password, undefined, "a senha do tronco vazou no corpo da resposta");
+  assertEquals(JSON.stringify(corpo).includes("senha-secreta-do-tronco"), false, "a senha aparece em algum campo");
+  assertEquals(corpo.connectable, true);
+  assertEquals(corpo.has_password, true);
+  assertEquals(corpo.credential_source, "vault");
+  assertEquals(corpo.source, "trunk");
+});
+
+Deno.test("sip-config (handler): tronco sem credencial no Vault nao e registravel", async () => {
+  const res = await chamar({ action: "connect" });
+  const corpo = await res.json();
+  assertEquals(corpo.password, undefined);
+  assertEquals(corpo.connectable, false);
+});
+
 // 2. Nao ha campo obrigatorio: `{}` e payload valido de ponta a ponta.
 Deno.test("sip-config: schema nao tem campo obrigatorio (o unico campo e optional)", () => {
   // numeric-body-schemas.ts:67-69 — `{}` e payload valido PARA O SCHEMA.
