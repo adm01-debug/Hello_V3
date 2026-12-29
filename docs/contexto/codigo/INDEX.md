@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `422fe2fd0e06cda8605756b31c79e624f1474552` (2026-12-29T19:30:44Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25e200704133bd1f677e67ac414bcbdba67c5a95` (2026-12-29T19:40:40Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2457 |
 | arquivos_codigo | 1726 |
-| linhas_codigo | 233683 |
+| linhas_codigo | 233730 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -380,7 +380,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DEEPSEEK_API_KEY, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, PROMO_EVENTOS_CRON_SECRET, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE
 
 ## Permissões / papéis
-- papéis no código: admin (43), agent (29), user (24), alert (18), system (17), button (14), supervisor (10), status (7), group (6), viewer (6), img (5), dialog (4), article (3), authenticated (3), customer (2), navigation (2), region (2), string (2), tab (2), checkbox (1), combobox (1), god (1), link (1), log (1), menuitem (1), progressbar (1), radio (1), searchbox (1), switch (1), tablist (1)
+- papéis no código: admin (43), agent (29), user (24), alert (19), system (17), button (14), supervisor (10), status (7), group (6), viewer (6), img (5), dialog (4), article (3), authenticated (3), customer (2), navigation (2), region (2), string (2), tab (2), checkbox (1), combobox (1), god (1), link (1), log (1), menuitem (1), progressbar (1), radio (1), searchbox (1), switch (1), tablist (1)
 - enums de papel: app_role: admin|supervisor|agent|viewer
 - guards: src/components/auth/ProtectedRoute.tsx · rotas protegidas: 0 · públicas: /, /*, /accounts, /admin/client-errors, /admin/data-export, /admin/database-health, /admin/extensions, /admin/security-alerts, /admin/security-audit, /admin/slo, /admin/voice-quality, /admin/voip-trunks, /admin/webhook-health, /agent-assist, /ai, /alert-history, /alerts, /analytics, /audit-logs, /battle-cards, /blf, /blocked-access-logs, /cadences, /call-flow-designer, /call-history, /call-library, /call-park, /call-queues, /callbacks, /calls, /chat-widget, /coaching, /colaboradores, /compliance, /concurrency-conflicts, /contacts, /contacts/insights, /dashboard, /deals, /dialer, /dialer/predictive, /executive, /external-recordings-import, /financial-impact, /forgot-password, /gamification, /geo-blocking, /history, /hold-alerts, /hold-metrics, /hold-settings, /hot-desking, /inbox, /ip-whitelist, /knowledge, /landing, /ldap-sync, /learning, /login, /marketplace, /meeting-summaries, /multi-device-ring, /network-diagnostics, /notifications, /number-porting, /observability, /onboarding, /outbound-compliance, /passkeys, /password-reset-approval, /permissions, /pricing, /qr-provisioning, /queue-dashboard, /queue-metrics-settings, /ranking, /rate-limit, /recordings, /register, /renewals, /reports, /reset-password, /ring-groups, /roles, /routing-rules, /scheduling, /scorecards, /security, /security-monitoring, /security-report, /sessions, /settings, /shift-swap-suggestions, /skills, /sla-policies, /sla-violations, /status, /success-plans, /toll-free-numbers, /topic-detection, /trackers, /translation-center, /two-factor-auth, /unauthorized, /verify-email, /video-conference, /virtual-fax, /voice-security, /voicemail, /vs/3cplus
 - feature flags: novo-inbox
@@ -403,7 +403,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14467 nós · 36189 arestas · 1253 comunidades · grafo do commit `422fe2fd`
+- 14467 nós · 36189 arestas · 1253 comunidades · grafo do commit `25e20070`
 - comunidades maiores: supabase/client.ts (377), lucide-react (351), vitest (304), comBackendFalso (287), 5. Em uso por rota (253), react (233), cn (215), buildCorsHeaders (193), CallDetailDialog.tsx (174), protectedRoutes.tsx (161), @tanstack/react-query (158), resilience.ts (156)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), getCorrelationId() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -418,12 +418,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (12)
 - docs/agentes/telefonia-voip.md (11)
 - docs/agentes/edge-functions.md (9)
-- package.json (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - .env.example (8)
 - docs/agentes/banco.md (8)
+- package.json (8)
 - .github/workflows/deploy-edge.yml (7)
-- bun.lock (7)
+- inventario/estado/banco.json (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -470,6 +470,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `25e2007` fix(alertas): falha de leitura aparece como erro, nao como zero (#982)
 - 2026-12-29 `422fe2f` feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)
 - 2026-12-29 `c314b68` fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)
 - 2026-12-29 `d320f77` fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)
@@ -484,7 +485,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `18e9f77` chore: inventario do estado real [auto] (#973)
 - 2026-12-27 `c5475a4` fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)
 - 2026-12-27 `21bd382` feat(login): a função de login confere a senha e registra o resultado (#971)
-- 2026-12-27 `efcef52` refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

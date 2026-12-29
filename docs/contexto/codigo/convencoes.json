@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(alertas): falha de leitura aparece como erro, nao como zero (#982)",
    "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)",
    "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)",
    "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)",
-   "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)",
-   "feat(login): a tentativa é reservada antes de conferir a senha (#977)"
+   "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)"
   ]
  },
  "pr_template": null,

@@ -3916,7 +3916,7 @@
    "modulo": "hooks",
    "arquivos": 194,
    "testes": 0,
-   "linhas": 25560,
+   "linhas": 25573,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6370,7 +6370,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19385,
+   "linhas": 19397,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",

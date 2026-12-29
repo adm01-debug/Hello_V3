@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "422fe2fd0e06cda8605756b31c79e624f1474552",
+  "commit": "25e200704133bd1f677e67ac414bcbdba67c5a95",
   "branch": "main",
-  "data_commit": "2026-12-29T19:30:44Z",
+  "data_commit": "2026-12-29T19:40:40Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "25e2007",
+    "data": "2026-12-29",
+    "assunto": "fix(alertas): falha de leitura aparece como erro, nao como zero (#982)"
+   },
    {
     "sha": "422fe2f",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "0c958f3",
     "data": "2026-12-27",
     "assunto": "feat(ia): teto de chamadas de IA por função e por dia, com aviso ao administrador (#958)"
-   },
-   {
-    "sha": "5318ba9",
-    "data": "2026-12-27",
-    "assunto": "[NAO APLICAR AINDA] fix(banco): registro de login, auditoria e histórico deixa de ser apagado (#950)"
    }
   ],
-  "arquivos_mudados_7d": 499,
+  "arquivos_mudados_7d": 502,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 274
+    "mudancas": 275
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 9
    },
@@ -250,11 +246,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": ".github/workflows/deploy-edge.yml",
-    "mudancas": 7
+    "arquivo": "package.json",
+    "mudancas": 8
    },
    {
-    "arquivo": "bun.lock",
+    "arquivo": ".github/workflows/deploy-edge.yml",
     "mudancas": 7
    },
    {
@@ -268,6 +264,10 @@
    {
     "arquivo": "src/pages/Recordings.tsx",
     "mudancas": 7
+   },
+   {
+    "arquivo": "bun.lock",
+    "mudancas": 6
    },
    {
     "arquivo": "deno.lock",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 291
+    "commits": 292
    },
    {
     "autor": "github-actions[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 3
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2457,
   "arquivos_codigo": 1726,
-  "linhas_codigo": 233683,
+  "linhas_codigo": 233730,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/hooks": {
    "arquivos": 418,
-   "linhas": 54842
+   "linhas": 54877
   },
   "src/integrations": {
    "arquivos": 4,
@@ -444,7 +444,7 @@
   },
   "src/pages": {
    "arquivos": 176,
-   "linhas": 27706
+   "linhas": 27718
   },
   "src/routes": {
    "arquivos": 5,

@@ -970,12 +970,12 @@
   {
    "arquivo": "src/hooks/__tests__/useAlerts.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 185,
+   "linhas": 207,
    "testa": [
     "src/hooks/useAlerts.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useAlertsExport.test.ts",

@@ -883,7 +883,8 @@
    ],
    "flags": [],
    "papeis": [
-    "admin"
+    "admin",
+    "alert"
    ],
    "arquivos_puxados": 27
   },
