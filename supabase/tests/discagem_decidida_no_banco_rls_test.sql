@@ -43,6 +43,14 @@ begin
     raise exception 'FALHA 6: anon pode executar pode_discar';
   end if;
 
+  -- Fora da janela legal a campanha inteira espera: a fila nao pode ser mexida.
+  -- Dentro da janela, quem consulta a regra precisa ver o motivo da recusa
+  -- (`motivo`) para separar bloqueio do contato de espera de horario.
+  if (public.pode_discar('5511990001111') ->> 'motivo') is null
+     and (public.pode_discar('5511990001111') ->> 'can_dial') is distinct from 'true' then
+    raise exception 'FALHA 7: recusa sem motivo: nao da para distinguir bloqueio do contato de espera de horario';
+  end if;
+
   raise notice 'OK: discagem decidida no banco';
 end;
 $teste$;

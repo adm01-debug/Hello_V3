@@ -68,6 +68,25 @@ begin
     return;
   end if;
 
+  -- Sem janela legal ativa ninguem disca (fail-closed), e o discador so roda
+  -- dentro da janela. A sonda abre uma janela valida para o momento atual:
+  -- sem isso a reivindicacao para, e o que se quer provar aqui e a reserva,
+  -- nao o horario (que tem sonda propria).
+  insert into public.calling_hours_config (
+    region_code, region_name, timezone,
+    weekday_start, weekday_end, saturday_start, saturday_end,
+    sunday_allowed, sunday_start, sunday_end, holidays_allowed, is_active
+  ) values (
+    'BR', 'Brasil', 'America/Sao_Paulo',
+    '00:00'::time, '23:59'::time, '00:00'::time, '23:59'::time,
+    true, '00:00'::time, '23:59'::time, true, true
+  )
+  on conflict (region_code) do update
+     set weekday_start = '00:00'::time, weekday_end = '23:59'::time,
+         saturday_start = '00:00'::time, saturday_end = '23:59'::time,
+         sunday_allowed = true, sunday_start = '00:00'::time, sunday_end = '23:59'::time,
+         holidays_allowed = true, is_active = true;
+
   insert into public.dialer_campaigns (name) values ('gate-079')
   returning id into v_camp;
   insert into public.dialer_queue (campaign_id, phone, priority, status)

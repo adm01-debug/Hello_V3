@@ -133,6 +133,25 @@ begin
   -- aberta aqui e invisivel aos outros backends. Por isso ele tambem vai por
   -- dblink, e a campanha de teste e apagada no final (cascade).
   perform dblink_connect('etapa224_seed', v_dsn);
+  -- Janela legal aberta para o momento atual: sem ela a reivindicacao para
+  -- (fail-closed) e o teste mediria o horario em vez da concorrencia. A janela
+  -- tem sonda propria (calling_hours_fail_closed_rls_test.sql).
+  perform dblink_exec('etapa224_seed', $sql$
+    insert into public.calling_hours_config (
+      region_code, region_name, timezone,
+      weekday_start, weekday_end, saturday_start, saturday_end,
+      sunday_allowed, sunday_start, sunday_end, holidays_allowed, is_active
+    ) values (
+      'BR', 'Brasil', 'America/Sao_Paulo',
+      '00:00'::time, '23:59'::time, '00:00'::time, '23:59'::time,
+      true, '00:00'::time, '23:59'::time, true, true
+    )
+    on conflict (region_code) do update
+       set weekday_start = '00:00'::time, weekday_end = '23:59'::time,
+           saturday_start = '00:00'::time, saturday_end = '23:59'::time,
+           sunday_allowed = true, sunday_start = '00:00'::time, sunday_end = '23:59'::time,
+           holidays_allowed = true, is_active = true
+  $sql$);
   select (r).campaign_id into v_campaign
     from dblink('etapa224_seed', format($sql$
       insert into public.dialer_campaigns (id, name, status)
