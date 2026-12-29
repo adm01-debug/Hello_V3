@@ -108,6 +108,10 @@ begin
                 where c.table_schema = 'public' and c.table_name = v_tabela and c.column_name = 'supervisor_name') then
       v_regra := v_regra || ' or supervisor_name = (select public.get_user_agent_name())';
     end if;
+    -- A trilha guarda tambem o que nao e ligacao (papel, bloqueio de login). Nessas linhas vale so a regra que ja havia.
+    if v_tabela = 'call_control_audit_logs' then
+      v_regra := v_regra || ' or (event_type = ''table_modification'' and call_session_id is null)';
+    end if;
     if v_tabela = 'contact_interactions' then
       v_regra := v_regra || ' or (criada_por = (select auth.uid()) and (select public.gravacao_papel()) is not null)';
     end if;

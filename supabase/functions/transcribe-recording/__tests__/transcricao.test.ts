@@ -19,6 +19,8 @@ type Cenario = {
   gravou?: boolean;
   /** Banco ainda sem as funcoes das migrations. */
   semBanco?: boolean;
+  /** A tarefa agendada no lugar da pessoa: o que esta na fila, e por gravacao o que a reserva responde. */
+  tarefa?: { fila?: string[]; tokenVale?: boolean; vagas?: Record<string, Record<string, unknown>>; semArquivo?: string[] };
 };
 const RESERVA = "33333333-3333-4333-8333-333333333333";
 
@@ -35,6 +37,8 @@ async function transcrever(c: Cenario = {}) {
   const chamadas: string[] = [];
   let gravado: unknown = null;
   let liberada: unknown = null;
+  const liberadas: Array<Record<string, unknown>> = [];
+  const gravadas: unknown[] = [];
   let pedido: unknown = null;
   let modelo: unknown = null;
   const original = globalThis.fetch;
@@ -46,7 +50,7 @@ async function transcrever(c: Cenario = {}) {
     if (u.host === "api.elevenlabs.io") {
       modelo = (await req.formData()).get("model_id");
       if (c.servico) return c.servico();
-      return json({ text: "Bom dia. Oi.", words: [
+      return json({ text: "Bom dia. Oi.", audio_duration_secs: 1.5, words: [
         { text: "Bom", type: "word", start: 0, end: 0.4, speaker_id: "speaker_0" },
         { text: " ", type: "spacing", start: 0.4, end: 0.5, speaker_id: "speaker_0" },
         { text: "dia.", type: "word", start: 0.5, end: 1, speaker_id: "speaker_0" },
@@ -60,10 +64,20 @@ async function transcrever(c: Cenario = {}) {
       pedido = await req.json();
       return json(c.decisao ?? { permitido: true, escuta_id: ID });
     }
-    if (u.pathname.endsWith("/rpc/transcricao_concluir")) { gravado = await req.json(); return json(c.gravou ?? true); }
-    if (u.pathname.endsWith("/rpc/transcricao_falhar")) { liberada = await req.json(); return new Response(null, { status: 204 }); }
+    if (u.pathname.endsWith("/rpc/transcricao_concluir")) { gravado = await req.json(); gravadas.push(gravado); return json(c.gravou ?? true); }
+    if (u.pathname.endsWith("/rpc/transcricao_falhar")) { liberada = await req.json(); liberadas.push(liberada as Record<string, unknown>); return new Response(null, { status: 204 }); }
+    if (u.pathname.endsWith("/rpc/token_cron_valido")) return json(c.tarefa?.tokenVale ?? true);
+    if (u.pathname.endsWith("/rpc/transcricao_pendentes")) return json(c.tarefa?.fila ?? []);
+    if (u.pathname.endsWith("/rpc/transcricao_reservar")) {
+      const { p_gravacao, p_usuario } = await req.json();
+      if (c.tarefa) assertEquals(p_usuario, null);
+      return json(c.tarefa?.vagas?.[p_gravacao] ?? c.vaga ?? { situacao: "reservada", reserva: RESERVA });
+    }
+    if (c.tarefa?.semArquivo && u.pathname.endsWith("/rpc/gravacao_arquivo")) {
+      const { p_gravacao } = await req.json();
+      return json({ caminho: c.tarefa.semArquivo.includes(p_gravacao) ? null : `recordings/${LIGACAO}/a.webm`, call_session_id: LIGACAO });
+    }
     await req.body?.cancel();
-    if (u.pathname.endsWith("/rpc/transcricao_reservar")) return json(c.vaga ?? { situacao: "reservada", reserva: RESERVA });
     if (u.pathname.endsWith("/rpc/gravacao_arquivo")) {
       return json({ caminho: "caminho" in c ? c.caminho : `recordings/${LIGACAO}/a.webm`, call_session_id: "ligacao" in c ? c.ligacao : LIGACAO });
     }
@@ -75,10 +89,10 @@ async function transcrever(c: Cenario = {}) {
   try {
     const res = await handler(new Request("http://localhost/x", {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer t" },
-      body: JSON.stringify({ recordingId: ID, filePath: "recordings/do-cliente.webm" }),
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${c.tarefa ? "ab".repeat(32) : "t"}` },
+      body: JSON.stringify(c.tarefa ? { trigger: "cron" } : { recordingId: ID, filePath: "recordings/do-cliente.webm" }),
     }));
-    return { status: res.status, corpo: await res.json(), chamadas, gravado, liberada, pedido, modelo };
+    return { status: res.status, corpo: await res.json(), chamadas, gravado, gravadas, liberada, liberadas, pedido, modelo };
   } finally {
     globalThis.fetch = original;
     aplicar(antes);
@@ -95,7 +109,7 @@ Deno.test("com permissao: registra o pedido, usa o arquivo do banco e guarda o t
   assertEquals([r.status, r.corpo.success, r.corpo.text], [200, true, "Bom dia.\nOi."]);
   assertEquals(r.pedido, { p_gravacao: ID, p_finalidade: "transcrever" });
   assertEquals(r.modelo, "scribe_v3");
-  assertEquals(r.gravado, { p_gravacao: ID, p_reserva: RESERVA, p_trechos: TRECHOS });
+  assertEquals(r.gravado, { p_gravacao: ID, p_reserva: RESERVA, p_trechos: TRECHOS, p_segundos: 1.5 });
   assertEquals(r.liberada, null);
   assertEquals(r.chamadas.filter((c) => c.includes("/storage/")), [
     `GET /storage/v1/object/call-recordings/recordings/${LIGACAO}/a.webm`,
@@ -109,7 +123,7 @@ Deno.test("com permissao: registra o pedido, usa o arquivo do banco e guarda o t
 Deno.test("gravacao sem ligacao tambem fica guardada", async () => {
   const r = await transcrever({ ligacao: null });
   assertEquals(r.status, 200);
-  assertEquals(r.gravado, { p_gravacao: ID, p_reserva: RESERVA, p_trechos: TRECHOS });
+  assertEquals(r.gravado, { p_gravacao: ID, p_reserva: RESERVA, p_trechos: TRECHOS, p_segundos: 1.5 });
 });
 
 Deno.test("sem permissao: 403, e o audio nao e baixado nem enviado", async () => {
@@ -159,19 +173,80 @@ Deno.test("pedido simultaneo: 409, sem ler nem enviar o audio e sem mexer na vag
   assertEquals([r.gravado, r.liberada], [null, null]);
 });
 
-Deno.test("resposta vazia do servico e falha: nada guardado e a vaga volta", async () => {
-  for (const corpo of [{ text: "", words: [] }, { text: "  " }, {}]) {
+Deno.test("sem fala: diz isso, guarda como cobrada e nao repete", async () => {
+  for (const corpo of [{ text: "", words: [], audio_duration_secs: 42 }, { text: "  ", audio_duration_secs: 42 }]) {
     const r = await transcrever({ servico: () => Response.json(corpo) });
-    assertEquals([r.status, r.corpo.code, r.corpo.success], [502, "TRANSCRICAO_VAZIA", undefined]);
-    assertEquals(r.gravado, null);
-    assertEquals(r.liberada, { p_gravacao: ID, p_reserva: RESERVA });
+    assertEquals([r.status, r.corpo.code, r.gravado], [422, "SEM_FALA", null]);
+    assertEquals(r.liberada, { p_gravacao: ID, p_reserva: RESERVA, p_desfecho: "sem_fala", p_segundos: 42 });
+  }
+  assertEquals((await transcrever({ vaga: { situacao: "sem_fala" } })).corpo.code, "SEM_FALA");
+});
+
+Deno.test("falha do servico: a vaga volta, e o gasto so conta quando pode ter sido cobrado", async () => {
+  const casos: Array<[() => Response, string]> = [
+    [() => new Response("x", { status: 401 }), "servico_recusou"],
+    [() => new Response("x", { status: 402 }), "servico_recusou"],
+    [() => new Response("x", { status: 429 }), "servico_recusou"],
+    [() => new Response("x", { status: 400 }), "nao_cobrado"],
+    [() => new Response("x", { status: 500 }), "incerto"],
+    [() => { throw new DOMException("prazo", "TimeoutError"); }, "incerto"],
+  ];
+  for (const [servico, desfecho] of casos) {
+    const r = await transcrever({ servico });
+    assertEquals([r.status, r.corpo.code], [503, "UPSTREAM_UNAVAILABLE"]);
+    assertEquals(r.liberada, { p_gravacao: ID, p_reserva: RESERVA, p_desfecho: desfecho, p_segundos: null });
   }
 });
 
-Deno.test("servico recusa: 503 e a vaga volta para nova tentativa", async () => {
-  const r = await transcrever({ servico: () => new Response("x", { status: 401 }) });
-  assertEquals([r.status, r.corpo.code], [503, "UPSTREAM_UNAVAILABLE"]);
-  assertEquals(r.liberada, { p_gravacao: ID, p_reserva: RESERVA });
+Deno.test("teto do mes: 429 com o motivo, sem ler nem enviar o audio", async () => {
+  const r = await transcrever({ vaga: { situacao: "sem_texto" } });
+  assertEquals([r.status, r.corpo.code], [429, "TETO_DO_MES"]);
+  assertEquals(r.corpo.error.includes("no mês que vem"), true);
+  assertEquals(r.chamadas.some((c) => c.includes("elevenlabs") || c.includes("/storage/")), false);
+});
+
+Deno.test("teto mal configurado: 503 com o motivo, sem ler nem enviar o audio", async () => {
+  const r = await transcrever({ vaga: { situacao: "configuracao_invalida" } });
+  assertEquals([r.status, r.corpo.code], [503, "CONFIGURACAO_INVALIDA"]);
+  assertEquals(r.chamadas.some((c) => c.includes("elevenlabs") || c.includes("/storage/")), false);
+});
+
+const [G1, G2, G3] = ["1", "2", "3"].map((n) => `4444444${n}-4444-4444-8444-444444444444`);
+const enviados = (r: { chamadas: string[] }) => r.chamadas.filter((c) => c.includes("elevenlabs")).length;
+
+Deno.test("tarefa agendada: transcreve a fila sem pessoa, e o teto so marca", async () => {
+  const r = await transcrever({ tarefa: { fila: [G1, G2, G3], vagas: { [G2]: { situacao: "sem_texto" } } } });
+  assertEquals([r.status, r.corpo], [200, { transcritas: 2, TETO_DO_MES: 1 }]);
+  assertEquals(r.gravadas.map((g) => (g as { p_gravacao: string }).p_gravacao), [G1, G3]);
+  assertEquals(r.chamadas.some((c) => c.includes("/auth/v1/user") || c.includes("gravacao_registrar_escuta")), false);
+});
+
+Deno.test("tarefa agendada: arquivo ausente conta como tentativa e nao segura a fila", async () => {
+  const r = await transcrever({ tarefa: { fila: [G1, G2], semArquivo: [G1] } });
+  assertEquals(r.corpo, { SEM_AUDIO: 1, transcritas: 1 });
+  assertEquals(r.liberadas, [{ p_gravacao: G1, p_reserva: RESERVA, p_desfecho: "nao_cobrado", p_segundos: null }]);
+});
+
+Deno.test("tarefa agendada: servico recusando para na primeira", async () => {
+  const r = await transcrever({ tarefa: { fila: [G1, G2, G3] }, servico: () => new Response("x", { status: 401 }) });
+  assertEquals([r.corpo, enviados(r)], [{ UPSTREAM_UNAVAILABLE: 1 }, 1]);
+});
+
+Deno.test("tarefa agendada: teto mal configurado para na primeira, sem enviar", async () => {
+  const r = await transcrever({ tarefa: { fila: [G1, G2, G3], vagas: { [G1]: { situacao: "configuracao_invalida" } } } });
+  assertEquals([r.corpo, enviados(r)], [{ CONFIGURACAO_INVALIDA: 1 }, 0]);
+});
+
+Deno.test("tarefa agendada: sem a chave do servico nao reserva nada", async () => {
+  const r = await transcrever({ tarefa: { fila: [G1] }, chave: undefined });
+  assertEquals([r.status, r.corpo.motivo], [200, "servico nao configurado"]);
+  assertEquals(r.chamadas, ["POST /rest/v1/rpc/token_cron_valido"]);
+});
+
+Deno.test("token que o banco nao reconhece cai no caminho de quem esta logado", async () => {
+  const r = await transcrever({ tarefa: { fila: [G1], tokenVale: false } });
+  assertEquals(r.status, 422);
+  assertEquals(r.chamadas, ["POST /rest/v1/rpc/token_cron_valido", "GET /auth/v1/user"]);
 });
 
 Deno.test("reserva perdida para outra chamada: nao diz que transcreveu", async () => {

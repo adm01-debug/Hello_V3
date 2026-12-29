@@ -114,6 +114,11 @@ begin
     perform pg_temp.cobrar(v_t || ' (gestor e admin)', pg_temp.quem_ve(v_t, 'call_session_id', pg_temp.id('s_ana')::text, pg_temp.id('s_beto')::text, pg_temp.id('s_lia')::text) - 'ana' - 'beto',
       v_regra - 'ana' - 'beto');
   end loop;
+  -- A trilha guarda tambem o que nao e ligacao: o gestor continua vendo a mudanca de papel, e evento solto e so do administrador.
+  insert into public.call_control_audit_logs (event_type, source, details) values
+    ('table_modification', 'his-papel', '{"table":"user_roles"}'), ('listen_start', 'his-solto', '{}');
+  perform pg_temp.cobrar('trilha do que nao e ligacao', pg_temp.quem_ve('call_control_audit_logs', 'source', 'his-papel', 'his-solto', '-'),
+    '{"ana":"0/0/0","beto":"0/0/0","gil":"1/0/0","sol":"1/0/0","lia":"1/0/0","duda":"1/1/0","vera":"0/0/0"}'::jsonb);
   insert into public.voicemail_messages (caller_phone, agent_name) select '0', initcap(p) || ' His' from unnest(array['ana','beto']) p;
   perform pg_temp.cobrar('correio de voz', pg_temp.quem_ve('voicemail_messages', 'agent_name', 'Ana His', 'Beto His', '-'),
     '{"ana":"1/0/0","beto":"0/1/0","gil":"1/0/0","sol":"0/0/0","lia":"0/0/0","duda":"1/1/0","vera":"0/0/0"}'::jsonb);
