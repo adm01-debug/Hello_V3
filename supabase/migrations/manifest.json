@@ -1330,6 +1330,16 @@
         }
       ],
       "observacao": "Senha errada conta por conta e endereco, com teto por conta e por endereco. A tentativa e reservada antes."
+    },
+    {
+      "arquivo": "20261229100000_numeros_e_segredos.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "increment_weekly_stats"
+        }
+      ],
+      "observacao": "Numeros da semana e segredos de webhook, cada um no seu acesso. Depende da 20261227010000."
     }
   ],
   "medicao20261209": {
