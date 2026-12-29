@@ -15,6 +15,9 @@
 -- Numero de emergencia (190/191/192/193) passa direto, como no navegador.
 --
 -- Fail-closed: se a janela legal nao puder ser lida, a resposta e "nao pode".
+-- A recusa devolve o motivo em `motivo` (vazio, dnc, opt_out, fora_da_janela):
+-- e o que permite tratar diferente um numero bloqueado (sai da vez) de uma
+-- campanha inteira fora do horario (espera o horario, sem mexer na fila).
 -- Contato recusado NAO e descartado: continua `pending` com `next_attempt_at`
 -- empurrado, para a campanha nao perder o contato e ele sair na proxima rodada.
 

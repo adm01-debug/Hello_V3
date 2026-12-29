@@ -912,6 +912,12 @@ if [[ -n "$registradas" ]] && ! saida=$("${PSQL[@]}" "$DATABASE_URL" -v ON_ERROR
   echo "AVISO livro de migrations: $(echo "$saida" | grep -iE 'erro|error' | head -1)" >&2
 fi
 
+# O arquivo fica fora do diretorio temporario: o banco de ensaio
+# (copia-de-ensaio/banco-de-ensaio.sh) reaproveita este mesmo seed para deixar o
+# esquema parecido com o de producao, e o trap acima apaga $_shim_dir ao sair.
+mkdir -p supabase/seed
+cp "$_shim_dir/fixture_dados_1.sql" supabase/seed/bootstrap-fixture.sql
+
 # Segunda passada da fixture: user_profiles/accounts/user_roles so existem depois
 # de boa parte da fila (ver comentario em fixture_dados_1). Sem isto os testes de
 # RLS rodam num banco sem admin e falham com "sem admin".

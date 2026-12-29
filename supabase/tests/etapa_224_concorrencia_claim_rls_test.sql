@@ -152,6 +152,10 @@ begin
            sunday_allowed = true, sunday_start = '00:00'::time, sunday_end = '23:59'::time,
            holidays_allowed = true, is_active = true
   $sql$);
+  -- Feriado de hoje nao bloqueia a sonda.
+  perform dblink_exec('etapa224_seed', $sql$
+    delete from public.holidays where date = current_date
+  $sql$);
   select (r).campaign_id into v_campaign
     from dblink('etapa224_seed', format($sql$
       insert into public.dialer_campaigns (id, name, status)

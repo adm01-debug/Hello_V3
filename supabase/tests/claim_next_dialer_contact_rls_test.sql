@@ -69,9 +69,9 @@ begin
   end if;
 
   -- Sem janela legal ativa ninguem disca (fail-closed), e o discador so roda
-  -- dentro da janela. A sonda abre uma janela valida para o momento atual:
-  -- sem isso a reivindicacao para, e o que se quer provar aqui e a reserva,
-  -- nao o horario (que tem sonda propria).
+  -- dentro da janela. A sonda abre a janela para o dia inteiro, como uma
+  -- operacao que disca 24h: sem isso a reivindicacao para, e o que se quer
+  -- provar aqui e a reserva, nao o horario (que tem sonda propria).
   insert into public.calling_hours_config (
     region_code, region_name, timezone,
     weekday_start, weekday_end, saturday_start, saturday_end,
@@ -86,6 +86,9 @@ begin
          saturday_start = '00:00'::time, saturday_end = '23:59'::time,
          sunday_allowed = true, sunday_start = '00:00'::time, sunday_end = '23:59'::time,
          holidays_allowed = true, is_active = true;
+
+  -- Feriado de hoje nao bloqueia a sonda.
+  delete from public.holidays where date = current_date;
 
   insert into public.dialer_campaigns (name) values ('gate-079')
   returning id into v_camp;
