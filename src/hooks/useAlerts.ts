@@ -294,7 +294,7 @@ export function useAlerts() {
     callAlerts, filteredCallAlerts, selectedCallAlerts,
     contactAlerts, filteredContactAlerts, selectedContactAlerts,
     severityFilter, setSeverityFilter, typeFilter, setTypeFilter, statusFilter, setStatusFilter,
-    isLoading, isCheckingAlerts,
+    isLoading, isCheckingAlerts, readError,
     checkForNewAlerts, markCallAlertAsRead, markAllCallAlertsAsRead, batchMarkCallAlertsAsRead,
     markContactAlertAsRead, markContactAlertAsActioned, deleteContactAlert,
     batchMarkContactAlertsAsRead, batchMarkContactAlertsAsActioned, batchDeleteContactAlerts,

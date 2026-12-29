@@ -12,6 +12,9 @@ const COLUNAS_DE_CALL_SESSIONS = vi.hoisted(() => new Set([
   'id', 'agent_name', 'caller_name', 'caller_phone', 'started_at', 'ended_at', 'duration_seconds', 'status', 'created_at', 'direction',
 ]));
 
+// Filtro de origem aplicado na leitura de call_sessions, para provar que as antigas ficam fora.
+const orFilters = vi.hoisted(() => [] as Array<{ table: string; expr: string }>);
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => ({
@@ -29,6 +32,10 @@ vi.mock('@/integrations/supabase/client', () => ({
               ? { data: state.sessions, error: null }
               : { data: state.summaries, error: null };
         const chain = {
+          or: (expr: string) => {
+            orFilters.push({ table, expr });
+            return chain;
+          },
           order: () => Promise.resolve(result),
           then: (resolve: (value: unknown) => unknown) => Promise.resolve(result).then(resolve),
         };
@@ -53,9 +60,21 @@ beforeEach(() => {
   state.sessions = [];
   state.summaries = [];
   state.goalsError = null;
+  orFilters.length = 0;
 });
 
 describe('AgentGoalsProgress', () => {
+  it('deixa as ligações antigas fora da contagem das metas', async () => {
+    state.goals = [goal];
+    state.sessions = [{ id: 's1', agent_name: 'Ana Souza' }];
+    render(<AgentGoalsProgress />);
+
+    expect(await screen.findByText('1/10')).toBeInTheDocument();
+    const filtro = orFilters.filter((f) => f.table === 'call_sessions');
+    expect(filtro.length).toBeGreaterThan(0);
+    expect(filtro.every((f) => f.expr.includes('origem_sistema.neq.bitrix'))).toBe(true);
+  });
+
   it('conta as chamadas do agente no periodo em vez de mostrar zero fixo', async () => {
     state.goals = [goal];
     state.sessions = [
