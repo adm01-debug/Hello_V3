@@ -1,0 +1,38 @@
+# Prova do ramal: entra uma vez em producao com a conta de teste e confere que a resposta da
+# configuracao do tronco NAO traz a senha. Diz so "seguro" ou "nao provado", nunca o corpo da resposta.
+# So roda a mao: Actions > Prova do ramal > Run workflow.
+#
+# Rode depois de publicar mudanca na funcao do ramal (sip-config).
+#   ORIGEM   endereco do sistema em producao, sem barra no fim
+#   segredos a conta de teste e a chave publica daquele sistema (os mesmos da prova de login)
+name: Prova do ramal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uma por vez: senha errada conta como tentativa e bloquearia a conta de teste.
+concurrency:
+  group: prova-ramal
+  cancel-in-progress: false
+
+jobs:
+  provar:
+    name: A senha do tronco nao sai na resposta
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Entrar uma vez e conferir a resposta
+        run: node scripts/ci/prova-ramal.mjs
+        env:
+          ORIGEM: https://hello-v3.vercel.app
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          CHAVE_PUBLICA: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+          SENHA: ${{ secrets.E2E_ADMIN_PASSWORD }}
