@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(login): a tentativa é reservada antes de conferir a senha (#977)",
    "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)",
    "feat(banco): tentativas de login contadas por conta e endereço (#976)",
    "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)",
-   "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)",
-   "feat(login): a tela entra pela função de login (#974)"
+   "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "41e3dfaaac2be5a1675dfcbdd25e2097761abb9a",
+  "commit": "b45f3a828c0dedac80df99c88f40658de44272d4",
   "branch": "main",
-  "data_commit": "2026-12-28T21:01:09Z",
+  "data_commit": "2026-12-29T07:35:46-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b45f3a8",
+    "data": "2026-12-29",
+    "assunto": "feat(login): a tentativa é reservada antes de conferir a senha (#977)"
+   },
    {
     "sha": "41e3dfa",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "2fbae98",
     "data": "2026-12-27",
     "assunto": "feat(edge): versionamento v1/v2 com aviso de descontinuacao e testes de compatibilidade (#936)"
-   },
-   {
-    "sha": "59b07fe",
-    "data": "2026-12-27",
-    "assunto": "test(edge): teste de contrato nas 28 edges restantes e allowlist de teste de 29 para 1 (#935)"
    }
   ],
-  "arquivos_mudados_7d": 494,
+  "arquivos_mudados_7d": 490,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 273
+    "mudancas": 271
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2437,
   "arquivos_codigo": 1718,
-  "linhas_codigo": 233220,
+  "linhas_codigo": 233231,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -456,7 +456,7 @@
   },
   "supabase/functions": {
    "arquivos": 420,
-   "linhas": 52519
+   "linhas": 52530
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -5029,11 +5029,11 @@
   {
    "arquivo": "supabase/functions/login-attempt/__tests__/login.test.ts",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 166,
    "testa": [
     "supabase/functions/login-attempt/index.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts",

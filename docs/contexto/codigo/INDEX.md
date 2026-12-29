@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `41e3dfaaac2be5a1675dfcbdd25e2097761abb9a` (2026-12-28T21:01:09Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b45f3a828c0dedac80df99c88f40658de44272d4` (2026-12-29T07:35:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2437 |
 | arquivos_codigo | 1718 |
-| linhas_codigo | 233220 |
+| linhas_codigo | 233231 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -279,7 +279,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `global-load-test` — tabelas: -; chamada por 1 arquivo(s) do front
 - `health-check` (verify_jwt=false) — tabelas: notification_preferences, notifications, user_roles, voip_trunk_health_checks, webhook_flush_metrics; chamada por 3 arquivo(s) do front
 - `ldap-sync` (verify_jwt=false) — tabelas: audit_logs, contacts, system_settings, user_roles; chamada por 1 arquivo(s) do front
-- `login-attempt` (verify_jwt=false) — tabelas: login_attempts; chamada por 2 arquivo(s) do front
+- `login-attempt` (verify_jwt=false) — tabelas: -; chamada por 2 arquivo(s) do front
 - `notify-blocked-ip` — tabelas: -; chamada por 1 arquivo(s) do front
 - `notify-new-device` — tabelas: -; chamada por 1 arquivo(s) do front
 - `ocr-virtual-fax` — tabelas: virtual_fax; chamada por 1 arquivo(s) do front
@@ -403,8 +403,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14344 nós · 35992 arestas · 1225 comunidades · grafo do commit `41e3dfaa`
-- comunidades maiores: comBackendFalso (389), card.tsx (268), usePageTitle (230), resilience.ts (206), vitest (205), react (190), cn (187), buildCorsHeaders (167), lucide-react (164), badge.tsx (159), @tanstack/react-query (137), supabase/client.ts (129)
+- 14346 nós · 35995 arestas · 1193 comunidades · grafo do commit `b45f3a82`
+- comunidades maiores: lucide-react (340), comBackendFalso (325), vitest (324), supabase/client.ts (302), buildCorsHeaders (288), cn (219), react (219), safe-date.ts (208), 5. Em uso por rota (206), @tanstack/react-query (160), usePageTitle (154), Rotas protegidas sem `roles:` (etapa 090) (152)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), getCorrelationId() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -470,6 +470,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `b45f3a8` feat(login): a tentativa é reservada antes de conferir a senha (#977)
 - 2026-12-28 `41e3dfa` feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)
 - 2026-12-28 `7ec5ea6` feat(banco): tentativas de login contadas por conta e endereço (#976)
 - 2026-12-28 `bbeab16` feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)
@@ -484,7 +485,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `9451626` ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)
 - 2026-12-27 `3063acb` fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)
 - 2026-12-27 `e54eb1f` fix(ci): testes de navegador usam banco fictício, e a foto da tela só sai na falha (#962)
-- 2026-12-27 `07fe37d` fix(ci): publicação de funções parte da última que deu certo (#963)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

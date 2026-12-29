@@ -1827,9 +1827,7 @@
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [
-    "login_attempts"
-   ],
+   "tabelas": [],
    "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",

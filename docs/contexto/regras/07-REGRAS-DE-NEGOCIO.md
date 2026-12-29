@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `41e3dfaaac` · branch `main` · 2026-12-28 21:16 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b45f3a828c` · branch `main` · 2026-12-29 10:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1211,6 +1211,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `phase` | `processing` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `phase` | `speaking` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `relationship_status` | `vip` | compara | `src/hooks/useContactInsights.ts` |
+| `situacao` | `certa` | escreve | `supabase/functions/login-attempt/index.ts` |
 | `situacao` | `configuracao_invalida` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
 | `situacao` | `em_preparo` | compara | `src/hooks/useRecordings.ts`<br>`src/pages/Recordings.tsx` |
 | `situacao` | `erro` | compara | `src/pages/Recordings.tsx` |
@@ -2500,8 +2501,6 @@ _nenhum item encontrado_
 | `MAX_ENTRIES` | `5000` | `supabase/functions/ldap-sync/handler.ts` |
 | `LDAP_TIMEOUT_MS` | `15000` | `supabase/functions/ldap-sync/handler.ts` |
 | `NOME_SEGREDO_LDAP` | `"ldap_bind_password"` | `supabase/functions/ldap-sync/handler.ts` |
-| `ERROS_POR_ENDERECO` | `30` | `supabase/functions/login-attempt/index.ts` |
-| `JANELA_MINUTOS` | `15` | `supabase/functions/login-attempt/index.ts` |
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-blocked-ip/index.ts` |
 | `PRAZO_EMAIL_MS` | `8` | `supabase/functions/notify-new-device/index.ts` |
 | `MAX_FAX_BYTES` | `20` | `supabase/functions/ocr-virtual-fax/handler.ts` |
@@ -3172,7 +3171,7 @@ _nenhum item encontrado_
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +299 linhas — lista completa em `context.json` | |
+| … +298 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3224,7 +3223,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5400 testes em 614 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5401 testes em 614 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3359,6 +3358,7 @@ _nenhum item encontrado_
 | `supabase/functions/compute-best-time/__tests__/contrato.test.ts` | 12 | compute-best-time: payload valido passa no schema · compute-best-time: payload valido nao cai em 422 · compute-best-time: corpo {} segue valido (nenhum campo e obrigatorio) · compute-best-time: contact_id numero devolve 422 … |
 | `supabase/functions/extract-crm-fields/__tests__/contrato.test.ts` | 12 | extract-crm-fields: payload valido passa no schema · extract-crm-fields: opcional ausente, null e chave extra seguem aceitos · extract-crm-fields: payload valido nao cai em 422 · extract-crm-fields: corpo vazio devolve 422 apontando os obrigatorios … |
 | `supabase/functions/generate-meeting-summary/__tests__/contrato.test.ts` | 12 | generate-meeting-summary: payload valido passa no schema · generate-meeting-summary (handler): payload valido responde 200 com o resumo salvo · generate-meeting-summary: callSessionId ausente devolve 400 BAD_REQUEST, nao 422 · generate-meeting-summary: callSessionId vazio cai no mesmo 400 BAD_REQUEST … |
+| `supabase/functions/login-attempt/__tests__/login.test.ts` | 12 | senha certa: devolve a sessao, sem guardar em cache, e conclui a reserva · o endereco e o que o Cloudflare viu, e nao o que o cliente escreveu · senha errada: 401 com quantas faltam · conta inexistente, nao confirmada ou suspensa respondem igual a senha errada … |
 | `supabase/functions/ocr-virtual-fax/__tests__/contrato.test.ts` | 12 | ocr-virtual-fax: payload valido passa no schema · ocr-virtual-fax (handler): payload valido responde 200 com o fax e a contagem · ocr-virtual-fax: corpo vazio passa no schema e para no guard 400 da edge · ocr-virtual-fax: fax_id de tipo errado devolve 422 … |
 | `supabase/functions/record-consent/__tests__/contrato.test.ts` | 12 | record-consent: payload valido passa no schema · record-consent: opcional ausente, null e chave extra seguem aceitos · record-consent: payload valido nao cai em 422 · record-consent: corpo vazio devolve 422 apontando channel e consent_type … |
 | `supabase/functions/request-password-reset/__tests__/contrato.test.ts` | 12 | request-password-reset: payload valido passa no schema e normaliza · request-password-reset: payload valido nao cai em 422 · request-password-reset: email ausente devolve 422 apontando email · request-password-reset: email numero devolve 422 … |
@@ -3387,7 +3387,6 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts` | 11 | dialeto do kit: carimbo + corpo · dialeto do corpo só passa no modo transicao · aceita hex cru, sem o prefixo sha256= · recusa corpo alterado nos dois dialetos … |
 | `supabase/functions/health-check/__tests__/slo-alerta_test.ts` | 11 | bucketDe: mesma janela devolve a mesma chave · decidirAlerta: operational sem budget esgotado nao alerta · decidirAlerta: outage e critico e nomeia o componente · decidirAlerta: degraded e aviso, nao critico … |
 | `supabase/functions/health-check/__tests__/slo-budget_test.ts` | 11 | budget - sem falhas mantem o budget intacto · budget - falha igual a tolerancia zera o budget · budget - falha acima da tolerancia escala o burn rate · budget - metade da tolerancia entra em warning … |
-| `supabase/functions/login-attempt/__tests__/login.test.ts` | 11 | senha certa: devolve a sessao, sem guardar em cache, e zera a contagem · senha errada: 401 com quantas faltam, registrada com o endereco do pedido · conta inexistente, nao confirmada ou suspensa respondem igual a senha errada · conta bloqueada nao chega ao Auth nem conta de novo … |
 | `supabase/functions/realtime-analysis/__tests__/contrato.test.ts` | 11 | realtime-analysis: payload valido passa no schema · realtime-analysis: opcional ausente, null e chave extra seguem aceitos · realtime-analysis: speakerRole fora de  · realtime-analysis: payload valido nao cai em 422 … |
 | `supabase/functions/score-call-attempt/__tests__/contrato.test.ts` | 11 | score-call-attempt: payload valido passa no schema · score-call-attempt: opcional ausente, null e chave extra seguem aceitos · score-call-attempt: payload valido nao cai em 422 · score-call-attempt: phone ausente devolve 422 apontando phone … |
 | `supabase/functions/webauthn-challenge/__tests__/contrato.test.ts` | 11 | webauthn-challenge: payload valido passa no schema · webauthn-challenge: payload valido nao cai em 422 · webauthn-challenge: email ausente devolve 422 apontando email · webauthn-challenge: email ausente ou null passa no schema … |
@@ -4009,6 +4008,7 @@ _nenhum item encontrado_
 | Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
 | que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
 | 1. limite de pedidos por endereco; | `supabase/functions/login-attempt/index.ts` |
+| por conta e por endereco (login_reservar): pedidos ao mesmo tempo nao passam do limite; | `supabase/functions/login-attempt/index.ts` |
 | O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts | `supabase/functions/login-attempt/schema.ts` |
 | // O criterio de "@" e proposital: NAO use `.email()` aqui. A regra do Zod recusa | `supabase/functions/login-attempt/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-blocked-ip/index.ts` |
@@ -4017,5 +4017,4 @@ _nenhum item encontrado_
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-new-device/index.ts` |
 | (so o rate_limit_logs de _shared/rate-limit.ts). Alertar "logged: true" fazia o | `supabase/functions/notify-new-device/index.ts` |
 | Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-new-device/schema.ts` |
-| A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir. | `supabase/functions/redact-sensitive-audio/handler.ts` |
-| … +68 linhas — lista completa em `context.json` | |
+| … +69 linhas — lista completa em `context.json` | |

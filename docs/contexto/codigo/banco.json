@@ -14533,9 +14533,7 @@
    "fks": [],
    "criada_em": "20251231132751_524f6c03-6c9f-4b16-aae7-d38bb6903fda.sql",
    "usada_no_front": 1,
-   "usada_em_edges": [
-    "login-attempt"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "registro_guarda_anterior"
    ],
