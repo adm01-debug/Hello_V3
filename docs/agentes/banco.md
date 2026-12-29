@@ -88,6 +88,10 @@ Histórico (mantido porque a revogação continua válida): sete scripts — `ch
 | `CREATE POLICY` | **714** | grep nas migrations |
 | Jobs `cron.schedule` | **7** (`daily-cleanup-old-logs`, `data-lake-flush-daily`, `quarterly-reset-index-stats`, `weekly-bloat-monitor`, `weekly-idle-index-monitor`, `weekly-pgss-reset`, `weekly-vacuum-analyze-hot-tables`) | grep nas migrations |
 
+`data-lake-flush-daily` está **pausado** desde a migration `20261229120000_exportacao_diaria_parada.sql`
+(o registro continua em `cron.job`, com `active = false`); religar só com ordem do dono, por
+`supabase/voltas/20261229_exportacao_diaria_parada.sql`. Guarda: `supabase/tests/exportacao_diaria_parada_rls_test.sql`.
+
 Contagem estática de RLS é **limite inferior por construção**: existe migration que cria policy em runtime
 via `format('CREATE POLICY %I …')` (`supabase/migrations/20260711192700_…`).
 

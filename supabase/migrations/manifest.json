@@ -1380,6 +1380,15 @@
         }
       ],
       "observacao": "Ligacao ligada ao atendente por codigo ou ramal, nunca pelo nome; nome e ramal so pelo administrador. Depende da 20261227040000."
+    },
+    {
+      "arquivo": "20261229120000_exportacao_diaria_parada.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "data-lake-flush-daily"
+        }
+      ]
     }
   ],
   "medicao20261209": {
