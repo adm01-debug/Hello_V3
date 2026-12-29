@@ -1,0 +1,48 @@
+-- Guarda da 20261229200000: a decisao de discar e tomada no banco (etapa 424).
+--
+-- Roda no banco descartavel e na producao (scripts/ci/testes-em-producao.txt).
+\set ON_ERROR_STOP on
+
+do $teste$
+declare
+  v_ok boolean;
+  v_emergencia boolean;
+  v_funcao text;
+begin
+  if to_regprocedure('public.pode_discar(text)') is null then
+    raise exception 'FALHA 1: public.pode_discar(text) nao existe';
+  end if;
+
+  if to_regprocedure('public.claim_next_dialer_contact(uuid)') is null then
+    raise exception 'FALHA 2: public.claim_next_dialer_contact(uuid) nao existe';
+  end if;
+
+  -- Emergencia passa direto, sem consultar lista nem horario.
+  select (public.pode_discar('192') ->> 'can_dial')::boolean into v_emergencia;
+  if v_emergencia is not true then
+    raise exception 'FALHA 3: 192 (emergencia) deveria estar liberado';
+  end if;
+
+  -- Numero vazio nunca pode.
+  select (public.pode_discar('') ->> 'can_dial')::boolean into v_ok;
+  if v_ok is not false then
+    raise exception 'FALHA 4: numero vazio deveria ser recusado';
+  end if;
+
+  -- A reivindicacao tem de passar pela regra: o codigo da funcao cita pode_discar.
+  select prosrc into v_funcao
+    from pg_proc
+   where proname = 'claim_next_dialer_contact'
+   limit 1;
+  if v_funcao is null or position('pode_discar' in v_funcao) = 0 then
+    raise exception 'FALHA 5: claim_next_dialer_contact nao consulta pode_discar';
+  end if;
+
+  -- anon nao executa a regra.
+  if has_function_privilege('anon', 'public.pode_discar(text)', 'execute') then
+    raise exception 'FALHA 6: anon pode executar pode_discar';
+  end if;
+
+  raise notice 'OK: discagem decidida no banco';
+end;
+$teste$;
