@@ -178,7 +178,9 @@ export function useAgentRanking() {
 
   const fetchAgentStats = async () => {
     setIsLoading(true);
-    let sessionsQuery = supabase.from('call_sessions').select('agent_name, duration_seconds, status');
+    // As ligacoes antigas (origem_sistema='bitrix') ficam fora do ranking: sao historico, nao producao de agora.
+    let sessionsQuery = supabase.from('call_sessions').select('agent_name, duration_seconds, status')
+      .or('origem_sistema.is.null,origem_sistema.neq.bitrix');
 
     if (period !== 'all') {
       const now = new Date();
