@@ -78,12 +78,13 @@ describe('useMFA', () => {
   it('verifyFactor success and error', async () => {
     const { result } = renderHook(() => useMFA());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
-    let ok: boolean | undefined;
+    let ok: boolean | Error | undefined;
     await act(async () => { ok = await result.current.verifyFactor('f1', '123456'); });
     expect(ok).toBe(true);
     mfa.challenge.mockResolvedValueOnce({ data: null, error: new Error('bad') });
     await act(async () => { ok = await result.current.verifyFactor('f1', '000'); });
-    expect(ok).toBe(false);
+    // devolve o motivo para quem chama decidir (E195)
+    expect(ok instanceof Error && ok.message).toBe('bad');
   });
 
   it('unenrollFactor success and error', async () => {
