@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a6687f6b42` · branch `main` · 2026-12-29 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d320f7774d` · branch `main` · 2026-12-29 16:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -744,7 +744,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 | z_contato_registrado_publica | AFTER INSERT | `contacts` | `publica_contato_registrado` |  |
 | ligacao_atendente_entrada | BEFORE INSERT | `call_sessions` | `ligacao_define_atendente` |  |
-| ligacao_atendente_fixo | BEFORE UPDATE OF ATENDENTE_REF | `call_sessions` | `ligacao_define_atendente` |  |
 | gravacao_atendente_entrada | BEFORE INSERT | `call_recordings` | `gravacao_define_atendente` |  |
 | gravacao_fixa | BEFORE UPDATE | `call_recordings` | `gravacao_nao_muda` |  |
 | gravacao_nao_apaga | BEFORE DELETE | `call_recordings` | `gravacao_recusa_apagar` |  |
@@ -776,6 +775,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tarefas_robos_disparar_comentario | AFTER INSERT | `tarefa_comentarios` | `tarefas_robos_disparar_comentario` |  |
 | z_ligacao_registrada_publica | AFTER INSERT OR UPDATE OF STATUS | `call_sessions` | `publica_ligacao_registrada` | `new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'` |
 | registro_guarda_anterior | AFTER UPDATE | `login_attempts` | `audit_table_change` | `old.* is distinct from new.*` |
+| ligacao_atendente_fixo | BEFORE UPDATE OF ATENDENTE_REF | `call_sessions` | `ligacao_define_atendente` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -856,6 +856,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `auditoria_recuperar` | auditoria_recuperar: a trava que impede apagar auditoria precisa estar ligada antes | `supabase/migrations/20261227100000_auditoria_recuperada.sql` |
 | `login_concluir` | situacao invalida: % | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
 | `login_concluir` | reserva inexistente ou ja concluida | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `guard_identidade_atendente` | Ja existe atendente com este nome | `supabase/migrations/20261229111000_atendente_por_codigo.sql` |
+| `guard_identidade_atendente` | Somente administrador muda nome ou ramal de atendente | `supabase/migrations/20261229111000_atendente_por_codigo.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -3043,6 +3045,7 @@ _nenhum item encontrado_
 | Erro ao criar dados de teste | `src/hooks/useAgentRanking.ts` |
 | Erro ao salvar metas | `src/hooks/useAgentRanking.ts` |
 | Meta atingida, mas a notificação não foi registrada | `src/hooks/useAgentRanking.ts` |
+| Só o gestor direto ou o administrador muda a meta desta pessoa | `src/hooks/useAgentRanking.ts` |
 | Erro ao atualizar status | `src/hooks/useAgentStatus.ts` |
 | Erro ao consultar a sessão de teste | `src/hooks/useAlerts.ts` |
 | Erro ao criar alertas de teste | `src/hooks/useAlerts.ts` |
@@ -3131,7 +3134,6 @@ _nenhum item encontrado_
 | Sessão expirada | `src/hooks/useDialerFavorites.ts` |
 | Falha ao atualizar status | `src/hooks/useExtensionsAdmin.ts` |
 | Nada para exportar | `src/hooks/useExtensionsAdmin.ts` |
-| Não foi possível salvar as estatísticas da semana | `src/hooks/useGamification.ts` |
 | Configurações não atualizadas | `src/hooks/useGeoBlocking.ts` |
 | Erro ao remover país | `src/hooks/useGeoBlocking.ts` |
 | Erro ao validar IP | `src/hooks/useGeoBlocking.ts` |
@@ -3231,7 +3233,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5415 testes em 617 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5412 testes em 617 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3350,7 +3352,6 @@ _nenhum item encontrado_
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts` | 13 | voip-failover-notifier: sem token o corpo invalido ainda devolve 401, nao 422 · voip-failover-notifier: payload valido passa no schema · voip-failover-notifier (handler): payload valido responde 200 e notifica os agentes · voip-failover-notifier: corpo vazio passa pela validacao e responde 200 … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
-| `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
 | `src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx` | 12 | useScheduledCallbacks · loads pending callbacks and upcoming count on mount · fetchCallbacks with status filter and error branch · fetchUpcomingCount error branch … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
@@ -3451,6 +3452,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDealPipelineTrend.test.tsx` | 9 | useDealPipelineTrend · le a tabela de retratos filtrando pelo inicio do periodo e em ordem cronologica · usa periodo de 7 dias por escolha da tela · propaga erro de leitura para a tela … |
 | `src/hooks/__tests__/useDebouncedSearchParam.test.tsx` | 9 | useDebouncedSearchParam · hidrata a partir da URL · debounce: uma rajada de setValue commita apenas uma vez · string vazia aplica imediatamente (bypass debounce) … |
 | `src/hooks/__tests__/useExtensionsOverview.scenarios.test.ts` | 9 | useExtensionsOverview — 50+ cenários de agregação · lista vazia retorna array vazio · 1 agente sem chamadas: call_count_7d=0 · 1 agente com 3 chamadas: count=3, média correta … |
+| `src/hooks/__tests__/useGamification.coverage.test.tsx` | 9 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useKbArticleHistory.test.tsx` | 9 | useKbArticleHistory · nao consulta o banco sem artigo selecionado · filtra por artigo, ordena do mais recente e limita o resultado · propaga erro de leitura para a tela … |
 | `src/hooks/__tests__/useMFA.coverage.test.tsx` | 9 | useMFA · loads factors and settings · enrollTOTP success and error · enrollPhone success and error … |
 | `src/hooks/__tests__/useQualityTrendAnalyzer.coverage.test.tsx` | 9 | useQualityTrendAnalyzer · não faz nada quando desabilitado · ignora MOS null ou não finito · detecta degradação progressiva e persiste alerta … |

@@ -932,7 +932,7 @@
   {
    "arquivo": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 250,
+   "linhas": 255,
    "testa": [
     "src/hooks/useAgentRanking.ts",
     "src/lib/logger.ts"
@@ -1648,11 +1648,11 @@
   {
    "arquivo": "src/hooks/__tests__/useGamification.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 256,
+   "linhas": 203,
    "testa": [
     "src/hooks/useGamification.ts"
    ],
-   "casos": 11
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useGeoBlocking.coverage.test.tsx",

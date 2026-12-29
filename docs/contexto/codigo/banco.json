@@ -9,10 +9,10 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 398,
+ "migrations": 400,
  "seeds": [],
  "avisos": [
-  "58 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "60 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "dblink",
@@ -54,6 +54,8 @@
   "apply_migration",
   "apply_predictive_pacing",
   "assert_voip_trunk_admin",
+  "atendente_do_ramal",
+  "atendente_nome",
   "audit_role_change",
   "audit_table_change",
   "audit_trigger_func",
@@ -144,12 +146,14 @@
   "gravacao_caminho_valido",
   "gravacao_colaboradores_visiveis",
   "gravacao_define_atendente",
+  "gravacao_equipe_direta",
   "gravacao_nao_muda",
   "gravacao_papel",
   "gravacao_recusa_apagar",
   "gravacao_registrar_escuta",
   "gravacao_ve_todas",
   "gravacoes_lista_linhas",
+  "guard_identidade_atendente",
   "guard_ramal_com_gravacao",
   "guard_vinculo_colaborador",
   "handle_kb_article_change",
@@ -190,6 +194,7 @@
   "login_situacao",
   "logins_visiveis",
   "match_kb_articles",
+  "medalha_pontos",
   "minha_equipe",
   "notify_bloat_hotspots",
   "notify_critical_event",
@@ -218,6 +223,7 @@
   "record_trunk_usage",
   "registrar_indices_sem_uso",
   "registrar_mudanca_status_agente",
+  "registro_define_atendente",
   "registro_recusa_apagar",
   "reorder_dialer_favorites",
   "reset_public_index_stats",
@@ -282,11 +288,32 @@
    "funcao": "enforce_optimistic_lock"
   },
   {
+   "nome": "medalha_calcula_pontos",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "agent_badges",
+   "funcao": "medalha_pontos"
+  },
+  {
+   "nome": "medalha_soma_pontos",
+   "quando": "after",
+   "evento": "insert or delete",
+   "tabela": "agent_badges",
+   "funcao": "medalha_pontos"
+  },
+  {
    "nome": "update_agent_goals_updated_at",
    "quando": "before",
    "evento": "update",
    "tabela": "agent_goals",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "zz_preenche_atendente_ref",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "agent_goals",
+   "funcao": "preenche_atendente_ref"
   },
   {
    "nome": "trg_agent_shifts_updated",
@@ -371,6 +398,13 @@
    "evento": "update",
    "tabela": "agents",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "zz_guard_identidade_atendente",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "agents",
+   "funcao": "guard_identidade_atendente"
   },
   {
    "nome": "check_suspicious_activity_trigger",
@@ -509,13 +543,6 @@
    "nome": "ligacao_atendente_entrada",
    "quando": "before",
    "evento": "insert",
-   "tabela": "call_sessions",
-   "funcao": "ligacao_define_atendente"
-  },
-  {
-   "nome": "ligacao_atendente_fixo",
-   "quando": "before",
-   "evento": "update of atendente_ref",
    "tabela": "call_sessions",
    "funcao": "ligacao_define_atendente"
   },
@@ -972,7 +999,7 @@
    "quando": "before",
    "evento": "insert or update",
    "tabela": "public",
-   "funcao": "preenche_atendente_ref"
+   "funcao": "registro_define_atendente"
   },
   {
    "nome": "update_queue_metrics_settings_updated_at",
@@ -2042,6 +2069,20 @@
      "pk": true,
      "default": "gen_random_uuid()",
      "ref": null
+    },
+    "pontos_creditados": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "semana_creditada": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": true,
@@ -2078,7 +2119,10 @@
    "criada_em": "20251224023654_29935900-12bb-4c40-bb31-a061340c76eb.sql",
    "usada_no_front": 2,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "medalha_calcula_pontos",
+    "medalha_soma_pontos"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -2213,6 +2257,13 @@
      "default": null,
      "ref": null
     },
+    "atendente_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "calls_target": {
      "tipo": "integer",
      "nn": true,
@@ -2279,7 +2330,8 @@
     "generate-coaching"
    ],
    "triggers": [
-    "update_agent_goals_updated_at"
+    "update_agent_goals_updated_at",
+    "zz_preenche_atendente_ref"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -3038,6 +3090,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "cadastro_so_do_administrador_delete",
+     "comando": "delete",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "Users can view agents",
      "comando": "select",
      "para": "public",
@@ -3062,7 +3120,8 @@
     "guard_ramal_com_gravacao",
     "guard_vinculo_colaborador",
     "trg_agents_status_history",
-    "update_agents_updated_at"
+    "update_agents_updated_at",
+    "zz_guard_identidade_atendente"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -6713,7 +6772,6 @@
    ],
    "triggers": [
     "ligacao_atendente_entrada",
-    "ligacao_atendente_fixo",
     "ligacao_nao_apaga",
     "ligacao_nao_trunca",
     "z_ligacao_registrada_publica"
@@ -24094,11 +24152,6 @@
   },
   {
    "nome": "ia_reservar",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "increment_weekly_stats",
    "definida": true,
    "usada_em": 1
   },

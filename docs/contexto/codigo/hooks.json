@@ -842,7 +842,7 @@
    "hooks_exportados": [
     "useAgentRanking"
    ],
-   "linhas": 360,
+   "linhas": 366,
    "dominio": "hooks",
    "tabelas": [
     "agent_goals",
@@ -2774,7 +2774,7 @@
    "hooks_exportados": [
     "useGamification"
    ],
-   "linhas": 300,
+   "linhas": 265,
    "dominio": "hooks",
    "tabelas": [
     "agent_badges",
@@ -2782,9 +2782,7 @@
     "agents",
     "badges"
    ],
-   "rpcs": [
-    "increment_weekly_stats"
-   ],
+   "rpcs": [],
    "edges": [],
    "hooks_internos": [
     "useEffect",

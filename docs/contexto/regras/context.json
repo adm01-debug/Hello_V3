@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a6687f6b4272104f8679c1f1ab9a963a589d7f07",
+  "sha": "d320f7774de8ec5b8bbfcd60e08a4a9c4f9bf599",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 14:20 UTC",
-  "files_total": 2503,
-  "code_files": 2253,
-  "code_lines": 286356
+  "generated_at": "2026-12-29 16:28 UTC",
+  "files_total": 2507,
+  "code_files": 2257,
+  "code_lines": 286624
  },
  "version": "1.3.2",
- "facts_hash": "78396cc0513bfd2e",
+ "facts_hash": "40f9ef01c1de9ec2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -206,7 +206,7 @@
   "languages": {
    ".ts": 895,
    ".tsx": 772,
-   ".sql": 526,
+   ".sql": 530,
    ".mjs": 49,
    ".py": 9,
    ".js": 2
@@ -1371,6 +1371,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251222172653_e31b25fa-1495-47dc-a70e-59351aae7386.sql"
+     },
+     {
+      "name": "atendente_ref",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
      }
     ],
     "constraints": [],
@@ -2402,6 +2409,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20251224023654_29935900-12bb-4c40-bb31-a061340c76eb.sql"
+     },
+     {
+      "name": "pontos_creditados",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
      }
     ],
     "constraints": [
@@ -25573,15 +25587,6 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
-    "name": "ligacao_atendente_fixo",
-    "when": "BEFORE UPDATE OF ATENDENTE_REF",
-    "table": "call_sessions",
-    "function": "ligacao_define_atendente",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
-   },
-   {
     "name": "gravacao_atendente_entrada",
     "when": "BEFORE INSERT",
     "table": "call_recordings",
@@ -25859,6 +25864,15 @@
     "condition": "old.* is distinct from new.*",
     "each": "row",
     "src": "supabase/voltas/20261227_login_por_conta_e_endereco.sql"
+   },
+   {
+    "name": "ligacao_atendente_fixo",
+    "when": "BEFORE UPDATE OF ATENDENTE_REF",
+    "table": "call_sessions",
+    "function": "ligacao_define_atendente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/voltas/20261229_atendente_por_codigo.sql"
    }
   ],
   "functions": {
@@ -28237,7 +28251,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+    "src": "supabase/voltas/20261229_atendente_por_codigo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_api boolean := coalesce(current_setting('role', true), '') in ('authenticated', 'anon'); begin if tg_op = 'UPDATE' then if v_api then new.atendente_ref := old.atendente_ref; end if; return new; end if; if v_api or new.atendente_ref is null then if new.agent_name is not null and new.agent_name = public.get_user_agent_name() then new.atendente_ref := 'agente:' || public.get_user_agent_id(); else select case when count(*) = 1 then 'agente:' || min(a.id::text) end into new.atendente_ref from public.agents a where a.name = new.agent_name; end if; end if; return new; end;",
@@ -35175,6 +35189,8 @@
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
    "supabase/migrations/20261229100000_numeros_e_segredos.sql",
+   "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
+   "supabase/migrations/20261229111000_atendente_por_codigo.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35295,7 +35311,9 @@
    "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
    "supabase/voltas/20261227_texto_segue_o_audio.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
+   "supabase/voltas/20261229_atendente_por_codigo.sql",
    "supabase/voltas/20261229_numeros_e_segredos.sql",
+   "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -38879,6 +38897,78 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "gravacao_equipe_direta",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gravacao_equipe_direta",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "agent_weekly_stats",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "increment_weekly_stats",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_weekly_stats",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "medalha_pontos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, truncate",
+    "object": "agent_badges",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_identidade_atendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registro_define_atendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -40467,6 +40557,30 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, truncate",
+    "object": "agent_badges",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete, truncate",
+    "object": "agent_weekly_stats",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_weekly_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
    }
   ],
   "raises": [
@@ -40844,6 +40958,16 @@
     "function": "login_concluir",
     "msg": "reserva inexistente ou ja concluida",
     "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
+   },
+   {
+    "function": "guard_identidade_atendente",
+    "msg": "Ja existe atendente com este nome",
+    "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "function": "guard_identidade_atendente",
+    "msg": "Somente administrador muda nome ou ramal de atendente",
+    "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
    },
    {
     "function": "acesso_pode",
@@ -41323,6 +41447,9 @@
    "table:transcricoes_antigas": "Texto das ligacoes do sistema anterior. Leitura so por transcricao_antiga(); escrita so pela carga.",
    "column:login_attempts.situacao": "Nulo nas tentativas anteriores a 27/12/2026. indisponivel = o Auth nao respondeu, e nao conta como senha errada.",
    "column:login_attempts.rede": "De onde veio, para contar erros: o proprio IPv4, ou a rede /64 do IPv6. Nula nas tentativas anteriores a 27/12/2026.",
+   "column:agent_badges.pontos_creditados": "Pontos que o banco somou ao dar a medalha. Nulo = medalha anterior a 29/12/2026, sem soma pelo banco.",
+   "column:agent_badges.semana_creditada": "Segunda-feira da semana (horario de Brasilia) em que os pontos entraram.",
+   "column:agent_goals.atendente_ref": "De quem e: agente:<agents.id>. O banco tira do nome na gravacao; decide quem muda. Nulo = so o administrador.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -41396,9 +41523,7 @@
     "invokes_transitive": [
      "charge"
     ],
-    "rpc_transitive": [
-     "increment_weekly_stats"
-    ],
+    "rpc_transitive": [],
     "deps_count": 36
    },
    {
@@ -41975,9 +42100,7 @@
     "invokes_transitive": [
      "charge"
     ],
-    "rpc_transitive": [
-     "increment_weekly_stats"
-    ],
+    "rpc_transitive": [],
     "deps_count": 21
    },
    {
@@ -47295,7 +47418,7 @@
   {
    "module": "src/hooks",
    "files": 418,
-   "lines": 54901,
+   "lines": 54824,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48269,8 +48392,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 398,
-   "lines": 31769,
+   "files": 400,
+   "lines": 32034,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48470,8 +48593,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 15,
-   "lines": 798,
+   "files": 17,
+   "lines": 878,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48492,7 +48615,9 @@
     "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
     "supabase/voltas/20261227_texto_segue_o_audio.sql",
     "supabase/voltas/20261227_transcricao_automatica.sql",
-    "supabase/voltas/20261229_numeros_e_segredos.sql"
+    "supabase/voltas/20261229_atendente_por_codigo.sql",
+    "supabase/voltas/20261229_numeros_e_segredos.sql",
+    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
    ]
   },
   {
@@ -52304,9 +52429,6 @@
    "ia_reservar": [
     "supabase/functions/_shared/ai-chat.ts"
    ],
-   "increment_weekly_stats": [
-    "src/hooks/useGamification.ts"
-   ],
    "is_admin": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
@@ -55750,6 +55872,10 @@
     "msg": "Meta atingida, mas a notificação não foi registrada"
    },
    {
+    "file": "src/hooks/useAgentRanking.ts",
+    "msg": "Só o gestor direto ou o administrador muda a meta desta pessoa"
+   },
+   {
     "file": "src/hooks/useAgentStatus.ts",
     "msg": "Erro ao atualizar status"
    },
@@ -56100,10 +56226,6 @@
    {
     "file": "src/hooks/useExtensionsAdmin.ts",
     "msg": "Nada para exportar"
-   },
-   {
-    "file": "src/hooks/useGamification.ts",
-    "msg": "Não foi possível salvar as estatísticas da semana"
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
@@ -80668,7 +80790,7 @@
    },
    {
     "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
-    "name": "awards a badge and soma os pontos pela RPC"
+    "name": "da a medalha sem mandar pontos: quem soma e o banco"
    },
    {
     "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
@@ -80676,19 +80798,7 @@
    },
    {
     "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
-    "name": "updateWeeklyStats grava em uma unica RPC, sem ler antes"
-   },
-   {
-    "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
-    "name": "media nao enviada vai como null para a RPC preservar o valor da semana"
-   },
-   {
-    "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
-    "name": "avisa quando a RPC das estatísticas da semana falha"
-   },
-   {
-    "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
-    "name": "updateWeeklyStats returns early without agentId"
+    "name": "awardBadge returns early without agentId"
    },
    {
     "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
@@ -105317,15 +105427,6 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
-    "name": "ligacao_atendente_fixo",
-    "when": "BEFORE UPDATE OF ATENDENTE_REF",
-    "table": "call_sessions",
-    "function": "ligacao_define_atendente",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
-   },
-   {
     "name": "gravacao_atendente_entrada",
     "when": "BEFORE INSERT",
     "table": "call_recordings",
@@ -105603,6 +105704,15 @@
     "condition": "old.* is distinct from new.*",
     "each": "row",
     "src": "supabase/voltas/20261227_login_por_conta_e_endereco.sql"
+   },
+   {
+    "name": "ligacao_atendente_fixo",
+    "when": "BEFORE UPDATE OF ATENDENTE_REF",
+    "table": "call_sessions",
+    "function": "ligacao_define_atendente",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/voltas/20261229_atendente_por_codigo.sql"
    }
   ],
   "db_functions": {
@@ -107981,7 +108091,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
+    "src": "supabase/voltas/20261229_atendente_por_codigo.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_api boolean := coalesce(current_setting('role', true), '') in ('authenticated', 'anon'); begin if tg_op = 'UPDATE' then if v_api then new.atendente_ref := old.atendente_ref; end if; return new; end if; if v_api or new.atendente_ref is null then if new.agent_name is not null and new.agent_name = public.get_user_agent_name() then new.atendente_ref := 'agente:' || public.get_user_agent_id(); else select case when count(*) = 1 then 'agente:' || min(a.id::text) end into new.atendente_ref from public.agents a where a.name = new.agent_name; end if; end if; return new; end;",
@@ -110543,6 +110653,16 @@
     "function": "login_concluir",
     "msg": "reserva inexistente ou ja concluida",
     "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
+   },
+   {
+    "function": "guard_identidade_atendente",
+    "msg": "Ja existe atendente com este nome",
+    "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "function": "guard_identidade_atendente",
+    "msg": "Somente administrador muda nome ou ramal de atendente",
+    "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
    },
    {
     "function": "acesso_pode",
@@ -116790,6 +116910,7 @@
    "supabase/migrations/20261227100000_auditoria_recuperada.sql",
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+   "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -120459,6 +120580,78 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "gravacao_equipe_direta",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "gravacao_equipe_direta",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "insert, update, delete, truncate",
+    "object": "agent_weekly_stats",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "increment_weekly_stats",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_weekly_stats",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "medalha_pontos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update, truncate",
+    "object": "agent_badges",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "guard_identidade_atendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registro_define_atendente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -122047,6 +122240,30 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "update, truncate",
+    "object": "agent_badges",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "insert, update, delete, truncate",
+    "object": "agent_weekly_stats",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "increment_weekly_stats",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
    }
   ],
   "guards": [
@@ -132841,7 +133058,7 @@
   },
   "src/hooks/useAgentRanking.ts": {
    "path": "src/hooks/useAgentRanking.ts",
-   "lines": 360,
+   "lines": 366,
    "exports": [
     "interface AgentStats",
     "interface AgentGoals",
@@ -132917,7 +133134,8 @@
     "Erro ao carregar dados dos agentes",
     "Erro ao criar dados de teste",
     "Erro ao salvar metas",
-    "Meta atingida, mas a notificação não foi registrada"
+    "Meta atingida, mas a notificação não foi registrada",
+    "Só o gestor direto ou o administrador muda a meta desta pessoa"
    ],
    "status_values": [
     {
@@ -136175,7 +136393,7 @@
   },
   "src/hooks/useGamification.ts": {
    "path": "src/hooks/useGamification.ts",
-   "lines": 300,
+   "lines": 265,
    "exports": [
     "interface Badge",
     "interface AgentBadge",
@@ -136223,12 +136441,6 @@
      "name"
     ]
    },
-   "rpc": [
-    "increment_weekly_stats"
-   ],
-   "errors": [
-    "Não foi possível salvar as estatísticas da semana"
-   ],
    "hooks": [
     "useGamification"
    ],
@@ -141562,7 +141774,7 @@
   },
   "src/hooks/__tests__/useAgentRanking.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
-   "lines": 250,
+   "lines": 255,
    "is_test": true,
    "tests": [
     "useAgentRanking (coverage)",
@@ -142833,19 +143045,16 @@
   },
   "src/hooks/__tests__/useGamification.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useGamification.coverage.test.tsx",
-   "lines": 256,
+   "lines": 203,
    "is_test": true,
    "tests": [
     "useGamification",
     "loads data successfully and computes rankings",
     "runs without agentId (skips agent-scoped fetches)",
     "handles fetch errors on all tables",
-    "awards a badge and soma os pontos pela RPC",
+    "da a medalha sem mandar pontos: quem soma e o banco",
     "awardBadge handles duplicate (23505) and generic errors",
-    "updateWeeklyStats grava em uma unica RPC, sem ler antes",
-    "media nao enviada vai como null para a RPC preservar o valor da semana",
-    "avisa quando a RPC das estatísticas da semana falha",
-    "updateWeeklyStats returns early without agentId",
+    "awardBadge returns early without agentId",
     "checkAndAwardBadges evaluates all requirement types",
     "exposes refetch"
    ]
@@ -168188,6 +168397,15 @@
    "path": "supabase/migrations/20261229100000_numeros_e_segredos.sql",
    "lines": 73
   },
+  "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql": {
+   "path": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
+   "lines": 125,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261229111000_atendente_por_codigo.sql": {
+   "path": "supabase/migrations/20261229111000_atendente_por_codigo.sql",
+   "lines": 140
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -168989,9 +169207,17 @@
    ],
    "uses_service_role": true
   },
+  "supabase/voltas/20261229_atendente_por_codigo.sql": {
+   "path": "supabase/voltas/20261229_atendente_por_codigo.sql",
+   "lines": 58
+  },
   "supabase/voltas/20261229_numeros_e_segredos.sql": {
    "path": "supabase/voltas/20261229_numeros_e_segredos.sql",
    "lines": 53
+  },
+  "supabase/voltas/20261229_pontos_medalhas_e_metas.sql": {
+   "path": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
+   "lines": 22
   },
   "tests/e2e/auth.spec.ts": {
    "path": "tests/e2e/auth.spec.ts",
@@ -169297,10 +169523,33 @@
   }
  },
  "git": {
-  "sha": "a6687f6b4272104f8679c1f1ab9a963a589d7f07",
+  "sha": "d320f7774de8ec5b8bbfcd60e08a4a9c4f9bf599",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d320f77",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/agentes/telefonia-voip.md",
+     "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
+     "src/hooks/__tests__/useGamification.coverage.test.tsx",
+     "src/hooks/useAgentRanking.ts",
+     "src/hooks/useGamification.ts",
+     "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
+     "supabase/migrations/20261229111000_atendente_por_codigo.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+     "supabase/tests/historico_por_equipe_rls_test.sql",
+     "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
+     "supabase/tests/transcricao_automatica_rls_test.sql",
+     "supabase/voltas/20261229_atendente_por_codigo.sql",
+     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
+    ]
+   },
    {
     "sha": "a6687f6",
     "date": "2026-12-29",
@@ -169916,59 +170165,24 @@
      "scripts/ci/testes-em-producao.mjs",
      "scripts/ci/testes-em-producao.txt"
     ]
-   },
-   {
-    "sha": "5ffca1c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(edge): contrato unico de validacao com schema Zod e testes de contrato (#931)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "scripts/ci/README-contratos-edge.md",
-     "scripts/ci/check-contratos-edge.mjs",
-     "scripts/inventario/gerar-catalogo-edges.mjs",
-     "supabase/functions/_shared/__tests__/contrato_test.ts",
-     "supabase/functions/_shared/contract.ts",
-     "supabase/functions/_shared/validator.ts",
-     "supabase/functions/chat-widget-session/index.ts",
-     "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/embed-kb-article/index.ts",
-     "supabase/functions/login-attempt/__tests__/contrato.test.ts",
-     "supabase/functions/login-attempt/index.ts",
-     "supabase/functions/login-attempt/schema.ts",
-     "supabase/functions/notify-blocked-ip/index.ts",
-     "supabase/functions/notify-new-device/index.ts",
-     "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
-     "supabase/functions/request-password-reset/__tests__/index.test.ts",
-     "supabase/functions/request-password-reset/index.ts",
-     "supabase/functions/request-password-reset/schema.ts",
-     "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",
-     "supabase/functions/teams-fetch-recordings/index.ts",
-     "supabase/functions/teams-fetch-recordings/schema.ts",
-     "supabase/functions/webhook-handler/__tests__/contrato.test.ts",
-     "supabase/functions/webhook-handler/__tests__/handler.test.ts",
-     "supabase/functions/webhook-handler/handler.ts",
-     "supabase/functions/webhook-handler/index.ts",
-     "supabase/functions/webhook-handler/schema.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    13
+    12
    ],
    [
     "supabase/migrations/manifest.json",
-    9
+    10
+   ],
+   [
+    "docs/agentes/banco.md",
+    6
    ],
    [
     ".github/workflows/ci.yml",
     6
-   ],
-   [
-    "docs/agentes/banco.md",
-    5
    ],
    [
     "docs/agentes/edge-functions.md",
@@ -169976,18 +170190,26 @@
    ],
    [
     "scripts/ci/README-contratos-edge.md",
-    5
+    4
    ],
    [
     "scripts/ci/check-contratos-edge.mjs",
-    5
+    4
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/agentes/telefonia-voip.md",
     3
    ],
    [
-    "supabase/functions/login-attempt/index.ts",
+    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    3
+   ],
+   [
+    "supabase/tests/transcricao_automatica_rls_test.sql",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     3
    ],
    [
@@ -170003,7 +170225,7 @@
     3
    ],
    [
-    "docs/agentes/telefonia-voip.md",
+    "supabase/tests/historico_por_equipe_rls_test.sql",
     2
    ],
    [
@@ -170024,14 +170246,6 @@
    ],
    [
     "supabase/functions/analyze-sentiment/index.ts",
-    2
-   ],
-   [
-    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/transcricao_automatica_rls_test.sql",
     2
    ]
   ]

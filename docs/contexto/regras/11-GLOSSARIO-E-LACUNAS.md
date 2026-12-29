@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a6687f6b42` · branch `main` · 2026-12-29 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d320f7774d` · branch `main` · 2026-12-29 16:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -18,9 +18,9 @@
 | `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `agent_badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `agent_badges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `agent_devices` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `agent_goals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `agent_goals` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `agent_ring_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `agent_shifts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `agent_skills` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |

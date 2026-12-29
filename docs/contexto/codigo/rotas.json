@@ -2567,9 +2567,7 @@
     "call_sessions",
     "call_summaries"
    ],
-   "rpcs": [
-    "increment_weekly_stats"
-   ],
+   "rpcs": [],
    "edges": [],
    "canais_realtime": [],
    "flags": [],
@@ -4011,9 +4009,7 @@
     "call_summaries",
     "notifications"
    ],
-   "rpcs": [
-    "increment_weekly_stats"
-   ],
+   "rpcs": [],
    "edges": [],
    "canais_realtime": [
     "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}"
