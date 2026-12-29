@@ -96,7 +96,10 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
 - **Histórico por equipe:** `call_sessions` e 17 tabelas que saem dela têm a regra `historico_por_equipe`. Gestor sem equipe
   no DP vê só o próprio, e a tela avisa (`AvisoDeEquipe`, `minha_equipe()`). A equipe aparece sozinha quando o DP preenche
   o superior. Quem criou a ligação pela tela a vê (`criada_por`). Tabela nova com dado de ligação entra na mesma regra.
-- **Exportação** (`data-lake-exports`): só administrador envia e lê. **Estacionada** (`parked_calls`): quem atende vê
+- **Exportação** (`data-lake-exports`): a rotina diária `data-lake-flush-daily`, que copiava ligações para
+  arquivo, está **pausada** pela migration `20261229120000_exportacao_diaria_parada.sql`; os arquivos
+  antigos ficam onde estão.
+**Exportação** (`data-lake-exports`): só administrador envia e lê. **Estacionada** (`parked_calls`): quem atende vê
   enquanto espera; depois, os envolvidos, o gestor deles e admin.
 - **Desligado no DP perde o papel de gestor** (`user_roles.is_active`) quando o espelho atualiza. Volta é manual, em Papéis.
 - Volta das duas migrations: `supabase/voltas/20261227_gravacoes.sql`. Não reabre áudio nem texto: sem a frente, ninguém
