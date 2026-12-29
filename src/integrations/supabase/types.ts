@@ -4265,6 +4265,12 @@ export type Database = {
           },
         ]
       }
+      gravacao_transcricoes: {
+        Row: { gravacao_id: string; situacao: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       hold_alert_settings: {
         Row: {
           created_at: string

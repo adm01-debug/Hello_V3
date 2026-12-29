@@ -1294,6 +1294,42 @@
         }
       ],
       "observacao": "Pausa a retencao por prazo e desliga a limpeza manual. Regra do dono: guardar tudo."
+    },
+    {
+      "arquivo": "20261227120000_login_por_conta_e_endereco.sql",
+      "objetos": [
+        {
+          "tipo": "coluna",
+          "tabela": "login_attempts",
+          "nome": "situacao"
+        },
+        {
+          "tipo": "coluna",
+          "tabela": "login_attempts",
+          "nome": "rede"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "login_rede"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "login_rede_conhecida"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "login_situacao"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "login_reservar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "login_concluir"
+        }
+      ],
+      "observacao": "Senha errada conta por conta e endereco, com teto por conta e por endereco. A tentativa e reservada antes."
     }
   ],
   "medicao20261209": {

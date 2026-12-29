@@ -71,6 +71,10 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   pode ouvir; o pedido fica em `gravacao_escutas` (`finalidade = 'transcrever'`). O texto fica em `call_transcriptions`
   com `gravacao_id`, segue o acesso do áudio e não se apaga; repetir devolve o texto guardado, e pedido simultâneo
   recebe 409: um envio por gravação. Precisa do secret `ELEVENLABS_API_KEY`. Transcrever o acervo antigo em massa tem custo: só com o dono.
+- **Automática e teto do mês:** toda ligação nova com áudio é transcrita pela tarefa `transcrever-novas`, a cada 5 minutos.
+  O teto (`system_settings`, chave `transcricao_teto_mensal`, em US$) vale também para o clique. Passou do teto, a gravação
+  fica `sem_texto` e um clique no mês seguinte transcreve. Cada envio é uma linha em `transcricao_gastos`. Os administradores
+  recebem um aviso perto do teto e outro ao atingir.
 - De quem é a ligação: `atendente_ref` (`agente:<id>` ou `bitrix:<id>`), preenchido pelo banco. Equipe: superior no
   DP (`rh_colaboradores_espelho.supervisor_origem_id`), em qualquer nível abaixo.
 - Arquivo: `recordings/<ligação>/<nome>` ou `recordings/<nome>`, nome simples. O banco recusa outro formato e só aceita
