@@ -73,35 +73,13 @@ describe('useWebhookHistory', () => {
     expect(mocks.success).toHaveBeenCalledWith('Histórico limpo');
   });
 
-  it('exportar CSV vazio recusa e avisa', () => {
-    const { result } = renderHook(() => useWebhookHistory());
-
-    act(() => result.current.exportCsv());
-
-    expect(mocks.csv).not.toHaveBeenCalled();
-    expect(mocks.error).toHaveBeenCalledWith('Sem histórico para exportar');
-  });
-
-  it('exportar CSV com dados gera arquivo e informa o nome', () => {
+  it('nao oferece exportacao de historico (E163)', () => {
     mocks.load.mockReturnValue([row()]);
     const { result } = renderHook(() => useWebhookHistory());
 
-    act(() => result.current.exportCsv());
-
-    expect(mocks.csv).toHaveBeenCalledTimes(1);
-    expect(mocks.success).toHaveBeenCalledWith('Histórico exportado (1) — hist.csv');
-  });
-
-  it('exportar NDJSON vazio recusa; com dados gera arquivo', () => {
-    mocks.load.mockReturnValue([]);
-    const { result } = renderHook(() => useWebhookHistory());
-    act(() => result.current.exportNdjson());
+    expect((result.current as Record<string, unknown>).exportCsv).toBeUndefined();
+    expect((result.current as Record<string, unknown>).exportNdjson).toBeUndefined();
+    expect(mocks.csv).not.toHaveBeenCalled();
     expect(mocks.ndjson).not.toHaveBeenCalled();
-    expect(mocks.error).toHaveBeenCalledWith('Sem histórico para exportar');
-
-    mocks.load.mockReturnValue([row(), row({ id: 'h2' })]);
-    const second = renderHook(() => useWebhookHistory());
-    act(() => second.result.current.exportNdjson());
-    expect(mocks.success).toHaveBeenCalledWith('Histórico NDJSON exportado (2) — hist.ndjson');
   });
 });

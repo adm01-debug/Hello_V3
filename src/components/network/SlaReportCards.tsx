@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Download, Gauge, TrendingDown, TrendingUp } from 'lucide-react';
+import { Gauge, TrendingDown, TrendingUp } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
@@ -74,28 +73,6 @@ export function SlaReportCards({ period = 'week' }: { period?: 'day' | 'week' | 
     return () => { cancelled = true; };
   }, [period]);
 
-  const exportCsv = () => {
-    if (!report) return;
-    const rows = [
-      ['Métrica', 'Período atual', 'Período anterior'],
-      ['Total de chamadas', report.current.total_calls, report.previous.total_calls],
-      ['SLA (MOS≥4.0) %', report.current.sla_pct ?? '—', report.previous.sla_pct ?? '—'],
-      ['MOS médio', report.current.mos_avg ?? '—', report.previous.mos_avg ?? '—'],
-      ['Jitter p95 (ms)', report.current.jitter_p95_ms ?? '—', report.previous.jitter_p95_ms ?? '—'],
-      ['RTT p95 (ms)', report.current.rtt_p95_ms ?? '—', report.previous.rtt_p95_ms ?? '—'],
-      ['Packet loss médio %', report.current.packet_loss_avg_pct ?? '—', report.previous.packet_loss_avg_pct ?? '—'],
-    ];
-    const csv = rows.map(r => r.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `voip-sla-${report.period}-${new Date().toISOString().split('T')[0]}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast.success('CSV exportado');
-  };
-
   if (loading) {
     return (
       <div className="grid gap-4 md:grid-cols-3">
@@ -116,9 +93,6 @@ export function SlaReportCards({ period = 'week' }: { period?: 'day' | 'week' | 
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-display">SLA dos últimos {PERIOD_LABEL[report.period]}</h2>
-        <Button variant="outline" size="sm" onClick={exportCsv} disabled={!report.current.total_calls}>
-          <Download className="mr-2 h-4 w-4" /> Exportar CSV
-        </Button>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">

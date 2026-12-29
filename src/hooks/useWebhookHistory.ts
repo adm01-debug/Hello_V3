@@ -4,8 +4,6 @@ import {
   loadWebhookHistory,
   appendWebhookHistory,
   clearWebhookHistory,
-  downloadWebhookHistoryCSV,
-  downloadWebhookHistoryNDJSON,
   type WebhookHistoryEntry,
 } from "@/lib/security-alerts-webhook-history";
 
@@ -33,24 +31,6 @@ export function useWebhookHistory(refreshKey: number = 0) {
     toast.success("Histórico limpo");
   }, []);
 
-  const exportCsv = useCallback(() => {
-    if (history.length === 0) {
-      toast.error("Sem histórico para exportar");
-      return;
-    }
-    const filename = downloadWebhookHistoryCSV(history);
-    toast.success(`Histórico exportado (${history.length}) — ${filename}`);
-  }, [history]);
-
-  const exportNdjson = useCallback(() => {
-    if (history.length === 0) {
-      toast.error("Sem histórico para exportar");
-      return;
-    }
-    const filename = downloadWebhookHistoryNDJSON(history);
-    toast.success(`Histórico NDJSON exportado (${history.length}) — ${filename}`);
-  }, [history]);
-
-  return { history, record, clear, exportCsv, exportNdjson };
+  return { history, record, clear };
 }
 

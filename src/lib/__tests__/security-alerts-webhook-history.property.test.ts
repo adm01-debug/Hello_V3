@@ -11,7 +11,6 @@ import {
   truncateResponseSnippet,
   pickSafeHeaders,
   webhookHistoryToCSV,
-  webhookHistoryToNDJSON,
   type WebhookHistoryEntry,
 } from "@/lib/security-alerts-webhook-history";
 
@@ -149,14 +148,6 @@ describe("security-alerts-webhook-history (PBT)", () => {
           // Contagem tolerante a vírgulas escapadas dentro de aspas — fazemos parse simples.
           const escaped = line.match(/(?:^|,)(?:"(?:[^"]|"")*"|[^,]*)/g) ?? [];
           expect(escaped.length).toBe(cols);
-        }
-        const nd = webhookHistoryToNDJSON(stored);
-        if (stored.length === 0) {
-          expect(nd).toBe("");
-        } else {
-          const lines = nd.split("\n");
-          expect(lines.length).toBe(stored.length);
-          for (const l of lines) expect(() => JSON.parse(l)).not.toThrow();
         }
       }),
       { numRuns: 200 },

@@ -1,4 +1,4 @@
- import { Archive, Filter, X, Calendar, Clock, Tag, TrendingUp, TrendingDown, Minus, Download, Phone } from 'lucide-react';
+ import { Archive, Filter, X, Calendar, Clock, Tag, TrendingUp, TrendingDown, Minus, Phone } from 'lucide-react';
  import { SearchInput } from '@/components/ui/search-input';
  import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -18,7 +18,6 @@ import { useAuth } from '@/hooks/useAuth';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
 import { toast } from 'sonner';
-import { downloadCallHistoryCsv } from '@/lib/export/callHistoryCsv';
 
 // So quem abre a lista de arquivadas baixa a lista: a tela ja esta no limite de tamanho.
 const LigacoesArquivadas = lazy(() => import('@/components/call-history/LigacoesArquivadas').then((m) => ({ default: m.LigacoesArquivadas })));
@@ -89,19 +88,6 @@ export default function CallHistory() {
                 </Button>
               )}
               <Button variant="outline" size="sm" onClick={() => fetchSessions(0)}>Atualizar</Button>
-              <Button variant="neon" size="sm" className="gap-2"
-                onClick={() => {
-                  if (!sessions || sessions.length === 0) {
-                    toast.info('Nenhuma chamada para exportar');
-                    return;
-                  }
-                  const n = downloadCallHistoryCsv(sessions);
-                  toast.success(`${n} chamada(s) exportada(s)`);
-                }}
-                disabled={!sessions || sessions.length === 0}
-              >
-                <Download className="h-4 w-4" /> Exportar
-              </Button>
             </div>
          </div>
  

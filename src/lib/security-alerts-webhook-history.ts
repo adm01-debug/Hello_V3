@@ -185,40 +185,10 @@ export function webhookHistoryToCSV(entries: WebhookHistoryEntry[]): string {
   return [headers.join(","), ...rows].join("\r\n");
 }
 
-export function downloadWebhookHistoryCSV(entries: WebhookHistoryEntry[]): string {
-  const csv = webhookHistoryToCSV(entries);
-  const filename = `webhook-history-${new Date().toISOString().replace(/[:.]/g, "-")}.csv`;
-  if (typeof window === "undefined") return filename;
-  const blob = new Blob([`\ufeff${csv}`], { type: "text/csv;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return filename;
-}
-
-/** Exporta o histórico completo como NDJSON (uma entrada por linha). Útil para SIEM. */
-export function webhookHistoryToNDJSON(entries: WebhookHistoryEntry[]): string {
-  return entries.map((e) => JSON.stringify(e)).join("\n");
-}
-
-export function downloadWebhookHistoryNDJSON(entries: WebhookHistoryEntry[]): string {
-  const nd = webhookHistoryToNDJSON(entries);
-  const filename = `webhook-history-${new Date().toISOString().replace(/[:.]/g, "-")}.ndjson`;
-  if (typeof window === "undefined") return filename;
-  const blob = new Blob([nd], { type: "application/x-ndjson;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  return filename;
+/**
+ * E163: o historico fica no sistema; nao gera arquivo para fora.
+ */
+export function exportarHistoricoWebhook(): never {
+  throw new Error('Exportacao desativada: os dados ficam no sistema.');
 }
 
