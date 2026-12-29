@@ -15,6 +15,9 @@
 -- Numero de emergencia (190/191/192/193) passa direto, como no navegador.
 --
 -- Fail-closed: se a janela legal nao puder ser lida, a resposta e "nao pode".
+-- A recusa devolve o motivo em `motivo` (vazio, dnc, opt_out, fora_da_janela):
+-- e o que permite tratar diferente um numero bloqueado (sai da vez) de uma
+-- campanha inteira fora do horario (espera o horario, sem mexer na fila).
 -- Contato recusado NAO e descartado: continua `pending` com `next_attempt_at`
 -- empurrado, para a campanha nao perder o contato e ele sair na proxima rodada.
 
@@ -33,7 +36,8 @@ begin
   v_norm := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
 
   if v_norm = '' then
-    return jsonb_build_object('can_dial', false, 'emergency', false, 'reason', 'Número vazio');
+    return jsonb_build_object('can_dial', false, 'emergency', false, 'reason', 'Número vazio',
+                              'motivo', 'vazio');
   end if;
 
   -- Servicos publicos de emergencia: nunca passam por lista nem por horario.
@@ -44,7 +48,8 @@ begin
   v_dnc := public.check_dnc(p_phone);
   if v_dnc then
     return jsonb_build_object('can_dial', false, 'emergency', false,
-                              'reason', 'Número na lista de não-perturbe (DNC)');
+                              'reason', 'Número na lista de não-perturbe (DNC)',
+                              'motivo', 'dnc');
   end if;
 
   select exists (
@@ -58,7 +63,8 @@ begin
 
   if v_optout then
     return jsonb_build_object('can_dial', false, 'emergency', false,
-                              'reason', 'Titular pediu para não receber ligação');
+                              'reason', 'Titular pediu para não receber ligação',
+                              'motivo', 'opt_out');
   end if;
 
   begin
@@ -69,15 +75,17 @@ begin
 
   if v_hours is null or (v_hours ->> 'can_call') is distinct from 'true' then
     return jsonb_build_object('can_dial', false, 'emergency', false,
-                              'reason', coalesce(v_hours ->> 'reason', 'Fora do horário legal de discagem'));
+                              'reason', coalesce(v_hours ->> 'reason', 'Fora do horário legal de discagem'),
+                              'motivo', 'fora_da_janela');
   end if;
 
-  return jsonb_build_object('can_dial', true, 'emergency', false, 'reason', null);
+  return jsonb_build_object('can_dial', true, 'emergency', false, 'reason', null,
+                            'motivo', null);
 end;
 $$;
 
 comment on function public.pode_discar(text) is
-  'Etapa 424: decide no servidor se o numero pode receber ligacao (lista de nao-perturbe, pedido de nao contato e janela legal). Emergencia passa direto. Fail-closed.';
+  'Etapa 424: decide no servidor se o numero pode receber ligacao (lista de nao-perturbe, pedido de nao contato e janela legal) e devolve o motivo da recusa em `motivo` (vazio, dnc, opt_out, fora_da_janela). Emergencia passa direto. Fail-closed.';
 
 revoke all on function public.pode_discar(text) from public, anon;
 grant execute on function public.pode_discar(text) to authenticated, service_role;
@@ -121,6 +129,14 @@ begin
 
     v_decisao := public.pode_discar(v_phone);
 
+    -- Fora da janela legal de discagem para a campanha inteira, nao o contato:
+    -- afastar cada numero por 1 dia marcaria como tratado algo que so estava
+    -- esperando o horario. A janela vale igual para todos os contatos; o
+    -- motivo por contato e a lista de nao-perturbe ou o pedido de nao contato.
+    if (v_decisao ->> 'motivo') = 'fora_da_janela' then
+      return;
+    end if;
+
     if (v_decisao ->> 'can_dial') is distinct from 'true' then
       update public.dialer_queue
          set next_attempt_at = now() + interval '1 day',
@@ -149,7 +165,7 @@ end;
 $$;
 
 comment on function public.claim_next_dialer_contact(uuid) is
-  'Reivindica o proximo contato pendente da campanha que PODE receber a chamada (etapa 424: lista de nao-perturbe, pedido de nao contato e janela legal conferidos no servidor). Concorrentes recebem contatos diferentes (FOR UPDATE SKIP LOCKED). Contato bloqueado continua na fila, empurrado 1 dia. Exige usuario autenticado.';
+  'Reivindica o proximo contato pendente da campanha que PODE receber a chamada (etapa 424: lista de nao-perturbe, pedido de nao contato e janela legal conferidos no servidor). Concorrentes recebem contatos diferentes (FOR UPDATE SKIP LOCKED). Fora da janela legal nao entrega nada (a campanha espera o horario). Contato bloqueado por lista ou pedido de nao contato continua na fila, empurrado 1 dia. Exige usuario autenticado.';
 
 revoke all on function public.claim_next_dialer_contact(uuid) from public, anon;
 grant execute on function public.claim_next_dialer_contact(uuid) to authenticated;
