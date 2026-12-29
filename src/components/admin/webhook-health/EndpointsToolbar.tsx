@@ -24,7 +24,6 @@ export function EndpointsToolbar({
   onRefresh,
   sortMode,
   onSortChange,
-  endpoints,
   endpointFilter,
   onClearFilter,
   onReset,

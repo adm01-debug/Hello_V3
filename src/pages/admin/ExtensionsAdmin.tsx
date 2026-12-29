@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   FolderSync, Headphones, Heart, LayoutDashboard, Loader2, Network,
-  PowerOff, QrCode, Smartphone, Users2, Download,
+  PowerOff, QrCode, Smartphone, Users2,
 } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -129,9 +129,6 @@ export default function ExtensionsAdmin() {
                         </Button>
                       </div>
                     )}
-                    <Button variant="outline" size="sm" onClick={admin.handleExportCsv} className="gap-2">
-                      <Download className="h-3 w-3" /> Exportar
-                    </Button>
                   </div>
                 </div>
               </CardHeader>
@@ -210,7 +207,6 @@ export default function ExtensionsAdmin() {
         bulkOffline={admin.bulkOffline}
         onAssignTrunk={() => setBulkTrunkOpen(true)}
         onForceOffline={admin.handleBulkOffline}
-        onExport={admin.handleExportCsv}
         onClear={admin.clearSelection}
       />
     </div>

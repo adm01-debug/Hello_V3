@@ -52,16 +52,3 @@ export function buildCallHistoryCsv(sessions: CallHistoryCsvRow[]): string {
   ]);
   return [header.join(';'), ...rows.map((r) => r.map(escapeCsv).join(';'))].join('\n');
 }
-
-/** Dispara o download do CSV no navegador. */
-export function downloadCallHistoryCsv(sessions: CallHistoryCsvRow[], filename = 'historico-chamadas.csv'): number {
-  const csv = buildCallHistoryCsv(sessions);
-  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-  return sessions.length;
-}

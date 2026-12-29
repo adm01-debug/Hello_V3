@@ -1,12 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Download, History, Trash2 } from 'lucide-react';
+import { History, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
 import { useSyncHistory } from '@/hooks/useSyncHistory';
-import { toast } from 'sonner';
 import {
-  buildSyncHistoryCsv,
   filterSyncEntries,
   formatSyncEntry,
   listSyncSubjects,

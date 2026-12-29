@@ -6,7 +6,7 @@
  * grandes volumes, valores extremos e conteúdo hostil (CSV injection, unicode,
  * strings longas).
  */
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import {
   aggregateEndpoints,
@@ -16,10 +16,6 @@ import {
   SPARK_HOURS,
   type WebhookHealthRow,
 } from "@/lib/webhook-health-utils";
-import {
-  exportAlertsToCsv,
-  type ExportableAlert,
-} from "@/lib/security-alerts-export";
 
 // ---------- Arbitraries ----------
 const rowArb: fc.Arbitrary<WebhookHealthRow> = fc.record({
@@ -32,29 +28,6 @@ const rowArb: fc.Arbitrary<WebhookHealthRow> = fc.record({
   duration_ms: fc.option(fc.integer({ min: 0, max: 60_000 }), { nil: null }),
   endpoint_hash: fc.option(
     fc.constantFrom("hashA", "hashB", "hashC", "hashD", "hashE"),
-    { nil: null },
-  ),
-});
-
-const alertArb: fc.Arbitrary<ExportableAlert> = fc.record({
-  id: fc.uuid(),
-  created_at: fc
-    .integer({ min: Date.parse("2024-01-01"), max: Date.parse("2027-01-01") })
-    .map((ms) => new Date(ms).toISOString()),
-  severity: fc.constantFrom("low", "medium", "high", "critical"),
-  type: fc.constantFrom("auth", "webhook", "rate_limit", "rls"),
-  source_type: fc.option(fc.string({ maxLength: 60 }), { nil: null }),
-  title: fc.string({ maxLength: 120 }),
-  message: fc.string({ maxLength: 2000 }),
-  is_read: fc.boolean(),
-  read_at: fc.option(
-    fc.integer({ min: Date.parse("2024-01-01"), max: Date.parse("2027-01-01") })
-      .map((ms) => new Date(ms).toISOString()),
-    { nil: null },
-  ),
-  action_url: fc.option(fc.webUrl(), { nil: null }),
-  metadata: fc.option(
-    fc.dictionary(fc.string({ minLength: 1, maxLength: 20 }), fc.jsonValue()),
     { nil: null },
   ),
 });
@@ -290,115 +263,5 @@ describe("webhook-health-utils · cenários específicos", () => {
     expect(ratioColor(0.2, 100)).toContain("destructive");
     expect(ratioColor(0.05, 100)).toContain("warning");
     expect(ratioColor(0.01, 100)).toContain("success");
-  });
-});
-
-// ---------- security-alerts-export ----------
-describe("security-alerts-export · exportAlertsToCsv", () => {
-  beforeEach(() => {
-    // Mock DOM/URL APIs para jsdom
-    if (typeof URL.createObjectURL !== "function") {
-      (URL as unknown as { createObjectURL: () => string }).createObjectURL = vi.fn(() => "blob:mock");
-    } else {
-      vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:mock");
-    }
-    if (typeof URL.revokeObjectURL !== "function") {
-      (URL as unknown as { revokeObjectURL: () => void }).revokeObjectURL = vi.fn();
-    } else {
-      vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => undefined);
-    }
-    vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => undefined);
-  });
-
-  it("nome de arquivo segue padrão esperado", () => {
-    const filename = exportAlertsToCsv([]);
-    expect(filename).toMatch(/^alertas-seguranca-\d{8}-\d{6}\.csv$/);
-  });
-
-  it("PBT: qualquer lista válida gera export sem lançar", () => {
-    fc.assert(
-      fc.property(fc.array(alertArb, { maxLength: 100 }), (alerts) => {
-        expect(() => exportAlertsToCsv(alerts)).not.toThrow();
-      }),
-      { numRuns: 200 },
-    );
-  });
-
-  it("volume: 5000 alertas em <2s", () => {
-    const alerts: ExportableAlert[] = Array.from({ length: 5000 }, (_, i) => ({
-      id: `id-${i}`,
-      created_at: new Date(Date.now() - i * 1000).toISOString(),
-      severity: "high",
-      type: "webhook",
-      source_type: `src-${i % 10}`,
-      title: `Alert ${i}`,
-      message: "x".repeat(200),
-      is_read: i % 2 === 0,
-      read_at: null,
-      action_url: null,
-      metadata: { i },
-    }));
-    const t0 = performance.now();
-    exportAlertsToCsv(alerts);
-    expect(performance.now() - t0).toBeLessThan(2000);
-  });
-
-  it("tolera source_type/read_at/action_url/metadata nulos", () => {
-    const alert: ExportableAlert = {
-      id: "a1",
-      created_at: new Date().toISOString(),
-      severity: "low",
-      type: "auth",
-      source_type: null,
-      title: "t",
-      message: "m",
-      is_read: false,
-      read_at: null,
-      action_url: null,
-      metadata: null,
-    };
-    expect(() => exportAlertsToCsv([alert])).not.toThrow();
-  });
-
-  it("preserva unicode/emoji em título e mensagem", () => {
-    const alert: ExportableAlert = {
-      id: "a1",
-      created_at: new Date().toISOString(),
-      severity: "critical",
-      type: "rls",
-      source_type: "监视",
-      title: "⚠️ Acesso indevido — João",
-      message: "Detalhes: 中文, العربية, русский 🚨",
-      is_read: false,
-      read_at: null,
-      action_url: null,
-      metadata: { país: "Brasil" },
-    };
-    expect(() => exportAlertsToCsv([alert])).not.toThrow();
-  });
-
-  it("timezones diversos são aceitos em created_at", () => {
-    const timestamps = [
-      "2025-06-15T23:30:00Z",
-      "2025-06-15T20:30:00-03:00",
-      "2025-06-16T02:30:00+03:00",
-      "2025-06-15T23:30:00.123456Z",
-    ];
-    for (const ts of timestamps) {
-      const alert: ExportableAlert = {
-        id: `id-${ts}`,
-        created_at: ts,
-        severity: "low",
-        type: "auth",
-        source_type: null,
-        title: "t",
-        message: "m",
-        is_read: false,
-        read_at: null,
-        action_url: null,
-        metadata: null,
-      };
-      expect(() => exportAlertsToCsv([alert])).not.toThrow();
-    }
   });
 });

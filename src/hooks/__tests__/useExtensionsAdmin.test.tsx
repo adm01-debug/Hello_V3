@@ -208,43 +208,12 @@ describe('useExtensionsAdmin', () => {
     expect(result.current.selectedIds.size).toBe(1);
   });
 
-  it('exportar sem linha avisa e nao gera arquivo', () => {
-    raw.data = [];
+  it('nao oferece exportacao: o hook nao devolve handleExportCsv (E163)', () => {
     const { result } = renderHook(() => useExtensionsAdmin());
-    act(() => result.current.handleExportCsv());
-    expect(mocks.toastWarning).toHaveBeenCalledWith('Nada para exportar');
+
+    expect((result.current as Record<string, unknown>).handleExportCsv).toBeUndefined();
     expect(mocks.exportToCSV).not.toHaveBeenCalled();
   });
-
-  it('exportar usa a selecao quando existe', () => {
-    const { result } = renderHook(() => useExtensionsAdmin());
-    act(() => result.current.toggleOne('a3'));
-    act(() => result.current.handleExportCsv());
-
-    expect(mocks.exportToCSV).toHaveBeenCalledTimes(1);
-    const [rows, , file] = mocks.exportToCSV.mock.calls[0];
-    expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ ramal: '103', nome: 'Carla', problemas: 'Sem registro' });
-    expect(file).toMatch(/^ramais-\d{4}-\d{2}-\d{2}$/);
-    expect(mocks.logBulk).toHaveBeenCalledWith(
-      expect.objectContaining({ action: 'bulk_export_csv', details: { source: 'selection' } }),
-    );
-  });
-
-  it('exportar sem selecao usa toda a lista filtrada', () => {
-    const { result } = renderHook(() => useExtensionsAdmin());
-    act(() => result.current.setStatusFilter('offline'));
-    act(() => result.current.handleExportCsv());
-
-    const [rows, ,] = mocks.exportToCSV.mock.calls[0];
-    expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ ramal: '102', trunk: '', provedor: '', saude_trunk: '' });
-    expect(mocks.logBulk).toHaveBeenCalledWith(
-      expect.objectContaining({ details: { source: 'filtered' } }),
-    );
-    expect(mocks.toastSuccess).toHaveBeenCalledWith('Exportados 1 ramais');
-  });
-
   it('clearSelection esvazia a selecao', () => {
     const { result } = renderHook(() => useExtensionsAdmin());
     act(() => result.current.toggleOne('a1'));

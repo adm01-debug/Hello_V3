@@ -1,91 +1,51 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import fc from 'fast-check';
-import { exportToCSV, type ExportColumn } from '@/lib/export';
+import { exportToCSV, exportacaoEstaDesativada, type ExportColumn } from '@/lib/export';
 
-// Mock URL/Blob plumbing
+// E163: o Hello guarda o dado e nao o tira do sistema. Nenhum destes caminhos
+// pode gerar arquivo; todos precisam falhar explicitamente.
+
+let arquivosGerados = 0;
+
 beforeEach(() => {
-  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock');
+  arquivosGerados = 0;
+  vi.spyOn(URL, 'createObjectURL').mockImplementation(() => {
+    arquivosGerados += 1;
+    return 'blob:mock';
+  });
   vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
-  // Capture last blob via spy on Blob constructor
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {
+    arquivosGerados += 1;
+  });
 });
-
-let lastCsv = '';
-class CapturingBlob extends Blob {
-  constructor(parts: BlobPart[], options?: BlobPropertyBag) {
-    super(parts, options);
-    lastCsv = parts.map(p => typeof p === 'string' ? p : '').join('');
-  }
-}
-// @ts-expect-error override
-globalThis.Blob = CapturingBlob;
 
 const cols: ExportColumn[] = [
   { key: 'a', label: 'Coluna A' },
   { key: 'b', label: 'Coluna B' },
 ];
 
-describe('exportToCSV — property-based (500 runs)', () => {
-  it('escapa aspas duplas conforme RFC 4180', () => {
+describe('exportToCSV — a exportacao esta desativada (E163)', () => {
+  it('recusa gerar CSV mesmo com dados validos', () => {
+    expect(() => exportToCSV([{ a: 'x', b: 'y' }], cols, 'test')).toThrow(/desativada/i);
+    expect(arquivosGerados).toBe(0);
+  });
+
+  it('recusa independentemente do conteudo (aspas, quebras de linha, ponto-e-virgula)', () => {
     fc.assert(
-      fc.property(
-        fc.array(
-          fc.record({
-            a: fc.string({ maxLength: 30 }),
-            b: fc.string({ maxLength: 30 }),
-          }),
-          { minLength: 1, maxLength: 5 },
-        ),
-        (data) => {
-          lastCsv = '';
-          exportToCSV(data, cols, 'test');
-          // Each row contains escaped quotes (no orphan unescaped quote inside fields)
-          const rows = lastCsv.split('\n').slice(1); // skip header
-          for (const row of rows) {
-            // Match field by field
-            const fields = row.match(/"((?:[^"]|"")*)"/g) ?? [];
-            expect(fields.length).toBe(2);
-          }
-        },
-      ),
-      { numRuns: 500, seed: 42 },
-    );
-  });
-
-  it('preserva conteúdo (round-trip de aspas)', () => {
-    const data = [{ a: 'has "quotes" inside', b: 'normal' }];
-    lastCsv = '';
-    exportToCSV(data, cols, 'test');
-    expect(lastCsv).toContain('"has ""quotes"" inside"');
-  });
-
-  it('aceita quebras de linha nos dados sem corromper estrutura', () => {
-    const data = [{ a: 'line1\nline2', b: 'ok' }];
-    lastCsv = '';
-    exportToCSV(data, cols, 'test');
-    expect(lastCsv).toContain('"line1\nline2"');
-  });
-
-  it('aceita ponto-e-vírgula nos dados (delimiter usado é ;)', () => {
-    fc.assert(
-      fc.property(fc.string({ maxLength: 50 }), (s) => {
-        lastCsv = '';
-        exportToCSV([{ a: s, b: 'x' }], cols, 'test');
-        // string sempre cercada por aspas, então ; interno não quebra parsing
-        return lastCsv.startsWith('\uFEFF');
+      fc.property(fc.string({ maxLength: 40 }), fc.string({ maxLength: 40 }), (a, b) => {
+        expect(() => exportToCSV([{ a, b }], cols, 'test')).toThrow(/desativada/i);
       }),
-      { numRuns: 500, seed: 7 },
+      { numRuns: 200, seed: 42 },
     );
+    expect(arquivosGerados).toBe(0);
   });
 
-  it('array vazio não escreve nada', () => {
-    lastCsv = '';
-    exportToCSV([], cols, 'test');
-    expect(lastCsv).toBe('');
+  it('lista vazia nao gera arquivo nem erro', () => {
+    expect(() => exportToCSV([], cols, 'test')).not.toThrow();
+    expect(arquivosGerados).toBe(0);
   });
 
-  it('valores null/undefined viram string vazia', () => {
-    lastCsv = '';
-    exportToCSV([{ a: null, b: undefined }] as never, cols, 'test');
-    expect(lastCsv).toContain('""');
+  it('sinaliza que a exportacao esta desativada', () => {
+    expect(exportacaoEstaDesativada()).toBe(true);
   });
 });

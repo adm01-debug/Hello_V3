@@ -1,11 +1,8 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Ban, Search, Download } from 'lucide-react';
+import { Ban, Search } from 'lucide-react';
 import { useDNCCompliance } from '@/hooks/useDNCCompliance';
-import { format } from 'date-fns';
-import { safeFormatDate } from '@/lib/safe-date';
 import { DNCStats } from './dnc/DNCStats';
 import { AddDNCDialog } from './dnc/AddDNCDialog';
 import { ImportDNCDialog } from './dnc/ImportDNCDialog';
