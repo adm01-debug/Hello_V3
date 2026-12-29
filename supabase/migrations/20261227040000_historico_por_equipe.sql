@@ -111,6 +111,11 @@ $fn$;
 revoke all on function public.logins_visiveis() from public, anon;
 grant execute on function public.logins_visiveis() to authenticated, service_role;
 
+-- A regra de uma tabela le a outra em nome de quem consulta. O privilegio ja existe em producao; o que cada um ve la
+-- continua sendo decidido pela regra da propria tabela.
+grant select on public.call_sessions, public.contact_interactions, public.call_scorecards, public.accounts, public.success_plans,
+  public.conversations, public.deals, public.scheduled_callbacks, public.dialer_queue, public.cadence_enrollments, public.contacts to authenticated;
+
 -- ---------------------------------------------------------------------------
 -- 3. A regra. Cada tabela diz por onde se chega ao atendente; administrador ve tudo.
 --    As subconsultas passam pela regra da tabela citada.
