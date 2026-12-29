@@ -4,9 +4,9 @@ import { shouldSkipNoSession } from './helpers/skipGuard';
 
 /**
  * Cobre o fluxo de auditoria do webhook de exportação em Segurança > Alertas:
- * 1. Abertura do diálogo "Configurar webhook…" via menu de ações
+ * 1. Abertura do diálogo "Configurar webhook…" pelo botão do cabeçalho
  * 2. Expansão de uma entrada do histórico revelando a trilha de tentativas
- * 3. Download do histórico em NDJSON
+ * 3. Ausência do download em NDJSON (exportar arquivo saiu do produto)
  *
  * O histórico é semeado no localStorage antes da navegação para tornar o teste
  * determinístico e independente do backend.
@@ -53,8 +53,8 @@ const seededEntry = {
   ],
 };
 
-test.describe('Webhook — auditoria e download NDJSON', () => {
-  test('abre diálogo, expande tentativa e baixa NDJSON', async ({ page, context }) => {
+test.describe('Webhook — auditoria do histórico', () => {
+  test('abre diálogo, expande tentativa e não oferece download NDJSON', async ({ page, context }) => {
     // Semeia o histórico antes de qualquer navegação da SPA.
     await context.addInitScript(
       (entries: [string, string][]) => {
@@ -82,9 +82,7 @@ test.describe('Webhook — auditoria e download NDJSON', () => {
       return;
     }
 
-    // Abre menu de ações e clica em "Configurar webhook…"
-    await page.getByRole('button', { name: 'Exportar' }).click();
-    await page.getByRole('menuitem', { name: /configurar webhook/i }).click();
+    await page.getByRole('button', { name: /configurar webhook/i }).click();
 
     // Diálogo abre com a seção Histórico contendo a entrada semeada.
     const dialog = page.getByRole('dialog');
@@ -101,12 +99,8 @@ test.describe('Webhook — auditoria e download NDJSON', () => {
     await expect(dialog.getByText('Tentativa 1')).toBeVisible();
     await expect(dialog.getByText('Tentativa 2')).toBeVisible();
 
-    // Dispara o download NDJSON e valida o arquivo emitido.
-    const [download] = await Promise.all([
-      page.waitForEvent('download'),
-      dialog.getByRole('button', { name: /^NDJSON$/ }).click(),
-    ]);
-
-    expect(download.suggestedFilename()).toMatch(/^webhook-history-.*\.ndjson$/);
+    // Exportar arquivo saiu do produto: nenhum botão de download NDJSON no diálogo.
+    await expect(dialog.getByRole('button', { name: /NDJSON/i })).toHaveCount(0);
+    await expect(dialog.getByRole('button', { name: /CSV/i })).toHaveCount(0);
   });
 });
