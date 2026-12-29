@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 21:11 UTC
+
+- **cron jobs** alterado (1): `89:data-lake-flush-daily`
+- **edge functions** alterado (1): `sip-config`
+
 ## 2026-12-29 20:13 UTC
 
 - **colunas** adicionado (61): `public.accounts.atendente_ref`, `public.accounts.criada_por`, `public.agent_badges.pontos_creditados`, `public.agent_badges.semana_creditada`, `public.agent_goals.atendente_ref`, `public.barge_in_sessions.criada_por`, `public.cadence_enrollments.atendente_ref`, `public.cadence_enrollments.criada_por`, `public.call_quality_metrics.atendente_ref`, `public.call_records.atendente_ref`, `public.call_records.criada_por`, `public.call_sessions.criada_por`, `public.coaching_assignments.atendente_ref`, `public.coaching_assignments.criada_por`, `public.consent_history.criada_por`, `public.consent_records.criada_por`, `public.contact_interactions.atendente_ref`, `public.contact_interactions.criada_por`, `public.contacts.criada_por`, `public.conversations.atendente_ref`, `public.conversations.criada_por`, `public.deals.atendente_ref`, `public.deals.criada_por`, `public.dialer_queue.atendente_ref`, `public.dialer_queue.criada_por`, `public.hold_events.atendente_ref`, `public.login_attempts.rede`, `public.login_attempts.situacao`, `public.manager_alerts.atendente_ref`, `public.queue_items.atendente_ref`, `public.queue_items.criada_por`, `public.renewals.atendente_ref`, `public.renewals.criada_por`, `public.scheduled_callbacks.atendente_ref`, `public.scheduled_callbacks.criada_por`, `public.success_plans.atendente_ref`, `public.success_plans.criada_por`, `public.transcricao_gastos.criado_em`, `public.transcricao_gastos.custo_usd`, `public.transcricao_gastos.gravacao_id` … (+21)

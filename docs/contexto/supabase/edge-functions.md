@@ -66,7 +66,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | search-calls | search-calls | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/search-calls/index.ts |
 | send-notification | send-notification | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/send-notification/index.ts |
 | send-survey | send-survey | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/send-survey/index.ts |
-| sip-config | sip-config | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sip-config/index.ts |
+| sip-config | sip-config | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sip-config/index.ts |
 | suggest-shift-swaps | suggest-shift-swaps | ACTIVE | 21 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/suggest-shift-swaps/index.ts |
 | sync-crm-queue | sync-crm-queue | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sync-crm-queue/index.ts |
 | teams-fetch-recordings | teams-fetch-recordings | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/teams-fetch-recordings/index.ts |

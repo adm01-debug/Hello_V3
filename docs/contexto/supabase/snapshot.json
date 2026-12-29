@@ -1043,9 +1043,9 @@
         "name": "sip-config",
         "slug": "sip-config",
         "status": "ACTIVE",
-        "updated_at": 1798382366400,
+        "updated_at": 1798578566650,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -38101,7 +38101,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "\n  SELECT net.http_post(\n    url := public.edge_function_url('data-lake-flush'),\n    headers := jsonb_build_object(\n      'Content-Type', 'application/json',\n      'Authorization', 'Bearer ' || (\n        SELECT decrypted_secret FROM vault.decrypted_secrets\n        WHERE name = 'data_lake_cron_token'\n      )\n    ),\n    body := jsonb_build_object('trigger', 'cron'),\n    timeout_milliseconds := 120000\n  );\n  ",
           "database": "postgres",
           "jobid": 89,
