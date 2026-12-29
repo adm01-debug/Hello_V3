@@ -1,9 +1,9 @@
-#
-# Teste novo NAO entra sozinho. Quem confere esta lista: scripts/ci/testes-em-producao.mjs.
 # Testes de supabase/tests que rodam TAMBEM contra a producao (migrations.yml), sempre em somente leitura.
+#
 # Todo teste roda no banco descartavel (ci.yml, "Banco descartavel • apply + RLS"). So entra aqui o que nao
 # escreve nada: nenhum insert, update, delete, drop, alter, truncate ou conexao paralela, nem dentro de
 # transacao revertida. Reverter nao basta: o comando trava tabela em uso e, se algo der errado, apaga de verdade.
+# Teste novo NAO entra sozinho. Quem confere esta lista: scripts/ci/testes-em-producao.mjs.
 acesso_ui_backend_sem_tela_rls_test.sql
 agents_status_vocabulario_rls_test.sql
 call_scorecards_status_rls_test.sql
@@ -18,7 +18,6 @@ etapa_150_conferencia_rls_test.sql
 etapa_171_fluxo_de_email_rls_test.sql
 etapa_254_volumes_rls_test.sql
 etapa_espelho_colaboradores_dp_rls_test.sql
-exportacao_diaria_parada_rls_test.sql
 guard_ultimo_admin_acl_rls_test.sql
 hold_events_orfaos_rls_test.sql
 internal_tables_rls_test.sql
@@ -36,3 +35,4 @@ retencao_parada_rls_test.sql
 role_source_of_truth_rls_test.sql
 search_path_helpers_valido_rls_test.sql
 sync_colaboradores_dp_rls_test.sql
+exportacao_diaria_parada_rls_test.sql
