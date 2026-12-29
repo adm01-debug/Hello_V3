@@ -87,3 +87,36 @@ export async function requireCronToken(req: Request, envName: string): Promise<t
   if (!expected || !mesmaString(authHeader, `Bearer ${expected}`)) return unauthorized(req);
   return true;
 }
+
+/**
+ * Usuario autenticado E dono do recurso (ou um dos papeis pedidos), ou `Response`
+ * 401/403/500 pronta.
+ *
+ * Serve para as funcoes em que "estar logado" nao basta: a voz, o tronco e a
+ * configuracao SIP de alguem nao podem ser lidos ou trocados por outro usuario
+ * so porque o token e do mesmo projeto. `dono` e o id de quem tem direito ao
+ * recurso; quando nao existe registro para o id, nao ha dono e so o papel
+ * resolve.
+ */
+export async function requireOwnerOrRole(
+  req: Request,
+  dono: string | null | undefined,
+  roles: string[],
+): Promise<RoleContext | Response> {
+  const ctx = await requireUser(req);
+  if (ctx instanceof Response) return ctx;
+
+  if (dono && ctx.user.id === dono) return { ...ctx, role: 'owner' };
+
+  const { data: role, error } = await ctx.supabase.rpc('get_user_role');
+  if (error) {
+    return createErrorResponse('Não foi possível verificar o papel do usuário', 'ROLE_LOOKUP_FAILED', undefined, 500, buildCorsHeaders(req));
+  }
+
+  const effective = typeof role === 'string' ? role : null;
+  if (!roleAllowed(effective, roles)) {
+    return createErrorResponse('Acesso negado', 'FORBIDDEN', undefined, 403, buildCorsHeaders(req));
+  }
+
+  return { ...ctx, role: effective as string };
+}

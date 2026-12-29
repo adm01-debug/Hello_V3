@@ -9,12 +9,11 @@ import { requireRole } from "../_shared/auth.ts";
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-  // E196: o disparo grava com chave de servico. Qualquer pessoa logada nao basta:
-  // quem dispara pesquisa para o cliente e a operacao/gestao.
-  const acesso = await requireRole(req, ["admin", "supervisor", "agent"]);
-  if (acesso instanceof Response) return acesso;
-
   try {
+    // E196: o disparo grava com chave de servico. Qualquer pessoa logada nao basta:
+    // quem dispara pesquisa para o cliente e a operacao/gestao.
+    const acesso = await requireRole(req, ["admin", "supervisor", "agent"]);
+    if (acesso instanceof Response) return acesso;
     const bodyParsed = await validateBody(req, SendSurveyBodySchema, cors, { endpoint: 'send-survey' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
     const {

@@ -40,7 +40,11 @@ function vetor(n: number): number[] {
 
 // A gravacao devolve a linha criada: `insert(...).select().single()` precisa de um
 // objeto, nao de lista vazia.
-const CENARIO: Cenario = { insercoes: { voice_prints: { id: "vp-1", label: "primary" } } };
+const CENARIO: Cenario = {
+  insercoes: { voice_prints: { id: "vp-1", label: "primary" } },
+  // E196: o cadastro so passa depois da checagem de dono/papel (RPC get_user_role).
+  rpc: { get_user_role: { body: "agent" } },
+};
 
 function post(body: unknown): Request {
   return new Request(URL_FN, {

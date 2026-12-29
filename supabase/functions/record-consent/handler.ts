@@ -17,7 +17,7 @@ export async function handler(req: Request): Promise<Response> {
     // publica, deixando a RLS valer) e o papel vem da RPC get_user_role.
     const acesso = await requireRole(req, ['admin', 'supervisor']);
     if (acesso instanceof Response) return acesso;
-    const { user } = acesso;
+    const { user, supabase: clienteDoChamador } = acesso;
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
@@ -40,7 +40,10 @@ export async function handler(req: Request): Promise<Response> {
     const ipAddress = clientIpFromHeaders(req.headers);
     const userAgent = req.headers.get('user-agent') ?? null;
 
-    const { data: profile } = await supabase
+    // Leitura com a sessao do chamador: a RLS de `user_profiles` ja deixa cada
+    // pessoa ver a propria linha, e o cliente de servico abaixo nao carrega o
+    // cabecalho do chamador (antes a chave de servico ia junto com o Authorization).
+    const { data: profile } = await clienteDoChamador
       .from('user_profiles')
       .select('email')
       .eq('id', user.id)

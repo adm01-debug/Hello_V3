@@ -12,10 +12,11 @@ export async function handler(req: Request): Promise<Response> {
   // 20261205001000). O job manda o segredo do Vault como bearer opaco e a edge
   // confere no banco com public.token_cron_valido() -- o mesmo desenho do 083.
   // Sessao de usuario continua valendo para o botao manual.
-  const admin = createClient(
-    Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
-  );
+  try {
+    const admin = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
   // O nome do segredo tem de ser o mesmo que o job le do Vault
   // (`enforce_sla_cron_token`, migration 20261205001000). Sem ele o helper usa o
   // segredo padrao da fila do CRM, a comparacao falha sempre e todo tick de 10
@@ -32,7 +33,6 @@ export async function handler(req: Request): Promise<Response> {
     if (acesso instanceof Response) return acesso;
   }
 
-  try {
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
