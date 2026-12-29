@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)",
    "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)",
    "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)",
    "feat(login): a tentativa é reservada antes de conferir a senha (#977)",
-   "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)",
-   "feat(banco): tentativas de login contadas por conta e endereço (#976)"
+   "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)"
   ]
  },
  "pr_template": null,

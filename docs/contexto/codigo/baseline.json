@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d320f7774de8ec5b8bbfcd60e08a4a9c4f9bf599",
+  "commit": "c314b689bbe9193eda066db0f2cebb50b9f3dc84",
   "branch": "main",
-  "data_commit": "2026-12-29T16:23:04Z",
+  "data_commit": "2026-12-29T19:12:14Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c314b68",
+    "data": "2026-12-29",
+    "assunto": "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)"
+   },
    {
     "sha": "d320f77",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "824ada7",
     "data": "2026-12-27",
     "assunto": "docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)"
-   },
-   {
-    "sha": "ef704fb",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)"
    }
   ],
-  "arquivos_mudados_7d": 514,
+  "arquivos_mudados_7d": 499,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -230,11 +230,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 10
+    "arquivo": "docs/agentes/edge-functions.md",
+    "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/edge-functions.md",
+    "arquivo": "package.json",
     "mudancas": 9
    },
    {
@@ -246,15 +246,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 7
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 290
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    },
    {
     "autor": "github-actions[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2457,
   "arquivos_codigo": 1726,
-  "linhas_codigo": 233629,
+  "linhas_codigo": 233644,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -408,7 +408,7 @@
   },
   "scripts/supabase_snapshot": {
    "arquivos": 2,
-   "linhas": 2717
+   "linhas": 2732
   },
   "src/App.tsx": {
    "arquivos": 1,
@@ -486,7 +486,7 @@
   },
   {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
-   "linhas": 1820
+   "linhas": 1821
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",

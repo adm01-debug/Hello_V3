@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d320f7774de8ec5b8bbfcd60e08a4a9c4f9bf599` (2026-12-29T16:23:04Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c314b689bbe9193eda066db0f2cebb50b9f3dc84` (2026-12-29T19:12:14Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2457 |
 | arquivos_codigo | 1726 |
-| linhas_codigo | 233629 |
+| linhas_codigo | 233644 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -403,8 +403,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14464 nós · 36185 arestas · 1222 comunidades · grafo do commit `d320f777`
-- comunidades maiores: comBackendFalso (372), card.tsx (321), vitest (299), supabase/client.ts (283), buildCorsHeaders (236), @tanstack/react-query (174), react (166), cn (164), lucide-react (139), safeFormatDatePtBR (132), validator.ts (129), 5. Em uso por rota (126)
+- 14465 nós · 36187 arestas · 1220 comunidades · grafo do commit `c314b689`
+- comunidades maiores: comBackendFalso (330), lucide-react (313), vitest (310), cn (255), supabase/client.ts (245), react (211), buildCorsHeaders (195), usePageTitle (195), badge.tsx (188), traceHeaders (181), resilience.ts (161), @tanstack/react-query (159)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), getCorrelationId() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -417,13 +417,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (12)
 - src/integrations/supabase/types.ts (12)
 - docs/agentes/telefonia-voip.md (11)
-- package.json (10)
 - docs/agentes/edge-functions.md (9)
+- package.json (9)
 - src/components/calls/UnifiedSoftphone.tsx (9)
 - .env.example (8)
-- bun.lock (8)
 - docs/agentes/banco.md (8)
 - .github/workflows/deploy-edge.yml (7)
+- bun.lock (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -470,6 +470,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `c314b68` fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)
 - 2026-12-29 `d320f77` fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)
 - 2026-12-29 `a6687f6` feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)
 - 2026-12-29 `b45f3a8` feat(login): a tentativa é reservada antes de conferir a senha (#977)
@@ -484,7 +485,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `21bd382` feat(login): a função de login confere a senha e registra o resultado (#971)
 - 2026-12-27 `efcef52` refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)
 - 2026-12-27 `b3de8a7` fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)
-- 2026-12-27 `9451626` ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

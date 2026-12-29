@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d320f7774de8ec5b8bbfcd60e08a4a9c4f9bf599",
+  "sha": "c314b689bbe9193eda066db0f2cebb50b9f3dc84",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 16:28 UTC",
+  "generated_at": "2026-12-29 19:30 UTC",
   "files_total": 2507,
   "code_files": 2257,
-  "code_lines": 286624
+  "code_lines": 286639
  },
  "version": "1.3.2",
- "facts_hash": "40f9ef01c1de9ec2",
+ "facts_hash": "ff6a9d4ed8bfa859",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -46964,7 +46964,7 @@
   {
    "module": "scripts",
    "files": 60,
-   "lines": 13960,
+   "lines": 13975,
    "tables": [
     "a",
     "contacts",
@@ -125980,7 +125980,7 @@
   },
   "scripts/supabase_snapshot/snapshot.py": {
    "path": "scripts/supabase_snapshot/snapshot.py",
-   "lines": 1820,
+   "lines": 1821,
    "exports": [
     "def env_int",
     "def log",
@@ -126104,7 +126104,7 @@
   },
   "scripts/supabase_snapshot/test_snapshot.py": {
    "path": "scripts/supabase_snapshot/test_snapshot.py",
-   "lines": 897,
+   "lines": 911,
    "exports": [
     "class OfflineConnection",
     "def function",
@@ -169523,10 +169523,23 @@
   }
  },
  "git": {
-  "sha": "d320f7774de8ec5b8bbfcd60e08a4a9c4f9bf599",
+  "sha": "c314b689bbe9193eda066db0f2cebb50b9f3dc84",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c314b68",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)",
+    "files": [
+     "scripts/regras_negocio/__pycache__/indice.cpython-312.pyc",
+     "scripts/supabase_snapshot/__pycache__/snapshot.cpython-312.pyc",
+     "scripts/supabase_snapshot/__pycache__/test_snapshot.cpython-312-pytest-9.2.0.pyc",
+     "scripts/supabase_snapshot/snapshot.py",
+     "scripts/supabase_snapshot/test_snapshot.py"
+    ]
+   },
    {
     "sha": "d320f77",
     "date": "2026-12-29",
@@ -170150,21 +170163,6 @@
      "supabase/functions/whatsapp-rewrite/index.ts",
      "supabase/functions/whatsapp-rewrite/schema.ts"
     ]
-   },
-   {
-    "sha": "a8b887f",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): teste que escreve roda só no banco descartável (#952)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/migrations.yml",
-     "docs/agentes/banco.md",
-     "scripts/ci/__tests__/testes-em-producao.test.mjs",
-     "scripts/ci/apply-migrations.sh",
-     "scripts/ci/testes-em-producao.mjs",
-     "scripts/ci/testes-em-producao.txt"
-    ]
    }
   ],
   "hot_files": [
@@ -170178,11 +170176,11 @@
    ],
    [
     "docs/agentes/banco.md",
-    6
+    5
    ],
    [
     ".github/workflows/ci.yml",
-    6
+    5
    ],
    [
     "docs/agentes/edge-functions.md",
@@ -170210,10 +170208,6 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "scripts/ci/testes-em-producao.txt",
     3
    ],
    [
@@ -170246,6 +170240,10 @@
    ],
    [
     "supabase/functions/analyze-sentiment/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/login-attempt/__tests__/login.test.ts",
     2
    ]
   ]
