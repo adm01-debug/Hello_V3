@@ -842,7 +842,7 @@
    "hooks_exportados": [
     "useAgentRanking"
    ],
-   "linhas": 366,
+   "linhas": 368,
    "dominio": "hooks",
    "tabelas": [
     "agent_goals",

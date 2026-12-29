@@ -2659,7 +2659,7 @@
     "AgentGoalsProgress"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 171,
    "dominio": "components/gamification",
    "hooks_locais": [],
    "tabelas": [

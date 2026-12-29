@@ -612,11 +612,11 @@
   {
    "arquivo": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 111,
    "testa": [
     "src/components/gamification/AgentGoalsProgress.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
@@ -932,12 +932,12 @@
   {
    "arquivo": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 255,
+   "linhas": 271,
    "testa": [
     "src/hooks/useAgentRanking.ts",
     "src/lib/logger.ts"
    ],
-   "casos": 15
+   "casos": 16
   },
   {
    "arquivo": "src/hooks/__tests__/useAgentStatus.coverage.test.tsx",

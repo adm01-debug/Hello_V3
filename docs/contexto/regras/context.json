@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c314b689bbe9193eda066db0f2cebb50b9f3dc84",
+  "sha": "422fe2fd0e06cda8605756b31c79e624f1474552",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 19:30 UTC",
+  "generated_at": "2026-12-29 19:36 UTC",
   "files_total": 2507,
   "code_files": 2257,
-  "code_lines": 286639
+  "code_lines": 286678
  },
  "version": "1.3.2",
- "facts_hash": "ff6a9d4ed8bfa859",
+ "facts_hash": "cb8666d6deb4ba8f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47149,7 +47149,7 @@
   {
    "module": "src/components",
    "files": 418,
-   "lines": 49695,
+   "lines": 49716,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47418,7 +47418,7 @@
   {
    "module": "src/hooks",
    "files": 418,
-   "lines": 54824,
+   "lines": 54842,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -77298,6 +77298,10 @@
    },
    {
     "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    "name": "deixa as ligações antigas fora da contagem das metas"
+   },
+   {
+    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
     "name": "conta as chamadas do agente no periodo em vez de mostrar zero fixo"
    },
    {
@@ -78123,6 +78127,10 @@
    {
     "file": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
     "name": "fetches agent stats on mount and exposes data"
+   },
+   {
+    "file": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
+    "name": "deixa as ligações antigas fora do ranking"
    },
    {
     "file": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
@@ -129884,7 +129892,7 @@
   },
   "src/components/gamification/AgentGoalsProgress.tsx": {
    "path": "src/components/gamification/AgentGoalsProgress.tsx",
-   "lines": 169,
+   "lines": 171,
    "exports": [
     "function AgentGoalsProgress"
    ],
@@ -129968,10 +129976,11 @@
   },
   "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx": {
    "path": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
-   "lines": 92,
+   "lines": 111,
    "is_test": true,
    "tests": [
     "AgentGoalsProgress",
+    "deixa as ligações antigas fora da contagem das metas",
     "conta as chamadas do agente no periodo em vez de mostrar zero fixo",
     "mostra as notas medias quando existe resumo da chamada",
     "avisa quando a leitura das metas falha em vez de dizer que nao ha meta"
@@ -133058,7 +133067,7 @@
   },
   "src/hooks/useAgentRanking.ts": {
    "path": "src/hooks/useAgentRanking.ts",
-   "lines": 366,
+   "lines": 368,
    "exports": [
     "interface AgentStats",
     "interface AgentGoals",
@@ -141774,13 +141783,14 @@
   },
   "src/hooks/__tests__/useAgentRanking.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
-   "lines": 255,
+   "lines": 271,
    "is_test": true,
    "tests": [
     "useAgentRanking (coverage)",
     "exposes the read error instead of an empty ranking",
     "clears the ranking error after the next successful read",
     "fetches agent stats on mount and exposes data",
+    "deixa as ligações antigas fora do ranking",
     "getGoalsForAgent returns saved goals and default fallback",
     "checkGoalAchievements fires success toast when goals met",
     "grava a meta atingida como notificação do usuário logado, não como alerta de chamada",
@@ -169523,10 +169533,22 @@
   }
  },
  "git": {
-  "sha": "c314b689bbe9193eda066db0f2cebb50b9f3dc84",
+  "sha": "422fe2fd0e06cda8605756b31c79e624f1474552",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "422fe2f",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)",
+    "files": [
+     "src/components/gamification/AgentGoalsProgress.tsx",
+     "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+     "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
+     "src/hooks/useAgentRanking.ts"
+    ]
+   },
    {
     "sha": "c314b68",
     "date": "2026-12-29",
@@ -170058,117 +170080,12 @@
      "supabase/functions/voip-trunks-manage/index.ts",
      "supabase/functions/webauthn-authenticate/__tests__/contrato.test.ts"
     ]
-   },
-   {
-    "sha": "a7d8380",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(edge): 24 edges legadas migradas para schema Zod e 422 no formato unico (#934)",
-    "files": [
-     "docs/audits/auditoria-frontend-2026-12-26.md",
-     "docs/edge-functions/README.md",
-     "scripts/ci/README-contratos-edge.md",
-     "scripts/ci/check-contratos-edge.mjs",
-     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
-     "supabase/functions/_shared/ai-gateway_test.ts",
-     "supabase/functions/analyze-contact-profile/__tests__/contrato.test.ts",
-     "supabase/functions/analyze-contact-profile/handler.ts",
-     "supabase/functions/analyze-contact-profile/index.ts",
-     "supabase/functions/analyze-contact-profile/schema.ts",
-     "supabase/functions/analyze-live-utterance/__tests__/contrato.test.ts",
-     "supabase/functions/analyze-live-utterance/handler.ts",
-     "supabase/functions/analyze-live-utterance/index.ts",
-     "supabase/functions/analyze-live-utterance/schema.ts",
-     "supabase/functions/analyze-sentiment/__tests__/contrato.test.ts",
-     "supabase/functions/analyze-sentiment/handler.ts",
-     "supabase/functions/analyze-sentiment/index.ts",
-     "supabase/functions/analyze-sentiment/schema.ts",
-     "supabase/functions/analyze-talk-ratio/__tests__/contrato.test.ts",
-     "supabase/functions/analyze-talk-ratio/index.ts",
-     "supabase/functions/analyze-talk-ratio/schema.ts",
-     "supabase/functions/auto-scorecard/__tests__/contrato.test.ts",
-     "supabase/functions/auto-scorecard/index.ts",
-     "supabase/functions/auto-scorecard/schema.ts",
-     "supabase/functions/chat-widget-session/__tests__/contrato.test.ts",
-     "supabase/functions/chat-widget-session/index.ts",
-     "supabase/functions/chatbot-respond/__tests__/contrato.test.ts",
-     "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/check-alerts/__tests__/contrato.test.ts",
-     "supabase/functions/check-alerts/handler.ts",
-     "supabase/functions/check-alerts/index.ts",
-     "supabase/functions/compute-best-time/__tests__/contrato.test.ts",
-     "supabase/functions/compute-best-time/index.ts",
-     "supabase/functions/compute-best-time/schema.ts",
-     "supabase/functions/detect-key-moments/__tests__/contrato.test.ts",
-     "supabase/functions/detect-key-moments/index.ts",
-     "supabase/functions/detect-key-moments/schema.ts",
-     "supabase/functions/embed-kb-article/__tests__/contrato.test.ts",
-     "supabase/functions/embed-kb-article/__tests__/index.test.ts",
-     "supabase/functions/embed-kb-article/index.ts",
-     "supabase/functions/embed-kb-article/schema.ts",
-     "supabase/functions/enroll-voice/__tests__/contrato.test.ts",
-     "supabase/functions/enroll-voice/handler.ts",
-     "supabase/functions/enroll-voice/index.ts",
-     "supabase/functions/enroll-voice/schema.ts",
-     "supabase/functions/extract-crm-fields/__tests__/contrato.test.ts",
-     "supabase/functions/extract-crm-fields/handler.ts",
-     "supabase/functions/extract-crm-fields/index.ts",
-     "supabase/functions/extract-crm-fields/schema.ts",
-     "supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts",
-     "supabase/functions/notify-blocked-ip/index.ts",
-     "supabase/functions/notify-blocked-ip/schema.ts",
-     "supabase/functions/notify-new-device/__tests__/contrato.test.ts",
-     "supabase/functions/notify-new-device/index.ts",
-     "supabase/functions/notify-new-device/schema.ts",
-     "supabase/functions/realtime-analysis/__tests__/contrato.test.ts",
-     "supabase/functions/realtime-analysis/handler.ts",
-     "supabase/functions/realtime-analysis/index.ts",
-     "supabase/functions/realtime-analysis/schema.ts",
-     "supabase/functions/record-consent/__tests__/contrato.test.ts",
-     "supabase/functions/record-consent/index.ts",
-     "supabase/functions/record-consent/schema.ts",
-     "supabase/functions/redact-sensitive-audio/__tests__/contrato.test.ts",
-     "supabase/functions/redact-sensitive-audio/handler.ts",
-     "supabase/functions/redact-sensitive-audio/index.ts",
-     "supabase/functions/redact-sensitive-audio/schema.ts",
-     "supabase/functions/score-call-attempt/__tests__/contrato.test.ts",
-     "supabase/functions/score-call-attempt/index.ts",
-     "supabase/functions/score-call-attempt/schema.ts",
-     "supabase/functions/search-calls/__tests__/contrato.test.ts",
-     "supabase/functions/search-calls/index.ts",
-     "supabase/functions/search-calls/schema.ts",
-     "supabase/functions/send-notification/__tests__/contrato.test.ts",
-     "supabase/functions/send-notification/index.ts",
-     "supabase/functions/send-notification/schema.ts",
-     "supabase/functions/transcribe-recording/__tests__/contrato.test.ts",
-     "supabase/functions/transcribe-recording/index.ts",
-     "supabase/functions/voip-anomaly-remediation/__tests__/contrato.test.ts",
-     "supabase/functions/voip-anomaly-remediation/index.ts",
-     "supabase/functions/voip-anomaly-remediation/schema.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/schema.ts",
-     "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
-     "supabase/functions/voip-executive-narrative/index.ts",
-     "supabase/functions/voip-executive-narrative/schema.ts",
-     "supabase/functions/voip-recommendation-simulate/__tests__/contrato.test.ts",
-     "supabase/functions/voip-recommendation-simulate/index.ts",
-     "supabase/functions/voip-recommendation-simulate/schema.ts",
-     "supabase/functions/webauthn-challenge/__tests__/contrato.test.ts",
-     "supabase/functions/webauthn-challenge/__tests__/index.test.ts",
-     "supabase/functions/webauthn-challenge/index.ts",
-     "supabase/functions/webauthn-challenge/schema.ts",
-     "supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts",
-     "supabase/functions/whatsapp-rewrite/handler.ts",
-     "supabase/functions/whatsapp-rewrite/index.ts",
-     "supabase/functions/whatsapp-rewrite/schema.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    12
+    11
    ],
    [
     "supabase/migrations/manifest.json",
@@ -170185,14 +170102,6 @@
    [
     "docs/agentes/edge-functions.md",
     5
-   ],
-   [
-    "scripts/ci/README-contratos-edge.md",
-    4
-   ],
-   [
-    "scripts/ci/check-contratos-edge.mjs",
-    4
    ],
    [
     "docs/agentes/telefonia-voip.md",
@@ -170219,6 +170128,22 @@
     3
    ],
    [
+    "scripts/ci/README-contratos-edge.md",
+    3
+   ],
+   [
+    "scripts/ci/check-contratos-edge.mjs",
+    3
+   ],
+   [
+    "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAgentRanking.ts",
+    2
+   ],
+   [
     "supabase/tests/historico_por_equipe_rls_test.sql",
     2
    ],
@@ -170232,14 +170157,6 @@
    ],
    [
     "src/pages/__tests__/Recordings.pagination.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/analyze-sentiment/handler.ts",
-    2
-   ],
-   [
-    "supabase/functions/analyze-sentiment/index.ts",
     2
    ],
    [

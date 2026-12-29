@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c314b689bbe9193eda066db0f2cebb50b9f3dc84",
+  "commit": "422fe2fd0e06cda8605756b31c79e624f1474552",
   "branch": "main",
-  "data_commit": "2026-12-29T19:12:14Z",
+  "data_commit": "2026-12-29T19:30:44Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "422fe2f",
+    "data": "2026-12-29",
+    "assunto": "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)"
+   },
    {
     "sha": "c314b68",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "5318ba9",
     "data": "2026-12-27",
     "assunto": "[NAO APLICAR AINDA] fix(banco): registro de login, auditoria e histórico deixa de ser apagado (#950)"
-   },
-   {
-    "sha": "824ada7",
-    "data": "2026-12-27",
-    "assunto": "docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)"
    }
   ],
   "arquivos_mudados_7d": 499,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 273
+    "mudancas": 274
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -301,22 +301,22 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 5
+    "commits": 291
    },
    {
     "autor": "github-actions[bot]",
     "commits": 5
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 4
    }
   ]
  },
  "contagens": {
   "arquivos_total": 2457,
   "arquivos_codigo": 1726,
-  "linhas_codigo": 233644,
+  "linhas_codigo": 233683,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -416,7 +416,7 @@
   },
   "src/components": {
    "arquivos": 418,
-   "linhas": 49695
+   "linhas": 49716
   },
   "src/contexts": {
    "arquivos": 7,
@@ -428,7 +428,7 @@
   },
   "src/hooks": {
    "arquivos": 418,
-   "linhas": 54824
+   "linhas": 54842
   },
   "src/integrations": {
    "arquivos": 4,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c314b689bb` · branch `main` · 2026-12-29 19:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `422fe2fd0e` · branch `main` · 2026-12-29 19:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3233,7 +3233,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5412 testes em 617 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5414 testes em 617 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3286,9 +3286,9 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useWavoipCall.coverage.test.tsx` | 18 | useWavoipCall · checks configuration on mount (connected) · checkConfiguration when not connected sets disconnected · checkConfiguration with supabase error sets error state … |
 | `src/lib/__tests__/security-alerts-presets.test.ts` | 18 | security-alerts-presets · loadPresets · retorna [] quando storage vazio · retorna [] quando JSON inválido … |
 | `supabase/functions/send-notification/__tests__/contrato.test.ts` | 18 | send-notification: payload valido passa no schema · send-notification: payload valido nao cai em 422 · send-notification: chave extra (metadata) segue ignorada · send-notification: corpo vazio devolve 422 apontando os tres obrigatorios … |
+| `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 17 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
 | `src/hooks/__tests__/useClientErrors.test.tsx` | 17 | clientErrorTypeLabel · traduz os tipos conhecidos · tipo desconhecido aparece cru · useClientErrors … |
 | `src/lib/__tests__/softphone-utils.test.ts` | 17 | formatCallDuration · formats 0 seconds · formats under a minute · formats exact minutes … |
-| `src/hooks/__tests__/useAgentRanking.coverage.test.tsx` | 16 | useAgentRanking (coverage) · exposes the read error instead of an empty ranking · clears the ranking error after the next successful read · fetches agent stats on mount and exposes data … |
 | `src/hooks/__tests__/useLDAPSync.test.tsx` | 16 | useLDAPSync · comeca carregando e monta com a configuracao padrao · hidrata a configuracao e o historico da edge · nunca expoe a senha guardada no Vault … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 16 | useLoginLockout · check_login_lockout RPC · returns unlocked for unknown email · returns locked after 5 failed attempts … |
 | `src/hooks/__tests__/useRecordings.coverage.test.tsx` | 16 | useRecordings (view gravacoes_lista) · lê a view sem filtro de papel e busca no banco, não só no que está na tela · resposta atrasada de uma busca antiga não substitui a atual · traz telefone, cliente, atendente, data, duração e origem, inclusive sem áudio … |
