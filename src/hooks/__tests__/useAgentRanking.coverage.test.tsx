@@ -13,6 +13,8 @@ const tableResults: Record<string, TableResult> = {};
 const singleResults: Record<string, TableResult> = {};
 // Escritas registradas, para provar em qual tabela o hook gravou.
 const inserts: Array<{ table: string; payload: unknown }> = [];
+// Filtros de origem lidos, para provar que as ligações antigas ficam fora.
+const orFilters: Array<{ table: string; expr: string }> = [];
 function setTable(name: string, data: unknown, error: unknown = null) {
   tableResults[name] = { data, error };
 }
@@ -36,6 +38,11 @@ function makeBuilder(table: string) {
   for (const m of chain) {
     builder[m] = vi.fn(() => builder);
   }
+  // `.or()` marca a origem lida; sem ele o teste não sabe se a tela filtrou as antigas.
+  builder.or = vi.fn((expr: string) => {
+    orFilters.push({ table, expr });
+    return builder;
+  });
   builder.maybeSingle = vi.fn(() => Promise.resolve(singleResult()));
   builder.single = vi.fn(() => Promise.resolve(singleResult()));
   builder.insert = vi.fn((payload: unknown) => {
@@ -76,6 +83,7 @@ describe('useAgentRanking (coverage)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     inserts.length = 0;
+    orFilters.length = 0;
     getUserMock.mockImplementation(() => Promise.resolve({ data: { user: { id: 'user-1' } }, error: null }));
     for (const k of Object.keys(tableResults)) delete tableResults[k];
     for (const k of Object.keys(singleResults)) delete singleResults[k];
@@ -118,6 +126,14 @@ describe('useAgentRanking (coverage)', () => {
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.agents.length).toBeGreaterThan(0);
     expect(result.current.performanceData.length).toBeGreaterThan(0);
+  });
+
+  it('deixa as ligações antigas fora do ranking', async () => {
+    const { result } = renderHook(() => useAgentRanking());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    const filtro = orFilters.filter((f) => f.table === 'call_sessions');
+    expect(filtro.length).toBeGreaterThan(0);
+    expect(filtro.every((f) => f.expr.includes('origem_sistema.neq.bitrix'))).toBe(true);
   });
 
   it('getGoalsForAgent returns saved goals and default fallback', async () => {

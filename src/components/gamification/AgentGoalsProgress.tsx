@@ -44,7 +44,9 @@ export function AgentGoalsProgress() {
           { data: sessions, error: sessionsError },
           { data: summaries, error: summariesError },
         ] = await Promise.all([
-          supabase.from('call_sessions').select('id, agent_name'),
+          // Metas medem a producao de agora: as ligacoes antigas do sistema anterior nao contam.
+          supabase.from('call_sessions').select('id, agent_name')
+            .or('origem_sistema.is.null,origem_sistema.neq.bitrix'),
           supabase
             .from('call_summaries')
             .select('call_session_id, customer_satisfaction, agent_performance_score'),
