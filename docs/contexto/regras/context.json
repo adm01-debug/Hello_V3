@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "86f0aa907230d72ce7223893d65565713b2e9398",
+  "sha": "b7f93d66493b5d69f8d03a8630ab630aab8e5925",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 20:47 UTC",
+  "generated_at": "2026-12-29 21:09 UTC",
   "files_total": 2512,
   "code_files": 2261,
-  "code_lines": 286869
+  "code_lines": 286971
  },
  "version": "1.3.2",
- "facts_hash": "3587cc702a3d6e6c",
+ "facts_hash": "3ef67f0eca4aa971",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47421,7 +47421,7 @@
   {
    "module": "src/hooks",
    "files": 418,
-   "lines": 54878,
+   "lines": 54919,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48162,7 +48162,7 @@
   {
    "module": "supabase/functions",
    "files": 421,
-   "lines": 52565,
+   "lines": 52626,
    "tables": [
     "accounts",
     "agent_goals",
@@ -56747,6 +56747,10 @@
    {
     "file": "src/hooks/useSipCall.ts",
     "msg": "Servidor SIP não disponível"
+   },
+   {
+    "file": "src/hooks/useSipCall.ts",
+    "msg": "Softphone indisponível nesta versão"
    },
    {
     "file": "src/hooks/useSipCall.ts",
@@ -71458,6 +71462,12 @@
    {
     "file": "src/hooks/useSipCall.ts",
     "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSipCall.ts",
+    "field": "status",
     "value": "disconnected",
     "kind": "escreve"
    },
@@ -83408,6 +83418,14 @@
    {
     "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
     "name": "connect fails when not configured"
+   },
+   {
+    "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    "name": "sem senha no navegador nao tenta registrar e explica o motivo"
+   },
+   {
+    "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+    "name": "tronco sem credencial no servidor nao tenta registrar"
    },
    {
     "file": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
@@ -95828,6 +95846,14 @@
    {
     "file": "supabase/functions/sip-config/__tests__/contrato.test.ts",
     "name": "sip-config (handler): action check responde 200 com o trunk do agente"
+   },
+   {
+    "file": "supabase/functions/sip-config/__tests__/contrato.test.ts",
+    "name": "sip-config (handler): a senha do Vault nao vai no corpo e a linha e registravel"
+   },
+   {
+    "file": "supabase/functions/sip-config/__tests__/contrato.test.ts",
+    "name": "sip-config (handler): tronco sem credencial no Vault nao e registravel"
    },
    {
     "file": "supabase/functions/sip-config/__tests__/contrato.test.ts",
@@ -139759,7 +139785,7 @@
   },
   "src/hooks/useSipCall.ts": {
    "path": "src/hooks/useSipCall.ts",
-   "lines": 487,
+   "lines": 498,
    "exports": [
     "type SipStatus",
     "interface IncomingCallInfo",
@@ -139782,6 +139808,7 @@
     "Registro SIP falhou: ${cause}",
     "SIP não registrado. Tente reconectar.",
     "Servidor SIP não disponível",
+    "Softphone indisponível nesta versão",
     "sem chamada SIP ativa"
    ],
    "enums": [
@@ -139804,6 +139831,11 @@
     {
      "field": "status",
      "value": "connecting",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
      "kind": "escreve"
     },
     {
@@ -144367,7 +144399,7 @@
   },
   "src/hooks/__tests__/useSipCall.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
-   "lines": 290,
+   "lines": 320,
    "is_test": true,
    "errors": [
     "REFER rejected"
@@ -144378,6 +144410,8 @@
     "connect succeeds and registers",
     "connect with failover shows warning",
     "connect fails when not configured",
+    "sem senha no navegador nao tenta registrar e explica o motivo",
+    "tronco sem credencial no servidor nao tenta registrar",
     "connect throws -> error state",
     "registration failed sets error",
     "handles UA lifecycle events (connected/disconnected/unregistered)",
@@ -162980,7 +163014,7 @@
   },
   "supabase/functions/sip-config/handler.ts": {
    "path": "supabase/functions/sip-config/handler.ts",
-   "lines": 168,
+   "lines": 171,
    "exports": [
     "function handler"
    ],
@@ -163034,17 +163068,20 @@
   },
   "supabase/functions/sip-config/__tests__/contrato.test.ts": {
    "path": "supabase/functions/sip-config/__tests__/contrato.test.ts",
-   "lines": 198,
+   "lines": 256,
    "is_test": true,
    "rule_comments": [
     "// A validacao acontece em handler.ts (`validateBody` com `SipConfigBodySchema`,",
     "`source: 'trunk'`, que so existe depois da validacao.",
+    "E381: a senha do tronco nao pode sair no corpo da resposta.",
     "5. Valor acima do limite do schema."
    ],
    "doc": "Contrato de corpo da edge sip-config. A validacao acontece em handler.ts (`validateBody` com `SipConfigBodySchema`, de `_shared/numeric-body-schemas.ts:67`), DEPOIS do 401 de Authorization e do 401 de sessao. Por isso todo teste manda Authorization — sem isso o 422 nunca seria exercitado. A ordem da …",
    "tests": [
     "sip-config: payload valido passa no schema",
     "sip-config (handler): action check responde 200 com o trunk do agente",
+    "sip-config (handler): a senha do Vault nao vai no corpo e a linha e registravel",
+    "sip-config (handler): tronco sem credencial no Vault nao e registravel",
     "sip-config: schema nao tem campo obrigatorio (o unico campo e optional)",
     "sip-config (handler): corpo vazio nao e 422 — cai no default action=",
     "sip-config (handler): action de tipo errado devolve 422",
@@ -169623,10 +169660,23 @@
   }
  },
  "git": {
-  "sha": "86f0aa907230d72ce7223893d65565713b2e9398",
+  "sha": "b7f93d66493b5d69f8d03a8630ab630aab8e5925",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "b7f93d6",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(sip): a senha do tronco nao sai mais para o navegador (#987)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/hooks/__tests__/useSipCall.coverage.test.tsx",
+     "src/hooks/useSipCall.ts",
+     "supabase/functions/sip-config/__tests__/contrato.test.ts",
+     "supabase/functions/sip-config/handler.ts"
+    ]
+   },
    {
     "sha": "86f0aa9",
     "date": "2026-12-29",
@@ -170082,38 +170132,12 @@
      "supabase/voltas/20261227_teto_diario_ia.sql",
      "tests/e2e/performance.spec.ts"
     ]
-   },
-   {
-    "sha": "5318ba9",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "[NAO APLICAR AINDA] fix(banco): registro de login, auditoria e histórico deixa de ser apagado (#950)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/edge-functions/README.md",
-     "scripts/ci/apply-migrations.sh",
-     "src/components/settings/SystemMaintenancePanel.tsx",
-     "src/pages/ConcurrencyConflicts.tsx",
-     "src/pages/__tests__/ConcurrencyConflicts.test.tsx",
-     "supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts",
-     "supabase/functions/cleanup-lock-conflicts/__tests__/desativada_test.ts",
-     "supabase/functions/cleanup-lock-conflicts/index.test.ts",
-     "supabase/functions/cleanup-lock-conflicts/index.ts",
-     "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-     "supabase/functions/database-cleanup/index.ts",
-     "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/etapa_226_webhook_inbox_rls_test.sql",
-     "supabase/tests/registros_nao_se_apagam_rls_test.sql",
-     "supabase/tests/retencao_logs_rls_test.sql",
-     "supabase/voltas/20261227_registros.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/manifest.json",
-    11
+    10
    ],
    [
     "docs/edge-functions/README.md",
@@ -170121,7 +170145,7 @@
    ],
    [
     "docs/agentes/banco.md",
-    5
+    4
    ],
    [
     "docs/agentes/telefonia-voip.md",
@@ -170145,14 +170169,6 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "src/components/settings/SystemMaintenancePanel.tsx",
-    3
-   ],
-   [
-    "supabase/tests/registros_nao_se_apagam_rls_test.sql",
     3
    ],
    [
@@ -170189,6 +170205,14 @@
    ],
    [
     "src/pages/__tests__/Recordings.pagination.test.tsx",
+    2
+   ],
+   [
+    "supabase/functions/login-attempt/__tests__/login.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/login-attempt/index.ts",
     2
    ]
   ]

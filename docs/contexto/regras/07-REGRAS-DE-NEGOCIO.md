@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `86f0aa9072` · branch `main` · 2026-12-29 20:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b7f93d6649` · branch `main` · 2026-12-29 21:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3181,7 +3181,7 @@ _nenhum item encontrado_
 | Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +300 linhas — lista completa em `context.json` | |
+| … +301 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3234,7 +3234,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5421 testes em 618 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5425 testes em 618 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3273,6 +3273,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
 | `supabase/functions/ldap-sync/__tests__/contrato.test.ts` | 21 | ldap-sync: payload valido passa no schema · ldap-sync (handler): action get-config responde 200 com a configuracao · ldap-sync (handler): action save-config com config aninhada responde 200 · ldap-sync: chave extra dentro de config segue aceita (passthrough, A-129) … |
 | `supabase/functions/transcribe-recording/__tests__/transcricao.test.ts` | 21 | com permissao: registra o pedido, usa o arquivo do banco e guarda o texto · gravacao sem ligacao tambem fica guardada · sem permissao: 403, e o audio nao e baixado nem enviado · publicada antes da migration: 500, sem ler, enviar nem guardar nada … |
+| `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 20 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
 | `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 20 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
 | `src/hooks/__tests__/useExtensionsAdmin.test.tsx` | 19 | useExtensionsAdmin · sem filtro devolve todos os ramais · repassa o estado de carregamento · estatisticas separam online, sem trunk e media de saude … |
@@ -3283,7 +3284,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useQueueMetrics.coverage.test.tsx` | 18 | useQueueMetrics · fetches metrics and computes values · conta em espera apenas chamadas on_hold, nunca um status inventado · checkGoalStatus handles gte and lte operators … |
 | `src/hooks/__tests__/useSecurityAlertNotifications.test.tsx` | 18 | useSecurityAlertNotifications · carrega a primeira pagina e expoe os alertas · sempre filtra categoria security e janela de 30 dias · filtro de origem vira eq em source_type … |
 | `src/hooks/__tests__/useSecurityHooks.test.ts` | 18 | usePermissions · Permission checking logic · hasPermission returns true for existing permission · hasPermission returns false for missing permission … |
-| `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 18 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
 | `src/hooks/__tests__/useWavoipCall.coverage.test.tsx` | 18 | useWavoipCall · checks configuration on mount (connected) · checkConfiguration when not connected sets disconnected · checkConfiguration with supabase error sets error state … |
 | `src/lib/__tests__/security-alerts-presets.test.ts` | 18 | security-alerts-presets · loadPresets · retorna [] quando storage vazio · retorna [] quando JSON inválido … |
 | `supabase/functions/send-notification/__tests__/contrato.test.ts` | 18 | send-notification: payload valido passa no schema · send-notification: payload valido nao cai em 422 · send-notification: chave extra (metadata) segue ignorada · send-notification: corpo vazio devolve 422 apontando os tres obrigatorios … |
@@ -3334,6 +3334,7 @@ _nenhum item encontrado_
 | `supabase/functions/export-data-lake/__tests__/contrato.test.ts` | 14 | export-data-lake: payload valido passa no schema · export-data-lake (handler): payload valido responde 200 com o export_id · export-data-lake (handler): format ausente cai no default ndjson · export-data-lake (handler): corpo vazio nao vira 422 — cai no 400 de negocio … |
 | `supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts` | 14 | notify-blocked-ip: payload valido passa no schema · notify-blocked-ip: payload valido nao cai em 422 · notify-blocked-ip: opcional ausente ou null segue aceito · notify-blocked-ip: ip e timestamp ausentes devolvem 422 apontando os dois … |
 | `supabase/functions/notify-new-device/__tests__/contrato.test.ts` | 14 | notify-new-device: payload valido passa no schema · notify-new-device: payload valido nao cai em 422 · notify-new-device: opcional ausente ou null segue aceito · notify-new-device: ip e timestamp ausentes devolvem 422 apontando os dois … |
+| `supabase/functions/sip-config/__tests__/contrato.test.ts` | 14 | sip-config: payload valido passa no schema · sip-config (handler): action check responde 200 com o trunk do agente · sip-config (handler): a senha do Vault nao vai no corpo e a linha e registravel · sip-config (handler): tronco sem credencial no Vault nao e registravel … |
 | `supabase/functions/translate-summary/__tests__/contrato.test.ts` | 14 | translate-summary: payload valido passa no schema · translate-summary (handler): payload valido responde 200 com a traducao em cache · translate-summary: corpo vazio passa no schema e para no guard 400 da edge · translate-summary: so targetLang tambem para no guard 400 da edge … |
 | `supabase/functions/verify-voice/__tests__/contrato.test.ts` | 14 | verify-voice: payload valido passa no schema · verify-voice (handler): payload valido responde 200 com o veredito · verify-voice: corpo vazio passa no schema e para no guard 400 da edge · verify-voice: embedding vazio ou curto demais para no guard 400, nao em 422 … |
 | `supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts` | 14 | voip-diagnostic-voice-qa: payload valido passa no schema · voip-diagnostic-voice-qa: period ausente ou null segue opcional · voip-diagnostic-voice-qa: chave extra segue ignorada (schema nao-estrito) · voip-diagnostic-voice-qa (handler): payload valido responde 200, nao 422 … |
@@ -3374,7 +3375,6 @@ _nenhum item encontrado_
 | `supabase/functions/record-consent/__tests__/contrato.test.ts` | 12 | record-consent: payload valido passa no schema · record-consent: opcional ausente, null e chave extra seguem aceitos · record-consent: payload valido nao cai em 422 · record-consent: corpo vazio devolve 422 apontando channel e consent_type … |
 | `supabase/functions/request-password-reset/__tests__/contrato.test.ts` | 12 | request-password-reset: payload valido passa no schema e normaliza · request-password-reset: payload valido nao cai em 422 · request-password-reset: email ausente devolve 422 apontando email · request-password-reset: email numero devolve 422 … |
 | `supabase/functions/send-survey/__tests__/contrato.test.ts` | 12 | send-survey: payload valido passa no schema · send-survey (handler): payload valido responde 200 com o response_id · send-survey (handler): corpo vazio nao vira 422 — cai no 400 de negocio · send-survey (handler): survey_id de tipo errado devolve 422 apontando survey_id … |
-| `supabase/functions/sip-config/__tests__/contrato.test.ts` | 12 | sip-config: payload valido passa no schema · sip-config (handler): action check responde 200 com o trunk do agente · sip-config: schema nao tem campo obrigatorio (o unico campo e optional) · sip-config (handler): corpo vazio nao e 422 — cai no default action= … |
 | `supabase/functions/voice-command/__tests__/contrato.test.ts` | 12 | voice-command: payload valido passa no schema · voice-command (handler): payload valido responde 200 com o comando interpretado · voice-command: corpo vazio passa no schema e para no guard 400 da edge · voice-command: audio de tipo errado devolve 422 … |
 | `supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts` | 12 | whatsapp-rewrite: payload valido passa no schema · whatsapp-rewrite: payload valido nao cai em 422 · whatsapp-rewrite: message ausente devolve 422 apontando message · whatsapp-rewrite: message numero devolve 422 … |
 | `src/components/ui/__tests__/search-input.test.tsx` | 11 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |

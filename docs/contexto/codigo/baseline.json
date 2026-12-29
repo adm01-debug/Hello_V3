@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "86f0aa907230d72ce7223893d65565713b2e9398",
+  "commit": "b7f93d66493b5d69f8d03a8630ab630aab8e5925",
   "branch": "main",
-  "data_commit": "2026-12-29T17:46:38-03:00",
+  "data_commit": "2026-12-29T21:08:41Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b7f93d6",
+    "data": "2026-12-29",
+    "assunto": "fix(sip): a senha do tronco nao sai mais para o navegador (#987)"
+   },
    {
     "sha": "86f0aa9",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "e54eb1f",
     "data": "2026-12-27",
     "assunto": "fix(ci): testes de navegador usam banco fictício, e a foto da tela só sai na falha (#962)"
-   },
-   {
-    "sha": "07fe37d",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): publicação de funções parte da última que deu certo (#963)"
    }
   ],
-  "arquivos_mudados_7d": 511,
+  "arquivos_mudados_7d": 513,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 276
+    "mudancas": 277
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -160,12 +160,12 @@
     "mudancas": 62
    },
    {
-    "pasta": "src/components/calls",
+    "pasta": "docs/edge-functions/README.md",
     "mudancas": 61
    },
    {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 60
+    "pasta": "src/components/calls",
+    "mudancas": 61
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/hooks/useSipCall.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/Recordings.tsx",
     "mudancas": 7
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "scripts/ci/apply-migrations.sh",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2462,
   "arquivos_codigo": 1727,
-  "linhas_codigo": 233815,
+  "linhas_codigo": 233917,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -428,7 +428,7 @@
   },
   "src/hooks": {
    "arquivos": 418,
-   "linhas": 54878
+   "linhas": 54919
   },
   "src/integrations": {
    "arquivos": 4,
@@ -456,7 +456,7 @@
   },
   "supabase/functions": {
    "arquivos": 421,
-   "linhas": 52565
+   "linhas": 52626
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -517,12 +517,12 @@
    "linhas": 503
   },
   {
-   "arquivo": "src/pages/Settings.tsx",
-   "linhas": 494
+   "arquivo": "src/hooks/useSipCall.ts",
+   "linhas": 498
   },
   {
-   "arquivo": "src/hooks/useSipCall.ts",
-   "linhas": 487
+   "arquivo": "src/pages/Settings.tsx",
+   "linhas": 494
   },
   {
    "arquivo": "src/hooks/useMultiChannelCall.ts",

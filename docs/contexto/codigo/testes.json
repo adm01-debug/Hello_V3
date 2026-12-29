@@ -2312,11 +2312,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSipCall.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 290,
+   "linhas": 320,
    "testa": [
     "src/hooks/useSipCall.ts"
    ],
-   "casos": 17
+   "casos": 19
   },
   {
    "arquivo": "src/hooks/__tests__/useSkills.coverage.test.tsx",
@@ -5375,14 +5375,14 @@
   {
    "arquivo": "supabase/functions/sip-config/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 198,
+   "linhas": 256,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/numeric-body-schemas.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/sip-config/handler.ts"
    ],
-   "casos": 12
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/teams-fetch-recordings/__tests__/contrato.test.ts",

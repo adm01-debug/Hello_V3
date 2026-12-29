@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `86f0aa907230d72ce7223893d65565713b2e9398` (2026-12-29T17:46:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b7f93d66493b5d69f8d03a8630ab630aab8e5925` (2026-12-29T21:08:41Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2462 |
 | arquivos_codigo | 1727 |
-| linhas_codigo | 233815 |
+| linhas_codigo | 233917 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -403,14 +403,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14484 nós · 36183 arestas · 1222 comunidades · grafo do commit `86f0aa90`
-- comunidades maiores: vitest (351), comBackendFalso (332), lucide-react (319), supabase/client.ts (306), cn (257), react (255), buildCorsHeaders (212), traceHeaders (190), usePageTitle.ts (179), badge.tsx (158), @tanstack/react-query (157), validateBody (141)
+- 14486 nós · 36187 arestas · 1231 comunidades · grafo do commit `b7f93d66`
+- comunidades maiores: lucide-react (359), comBackendFalso (345), cn (275), vitest (251), supabase/client.ts (239), react (232), react-router-dom (176), @tanstack/react-query (175), buildCorsHeaders (166), resilience.ts (162), sonner (147), useAuthContext (142)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), getCorrelationId() (supabase/functions/_shared/errors.ts), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (127)
-- docs/edge-functions/README.md (60)
+- docs/edge-functions/README.md (61)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (32)
 - docs/qa/04-PLANO.md (17)
@@ -470,6 +470,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `b7f93d6` fix(sip): a senha do tronco nao sai mais para o navegador (#987)
 - 2026-12-29 `86f0aa9` chore(banco): completa a pausa da exportação diária em arquivo (#979)
 - 2026-12-29 `d34bdbc` doc: runbook de reversao de migration com o ensaio de 29/12 (#985)
 - 2026-12-29 `dea466c` fix: senha sozinha nao entra mais em conta com segundo fator (#984)
@@ -484,7 +485,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `7ec5ea6` feat(banco): tentativas de login contadas por conta e endereço (#976)
 - 2026-12-28 `bbeab16` feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)
 - 2026-12-28 `76b34e9` feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)
-- 2026-12-28 `090154b` feat(login): a tela entra pela função de login (#974)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -4473,7 +4473,7 @@
    "hooks_exportados": [
     "useSipCall"
    ],
-   "linhas": 487,
+   "linhas": 498,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
