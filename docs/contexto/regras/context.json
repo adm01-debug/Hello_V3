@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dea466c88a725a7e63e85ae95361f2e77f3c9a52",
+  "sha": "86f0aa907230d72ce7223893d65565713b2e9398",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 20:08 UTC",
-  "files_total": 2508,
-  "code_files": 2258,
-  "code_lines": 286810
+  "generated_at": "2026-12-29 20:47 UTC",
+  "files_total": 2512,
+  "code_files": 2261,
+  "code_lines": 286869
  },
  "version": "1.3.2",
- "facts_hash": "f6c428a5c5923cdc",
+ "facts_hash": "3587cc702a3d6e6c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -206,7 +206,7 @@
   "languages": {
    ".ts": 895,
    ".tsx": 773,
-   ".sql": 530,
+   ".sql": 533,
    ".mjs": 49,
    ".py": 9,
    ".js": 2
@@ -35191,6 +35191,7 @@
    "supabase/migrations/20261229100000_numeros_e_segredos.sql",
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229111000_atendente_por_codigo.sql",
+   "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35242,6 +35243,7 @@
    "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
    "supabase/tests/etapa_330_policies_identicas_test.sql",
    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
+   "supabase/tests/exportacao_diaria_parada_rls_test.sql",
    "supabase/tests/geo_tables_retroativo_rls_test.sql",
    "supabase/tests/geo_write_policies_rls_test.sql",
    "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -35312,6 +35314,7 @@
    "supabase/voltas/20261227_texto_segue_o_audio.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
    "supabase/voltas/20261229_atendente_por_codigo.sql",
+   "supabase/voltas/20261229_exportacao_diaria_parada.sql",
    "supabase/voltas/20261229_numeros_e_segredos.sql",
    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
    "src/integrations/supabase/types.ts"
@@ -48392,8 +48395,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 400,
-   "lines": 32034,
+   "files": 401,
+   "lines": 32054,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48501,8 +48504,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 101,
-   "lines": 12949,
+   "files": 102,
+   "lines": 12983,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48555,6 +48558,7 @@
     "supabase/tests/etapa_329_rls_subselect_auth_uid_test.sql",
     "supabase/tests/etapa_330_policies_identicas_test.sql",
     "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
+    "supabase/tests/exportacao_diaria_parada_rls_test.sql",
     "supabase/tests/geo_tables_retroativo_rls_test.sql",
     "supabase/tests/geo_write_policies_rls_test.sql",
     "supabase/tests/goals_achieved_notification_rls_test.sql",
@@ -48587,14 +48591,13 @@
     "supabase/tests/queue_skill_requirements_rls_test.sql",
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
     "supabase/tests/recurring_holidays_rls_test.sql",
-    "supabase/tests/redaction_log_rls_test.sql",
-    "supabase/tests/registro_guarda_anterior_rls_test.sql"
+    "supabase/tests/redaction_log_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 17,
-   "lines": 878,
+   "files": 18,
+   "lines": 883,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48616,6 +48619,7 @@
     "supabase/voltas/20261227_texto_segue_o_audio.sql",
     "supabase/voltas/20261227_transcricao_automatica.sql",
     "supabase/voltas/20261229_atendente_por_codigo.sql",
+    "supabase/voltas/20261229_exportacao_diaria_parada.sql",
     "supabase/voltas/20261229_numeros_e_segredos.sql",
     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
    ]
@@ -168489,6 +168493,10 @@
    "path": "supabase/migrations/20261229111000_atendente_por_codigo.sql",
    "lines": 140
   },
+  "supabase/migrations/20261229120000_exportacao_diaria_parada.sql": {
+   "path": "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
+   "lines": 20
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -168840,6 +168848,11 @@
    "lines": 60,
    "is_test": true,
    "uses_service_role": true
+  },
+  "supabase/tests/exportacao_diaria_parada_rls_test.sql": {
+   "path": "supabase/tests/exportacao_diaria_parada_rls_test.sql",
+   "lines": 34,
+   "is_test": true
   },
   "supabase/tests/geo_tables_retroativo_rls_test.sql": {
    "path": "supabase/tests/geo_tables_retroativo_rls_test.sql",
@@ -169294,6 +169307,10 @@
    "path": "supabase/voltas/20261229_atendente_por_codigo.sql",
    "lines": 58
   },
+  "supabase/voltas/20261229_exportacao_diaria_parada.sql": {
+   "path": "supabase/voltas/20261229_exportacao_diaria_parada.sql",
+   "lines": 5
+  },
   "supabase/voltas/20261229_numeros_e_segredos.sql": {
    "path": "supabase/voltas/20261229_numeros_e_segredos.sql",
    "lines": 53
@@ -169606,10 +169623,34 @@
   }
  },
  "git": {
-  "sha": "dea466c88a725a7e63e85ae95361f2e77f3c9a52",
+  "sha": "86f0aa907230d72ce7223893d65565713b2e9398",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "86f0aa9",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(banco): completa a pausa da exportação diária em arquivo (#979)",
+    "files": [
+     "docs/agentes/banco.md",
+     "docs/agentes/telefonia-voip.md",
+     "scripts/ci/testes-em-producao.txt",
+     "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/exportacao_diaria_parada_rls_test.sql",
+     "supabase/voltas/20261229_exportacao_diaria_parada.sql"
+    ]
+   },
+   {
+    "sha": "d34bdbc",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "doc: runbook de reversao de migration com o ensaio de 29/12 (#985)",
+    "files": [
+     "docs/runbooks/reversao-de-migration.md"
+    ]
+   },
    {
     "sha": "dea466c",
     "date": "2026-12-29",
@@ -170067,41 +170108,12 @@
      "supabase/tests/retencao_logs_rls_test.sql",
      "supabase/voltas/20261227_registros.sql"
     ]
-   },
-   {
-    "sha": "824ada7",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "docs(banco): guarda as quatro migrations aplicadas que não têm arquivo na main (#954)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/banco/aplicadas-sem-arquivo/20261123030000_hold_time_from_events.sql",
-     "docs/banco/aplicadas-sem-arquivo/20261127140000_create_geo_tables_retroativo.sql",
-     "docs/banco/aplicadas-sem-arquivo/20261204170000_call_scorecards_transicao_status.sql",
-     "docs/banco/aplicadas-sem-arquivo/20261205090000_hold_events_orfaos.sql",
-     "docs/banco/aplicadas-sem-arquivo/README.md",
-     "docs/banco/aplicadas-sem-arquivo/indice.json",
-     "scripts/ci/check-migrations.mjs"
-    ]
-   },
-   {
-    "sha": "ef704fb",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): o deploy publica a função quando muda qualquer arquivo que ela carrega (#955)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/deploy-edge.yml",
-     "docs/agentes/edge-functions.md",
-     "scripts/ci/__tests__/edges-a-publicar.test.mjs",
-     "scripts/ci/edges-a-publicar.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/manifest.json",
-    10
+    11
    ],
    [
     "docs/edge-functions/README.md",
@@ -170112,15 +170124,15 @@
     5
    ],
    [
-    ".github/workflows/ci.yml",
-    5
-   ],
-   [
-    "docs/agentes/edge-functions.md",
+    "docs/agentes/telefonia-voip.md",
     4
    ],
    [
-    "docs/agentes/telefonia-voip.md",
+    ".github/workflows/ci.yml",
+    4
+   ],
+   [
+    "scripts/ci/testes-em-producao.txt",
     3
    ],
    [
@@ -170141,6 +170153,10 @@
    ],
    [
     "supabase/tests/registros_nao_se_apagam_rls_test.sql",
+    3
+   ],
+   [
+    "docs/agentes/edge-functions.md",
     3
    ],
    [
@@ -170173,10 +170189,6 @@
    ],
    [
     "src/pages/__tests__/Recordings.pagination.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/__tests__/login.test.ts",
     2
    ]
   ]

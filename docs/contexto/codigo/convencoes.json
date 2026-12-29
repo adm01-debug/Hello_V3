@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(banco): completa a pausa da exportação diária em arquivo (#979)",
+   "doc: runbook de reversao de migration com o ensaio de 29/12 (#985)",
    "fix: senha sozinha nao entra mais em conta com segundo fator (#984)",
    "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)",
-   "fix(alertas): falha de leitura aparece como erro, nao como zero (#982)",
-   "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)",
-   "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)"
+   "fix(alertas): falha de leitura aparece como erro, nao como zero (#982)"
   ]
  },
  "pr_template": null,
