@@ -102,8 +102,8 @@ begin
   update public.user_profiles set colaborador_origem_id = pg_temp.id('c_ivo') where id = pg_temp.id('ivo');
 
   -- Quatro ligacoes do Hello com audio, uma gravacao sem ligacao.
-  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, started_at, status, duration_seconds)
-  select pg_temp.id('s_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', now(), 'completed', 30
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, started_at, status, duration_seconds)
+  select pg_temp.id('s_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', 'agente:' || pg_temp.id('a_' || p), now(), 'completed', 30
     from unnest(array['ana','beto','caio','edu']) p;
   insert into public.call_recordings (id, call_session_id, file_path)
   select pg_temp.id('r_' || p), pg_temp.id('s_' || p),
@@ -418,8 +418,8 @@ begin
   perform set_config('role', 'none', true);
 
   -- ---- ligacao sem audio: arquiva com motivo e autor, nao apaga ----------------
-  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, started_at, status, duration_seconds)
-  select pg_temp.id('m_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', now(),
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, started_at, status, duration_seconds)
+  select pg_temp.id('m_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', 'agente:' || pg_temp.id('a_' || p), now(),
          case when p = 'caio' then 'active' else 'missed' end, 0
     from unnest(array['ana','beto','caio']) p;
   foreach v_pessoa in array array['ana','gil','duda'] loop

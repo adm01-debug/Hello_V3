@@ -219,6 +219,11 @@ describe('useAgentRanking (coverage)', () => {
     setTable('agent_goals', null, { message: 'fail' });
     await act(async () => { await result.current.saveGoals(); });
     expect(toast.error).toHaveBeenCalledWith('Erro ao salvar metas');
+
+    setTable('agent_goals', null, { code: '42501', message: 'new row violates row-level security policy' });
+    await act(async () => { await result.current.saveGoals(); });
+    expect(toast.error).toHaveBeenLastCalledWith('Só o gestor direto ou o administrador muda a meta desta pessoa');
+    expect(result.current.editingGoals).not.toBeNull();
   });
 
   it('fetchAgentStats handles sessions error', async () => {

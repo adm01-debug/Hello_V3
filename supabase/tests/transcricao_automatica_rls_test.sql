@@ -74,12 +74,12 @@ begin
   delete from public.user_roles where user_id in (select id from t_ids);
   insert into public.user_roles (user_id, role) select pg_temp.id(p), (case p when 'duda' then 'admin' else 'agent' end)::public.app_role from unnest(array['ana','beto','duda']) p;
 
-  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, status)
-  select pg_temp.id('s_' || p), 'Cliente ficticio', '0', initcap(p) || ' Tra', 'completed' from unnest(array['ana','beto']) p;
-  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, status, origem_sistema, origem_ref)
-  values (pg_temp.id('s_velha'), 'Cliente ficticio', '0', 'Ana Tra', 'completed', 'bitrix', 'tra-1');
-  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, status, arquivada_em, arquivada_por, arquivo_motivo)
-  values (pg_temp.id('s_arq'), 'Cliente ficticio', '0', 'Ana Tra', 'completed', now(), pg_temp.id('duda'), 'ligacao de teste');
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, status)
+  select pg_temp.id('s_' || p), 'Cliente ficticio', '0', initcap(p) || ' Tra', 'agente:' || pg_temp.id('a_' || p), 'completed' from unnest(array['ana','beto']) p;
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, status, origem_sistema, origem_ref)
+  values (pg_temp.id('s_velha'), 'Cliente ficticio', '0', 'Ana Tra', 'agente:' || pg_temp.id('a_ana'), 'completed', 'bitrix', 'tra-1');
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, status, arquivada_em, arquivada_por, arquivo_motivo)
+  values (pg_temp.id('s_arq'), 'Cliente ficticio', '0', 'Ana Tra', 'agente:' || pg_temp.id('a_ana'), 'completed', now(), pg_temp.id('duda'), 'ligacao de teste');
   -- g1 a g6: novas, 400 s cada, da ana (impares) e do beto (pares), uma por minuto.
   insert into public.call_recordings (id, call_session_id, file_path, duration_seconds, created_at)
   select pg_temp.id('g' || n), pg_temp.id(case when n % 2 = 1 then 's_ana' else 's_beto' end), format('recordings/tra-g%s.webm', n), 400, now() - interval '30 minutes' + n * interval '1 minute'
