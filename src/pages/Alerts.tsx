@@ -1,4 +1,4 @@
-import { Filter, Users, Phone, RefreshCw } from 'lucide-react';
+import { Filter, Users, Phone, RefreshCw, AlertCircle } from 'lucide-react';
 import { AlertsTrendChart } from '@/components/alerts/AlertsTrendChart';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -37,6 +37,18 @@ export default function Alerts() {
           contactPendingCount={alerts.contactPendingCount}
           callUnreadCount={alerts.callUnreadCount}
         />
+
+        {alerts.readError && (
+          <div role="alert" className="flex items-center justify-between gap-4 rounded-lg border border-destructive/50 bg-destructive/10 p-4">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="h-5 w-5 text-destructive" />
+              <p className="text-sm">{alerts.readError}</p>
+            </div>
+            <Button variant="outline" size="sm" onClick={() => alerts.fetchAllAlerts()}>
+              <RefreshCw className="h-4 w-4 mr-2" />Tentar novamente
+            </Button>
+          </div>
+        )}
 
         <AlertsTrendChart />
 
