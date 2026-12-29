@@ -1178,6 +1178,82 @@
       "observacao": "Registro de login, bloqueio, auditoria e seguranca nao se apaga nem com a chave do servidor."
     },
     {
+      "arquivo": "20261227080000_texto_das_ligacoes_antigas.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "transcricoes_antigas"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_antiga"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ligacoes_com_texto"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "carga_bitrix_textos"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_trechos_validos"
+        }
+      ],
+      "observacao": "Texto das ligacoes do sistema anterior, com o acesso da gravacao. Nao carrega dado."
+    },
+    {
+      "arquivo": "20261227100000_auditoria_recuperada.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "auditoria_recuperar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "auditoria_recuperar_linhas"
+        }
+      ],
+      "observacao": "Recebe e confere a auditoria da copia de 01/12/2026. As linhas nao estao no repositorio."
+    },
+    {
+      "arquivo": "20261227110000_registro_guarda_anterior.sql",
+      "objetos": [
+        {
+          "tipo": "trigger",
+          "nome": "registro_guarda_anterior"
+        }
+      ],
+      "observacao": "Alterar registro de login, bloqueio, auditoria, seguranca ou contador guarda o valor anterior."
+    },
+    {
+      "arquivo": "20261227070000_transcricao_automatica.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "transcricao_gastos"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "transcricao_meses"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_pendentes"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_config"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_conferir_config"
+        }
+      ],
+      "observacao": "Transcricao automatica das ligacoes novas, com teto de US$ por mes. Aplicar antes de publicar a transcribe-recording nova."
+    },
+    {
       "arquivo": "20261227113000_retencao_parada.sql",
       "objetos": [
         {

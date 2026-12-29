@@ -24,6 +24,7 @@ type Mundo = {
   /** Trecho da URL que o banco responde com erro. */
   quebra?: string;
   limite?: boolean;
+  cabecalhos?: Record<string, string>;
 };
 
 async function pedir(corpo: unknown, m: Mundo = {}) {
@@ -49,7 +50,7 @@ async function pedir(corpo: unknown, m: Mundo = {}) {
   try {
     const res = await handler(new Request("http://local/x", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-real-ip": "192.0.2.7", "user-agent": "navegador" },
+      headers: { "content-type": "application/json", "user-agent": "navegador", ...(m.cabecalhos ?? { "cf-connecting-ip": "192.0.2.7" }) },
       body: JSON.stringify(corpo),
     })) as Response;
     const texto = await res.text();
@@ -72,6 +73,14 @@ Deno.test("senha certa: devolve a sessao, sem guardar em cache, e conclui a rese
   assertEquals(r.feito, ["login_reservar", "auth:token", "login_concluir"]);
   assertEquals(r.corpos["login_reservar"], { p_email: "ana@teste.local", p_endereco: "192.0.2.7", p_navegador: "navegador" });
   assertEquals(concluida(r), { p_reserva: "r1", p_situacao: "certa" });
+});
+
+Deno.test("o endereco e o que o Cloudflare viu, e nao o que o cliente escreveu", async () => {
+  const forjados = { "x-forwarded-for": "198.51.100.1", "x-real-ip": "198.51.100.1" };
+  const de = async (cabecalhos: Record<string, string>) => (((await entrar({ cabecalhos })).corpos["login_reservar"]) as { p_endereco: string }).p_endereco;
+  assertEquals(await de({ ...forjados, "cf-connecting-ip": "192.0.2.7" }), "192.0.2.7");
+  assertEquals(await de(forjados), "0.0.0.0");
+  assertEquals(await de({ ...forjados, "cf-connecting-ip": "casa.exemplo/api" }), "0.0.0.0");
 });
 
 Deno.test("senha errada: 401 com quantas faltam", async () => {
