@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -30,6 +30,7 @@
 | 12 | `expires_at` | `timestamp with time zone` | sim |  |  |  |
 | 13 | `revoked_at` | `timestamp with time zone` | sim |  |  |  |
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 15 | `criada_por` | `uuid` | sim | `auth.uid()` |  | Login que criou a linha pela tela. O banco preenche; o cliente nao escolhe. Nulo = entrou pelo servidor. |
 
 
 ## Constraints
@@ -71,10 +72,22 @@
 | USING | `is_admin_or_supervisor()` |
 | WITH CHECK |  |
 
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (contact_id IN ( SELECT c.id    FROM contacts c)) OR (criada_por IN ( SELECT logins_visiveis() AS logins_visiveis)))` |
+| WITH CHECK | `true` |
+
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| preenche_criada_por | BEFORE | INSERT OR UPDATE | ROW | enabled | public.preenche_criada_por |
 
 
 ## Grants

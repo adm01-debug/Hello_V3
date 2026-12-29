@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -95,6 +95,16 @@
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM accounts a   WHERE ((a.id = survey_responses.account_id) AND (a.csm_agent_name = get_user_agent_name()))))` |
 | WITH CHECK |  |
+
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (account_id IN ( SELECT a.id    FROM accounts a)) OR (call_session_id IN ( SELECT cs.id    FROM call_sessions cs)))` |
+| WITH CHECK | `true` |
 
 
 ## Triggers

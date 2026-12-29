@@ -372,6 +372,7 @@ Uso e tamanho em `stats.md`.
 | public.login_attempts | idx_login_attempts_created_brin | brin | created_at | não | sim |  |
 | public.login_attempts | idx_login_attempts_email_created | btree | email, created_at | não | sim |  |
 | public.login_attempts | idx_login_attempts_ip_created | btree | ip_address, created_at | não | sim |  |
+| public.login_attempts | idx_login_attempts_rede_created | btree | rede, created_at | não | sim |  |
 | public.login_attempts | login_attempts_pkey | btree | id | sim | sim |  |
 | public.manager_alerts | idx_manager_alerts_call_session_id | btree | call_session_id | não | sim |  |
 | public.manager_alerts | manager_alerts_pkey | btree | id | sim | sim |  |
@@ -531,6 +532,11 @@ Uso e tamanho em `stats.md`.
 | public.tracker_matches | idx_tracker_matches_tracker_id | btree | tracker_id | não | sim |  |
 | public.tracker_matches | tracker_matches_pkey | btree | id | sim | sim |  |
 | public.trackers | trackers_pkey | btree | id | sim | sim |  |
+| public.transcricao_gastos | idx_transcricao_gastos_gravacao | btree | gravacao_id | não | sim |  |
+| public.transcricao_gastos | idx_transcricao_gastos_mes | btree | mes | não | sim |  |
+| public.transcricao_gastos | transcricao_gastos_pkey | btree | reserva | sim | sim |  |
+| public.transcricao_meses | transcricao_meses_pkey | btree | mes | sim | sim |  |
+| public.transcricoes_antigas | transcricoes_antigas_pkey | btree | ligacao_id | sim | sim |  |
 | public.user_allowed_ips | idx_user_allowed_ips_user_id | btree | user_id | não | sim |  |
 | public.user_allowed_ips | user_allowed_ips_pkey | btree | id | sim | sim |  |
 | public.user_allowed_ips | user_allowed_ips_user_id_ip_address_key | btree | user_id, ip_address | sim | sim |  |

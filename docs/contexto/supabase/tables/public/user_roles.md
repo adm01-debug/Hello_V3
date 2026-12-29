@@ -80,6 +80,7 @@
 | trg_sync_profile_role | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.sync_profile_role_from_user_roles |
 | trg_user_roles_guard_ultimo_admin | BEFORE | DELETE OR UPDATE | ROW | enabled | public.user_roles_guard_ultimo_admin |
 | update_user_roles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_security_updated_at |
+| z_gestor_desligado_perde_papel | AFTER | INSERT OR UPDATE | STATEMENT | enabled | public.gestor_desligado_perde_papel |
 
 
 ## Grants

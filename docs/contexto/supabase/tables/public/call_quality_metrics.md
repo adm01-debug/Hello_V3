@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 6 |
+| policies | 7 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -32,6 +32,7 @@
 | 14 | `raw_samples` | `jsonb` | sim |  |  |  |
 | 15 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 16 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 17 | `atendente_ref` | `text` | sim |  |  | De quem e: agente:<agents.id>. Vem da ligacao, de quem esta logado ou do ramal; nunca do nome. Nulo = so o administrador. |
 
 
 ## Constraints
@@ -117,12 +118,23 @@
 | USING | `(is_admin_or_supervisor() OR (get_user_agent_name() = agent_name))` |
 | WITH CHECK |  |
 
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (call_session_id IN ( SELECT cs.id    FROM call_sessions cs)) OR (atendente_ref IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)))` |
+| WITH CHECK | `true` |
+
 
 ## Triggers
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | update_call_quality_metrics_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| zz_preenche_atendente_ref | BEFORE | INSERT OR UPDATE | ROW | enabled | public.registro_define_atendente |
 
 
 ## Grants

@@ -133,6 +133,8 @@
 | public.topic_detections | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.tracker_matches | call_session_id | public.call_sessions | id | CASCADE | NO ACTION |
 | public.tracker_matches | tracker_id | public.trackers | id | CASCADE | NO ACTION |
+| public.transcricao_gastos | gravacao_id | public.call_recordings | id | RESTRICT | NO ACTION |
+| public.transcricoes_antigas | ligacao_id | public.call_sessions | id | RESTRICT | NO ACTION |
 | public.user_allowed_ips | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_ip_restrictions | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.user_mfa_settings | user_id | auth.users | id | CASCADE | NO ACTION |

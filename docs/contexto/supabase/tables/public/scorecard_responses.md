@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -63,6 +63,16 @@
 | roles | authenticated |
 | USING | `(EXISTS ( SELECT 1    FROM call_scorecards cs   WHERE ((cs.id = scorecard_responses.scorecard_id) AND ((cs.agent_name = get_user_agent_name()) OR is_admin_or_supervisor()))))` |
 | WITH CHECK |  |
+
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (scorecard_id IN ( SELECT sc.id    FROM call_scorecards sc)))` |
+| WITH CHECK | `true` |
 
 
 ## Triggers

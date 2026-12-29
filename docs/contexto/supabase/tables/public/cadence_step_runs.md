@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -59,6 +59,16 @@
 | roles | authenticated |
 | USING | `(is_admin_or_supervisor() OR (EXISTS ( SELECT 1    FROM cadence_enrollments e   WHERE ((e.id = cadence_step_runs.enrollment_id) AND (e.agent_name = get_user_agent_name())))))` |
 | WITH CHECK |  |
+
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (enrollment_id IN ( SELECT e.id    FROM cadence_enrollments e)))` |
+| WITH CHECK | `true` |
 
 
 ## Triggers

@@ -92,6 +92,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | check_suspicious_activity_trigger | AFTER | INSERT | ROW | enabled | public.check_suspicious_activity |
+| registro_guarda_anterior | AFTER | UPDATE | ROW | always | public.audit_table_change |
 | registro_nao_apaga | BEFORE | DELETE | ROW | always | public.registro_recusa_apagar |
 | registro_nao_trunca | BEFORE | TRUNCATE | STATEMENT | always | public.registro_recusa_apagar |
 

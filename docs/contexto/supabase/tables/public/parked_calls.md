@@ -64,15 +64,15 @@
 
 ## Policies (RLS)
 
-### `parked_calls_delete_admin`
+### `estacionada_de_quem_atende`
 
 | campo | valor |
 |---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
+| comando | ALL |
+| tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `is_admin_or_supervisor()` |
-| WITH CHECK |  |
+| USING | `(((status = 'parked'::text) AND (( SELECT gravacao_papel() AS gravacao_papel) IS NOT NULL)) OR pessoa_visivel((parked_by)::text) OR pessoa_visivel((retrieved_by)::text))` |
+| WITH CHECK | `true` |
 
 ### `parked_calls_insert_self`
 
@@ -116,6 +116,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
+| authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | login-attempt |
 | status | ACTIVE |
-| versão | 6 |
+| versão | 7 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/login-attempt/index.ts |
 | import_map |  |

@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 8 |
+| policies | 9 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -23,6 +23,7 @@
 | 5 | `ended_at` | `timestamp with time zone` | sim |  |  |  |
 | 6 | `duration_seconds` | `integer` | sim |  |  |  |
 | 7 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 8 | `atendente_ref` | `text` | sim |  |  | De quem e: agente:<agents.id>. Vem da ligacao, de quem esta logado ou do ramal; nunca do nome. Nulo = so o administrador. |
 
 
 ## Constraints
@@ -127,6 +128,16 @@
 | USING | `(is_own_call_session(call_session_id) OR is_admin_or_supervisor() OR (agent_name = get_user_agent_name()))` |
 | WITH CHECK |  |
 
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (call_session_id IN ( SELECT cs.id    FROM call_sessions cs)) OR (atendente_ref IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)))` |
+| WITH CHECK | `true` |
+
 
 ## Triggers
 
@@ -135,6 +146,7 @@
 | trg_hold_events_recalc_hold_time | AFTER | UPDATE | ROW | enabled | public.recalc_hold_time_from_events |
 | trg_hold_events_recalc_hold_time_del | AFTER | DELETE | ROW | enabled | public.recalc_hold_time_from_events |
 | trg_hold_events_recalc_hold_time_ins | AFTER | INSERT | ROW | enabled | public.recalc_hold_time_from_events |
+| zz_preenche_atendente_ref | BEFORE | INSERT OR UPDATE | ROW | enabled | public.registro_define_atendente |
 
 
 ## Grants

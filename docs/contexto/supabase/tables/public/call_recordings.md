@@ -46,6 +46,7 @@
 | public.call_transcriptions | call_transcriptions_gravacao_id_fkey | gravacao_id | RESTRICT |
 | public.gravacao_escutas | gravacao_escutas_gravacao_id_fkey | gravacao_id | RESTRICT |
 | public.gravacao_transcricoes | gravacao_transcricoes_gravacao_id_fkey | gravacao_id | RESTRICT |
+| public.transcricao_gastos | transcricao_gastos_gravacao_id_fkey | gravacao_id | RESTRICT |
 
 
 ## Índices

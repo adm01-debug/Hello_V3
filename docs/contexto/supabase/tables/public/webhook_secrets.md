@@ -48,8 +48,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `is_admin_or_supervisor()` |
-| WITH CHECK | `is_admin_or_supervisor()` |
+| USING | `( SELECT is_admin() AS is_admin)` |
+| WITH CHECK | `( SELECT is_admin() AS is_admin)` |
 
 
 ## Triggers

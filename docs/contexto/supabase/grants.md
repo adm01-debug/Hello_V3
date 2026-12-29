@@ -19,8 +19,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.active_sessions | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.active_sessions | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.active_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.agent_badges | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.agent_badges | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.agent_badges | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER |
+| public.agent_badges | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER |
 | public.agent_badges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.agent_devices | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.agent_devices | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -42,8 +42,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.agent_trunk_assignments | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.agent_trunk_assignments | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.agent_trunk_assignments | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.agent_weekly_stats | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.agent_weekly_stats | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.agent_weekly_stats | anon | REFERENCES, SELECT, TRIGGER |
+| public.agent_weekly_stats | authenticated | REFERENCES, SELECT, TRIGGER |
 | public.agent_weekly_stats | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.agents | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.agents | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -263,9 +263,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.goal_violations | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.gravacao_escutas | authenticated | SELECT |
 | public.gravacao_escutas | service_role | SELECT |
-| public.gravacao_transcricoes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.gravacao_transcricoes | service_role | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.gravacoes_lista | authenticated | SELECT |
-| public.gravacoes_lista | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.gravacoes_lista | service_role | REFERENCES, SELECT, TRIGGER |
 | public.hold_alert_settings | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.hold_alert_settings | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.hold_alert_settings | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -340,8 +340,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.optimistic_lock_conflicts | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.outbox | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.outbox_entregas | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.parked_calls | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.parked_calls | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.parked_calls | anon | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
+| public.parked_calls | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.parked_calls | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.password_reset_requests | anon | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.password_reset_requests | authenticated | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
@@ -466,6 +466,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.trackers | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.trackers | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.trackers | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.transcricao_gastos | authenticated | SELECT |
+| public.transcricao_gastos | service_role | SELECT |
+| public.transcricao_meses | authenticated | SELECT |
+| public.transcricao_meses | service_role | SELECT |
 | public.unused_indexes | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_allowed_ips | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.user_allowed_ips | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -558,7 +562,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 ## Colunas (grants parciais)
 
-_nenhum_
+| coluna | role | privilégios |
+|---|---|---|
+| public.gravacao_transcricoes.gravacao_id | authenticated | SELECT |
+| public.gravacao_transcricoes.situacao | authenticated | SELECT |
 
 
 ## Sequences (roles da API)

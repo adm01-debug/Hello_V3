@@ -10,6 +10,12 @@ begin
   if p_agent_id is null then
     raise exception 'increment_weekly_stats: p_agent_id obrigatorio';
   end if;
+  -- Pela tela: o proprio, o gestor direto e o administrador. O servidor segue igual.
+  if coalesce(current_setting('role', true), '') in ('authenticated', 'anon')
+     and not public.gravacao_ve_todas()
+     and not exists (select 1 from public.gravacao_atendentes_visiveis() v where v = 'agente:' || p_agent_id) then
+    raise exception 'increment_weekly_stats: atendente fora do seu acesso' using errcode = '42501';
+  end if;
   if p_week_start is null then
     raise exception 'increment_weekly_stats: p_week_start obrigatorio';
   end if;

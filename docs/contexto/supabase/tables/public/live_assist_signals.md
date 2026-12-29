@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -92,6 +92,16 @@
 | roles | authenticated |
 | USING | `(is_admin_or_supervisor() OR (agent_name = get_user_agent_name()))` |
 | WITH CHECK |  |
+
+### `texto_segue_o_audio`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (EXISTS ( SELECT 1    FROM call_sessions cs   WHERE ((cs.id = live_assist_signals.call_session_id) AND (cs.atendente_ref IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis))))))` |
+| WITH CHECK | `true` |
 
 
 ## Triggers

@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -33,6 +33,7 @@
 | 15 | `account_id` | `uuid` | sim |  |  |  |
 | 16 | `version` | `integer` | não | `1` |  |  |
 | 17 | `favorite` | `boolean` | sim | `false` |  |  |
+| 18 | `criada_por` | `uuid` | sim | `auth.uid()` |  | Login que criou a linha pela tela. O banco preenche; o cliente nao escolhe. Nulo = entrou pelo servidor. |
 
 
 ## Constraints
@@ -119,6 +120,16 @@
 | USING |  |
 | WITH CHECK | `is_admin_or_supervisor()` |
 
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (criada_por IN ( SELECT logins_visiveis() AS logins_visiveis)) OR (account_id IN ( SELECT a.id    FROM accounts a)) OR (id IN ( SELECT x.contact_id    FROM call_sessions x)) OR (id IN ( SELECT x.contact_id    FROM contact_interactions x)) OR (id IN ( SELECT x.contact_id    FROM conversations x)) OR (id IN ( SELECT x.contact_id    FROM deals x)) OR (id IN ( SELECT x.contact_id    FROM scheduled_callbacks x)) OR (id IN ( SELECT x.contact_id    FROM dialer_queue x)) OR (id IN ( SELECT x.contact_id    FROM cadence_enrollments x)))` |
+| WITH CHECK | `true` |
+
 
 ## Triggers
 
@@ -126,6 +137,7 @@
 |---|---|---|---|---|---|
 | audit_contacts_trigger | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.process_audit_log |
 | contacts_optimistic_lock | BEFORE | UPDATE | ROW | enabled | public.enforce_optimistic_lock |
+| preenche_criada_por | BEFORE | INSERT OR UPDATE | ROW | enabled | public.preenche_criada_por |
 | update_contacts_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | z_contato_registrado_publica | AFTER | INSERT | ROW | enabled | public.publica_contato_registrado |
 

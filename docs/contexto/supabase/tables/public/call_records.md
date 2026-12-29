@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -29,6 +29,8 @@
 | 11 | `notes` | `text` | sim |  |  |  |
 | 12 | `agent_id` | `uuid` | sim |  |  |  |
 | 13 | `agent_name` | `text` | sim |  |  |  |
+| 14 | `criada_por` | `uuid` | sim | `auth.uid()` |  | Login que criou a linha pela tela. O banco preenche; o cliente nao escolhe. Nulo = entrou pelo servidor. |
+| 15 | `atendente_ref` | `text` | sim |  |  | De quem e: agente:<agents.id>. Vem da ligacao, de quem esta logado ou do ramal; nunca do nome. Nulo = so o administrador. |
 
 
 ## Constraints
@@ -72,10 +74,23 @@
 | USING | `is_admin_or_supervisor()` |
 | WITH CHECK |  |
 
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (atendente_ref IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)) OR (criada_por IN ( SELECT logins_visiveis() AS logins_visiveis)) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)))` |
+| WITH CHECK | `true` |
+
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| preenche_criada_por | BEFORE | INSERT OR UPDATE | ROW | enabled | public.preenche_criada_por |
+| zz_preenche_atendente_ref | BEFORE | INSERT OR UPDATE | ROW | enabled | public.registro_define_atendente |
 
 
 ## Grants

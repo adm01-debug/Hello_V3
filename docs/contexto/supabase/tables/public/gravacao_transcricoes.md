@@ -8,7 +8,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 0 |
+| policies | 1 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -19,7 +19,7 @@
 | # | coluna | tipo | nullable | default | identity/generated | comentário |
 |---|---|---|---|---|---|---|
 | 1 | `gravacao_id` | `uuid` | não |  |  |  |
-| 2 | `situacao` | `text` | não |  |  |  |
+| 2 | `situacao` | `text` | não |  |  | sem_texto = o teto do mes nao deixou; um clique no mes seguinte transcreve. sem_fala = o servico ouviu e nao achou fala. |
 | 3 | `reserva` | `uuid` | não | `gen_random_uuid()` |  |  |
 | 4 | `pedida_por` | `uuid` | sim |  |  |  |
 | 5 | `pedida_em` | `timestamp with time zone` | não | `now()` |  |  |
@@ -32,7 +32,7 @@
 |---|---|---|---|---|---|
 | gravacao_transcricoes_gravacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (gravacao_id) REFERENCES call_recordings(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
 | gravacao_transcricoes_pkey | PRIMARY KEY | `PRIMARY KEY (gravacao_id)` |  |  | sim |
-| gravacao_transcricoes_situacao_check | CHECK | `CHECK (situacao = ANY (ARRAY['enviando'::text, 'pronta'::text, 'falhou'::text]))` |  |  | sim |
+| gravacao_transcricoes_situacao_check | CHECK | `CHECK (situacao = ANY (ARRAY['enviando'::text, 'pronta'::text, 'falhou'::text, 'sem_texto'::text, 'sem_fala'::text]))` |  |  | sim |
 
 
 ## Índices
@@ -44,17 +44,35 @@
 
 ## Policies (RLS)
 
-> ⚠️ RLS habilitado **sem policies**: nenhum acesso via API (anon/authenticated).
+### `transcricao_situacao_de_quem_ouve`
 
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(EXISTS ( SELECT 1    FROM call_recordings r   WHERE (r.id = gravacao_transcricoes.gravacao_id)))` |
+| WITH CHECK |  |
 
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| gravacao_transcricao_nao_apaga | BEFORE | DELETE | ROW | enabled | public.gravacao_recusa_apagar |
+| gravacao_transcricao_nao_trunca | BEFORE | TRUNCATE | STATEMENT | enabled | public.gravacao_recusa_apagar |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| service_role | INSERT, REFERENCES, SELECT, TRIGGER, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| gravacao_id | authenticated | SELECT |
+| situacao | authenticated | SELECT |

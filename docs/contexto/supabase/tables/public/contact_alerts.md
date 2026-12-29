@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -90,6 +90,16 @@
 | roles | authenticated |
 | USING | `is_admin_or_supervisor()` |
 | WITH CHECK |  |
+
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (contact_id IN ( SELECT c.id    FROM contacts c)))` |
+| WITH CHECK | `true` |
 
 
 ## Triggers

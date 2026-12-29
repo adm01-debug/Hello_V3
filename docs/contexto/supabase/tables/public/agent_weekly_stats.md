@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -69,6 +69,36 @@
 | USING | `(is_admin_or_supervisor() OR (agent_id = get_user_agent_id()))` |
 | WITH CHECK |  |
 
+### `numeros_por_equipe_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)))` |
+| WITH CHECK |  |
+
+### `numeros_por_equipe_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)))` |
+
+### `numeros_por_equipe_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)))` |
+| WITH CHECK | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)))` |
+
 
 ## Triggers
 
@@ -81,6 +111,6 @@
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | REFERENCES, SELECT, TRIGGER |
+| authenticated | REFERENCES, SELECT, TRIGGER |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

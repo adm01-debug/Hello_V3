@@ -137,6 +137,7 @@
 |---|---|---|---|---|---|
 | audit_user_profiles_change | BEFORE | UPDATE | ROW | enabled | public.log_critical_rls_event |
 | audit_user_profiles_changes | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_table_change |
+| gestor_desligado_perde_papel | AFTER | INSERT OR UPDATE | STATEMENT | enabled | public.gestor_desligado_perde_papel |
 | guard_vinculo_colaborador | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_vinculo_colaborador |
 | prevent_role_escalation_trigger | BEFORE | UPDATE | ROW | enabled | public.prevent_role_escalation |
 | update_user_profiles_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |

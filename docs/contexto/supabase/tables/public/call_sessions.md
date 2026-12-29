@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 8 |
+| policies | 9 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -41,6 +41,7 @@
 | 22 | `arquivo_motivo` | `text` | sim |  |  |  |
 | 23 | `cliente_singu_contato_id` | `uuid` | sim |  |  | Contato no Singu (dono do cadastro de clientes), quando a origem ja trazia o vinculo. |
 | 24 | `cliente_singu_empresa_id` | `uuid` | sim |  |  | Empresa no Singu (dono do cadastro de clientes), quando a origem ja trazia o vinculo. |
+| 25 | `criada_por` | `uuid` | sim | `auth.uid()` |  | Login que criou a linha pela tela. O banco preenche; o cliente nao escolhe. Nulo = entrou pelo servidor. |
 
 
 ## Constraints
@@ -52,6 +53,7 @@
 | call_sessions_direction_check | CHECK | `CHECK (direction = ANY (ARRAY['inbound'::text, 'outbound'::text]))` |  |  | sim |
 | call_sessions_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | call_sessions_status_check | CHECK | `CHECK (status = ANY (ARRAY['active'::text, 'ringing'::text, 'on_hold'::text, 'completed'::text, 'missed'::text, 'abandoned'::text, 'failed'::text, 'cancelled'::text]))` |  |  | sim |
+| ligacao_arquivada_com_motivo | CHECK | `CHECK ( CASE     WHEN arquivada_em IS NULL THEN arquivada_por IS NULL AND arquivo_motivo IS NULL     ELSE arquivada_por IS NOT NULL AND arquivo_motivo IS NOT NULL AND char_length(btrim(arquivo_motivo)) >= 5 AND char_length(btrim(arquivo_motivo)) <= 500 END)` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -85,6 +87,7 @@
 | public.survey_responses | survey_responses_call_session_id_fkey | call_session_id | SET NULL |
 | public.topic_detections | topic_detections_call_session_id_fkey | call_session_id | CASCADE |
 | public.tracker_matches | tracker_matches_call_session_id_fkey | call_session_id | CASCADE |
+| public.transcricoes_antigas | transcricoes_antigas_ligacao_id_fkey | ligacao_id | RESTRICT |
 | public.voip_quality_alerts | voip_quality_alerts_call_session_id_fkey | call_session_id | SET NULL |
 | public.voip_trunk_usage_metrics | voip_trunk_usage_metrics_call_session_id_fkey | call_session_id | SET NULL |
 | public.whisper_messages | whisper_messages_call_session_id_fkey | call_session_id | CASCADE |
@@ -152,6 +155,16 @@
 | USING | `(is_admin_or_supervisor() OR (agent_name = get_user_agent_name()))` |
 | WITH CHECK |  |
 
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (atendente_ref IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)) OR (criada_por IN ( SELECT logins_visiveis() AS logins_visiveis)))` |
+| WITH CHECK | `true` |
+
 ### `ligacoes_antigas_sem_insert`
 
 | campo | valor |
@@ -197,11 +210,13 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| ligacao_arquivo_auditado | AFTER | UPDATE | ROW | enabled | public.ligacao_arquivo_auditado |
 | ligacao_arquivo_fixo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.ligacao_arquivo_fixo |
 | ligacao_atendente_entrada | BEFORE | INSERT | ROW | enabled | public.ligacao_define_atendente |
 | ligacao_atendente_fixo | BEFORE | UPDATE | ROW | enabled | public.ligacao_define_atendente |
 | ligacao_nao_apaga | BEFORE | DELETE | ROW | enabled | public.gravacao_recusa_apagar |
 | ligacao_nao_trunca | BEFORE | TRUNCATE | STATEMENT | enabled | public.gravacao_recusa_apagar |
+| preenche_criada_por | BEFORE | INSERT OR UPDATE | ROW | enabled | public.preenche_criada_por |
 | z_ligacao_registrada_publica | AFTER | INSERT OR UPDATE | ROW | enabled | public.publica_ligacao_registrada |
 
 

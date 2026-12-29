@@ -4,7 +4,7 @@
 |---|---|
 | nome | data-lake-flush |
 | status | ACTIVE |
-| versão | 68 |
+| versão | 69 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/data-lake-flush/index.ts |
 | import_map |  |

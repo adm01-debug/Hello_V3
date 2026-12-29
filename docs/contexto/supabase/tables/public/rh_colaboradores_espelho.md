@@ -71,6 +71,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | bitrix_usuarios_vincular | AFTER | INSERT OR UPDATE | STATEMENT | enabled | public.bitrix_usuarios_vincular |
+| gestor_desligado_perde_papel | AFTER | INSERT OR UPDATE | STATEMENT | enabled | public.gestor_desligado_perde_papel |
 
 
 ## Grants

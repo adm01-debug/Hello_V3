@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 6 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -51,7 +51,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(EXISTS ( SELECT 1    FROM user_roles   WHERE ((user_roles.user_id = ( SELECT auth.uid() AS uid)) AND (user_roles.role = ANY (ARRAY['admin'::app_role, 'supervisor'::app_role])))))` |
+| USING | `( SELECT is_admin_or_supervisor() AS is_admin_or_supervisor)` |
 | WITH CHECK |  |
 
 ### `Admins have full access to call_control_audit_logs`
@@ -84,11 +84,32 @@
 | USING |  |
 | WITH CHECK | `(is_admin_or_supervisor() OR (source = (( SELECT auth.jwt() AS jwt) ->> 'email'::text)) OR (source = (( SELECT auth.uid() AS uid))::text))` |
 
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (call_session_id IN ( SELECT (cs.id)::text AS id    FROM call_sessions cs)) OR ((event_type = 'table_modification'::text) AND (call_session_id IS NULL)))` |
+| WITH CHECK | `true` |
+
+### `trilha_de_registro_so_admin`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `((event_type <> 'table_modification'::text) OR (COALESCE((details ->> 'table'::text), ''::text) <> ALL (ARRAY['audit_logs'::text, 'security_alerts'::text, 'call_control_audit_logs'::text])) OR ( SELECT is_admin() AS is_admin))` |
+| WITH CHECK |  |
+
 
 ## Triggers
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| registro_guarda_anterior | AFTER | UPDATE | ROW | always | public.audit_table_change |
 | registro_nao_apaga | BEFORE | DELETE | ROW | always | public.registro_recusa_apagar |
 | registro_nao_trunca | BEFORE | TRUNCATE | STATEMENT | always | public.registro_recusa_apagar |
 

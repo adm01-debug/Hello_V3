@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 5 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -20,6 +20,8 @@
 | 2 | `agent_id` | `uuid` | não |  |  |  |
 | 3 | `badge_id` | `uuid` | não |  |  |  |
 | 4 | `earned_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 5 | `pontos_creditados` | `integer` | sim |  |  | Pontos que o banco somou ao dar a medalha. Nulo = medalha anterior a 29/12/2026, sem soma pelo banco. |
+| 6 | `semana_creditada` | `date` | sim |  |  | Segunda-feira da semana (horario de Brasilia) em que os pontos entraram. |
 
 
 ## Constraints
@@ -64,16 +66,49 @@
 | USING | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
 | WITH CHECK |  |
 
+### `so_gestor_direto_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_equipe_direta() AS gravacao_equipe_direta)))` |
+| WITH CHECK |  |
+
+### `so_gestor_direto_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_equipe_direta() AS gravacao_equipe_direta)))` |
+
+### `so_gestor_direto_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_equipe_direta() AS gravacao_equipe_direta)))` |
+| WITH CHECK | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (('agente:'::text \|\| agent_id) IN ( SELECT gravacao_equipe_direta() AS gravacao_equipe_direta)))` |
+
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| medalha_calcula_pontos | BEFORE | INSERT | ROW | enabled | public.medalha_pontos |
+| medalha_soma_pontos | AFTER | INSERT OR DELETE | ROW | enabled | public.medalha_pontos |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER |
+| authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER |
 | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

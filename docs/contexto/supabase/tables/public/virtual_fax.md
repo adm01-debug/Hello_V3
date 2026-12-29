@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 4 |
+| policies | 5 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -27,7 +27,7 @@
 | 9 | `sent_at` | `timestamp with time zone` | sim |  |  |  |
 | 10 | `received_at` | `timestamp with time zone` | sim |  |  |  |
 | 11 | `error_message` | `text` | sim |  |  |  |
-| 12 | `created_by` | `text` | sim |  |  |  |
+| 12 | `created_by` | `text` | sim | `(auth.uid())::text` |  |  |
 | 13 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 14 | `ocr_text` | `text` | sim |  |  |  |
 | 15 | `ocr_confidence` | `numeric(4,3)` | sim |  |  |  |
@@ -91,6 +91,16 @@
 | roles | authenticated |
 | USING | `(is_admin_or_supervisor() OR (created_by = (( SELECT auth.uid() AS uid))::text))` |
 | WITH CHECK |  |
+
+### `fax_segue_o_audio`
+
+| campo | valor |
+|---|---|
+| comando | ALL |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `pessoa_visivel(created_by)` |
+| WITH CHECK | `true` |
 
 
 ## Triggers

@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -71,6 +71,16 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING | `is_admin_or_supervisor()` |
+| WITH CHECK |  |
+
+### `historico_por_equipe`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | RESTRICTIVE |
+| roles | authenticated |
+| USING | `(( SELECT gravacao_papel() AS gravacao_papel) IS NOT NULL)` |
 | WITH CHECK |  |
 
 
