@@ -34,7 +34,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `analyze-call` | — | autenticado | — | sim | sim | src 3 / mig 0 / edge 1 / e2e 1 | `DEEPSEEK_API_KEY` | 173 |
 | `analyze-contact-profile` | — | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 146 |
 | `analyze-live-utterance` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 289 |
-| `analyze-sentiment` | — | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 138 |
+| `analyze-sentiment` | `Deno.serve`, e nao o `serve` do std: o teste de acesso pega o handler por `capturarHandler`. | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 147 |
 | `analyze-talk-ratio` | — | publico | — | sim | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 181 |
 | `approve-password-reset` | — | autenticado | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `APP_SITE_URL` | 162 |
 | `auto-scorecard` | Auto-Scorecard — Gera scorecard automático via IA para chamadas com resumo | publico | sim | sim | — | src 0 / mig 2 / edge 3 / e2e 0 | `DEEPSEEK_API_KEY` | 287 |

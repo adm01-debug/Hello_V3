@@ -34,7 +34,7 @@ begin
     from pg_policies
    where schemaname = 'public'
      and tablename = 'webhook_secrets'
-     and coalesce(qual, '') || coalesce(with_check, '') like '%is_admin_or_supervisor%';
+     and coalesce(qual, '') || coalesce(with_check, '') ~ 'is_admin\(\)';
   select count(*) into v_aberta
     from pg_policies
    where schemaname = 'public'
@@ -44,12 +44,12 @@ begin
     raise exception 'FALHA 2: webhook_secrets sem nenhuma politica (a tela de admin nao consegue ler nem gravar)';
   end if;
   if v_admin <> v_total then
-    raise exception 'FALHA 2: % de % politicas nao checam is_admin_or_supervisor', v_total - v_admin, v_total;
+    raise exception 'FALHA 2: % de % politicas nao checam is_admin', v_total - v_admin, v_total;
   end if;
   if v_aberta > 0 then
     raise exception 'FALHA 2: % politica(s) liberam webhook_secrets sem checar papel', v_aberta;
   end if;
-  raise notice 'OK 2: % politica(s) de webhook_secrets, todas condicionadas a is_admin_or_supervisor()', v_total;
+  raise notice 'OK 2: % politica(s) de webhook_secrets, todas condicionadas a is_admin()', v_total;
 end $$;
 
 -- 3. Linha de teste (o dono da conexao ignora RLS); revertida no rollback final

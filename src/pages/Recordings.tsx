@@ -1,3 +1,4 @@
+import { AvisoDeEquipe } from '@/components/calls/AvisoDeEquipe';
 import { Play, Pause, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Clock, FileText, ChevronDown, Phone, User, Headphones } from 'lucide-react';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,6 +56,8 @@ export default function Recordings() {
         description="Ouça as gravações das suas chamadas e da sua equipe"
         actions={situacao === 'ok' && <Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} ligações</Badge>}
       />
+
+      <AvisoDeEquipe />
 
       {playingId && currentRecording && (
         <Card className="bg-card border-border" role="region" aria-label="Reprodutor da gravação">

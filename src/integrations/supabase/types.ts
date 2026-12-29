@@ -8540,6 +8540,24 @@ export type Database = {
       is_admin_or_supervisor: { Args: never; Returns: boolean }
       is_admin_user: { Args: { _user_id: string }; Returns: boolean }
       is_supervisor: { Args: never; Returns: boolean }
+      ligacao_arquivar: { Args: { p_ligacao: string; p_motivo: string }; Returns: undefined }
+      ligacao_ouvivel: { Args: { p_ligacao: string }; Returns: boolean }
+      ligacao_reabrir: { Args: { p_ligacao: string; p_motivo: string }; Returns: undefined }
+      ligacoes_arquivadas: {
+        Args: never
+        Returns: {
+          arquivada_em: string
+          arquivada_por_nome: string
+          atendente_nome: string
+          cliente_nome: string
+          duracao_segundos: number
+          iniciada_em: string
+          ligacao_id: string
+          motivo: string
+          telefone: string
+        }[]
+      }
+      minha_equipe: { Args: never; Returns: Json }
       log_audit_event: {
         Args: {
           p_action: string

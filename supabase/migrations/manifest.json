@@ -1134,6 +1134,38 @@
       "observacao": "Pausa a exclusao de registro de login, auditoria e historico; a limpeza de contador tecnico continua."
     },
     {
+      "arquivo": "20261227030000_texto_segue_o_audio.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "pessoa_visivel"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "gestor_desligado_perde_papel"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ligacao_arquivo_auditado"
+        }
+      ],
+      "observacao": "Texto ao vivo e fax seguem a regra do audio; desligado perde o papel de gestor. Depende da 20261227010000."
+    },
+    {
+      "arquivo": "20261227040000_historico_por_equipe.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "minha_equipe"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "logins_visiveis"
+        }
+      ],
+      "observacao": "Ligacao e dado de cliente: a propria atendente, o gestor dela e o administrador, sempre por codigo e nunca por nome. Depende da 20261227030000."
+    },
+    {
       "arquivo": "20261227050000_teto_diario_ia.sql",
       "objetos": [
         {
@@ -1298,6 +1330,16 @@
         }
       ],
       "observacao": "Senha errada conta por conta e endereco, com teto por conta e por endereco. A tentativa e reservada antes."
+    },
+    {
+      "arquivo": "20261229100000_numeros_e_segredos.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "increment_weekly_stats"
+        }
+      ],
+      "observacao": "Numeros da semana e segredos de webhook, cada um no seu acesso. Depende da 20261227010000."
     }
   ],
   "medicao20261209": {
