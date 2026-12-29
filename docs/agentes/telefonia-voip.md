@@ -75,7 +75,8 @@ antes. Quando o tronco real voltar, confira de novo com uma chamada de teste.
   O teto (`system_settings`, chave `transcricao_teto_mensal`, em US$) vale também para o clique. Passou do teto, a gravação
   fica `sem_texto` e um clique no mês seguinte transcreve. Cada envio é uma linha em `transcricao_gastos`. Os administradores
   recebem um aviso perto do teto e outro ao atingir.
-- De quem é a ligação: `atendente_ref` (`agente:<id>` ou `bitrix:<id>`), preenchido pelo banco. Equipe: superior no
+- De quem é a ligação: `atendente_ref` (`agente:<id>` ou `bitrix:<id>`), preenchido pelo banco: pela tela, quem está
+  logado; pelo servidor, o código ou `ramal:<número>`, nunca o nome. O nome vem do código. Equipe: superior no
   DP (`rh_colaboradores_espelho.supervisor_origem_id`), em qualquer nível abaixo.
 - Arquivo: `recordings/<ligação>/<nome>` ou `recordings/<nome>`, nome simples. O banco recusa outro formato e só aceita
   registro de quem enviou o arquivo.

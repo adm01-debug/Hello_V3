@@ -119,7 +119,7 @@ begin
     ('table_modification', 'his-papel', '{"table":"user_roles"}'), ('listen_start', 'his-solto', '{}');
   perform pg_temp.cobrar('trilha do que nao e ligacao', pg_temp.quem_ve('call_control_audit_logs', 'source', 'his-papel', 'his-solto', '-'),
     '{"ana":"0/0/0","beto":"0/0/0","gil":"1/0/0","sol":"1/0/0","lia":"1/0/0","duda":"1/1/0","vera":"0/0/0"}'::jsonb);
-  insert into public.voicemail_messages (caller_phone, agent_name) select '0', initcap(p) || ' His' from unnest(array['ana','beto']) p;
+  insert into public.voicemail_messages (caller_phone, agent_name, atendente_ref) select '0', initcap(p) || ' His', 'agente:' || pg_temp.id('a_' || p) from unnest(array['ana','beto']) p;
   perform pg_temp.cobrar('correio de voz', pg_temp.quem_ve('voicemail_messages', 'agent_name', 'Ana His', 'Beto His', '-'),
     '{"ana":"1/0/0","beto":"0/1/0","gil":"1/0/0","sol":"0/0/0","lia":"0/0/0","duda":"1/1/0","vera":"0/0/0"}'::jsonb);
   perform pg_temp.cobrar('gestora sem vinculo registra interacao e a le de volta', pg_temp.como('lia', format(

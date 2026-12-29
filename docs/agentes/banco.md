@@ -214,11 +214,10 @@ descartado e os pontos da semana se perdiam.
 | Média enviada | **substitui** o valor da linha |
 | Média ausente (`null`) | **preserva** o valor da linha — no ramo de update o que decide é o parâmetro, não o valor inserido |
 | Incremento negativo | erro `increment_weekly_stats: incremento negativo nao e aceito` |
-| `anon` | sem `EXECUTE` (só `authenticated` e `service_role`) |
+| Tela (`anon` e `authenticated`) | sem `EXECUTE` e sem gravar na tabela: só o servidor soma (`20261229110000`) |
+| Medalha dada ou tirada | o banco soma, ou desconta, os pontos dela na semana (gatilho `medalha_soma_pontos`) |
 
 Gate: `supabase/tests/increment_weekly_stats_rpc_rls_test.sql` (6 passos) pelo `migrations.yml modo=verificar`.
-**Aberto:** as policies da tabela seguem `FOR INSERT/UPDATE USING (true)` — um autenticado ainda escreve
-a estatística de qualquer agente por fora da RPC.
 
 
 ## Ponteiros polimórficos — contrato medido em 2026-11-27

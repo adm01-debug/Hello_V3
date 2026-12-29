@@ -1340,6 +1340,46 @@
         }
       ],
       "observacao": "Numeros da semana e segredos de webhook, cada um no seu acesso. Depende da 20261227010000."
+    },
+    {
+      "arquivo": "20261229110000_pontos_medalhas_e_metas.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "gravacao_equipe_direta"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "medalha_pontos"
+        }
+      ],
+      "observacao": "Pontos da semana so pelo servidor; medalha e meta pelo gestor direto ou administrador. Depende da 20261227040000 e da 20261229100000."
+    },
+    {
+      "arquivo": "20261229111000_atendente_por_codigo.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "guard_identidade_atendente"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "atendente_do_ramal"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "atendente_nome"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "ligacao_define_atendente"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "registro_define_atendente"
+        }
+      ],
+      "observacao": "Ligacao ligada ao atendente por codigo ou ramal, nunca pelo nome; nome e ramal so pelo administrador. Depende da 20261227040000."
     }
   ],
   "medicao20261209": {

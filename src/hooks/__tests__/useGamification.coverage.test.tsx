@@ -69,7 +69,6 @@ vi.mock('@/lib/logger', () => ({
 }));
 
 import { useGamification } from '../useGamification';
-import { toast } from 'sonner';
 
 function setResults(map: Record<string, QueryResult[]>) {
   for (const k of Object.keys(tableResults)) delete tableResults[k];
@@ -120,7 +119,7 @@ describe('useGamification', () => {
     await waitFor(() => expect(result.current.isLoading).toBe(false));
   });
 
-  it('awards a badge and soma os pontos pela RPC', async () => {
+  it('da a medalha sem mandar pontos: quem soma e o banco', async () => {
     setResults({
       badges: [{ data: [], error: null }],
       agent_badges: [{ data: [], error: null }],
@@ -137,9 +136,9 @@ describe('useGamification', () => {
     });
     await act(async () => { await result.current.awardBadge('b9'); });
 
-    expect(rpcCalls).toEqual([
-      { name: 'increment_weekly_stats', args: expect.objectContaining({ p_agent_id: 'a1', p_badges: 1, p_points: 30 }) },
-    ]);
+    expect(writes).toContain('agent_badges');
+    expect(writes).not.toContain('agent_weekly_stats');
+    expect(rpcCalls).toEqual([]);
   });
 
   it('awardBadge handles duplicate (23505) and generic errors', async () => {
@@ -154,61 +153,9 @@ describe('useGamification', () => {
     await act(async () => { await result.current.awardBadge('err'); });
   });
 
-  it('updateWeeklyStats grava em uma unica RPC, sem ler antes', async () => {
-    setResults({ badges: [{ data: [], error: null }], agent_badges: [{ data: [], error: null }], agent_weekly_stats: [{ data: [], error: null }], agents: [{ data: [], error: null }] });
-    const { result } = renderHook(() => useGamification('a1'));
-    await waitFor(() => expect(result.current.isLoading).toBe(false));
-    writes.length = 0;
-    rpcCalls.length = 0;
-
-    await act(async () => {
-      await result.current.updateWeeklyStats({ total_calls: 2, total_duration_seconds: 30, badges_earned: 1, points_earned: 5, avg_satisfaction: 9, avg_performance: 7 });
-    });
-
-    // O read-modify-write perdia pontos quando duas gravacoes coincidiam: agora e uma chamada so.
-    expect(writes).not.toContain('agent_weekly_stats');
-    expect(rpcCalls).toHaveLength(1);
-    expect(rpcCalls[0].name).toBe('increment_weekly_stats');
-    expect(rpcCalls[0].args).toMatchObject({
-      p_agent_id: 'a1',
-      p_calls: 2,
-      p_duration_seconds: 30,
-      p_badges: 1,
-      p_points: 5,
-      p_avg_satisfaction: 9,
-      p_avg_performance: 7,
-    });
-    expect(typeof rpcCalls[0].args.p_week_start).toBe('string');
-  });
-
-  it('media nao enviada vai como null para a RPC preservar o valor da semana', async () => {
-    setResults({ badges: [{ data: [], error: null }], agent_badges: [{ data: [], error: null }], agent_weekly_stats: [{ data: [], error: null }], agents: [{ data: [], error: null }] });
-    const { result } = renderHook(() => useGamification('a1'));
-    await waitFor(() => expect(result.current.isLoading).toBe(false));
-    rpcCalls.length = 0;
-
-    await act(async () => { await result.current.updateWeeklyStats({ total_calls: 1 }); });
-
-    expect(rpcCalls[0].args).toMatchObject({ p_calls: 1, p_avg_satisfaction: null, p_avg_performance: null });
-  });
-
-  it('avisa quando a RPC das estatísticas da semana falha', async () => {
-    setResults({ badges: [{ data: [], error: null }], agent_badges: [{ data: [], error: null }], agent_weekly_stats: [{ data: [], error: null }], agents: [{ data: [], error: null }] });
-    const { result } = renderHook(() => useGamification('a1'));
-    await waitFor(() => expect(result.current.isLoading).toBe(false));
-    writes.length = 0;
-
-    setResults({ 'rpc:increment_weekly_stats': [{ data: null, error: { message: 'permission denied' } }] });
-    await act(async () => { await result.current.updateWeeklyStats({ total_calls: 1 }); });
-
-    expect(toast.error).toHaveBeenCalledWith('Não foi possível salvar as estatísticas da semana');
-    expect(writes).not.toContain('agent_weekly_stats');
-  });
-
-  it('updateWeeklyStats returns early without agentId', async () => {
+  it('awardBadge returns early without agentId', async () => {
     const { result } = renderHook(() => useGamification());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
-    await act(async () => { await result.current.updateWeeklyStats({ total_calls: 1 }); });
     await act(async () => { await result.current.awardBadge('x'); });
   });
 
@@ -230,7 +177,7 @@ describe('useGamification', () => {
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     // subsequent awardBadge calls resolve generically. Each award: insert.single
-    // (agent_badges), then fetchAgentBadges (agent_badges), then updateWeeklyStats
+    // (agent_badges), then fetchAgentBadges (agent_badges), then the ranking
     // reads agent_weekly_stats (maybeSingle + order) and agents.
     const awardedBadge: QueryResult = { data: { id: 'x', badge: { name: 'X', points: 1 } }, error: null };
     const emptyArr: QueryResult = { data: [], error: null };

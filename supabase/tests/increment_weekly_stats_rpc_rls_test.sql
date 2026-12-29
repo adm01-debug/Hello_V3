@@ -38,7 +38,7 @@ begin
 end $$;
 
 -- ---------------------------------------------------------------------------
--- Passo 2: anon nao executa; authenticated executa.
+-- Passo 2: so o servidor executa. A tela le o placar e nao soma.
 -- ---------------------------------------------------------------------------
 do $$
 declare
@@ -47,14 +47,14 @@ begin
   if has_function_privilege('anon', v_oid, 'EXECUTE') then
     raise exception 'FALHA 2: anon pode executar increment_weekly_stats';
   end if;
-  if not has_function_privilege('authenticated', v_oid, 'EXECUTE') then
-    raise exception 'FALHA 2: authenticated nao pode executar increment_weekly_stats';
+  if has_function_privilege('authenticated', v_oid, 'EXECUTE') then
+    raise exception 'FALHA 2: authenticated pode executar increment_weekly_stats';
   end if;
   if not has_function_privilege('service_role', v_oid, 'EXECUTE') then
     raise exception 'FALHA 2: service_role nao pode executar increment_weekly_stats';
   end if;
 
-  raise notice '2/6 ok: anon barrado, authenticated e service_role liberados';
+  raise notice '2/6 ok: anon e authenticated barrados, service_role liberado';
 end $$;
 
 -- ---------------------------------------------------------------------------
