@@ -139,6 +139,8 @@ export default function SecurityAlerts() {
     <div className="space-y-6 p-4 md:p-6 max-w-6xl">
       <AlertsHeader
         onRefresh={() => alerts.refetch()}
+        onOpenWebhookDialog={() => setWebhookDialogOpen(true)}
+        webhookConfigured={!!webhookUrl}
         onMarkAllRead={() => markAllRead(allData.filter((a) => !a.is_read).map((a) => a.id))}
         unreadCount={unreadCount}
         hasActiveFilters={hasActiveFilters}
