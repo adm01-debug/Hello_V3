@@ -48,7 +48,7 @@ end $$;
 -- O banco de teste nao cria todos os privilegios que o Supabase da por padrao; sem eles a recusa viria daqui, e nao da regra.
 grant select, insert, update on public.call_sessions, public.hold_events, public.call_scorecards, public.call_alerts,
   public.call_quality_metrics, public.call_control_audit_logs, public.contact_interactions, public.crm_field_suggestions,
-  public.manager_alerts, public.voicemail_messages to authenticated;
+  public.manager_alerts, public.voicemail_messages, public.whisper_messages, public.deals to authenticated;
 
 do $teste$
 declare
@@ -61,7 +61,7 @@ begin
   end if;
 
   insert into t_ids (chave) select unnest(array['ana','beto','gil','sol','lia','duda','vera','c_ana','c_beto','c_gil','c_sol',
-    'a_ana','a_beto','a_gil','a_sol','s_ana','s_beto','s_lia','tpl','top','contato']);
+    'a_ana','a_beto','a_gil','a_sol','s_ana','s_beto','s_lia','tpl','top','contato','negocio']);
   insert into auth.users (id, email, aud, role)
   select pg_temp.id(p), 'his-' || p || '@teste.local', 'authenticated', 'authenticated' from unnest(array['ana','beto','gil','sol','lia','duda','vera']) p;
   insert into public.user_profiles (id, email, full_name)
@@ -125,10 +125,24 @@ begin
   perform pg_temp.cobrar('gestora sem vinculo registra interacao e a le de volta', pg_temp.como('lia', format(
     'with n as (insert into public.contact_interactions (contact_id, interaction_type) values (%L, ''note'') returning criada_por) select (criada_por = auth.uid())::text from n', pg_temp.id('contato'))), 'true');
 
-  -- Nome repetido: nao da para saber de quem e, entao so vale se todos forem visiveis.
-  insert into public.agents (name, extension) values ('Ana His', 'his-homonima');
-  perform pg_temp.cobrar('nome repetido nao abre o do outro', pg_temp.como('gil', 'select coalesce(string_agg(n, '','' order by n), ''-'') from public.nomes_visiveis() n'), 'Gil His');
-  delete from public.agents where extension = 'his-homonima';
+  -- ---- de quem e: o banco guarda o codigo na gravacao ----------------------------------------------------------
+  perform pg_temp.cobrar('gestor registra o sussurro e o le de volta', pg_temp.como('gil', format(
+    'with n as (insert into public.whisper_messages (call_session_id, supervisor_name, agent_name, message) values (%L, ''Gil His'', ''Ana His'', ''x'') returning criada_por) select (criada_por = auth.uid())::text from n', pg_temp.id('s_ana'))), 'true');
+  -- Daqui em diante quem grava e o servidor, sem ninguem logado.
+  perform set_config('request.jwt.claims', '', true); perform set_config('request.jwt.claim.sub', '', true);
+  insert into public.deals (id, name, owner_agent_name) values (pg_temp.id('negocio'), 'his', 'Ana His');
+  perform pg_temp.cobrar('o banco tira o codigo do nome', (select atendente_ref from public.deals where id = pg_temp.id('negocio')), 'agente:' || pg_temp.id('a_ana'));
+  update public.deals set owner_agent_name = 'Beto His' where id = pg_temp.id('negocio');
+  perform pg_temp.cobrar('trocou o dono pelo servidor: o codigo acompanha', pg_temp.quem_ve('deals', 'id', pg_temp.id('negocio')::text, '-', '-'),
+    '{"ana":"0/0/0","beto":"1/0/0","gil":"0/0/0","sol":"0/0/0","lia":"0/0/0","duda":"1/0/0","vera":"0/0/0"}'::jsonb);
+
+  -- Ligacao em curso: o painel mostra que a pessoa esta em ligacao; com quem, so a quem pode ver.
+  update public.call_sessions set status = 'active' where id = pg_temp.id('s_ana');
+  foreach v_p in array array['ana','beto','gil','sol','lia','duda','vera'] loop
+    perform pg_temp.cobrar('ligacao em curso, ' || v_p, pg_temp.como(v_p,
+      'select coalesce(x ->> ''active_call_caller'', case when x ->> ''active_call_started_at'' is not null then ''em ligacao'' end) from json_array_elements(public.get_agents_with_active_calls()) x where x ->> ''name'' = ''Ana His'''),
+      case when v_p in ('ana', 'gil', 'duda') then 'Cliente ficticio' else 'em ligacao' end);
+  end loop;
 
   -- ---- 3. o que a tela recebe para avisar, e a equipe que aparece sozinha ----------
   perform pg_temp.cobrar('gestora com equipe',  pg_temp.como('gil', 'select public.minha_equipe()::text')::jsonb, '{"papel":"supervisor","ligado":true,"pessoas":1}'::jsonb);
