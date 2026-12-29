@@ -103,6 +103,13 @@ export default function Login() {
           await signOut(); setIpBlocked(true);
           toast.error('Acesso bloqueado', { description: 'Seu IP não está autorizado para acessar o sistema.', duration: 10000 }); return;
         }
+        // Conta com 2o fator so entra depois do codigo: sem isso a senha sozinha
+        // abria o sistema inteiro (E195).
+        const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        if (aal?.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
+          navigate('/two-factor-auth', { replace: true });
+          return;
+        }
       }
       toast.success('Login realizado com sucesso'); navigate(from, { replace: true });
     } catch { toast.error('Erro inesperado'); } finally { setIsLoading(false); }

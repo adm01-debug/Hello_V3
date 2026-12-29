@@ -120,7 +120,7 @@ export function useMFA() {
     }
   };
 
-  const verifyFactor = async (factorId: string, code: string) => {
+  const verifyFactor = async (factorId: string, code: string): Promise<boolean | Error> => {
     try {
       const { data: challengeData, error: challengeError } = await supabase.auth.mfa.challenge({
         factorId,
@@ -140,7 +140,7 @@ export function useMFA() {
       return true;
     } catch (error: unknown) {
       toast.error('Código inválido', { description: (error instanceof Error ? error.message : String(error)) });
-      return false;
+      return error instanceof Error ? error : new Error(String(error));
     }
   };
 
