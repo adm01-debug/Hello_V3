@@ -17,13 +17,14 @@ const SESSAO = { access_token: "tk-acesso", refresh_token: "tk-renova", expires_
 const recusa = (status: number, code = "invalid_credentials") => () => Response.json({ code: status, error_code: code, msg: "x" }, { status });
 
 type Mundo = {
-  bloqueio?: unknown;
-  errosDoEndereco?: number;
+  /** Resposta de login_reservar; sem ela, a tentativa e permitida. */
+  vaga?: unknown;
+  situacao?: unknown;
   auth?: () => Response | Promise<Response>;
-  falha?: unknown;
   /** Trecho da URL que o banco responde com erro. */
   quebra?: string;
   limite?: boolean;
+  cabecalhos?: Record<string, string>;
 };
 
 async function pedir(corpo: unknown, m: Mundo = {}) {
@@ -40,16 +41,16 @@ async function pedir(corpo: unknown, m: Mundo = {}) {
     corpos[nome] = await req.text().then((t) => (t ? JSON.parse(t) : u.search));
     if (m.quebra && nome.includes(m.quebra)) return Response.json({ message: "banco fora" }, { status: 500 });
     if (nome === "check_rate_limit") return Response.json({ allowed: m.limite ?? true });
-    if (nome === "check_login_lockout") return Response.json(m.bloqueio ?? { locked: false, attempts: 0 });
-    if (nome === "login_attempts") return new Response(null, { headers: { "content-range": `*/${m.errosDoEndereco ?? 0}` } });
+    if (nome === "login_situacao") return Response.json(m.situacao ?? { locked: false, attempts: 0 });
+    if (nome === "login_reservar") return Response.json(m.vaga ?? { permitido: true, reserva: "r1" });
     if (nome === "auth:token") return await (m.auth ?? (() => Response.json(SESSAO)))();
-    if (nome === "record_failed_login") return Response.json(m.falha ?? { locked: false, attempts: 1, remaining_attempts: 4 });
+    if (nome === "login_concluir") return Response.json({ locked: false, attempts: 1, remaining_attempts: 4 });
     return Response.json(null);
   }) as typeof fetch;
   try {
     const res = await handler(new Request("http://local/x", {
       method: "POST",
-      headers: { "content-type": "application/json", "x-real-ip": "192.0.2.7", "user-agent": "navegador" },
+      headers: { "content-type": "application/json", "user-agent": "navegador", ...(m.cabecalhos ?? { "cf-connecting-ip": "192.0.2.7" }) },
       body: JSON.stringify(corpo),
     })) as Response;
     const texto = await res.text();
@@ -64,39 +65,48 @@ async function pedir(corpo: unknown, m: Mundo = {}) {
 }
 const entrar = (m?: Mundo) => pedir({ action: "login", email: " Ana@Teste.local ", password: SENHA }, m);
 
-Deno.test("senha certa: devolve a sessao, sem guardar em cache, e zera a contagem", async () => {
+const concluida = (r: { corpos: Record<string, unknown> }) => r.corpos["login_concluir"];
+
+Deno.test("senha certa: devolve a sessao, sem guardar em cache, e conclui a reserva", async () => {
   const r = await entrar();
   assertEquals([r.status, r.corpo, r.cache], [200, { access_token: "tk-acesso", refresh_token: "tk-renova" }, "no-store"]);
-  assertEquals(r.feito, ["check_login_lockout", "login_attempts", "auth:token", "record_successful_login"]);
-  assertEquals(r.corpos["record_successful_login"], { p_email: "ana@teste.local", p_ip_address: "192.0.2.7", p_user_agent: "navegador" });
+  assertEquals(r.feito, ["login_reservar", "auth:token", "login_concluir"]);
+  assertEquals(r.corpos["login_reservar"], { p_email: "ana@teste.local", p_endereco: "192.0.2.7", p_navegador: "navegador" });
+  assertEquals(concluida(r), { p_reserva: "r1", p_situacao: "certa" });
 });
 
-Deno.test("senha errada: 401 com quantas faltam, registrada com o endereco do pedido", async () => {
+Deno.test("o endereco e o que o Cloudflare viu, e nao o que o cliente escreveu", async () => {
+  const forjados = { "x-forwarded-for": "198.51.100.1", "x-real-ip": "198.51.100.1" };
+  const de = async (cabecalhos: Record<string, string>) => (((await entrar({ cabecalhos })).corpos["login_reservar"]) as { p_endereco: string }).p_endereco;
+  assertEquals(await de({ ...forjados, "cf-connecting-ip": "192.0.2.7" }), "192.0.2.7");
+  assertEquals(await de(forjados), "0.0.0.0");
+  assertEquals(await de({ ...forjados, "cf-connecting-ip": "casa.exemplo/api" }), "0.0.0.0");
+});
+
+Deno.test("senha errada: 401 com quantas faltam", async () => {
   const r = await entrar({ auth: recusa(400) });
-  assertEquals([r.status, r.corpo.code, r.corpo.remaining_attempts], [401, "INVALID_CREDENTIALS", 4]);
-  assertEquals(r.feito.at(-1), "record_failed_login");
-  assertEquals((r.corpos["record_failed_login"] as { p_ip_address: string }).p_ip_address, "192.0.2.7");
+  assertEquals([r.status, r.corpo], [401, { code: "INVALID_CREDENTIALS", error: "Email ou senha incorretos", locked: false, attempts: 1, remaining_attempts: 4 }]);
+  assertEquals(concluida(r), { p_reserva: "r1", p_situacao: "errada" });
 });
 
 Deno.test("conta inexistente, nao confirmada ou suspensa respondem igual a senha errada", async () => {
   const base = await entrar({ auth: recusa(400) });
   for (const code of ["user_not_found", "email_not_confirmed", "user_banned"]) {
     const r = await entrar({ auth: recusa(400, code) });
-    assertEquals([r.status, r.corpo], [base.status, base.corpo], code);
+    assertEquals([r.status, r.corpo, concluida(r)], [base.status, base.corpo, concluida(base)], code);
   }
 });
 
-Deno.test("conta bloqueada nao chega ao Auth nem conta de novo", async () => {
-  const r = await entrar({ bloqueio: { locked: true, attempts: 6, remaining_seconds: 90 } });
-  assertEquals([r.status, r.corpo.code, r.corpo.remaining_seconds, r.feito], [423, "ACCOUNT_LOCKED", 90, ["check_login_lockout"]]);
+Deno.test("bloqueada: 423 com o tempo, sem dizer o motivo nem chegar ao Auth", async () => {
+  for (const motivo of ["conta", "conta_e_endereco"]) {
+    const r = await entrar({ vaga: { permitido: false, locked: true, attempts: 6, remaining_seconds: 90, motivo } });
+    assertEquals([r.status, r.corpo, r.feito], [423, { code: "ACCOUNT_LOCKED", error: "Conta temporariamente bloqueada", locked: true, attempts: 6, remaining_seconds: 90 }, ["login_reservar"]]);
+  }
 });
 
-Deno.test("muitas senhas erradas do mesmo endereco: 429, sem tentar a senha nem contar na conta", async () => {
-  const r = await entrar({ errosDoEndereco: 30 });
-  assertEquals([r.status, r.corpo.code, r.feito], [429, "RATE_LIMITED", ["check_login_lockout", "login_attempts"]]);
-  const filtro = decodeURIComponent(String(r.corpos["login_attempts"]));
-  assert(filtro.includes("ip_address=eq.192.0.2.7") && filtro.includes("success=eq.false") && filtro.includes("created_at=gte."), filtro);
-  assertEquals((await entrar({ errosDoEndereco: 29 })).status, 200);
+Deno.test("muitas senhas erradas do mesmo endereco: 429, sem chegar ao Auth", async () => {
+  const r = await entrar({ vaga: { permitido: false, locked: false, attempts: 0, motivo: "endereco" } });
+  assertEquals([r.status, r.corpo.code, r.feito], [429, "RATE_LIMITED", ["login_reservar"]]);
 });
 
 Deno.test("limite de pedidos do endereco: 429 antes de ler qualquer coisa", async () => {
@@ -106,10 +116,10 @@ Deno.test("limite de pedidos do endereco: 429 antes de ler qualquer coisa", asyn
 
 Deno.test("Auth no formato antigo, sem codigo: 400 conta como senha errada", async () => {
   const r = await entrar({ auth: () => Response.json({ error: "invalid_grant", error_description: "Invalid login credentials" }, { status: 400 }) });
-  assertEquals([r.status, r.feito.at(-1)], [401, "record_failed_login"]);
+  assertEquals([r.status, concluida(r)], [401, { p_reserva: "r1", p_situacao: "errada" }]);
 });
 
-Deno.test("Auth fora do ar ou mal configurado nao conta como senha errada", async () => {
+Deno.test("Auth fora do ar ou mal configurado: 503, e a reserva deixa de contar", async () => {
   for (
     const auth of [
       recusa(500, "unexpected_failure"),
@@ -124,19 +134,19 @@ Deno.test("Auth fora do ar ou mal configurado nao conta como senha errada", asyn
     ]
   ) {
     const r = await entrar({ auth });
-    assertEquals([r.status, r.corpo.code], [503, "AUTH_UNAVAILABLE"]);
-    assertEquals(r.feito.some((f) => f.startsWith("record_")), false);
+    assertEquals([r.status, r.corpo.code, concluida(r)], [503, "AUTH_UNAVAILABLE", { p_reserva: "r1", p_situacao: "indisponivel" }]);
   }
 });
 
-Deno.test("banco fora: sem saber do bloqueio, nao tenta a senha", async () => {
-  for (const quebra of ["check_login_lockout", "login_attempts", "check_rate_limit"]) {
+Deno.test("banco fora: sem reserva, nao tenta a senha", async () => {
+  for (const quebra of ["login_reservar", "check_rate_limit"]) {
     const r = await entrar({ quebra });
     assertEquals([r.status >= 429, r.feito.includes("auth:token")], [true, false], quebra);
   }
-  assertEquals((await entrar({ quebra: "record_failed_login", auth: recusa(400) })).status, 500);
-  // Senha certa entra mesmo que a contagem nao zere.
-  assertEquals((await entrar({ quebra: "record_successful_login" })).status, 200);
+  // Senha certa entra mesmo que a reserva nao se conclua; senha errada nao vira acerto.
+  assertEquals((await entrar({ quebra: "login_concluir" })).status, 200);
+  assertEquals((await entrar({ quebra: "login_concluir", auth: recusa(400) })).status, 500);
+  assertEquals((await entrar({ quebra: "login_concluir", auth: recusa(500, "x") })).status, 503);
 });
 
 Deno.test("sem senha, ou longa demais: 422 no campo, sem chegar ao banco", async () => {
@@ -146,9 +156,10 @@ Deno.test("sem senha, ou longa demais: 422 no campo, sem chegar ao banco", async
   }
 });
 
-Deno.test("tela antiga: check, fail e success so dizem se a conta esta bloqueada", async () => {
+Deno.test("check, e fail e success da tela antiga: so dizem a situacao de quem pergunta", async () => {
   for (const action of ["check", "fail", "success"]) {
-    const r = await pedir({ action, email: "ana@teste.local" }, { bloqueio: { locked: false, attempts: 3 } });
-    assertEquals([r.status, r.corpo, r.feito], [200, { locked: false, attempts: 3 }, ["check_login_lockout"]], action);
+    const r = await pedir({ action, email: "ana@teste.local" }, { situacao: { locked: true, attempts: 5, remaining_seconds: 60, motivo: "conta" } });
+    assertEquals([r.status, r.corpo, r.feito], [200, { locked: true, attempts: 5, remaining_seconds: 60 }, ["login_situacao"]], action);
+    assertEquals(r.corpos["login_situacao"], { p_email: "ana@teste.local", p_endereco: "192.0.2.7" });
   }
 });

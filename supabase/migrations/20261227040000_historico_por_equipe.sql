@@ -8,15 +8,21 @@
 -- Idempotente. Volta: supabase/voltas/20261227_historico_por_equipe.sql.
 
 -- ---------------------------------------------------------------------------
--- 1. Quem criou a ligacao e a interacao com o contato
+-- 1. Quem criou a ligacao, a interacao, o sussurro, a escuta ao vivo e a reuniao
 --    A tela grava e le de volta. Gestor sem vinculo nao tem `atendente_ref`: sem isto, nao conseguiria registrar
---    nem ver a propria ligacao.
+--    nem ver a propria ligacao. O nome nao serve para isso: o gestor pode trocar o proprio.
 -- ---------------------------------------------------------------------------
 alter table public.call_sessions        add column if not exists criada_por uuid default auth.uid();
 alter table public.contact_interactions add column if not exists criada_por uuid default auth.uid();
+alter table public.whisper_messages     add column if not exists criada_por uuid default auth.uid();
+alter table public.barge_in_sessions    add column if not exists criada_por uuid default auth.uid();
+alter table public.video_conferences    add column if not exists criada_por uuid default auth.uid();
 comment on column public.call_sessions.criada_por is
   'Login que registrou a ligacao pela tela. O banco preenche; o cliente nao escolhe. Nulo = entrou pelo servidor.';
 comment on column public.contact_interactions.criada_por is 'Login que registrou a interacao pela tela. O banco preenche.';
+comment on column public.whisper_messages.criada_por is 'Login que enviou o sussurro. O banco preenche.';
+comment on column public.barge_in_sessions.criada_por is 'Login que entrou na ligacao ou a escutou. O banco preenche.';
+comment on column public.video_conferences.criada_por is 'Login que criou a reuniao pela tela. O banco preenche.';
 
 create or replace function public.preenche_criada_por()
 returns trigger
@@ -35,14 +41,17 @@ begin
 end;
 $fn$;
 revoke all on function public.preenche_criada_por() from public, anon, authenticated;
-drop trigger if exists preenche_criada_por on public.call_sessions;
-create trigger preenche_criada_por
-  before insert or update of criada_por on public.call_sessions
-  for each row execute function public.preenche_criada_por();
-drop trigger if exists preenche_criada_por on public.contact_interactions;
-create trigger preenche_criada_por
-  before insert or update of criada_por on public.contact_interactions
-  for each row execute function public.preenche_criada_por();
+do $gatilhos$
+declare
+  v_tabela text;
+begin
+  foreach v_tabela in array array['call_sessions', 'contact_interactions', 'whisper_messages', 'barge_in_sessions', 'video_conferences'] loop
+    execute format('drop trigger if exists preenche_criada_por on public.%I', v_tabela);
+    execute format('create trigger preenche_criada_por before insert or update of criada_por on public.%I
+                      for each row execute function public.preenche_criada_por()', v_tabela);
+  end loop;
+end
+$gatilhos$;
 
 -- ---------------------------------------------------------------------------
 -- 2. Nomes de atendente que a pessoa pode ver
@@ -62,6 +71,24 @@ as $fn$
 $fn$;
 revoke all on function public.nomes_visiveis() from public, anon;
 grant execute on function public.nomes_visiveis() to authenticated, service_role;
+
+-- O mesmo, por login: o proprio e os da equipe.
+create or replace function public.logins_visiveis()
+returns setof uuid
+language sql
+stable
+security definer
+set search_path = ''
+as $fn$
+  select auth.uid() where public.gravacao_papel() is not null
+  union
+  select p.id
+    from public.user_profiles p
+    left join public.agents a on a.id = p.agent_id
+   where coalesce(p.colaborador_origem_id, a.colaborador_origem_id) in (select public.gravacao_colaboradores_visiveis())
+$fn$;
+revoke all on function public.logins_visiveis() from public, anon;
+grant execute on function public.logins_visiveis() to authenticated, service_role;
 
 -- ---------------------------------------------------------------------------
 -- 3. A ligacao
@@ -87,7 +114,7 @@ begin
     'hold_events', 'call_scorecards', 'call_alerts', 'call_quality_metrics', 'call_control_audit_logs',
     'coaching_timestamps', 'coaching_assignments', 'contact_interactions', 'voicemail_messages', 'topic_detections',
     'live_sentiment_snapshots', 'whisper_messages', 'barge_in_sessions', 'crm_field_suggestions', 'manager_alerts',
-    'fraud_signals'] loop
+    'fraud_signals', 'survey_responses'] loop
     v_regra := '(select public.gravacao_ve_todas())';
     select c.data_type into v_tipo from information_schema.columns c
      where c.table_schema = 'public' and c.table_name = v_tabela and c.column_name = 'call_session_id';
@@ -103,16 +130,17 @@ begin
                 where c.table_schema = 'public' and c.table_name = v_tabela and c.column_name = 'agent_name') then
       v_regra := v_regra || ' or agent_name in (select public.nomes_visiveis())';
     end if;
-    -- Sussurro e escuta ao vivo: quem fez tambem ve.
-    if exists (select 1 from information_schema.columns c
-                where c.table_schema = 'public' and c.table_name = v_tabela and c.column_name = 'supervisor_name') then
-      v_regra := v_regra || ' or supervisor_name = (select public.get_user_agent_name())';
-    end if;
     -- A trilha guarda tambem o que nao e ligacao (papel, bloqueio de login). Nessas linhas vale so a regra que ja havia.
     if v_tabela = 'call_control_audit_logs' then
       v_regra := v_regra || ' or (event_type = ''table_modification'' and call_session_id is null)';
     end if;
-    if v_tabela = 'contact_interactions' then
+    -- Pesquisa sem ligacao: vale quem cuida da conta do cliente.
+    if v_tabela = 'survey_responses' then
+      v_regra := v_regra || ' or exists (select 1 from public.accounts a where a.id = survey_responses.account_id and a.csm_agent_name in (select public.nomes_visiveis()))';
+    end if;
+    -- Interacao, sussurro e escuta ao vivo: quem fez tambem ve.
+    if exists (select 1 from information_schema.columns c
+                where c.table_schema = 'public' and c.table_name = v_tabela and c.column_name = 'criada_por') then
       v_regra := v_regra || ' or (criada_por = (select auth.uid()) and (select public.gravacao_papel()) is not null)';
     end if;
     execute format('drop policy if exists historico_por_equipe on public.%I', v_tabela);
@@ -127,6 +155,63 @@ create policy historico_por_equipe on public.scorecard_responses
   as restrictive for all to authenticated
   using (exists (select 1 from public.call_scorecards sc where sc.id = scorecard_responses.scorecard_id))
   with check (true);
+
+-- O que tem conversa ou cliente e nao aponta para a ligacao.
+drop policy if exists historico_por_equipe on public.ai_call_triage;
+create policy historico_por_equipe on public.ai_call_triage
+  as restrictive for all to authenticated
+  using ((select public.gravacao_ve_todas()) or created_by in (select public.logins_visiveis()))
+  with check (true);
+
+drop policy if exists historico_por_equipe on public.call_records;
+create policy historico_por_equipe on public.call_records
+  as restrictive for all to authenticated
+  using ((select public.gravacao_ve_todas())
+         or 'agente:' || agent_id in (select public.gravacao_atendentes_visiveis())
+         or agent_name in (select public.nomes_visiveis()))
+  with check (true);
+
+drop policy if exists historico_por_equipe on public.video_conferences;
+create policy historico_por_equipe on public.video_conferences
+  as restrictive for all to authenticated
+  using ((select public.gravacao_ve_todas())
+         or criada_por in (select public.logins_visiveis())
+         or host_name in (select public.nomes_visiveis()))
+  with check (true);
+
+-- O painel mostra quem esta em ligacao; com quem, so para quem pode ver a ligacao.
+create or replace function public.get_agents_with_active_calls()
+returns json
+language plpgsql
+security definer
+set search_path to 'public'
+as $function$
+declare
+    result json;
+begin
+    select json_agg(json_build_object(
+        'id', a.id,
+        'name', a.name,
+        'status', a.status,
+        'avatar_url', a.avatar_url,
+        'extension', a.extension,
+        'active_call_started_at', s.started_at,
+        'active_call_caller', case when s.visivel then s.caller_name end
+    )) into result
+    from public.agents a
+    left join (
+        select distinct on (c.agent_name) c.agent_name, c.started_at, c.caller_name,
+               (select public.gravacao_ve_todas())
+               or c.atendente_ref in (select public.gravacao_atendentes_visiveis())
+               or (c.criada_por = (select auth.uid()) and (select public.gravacao_papel()) is not null) as visivel
+        from public.call_sessions c
+        where c.status = 'active'
+        order by c.agent_name, c.started_at desc
+    ) s on a.name = s.agent_name;
+
+    return coalesce(result, '[]'::json);
+end;
+$function$;
 
 -- ---------------------------------------------------------------------------
 -- 5. Para a tela avisar por que o gestor ve so o proprio
