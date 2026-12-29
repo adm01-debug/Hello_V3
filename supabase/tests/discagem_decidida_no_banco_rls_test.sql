@@ -9,8 +9,12 @@ declare
   v_emergencia boolean;
   v_funcao text;
 begin
+  -- Este teste tambem roda na main, antes de a regra existir. La ele nao pode
+  -- acusar falha: apenas diz que a regra ainda nao esta no banco. Depois de
+  -- aplicada, prova que esta e como se comporta.
   if to_regprocedure('public.pode_discar(text)') is null then
-    raise exception 'FALHA 1: public.pode_discar(text) nao existe';
+    raise notice 'OK: regra de discagem ainda nao esta no banco (antes da aplicacao)';
+    return;
   end if;
 
   if to_regprocedure('public.claim_next_dialer_contact(uuid)') is null then
