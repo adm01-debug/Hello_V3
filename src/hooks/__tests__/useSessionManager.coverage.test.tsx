@@ -12,6 +12,16 @@ const fromBuilder = () => {
   b.neq = vi.fn(() => b);
   b.order = vi.fn().mockResolvedValue({ data: [{ id: 'sess1', session_token: 't', user_agent: 'ua', ip_address: '1.1.1.1', device_info: {}, location: {}, created_at: '', last_activity_at: '', expires_at: '', is_active: true }], error: null });
   b.update = vi.fn(() => b);
+  // A revogacao passou a apagar a linha (`.delete().eq().select()`), que o
+  // servidor usa para saber qual login encerrar. Devolve as linhas apagadas.
+  const deleteResult = {
+    eq: vi.fn(),
+    neq: vi.fn(),
+    select: vi.fn().mockResolvedValue({ data: [{ id: 'sess1' }], error: null }),
+  };
+  deleteResult.eq = vi.fn(() => deleteResult);
+  deleteResult.neq = vi.fn(() => deleteResult);
+  b.delete = vi.fn(() => deleteResult);
   return b;
 };
 
@@ -69,7 +79,10 @@ describe('useSessionManager', () => {
     await waitFor(() => expect(result.current.currentSessionId).toBe('sess1'));
     await act(async () => { await result.current.revokeSession('other-session'); });
     const { toast } = await import('sonner');
-    expect(toast.success).toHaveBeenCalledWith('Sessão revogada');
+    // A revogacao derruba o refresh do aparelho, nao o login no instante do clique.
+    expect(toast.success).toHaveBeenCalledWith('Sessão revogada', expect.objectContaining({
+      description: expect.stringContaining('até 1 hora'),
+    }));
   });
 
   it('revokes the current session and signs out', async () => {
@@ -84,7 +97,10 @@ describe('useSessionManager', () => {
     await waitFor(() => expect(result.current.currentSessionId).toBe('sess1'));
     await act(async () => { await result.current.revokeAllOtherSessions(); });
     const { toast } = await import('sonner');
-    expect(toast.success).toHaveBeenCalledWith('Todas as outras sessões foram encerradas');
+    // Mensagem passou a dizer quantos aparelhos cairam.
+    expect(toast.success).toHaveBeenCalledWith('1 sessão encerrada', expect.objectContaining({
+      description: expect.stringContaining('outros aparelhos'),
+    }));
   });
 
   it('refreshes sessions on demand', async () => {
