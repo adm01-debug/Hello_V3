@@ -29,7 +29,14 @@ begin
 end $$;
 
 -- O banco de teste nao da ao servidor e ao cliente tudo o que o Supabase da por padrao.
-alter role service_role bypassrls;
+do $$
+begin
+  -- Atributo reservado: so superusuario concede. No banco do CI quem roda e
+  -- `postgres`; em producao a role ja nasce com o atributo.
+  if not exists (select 1 from pg_roles where rolname = 'service_role' and rolbypassrls) then
+    alter role service_role bypassrls;
+  end if;
+end $$;
 grant select, insert, update on public.call_scorecards, public.scorecard_responses to authenticated, service_role;
 
 do $teste$

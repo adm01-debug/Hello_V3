@@ -4,7 +4,10 @@ CREATE OR REPLACE FUNCTION public.audit_role_change()
 RETURNS trigger
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+-- `auth` entra no search_path: a funcao roda como dona e a role da conexao pode
+-- nao ter USAGE no schema auth (no banco descartavel do CI, `postgres` nao tem;
+-- em producao tem). Sem `auth` aqui, auth.uid()/auth.jwt() nao resolvem.
+SET search_path = public, auth
 AS $$
 DECLARE
   v_actor_id UUID := auth.uid();

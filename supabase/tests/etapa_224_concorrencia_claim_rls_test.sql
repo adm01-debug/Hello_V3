@@ -30,6 +30,9 @@ do $etapa224$
 declare
   v_campaign uuid;
   v_uid uuid;
+  -- Segunda-feira 05/01/2026 10h, dentro da janela legal (sem feriado no
+  -- calendario do banco descartavel). Fixa: o teste roda a qualquer hora.
+  v_agora timestamptz := timestamptz '2026-01-05 10:00:00-03';
   -- DSN passa por fora do bloco: `:'conninfo'` nao interpola dentro de $$ (o
   -- delimitador desliga o psql), entao o bloco recebe o texto por uma GUC
   -- definida ANTES dele.
@@ -133,6 +136,29 @@ begin
   -- aberta aqui e invisivel aos outros backends. Por isso ele tambem vai por
   -- dblink, e a campanha de teste e apagada no final (cascade).
   perform dblink_connect('etapa224_seed', v_dsn);
+  -- Janela legal aberta para o momento atual: sem ela a reivindicacao para
+  -- (fail-closed) e o teste mediria o horario em vez da concorrencia. A janela
+  -- tem sonda propria (calling_hours_fail_closed_rls_test.sql).
+  perform dblink_exec('etapa224_seed', $sql$
+    insert into public.calling_hours_config (
+      region_code, region_name, timezone,
+      weekday_start, weekday_end, saturday_start, saturday_end,
+      sunday_allowed, sunday_start, sunday_end, holidays_allowed, is_active
+    ) values (
+      'BR', 'Brasil', 'America/Sao_Paulo',
+      '00:00'::time, '23:59'::time, '00:00'::time, '23:59'::time,
+      true, '00:00'::time, '23:59'::time, true, true
+    )
+    on conflict (region_code) do update
+       set weekday_start = '00:00'::time, weekday_end = '23:59'::time,
+           saturday_start = '00:00'::time, saturday_end = '23:59'::time,
+           sunday_allowed = true, sunday_start = '00:00'::time, sunday_end = '23:59'::time,
+           holidays_allowed = true, is_active = true
+  $sql$);
+  -- Feriado de hoje nao bloqueia a sonda.
+  perform dblink_exec('etapa224_seed', $sql$
+    delete from public.holidays where date = current_date
+  $sql$);
   select (r).campaign_id into v_campaign
     from dblink('etapa224_seed', format($sql$
       insert into public.dialer_campaigns (id, name, status)
@@ -143,23 +169,33 @@ begin
 
   perform dblink_exec('etapa224_seed', format($sql$
     insert into public.dialer_queue (campaign_id, phone, status, priority, next_attempt_at)
-    select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'
+    select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, %L::timestamptz - interval '1 minute'
       from generate_series(1, %s) g
-  $sql$, v_campaign, v_n));
+  $sql$, v_campaign, v_agora, v_n));
   perform dblink_disconnect('etapa224_seed');
 
   raise notice 'ETAPA_224 fila=% campanha=%', v_n, v_campaign;
 
+  -- Os workers herdam a GUC da hora fixa da sessao do teste (os DSNs acima nao
+  -- tem `options`, ela nao viaja sozinha). Sem isso todo worker consulta
+  -- pode_discar com o horario real do banco e, fora da janela legal (o
+  -- descartavel tambem roda de madrugada), a reivindicacao devolve vazio.
   for i in 1..v_n loop
     perform dblink_connect('etapa224_' || i, v_dsn);
     perform dblink_exec('etapa224_' || i,
       format('set request.jwt.claims = %L', json_build_object('sub', v_uid)::text));
+    perform dblink_exec('etapa224_' || i,
+      format('set etapa224.agora = %L', v_agora));
   end loop;
 
   -- Dispara TODAS antes de esperar: concorrencia de verdade.
+  -- Horario fixo (terca 10h, dentro da janela legal): a reivindicacao so entrega
+  -- contato quando a hora permite discar, e este teste roda no banco descartavel
+  -- a qualquer hora do dia.
   for i in 1..v_n loop
     perform dblink_send_query('etapa224_' || i,
-      format('select count(*) from public.claim_next_dialer_contact(%L)', v_campaign));
+      format('select count(*) from public.claim_next_dialer_contact(%L, timestamptz %L)',
+             v_campaign, v_agora));
   end loop;
 
   for i in 1..v_n loop
