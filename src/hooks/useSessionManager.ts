@@ -172,7 +172,9 @@ export function useSessionManager() {
           description: 'Não foi possível identificar a sessão deste aparelho. Entre novamente nele e tente de novo.',
         });
       } else {
-        toast.success('Sessão revogada', { description: 'Aquele aparelho foi desconectado.' });
+        // A revogacao derruba o refresh; o aparelho cai no proximo refresh
+        // (no maximo 1 hora), nao no instante do clique.
+        toast.success('Sessão revogada', { description: 'Aquele aparelho é desconectado em até 1 hora, quando o login dele for renovado.' });
         await loadSessions();
       }
     } catch (error: unknown) {
