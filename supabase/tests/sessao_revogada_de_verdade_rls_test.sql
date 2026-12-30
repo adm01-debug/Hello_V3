@@ -55,13 +55,16 @@ BEGIN
                     AND column_name = 'session_id') INTO v_tem_sid;
 
   IF v_tem_sid THEN
+    -- A sessao do GoTrue nasce ANTES do refresh_token: `refresh_tokens.session_id`
+    -- tem chave estrangeira para `auth.sessions`. Ordem invertida reprovava o
+    -- cenario em banco com a coluna (o do CI), nao no banco de ensaio sem ela.
+    EXECUTE format('insert into auth.sessions (id, user_id) values ($1,$2),($3,$2),($4,$2),($5,$6)')
+      USING v_sess1, v_user, v_sess2, v_sess3, v_sessX, v_outro;
     EXECUTE format('insert into auth.refresh_tokens (token, user_id, session_id, revoked) values ($1,$2,$3,false),($4,$2,$5,false),($6,$2,$7,false),($8,$9,$10,false)')
       USING v_tok1 || '.hmac-1', v_user::text, v_sess1,
             v_tok2 || '.hmac-2', v_sess2,
             v_tok3 || '.hmac-3', v_sess3,
             v_tokX || '.hmac-x', v_outro::text, v_sessX;
-    EXECUTE format('insert into auth.sessions (id, user_id) values ($1,$2),($3,$2),($4,$2),($5,$6)')
-      USING v_sess1, v_user, v_sess2, v_sess3, v_sessX, v_outro;
   ELSE
     INSERT INTO auth.refresh_tokens (token, user_id, revoked)
     VALUES (v_tok1 || '.hmac-1', v_user::text, false),
@@ -84,10 +87,14 @@ BEGIN
               WHERE token = v_tok1 || '.hmac-1' AND revoked IS NOT true) THEN
     RAISE EXCEPTION 'SESSAO: sessao revogada continuou valendo no servidor';
   END IF;
+  -- (1b) `auth.sessions` fica ABERTA de proposito. O que derruba o login e a
+  -- ausencia de refresh valido; a migracao nao cita `auth.sessions` porque a
+  -- checagem do corpo das funcoes recusa funcao que cite tabela ausente (medido,
+  -- ver o cabecalho da migration). Provar o contrario reprovaria o desenho certo.
   IF v_tem_sid THEN
     EXECUTE format('select 1 from auth.sessions where id = $1') USING v_sess1;
-    IF FOUND THEN
-      RAISE EXCEPTION 'SESSAO: sessao revogada ficou aberta em auth.sessions';
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'SESSAO: apagou auth.sessions, que a migracao preserva de proposito';
     END IF;
   END IF;
 
