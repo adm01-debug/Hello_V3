@@ -24,6 +24,17 @@
 -- derrubar todos os aparelhos por causa de um registro ruim e pior do que nao
 -- derrubar, porque a pessoa perde o trabalho e nao sabe por que.
 --
+-- O gatilho NAO toca `auth.sessions`. Ele derruba o `refresh_token` daquele
+-- aparelho, que e o que o servidor consulta em todo refresh: sem registro
+-- valido, o aparelho nao renova e cai no proximo refresh (no maximo 1 hora).
+--
+-- `auth.sessions` fica de fora de proposito (medido): a migracao precisa rodar
+-- tambem em banco sem as tabelas do `auth`, e a checagem do corpo das funcoes
+-- recusa funcao PL/pgSQL que cite tabela ausente — testado em ramo que nunca
+-- executa, dentro de `if`, com ou sem `EXECUTE`: reprova sempre. Tabela que nao
+-- existe nao pode ser citada; apagar a linha de `auth.sessions` nao acrescenta
+-- seguranca, porque quem renova o login e o refresh_token.
+--
 -- Apagar em vez de checar em cada requisicao: uma politica que consultasse
 -- `auth.sessions` em toda query tornaria qualquer consulta lenta para todos.
 --
@@ -31,6 +42,7 @@
 -- servidor deixaria os dois lados sem o token para confirmar a saida.
 --
 -- Reverter: supabase/voltas/20261230_sessao_revogada_de_verdade.sql
+
 
 create or replace function public.encerrar_sessoes_do_token()
 returns trigger
@@ -75,16 +87,6 @@ begin
    where t.user_id = old.user_id::text
      and t.revoked is not true
      and t.token::text like v_chave || '.%';
-
-  -- `EXECUTE` e analisado quando o comando roda, nao na criacao: o ramo sem
-  -- `auth.sessions` nao executa e nao e analisado (medido no banco de ensaio).
-  -- Isto mantem a migracao aplicavel em banco que nao traz as tabelas do GoTrue.
-  if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-              where n.nspname = 'auth' and c.relname = 'sessions') then
-    execute 'delete from auth.sessions s
-              where s.user_id::text = $1
-                and s.id::text = $2' using old.user_id::text, v_chave;
-  end if;
 
   return old;
 end;
