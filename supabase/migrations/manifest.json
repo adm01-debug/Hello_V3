@@ -1425,10 +1425,30 @@
     {
       "arquivo": "20261229180000_porta_indicadores_360_hello.sql",
       "objetos": [
-        { "tipo": "tabela", "nome": "indicadores_360_chaves" },
-        { "tipo": "funcao", "nome": "indicadores_360_hello" }
+        {
+          "tipo": "tabela",
+          "nome": "indicadores_360_chaves"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "indicadores_360_hello"
+        }
       ],
       "observacao": "Porta de leitura do Promo 360 no modelo da indicadores_360_champions: chave por consumidor (so o hash sha256), funcao SECURITY DEFINER que recusa chave ausente/invalida/desativada/expirada com errcode 42501 (PostgREST devolve 401) e devolve 5 indicadores de call_sessions e ia_uso_diario. Item sem dado nao vai na resposta. Estreia 2027-01-05."
+    },
+    {
+      "arquivo": "20261230120000_lead_captado_do_hello.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "publica_lead_captado"
+        },
+        {
+          "tipo": "gatilho",
+          "nome": "call_sessions.z_lead_captado_publica"
+        }
+      ],
+      "observacao": "E296: ligacao de entrada sem contato publica lead.captado v1 na outbox (destino singu). Idempotente por lead:<id>:captado; nada se perde se o destino estiver desligado."
     }
   ],
   "medicao20261209": {
