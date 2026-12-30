@@ -40687,11 +40687,15 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/guard-edge-servico.mjs",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/eventos-despachante/index.ts",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

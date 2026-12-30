@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 18:15 UTC
+
+- **functions** alterado (1): `public.eventos_cron_valido(p_token text)`
+
 ## 2026-12-30 15:11 UTC
 
 - **edge functions** alterado (1): `export-data-lake`
