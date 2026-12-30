@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "31aaa2c1df42dd33424cbb05a649da88675a23cc",
+  "commit": "85cecfba5778935cac6c8972e0300b12a2753ad7",
   "branch": "main",
-  "data_commit": "2026-12-30T11:47:08-03:00",
+  "data_commit": "2026-12-30T14:20:12-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "85cecfb",
+    "data": "2026-12-30",
+    "assunto": "chore(deps): typescript-eslint 8.76 para 8.77 (#1005)"
+   },
    {
     "sha": "31aaa2c",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "c5475a4",
     "data": "2026-12-27",
     "assunto": "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)"
-   },
-   {
-    "sha": "21bd382",
-    "data": "2026-12-27",
-    "assunto": "feat(login): a função de login confere a senha e registra o resultado (#971)"
    }
   ],
-  "arquivos_mudados_7d": 578,
+  "arquivos_mudados_7d": 531,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 280
+    "mudancas": 279
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -242,6 +242,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 8
    },
@@ -258,14 +262,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 7
    },
@@ -274,11 +270,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/audits/pendencias-2026-07.md",
     "mudancas": 6
    },
    {
     "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 6
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "supabase/functions/analyze-sentiment/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 6
    }
   ],

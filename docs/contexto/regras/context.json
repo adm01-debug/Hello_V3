@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "31aaa2c1df42dd33424cbb05a649da88675a23cc",
+  "sha": "85cecfba5778935cac6c8972e0300b12a2753ad7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 14:49 UTC",
+  "generated_at": "2026-12-30 17:20 UTC",
   "files_total": 2535,
   "code_files": 2283,
   "code_lines": 286077
@@ -169437,10 +169437,20 @@
   }
  },
  "git": {
-  "sha": "31aaa2c1df42dd33424cbb05a649da88675a23cc",
+  "sha": "85cecfba5778935cac6c8972e0300b12a2753ad7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "85cecfb",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(deps): typescript-eslint 8.76 para 8.77 (#1005)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "31aaa2c",
     "date": "2026-12-30",
@@ -169969,20 +169979,6 @@
      "supabase/functions/database-cleanup/__tests__/registros.test.ts",
      "supabase/functions/database-cleanup/index.ts"
     ]
-   },
-   {
-    "sha": "e54eb1f",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): testes de navegador usam banco fictício, e a foto da tela só sai na falha (#962)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/migrations.yml",
-     "playwright.config.ts",
-     "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
-     "tests/e2e/helpers/supabase-ficticio.mjs",
-     "tests/e2e/ramais-espelho-sessao-real.spec.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -169995,16 +169991,16 @@
     7
    ],
    [
-    ".github/workflows/ci.yml",
-    4
-   ],
-   [
     "docs/agentes/banco.md",
     4
    ],
    [
     "docs/agentes/telefonia-voip.md",
     4
+   ],
+   [
+    ".github/workflows/ci.yml",
+    3
    ],
    [
     "scripts/ci/testes-em-producao.txt",
