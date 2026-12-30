@@ -63,7 +63,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `embed-kb-article` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | `OPENROUTER_API_KEY` | 179 |
 | `enforce-sla` | Transporte da enforce-sla: o corpo vive em `handler.ts`, que e importavel em teste | header-only | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 233 |
 | `enroll-voice` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 170 |
-| `eventos-despachante` | Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. | publico | sim | — | — | src 0 / mig 0 / edge 1 / e2e 0 | `PROMO_EVENTOS_CRON_SECRET` | 42 |
+| `eventos-despachante` | Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. | publico | sim | — | — | src 0 / mig 0 / edge 1 / e2e 0 | `PROMO_EVENTOS_CRON_SECRET` | 44 |
 | `export-data-lake` | — | publico | — | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 38 |
 | `extract-crm-fields` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 225 |
 | `forecast-call-volume` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 86 |
