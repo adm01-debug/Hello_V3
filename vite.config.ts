@@ -23,6 +23,11 @@ const VENDOR_GROUPS: ReadonlyArray<readonly [RegExp, string]> = [
   ],
   [/^date-fns$/, "vendor-date"],
   [/^lucide-react$/, "vendor-icons"],
+  // jspdf e html2canvas so entram na pagina de diagnostico de rede, por import
+  // estatico do ExecutiveSummaryDialog. Quando sobrou um consumidor so, o bundler
+  // passou a embutir os dois dentro do chunk da propria pagina (58 -> 183 kB gzip)
+  // e estourou o orcamento. Grupo proprio segura eles fora dali.
+  [/^jspdf$/, "vendor-jspdf"],
 ];
 
 function vendorChunk(id: string): string | undefined {

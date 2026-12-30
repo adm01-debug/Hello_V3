@@ -72,8 +72,19 @@ jobs:
             lista="$(printf '%s' "$ENTRADA" | tr ',' ' ')"
           else
             # Tudo o que mudou desde o ultimo envio que publicou com sucesso, e nao so o que este mudou.
-            publicado="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-edge.yml/runs?branch=main&event=push&status=success&per_page=1" \
-              --jq '.workflow_runs[0].head_sha // ""')"
+            # "com sucesso" nao basta: a execucao 52769214117 (2026-12-30, commit 9afaa1d6a) terminou verde com
+            # "alvos: <nenhum>" e virou base. As 34 funcoes mergeadas em 27/12 (#936, #931) e em 11-12/12 ficaram
+            # ANTES dela e nunca mais entraram no diff -- no ar ficaram com o codigo de 27/12. So avanca a conta a
+            # execucao que publicou pelo menos uma funcao; ela deixa o registro em "Publicar", e e ele que se le aqui.
+            publicado=""
+            for run in $(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-edge.yml/runs?branch=main&event=push&status=success&per_page=20" \
+              --jq '.workflow_runs[] | "\(.id) \(.head_sha)"'); do
+              id="${run%% *}"; sha="${run##* }"
+              [ "$sha" = "${GITHUB_SHA}" ] && continue
+              if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs" --jq '[.jobs[].steps[] | select(.name == "Publicar pela CLI (deploy-edge-functions.yml ja provou que funciona)") | select(.conclusion == "success")] | length > 0' 2>/dev/null | grep -qx true; then
+                publicado="$sha"; break
+              fi
+            done
             echo "ultima publicacao: ${publicado:-<nenhuma>}"
             supabase functions list --project-ref cfmlmcdyjuotqobjapng -o json > /tmp/publicadas.json
             # Entra a funcao que carrega qualquer arquivo mudado: index.ts, vizinho ou _shared importado.
@@ -84,6 +95,7 @@ jobs:
           echo "lista=${lista}" >> "$GITHUB_OUTPUT"
 
       - name: Publicar pela CLI (deploy-edge-functions.yml ja provou que funciona)
+        id: publicar
         if: steps.alvo.outputs.lista != ''
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}

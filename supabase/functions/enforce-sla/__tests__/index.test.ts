@@ -128,7 +128,7 @@ Deno.test("enforce-sla: conversa resolvida no prazo nao vira violacao, atrasada 
 
   // E a edge precisa mesmo comparar `resolved_at` com o vencimento - se essa
   // linha sumir, resolved-atrasado volta a escapar.
-  return ler("enforce-sla/index.ts").then((edge) => {
+  return ler("enforce-sla/handler.ts").then((edge) => {
     assertStringIncludes(edge, "resolvidaNoPrazo");
     assertStringIncludes(edge, 'conv.resolved_at as string) <= (resolutionDue as Date)');
   });
@@ -145,12 +145,14 @@ const ler = (caminho: string) => Deno.readTextFile(new URL(caminho, RAIZ_FUNCOES
 Deno.test("enforce-sla: confere o token do cron contra o segredo que o job usa", async () => {
   const migration = await ler("../migrations/20261205001000_enforce_sla_cron.sql");
   assertStringIncludes(migration, "WHERE name = 'enforce_sla_cron_token'");
-  const edge = await ler("enforce-sla/index.ts");
+  const edge = await ler("enforce-sla/handler.ts");
   assertStringIncludes(edge, "'enforce_sla_cron_token'");
 });
 
 Deno.test("enforce-sla: sem sessao e sem token do cron a funcao continua fechada", async () => {
-  const edge = await ler("enforce-sla/index.ts");
+  const edge = await ler("enforce-sla/handler.ts");
   assertStringIncludes(edge, "if (!viaCron)");
-  assertStringIncludes(edge, "exigirSessao(");
+  // E196: saiu `exigirSessao` (so conferia que havia alguem logado); entrou o
+  // papel de gestao, que e o que o botao manual permite.
+  assertStringIncludes(edge, 'requireRole(req, ["admin", "supervisor"])');
 });

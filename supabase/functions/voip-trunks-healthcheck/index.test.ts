@@ -18,7 +18,8 @@
    const res = await handler(req);
    assertEquals(res.status, 401);
    const body = await res.json();
-   assertEquals(body.error, "Unauthorized");
+  // Formato unico de erro das edges (E196): `code` no lugar de `error`.
+  assertEquals(body.code, "UNAUTHORIZED");
  });
  
  Deno.test("voip-trunks-healthcheck: basic execution logic", async () => {

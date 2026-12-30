@@ -8,6 +8,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { LdapSyncBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { requireRole } from "../_shared/auth.ts";
 
 const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
 const SETTINGS_KEY = "ldap_config";
@@ -167,27 +168,14 @@ export async function handler(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
   try {
-    const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return json({ error: "Não autorizado" }, cors, 401);
+    // E196: administradores pela fonte unica (get_user_role, que honra
+    // is_active/expires_at), como no resto das funcoes.
+    const acesso = await requireRole(req, ["admin"]);
+    if (acesso instanceof Response) return acesso;
+    const user = acesso.user;
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
-      global: { headers: { Authorization: authHeader } },
-    });
-
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) return json({ error: "Não autorizado" }, cors, 401);
-
     const admin = createClient(supabaseUrl, SERVICE_KEY);
-
-    const { data: isAdminRpc, error: rpcError } = await supabase.rpc("is_admin_user", { _user_id: user.id });
-    let isAdmin = !rpcError && isAdminRpc === true;
-    if (!isAdmin) {
-      const { data: roleRow } = await admin
-        .from("user_roles").select("role").eq("user_id", user.id).eq("role", "admin").eq("is_active", true).maybeSingle();
-      isAdmin = !!roleRow;
-    }
-    if (!isAdmin) return json({ error: "Acesso restrito a administradores" }, cors, 403);
 
     const validation = await validateBody(req, LdapSyncBodySchema, buildCorsHeaders(req), { endpoint: 'ldap-sync' });
     if (validation.errorResponse) return validation.errorResponse;

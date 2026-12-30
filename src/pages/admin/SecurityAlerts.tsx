@@ -12,7 +12,6 @@ import { normalizeSeverity } from "@/components/security-alerts/severity";
 import { useWebhookQueue } from "@/hooks/useWebhookQueue";
 import { useWebhookHistory } from "@/hooks/useWebhookHistory";
 import { useWebhookConfig } from "@/hooks/useWebhookConfig";
-import { useAlertsExport } from "@/hooks/useAlertsExport";
 import { useSecurityAlertNotifications } from "@/hooks/useSecurityAlertNotifications";
 import { useAlertPresets } from "@/hooks/useAlertPresets";
 import { useTestWebhook } from "@/hooks/useTestWebhook";
@@ -91,9 +90,6 @@ export default function SecurityAlerts() {
   const {
     url: webhookUrl,
     secret: webhookSecret,
-    maxAttempts: webhookMaxAttempts,
-    baseDelayMs: webhookBaseDelayMs,
-    maxDelayMs: webhookMaxDelayMs,
     urlDraft: webhookDraft,
     setUrlDraft: setWebhookDraft,
     secretDraft: webhookSecretDraft,
@@ -106,7 +102,6 @@ export default function SecurityAlerts() {
     setMaxDelayDraft: setWebhookMaxDelayDraft,
     dialogOpen: webhookDialogOpen,
     setDialogOpen: setWebhookDialogOpen,
-    openDialog: openWebhookDialog,
     save: handleSaveWebhook,
     validation: webhookValidation,
   } = webhookConfig;
@@ -124,8 +119,6 @@ export default function SecurityAlerts() {
     history: webhookHistory,
     record: recordWebhookHistory,
     clear: handleClearWebhookHistory,
-    exportCsv: handleExportWebhookHistory,
-    exportNdjson: handleExportWebhookHistoryNdjson,
   } = useWebhookHistory(webhookQueueFlushedAt);
 
   const { isTesting: isTestingWebhook, testWebhook: handleTestWebhook } = useTestWebhook({
@@ -136,17 +129,6 @@ export default function SecurityAlerts() {
     recordHistory: recordWebhookHistory,
   });
 
-  const { isExporting, handleExport } = useAlertsExport({
-    sinceIso: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
-    searchTerm,
-    sourceFilter,
-    webhookUrl,
-    webhookSecret,
-    webhookMaxAttempts,
-    webhookBaseDelayMs,
-    webhookMaxDelayMs,
-    recordWebhookHistory,
-  });
 
   const unreadCount = allData.filter((a) => !a.is_read).length;
   const criticalCount = allData.filter((a) => normalizeSeverity(a.severity) === "critical").length;
@@ -157,9 +139,7 @@ export default function SecurityAlerts() {
     <div className="space-y-6 p-4 md:p-6 max-w-6xl">
       <AlertsHeader
         onRefresh={() => alerts.refetch()}
-        onExport={handleExport}
-        isExporting={isExporting}
-        onOpenWebhookDialog={openWebhookDialog}
+        onOpenWebhookDialog={() => setWebhookDialogOpen(true)}
         webhookConfigured={!!webhookUrl}
         onMarkAllRead={() => markAllRead(allData.filter((a) => !a.is_read).map((a) => a.id))}
         unreadCount={unreadCount}
@@ -242,8 +222,6 @@ export default function SecurityAlerts() {
         onTest={handleTestWebhook}
         onFlushQueue={handleFlushQueue}
         onClearQueue={handleClearQueue}
-        onExportHistory={handleExportWebhookHistory}
-        onExportHistoryNdjson={handleExportWebhookHistoryNdjson}
         onClearHistory={handleClearWebhookHistory}
       />
     </div>

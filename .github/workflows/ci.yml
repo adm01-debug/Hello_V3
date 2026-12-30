@@ -46,7 +46,7 @@ jobs:
         run: node scripts/ci/check-migrations.mjs
 
       - name: Escolha das funcoes a publicar
-        run: node --test scripts/ci/__tests__/edges-a-publicar.test.mjs scripts/ci/__tests__/base-da-publicacao.test.mjs
+        run: node --test scripts/ci/__tests__/edges-a-publicar.test.mjs scripts/ci/__tests__/base-da-publicacao.test.mjs scripts/ci/__tests__/base-publicada.test.mjs
 
       - name: Prova de login (script)
         run: node --test scripts/ci/__tests__/prova-login.test.mjs scripts/ci/__tests__/prova-ramal.test.mjs
@@ -72,6 +72,9 @@ jobs:
 
       - name: Guard • Gravações cegas no cliente Supabase
         run: node scripts/guard-supabase-error.mjs --check
+
+      - name: Guard • Edge com chave de serviço diz quem a chama (E196)
+        run: node scripts/guard-edge-servico.mjs --check
 
       - name: Guard • .env.example reflete o código
         run: node scripts/ci/check-env-example.mjs

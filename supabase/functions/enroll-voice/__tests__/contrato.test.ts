@@ -40,7 +40,14 @@ function vetor(n: number): number[] {
 
 // A gravacao devolve a linha criada: `insert(...).select().single()` precisa de um
 // objeto, nao de lista vazia.
-const CENARIO: Cenario = { insercoes: { voice_prints: { id: "vp-1", label: "primary" } } };
+const CENARIO: Cenario = {
+  insercoes: { voice_prints: { id: "vp-1", label: "primary" } },
+  // E196: o cadastro so passa depois da checagem de dono/papel (RPC get_user_role).
+  // O payload usa `user_id`, entao o chamador e o proprio dono; "supervisor" garante
+  // que o resto dos casos (inclusive o `user_id` de outro usuario) tambem alcance
+  // o schema — o teste aqui e do contrato de corpo, nao do papel (ver papel.test.ts).
+  rpc: { get_user_role: { body: "supervisor" } },
+};
 
 function post(body: unknown): Request {
   return new Request(URL_FN, {

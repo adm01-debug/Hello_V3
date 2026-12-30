@@ -47,6 +47,19 @@ export async function requireUser(req: Request): Promise<AuthContext | Response>
   return { user, supabase };
 }
 
+/**
+ * Papel efetivo devolvido pela RPC.
+ *
+ * O PostgREST entrega `RETURNS TEXT` como string, mas uma funcao que devolva
+ * registro (`RETURNS TABLE`/`SETOF`) chega como lista de uma linha — e essa
+ * forma tambem nao pode virar papel nenhum por acidente.
+ */
+function papelDoRetorno(retorno: unknown): string | null {
+  if (typeof retorno === 'string') return retorno;
+  if (Array.isArray(retorno) && typeof retorno[0]?.role === 'string') return retorno[0].role;
+  return null;
+}
+
 /** `true` quando o papel efetivo do usuario esta na lista pedida. */
 export function roleAllowed(role: string | null | undefined, roles: string[]): boolean {
   if (!role) return false;
@@ -69,7 +82,7 @@ export async function requireRole(req: Request, roles: string[]): Promise<RoleCo
     return createErrorResponse('Não foi possível verificar o papel do usuário', 'ROLE_LOOKUP_FAILED', undefined, 500, buildCorsHeaders(req));
   }
 
-  const effective = typeof role === 'string' ? role : null;
+  const effective = papelDoRetorno(role);
   if (!roleAllowed(effective, roles)) {
     return createErrorResponse('Acesso negado', 'FORBIDDEN', undefined, 403, buildCorsHeaders(req));
   }
@@ -86,4 +99,37 @@ export async function requireCronToken(req: Request, envName: string): Promise<t
   const authHeader = req.headers.get('Authorization') ?? '';
   if (!expected || !mesmaString(authHeader, `Bearer ${expected}`)) return unauthorized(req);
   return true;
+}
+
+/**
+ * Usuario autenticado E dono do recurso (ou um dos papeis pedidos), ou `Response`
+ * 401/403/500 pronta.
+ *
+ * Serve para as funcoes em que "estar logado" nao basta: a voz, o tronco e a
+ * configuracao SIP de alguem nao podem ser lidos ou trocados por outro usuario
+ * so porque o token e do mesmo projeto. `dono` e o id de quem tem direito ao
+ * recurso; quando nao existe registro para o id, nao ha dono e so o papel
+ * resolve.
+ */
+export async function requireOwnerOrRole(
+  req: Request,
+  dono: string | null | undefined,
+  roles: string[],
+): Promise<RoleContext | Response> {
+  const ctx = await requireUser(req);
+  if (ctx instanceof Response) return ctx;
+
+  if (dono && ctx.user.id === dono) return { ...ctx, role: 'owner' };
+
+  const { data: role, error } = await ctx.supabase.rpc('get_user_role');
+  if (error) {
+    return createErrorResponse('Não foi possível verificar o papel do usuário', 'ROLE_LOOKUP_FAILED', undefined, 500, buildCorsHeaders(req));
+  }
+
+  const effective = papelDoRetorno(role);
+  if (!roleAllowed(effective, roles)) {
+    return createErrorResponse('Acesso negado', 'FORBIDDEN', undefined, 403, buildCorsHeaders(req));
+  }
+
+  return { ...ctx, role: effective as string };
 }

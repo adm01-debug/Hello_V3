@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { ptBR } from 'date-fns/locale';
-import { Download, History, Loader2, Pencil, Plus, Search, Trash2 } from 'lucide-react';
+import { History, Loader2, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,8 +18,6 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { cn } from '@/lib/utils';
-import { toast } from 'sonner';
-import { lerTodasAsPaginas } from '@/lib/exportacao-paginada';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
 interface AuditEntry {
@@ -85,23 +83,6 @@ function describeChange(entry: AuditEntry): string {
   return entry.action;
 }
 
-function toCsv(rows: AuditEntry[]): string {
-  const header = ['data', 'operacao', 'recurso', 'ator', 'descricao', 'resource_id'];
-  const escape = (v: string) => `"${v.replace(/"/g, '""')}"`;
-  const lines = rows.map((r) => {
-    const meta = operationMeta(r.action);
-    return [
-      r.created_at,
-      meta.label,
-      RESOURCE_LABEL[r.resource_type] ?? r.resource_type,
-      r.user_email ?? 'sistema',
-      describeChange(r),
-      r.resource_id ?? '',
-    ].map((c) => escape(String(c))).join(',');
-  });
-  return [header.join(','), ...lines].join('\n');
-}
-
 export function RoleAuditTrail() {
   const [entries, setEntries] = useState<AuditEntry[]>([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -109,7 +90,6 @@ export function RoleAuditTrail() {
   const [page, setPage] = useState(0);
   const [period, setPeriod] = useState<PeriodFilter>('7d');
   const [actorQuery, setActorQuery] = useState('');
-  const [isExporting, setIsExporting] = useState(false);
 
   const cutoffIso = useMemo(() => {
     const hours = PERIOD_HOURS[period];
@@ -167,31 +147,6 @@ export function RoleAuditTrail() {
 
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
 
-  const handleExport = async () => {
-    setIsExporting(true);
-    try {
-      const data = await lerTodasAsPaginas<AuditEntry>(() =>
-        buildBase()
-          .order('created_at', { ascending: false })
-          .order('id', { ascending: false }),
-      );
-      const csv = toCsv(data);
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `roles-audit-${new Date().toISOString().slice(0, 10)}.csv`;
-      link.click();
-      URL.revokeObjectURL(url);
-      toast.success('CSV exportado', { description: `${data.length} registros` });
-    } catch (err) {
-      logger.error('Falha no export CSV da auditoria', err);
-      toast.error('Erro ao exportar CSV');
-    } finally {
-      setIsExporting(false);
-    }
-  };
-
   return (
     <Card>
       <CardHeader>
@@ -224,20 +179,6 @@ export function RoleAuditTrail() {
                 <SelectItem value="all">Todo período</SelectItem>
               </SelectContent>
             </Select>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-8 text-xs"
-              onClick={handleExport}
-              disabled={isExporting || totalCount === 0}
-            >
-              {isExporting ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <Download className="h-3.5 w-3.5" />
-              )}
-              CSV
-            </Button>
           </div>
         </div>
       </CardHeader>
