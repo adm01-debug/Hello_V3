@@ -1389,6 +1389,20 @@
           "nome": "data-lake-flush-daily"
         }
       ]
+    },
+    {
+      "arquivo": "20261230153000_lead_captado_numero_desconhecido.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "publica_lead_captado"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "z_lead_captado_publica"
+        }
+      ],
+      "observacao": "E296: ligacao recebida de numero desconhecido publica lead.captado para o Singu (contrato lead.captado@1, cujo dono inclui Hello_V3). Tambem inclui lead.captado na lista de tipos do destino singu. Volta: supabase/voltas/20261230_lead_captado_numero_desconhecido.sql."
     }
   ],
   "medicao20261209": {
