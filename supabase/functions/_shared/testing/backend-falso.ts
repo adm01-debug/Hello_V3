@@ -106,7 +106,7 @@ async function executar<T>(
       // seria tratada como um "check" qualquer e devolveria um objeto, que nunca e
       // um papel valido: quem sobe backend falso sem falar de papel receberia 403
       // por acidente. O padrao e "agent", um usuario comum logado.
-      const padrao = rpc[1] === 'get_user_role'
+      const padrao: { status?: number; body?: unknown } = rpc[1] === 'get_user_role'
         ? { body: 'agent' }
         : { body: { allowed: true, remaining: 9, permitido: true } };
       const r: { status?: number; body?: unknown } = cenario.rpc?.[rpc[1]] ?? padrao;
