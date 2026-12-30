@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "6da20e0fc8ea7ba97a1996b1e0b63c1712b7ca8c",
+  "sha": "476ee8741798d322f412a29ff4e1f5a5eb0075c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 17:35 UTC",
+  "generated_at": "2026-12-30 17:48 UTC",
   "files_total": 2535,
   "code_files": 2283,
   "code_lines": 286077
@@ -169437,10 +169437,20 @@
   }
  },
  "git": {
-  "sha": "6da20e0fc8ea7ba97a1996b1e0b63c1712b7ca8c",
+  "sha": "476ee8741798d322f412a29ff4e1f5a5eb0075c2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "476ee87",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(deps): framer-motion 12 para 15 (#1006)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "6da20e0",
     "date": "2026-12-30",
@@ -169961,16 +169971,6 @@
      "supabase/tests/registros_nao_se_apagam_rls_test.sql",
      "supabase/voltas/20261227_registro_travado.sql"
     ]
-   },
-   {
-    "sha": "9451626",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)",
-    "files": [
-     ".github/workflows/cancel-runs-obsoletos.yml",
-     ".github/workflows/ci.yml"
-    ]
    }
   ],
   "hot_files": [
@@ -169991,7 +169991,11 @@
     4
    ],
    [
-    ".github/workflows/ci.yml",
+    "bun.lock",
+    3
+   ],
+   [
+    "package.json",
     3
    ],
    [
@@ -170005,14 +170009,6 @@
    [
     "supabase/tests/transcricao_automatica_rls_test.sql",
     3
-   ],
-   [
-    "bun.lock",
-    2
-   ],
-   [
-    "package.json",
-    2
    ],
    [
     "inventario/estado/edges.json",
@@ -170044,6 +170040,10 @@
    ],
    [
     "supabase/functions/sip-config/handler.ts",
+    2
+   ],
+   [
+    ".github/workflows/ci.yml",
     2
    ],
    [

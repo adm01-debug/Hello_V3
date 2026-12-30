@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6da20e0fc8ea7ba97a1996b1e0b63c1712b7ca8c",
+  "commit": "476ee8741798d322f412a29ff4e1f5a5eb0075c2",
   "branch": "main",
-  "data_commit": "2026-12-30T14:34:58-03:00",
+  "data_commit": "2026-12-30T14:47:57-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "476ee87",
+    "data": "2026-12-30",
+    "assunto": "chore(deps): framer-motion 12 para 15 (#1006)"
+   },
    {
     "sha": "6da20e0",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "eaa2302",
     "data": "2026-12-28",
     "assunto": "ci(login): rotina manual que prova o login com a conta de teste (#975)"
-   },
-   {
-    "sha": "18e9f77",
-    "data": "2026-12-28",
-    "assunto": "chore: inventario do estado real [auto] (#973)"
    }
   ],
   "arquivos_mudados_7d": 531,
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "src/components/calls",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -230,6 +230,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 9
    },
@@ -238,11 +242,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 9
+    "arquivo": ".env.example",
+    "mudancas": 8
    },
    {
-    "arquivo": ".env.example",
+    "arquivo": "bun.lock",
     "mudancas": 8
    },
    {
@@ -251,10 +255,6 @@
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "bun.lock",
     "mudancas": 7
    },
    {
