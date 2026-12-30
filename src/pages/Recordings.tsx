@@ -143,6 +143,7 @@ export default function Recordings() {
                 {recordings.map((recording) => {
                   const quando = quandoDa(recording);
                   const ouvindo = playingId === recording.id && isPlaying;
+                  const temTexto = !!recording.ligacao_id && comTexto.has(recording.ligacao_id);
                   return (
                     <TableRow key={recording.id} className={playingId === recording.id ? 'bg-muted/50' : ''} aria-current={playingId === recording.id ? true : undefined}>
                       <TableCell>{quando}</TableCell>
@@ -162,11 +163,17 @@ export default function Recordings() {
                               <Button aria-label={`Transcrever a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id || situacoes[recording.gravacao_id ?? ''] === 'sem_fala'} title={situacoes[recording.gravacao_id ?? ''] === 'pronta' ? 'Ver transcrição' : 'Transcrever gravação'}>
                                 {transcribing === recording.id ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <FileText className="h-4 w-4" aria-hidden="true" />}
                               </Button>
+                              {temTexto && <TextoAntigo recording={recording} quando={quando} />}
                             </>
                           ) : recording.audio_arquivado ? (
-                            <Badge variant="outline" className="text-xs" title="O som desta ligação antiga está guardado e ainda não foi trazido para o Hello">
-                              Áudio arquivado
-                            </Badge>
+                            <>
+                              <Badge variant="outline" className="text-xs" title="O som desta ligação antiga está guardado e ainda não foi trazido para o Hello">
+                                Áudio arquivado
+                              </Badge>
+                              {temTexto && <TextoAntigo recording={recording} quando={quando} />}
+                            </>
+                          ) : temTexto ? (
+                            <TextoAntigo recording={recording} quando={quando} />
                           ) : (
                             <Badge variant="outline" className="text-xs" title="Ligação sem áudio: foi registrada, mas o arquivo não foi gerado (ramal sem gravação ou falha no envio)">
                               Sem áudio
