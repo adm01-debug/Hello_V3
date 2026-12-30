@@ -12,6 +12,7 @@ import { useRecordings, podeOuvir, type Recording } from '@/hooks/useRecordings'
 import { TranscriptionDialog } from '@/components/recordings/TranscriptionDialog';
 import { MarcaDaTranscricao } from '@/components/recordings/MarcaDaTranscricao';
 import { useSituacaoDaTranscricao } from '@/hooks/useSituacaoDaTranscricao';
+import { TextoAntigo, useLigacoesComTexto } from '@/components/recordings/TextoAntigo';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useEffect, useState } from 'react';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
@@ -40,6 +41,7 @@ export default function Recordings() {
     currentRecording, handlePlay, handleSeek, handleSkip, handleTranscribe, handleAnalyzeSentiment,
   } = useRecordings();
   const situacoes = useSituacaoDaTranscricao(recordings.flatMap((r) => r.gravacao_id ?? []), transcribing);
+  const comTexto = useLigacoesComTexto(recordings);
 
   // A busca vai ao banco, com um respiro para não consultar a cada tecla.
   const [searchInput, setSearchInput] = useState(searchTerm);
