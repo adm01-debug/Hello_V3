@@ -1,4 +1,4 @@
--- E296 — ligacao de numero desconhecido vira `lead.captado` para o Singu.
+-- E296 â€” ligacao de numero desconhecido vira `lead.captado` para o Singu.
 -- Prova contra o banco:
 --   1. authenticated nao chama o produtor nem le o outbox;
 --   2. ligacao RECEBIDA de numero desconhecido publica `lead.captado` com o
@@ -19,6 +19,7 @@ DECLARE
   v_n        integer;
   v_ids      jsonb;
   v_dados    jsonb;
+  v_nome     text;
 BEGIN
   -- (1) o produtor nao e do app
   IF has_function_privilege('authenticated', 'public.publica_lead_captado()', 'EXECUTE') THEN
@@ -127,10 +128,10 @@ BEGIN
   INSERT INTO public.call_sessions (id, caller_phone, caller_name, agent_name, status, direction, started_at)
   VALUES ('e296aaaa-0000-4000-8000-000000000006', '(11) 98888-7777', '  Maria Souza ',
           'Sonda', 'completed', 'inbound', now() - interval '8 min');
-  SELECT dados ->> 'nome' INTO v_dados
+  SELECT dados ->> 'nome' INTO v_nome
     FROM public.outbox WHERE chave_unica = 'lead:e296aaaa-0000-4000-8000-000000000006:captado';
-  IF v_dados IS DISTINCT FROM 'Maria Souza' THEN
-    RAISE EXCEPTION 'E296: nome do chamador = %', coalesce(v_dados, 'nada');
+  IF v_nome IS DISTINCT FROM 'Maria Souza' THEN
+    RAISE EXCEPTION 'E296: nome do chamador = %', coalesce(v_nome, 'nada');
   END IF;
 
   RAISE NOTICE 'E296 OK: lead.captado publicado so para recebida de desconhecido, sem duplicar.';

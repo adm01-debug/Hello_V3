@@ -7,7 +7,11 @@
 drop trigger if exists z_lead_captado_publica on public.call_sessions;
 drop function if exists public.publica_lead_captado();
 
+-- `unnest` so tem escopo dentro do FROM: na clausula WHERE acima ele nao e coluna
+-- (foi o "column unnest does not exist" que reprovou a volta). O alias `t` resolve.
 update public.evento_destinos
-   set tipos = array(select distinct unnest(tipos) where unnest <> 'lead.captado' order by 1)
+   set tipos = (select array_agg(distinct t.tipo order by t.tipo)
+                  from unnest(evento_destinos.tipos) as t(tipo)
+                 where t.tipo <> 'lead.captado')
  where nome = 'singu'
    and 'lead.captado' = any (tipos);
