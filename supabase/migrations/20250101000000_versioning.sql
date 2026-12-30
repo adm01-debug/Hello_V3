@@ -23,6 +23,13 @@ CREATE TABLE IF NOT EXISTS public.migration_rollbacks (
   reason TEXT
 );
 
+-- Nenhum usuario de aplicacao le o historico de migrations: a tabela nasce sem
+-- privilegio para anon/authenticated (o `alter default privileges` do
+-- apply-migrations.sh num banco novo entregaria tudo a eles). O service_role
+-- le, como em 20261122183000_hardening_revoke_internal_functions.sql.
+REVOKE ALL ON public.migration_rollbacks FROM anon, authenticated;
+GRANT SELECT ON public.migration_rollbacks TO service_role;
+
 -- Function to apply migration
 CREATE OR REPLACE FUNCTION apply_migration(
   p_version VARCHAR(255),

@@ -235,6 +235,12 @@ grant execute on function public.check_dnc(text) to authenticated, service_role;
 -- ambiguo ("function ... is not unique") e a reivindicacao devolve vazio.
 drop function if exists public.pode_discar(text);
 
+-- Mesmo motivo: a reivindicacao nasce aqui com horario; a de um argumento da
+-- etapa anterior ficaria ao lado e uma chamada com um argumento pegaria a errada
+-- (sem consultar a regra). O banco descartavel aplica as migrations em paralelo,
+-- entao o drop fica aqui, antes da criacao.
+drop function if exists public.claim_next_dialer_contact(uuid);
+
 create or replace function public.pode_discar(p_phone text, p_agora timestamptz default now())
 returns jsonb
 language plpgsql

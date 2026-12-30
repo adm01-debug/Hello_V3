@@ -35,10 +35,10 @@ begin
   end if;
 
   -- A reivindicacao tem de passar pela regra: o codigo da funcao cita pode_discar.
+  -- Pela assinatura: o banco pode guardar tambem a versao antiga, de um argumento.
   select prosrc into v_funcao
     from pg_proc
-   where proname = 'claim_next_dialer_contact'
-   limit 1;
+   where oid = 'public.claim_next_dialer_contact(uuid,timestamptz)'::regprocedure;
   if v_funcao is null or position('pode_discar' in v_funcao) = 0 then
     raise exception 'FALHA 5: claim_next_dialer_contact nao consulta pode_discar';
   end if;

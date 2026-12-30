@@ -17,6 +17,7 @@
 
 drop function if exists public.check_calling_hours(text, date, time);
 drop function if exists public.claim_next_dialer_contact(uuid, timestamptz);
+drop function if exists public.claim_next_dialer_contact(uuid);
 
 -- check_calling_hours como estava antes da hora injetavel (texto exato da
 -- configuracao inicial; a versao nova devolvia data/hora por parametro).
