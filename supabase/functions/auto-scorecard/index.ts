@@ -8,6 +8,8 @@ import { requireRole, requireCronToken } from "../_shared/auth.ts";
 import { computeScore } from "../_shared/scorecard.ts";
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
+import { createErrorResponse } from "../_shared/errors.ts";
 import { AutoScorecardBodySchema } from "./schema.ts";
 
 /**
@@ -20,9 +22,18 @@ import { AutoScorecardBodySchema } from "./schema.ts";
  * Devolve a resposta de recusa ja pronta (401 sem sessao, 403 sem papel).
  */
 async function recusaDoChamador(req: Request): Promise<Response | null> {
-  if (await requireCronToken(req, 'AUTO_SCORECARD_CRON_TOKEN') === true) return null;
+  const doCron = await requireCronToken(req, 'AUTO_SCORECARD_CRON_TOKEN') === true;
+  if (doCron) return null;
   const acesso = await requireRole(req, ['admin', 'supervisor']);
-  return acesso instanceof Response ? acesso : null;
+  if (acesso instanceof Response) return acesso;
+  // A funcao paga modelo de IA: supervisor/admin disparando em serie tem o
+  // mesmo custo de qualquer outro chamador. O trigger com token de cron fica
+  // de fora porque ele mesmo ja e o lote controlado.
+  const limite = await checkRateLimitDB(getClientIp(req), 'auto-scorecard', acesso.user.id, { onError: 'deny' });
+  if (!limite.allowed) {
+    return createErrorResponse('Limite de requisicoes excedido', 'RATE_LIMITED', undefined, 429, buildCorsHeaders(req));
+  }
+  return null;
 }
 
 interface Criterion {

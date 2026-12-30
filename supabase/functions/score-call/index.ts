@@ -5,6 +5,7 @@ import { validateBody } from "../_shared/validator.ts";
 import { ScoreCallBodySchema } from "../_shared/ai-body-schemas.ts";
 import { computeScore } from "../_shared/scorecard.ts";
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 
 Deno.serve(async (req) => {
   const corsHeaders = buildCorsHeaders(req);
@@ -28,6 +29,11 @@ function json(b: unknown, status = 200) {
     const { data: authData, error: authError } = await createClient(supabaseUrl, serviceKey)
       .auth.getUser(authHeader.replace("Bearer ", ""));
     if (authError || !authData?.user) return json({ error: "Unauthorized" }, 401);
+
+    // Toda chamada daqui para baixo paga modelo de IA. Sem teto, uma conta
+    // valida podia disparar em serie e a fatura so aparecia depois.
+    const rate = await checkRateLimitDB(getClientIp(req), "score-call", authData.user.id, { onError: 'deny' });
+    if (!rate.allowed) return json({ error: "Limite de requisicoes excedido", code: "RATE_LIMITED" }, 429);
 
     const supabase = createClient(supabaseUrl, serviceKey);
     // Ligacao, transcricao e resumo sao lidos com a sessao de quem pede: as regras das tabelas decidem

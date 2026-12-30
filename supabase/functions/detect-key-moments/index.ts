@@ -4,6 +4,7 @@ import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { DetectKeyMomentsBodySchema } from "./schema.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 
 const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
 
@@ -181,6 +182,15 @@ async function exigirSessao(
   if (error || !user) {
     return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Nao autorizado" }), {
       status: 401,
+      headers: { ...headers, "Content-Type": "application/json" },
+    });
+  }
+  // A chamada seguinte paga modelo de IA: sem teto, uma conta valida dispara
+  // em serie e o gasto so aparece na fatura do fim do mes.
+  const rate = await checkRateLimitDB(getClientIp(req), "detect-key-moments", user.id, { onError: 'deny' });
+  if (!rate.allowed) {
+    return new Response(JSON.stringify({ code: "RATE_LIMITED", error: "Limite de requisicoes excedido" }), {
+      status: 429,
       headers: { ...headers, "Content-Type": "application/json" },
     });
   }
