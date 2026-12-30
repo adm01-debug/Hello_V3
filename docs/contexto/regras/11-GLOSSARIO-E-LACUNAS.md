@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9afaa1d6a7` · branch `main` · 2026-12-30 14:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `31aaa2c1df` · branch `main` · 2026-12-30 14:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -242,8 +242,6 @@
 | `ContactSourceFilter` (TS) | all \| manual \| singu \| auto |  | `src/components/contacts/contactFiltersState.ts` |
 | `PAGE_SIZE_OPTIONS` (TS) | 12, 24, 48, 96 |  | `src/components/contacts/pagination.ts` |
 | `DIAL_KEYS` (TS) | '1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#' |  | `src/components/dialer/phone/phone-utils.ts` |
-| `ExportFormat` (TS) | csv \| pdf |  | `src/components/security-alerts/AlertsHeader.tsx` |
-| `ExportScope` (TS) | all \| critical \| unread |  | `src/components/security-alerts/AlertsHeader.tsx` |
 | `Severity` (TS) | critical \| warning \| info |  | `src/components/security-alerts/severity.ts` |
 | `VoiceAction` (TS) | dial \| hangup \| mute \| unmute \| redial \| history \| none |  | `src/components/voice/voice-intent.ts` |
 | `VoicePhase` (TS) | idle \| listening \| processing \| speaking \| error |  | `src/components/voice/overlay/usePhaseColors.ts` |
@@ -252,8 +250,6 @@
 | `ThemeMode` (TS) | light \| dark |  | `src/contexts/ThemeContext.tsx` |
 | `ThemeSkin` (TS) | default \| midnight \| ocean \| sunset \| forest |  | `src/contexts/ThemeContext.tsx` |
 | `AGENT_QUALITY_RANKING_KEY` (TS) | 'agent-quality-ranking' |  | `src/hooks/useAgentQualityRanking.ts` |
-| `ExportScope` (TS) | all \| critical \| unread |  | `src/hooks/useAlertsExport.ts` |
-| `ExportFormat` (TS) | csv \| pdf |  | `src/hooks/useAlertsExport.ts` |
 | `AcaoAtalhoChamada` (TS) | atender \| desligar \| mudo \| espera |  | `src/hooks/useAtalhosChamada.ts` |
 | `DateRange` (TS) | week \| month \| 3months \| all |  | `src/hooks/useCallAnalytics.ts` |
 | `DateRangePreset` (TS) | all \| today \| week \| month \| custom |  | `src/hooks/useCallHistory.ts` |
@@ -270,8 +266,6 @@
 | `ConversationPriority` (TS) | low \| normal \| high \| urgent |  | `src/hooks/useConversations.ts` |
 | `ReportPeriod` (TS) | today \| week \| month \| quarter |  | `src/hooks/useDashboardData.ts` |
 | `WidgetId` (TS) | stats \| active-calls \| call-volume \| queue-status \| callbacks \| supervisor \| recent-calls \| agents-list |  | `src/hooks/useDashboardLayout.ts` |
-| `ExportDataset` (TS) | call_sessions \| call_summaries \| deals \| contacts \| audit_logs |  | `src/hooks/useDataLakeExports.ts` |
-| `ExportFormat` (TS) | csv \| ndjson \| parquet |  | `src/hooks/useDataLakeExports.ts` |
 | `DEAL_PIPELINE_TREND_QUERY_KEY` (TS) | 'deal-pipeline-trend' |  | `src/hooks/useDealPipelineTrend.ts` |
 | `DEAL_STAGES` (TS) | { id: "prospecting", label: "Prospecção" }, { id: "qualification", label: "Qualificação" }, { id: "proposal", label: "Proposta" }, { id: "negotiation", label: "Negociação" }, { id: "closed_won", label: "Ganha" }, { id: "closed_lost", label: "Perdida" }, |  | `src/hooks/useDeals.ts` |
 | `PeriodType` (TS) | today \| week \| month \| all |  | `src/hooks/useExecutiveDashboard.ts` |
@@ -307,7 +301,13 @@
 | `RecPeriod` (TS) | day \| week |  | `src/hooks/useVoipRecommendations.ts` |
 | `RecSeverity` (TS) | info \| warning \| critical |  | `src/hooks/useVoipRecommendations.ts` |
 | `RecCategory` (TS) | capacity \| quality \| infra \| process |  | `src/hooks/useVoipRecommendations.ts` |
-| … +66 linhas — lista completa em `context.json` | | | |
+| `RecActionType` (TS) | link \| function \| acknowledge |  | `src/hooks/useVoipRecommendations.ts` |
+| `VoipProvider` (TS) | nvoip \| directcall \| totalvoice \| generic \| wavoip |  | `src/hooks/useVoipTrunks.ts` |
+| `WavoipStatus` (TS) | disconnected \| connecting \| connected \| calling \| active \| error |  | `src/hooks/useWavoipCall.ts` |
+| `WEBHOOK_SECRETS_QUERY_KEY` (TS) | 'webhook-secrets' |  | `src/hooks/useWebhookSecrets.ts` |
+| `RewriteTone` (TS) | profissional \| amigavel \| conciso \| empatico |  | `src/hooks/useWhatsappRewrite.ts` |
+| `UserRole` (TS) | admin \| supervisor \| agent \| viewer |  | `src/hooks/auth/useAuthState.ts` |
+| … +60 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -439,7 +439,6 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/data-lake-flush/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/database-backup/handler.ts` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/export-data-lake/handler.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/global-load-test/index.ts` |
 | segurança | função `check_rls_enabled` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260515172240_fa26b542-4abd-4df6-8bf6-37088ffbe1cb.sql` |
 | segurança | função `log_rls_event` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260522202120_9602a6a5-b48f-402b-a194-f1c009763fbc.sql` |

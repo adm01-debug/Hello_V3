@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 747,
+ "total": 745,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 622
+  "unit": 620
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 604
+   "arquivos": 602
   },
   {
    "padrao": "tests/",
@@ -1006,16 +1006,6 @@
    "casos": 11
   },
   {
-   "arquivo": "src/hooks/__tests__/useAlertsExport.test.ts",
-   "tipo": "unit",
-   "linhas": 204,
-   "testa": [
-    "src/hooks/useAlertsExport.ts",
-    "src/lib/security-alerts-export.ts"
-   ],
-   "casos": 8
-  },
-  {
    "arquivo": "src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx",
    "tipo": "unit",
    "linhas": 70,
@@ -1497,15 +1487,6 @@
    "casos": 9
   },
   {
-   "arquivo": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-   "tipo": "unit",
-   "linhas": 144,
-   "testa": [
-    "src/hooks/useDataLakeExports.ts"
-   ],
-   "casos": 7
-  },
-  {
    "arquivo": "src/hooks/__tests__/useDealForecast.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -1631,11 +1612,11 @@
   {
    "arquivo": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
    "tipo": "unit",
-   "linhas": 254,
+   "linhas": 223,
    "testa": [
     "src/hooks/useExtensionsAdmin.ts"
    ],
-   "casos": 18
+   "casos": 16
   },
   {
    "arquivo": "src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx",
@@ -2749,12 +2730,12 @@
   {
    "arquivo": "src/hooks/__tests__/useWebhookHistory.test.tsx",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 85,
    "testa": [
     "src/hooks/useWebhookHistory.ts",
     "src/lib/security-alerts-webhook-history.ts"
    ],
-   "casos": 8
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useWebhookQueue.test.tsx",
@@ -2940,11 +2921,11 @@
   {
    "arquivo": "src/lib/__tests__/csv-export.property.test.ts",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 52,
    "testa": [
     "src/lib/export/index.ts"
    ],
-   "casos": 6
+   "casos": 4
   },
   {
    "arquivo": "src/lib/__tests__/dashboard-integration.test.ts",
@@ -3361,7 +3342,7 @@
   {
    "arquivo": "src/lib/__tests__/security-alerts-webhook-history.property.test.ts",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 157,
    "testa": [
     "src/lib/security-alerts-webhook-history.ts"
    ],
@@ -3586,12 +3567,11 @@
   {
    "arquivo": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
    "tipo": "unit",
-   "linhas": 405,
+   "linhas": 268,
    "testa": [
-    "src/lib/security-alerts-export.ts",
     "src/lib/webhook-health-utils.ts"
    ],
-   "casos": 23
+   "casos": 17
   },
   {
    "arquivo": "src/lib/__tests__/webhook-health-utils.test.ts",
@@ -3678,11 +3658,11 @@
   {
    "arquivo": "src/lib/export/__tests__/index.coverage.test.ts",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 51,
    "testa": [
     "src/lib/export/index.ts"
    ],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "src/lib/metrics/__tests__/mos.test.ts",
@@ -4981,14 +4961,13 @@
   {
    "arquivo": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 218,
+   "linhas": 97,
    "testa": [
-    "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/numeric-body-schemas.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/export-data-lake/handler.ts"
    ],
-   "casos": 14
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/export-data-lake/__tests__/csv.test.ts",
@@ -5682,7 +5661,7 @@
   {
    "arquivo": "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 54,
+   "linhas": 55,
    "testa": [],
    "casos": 5
   },
@@ -6106,7 +6085,7 @@
   {
    "arquivo": "tests/e2e/webhook-audit-ndjson.spec.ts",
    "tipo": "e2e",
-   "linhas": 113,
+   "linhas": 107,
    "testa": [],
    "casos": 2
   },
@@ -6331,7 +6310,6 @@
   "src/hooks/useAlertHistory.ts": 1,
   "src/hooks/useAlertPresets.ts": 1,
   "src/hooks/useAlerts.ts": 1,
-  "src/hooks/useAlertsExport.ts": 1,
   "src/hooks/useAnimatedCounter.ts": 1,
   "src/hooks/useAnomalyRemediation.ts": 1,
   "src/hooks/useAnomalyRemediationHistory.ts": 1,
@@ -6381,7 +6359,6 @@
   "src/hooks/useDashboardData.ts": 2,
   "src/hooks/useDashboardGoals.ts": 1,
   "src/hooks/useDashboardLayout.ts": 1,
-  "src/hooks/useDataLakeExports.ts": 1,
   "src/hooks/useDealForecast.ts": 1,
   "src/hooks/useDealPipelineTrend.ts": 3,
   "src/hooks/useDeals.ts": 2,
@@ -6564,7 +6541,6 @@
   "src/lib/safe-date.ts": 3,
   "src/lib/safe-number.ts": 2,
   "src/lib/scorecardTransitions.ts": 1,
-  "src/lib/security-alerts-export.ts": 2,
   "src/lib/security-alerts-presets.ts": 2,
   "src/lib/security-alerts-webhook-history.ts": 2,
   "src/lib/security-alerts-webhook-queue.ts": 4,
@@ -6636,7 +6612,7 @@
   "supabase/functions/_shared/auth.ts": 2,
   "supabase/functions/_shared/client-ip.ts": 1,
   "supabase/functions/_shared/constant-time.ts": 1,
-  "supabase/functions/_shared/contract.ts": 67,
+  "supabase/functions/_shared/contract.ts": 66,
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
   "supabase/functions/_shared/gravacao.ts": 1,

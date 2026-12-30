@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1692)",
+   "TypeScript (1688)",
    "SQL (533)",
    "Markdown (154)",
    "JavaScript (53)",
@@ -794,12 +794,12 @@
     "arquivos": 3
    },
    {
-    "host": "ex.com",
+    "host": "x.supabase.co",
     "arquivos": 3
    },
    {
-    "host": "x.supabase.co",
-    "arquivos": 3
+    "host": "ex.com",
+    "arquivos": 2
    },
    {
     "host": "exemplo.com",
@@ -1032,7 +1032,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 41
+    "ocorrencias": 42
    },
    {
     "papel": "agent",

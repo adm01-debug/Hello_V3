@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9afaa1d6a7178cee8248c4ca79a7d91c406bac5b",
+  "commit": "31aaa2c1df42dd33424cbb05a649da88675a23cc",
   "branch": "main",
-  "data_commit": "2026-12-30T11:23:13-03:00",
+  "data_commit": "2026-12-30T11:47:08-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "31aaa2c",
+    "data": "2026-12-30",
+    "assunto": "feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)"
+   },
    {
     "sha": "9afaa1d",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "21bd382",
     "data": "2026-12-27",
     "assunto": "feat(login): a função de login confere a senha e registra o resultado (#971)"
-   },
-   {
-    "sha": "efcef52",
-    "data": "2026-12-27",
-    "assunto": "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)"
    }
   ],
-  "arquivos_mudados_7d": 546,
+  "arquivos_mudados_7d": 578,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 276
+    "mudancas": 280
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 91
+    "mudancas": 94
    },
    {
     "pasta": "src/components/ui",
@@ -168,32 +168,32 @@
     "mudancas": 60
    },
    {
+    "pasta": "src/components/admin",
+    "mudancas": 41
+   },
+   {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
     "mudancas": 39
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 39
-   },
-   {
     "pasta": "src/pages/admin",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "supabase/migrations/manifest.json",
     "mudancas": 32
    },
    {
-    "pasta": "src/components/dialer",
-    "mudancas": 26
+    "pasta": "src/components/network",
+    "mudancas": 29
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 26
+    "pasta": "src/components/dialer",
+    "mudancas": 27
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 24
+    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -254,6 +254,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "inventario/estado/edges.json",
+    "mudancas": 7
+   },
+   {
     "arquivo": "package.json",
     "mudancas": 7
    },
@@ -270,15 +274,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "deno.lock",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/audits/pendencias-2026-07.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "inventario/estado/edges.json",
     "mudancas": 6
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "supabase/functions/analyze-sentiment/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/chatbot-respond/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2489,
-  "arquivos_codigo": 1753,
-  "linhas_codigo": 234837,
+  "arquivos_total": 2485,
+  "arquivos_codigo": 1749,
+  "linhas_codigo": 233023,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 88,
-  "componentes": 464,
-  "hooks": 220,
+  "componentes": 463,
+  "hooks": 218,
   "edge_functions": 101,
   "tabelas": 189,
   "migrations": 401,
   "cron_jobs": 36,
-  "testes": 747,
+  "testes": 745,
   "workflows": 11,
   "scripts": 55,
   "docs_md": 154
@@ -416,7 +416,7 @@
   },
   "src/components": {
    "arquivos": 420,
-   "linhas": 49865
+   "linhas": 49564
   },
   "src/contexts": {
    "arquivos": 7,
@@ -427,8 +427,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 418,
-   "linhas": 54925
+   "arquivos": 414,
+   "linhas": 54158
   },
   "src/integrations": {
    "arquivos": 4,
@@ -436,7 +436,7 @@
   },
   "src/lib": {
    "arquivos": 189,
-   "linhas": 22091
+   "linhas": 21701
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -444,7 +444,7 @@
   },
   "src/pages": {
    "arquivos": 178,
-   "linhas": 27917
+   "linhas": 27741
   },
   "src/routes": {
    "arquivos": 5,
@@ -456,7 +456,7 @@
   },
   "supabase/functions": {
    "arquivos": 442,
-   "linhas": 53139
+   "linhas": 52960
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -464,11 +464,11 @@
   },
   "tests/e2e": {
    "arquivos": 19,
-   "linhas": 1752
+   "linhas": 1746
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 73
+   "linhas": 78
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -578,7 +578,7 @@
   }
  ],
  "qualidade": {
-  "any": 147,
+  "any": 146,
   "console_log": 198,
   "ts_ignore": 0,
   "eslint_disable": 1,
@@ -632,6 +632,7 @@
   ],
   "edges_orfas": [
    "database-cleanup",
+   "export-data-lake",
    "voip-load-test"
   ],
   "edges_chamadas_sem_pasta": [],

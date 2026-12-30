@@ -1,16 +1,16 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1108,
- "arestas": 4296,
+ "nos": 1106,
+ "arestas": 4269,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 303
+   "importado_por": 301
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 261
+   "importado_por": 256
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 217
+   "importado_por": 216
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -29,23 +29,23 @@
    "importado_por": 137
   },
   {
-   "arquivo": "src/lib/safe-date.ts",
-   "importado_por": 108
-  },
-  {
    "arquivo": "src/components/ui/input.tsx",
    "importado_por": 106
+  },
+  {
+   "arquivo": "src/lib/safe-date.ts",
+   "importado_por": 105
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
    "importado_por": 105
   },
   {
-   "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 101
+   "arquivo": "src/hooks/usePageTitle.ts",
+   "importado_por": 100
   },
   {
-   "arquivo": "src/hooks/usePageTitle.ts",
+   "arquivo": "supabase/functions/_shared/contract.ts",
    "importado_por": 100
   },
   {
@@ -73,11 +73,11 @@
    "importado_por": 58
   },
   {
-   "arquivo": "supabase/functions/_shared/validator.ts",
-   "importado_por": 54
+   "arquivo": "src/components/layout/NeonPageHeader.tsx",
+   "importado_por": 53
   },
   {
-   "arquivo": "src/components/layout/NeonPageHeader.tsx",
+   "arquivo": "supabase/functions/_shared/validator.ts",
    "importado_por": 53
   },
   {
@@ -121,11 +121,11 @@
    "importado_por": 30
   },
   {
-   "arquivo": "supabase/functions/_shared/numeric-body-schemas.ts",
-   "importado_por": 30
+   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "importado_por": 29
   },
   {
-   "arquivo": "src/hooks/useMultiChannelCall.ts",
+   "arquivo": "supabase/functions/_shared/numeric-body-schemas.ts",
    "importado_por": 29
   },
   {
@@ -188,18 +188,23 @@
  "orfaos": [
   "src/data/mockData.ts",
   "src/hooks/auth/index.ts",
-  "src/hooks/useDataLakeExports.ts",
   "src/lib/audit/index.ts",
   "src/lib/dialer/predictive-pace.ts",
+  "src/lib/export/callHistoryCsv.ts",
+  "src/lib/export/index.ts",
+  "src/lib/export/reportCsv.ts",
+  "src/lib/exportacao-paginada.ts",
   "src/lib/mfa/index.ts",
   "src/lib/notifications/index.ts",
   "src/lib/password/index.ts",
+  "src/lib/security-alerts-export.ts",
   "src/lib/session/index.ts",
   "src/lib/validation/index.ts",
   "supabase/functions/analyze-call/analyze-call_test.ts",
   "supabase/functions/chat-widget-session/schema_test.ts",
   "supabase/functions/chatbot-respond/schema_test.ts",
   "supabase/functions/compute-best-time/local-hour_test.ts",
+  "supabase/functions/export-data-lake/csv.ts",
   "supabase/functions/generate-coaching-track/track-engine_test.ts",
   "supabase/functions/voip-trunks-healthcheck/sip-health_test.ts",
   "supabase/functions/whatsapp-inbound/hmac_test.ts",
@@ -209,18 +214,18 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "hooks",
-   "depende_de": 18,
+   "depende_de": 17,
    "importado_por": 46
-  },
-  {
-   "modulo": "pages",
-   "depende_de": 58,
-   "importado_por": 2
   },
   {
    "modulo": "lib",
    "depende_de": 5,
    "importado_por": 54
+  },
+  {
+   "modulo": "pages",
+   "depende_de": 57,
+   "importado_por": 2
   },
   {
    "modulo": "components/ui",
@@ -258,11 +263,6 @@
    "importado_por": 1
   },
   {
-   "modulo": "components/network",
-   "depende_de": 6,
-   "importado_por": 2
-  },
-  {
    "modulo": "components/admin",
    "depende_de": 4,
    "importado_por": 3
@@ -286,6 +286,11 @@
    "modulo": "components/conversation-intelligence",
    "depende_de": 4,
    "importado_por": 3
+  },
+  {
+   "modulo": "components/network",
+   "depende_de": 5,
+   "importado_por": 2
   },
   {
    "modulo": "components/ai",

@@ -386,7 +386,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 51
+   "arquivos_puxados": 50
   },
   {
    "protegida": false,
@@ -401,7 +401,6 @@
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
     "useAlertPresets",
-    "useAlertsExport",
     "useCallback",
     "useDebouncedSearchParam",
     "useEffect",
@@ -421,7 +420,6 @@
    ],
    "hooks_locais": [
     "useAlertPresets",
-    "useAlertsExport",
     "useDebouncedSearchParam",
     "usePageTitle",
     "useSecurityAlertNotifications",
@@ -445,7 +443,7 @@
     "alert",
     "button"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 40
   },
   {
    "protegida": false,
@@ -2678,7 +2676,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 57
+   "arquivos_puxados": 56
   },
   {
    "protegida": false,
@@ -3413,7 +3411,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 59
   },
   {
    "protegida": false,
@@ -4233,7 +4231,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 14
+   "arquivos_puxados": 12
   },
   {
    "protegida": false,
@@ -4403,7 +4401,7 @@
     "supervisor",
     "viewer"
    ],
-   "arquivos_puxados": 33
+   "arquivos_puxados": 32
   },
   {
    "protegida": false,
@@ -4713,7 +4711,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 19
   },
   {
    "protegida": false,

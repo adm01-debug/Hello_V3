@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9afaa1d6a7178cee8248c4ca79a7d91c406bac5b",
+  "sha": "31aaa2c1df42dd33424cbb05a649da88675a23cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 14:27 UTC",
-  "files_total": 2539,
-  "code_files": 2287,
-  "code_lines": 287891
+  "generated_at": "2026-12-30 14:49 UTC",
+  "files_total": 2535,
+  "code_files": 2283,
+  "code_lines": 286077
  },
  "version": "1.3.2",
- "facts_hash": "74dfe41b1f0c0dc0",
+ "facts_hash": "6c64a6267b235145",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,8 +211,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 916,
-   ".tsx": 776,
+   ".ts": 913,
+   ".tsx": 775,
    ".sql": 533,
    ".mjs": 51,
    ".py": 9,
@@ -41695,7 +41695,7 @@
      "log_audit_event",
      "minha_equipe"
     ],
-    "deps_count": 54
+    "deps_count": 53
    },
    {
     "path": "",
@@ -42366,7 +42366,7 @@
     "rpc_transitive": [
      "agent_quality_ranking"
     ],
-    "deps_count": 60
+    "deps_count": 59
    },
    {
     "path": "",
@@ -42683,7 +42683,7 @@
      "get_dashboard_stats",
      "get_queue_stats"
     ],
-    "deps_count": 14
+    "deps_count": 12
    },
    {
     "path": "",
@@ -42731,7 +42731,7 @@
      "login-attempt"
     ],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 31
    },
    {
     "path": "",
@@ -42847,7 +42847,7 @@
      "login-attempt"
     ],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 19
    },
    {
     "path": "",
@@ -43898,8 +43898,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
-     "audit_logs",
-     "data_lake_exports"
+     "audit_logs"
     ],
     "env": [],
     "external": [],
@@ -45943,10 +45942,6 @@
     "file": "src/hooks/useAlerts.ts"
    },
    {
-    "name": "useAlertsExport",
-    "file": "src/hooks/useAlertsExport.ts"
-   },
-   {
     "name": "useAnimatedCounter",
     "file": "src/hooks/useAnimatedCounter.ts"
    },
@@ -46201,14 +46196,6 @@
    {
     "name": "useDashboardGoals",
     "file": "src/hooks/useDashboardGoals.ts"
-   },
-   {
-    "name": "useDataLakeExports",
-    "file": "src/hooks/useDataLakeExports.ts"
-   },
-   {
-    "name": "useCreateExport",
-    "file": "src/hooks/useDataLakeExports.ts"
    },
    {
     "name": "useDealForecast",
@@ -46875,7 +46862,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 534,
+   "lines": 539,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -47119,7 +47106,7 @@
   {
    "module": "src/components",
    "files": 420,
-   "lines": 49865,
+   "lines": 49564,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47387,8 +47374,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 418,
-   "lines": 54925,
+   "files": 414,
+   "lines": 54158,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -47447,7 +47434,6 @@
     "cultural_hints",
     "customer_journey_stages",
     "dashboard_goals",
-    "data_lake_exports",
     "deal_pipeline_snapshots",
     "deals",
     "dialer_campaigns",
@@ -47546,7 +47532,6 @@
     "useAlertHistory.ts: AlertItem, AlertStats, useAlertHistory",
     "useAlertPresets.ts: useAlertPresets",
     "useAlerts.ts: CallAlert, ContactAlert, useAlerts",
-    "useAlertsExport.ts: ExportScope, ExportFormat, useAlertsExport",
     "useAnimatedCounter.ts: useAnimatedCounter",
     "useAnomalyRemediation.ts: RemediationPlan, useAnomalyRemediation",
     "useAnomalyRemediationHistory.ts: RemediationRecord, RemediationHistory, useAnomalyRemediationHistory",
@@ -47571,7 +47556,8 @@
     "useCallQueuesOverview.ts: CALL_QUEUES_OVERVIEW_KEY, CallQueueOverviewRow, parseCallQueuesOverview, useCallQueuesOverview",
     "useCallRecording.ts: useCallRecording",
     "useCallScoring.ts: CallScoreResult, ScoreCallInput, useCallScoring",
-    "useCallSearch.ts: CallSearchResult, CallSearchFilters, useCallSearch"
+    "useCallSearch.ts: CallSearchResult, CallSearchFilters, useCallSearch",
+    "useCallSession.ts: useCallSession"
    ],
    "docs": [
     "useArquivarLigacao.ts: Ligação não se apaga: sai das telas com motivo e autor, e pode voltar. O banco decide quem pode (gestor da equipe e administrador) e guarda cada passo na auditoria.",
@@ -47618,7 +47604,6 @@
     "src/hooks/useAlertHistory.ts",
     "src/hooks/useAlertPresets.ts",
     "src/hooks/useAlerts.ts",
-    "src/hooks/useAlertsExport.ts",
     "src/hooks/useAnimatedCounter.ts",
     "src/hooks/useAnomalyRemediation.ts",
     "src/hooks/useAnomalyRemediationHistory.ts",
@@ -47671,7 +47656,6 @@
     "src/hooks/useDashboardData.ts",
     "src/hooks/useDashboardGoals.ts",
     "src/hooks/useDashboardLayout.ts",
-    "src/hooks/useDataLakeExports.ts",
     "src/hooks/useDealForecast.ts",
     "src/hooks/useDealPipelineTrend.ts",
     "src/hooks/useDeals.ts",
@@ -47683,7 +47667,9 @@
     "src/hooks/useExecutiveDashboard.ts",
     "src/hooks/useExtensionAudit.ts",
     "src/hooks/useExtensionAuditHistory.ts",
-    "src/hooks/useExtensionsAdmin.ts"
+    "src/hooks/useExtensionsAdmin.ts",
+    "src/hooks/useExtensionsOverview.ts",
+    "src/hooks/useFinancialImpact.ts"
    ]
   },
   {
@@ -47718,7 +47704,7 @@
   {
    "module": "src/lib",
    "files": 189,
-   "lines": 22091,
+   "lines": 21701,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -47785,13 +47771,10 @@
     "date-fns",
     "fast-check",
     "fs",
-    "jspdf",
-    "jspdf-autotable",
     "node:child_process",
     "node:fs",
     "node:os",
     "node:path",
-    "papaparse",
     "path",
     "react",
     "sonner",
@@ -47891,7 +47874,7 @@
   {
    "module": "src/pages",
    "files": 178,
-   "lines": 27917,
+   "lines": 27741,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -48129,7 +48112,7 @@
   {
    "module": "supabase/functions",
    "files": 442,
-   "lines": 53139,
+   "lines": 52960,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48594,7 +48577,7 @@
   {
    "module": "tests",
    "files": 19,
-   "lines": 1752,
+   "lines": 1746,
    "tables": [],
    "exports": [
     "adminSession.ts: SeedAdminSessionOptions, seedAdminSession",
@@ -49506,17 +49489,13 @@
    },
    "data_lake_exports": {
     "select": [
-     "src/hooks/useDataLakeExports.ts",
-     "supabase/functions/data-lake-flush/index.ts",
-     "supabase/functions/export-data-lake/handler.ts"
+     "supabase/functions/data-lake-flush/index.ts"
     ],
     "insert": [
-     "supabase/functions/data-lake-flush/index.ts",
-     "supabase/functions/export-data-lake/handler.ts"
+     "supabase/functions/data-lake-flush/index.ts"
     ],
     "update": [
-     "supabase/functions/data-lake-flush/index.ts",
-     "supabase/functions/export-data-lake/handler.ts"
+     "supabase/functions/data-lake-flush/index.ts"
     ]
    },
    "deal_pipeline_snapshots": {
@@ -49845,7 +49824,6 @@
    "notifications": {
     "select": [
      "src/components/notification-center/useNotificationCenter.ts",
-     "src/hooks/useAlertsExport.ts",
      "src/hooks/useSecurityAlertNotifications.ts",
      "supabase/functions/health-check/slo-alerta-entrega.ts",
      "supabase/functions/process-digest/index.ts",
@@ -51961,7 +51939,6 @@
     "supabase/functions/enforce-sla/handler.ts",
     "supabase/functions/enroll-voice/handler.ts",
     "supabase/functions/eventos-despachante/index.ts",
-    "supabase/functions/export-data-lake/handler.ts",
     "supabase/functions/extract-crm-fields/handler.ts",
     "supabase/functions/forecast-deals/index.ts",
     "supabase/functions/fuzz-test-runner/index.ts",
@@ -52056,7 +52033,6 @@
     "supabase/functions/enforce-sla/handler.ts",
     "supabase/functions/enroll-voice/handler.ts",
     "supabase/functions/eventos-despachante/index.ts",
-    "supabase/functions/export-data-lake/handler.ts",
     "supabase/functions/extract-crm-fields/handler.ts",
     "supabase/functions/forecast-call-volume/index.ts",
     "supabase/functions/forecast-deals/index.ts",
@@ -52575,9 +52551,6 @@
    "enroll-voice": [
     "src/hooks/useVoiceBiometrics.ts"
    ],
-   "export-data-lake": [
-    "src/hooks/useDataLakeExports.ts"
-   ],
    "extract-crm-fields": [
     "src/components/calls/ActiveCallBar.tsx",
     "src/hooks/useCrmFieldSuggestions.ts"
@@ -52783,9 +52756,7 @@
     "src/hooks/useCallRecording.ts"
    ],
    "data-lake-exports": [
-    "src/hooks/useDataLakeExports.ts",
-    "supabase/functions/data-lake-flush/index.ts",
-    "supabase/functions/export-data-lake/handler.ts"
+    "supabase/functions/data-lake-flush/index.ts"
    ],
    "virtual-fax-docs": [
     "supabase/functions/ocr-virtual-fax/handler.ts"
@@ -52965,10 +52936,6 @@
    },
    {
     "file": "supabase/functions/database-backup/handler.ts",
-    "count": 1
-   },
-   {
-    "file": "supabase/functions/export-data-lake/handler.ts",
     "count": 1
    },
    {
@@ -54507,16 +54474,6 @@
     "values": "'1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'"
    },
    {
-    "file": "src/components/security-alerts/AlertsHeader.tsx",
-    "name": "ExportFormat",
-    "values": "csv | pdf"
-   },
-   {
-    "file": "src/components/security-alerts/AlertsHeader.tsx",
-    "name": "ExportScope",
-    "values": "all | critical | unread"
-   },
-   {
     "file": "src/components/security-alerts/severity.ts",
     "name": "Severity",
     "values": "critical | warning | info"
@@ -54555,16 +54512,6 @@
     "file": "src/hooks/useAgentQualityRanking.ts",
     "name": "AGENT_QUALITY_RANKING_KEY",
     "values": "'agent-quality-ranking'"
-   },
-   {
-    "file": "src/hooks/useAlertsExport.ts",
-    "name": "ExportScope",
-    "values": "all | critical | unread"
-   },
-   {
-    "file": "src/hooks/useAlertsExport.ts",
-    "name": "ExportFormat",
-    "values": "csv | pdf"
    },
    {
     "file": "src/hooks/useAtalhosChamada.ts",
@@ -54645,16 +54592,6 @@
     "file": "src/hooks/useDashboardLayout.ts",
     "name": "WidgetId",
     "values": "stats | active-calls | call-volume | queue-status | callbacks | supervisor | recent-calls | agents-list"
-   },
-   {
-    "file": "src/hooks/useDataLakeExports.ts",
-    "name": "ExportDataset",
-    "values": "call_sessions | call_summaries | deals | contacts | audit_logs"
-   },
-   {
-    "file": "src/hooks/useDataLakeExports.ts",
-    "name": "ExportFormat",
-    "values": "csv | ndjson | parquet"
    },
    {
     "file": "src/hooks/useDealPipelineTrend.ts",
@@ -55564,10 +55501,6 @@
     "msg": "Erro ao priorizar contato"
    },
    {
-    "file": "src/components/dialer/phone/SyncHistoryPanel.tsx",
-    "msg": "Não foi possível exportar o histórico"
-   },
-   {
     "file": "src/components/error-boundary/ChunkOutdatedFallback.tsx",
     "msg": ">\n      <Card className="
    },
@@ -55592,14 +55525,6 @@
     "msg": "Falha ao carregar ranking de agentes"
    },
    {
-    "file": "src/components/network/ExecutiveReportExport.tsx",
-    "msg": "Falha ao exportar relatório"
-   },
-   {
-    "file": "src/components/network/ExecutiveReportExport.tsx",
-    "msg": "Sem dados para exportar"
-   },
-   {
     "file": "src/components/network/ExecutiveSummaryDialog.tsx",
     "msg": "Falha ao gerar PDF"
    },
@@ -55622,10 +55547,6 @@
    {
     "file": "src/components/network/QualityHeatmap.tsx",
     "msg": "Não foi possível carregar o heatmap"
-   },
-   {
-    "file": "src/components/network/RecommendationHistoryDrawer.tsx",
-    "msg": "Sem ações para exportar"
    },
    {
     "file": "src/components/network/SlaReportCards.tsx",
@@ -55858,18 +55779,6 @@
    {
     "file": "src/hooks/useAlerts.ts",
     "msg": "Erro ao verificar alertas"
-   },
-   {
-    "file": "src/hooks/useAlertsExport.ts",
-    "msg": "Falha ao exportar: ${msg}"
-   },
-   {
-    "file": "src/hooks/useAlertsExport.ts",
-    "msg": "Nenhum alerta (${scopeLabel}) corresponde aos filtros — nada para exportar."
-   },
-   {
-    "file": "src/hooks/useAlertsExport.ts",
-    "msg": "Webhook falhou${retryNote}: ${result.error ?? "
    },
    {
     "file": "src/hooks/useAnomalyRemediation.ts",
@@ -56132,10 +56041,6 @@
     "msg": "Preencha todos os campos obrigatórios"
    },
    {
-    "file": "src/hooks/useDataLakeExports.ts",
-    "msg": "Falha ao gerar link de download"
-   },
-   {
     "file": "src/hooks/useDeals.ts",
     "msg": "Erro ao atualizar"
    },
@@ -56186,10 +56091,6 @@
    {
     "file": "src/hooks/useExtensionsAdmin.ts",
     "msg": "Falha ao atualizar status"
-   },
-   {
-    "file": "src/hooks/useExtensionsAdmin.ts",
-    "msg": "Nada para exportar"
    },
    {
     "file": "src/hooks/useGeoBlocking.ts",
@@ -56944,10 +56845,6 @@
     "msg": "Corrija os campos: ${summarizeErrors(validation)}"
    },
    {
-    "file": "src/hooks/useWebhookHistory.ts",
-    "msg": "Sem histórico para exportar"
-   },
-   {
     "file": "src/hooks/useWebhookQueue.ts",
     "msg": "Reenviados: ${res.sent} · Falharam: ${res.failed} · Restantes: ${res.remaining}"
    },
@@ -57004,8 +56901,16 @@
     "msg": "A sessão não abriu. Tente de novo."
    },
    {
+    "file": "src/lib/security-alerts-export.ts",
+    "msg": "Exportacao desativada: os dados ficam no sistema."
+   },
+   {
     "file": "src/lib/security-alerts-presets.ts",
     "msg": "Nome do preset é obrigatório"
+   },
+   {
+    "file": "src/lib/security-alerts-webhook-history.ts",
+    "msg": "Exportacao desativada: os dados ficam no sistema."
    },
    {
     "file": "src/lib/voipProactiveSnapshot.ts",
@@ -57022,6 +56927,10 @@
    {
     "file": "src/lib/audio/deviceTest.ts",
     "msg": "Este navegador não suporta reprodução de áudio."
+   },
+   {
+    "file": "src/lib/export/index.ts",
+    "msg": "Exportacao desativada: os dados ficam no sistema."
    },
    {
     "file": "src/lib/recordings/ouvirGravacao.ts",
@@ -57298,10 +57207,6 @@
    {
     "file": "src/pages/admin/database-health/IdleIndexesCard.tsx",
     "msg": "Falha ao copiar SQL"
-   },
-   {
-    "file": "src/pages/roles/RoleAuditTrail.tsx",
-    "msg": "Erro ao exportar CSV"
    },
    {
     "file": "src/pages/roles/useRoles.ts",
@@ -58918,10 +58823,6 @@
    {
     "file": "supabase/functions/enroll-voice/handler.ts",
     "text": "chama tem papel de gestao. A conferencia vem antes de gastar rate limit."
-   },
-   {
-    "file": "supabase/functions/export-data-lake/handler.ts",
-    "text": "').limit(50000);"
    },
    {
     "file": "supabase/functions/extract-crm-fields/schema.ts",
@@ -67907,21 +67808,6 @@
     "value": "\"__all__\""
    },
    {
-    "file": "src/hooks/useAlertsExport.ts",
-    "name": "ALL_SOURCES",
-    "value": "\"__all__\""
-   },
-   {
-    "file": "src/hooks/useAlertsExport.ts",
-    "name": "CHUNK",
-    "value": "1000"
-   },
-   {
-    "file": "src/hooks/useAlertsExport.ts",
-    "name": "MAX_ROWS",
-    "value": "20000"
-   },
-   {
     "file": "src/hooks/useAnomalyRemediationHistory.ts",
     "name": "WINDOW_HOURS",
     "value": "24"
@@ -68475,11 +68361,6 @@
     "file": "src/lib/dnc/reconcile.ts",
     "name": "LOTE_CONSULTA",
     "value": "200"
-   },
-   {
-    "file": "src/lib/export/index.ts",
-    "name": "BOM",
-    "value": "'\\uFEFF'"
    },
    {
     "file": "src/lib/metrics/queue.ts",
@@ -70677,24 +70558,6 @@
     "kind": "compara"
    },
    {
-    "file": "src/hooks/useDataLakeExports.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/hooks/useDataLakeExports.ts",
-    "field": "status",
-    "value": "processing",
-    "kind": "compara"
-   },
-   {
-    "file": "src/hooks/useDataLakeExports.ts",
-    "field": "status",
-    "value": "pending",
-    "kind": "compara"
-   },
-   {
     "file": "src/hooks/useExecutiveDashboard.ts",
     "field": "status",
     "value": "completed",
@@ -72267,12 +72130,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/pages/Marketplace.tsx",
-    "field": "status",
-    "value": "disponivel",
-    "kind": "escreve"
-   },
-   {
     "file": "src/pages/NetworkDiagnostics.tsx",
     "field": "status",
     "value": "offline",
@@ -73578,30 +73435,6 @@
     "file": "supabase/functions/enforce-sla/handler.ts",
     "field": "type",
     "value": "sla_breach",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/handler.ts",
-    "field": "status",
-    "value": "processing",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/handler.ts",
-    "field": "status",
-    "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/handler.ts",
-    "field": "status",
-    "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/handler.ts",
-    "field": "status",
-    "value": "completed",
     "kind": "escreve"
    },
    {
@@ -75405,10 +75238,6 @@
     "line": "const since = new Date(Date.now() - 72 * 60 * 60 * 1000).toISOString();"
    },
    {
-    "file": "src/lib/security-alerts-webhook-history.ts",
-    "line": "setTimeout(() => URL.revokeObjectURL(url), 1000);"
-   },
-   {
     "file": "src/lib/security-alerts-webhook-queue.ts",
     "line": "setTimeout(trigger, 1500);"
    },
@@ -75463,10 +75292,6 @@
    {
     "file": "src/pages/VideoConference.tsx",
     "line": "setTimeout(() => setCopiedId(null), 2000);"
-   },
-   {
-    "file": "src/pages/admin/SecurityAlerts.tsx",
-    "line": "sinceIso: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),"
    },
    {
     "file": "supabase/functions/_shared/digest.ts",
@@ -78381,42 +78206,6 @@
     "name": "relê as duas listas por intervalo quando o Realtime nao dispara"
    },
    {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "useAlertsExport"
-   },
-   {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "exporta CSV com escopo "
-   },
-   {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "filtra por scope="
-   },
-   {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "filtra por scope="
-   },
-   {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "filtra por sourceFilter e searchTerm (case-insensitive)"
-   },
-   {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "emite warning e não exporta quando filtros zerarem o conjunto"
-   },
-   {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "dispara webhook quando configurado e registra histórico (ok)"
-   },
-   {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "adiciona à fila local quando webhook falha"
-   },
-   {
-    "file": "src/hooks/__tests__/useAlertsExport.test.ts",
-    "name": "captura exceções do fetch de alertas e reporta erro"
-   },
-   {
     "file": "src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx",
     "name": "useAnimatedCounter"
    },
@@ -80265,38 +80054,6 @@
     "name": "com usuario logado, saveLayout grava no banco (upsert por user_id)"
    },
    {
-    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "name": "useDataLakeExports"
-   },
-   {
-    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "name": "lista os exports mais recentes"
-   },
-   {
-    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "name": "sem linhas devolve lista vazia"
-   },
-   {
-    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "name": "erro do banco vira isError"
-   },
-   {
-    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "name": "useCreateExport chama a edge e avisa as linhas geradas"
-   },
-   {
-    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "name": "useCreateExport propaga erro da edge"
-   },
-   {
-    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "name": "downloadExport abre link assinado de 15 minutos"
-   },
-   {
-    "file": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-    "name": "downloadExport sem link avisa erro e nao abre nada"
-   },
-   {
     "file": "src/hooks/__tests__/useDealForecast.test.ts",
     "name": "useDealForecast"
    },
@@ -80730,15 +80487,7 @@
    },
    {
     "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
-    "name": "exportar sem linha avisa e nao gera arquivo"
-   },
-   {
-    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
-    "name": "exportar usa a selecao quando existe"
-   },
-   {
-    "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
-    "name": "exportar sem selecao usa toda a lista filtrada"
+    "name": "nao oferece exportacao: o hook nao devolve handleExportCsv (E163)"
    },
    {
     "file": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
@@ -84918,15 +84667,7 @@
    },
    {
     "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
-    "name": "exportar CSV vazio recusa e avisa"
-   },
-   {
-    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
-    "name": "exportar CSV com dados gera arquivo e informa o nome"
-   },
-   {
-    "file": "src/hooks/__tests__/useWebhookHistory.test.tsx",
-    "name": "exportar NDJSON vazio recusa; com dados gera arquivo"
+    "name": "nao oferece exportacao de historico (E163)"
    },
    {
     "file": "src/hooks/__tests__/useWebhookQueue.test.tsx",
@@ -85846,31 +85587,23 @@
    },
    {
     "file": "src/lib/__tests__/csv-export.property.test.ts",
-    "name": "exportToCSV — property-based (500 runs)"
+    "name": "exportToCSV — a exportacao esta desativada (E163)"
    },
    {
     "file": "src/lib/__tests__/csv-export.property.test.ts",
-    "name": "escapa aspas duplas conforme RFC 4180"
+    "name": "recusa gerar CSV mesmo com dados validos"
    },
    {
     "file": "src/lib/__tests__/csv-export.property.test.ts",
-    "name": "preserva conteúdo (round-trip de aspas)"
+    "name": "recusa independentemente do conteudo (aspas, quebras de linha, ponto-e-virgula)"
    },
    {
     "file": "src/lib/__tests__/csv-export.property.test.ts",
-    "name": "aceita quebras de linha nos dados sem corromper estrutura"
+    "name": "lista vazia tambem nao vira arquivo"
    },
    {
     "file": "src/lib/__tests__/csv-export.property.test.ts",
-    "name": "aceita ponto-e-vírgula nos dados (delimiter usado é ;)"
-   },
-   {
-    "file": "src/lib/__tests__/csv-export.property.test.ts",
-    "name": "array vazio não escreve nada"
-   },
-   {
-    "file": "src/lib/__tests__/csv-export.property.test.ts",
-    "name": "valores null/undefined viram string vazia"
+    "name": "sinaliza que a exportacao esta desativada"
    },
    {
     "file": "src/lib/__tests__/dashboard-integration.test.ts",
@@ -89977,34 +89710,6 @@
     "name": "ratioColor: fronteiras exatas"
    },
    {
-    "file": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-    "name": "security-alerts-export · exportAlertsToCsv"
-   },
-   {
-    "file": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-    "name": "nome de arquivo segue padrão esperado"
-   },
-   {
-    "file": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-    "name": "PBT: qualquer lista válida gera export sem lançar"
-   },
-   {
-    "file": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-    "name": "volume: 5000 alertas em <2s"
-   },
-   {
-    "file": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-    "name": "tolera source_type/read_at/action_url/metadata nulos"
-   },
-   {
-    "file": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-    "name": "preserva unicode/emoji em título e mensagem"
-   },
-   {
-    "file": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-    "name": "timezones diversos são aceitos em created_at"
-   },
-   {
     "file": "src/lib/__tests__/webhook-health-utils.test.ts",
     "name": "ratioColor"
    },
@@ -90282,23 +89987,19 @@
    },
    {
     "file": "src/lib/export/__tests__/index.coverage.test.ts",
-    "name": "export/index"
+    "name": "export/index — exportacao desativada"
    },
    {
     "file": "src/lib/export/__tests__/index.coverage.test.ts",
-    "name": "exportToCSV downloads with BOM and formatting"
+    "name": "exportToCSV recusa e nao baixa"
    },
    {
     "file": "src/lib/export/__tests__/index.coverage.test.ts",
-    "name": "exportToCSV no-ops on empty data"
+    "name": "exportToJSON recusa e nao baixa"
    },
    {
     "file": "src/lib/export/__tests__/index.coverage.test.ts",
-    "name": "exportToJSON downloads"
-   },
-   {
-    "file": "src/lib/export/__tests__/index.coverage.test.ts",
-    "name": "exportToHTML escapes and downloads"
+    "name": "exportToHTML recusa e nao baixa"
    },
    {
     "file": "src/lib/metrics/__tests__/mos.test.ts",
@@ -94362,59 +94063,23 @@
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake: payload valido passa no schema"
+    "name": "export-data-lake (handler): corpo valido recebe 410 EXPORTACAO_DESATIVADA"
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): payload valido responde 200 com o export_id"
+    "name": "export-data-lake (handler): os 410 nao dizem qual dado existiria"
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): format ausente cai no default ndjson"
+    "name": "export-data-lake (handler): corpo ausente tambem recebe 410"
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): corpo vazio nao vira 422 — cai no 400 de negocio"
+    "name": "export-data-lake (handler): sem Authorization responde 401, nao 410"
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): dataset de tipo errado devolve 422 apontando dataset"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): os tres campos de tipo errado viram 422 com todos listados"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): dataset vazio ou so com espaco cai no 400 de negocio"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): dataset/format fora da lista nao e 422 — e 400 de negocio"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): parquet e recusado com 400 proprio, nao 422"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): campo acima do teto devolve 422 apontando o campo"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake: exatamente nos tetos segue aceito"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): corpo nao-objeto devolve 422 em _body"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): corpo nao-JSON devolve 400 INVALID_JSON"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    "name": "export-data-lake (handler): corpo ausente devolve 400 INVALID_JSON"
+    "name": "export-data-lake: schema de corpo continua carregando"
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/csv.test.ts",
@@ -97898,11 +97563,11 @@
    },
    {
     "file": "tests/e2e/webhook-audit-ndjson.spec.ts",
-    "name": "Webhook — auditoria e download NDJSON"
+    "name": "Webhook — auditoria do histórico"
    },
    {
     "file": "tests/e2e/webhook-audit-ndjson.spec.ts",
-    "name": "abre diálogo, expande tentativa e baixa NDJSON"
+    "name": "abre diálogo, expande tentativa e não oferece download NDJSON"
    },
    {
     "file": "tests/e2e/workflow.spec.ts",
@@ -98166,10 +97831,6 @@
    {
     "file": "src/hooks/useDashboardGoals.ts",
     "call": "notify_on_warning"
-   },
-   {
-    "file": "src/hooks/useDataLakeExports.ts",
-    "call": "invoke("
    },
    {
     "file": "src/hooks/useDealForecast.ts",
@@ -111441,10 +111102,6 @@
     "limit": "10"
    },
    {
-    "file": "src/hooks/useDataLakeExports.ts",
-    "limit": "30"
-   },
-   {
     "file": "src/hooks/useDeepLinkTelefone.ts",
     "limit": "1"
    },
@@ -111691,10 +111348,6 @@
    {
     "file": "supabase/functions/detect-churn-risk/index.ts",
     "limit": "10"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/handler.ts",
-    "limit": "50000"
    },
    {
     "file": "supabase/functions/forecast-call-volume/index.ts",
@@ -112649,7 +112302,6 @@
       "escreve:src/hooks/useScheduledCallbacks.ts",
       "escreve:supabase/functions/data-lake-flush/index.ts",
       "escreve:supabase/functions/database-backup/handler.ts",
-      "escreve:supabase/functions/export-data-lake/handler.ts",
       "escreve:supabase/functions/generate-meeting-summary/index.ts",
       "escreve:supabase/functions/global-load-test/index.ts",
       "escreve:supabase/functions/sync-crm-queue/index.ts",
@@ -112687,7 +112339,6 @@
       "compara:src/components/executive/OmnichannelCard.tsx",
       "compara:src/components/settings/FilaCrmStatus.tsx",
       "compara:src/hooks/useCrmFieldSuggestions.ts",
-      "compara:src/hooks/useDataLakeExports.ts",
       "compara:src/hooks/useMeetingSummary.ts",
       "compara:src/pages/PasswordResetApproval.tsx",
       "compara:src/pages/Scheduling.tsx",
@@ -112698,7 +112349,6 @@
       "escreve:src/hooks/predictive-dialer/api.ts",
       "escreve:src/hooks/useCoaching.ts",
       "escreve:src/hooks/useCrmFieldSuggestions.ts",
-      "escreve:src/hooks/useDataLakeExports.ts",
       "escreve:src/hooks/useMeetingSummary.ts",
       "escreve:src/hooks/usePredictiveDialer.ts",
       "escreve:src/hooks/useScheduledCallbacks.ts",
@@ -112732,7 +112382,6 @@
       "compara:src/pages/VirtualFax.tsx",
       "compara:supabase/functions/_shared/call-patterns.ts",
       "escreve:supabase/functions/data-lake-flush/index.ts",
-      "escreve:supabase/functions/export-data-lake/handler.ts",
       "escreve:supabase/functions/generate-meeting-summary/index.ts",
       "escreve:supabase/functions/sync-crm-queue/index.ts"
      ],
@@ -112897,9 +112546,7 @@
      ],
      "processing": [
       "compara:src/components/settings/FilaCrmStatus.tsx",
-      "compara:src/hooks/useDataLakeExports.ts",
       "escreve:supabase/functions/data-lake-flush/index.ts",
-      "escreve:supabase/functions/export-data-lake/handler.ts",
       "escreve:supabase/functions/sync-crm-queue/index.ts"
      ],
      "voicemail": [
@@ -117003,7 +116650,6 @@
    "supabase/functions/enroll-voice/handler.ts",
    "supabase/functions/eventos-despachante/index.ts",
    "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-   "supabase/functions/export-data-lake/handler.ts",
    "supabase/functions/extract-crm-fields/__tests__/contrato.test.ts",
    "supabase/functions/extract-crm-fields/handler.ts",
    "supabase/functions/forecast-deals/__tests__/contrato.test.ts",
@@ -124534,13 +124180,6 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
-     "supabase/functions/export-data-lake/handler.ts"
-    ]
-   },
-   {
-    "kind": "dinâmico",
-    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
      "supabase/functions/global-load-test/index.ts"
     ]
    },
@@ -124674,7 +124313,7 @@
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
-   "lines": 73,
+   "lines": 78,
    "exports": [
     "default defineConfig"
    ]
@@ -126559,7 +126198,7 @@
   },
   "src/components/admin/extensions/BulkActionsBar.tsx": {
    "path": "src/components/admin/extensions/BulkActionsBar.tsx",
-   "lines": 44,
+   "lines": 40,
    "exports": [
     "interface BulkActionsBarProps",
     "function BulkActionsBar"
@@ -126908,7 +126547,7 @@
   },
   "src/components/admin/webhook-health/EndpointsToolbar.tsx": {
    "path": "src/components/admin/webhook-health/EndpointsToolbar.tsx",
-   "lines": 124,
+   "lines": 107,
    "exports": [
     "function EndpointsToolbar"
    ]
@@ -128606,7 +128245,7 @@
   },
   "src/components/compliance/DNCListManager.tsx": {
    "path": "src/components/compliance/DNCListManager.tsx",
-   "lines": 106,
+   "lines": 84,
    "exports": [
     "function DNCListManager"
    ]
@@ -129723,12 +129362,9 @@
   },
   "src/components/dialer/phone/SyncHistoryPanel.tsx": {
    "path": "src/components/dialer/phone/SyncHistoryPanel.tsx",
-   "lines": 122,
+   "lines": 92,
    "exports": [
     "function SyncHistoryPanel"
-   ],
-   "errors": [
-    "Não foi possível exportar o histórico"
    ]
   },
   "src/components/dialer/phone/VoicePreferencesPanel.tsx": {
@@ -130637,13 +130273,9 @@
   },
   "src/components/network/ExecutiveReportExport.tsx": {
    "path": "src/components/network/ExecutiveReportExport.tsx",
-   "lines": 78,
+   "lines": 15,
    "exports": [
     "function ExecutiveReportExport"
-   ],
-   "errors": [
-    "Falha ao exportar relatório",
-    "Sem dados para exportar"
    ]
   },
   "src/components/network/ExecutiveSummaryDialog.tsx": {
@@ -130785,12 +130417,9 @@
   },
   "src/components/network/RecommendationHistoryDrawer.tsx": {
    "path": "src/components/network/RecommendationHistoryDrawer.tsx",
-   "lines": 200,
+   "lines": 160,
    "exports": [
     "function RecommendationHistoryDrawer"
-   ],
-   "errors": [
-    "Sem ações para exportar"
    ]
   },
   "src/components/network/RecommendationInsightsCard.tsx": {
@@ -130805,7 +130434,7 @@
   },
   "src/components/network/SlaReportCards.tsx": {
    "path": "src/components/network/SlaReportCards.tsx",
-   "lines": 184,
+   "lines": 158,
    "exports": [
     "function SlaReportCards"
    ],
@@ -131813,21 +131442,9 @@
   },
   "src/components/security-alerts/AlertsHeader.tsx": {
    "path": "src/components/security-alerts/AlertsHeader.tsx",
-   "lines": 143,
+   "lines": 54,
    "exports": [
-    "type ExportFormat",
-    "type ExportScope",
     "function AlertsHeader"
-   ],
-   "enums": [
-    {
-     "name": "ExportFormat",
-     "values": "csv | pdf"
-    },
-    {
-     "name": "ExportScope",
-     "values": "all | critical | unread"
-    }
    ]
   },
   "src/components/security-alerts/AlertsTimelineCard.tsx": {
@@ -131867,7 +131484,7 @@
   },
   "src/components/security-alerts/WebhookConfigDialog.tsx": {
    "path": "src/components/security-alerts/WebhookConfigDialog.tsx",
-   "lines": 338,
+   "lines": 328,
    "exports": [
     "interface WebhookConfigDialogProps",
     "function WebhookConfigDialog"
@@ -133730,70 +133347,6 @@
    ],
    "pagination": [
     "1"
-   ]
-  },
-  "src/hooks/useAlertsExport.ts": {
-   "path": "src/hooks/useAlertsExport.ts",
-   "lines": 232,
-   "exports": [
-    "type ExportScope",
-    "type ExportFormat",
-    "function useAlertsExport"
-   ],
-   "tables": [
-    {
-     "table": "notifications",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "notifications": [
-     "action_label",
-     "action_url",
-     "category",
-     "created_at",
-     "id",
-     "is_read",
-     "message",
-     "metadata",
-     "read_at",
-     "severity",
-     "source_type",
-     "title",
-     "type"
-    ]
-   },
-   "errors": [
-    "Falha ao exportar: ${msg}",
-    "Nenhum alerta (${scopeLabel}) corresponde aos filtros — nada para exportar.",
-    "Webhook falhou${retryNote}: ${result.error ?? "
-   ],
-   "enums": [
-    {
-     "name": "ExportScope",
-     "values": "all | critical | unread"
-    },
-    {
-     "name": "ExportFormat",
-     "values": "csv | pdf"
-    }
-   ],
-   "params": [
-    {
-     "name": "ALL_SOURCES",
-     "value": "\"__all__\""
-    },
-    {
-     "name": "CHUNK",
-     "value": "1000"
-    },
-    {
-     "name": "MAX_ROWS",
-     "value": "20000"
-    }
-   ],
-   "hooks": [
-    "useAlertsExport"
    ]
   },
   "src/hooks/useAnimatedCounter.ts": {
@@ -136054,70 +135607,6 @@
     }
    ]
   },
-  "src/hooks/useDataLakeExports.ts": {
-   "path": "src/hooks/useDataLakeExports.ts",
-   "lines": 67,
-   "exports": [
-    "type ExportDataset",
-    "type ExportFormat",
-    "interface DataLakeExport",
-    "function useDataLakeExports",
-    "function useCreateExport",
-    "function downloadExport"
-   ],
-   "tables": [
-    {
-     "table": "data_lake_exports",
-     "op": "select"
-    }
-   ],
-   "invokes": [
-    "export-data-lake"
-   ],
-   "storage": [
-    "data-lake-exports"
-   ],
-   "errors": [
-    "Falha ao gerar link de download"
-   ],
-   "enums": [
-    {
-     "name": "ExportDataset",
-     "values": "call_sessions | call_summaries | deals | contacts | audit_logs"
-    },
-    {
-     "name": "ExportFormat",
-     "values": "csv | ndjson | parquet"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "processing",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pending",
-     "kind": "compara"
-    }
-   ],
-   "hooks": [
-    "useDataLakeExports",
-    "useCreateExport"
-   ],
-   "side_effects": [
-    "invoke("
-   ],
-   "pagination": [
-    "30"
-   ]
-  },
   "src/hooks/useDealForecast.ts": {
    "path": "src/hooks/useDealForecast.ts",
    "lines": 39,
@@ -136560,7 +136049,7 @@
   },
   "src/hooks/useExtensionsAdmin.ts": {
    "path": "src/hooks/useExtensionsAdmin.ts",
-   "lines": 159,
+   "lines": 112,
    "exports": [
     "function useExtensionsAdmin"
    ],
@@ -136576,8 +136065,7 @@
     ]
    },
    "errors": [
-    "Falha ao atualizar status",
-    "Nada para exportar"
+    "Falha ao atualizar status"
    ],
    "status_values": [
     {
@@ -141835,12 +141323,9 @@
   },
   "src/hooks/useWebhookHistory.ts": {
    "path": "src/hooks/useWebhookHistory.ts",
-   "lines": 57,
+   "lines": 37,
    "exports": [
     "function useWebhookHistory"
-   ],
-   "errors": [
-    "Sem histórico para exportar"
    ],
    "hooks": [
     "useWebhookHistory"
@@ -142235,22 +141720,6 @@
     "creates test alerts (existing session path)",
     "nao cria sessao de teste quando a leitura da sessao falha",
     "relê as duas listas por intervalo quando o Realtime nao dispara"
-   ]
-  },
-  "src/hooks/__tests__/useAlertsExport.test.ts": {
-   "path": "src/hooks/__tests__/useAlertsExport.test.ts",
-   "lines": 204,
-   "is_test": true,
-   "tests": [
-    "useAlertsExport",
-    "exporta CSV com escopo ",
-    "filtra por scope=",
-    "filtra por scope=",
-    "filtra por sourceFilter e searchTerm (case-insensitive)",
-    "emite warning e não exporta quando filtros zerarem o conjunto",
-    "dispara webhook quando configurado e registra histórico (ok)",
-    "adiciona à fila local quando webhook falha",
-    "captura exceções do fetch de alertas e reporta erro"
    ]
   },
   "src/hooks/__tests__/useAnimatedCounter.coverage.test.tsx": {
@@ -143131,21 +142600,6 @@
     "com usuario logado, saveLayout grava no banco (upsert por user_id)"
    ]
   },
-  "src/hooks/__tests__/useDataLakeExports.test.tsx": {
-   "path": "src/hooks/__tests__/useDataLakeExports.test.tsx",
-   "lines": 144,
-   "is_test": true,
-   "tests": [
-    "useDataLakeExports",
-    "lista os exports mais recentes",
-    "sem linhas devolve lista vazia",
-    "erro do banco vira isError",
-    "useCreateExport chama a edge e avisa as linhas geradas",
-    "useCreateExport propaga erro da edge",
-    "downloadExport abre link assinado de 15 minutos",
-    "downloadExport sem link avisa erro e nao abre nada"
-   ]
-  },
   "src/hooks/__tests__/useDealForecast.test.ts": {
    "path": "src/hooks/__tests__/useDealForecast.test.ts",
    "lines": 38,
@@ -143335,7 +142789,7 @@
   },
   "src/hooks/__tests__/useExtensionsAdmin.test.tsx": {
    "path": "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
-   "lines": 254,
+   "lines": 223,
    "is_test": true,
    "tests": [
     "useExtensionsAdmin",
@@ -143353,9 +142807,7 @@
     "forcar offline grava status, audita e recarrega a lista",
     "mensagem de sucesso no singular para um ramal",
     "falha do banco avisa com a descricao e nao limpa a selecao",
-    "exportar sem linha avisa e nao gera arquivo",
-    "exportar usa a selecao quando existe",
-    "exportar sem selecao usa toda a lista filtrada",
+    "nao oferece exportacao: o hook nao devolve handleExportCsv (E163)",
     "clearSelection esvazia a selecao"
    ]
   },
@@ -145368,7 +144820,7 @@
   },
   "src/hooks/__tests__/useWebhookHistory.test.tsx": {
    "path": "src/hooks/__tests__/useWebhookHistory.test.tsx",
-   "lines": 107,
+   "lines": 85,
    "is_test": true,
    "tests": [
     "useWebhookHistory",
@@ -145377,9 +144829,7 @@
     "refreshKey 0 nao recarrega",
     "record acrescenta no store e atualiza a lista",
     "clear esvazia o store e a lista",
-    "exportar CSV vazio recusa e avisa",
-    "exportar CSV com dados gera arquivo e informa o nome",
-    "exportar NDJSON vazio recusa; com dados gera arquivo"
+    "nao oferece exportacao de historico (E163)"
    ]
   },
   "src/hooks/__tests__/useWebhookQueue.test.tsx": {
@@ -146858,11 +146308,13 @@
   },
   "src/lib/security-alerts-export.ts": {
    "path": "src/lib/security-alerts-export.ts",
-   "lines": 99,
+   "lines": 21,
    "exports": [
     "interface ExportableAlert",
-    "function exportAlertsToCsv",
-    "function exportAlertsToPdf"
+    "function exportarAlertas"
+   ],
+   "errors": [
+    "Exportacao desativada: os dados ficam no sistema."
    ]
   },
   "src/lib/security-alerts-presets.ts": {
@@ -146887,7 +146339,7 @@
   },
   "src/lib/security-alerts-webhook-history.ts": {
    "path": "src/lib/security-alerts-webhook-history.ts",
-   "lines": 225,
+   "lines": 195,
    "exports": [
     "interface WebhookAttemptDetail",
     "interface WebhookHistoryEntry",
@@ -146897,9 +146349,10 @@
     "function truncateResponseSnippet",
     "function pickSafeHeaders",
     "function webhookHistoryToCSV",
-    "function downloadWebhookHistoryCSV",
-    "function webhookHistoryToNDJSON",
-    "function downloadWebhookHistoryNDJSON"
+    "function exportarHistoricoWebhook"
+   ],
+   "errors": [
+    "Exportacao desativada: os dados ficam no sistema."
    ],
    "params": [
     {
@@ -146922,10 +146375,7 @@
     "Mantém no máximo MAX_ENTRIES entradas ordenadas do mais recente ao mais antigo.",
     "* Extrai apenas headers da allowlist (case-insensitive) para persistência segura. */"
    ],
-   "doc": "Histórico local (localStorage) dos últimos envios de webhook de exportação. Mantém no máximo MAX_ENTRIES entradas ordenadas do mais recente ao mais antigo. Cada entrada é uma trilha de auditoria detalhada por envio, incluindo cada tentativa (timestamp, status HTTP, latência, erro, cabeçalhos relevan …",
-   "temporal": [
-    "setTimeout(() => URL.revokeObjectURL(url), 1000);"
-   ]
+   "doc": "Histórico local (localStorage) dos últimos envios de webhook de exportação. Mantém no máximo MAX_ENTRIES entradas ordenadas do mais recente ao mais antigo. Cada entrada é uma trilha de auditoria detalhada por envio, incluindo cada tentativa (timestamp, status HTTP, latência, erro, cabeçalhos relevan …"
   },
   "src/lib/security-alerts-webhook-queue.ts": {
    "path": "src/lib/security-alerts-webhook-queue.ts",
@@ -147824,16 +147274,14 @@
   },
   "src/lib/__tests__/csv-export.property.test.ts": {
    "path": "src/lib/__tests__/csv-export.property.test.ts",
-   "lines": 92,
+   "lines": 52,
    "is_test": true,
    "tests": [
-    "exportToCSV — property-based (500 runs)",
-    "escapa aspas duplas conforme RFC 4180",
-    "preserva conteúdo (round-trip de aspas)",
-    "aceita quebras de linha nos dados sem corromper estrutura",
-    "aceita ponto-e-vírgula nos dados (delimiter usado é ;)",
-    "array vazio não escreve nada",
-    "valores null/undefined viram string vazia"
+    "exportToCSV — a exportacao esta desativada (E163)",
+    "recusa gerar CSV mesmo com dados validos",
+    "recusa independentemente do conteudo (aspas, quebras de linha, ponto-e-virgula)",
+    "lista vazia tambem nao vira arquivo",
+    "sinaliza que a exportacao esta desativada"
    ]
   },
   "src/lib/__tests__/dashboard-integration.test.ts": {
@@ -148943,7 +148391,7 @@
   },
   "src/lib/__tests__/security-alerts-webhook-history.property.test.ts": {
    "path": "src/lib/__tests__/security-alerts-webhook-history.property.test.ts",
-   "lines": 166,
+   "lines": 157,
    "is_test": true,
    "params": [
     {
@@ -149535,7 +148983,7 @@
   },
   "src/lib/__tests__/webhook-health-and-export.simulation.test.ts": {
    "path": "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-   "lines": 405,
+   "lines": 268,
    "is_test": true,
    "rule_comments": [
     "apenas a linha válida entra em buckets; totals contabiliza todas as contagens brutas"
@@ -149560,14 +149008,7 @@
     "timezone: agrupamento heatmap usa UTC hour (não local)",
     "linhas com hora fora da janela SPARK_HOURS não contam no trend",
     "grande volume: 10k linhas em <1s",
-    "ratioColor: fronteiras exatas",
-    "security-alerts-export · exportAlertsToCsv",
-    "nome de arquivo segue padrão esperado",
-    "PBT: qualquer lista válida gera export sem lançar",
-    "volume: 5000 alertas em <2s",
-    "tolera source_type/read_at/action_url/metadata nulos",
-    "preserva unicode/emoji em título e mensagem",
-    "timezones diversos são aceitos em created_at"
+    "ratioColor: fronteiras exatas"
    ]
   },
   "src/lib/__tests__/webhook-health-utils.test.ts": {
@@ -149947,51 +149388,46 @@
   },
   "src/lib/export/callHistoryCsv.ts": {
    "path": "src/lib/export/callHistoryCsv.ts",
-   "lines": 67,
+   "lines": 55,
    "exports": [
     "interface CallHistoryCsvRow",
-    "function buildCallHistoryCsv",
-    "function downloadCallHistoryCsv"
+    "function buildCallHistoryCsv"
    ]
   },
   "src/lib/export/index.ts": {
    "path": "src/lib/export/index.ts",
-   "lines": 113,
+   "lines": 39,
    "exports": [
+    "function exportacaoEstaDesativada",
     "interface ExportColumn",
     "function exportToCSV",
     "function exportToJSON",
     "function exportToHTML"
    ],
-   "params": [
-    {
-     "name": "BOM",
-     "value": "'\\uFEFF'"
-    }
+   "errors": [
+    "Exportacao desativada: os dados ficam no sistema."
    ],
-   "doc": "Export utilities for CSV and data export"
+   "doc": "E163: o dado fica no sistema. Nenhuma funcao daqui gera arquivo para fora (CSV, JSON, HTML). Quem ainda chamar recebe erro em vez de baixar dado."
   },
   "src/lib/export/reportCsv.ts": {
    "path": "src/lib/export/reportCsv.ts",
-   "lines": 80,
+   "lines": 69,
    "exports": [
     "interface ReportVolumeRow",
     "interface ReportAgentRow",
     "interface ReportKpis",
-    "function buildReportCsv",
-    "function downloadReportCsv"
+    "function buildReportCsv"
    ]
   },
   "src/lib/export/__tests__/index.coverage.test.ts": {
    "path": "src/lib/export/__tests__/index.coverage.test.ts",
-   "lines": 50,
+   "lines": 51,
    "is_test": true,
    "tests": [
-    "export/index",
-    "exportToCSV downloads with BOM and formatting",
-    "exportToCSV no-ops on empty data",
-    "exportToJSON downloads",
-    "exportToHTML escapes and downloads"
+    "export/index — exportacao desativada",
+    "exportToCSV recusa e nao baixa",
+    "exportToJSON recusa e nao baixa",
+    "exportToHTML recusa e nao baixa"
    ]
   },
   "src/lib/metrics/mos.ts": {
@@ -150943,7 +150379,7 @@
   },
   "src/pages/CallHistory.tsx": {
    "path": "src/pages/CallHistory.tsx",
-   "lines": 251,
+   "lines": 237,
    "exports": [
     "function CallHistory"
    ],
@@ -151490,7 +150926,7 @@
   },
   "src/pages/Marketplace.tsx": {
    "path": "src/pages/Marketplace.tsx",
-   "lines": 185,
+   "lines": 176,
    "exports": [
     "function Marketplace"
    ],
@@ -151528,11 +150964,6 @@
     {
      "field": "status",
      "value": "beta",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "disponivel",
      "kind": "escreve"
     },
     {
@@ -151661,7 +151092,7 @@
   },
   "src/pages/ObservabilityDashboard.tsx": {
    "path": "src/pages/ObservabilityDashboard.tsx",
-   "lines": 172,
+   "lines": 168,
    "exports": [
     "function ObservabilityDashboard"
    ],
@@ -152063,7 +151494,7 @@
   },
   "src/pages/Reports.tsx": {
    "path": "src/pages/Reports.tsx",
-   "lines": 328,
+   "lines": 311,
    "exports": [
     "default Reports"
    ],
@@ -152282,7 +151713,7 @@
   },
   "src/pages/SecurityReport.tsx": {
    "path": "src/pages/SecurityReport.tsx",
-   "lines": 198,
+   "lines": 151,
    "exports": [
     "default SecurityReport"
    ],
@@ -153398,7 +152829,7 @@
   },
   "src/pages/admin/ExtensionsAdmin.tsx": {
    "path": "src/pages/admin/ExtensionsAdmin.tsx",
-   "lines": 219,
+   "lines": 215,
    "exports": [
     "function ExtensionsAdmin"
    ],
@@ -153413,7 +152844,7 @@
   },
   "src/pages/admin/SecurityAlerts.tsx": {
    "path": "src/pages/admin/SecurityAlerts.tsx",
-   "lines": 252,
+   "lines": 230,
    "exports": [
     "function SecurityAlerts"
    ],
@@ -153422,9 +152853,6 @@
      "name": "ALL_SOURCES",
      "value": "\"__all__\""
     }
-   ],
-   "temporal": [
-    "sinceIso: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),"
    ]
   },
   "src/pages/admin/SecurityAuditDashboard.tsx": {
@@ -153816,7 +153244,7 @@
   },
   "src/pages/roles/RoleAuditTrail.tsx": {
    "path": "src/pages/roles/RoleAuditTrail.tsx",
-   "lines": 333,
+   "lines": 274,
    "exports": [
     "function RoleAuditTrail"
    ],
@@ -153837,9 +153265,6 @@
      "user_email"
     ]
    },
-   "errors": [
-    "Erro ao exportar CSV"
-   ],
    "params": [
     {
      "name": "PAGE_SIZE",
@@ -160297,71 +159722,11 @@
   },
   "supabase/functions/export-data-lake/handler.ts": {
    "path": "supabase/functions/export-data-lake/handler.ts",
-   "lines": 92,
+   "lines": 33,
    "exports": [
     "function handler"
    ],
-   "tables": [
-    {
-     "table": "data_lake_exports",
-     "op": "insert,select"
-    },
-    {
-     "table": "data_lake_exports",
-     "op": "update"
-    },
-    {
-     "table": "data_lake_exports",
-     "op": "update"
-    },
-    {
-     "table": "data_lake_exports",
-     "op": "update"
-    }
-   ],
-   "table_cols": {
-    "data_lake_exports": [
-     "id"
-    ]
-   },
-   "dyn_from": 1,
-   "storage": [
-    "data-lake-exports"
-   ],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "status_values": [
-    {
-     "field": "status",
-     "value": "processing",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "completed",
-     "kind": "escreve"
-    }
-   ],
-   "rule_comments": [
-    "').limit(50000);"
-   ],
-   "doc": "Transporte da exportacao do data lake, separado de `index.ts` so para ser testavel: `index.ts` chama `serve(...)` no topo do modulo, entao importa-lo em teste subiria uma porta e o contrato de corpo (422 do formato unico, 400 de JSON invalido) ficava sem cobertura nenhuma. O corpo veio INTEIRO de `i …",
-   "pagination": [
-    "50000"
-   ],
-   "uses_service_role": true
+   "doc": "Transporte da exportacao do data lake, separado de `index.ts` so para ser testavel: `index.ts` chama `serve(...)` no topo do modulo, entao importa-lo em teste subiria uma porta e o contrato de corpo (422 do formato unico, 400 de JSON invalido) ficava sem cobertura nenhuma. O corpo veio INTEIRO de `i …"
   },
   "supabase/functions/export-data-lake/index.ts": {
    "path": "supabase/functions/export-data-lake/index.ts",
@@ -160369,31 +159734,15 @@
   },
   "supabase/functions/export-data-lake/__tests__/contrato.test.ts": {
    "path": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-   "lines": 218,
+   "lines": 97,
    "is_test": true,
-   "rule_comments": [
-    "nome invalido passam a validacao e morrem na regra de negocio de handler.ts:47-52",
-    "// A validacao de corpo so e alcancada DEPOIS da autorizacao (handler.ts:21-41): auth header,",
-    "(numeric-body-schemas.ts:12-14). Corpo vazio passa e cai no 400 de negocio.",
-    "4. Valor vazio e valor fora da lista: aceitos pelo contrato, recusados pelo negocio.",
-    "5. Valor fora do limite: 100 (dataset), 20 (format) e 40 (since) caracteres."
-   ],
-   "doc": "Contrato de corpo da edge export-data-lake. A entrada da ALLOWLIST_TESTE dizia \"ExportDataLakeBodySchema (../_shared/numeric-body-schemas.ts) consumido por validateBody() em index.ts:33\". Confere quanto ao schema e a chamada, MAS o `index.ts` usava `serve()` do std (std@0.168.0/http/server.ts) no to …",
+   "doc": "Contrato da edge export-data-lake depois da E163. A exportacao foi desativada: os dados ficam no sistema. A porta continua no ar respondendo de forma explicita (410 `EXPORTACAO_DESATIVADA`) para o navegador antigo nao receber 404 sem explicacao. O que este arquivo prova: 1. a resposta de desativacao …",
    "tests": [
-    "export-data-lake: payload valido passa no schema",
-    "export-data-lake (handler): payload valido responde 200 com o export_id",
-    "export-data-lake (handler): format ausente cai no default ndjson",
-    "export-data-lake (handler): corpo vazio nao vira 422 — cai no 400 de negocio",
-    "export-data-lake (handler): dataset de tipo errado devolve 422 apontando dataset",
-    "export-data-lake (handler): os tres campos de tipo errado viram 422 com todos listados",
-    "export-data-lake (handler): dataset vazio ou so com espaco cai no 400 de negocio",
-    "export-data-lake (handler): dataset/format fora da lista nao e 422 — e 400 de negocio",
-    "export-data-lake (handler): parquet e recusado com 400 proprio, nao 422",
-    "export-data-lake (handler): campo acima do teto devolve 422 apontando o campo",
-    "export-data-lake: exatamente nos tetos segue aceito",
-    "export-data-lake (handler): corpo nao-objeto devolve 422 em _body",
-    "export-data-lake (handler): corpo nao-JSON devolve 400 INVALID_JSON",
-    "export-data-lake (handler): corpo ausente devolve 400 INVALID_JSON"
+    "export-data-lake (handler): corpo valido recebe 410 EXPORTACAO_DESATIVADA",
+    "export-data-lake (handler): os 410 nao dizem qual dado existiria",
+    "export-data-lake (handler): corpo ausente tambem recebe 410",
+    "export-data-lake (handler): sem Authorization responde 401, nao 410",
+    "export-data-lake: schema de corpo continua carregando"
    ],
    "uses_service_role": true
   },
@@ -164842,7 +164191,7 @@
   },
   "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
-   "lines": 54,
+   "lines": 55,
    "is_test": true,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -169922,11 +169271,11 @@
   },
   "tests/e2e/webhook-audit-ndjson.spec.ts": {
    "path": "tests/e2e/webhook-audit-ndjson.spec.ts",
-   "lines": 113,
+   "lines": 107,
    "is_test": true,
    "tests": [
-    "Webhook — auditoria e download NDJSON",
-    "abre diálogo, expande tentativa e baixa NDJSON"
+    "Webhook — auditoria do histórico",
+    "abre diálogo, expande tentativa e não oferece download NDJSON"
    ]
   },
   "tests/e2e/workflow.spec.ts": {
@@ -170088,10 +169437,59 @@
   }
  },
  "git": {
-  "sha": "9afaa1d6a7178cee8248c4ca79a7d91c406bac5b",
+  "sha": "31aaa2c1df42dd33424cbb05a649da88675a23cc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "31aaa2c",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "inventario/estado/edges.json",
+     "src/components/admin/extensions/BulkActionsBar.tsx",
+     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
+     "src/components/compliance/DNCListManager.tsx",
+     "src/components/dialer/phone/SyncHistoryPanel.tsx",
+     "src/components/network/ExecutiveReportExport.tsx",
+     "src/components/network/RecommendationHistoryDrawer.tsx",
+     "src/components/network/SlaReportCards.tsx",
+     "src/components/security-alerts/AlertsHeader.tsx",
+     "src/components/security-alerts/WebhookConfigDialog.tsx",
+     "src/hooks/__tests__/useAlertsExport.test.ts",
+     "src/hooks/__tests__/useDataLakeExports.test.tsx",
+     "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
+     "src/hooks/__tests__/useWebhookHistory.test.tsx",
+     "src/hooks/useAlertsExport.ts",
+     "src/hooks/useDataLakeExports.ts",
+     "src/hooks/useExtensionsAdmin.ts",
+     "src/hooks/useWebhookHistory.ts",
+     "src/lib/__tests__/csv-export.property.test.ts",
+     "src/lib/__tests__/security-alerts-webhook-history.property.test.ts",
+     "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
+     "src/lib/export/__tests__/index.coverage.test.ts",
+     "src/lib/export/callHistoryCsv.ts",
+     "src/lib/export/index.ts",
+     "src/lib/export/reportCsv.ts",
+     "src/lib/security-alerts-export.ts",
+     "src/lib/security-alerts-webhook-history.ts",
+     "src/pages/CallHistory.tsx",
+     "src/pages/Marketplace.tsx",
+     "src/pages/ObservabilityDashboard.tsx",
+     "src/pages/Reports.tsx",
+     "src/pages/SecurityReport.tsx",
+     "src/pages/admin/ExtensionsAdmin.tsx",
+     "src/pages/admin/SecurityAlerts.tsx",
+     "src/pages/roles/RoleAuditTrail.tsx",
+     "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
+     "supabase/functions/export-data-lake/handler.ts",
+     "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
+     "tests/e2e/webhook-audit-ndjson.spec.ts",
+     "vite.config.ts"
+    ]
+   },
    {
     "sha": "9afaa1d",
     "date": "2026-12-30",
@@ -170585,27 +169983,12 @@
      "tests/e2e/helpers/supabase-ficticio.mjs",
      "tests/e2e/ramais-espelho-sessao-real.spec.ts"
     ]
-   },
-   {
-    "sha": "07fe37d",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): publicação de funções parte da última que deu certo (#963)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/deploy-edge-functions.yml",
-     ".github/workflows/deploy-edge.yml",
-     ".github/workflows/remover-edge-function.yml",
-     "docs/agentes/edge-functions.md",
-     "scripts/ci/__tests__/base-da-publicacao.test.mjs",
-     "scripts/ci/base-da-publicacao.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    9
+    10
    ],
    [
     "supabase/migrations/manifest.json",
@@ -170613,7 +169996,7 @@
    ],
    [
     ".github/workflows/ci.yml",
-    5
+    4
    ],
    [
     "docs/agentes/banco.md",
@@ -170634,6 +170017,26 @@
    [
     "supabase/tests/transcricao_automatica_rls_test.sql",
     3
+   ],
+   [
+    "inventario/estado/edges.json",
+    2
+   ],
+   [
+    "src/pages/CallHistory.tsx",
+    2
+   ],
+   [
+    "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/export-data-lake/handler.ts",
+    2
+   ],
+   [
+    "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
+    2
    ],
    [
     "supabase/functions/_shared/testing/backend-falso.ts",
@@ -170661,26 +170064,6 @@
    ],
    [
     "src/pages/__tests__/Login.lockout.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/useAgentRanking.ts",
-    2
-   ],
-   [
-    "supabase/tests/historico_por_equipe_rls_test.sql",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/pages/Recordings.tsx",
     2
    ]
   ]

@@ -7,12 +7,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (324)",
+   "src/components (323)",
    "src/pages (132)",
    "src/contexts (6)"
   ],
   "hooks": [
-   "src/hooks (200)",
+   "src/hooks (198)",
    "src/components (11)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (604)",
+   "co-localizado (__tests__) (602)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 18,
  "extensao_componentes": [
-  ".tsx (464)"
+  ".tsx (463)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)",
    "fix(teste): guarda de test.invalid e tipos do backend falso (#992)",
    "test: tipos do teste de papel em verify-voice (E196) (#997)",
    "fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)",
-   "feat: prova no ar que a resposta do ramal nao traz a senha (#988)",
-   "fix(sip): a senha do tronco nao sai mais para o navegador (#987)"
+   "feat: prova no ar que a resposta do ramal nao traz a senha (#988)"
   ]
  },
  "pr_template": null,

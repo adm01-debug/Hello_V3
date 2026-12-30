@@ -1327,37 +1327,26 @@
    "nome": "export-data-lake",
    "entrada": "supabase/functions/export-data-lake/index.ts",
    "arquivos": 3,
-   "linhas": 134,
+   "linhas": 75,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [
-    "data_lake_exports"
-   ],
+   "tabelas": [],
    "rpcs": [],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [
-    "data-lake-exports"
-   ],
+   "env": [],
+   "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
     "cors.ts",
-    "errors.ts",
-    "numeric-body-schemas.ts",
-    "validator.ts"
+    "errors.ts"
    ],
-   "chamada_pelo_front": [
-    "src/hooks/useDataLakeExports.ts"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 2
   },
   {

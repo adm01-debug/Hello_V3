@@ -419,7 +419,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 267,
+   "usado_por": 265,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -1396,11 +1396,10 @@
    "camada": "lib",
    "exports": [
     "CallHistoryCsvRow",
-    "buildCallHistoryCsv",
-    "downloadCallHistoryCsv"
+    "buildCallHistoryCsv"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 55,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1411,12 +1410,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "pages"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/lib/export/index.ts",
@@ -1425,10 +1422,11 @@
     "ExportColumn",
     "exportToCSV",
     "exportToHTML",
-    "exportToJSON"
+    "exportToJSON",
+    "exportacaoEstaDesativada"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 39,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1437,11 +1435,8 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
-   "usado_por_modulos": [
-    "components/network",
-    "hooks"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 4,
    "orfao": false
   },
@@ -1452,11 +1447,10 @@
     "ReportAgentRow",
     "ReportKpis",
     "ReportVolumeRow",
-    "buildReportCsv",
-    "downloadReportCsv"
+    "buildReportCsv"
    ],
    "export_default": null,
-   "linhas": 80,
+   "linhas": 69,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1465,12 +1459,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "pages"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/lib/exportacao-paginada.ts",
@@ -1488,12 +1480,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "pages/roles"
-   ],
+   "usado_por": 0,
+   "usado_por_modulos": [],
    "coberto_por_testes": 1,
-   "orfao": false
+   "orfao": true
   },
   {
    "arquivo": "src/lib/favorite-sync-labels.ts",
@@ -1745,7 +1735,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 209,
+   "usado_por": 208,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -2250,7 +2240,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 105,
+   "usado_por": 102,
    "usado_por_modulos": [
     "components/accounts",
     "components/admin",
@@ -2279,7 +2269,6 @@
     "components/settings",
     "components/voice-security",
     "hooks",
-    "lib",
     "pages",
     "pages/admin",
     "pages/roles"
@@ -2388,30 +2377,22 @@
    "camada": "lib",
    "exports": [
     "ExportableAlert",
-    "exportAlertsToCsv",
-    "exportAlertsToPdf"
+    "exportarAlertas"
    ],
    "export_default": null,
-   "linhas": 99,
+   "linhas": 21,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "env": [],
-   "externos": [
-    "date-fns",
-    "jspdf",
-    "jspdf-autotable",
-    "papaparse"
-   ],
+   "externos": [],
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
-   "usado_por_modulos": [
-    "hooks"
-   ],
-   "coberto_por_testes": 2,
-   "orfao": false
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "src/lib/security-alerts-presets.ts",
@@ -2449,16 +2430,14 @@
     "WebhookHistoryEntry",
     "appendWebhookHistory",
     "clearWebhookHistory",
-    "downloadWebhookHistoryCSV",
-    "downloadWebhookHistoryNDJSON",
+    "exportarHistoricoWebhook",
     "loadWebhookHistory",
     "pickSafeHeaders",
     "truncateResponseSnippet",
-    "webhookHistoryToCSV",
-    "webhookHistoryToNDJSON"
+    "webhookHistoryToCSV"
    ],
    "export_default": null,
-   "linhas": 225,
+   "linhas": 195,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -2467,7 +2446,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/security-alerts",
     "hooks",
@@ -2502,7 +2481,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_modulos": [
     "hooks"
    ],
@@ -2579,7 +2558,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/security-alerts",
     "hooks",

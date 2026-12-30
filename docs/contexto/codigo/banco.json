@@ -1488,11 +1488,6 @@
    "usado_em": 1
   },
   {
-   "nome": "data-lake-exports",
-   "criado_em_sql": false,
-   "usado_em": 2
-  },
-  {
    "nome": "virtual-fax-docs",
    "criado_em_sql": false,
    "usado_em": 1
@@ -10603,10 +10598,9 @@
    ],
    "fks": [],
    "criada_em": "20260711153050_e3d3822b-d711-42cf-8514-1f348c336641.sql",
-   "usada_no_front": 1,
+   "usada_no_front": 0,
    "usada_em_edges": [
-    "data-lake-flush",
-    "export-data-lake"
+    "data-lake-flush"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -15420,7 +15414,7 @@
    ],
    "fks": [],
    "criada_em": "20260315144312_5b41e5e7-ff57-40a1-ad7e-68133720c86c.sql",
-   "usada_no_front": 5,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "enforce-sla",
     "generate-coaching-track",

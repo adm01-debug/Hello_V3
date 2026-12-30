@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 220,
+ "total": 218,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -972,29 +972,6 @@
    "usado_por_arquivos": [
     "src/components/notifications/UnifiedNotificationDropdown.tsx",
     "src/pages/Alerts.tsx"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
-   "arquivo": "src/hooks/useAlertsExport.ts",
-   "hooks_exportados": [
-    "useAlertsExport"
-   ],
-   "linhas": 232,
-   "dominio": "hooks",
-   "tabelas": [
-    "notifications"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/pages/admin/SecurityAlerts.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -2321,30 +2298,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/hooks/useDataLakeExports.ts",
-   "hooks_exportados": [
-    "useCreateExport",
-    "useDataLakeExports"
-   ],
-   "linhas": 67,
-   "dominio": "hooks",
-   "tabelas": [
-    "data_lake_exports"
-   ],
-   "rpcs": [],
-   "edges": [
-    "export-data-lake"
-   ],
-   "hooks_internos": [
-    "useMutation",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 1
-  },
-  {
    "arquivo": "src/hooks/useDealForecast.ts",
    "hooks_exportados": [
     "useDealForecast"
@@ -2668,7 +2621,7 @@
    "hooks_exportados": [
     "useExtensionsAdmin"
    ],
-   "linhas": 159,
+   "linhas": 112,
    "dominio": "hooks",
    "tabelas": [
     "agents"
@@ -5540,7 +5493,7 @@
    "hooks_exportados": [
     "useWebhookHistory"
    ],
-   "linhas": 57,
+   "linhas": 37,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
