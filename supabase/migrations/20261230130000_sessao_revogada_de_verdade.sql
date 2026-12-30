@@ -19,10 +19,10 @@
 --     usuario medido). Entao a chave de identificacao e o prefixo do refresh.
 --
 -- Por isso o app passa a gravar esse prefixo em `session_token`
--- (`useSessionManager.ts`, o unico lugar que insere nesta tabela). Linhas
--- antigas (32 caracteres do JWT) continuam identificando o usuario e sao
--- encerradas por `user_id`, o que e o comportamento esperado para elas: a
--- revogacao fecha todos os aparelhos daquele usuario.
+-- (`useSessionManager.ts`, o unico lugar que insere nesta tabela). Linha que nao
+-- casa com nenhum refresh do usuario (registro antigo, com o prefixo do JWT) nao
+-- derruba nada: derrubar todos os aparelhos por causa de um registro ruim e pior
+-- do que nao derrubar, porque a pessoa perde o trabalho e nao sabe por que.
 --
 -- Apagar em vez de checar em cada requisicao: uma politica que consultasse
 -- `auth.sessions` em toda query tornaria qualquer consulta lenta para todos.
@@ -66,44 +66,48 @@ begin
      and t.token::text like v_chave || '.%'
    limit 1;
 
-  if v_ref is not null then
-    update auth.refresh_tokens t
-       set revoked = true, updated_at = now()
-     where t.user_id = old.user_id::text
-       and t.revoked is not true
-       and t.token::text like v_chave || '.%';
-
-    if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-                where n.nspname = 'auth' and c.relname = 'sessions') then
-      execute $sql$
-        delete from auth.sessions s
-         where s.user_id::text = $1
-           and s.id::text = $2
-      $sql$ using old.user_id::text, v_chave;
-    end if;
-
+  if v_ref is null then
     return old;
   end if;
 
-  -- Formato antigo (prefixo do JWT): identifica o usuario, nao o aparelho.
-  -- Encerra todos os logins daquele usuario.
   update auth.refresh_tokens t
      set revoked = true, updated_at = now()
    where t.user_id = old.user_id::text
-     and t.revoked is not true;
+     and t.revoked is not true
+     and t.token::text like v_chave || '.%';
 
-  if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-              where n.nspname = 'auth' and c.relname = 'sessions') then
-    execute $sql$
-      delete from auth.sessions s where s.user_id::text = $1
-    $sql$ using old.user_id::text;
-  end if;
+  perform public.apagar_sessao_do_gotrue(old.user_id::text, v_chave);
 
   return old;
 end;
 $$;
 
+-- `EXECUTE` tambem e analisado na compilacao: apagar `auth.sessions` direto
+-- dentro da funcao acima quebra em banco que nao tem essa tabela (o conferente
+-- usa um). Por isso a parte que toca `auth.sessions` mora numa funcao propria,
+-- que so e compilada quando chamada, e so e chamada quando a tabela existe.
+create or replace function public.apagar_sessao_do_gotrue(p_user text, p_sessao text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+                  where n.nspname = 'auth' and c.relname = 'sessions') then
+    return;
+  end if;
+
+  if p_sessao is null then
+    delete from auth.sessions s where s.user_id::text = p_user;
+  else
+    delete from auth.sessions s where s.user_id::text = p_user and s.id::text = p_sessao;
+  end if;
+end;
+$$;
+
 revoke all on function public.encerrar_sessoes_do_token() from public, anon, authenticated;
+revoke all on function public.apagar_sessao_do_gotrue(text, text) from public, anon, authenticated;
 
 drop trigger if exists z_sessao_encerrada_no_gotrue on public.active_sessions;
 create trigger z_sessao_encerrada_no_gotrue

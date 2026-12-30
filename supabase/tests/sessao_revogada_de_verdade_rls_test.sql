@@ -111,11 +111,16 @@ BEGIN
     RAISE EXCEPTION 'SESSAO: apagar a linha do app nao encerrou o login';
   END IF;
 
-  -- (6) registro antigo (prefixo do JWT, de producao) nao derruba nem quebra
+  -- (6) registro antigo (prefixo do JWT, de producao) e inofensivo: nao casa
+  -- com aparelho nenhum e nao pode derrubar os outros logins do usuario
   IF v_tem_sid THEN
     INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
     VALUES (gen_random_uuid(), v_user, v_jwt, true);
     DELETE FROM public.active_sessions WHERE session_token = v_jwt;
+    IF NOT EXISTS (SELECT 1 FROM auth.refresh_tokens
+                    WHERE token = v_tok2 || '.hmac-2' AND revoked IS NOT true) THEN
+      RAISE EXCEPTION 'SESSAO: registro antigo derrubou os outros logins do usuario';
+    END IF;
   END IF;
 
   RAISE NOTICE 'SESSAO: ok (revoga o aparelho, preserva os outros, apagar a linha encerra, app nao executa a funcao)';
