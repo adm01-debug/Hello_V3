@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4885b2fa12` · branch `main` · 2026-12-30 01:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `271c8a553d` · branch `main` · 2026-12-30 14:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1016,7 +1016,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `CLOSED` | compara | `src/hooks/useHealthCheck.ts` |
 | `status` | `SUBSCRIBED` | compara | `src/hooks/useHealthCheck.ts` |
 | `status` | `TIMED_OUT` | compara | `src/hooks/useHealthCheck.ts` |
-| `status` | `abandoned` | compara, filtra | `src/components/dashboard/RecentCalls.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/hooks/useSupervisorPanel.ts`<br>`src/pages/CallHistory.tsx`<br>`supabase/functions/check-goals/index.ts`<br>… +1 |
+| `status` | `abandoned` | compara, filtra | `src/components/dashboard/RecentCalls.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/hooks/useSupervisorPanel.ts`<br>`src/pages/CallHistory.tsx`<br>`supabase/functions/check-goals/handler.ts`<br>… +1 |
 | `status` | `accepted` | escreve | `src/hooks/useCrmFieldSuggestions.ts` |
 | `status` | `active` | compara, escreve, filtra | `src/components/agent/BargeInNotification.tsx`<br>`src/components/calls/ActiveCallBar.tsx`<br>`src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>… +20 |
 | `status` | `afastado` | compara | `src/pages/Colaboradores.tsx` |
@@ -1037,7 +1037,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `connected` | escreve | `src/data/mockData.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `connecting` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>… +1 |
 | `status` | `created` | escreve | `supabase/functions/auto-scorecard/index.ts` |
-| `status` | `critical` | compara | `src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/index.ts` |
+| `status` | `critical` | compara | `src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/handler.ts` |
 | `status` | `degraded` | compara, escreve | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts`<br>… +2 |
 | `status` | `desligado` | compara | `src/components/admin/extensions/SeletorColaborador.tsx`<br>`src/pages/Colaboradores.tsx` |
 | `status` | `dialing` | compara | `src/components/dialer/PredictiveDialerPanel.tsx` |
@@ -1068,7 +1068,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `no_matches` | compara | `src/hooks/useRedactionLog.ts` |
 | `status` | `number` | compara | `src/lib/security-alerts-webhook-history.ts`<br>`supabase/functions/_shared/resilience.ts` |
 | `status` | `offline` | compara, escreve | `src/components/admin/extensions/ExtensionStatusBadge.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/network/NetworkStatusIndicator.tsx`<br>`src/hooks/useAgentStatus.ts`<br>`src/hooks/useExtensionsAdmin.ts`<br>… +6 |
-| `status` | `ok` | compara, escreve | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/index.ts`<br>`supabase/functions/data-lake-flush/index.ts` |
+| `status` | `ok` | compara, escreve | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/handler.ts`<br>`supabase/functions/data-lake-flush/index.ts` |
 | `status` | `on-hold` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useCallTransfer.ts`<br>`src/hooks/useMultiChannelCall.ts` |
 | `status` | `on_hold` | compara | `src/hooks/useQueueMetrics.ts` |
 | `status` | `online` | compara | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/pages/NetworkDiagnostics.tsx` |
@@ -1097,7 +1097,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `string` | compara | `src/lib/conversations/transitions.ts`<br>`src/lib/scorecardTransitions.ts` |
 | `status` | `submitted` | compara | `src/pages/Scorecards.tsx` |
 | `status` | `success` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/admin/ldap/types.ts`<br>`src/components/settings/FilaCrmStatus.tsx`<br>`src/pages/VerifyEmail.tsx`<br>`supabase/functions/ldap-sync/handler.ts`<br>… +1 |
-| `status` | `system` | escreve | `supabase/functions/check-goals/index.ts` |
+| `status` | `system` | escreve | `supabase/functions/check-goals/handler.ts` |
 | `status` | `today` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `todos` | compara | `src/pages/Colaboradores.tsx` |
 | `status` | `tomorrow` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
@@ -1106,7 +1106,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `unstable` | compara | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/pages/NetworkDiagnostics.tsx` |
 | `status` | `verified` | compara, escreve | `src/components/auth/ReauthDialog.tsx`<br>`src/hooks/useMFA.ts`<br>`src/pages/TwoFactorAuth.tsx`<br>`src/pages/two-factor/DevicesCard.tsx` |
 | `status` | `voicemail` | escreve | `src/data/mockData.ts` |
-| `status` | `warning` | compara | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/check-goals/index.ts` |
+| `status` | `warning` | compara | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/check-goals/handler.ts` |
 | `status` | `won` | compara | `src/hooks/useRenewals.ts` |
 | `type` | `ADD_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
@@ -1118,8 +1118,8 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `announcement` | escreve | `src/pages/CallFlowDesigner.tsx` |
 | `type` | `array` | escreve | `supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `authentication` | escreve, filtra | `supabase/functions/webauthn-authenticate/index.ts`<br>`supabase/functions/webauthn-challenge/index.ts` |
-| `type` | `avg_handle_time` | compara | `supabase/functions/check-goals/index.ts` |
-| `type` | `avg_wait_time` | compara | `supabase/functions/check-goals/index.ts` |
+| `type` | `avg_handle_time` | compara | `supabase/functions/check-goals/handler.ts` |
+| `type` | `avg_wait_time` | compara | `supabase/functions/check-goals/handler.ts` |
 | `type` | `away_too_long` | escreve | `src/hooks/useAdherence.ts`<br>`supabase/functions/_shared/adherence.ts`<br>`supabase/functions/_shared/adherence_test.ts` |
 | `type` | `boolean` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `buying_signal` | compara | `src/components/contacts/ContactAlertsDropdown.tsx` |
@@ -1144,7 +1144,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `inbound-rtp` | compara | `src/hooks/useCallMediaInfo.ts`<br>`src/hooks/useVoipQualityMonitor.ts` |
 | `type` | `incoming` | compara, escreve | `src/components/ai/AICallAnalysis.tsx`<br>`src/components/calls/ActiveCallBar.tsx`<br>`src/data/mockData.ts` |
 | `type` | `info` | escreve | `supabase/functions/generate-coaching-track/index.ts` |
-| `type` | `json_object` | escreve | `supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>`supabase/functions/generate-coaching/handler.ts`<br>`supabase/functions/translate-summary/index.ts` |
+| `type` | `json_object` | escreve | `supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>`supabase/functions/generate-coaching/handler.ts`<br>`supabase/functions/translate-summary/handler.ts` |
 | `type` | `layout-shift` | escreve | `src/lib/web-vitals.ts` |
 | `type` | `low_engagement` | compara | `src/components/contacts/ContactAlertsDropdown.tsx` |
 | `type` | `magiclink` | escreve | `src/hooks/useWebAuthn.ts`<br>`supabase/functions/webauthn-authenticate/index.ts` |
@@ -1170,7 +1170,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `ring_group` | escreve | `src/pages/CallFlowDesigner.tsx` |
 | `type` | `sentiment_negative` | compara | `src/components/contacts/ContactAlertsDropdown.tsx` |
 | `type` | `signup` | escreve | `src/pages/VerifyEmail.tsx` |
-| `type` | `sla_breach` | escreve | `supabase/functions/enforce-sla/index.ts` |
+| `type` | `sla_breach` | escreve | `supabase/functions/enforce-sla/handler.ts` |
 | `type` | `spring` | escreve | `src/components/voice/VoiceAssistantDialog.tsx`<br>`src/components/voice/overlay/VoiceOrb.tsx` |
 | `type` | `start` | escreve | `src/pages/CallFlowDesigner.tsx` |
 | `type` | `string` | compara, escreve | `src/lib/queue-audio.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>`supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
@@ -1199,10 +1199,11 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `recording` | compara | `src/components/calls/live-transcription/useLiveTranscription.ts`<br>`src/hooks/useVoiceCommand.ts` |
 | `state` | `succeeded` | compara | `src/hooks/useCallMediaInfo.ts` |
 | `state` | `suspended` | compara | `src/hooks/useCriticalAlertNotifications.ts`<br>`src/hooks/useHoldSoundAlert.ts`<br>`src/lib/call-audio.ts`<br>`src/lib/incoming-call-alert.ts` |
-| `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/Permissions.tsx`<br>… +12 |
+| `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/Permissions.tsx`<br>… +7 |
 | `role` | `agent` | compara, escreve | `src/lib/talkRatio.ts`<br>`src/pages/roles/RoleStatsCards.tsx`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `button` | escreve | `src/lib/a11y-clickable.ts` |
 | `role` | `customer` | compara | `src/lib/talkRatio.ts`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
+| `role` | `owner` | escreve | `supabase/functions/_shared/auth.ts` |
 | `role` | `string` | compara | `src/pages/roles/RoleAuditTrail.tsx`<br>`supabase/functions/_shared/auth.ts` |
 | `role` | `supervisor` | compara | `src/components/layout/AppLayout.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/roles/RoleStatsCards.tsx` |
 | `role` | `system` | escreve | `supabase/functions/analyze-call/handler.ts`<br>`supabase/functions/analyze-live-utterance/handler.ts`<br>`supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>… +12 |
@@ -1362,7 +1363,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | TalkRatioStatus | agent_low \| agent_high \| optimal \| insufficient_data | `supabase/functions/analyze-talk-ratio/index.ts` |
 | AcaoPedido | aprovar \| nao_encontrado \| ja_processado \| expirado | `supabase/functions/approve-password-reset/regra.ts` |
 | SeveridadeEspera | critical \| warning | `supabase/functions/check-hold-alerts/severity.ts` |
-| STATUS_AVALIADOS | "open", "pending", "snoozed", "closed", "resolved" | `supabase/functions/enforce-sla/index.ts` |
+| STATUS_AVALIADOS | "open", "pending", "snoozed", "closed", "resolved" | `supabase/functions/enforce-sla/handler.ts` |
 | SeveridadeAlerta | warning \| critical | `supabase/functions/health-check/slo-alerta.ts` |
 | BudgetStatus | healthy \| warning \| exhausted \| unknown | `supabase/functions/health-check/slo-budget.ts` |
 | GeoMode | allowlist \| blocklist | `supabase/functions/validate-geo/decide.ts` |
@@ -2281,8 +2282,8 @@ _nenhum item encontrado_
 | `/** 0.23.0: regra `para_cada` cuja lista não veio no evento (ex.: pedido.formalizado v1, sem itens). */` | `supabase/functions/_shared/promo-tarefas/banco.ts` |
 | `// e a funcao devolvia 100% para todos).` | `supabase/functions/compute-adherence/index.ts` |
 | `// nulo; inventar 100% (o comportamento antigo) escondia a falta de dado.` | `supabase/functions/compute-adherence/index.ts` |
-| `recencyScore * 0.2 + sentimentScore * 0.25 + momentScore * 0.25 +` | `supabase/functions/compute-deal-health/index.ts` |
-| `satScore * 0.15 + probabilityScore * 0.15` | `supabase/functions/compute-deal-health/index.ts` |
+| `recencyScore * 0.2 + sentimentScore * 0.25 + momentScore * 0.25 +` | `supabase/functions/compute-deal-health/handler.ts` |
+| `satScore * 0.15 + probabilityScore * 0.15` | `supabase/functions/compute-deal-health/handler.ts` |
 | `const TARGET_SL = 0.8; // 80% atendidas em 30s` | `supabase/functions/forecast-call-volume/index.ts` |
 | `const composite = (prob * 0.7) + (health * 0.3);` | `supabase/functions/forecast-deals/index.ts` |
 | `// Alvo de 100%: qualquer falha esgota o budget.` | `supabase/functions/health-check/slo-budget.ts` |
@@ -2654,8 +2655,8 @@ _nenhum item encontrado_
 | `sinceIso: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),` | `src/pages/admin/SecurityAlerts.tsx` |
 | `return new Date(agora - horas * 60 * 60 * 1000).toISOString();` | `supabase/functions/_shared/digest.ts` |
 | `z.number().finite().min(0).max(24 * 60 * 60 * 1000 * 365);` | `supabase/functions/_shared/numeric-schemas.ts` |
-| `const fifteenMinutesAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();` | `supabase/functions/check-goals/index.ts` |
-| `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/check-goals/index.ts` |
+| `const fifteenMinutesAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();` | `supabase/functions/check-goals/handler.ts` |
+| `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();` | `supabase/functions/check-goals/handler.ts` |
 | `const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000);` | `supabase/functions/check-queue-metrics/index.ts` |
 | `const thirtyMinutesAgo = new Date(Date.now() - 30 * 60 * 1000);` | `supabase/functions/check-queue-metrics/index.ts` |
 | `const since = new Date(Date.now() - WINDOW_DAYS * 24 * 60 * 60 * 1000).toISOString();` | `supabase/functions/generate-coaching-track/index.ts` |
@@ -2834,13 +2835,13 @@ _nenhum item encontrado_
 | 100 | `supabase/functions/chat-widget-session/index.ts` |
 | 3 | `supabase/functions/chatbot-respond/index.ts` |
 | 6 | `supabase/functions/chatbot-respond/index.ts` |
-| 1 | `supabase/functions/check-goals/index.ts` |
+| 1 | `supabase/functions/check-goals/handler.ts` |
 | 1 | `supabase/functions/check-hold-alerts/index.ts` |
 | 1 | `supabase/functions/check-queue-metrics/index.ts` |
 | 50 | `supabase/functions/compute-account-health/index.ts` |
 | 200 | `supabase/functions/compute-best-time/index.ts` |
 | 500 | `supabase/functions/compute-best-time/index.ts` |
-| 20 | `supabase/functions/compute-deal-health/index.ts` |
+| 20 | `supabase/functions/compute-deal-health/handler.ts` |
 | 1 | `supabase/functions/data-lake-flush/index.ts` |
 | 10 | `supabase/functions/detect-churn-risk/index.ts` |
 | 50000 | `supabase/functions/export-data-lake/handler.ts` |
@@ -3185,7 +3186,7 @@ _nenhum item encontrado_
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
-| … +305 linhas — lista completa em `context.json` | |
+| … +304 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3238,7 +3239,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5448 testes em 622 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5485 testes em 633 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3542,7 +3543,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHoldReminder.coverage.test.tsx` | 7 | useHoldReminder (coverage) · exposes settings and toggles · triggers warning then critical alerts as hold time crosses thresholds · requestBrowserNotifications resolves to granted … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| … +322 linhas — lista completa em `context.json` | | |
+| … +333 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3676,8 +3677,8 @@ _nenhum item encontrado_
 | `invoke(` | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | `invoke(` | `src/pages/admin/SloDashboard.tsx` |
 | `.add('sem_resposta'` | `supabase/functions/_shared/ai-chat.ts` |
-| `notify_on_critical` | `supabase/functions/check-goals/index.ts` |
-| `notify_on_warning` | `supabase/functions/check-goals/index.ts` |
+| `notify_on_critical` | `supabase/functions/check-goals/handler.ts` |
+| `notify_on_warning` | `supabase/functions/check-goals/handler.ts` |
 | `notify` | `supabase/functions/notify-blocked-ip/index.ts` |
 | `notify` | `supabase/functions/notify-blocked-ip/schema.ts` |
 | `notify` | `supabase/functions/notify-new-device/index.ts` |
@@ -3906,6 +3907,7 @@ _nenhum item encontrado_
 | * Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração | `supabase/functions/_shared/allowed-hosts.ts` |
 | deve sair sem passar por `assertSafeOutboundUrl`. | `supabase/functions/_shared/allowed-hosts.ts` |
 | `allowPrivate` remove apenas o bloqueio de faixas privadas. | `supabase/functions/_shared/allowed-hosts.ts` |
+| forma tambem nao pode virar papel nenhum por acidente. | `supabase/functions/_shared/auth.ts` |
 | * Cálculo de prazo em minutos úteis, respeitando o horário comercial da | `supabase/functions/_shared/business-hours.ts` |
 | Agenda sem nenhuma janela utilizável não pode travar o job: cai no prazo | `supabase/functions/_shared/business-hours.ts` |
 | * Retorna o IP do cliente apenas quando ele e um literal valido; senao null. */ | `supabase/functions/_shared/client-ip.ts` |
@@ -3992,7 +3994,7 @@ _nenhum item encontrado_
 | mudou a resposta da falha de validacao de corpo, que agora e o 422 do formato | `supabase/functions/check-alerts/handler.ts` |
 | Edge function ausente: existiam apenas os testes. Sem ela o discador nao tinha | `supabase/functions/check-calling-hours/index.ts` |
 | Edge function ausente: existiam apenas os testes. As regras de negocio | `supabase/functions/check-dnc/index.ts` |
-| Create a dummy call session for the alert (since call_session_id is required) | `supabase/functions/check-goals/index.ts` |
+| Create a dummy call session for the alert (since call_session_id is required) | `supabase/functions/check-goals/handler.ts` |
 | ').limit(1).maybeSingle(); | `supabase/functions/check-hold-alerts/index.ts` |
 | Regra de severidade do alerta de tempo de espera, fora do handler HTTP para | `supabase/functions/check-hold-alerts/severity.ts` |
 | Desativada de proposito: conflito de edicao e registro e nao se apaga (regra do dono, 12/2026). | `supabase/functions/cleanup-lock-conflicts/index.ts` |
@@ -4001,23 +4003,24 @@ _nenhum item encontrado_
 | Histórico considerado por contato, igual ao `.limit(500)` que existia por contato. | `supabase/functions/compute-best-time/index.ts` |
 | Contrato de corpo da edge. A regra veio do validador declarativo legado que | `supabase/functions/compute-best-time/schema.ts` |
 | e impedem que string sem limite nenhum siga para a consulta. | `supabase/functions/compute-best-time/schema.ts` |
-| Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono). | `supabase/functions/database-cleanup/index.ts` |
+| Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono). | `supabase/functions/database-cleanup/handler.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-churn-risk/index.ts` |
 | entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/detect-key-moments/index.ts` |
 | // Cada regra saiu do validador declarativo que estava embutido no handler | `supabase/functions/detect-key-moments/schema.ts` |
 | (`index.ts`, logo apos a validacao), entao aceitar booleano aqui mudaria o | `supabase/functions/detect-key-moments/schema.ts` |
 | 2. Se for trigger, atualizar o banco. Se for busca, apenas retornar. | `supabase/functions/embed-kb-article/index.ts` |
 | validacao de corpo com corpo de erro proprio, sem `code` — virou o `.refine` | `supabase/functions/embed-kb-article/schema.ts` |
-| fechada nao desfaz o prazo que ja passou. | `supabase/functions/enforce-sla/index.ts` |
-| Sem configuração ativa, `business_hours_only` cai no prazo por tempo | `supabase/functions/enforce-sla/index.ts` |
-| depois do prazo violou o SLA. Resolucao ATE o prazo nao viola. | `supabase/functions/enforce-sla/index.ts` |
-| * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e | `supabase/functions/enforce-sla/index.ts` |
-| 2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o | `supabase/functions/enforce-sla/index.ts` |
-| * `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era | `supabase/functions/enforce-sla/index.ts` |
-| `sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua | `supabase/functions/enforce-sla/index.ts` |
-| protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento. | `supabase/functions/enforce-sla/index.ts` |
-| entao a anon key publica nao pode ser suficiente para invoca-las. | `supabase/functions/enforce-sla/index.ts` |
+| fechada nao desfaz o prazo que ja passou. | `supabase/functions/enforce-sla/handler.ts` |
+| Sem configuração ativa, `business_hours_only` cai no prazo por tempo | `supabase/functions/enforce-sla/handler.ts` |
+| depois do prazo violou o SLA. Resolucao ATE o prazo nao viola. | `supabase/functions/enforce-sla/handler.ts` |
+| * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e | `supabase/functions/enforce-sla/handler.ts` |
+| 2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o | `supabase/functions/enforce-sla/handler.ts` |
+| * `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era | `supabase/functions/enforce-sla/handler.ts` |
+| `sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua | `supabase/functions/enforce-sla/handler.ts` |
+| protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento. | `supabase/functions/enforce-sla/handler.ts` |
+| (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta). | `supabase/functions/enforce-sla/index.ts` |
 | e as falhas de validacao passaram a sair no formato unico de `_shared/contract.ts` | `supabase/functions/enroll-voice/handler.ts` |
+| chama tem papel de gestao. A conferencia vem antes de gastar rate limit. | `supabase/functions/enroll-voice/handler.ts` |
 | ').limit(50000); | `supabase/functions/export-data-lake/handler.ts` |
 | Contrato de corpo da edge. Cada regra abaixo veio, uma a uma, do validador | `supabase/functions/extract-crm-fields/schema.ts` |
 | Alvos permitidos: apenas Edge Functions deste projeto. Um `target` arbitrário | `supabase/functions/fuzz-test-runner/index.ts` |
@@ -4030,6 +4033,4 @@ _nenhum item encontrado_
 | O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts | `supabase/functions/login-attempt/schema.ts` |
 | // O criterio de "@" e proposital: NAO use `.email()` aqui. A regra do Zod recusa | `supabase/functions/login-attempt/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-blocked-ip/index.ts` |
-| (esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer | `supabase/functions/notify-blocked-ip/index.ts` |
-| Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo | `supabase/functions/notify-blocked-ip/schema.ts` |
-| … +72 linhas — lista completa em `context.json` | |
+| … +75 linhas — lista completa em `context.json` | |

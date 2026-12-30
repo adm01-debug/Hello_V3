@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4885b2fa12122070eba47679b88da983577976c0` (2026-12-29T22:10:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `271c8a553d590d576c5bd22cb6e4a410c8f14a81` (2026-12-30T11:00:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1671), SQL (533), Markdown (154), JavaScript (53), JSON (16), YAML (12), Python (9), Shell (5)
+- linguagens: TypeScript (1692), SQL (533), Markdown (154), JavaScript (53), JSON (16), YAML (12), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2468 |
-| arquivos_codigo | 1732 |
-| linhas_codigo | 234324 |
+| arquivos_total | 2489 |
+| arquivos_codigo | 1753 |
+| linhas_codigo | 234837 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 189 |
 | migrations | 401 |
 | cron_jobs | 36 |
-| testes | 736 |
+| testes | 747 |
 | workflows | 11 |
 | scripts | 55 |
 | docs_md | 154 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (324), src/pages (132), src/contexts (6)
 - hooks: src/hooks (200), src/components (11), src/contexts (6)
 - servicos_logica: src/lib (90), src/integrations (3), scripts/carga-ligacoes-bitrix (2)
-- testes: co-localizado (__tests__) (593), tests/ (19), co-localizado (*.test) (16)
+- testes: co-localizado (__tests__) (604), tests/ (19), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (18), scripts/diagnostico (12), scripts/inventario (7)
@@ -256,8 +256,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `compute-best-time` — tabelas: contact_engagement_patterns, contacts; chamada por 1 arquivo(s) do front
 - `compute-deal-health` — tabelas: call_key_moments, call_sessions, call_summaries, deals; chamada por 1 arquivo(s) do front
 - `data-lake-flush` (verify_jwt=false) — tabelas: data_lake_exports, user_profiles; chamada por 0 arquivo(s) do front, por SQL/cron
-- `database-backup` — tabelas: audit_logs, user_roles; chamada por 1 arquivo(s) do front
-- `database-cleanup` — tabelas: audit_logs, user_roles; chamada por 0 arquivo(s) do front — **ÓRFÃ**
+- `database-backup` — tabelas: audit_logs; chamada por 1 arquivo(s) do front
+- `database-cleanup` — tabelas: audit_logs; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `detect-churn-risk` — tabelas: accounts, call_key_moments, call_sessions, call_summaries, churn_risk_signals; chamada por 1 arquivo(s) do front
 - `detect-key-moments` — tabelas: call_key_moments; chamada por 2 arquivo(s) do front
 - `dialer-pacing-tick` (verify_jwt=false) — tabelas: -; chamada por 1 arquivo(s) do front, por SQL/cron
@@ -266,7 +266,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `enforce-sla` — tabelas: calling_hours_config, conversations, holidays, notifications, sla_policies; chamada por 1 arquivo(s) do front
 - `enroll-voice` — tabelas: voice_prints; chamada por 1 arquivo(s) do front
 - `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front
-- `export-data-lake` — tabelas: data_lake_exports, user_roles; chamada por 1 arquivo(s) do front
+- `export-data-lake` — tabelas: data_lake_exports; chamada por 1 arquivo(s) do front
 - `extract-crm-fields` — tabelas: contacts, crm_field_suggestions; chamada por 2 arquivo(s) do front
 - `forecast-call-volume` — tabelas: call_sessions; chamada por 1 arquivo(s) do front
 - `forecast-deals` — tabelas: deals; chamada por 1 arquivo(s) do front
@@ -278,7 +278,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `generate-summary` — tabelas: -; chamada por 1 arquivo(s) do front
 - `global-load-test` — tabelas: -; chamada por 1 arquivo(s) do front
 - `health-check` (verify_jwt=false) — tabelas: notification_preferences, notifications, user_roles, voip_trunk_health_checks, webhook_flush_metrics; chamada por 3 arquivo(s) do front
-- `ldap-sync` (verify_jwt=false) — tabelas: audit_logs, contacts, system_settings, user_roles; chamada por 1 arquivo(s) do front
+- `ldap-sync` (verify_jwt=false) — tabelas: audit_logs, contacts, system_settings; chamada por 1 arquivo(s) do front
 - `login-attempt` (verify_jwt=false) — tabelas: -; chamada por 2 arquivo(s) do front
 - `notify-blocked-ip` — tabelas: -; chamada por 1 arquivo(s) do front
 - `notify-new-device` — tabelas: -; chamada por 1 arquivo(s) do front
@@ -327,7 +327,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `voip-recommendations` — tabelas: call_quality_metrics, call_sessions, voip_quality_alerts; chamada por 1 arquivo(s) do front
 - `voip-sla-report` — tabelas: call_quality_metrics; chamada por 1 arquivo(s) do front
 - `voip-trunks-healthcheck` — tabelas: agent_trunk_assignments, voip_trunk_health_checks, voip_trunks; chamada por 1 arquivo(s) do front
-- `voip-trunks-manage` — tabelas: agent_trunk_assignments, call_control_audit_logs, user_roles, voip_trunks; chamada por 1 arquivo(s) do front
+- `voip-trunks-manage` — tabelas: agent_trunk_assignments, call_control_audit_logs, voip_trunks; chamada por 1 arquivo(s) do front
 - `wavoip-call` — tabelas: -; chamada por 1 arquivo(s) do front
 - `webauthn-authenticate` (verify_jwt=false) — tabelas: audit_logs, user_passkeys, webauthn_challenges; chamada por 1 arquivo(s) do front
 - `webauthn-challenge` (verify_jwt=false) — tabelas: user_passkeys, user_profiles, webauthn_challenges; chamada por 1 arquivo(s) do front
@@ -380,7 +380,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DEEPSEEK_API_KEY, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, PROMO_EVENTOS_CRON_SECRET, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE
 
 ## Permissões / papéis
-- papéis no código: admin (43), agent (29), user (24), alert (22), system (17), button (14), supervisor (10), status (7), group (6), viewer (6), img (5), dialog (4), article (3), authenticated (3), customer (2), navigation (2), region (2), string (2), tab (2), checkbox (1), combobox (1), god (1), link (1), log (1), menuitem (1), progressbar (1), radio (1), searchbox (1), switch (1), tablist (1)
+- papéis no código: admin (41), agent (34), user (24), alert (22), system (17), button (14), supervisor (10), status (7), group (6), viewer (6), img (5), dialog (4), article (3), authenticated (3), customer (2), navigation (2), region (2), string (2), tab (2), checkbox (1), combobox (1), god (1), link (1), log (1), menuitem (1), owner (1), progressbar (1), radio (1), searchbox (1), switch (1), tablist (1)
 - enums de papel: app_role: admin|supervisor|agent|viewer
 - guards: src/components/auth/ProtectedRoute.tsx · rotas protegidas: 0 · públicas: /, /*, /accounts, /admin/client-errors, /admin/database-health, /admin/extensions, /admin/security-alerts, /admin/security-audit, /admin/slo, /admin/voice-quality, /admin/voip-trunks, /admin/webhook-health, /agent-assist, /ai, /alert-history, /alerts, /analytics, /audit-logs, /battle-cards, /blf, /blocked-access-logs, /cadences, /call-flow-designer, /call-history, /call-library, /call-park, /call-queues, /callbacks, /calls, /chat-widget, /coaching, /colaboradores, /compliance, /concurrency-conflicts, /contacts, /contacts/insights, /dashboard, /deals, /dialer, /dialer/predictive, /executive, /external-recordings-import, /financial-impact, /forgot-password, /gamification, /geo-blocking, /history, /hold-alerts, /hold-metrics, /hold-settings, /hot-desking, /inbox, /ip-whitelist, /knowledge, /landing, /ldap-sync, /learning, /login, /marketplace, /meeting-summaries, /multi-device-ring, /network-diagnostics, /notifications, /number-porting, /observability, /onboarding, /outbound-compliance, /passkeys, /password-reset-approval, /permissions, /pricing, /qr-provisioning, /queue-dashboard, /queue-metrics-settings, /ranking, /rate-limit, /recordings, /register, /renewals, /reports, /reset-password, /ring-groups, /roles, /routing-rules, /scheduling, /scorecards, /security, /security-monitoring, /security-report, /sessions, /settings, /shift-swap-suggestions, /skills, /sla-policies, /sla-violations, /status, /success-plans, /toll-free-numbers, /topic-detection, /trackers, /translation-center, /two-factor-auth, /unauthorized, /verify-email, /video-conference, /virtual-fax, /voice-security, /voicemail, /vs/3cplus
 - feature flags: novo-inbox
@@ -403,14 +403,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14506 nós · 36228 arestas · 1213 comunidades · grafo do commit `4885b2fa`
-- comunidades maiores: comBackendFalso (342), lucide-react (326), cn (290), vitest (278), react (236), supabase/client.ts (222), buildCorsHeaders (203), resilience.ts (185), traceHeaders (159), @tanstack/react-query (137), ONDA 2 — Fluxos principais quebrados (056–100) (127), 5. Em uso por rota (121)
-- símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), q() (scripts/supabase_snapshot/snapshot.py), getCorrelationId() (supabase/functions/_shared/errors.ts), safeFormatDistanceToNow() (src/lib/safe-date.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts), safeToLocaleString() (src/lib/safe-date.ts)
+- 14573 nós · 36493 arestas · 1300 comunidades · grafo do commit `271c8a55`
+- comunidades maiores: comBackendFalso (401), supabase/client.ts (335), usePageTitle (281), lucide-react (231), vitest (225), react (221), buildCorsHeaders (215), card.tsx (209), 5. Em uso por rota (199), badge.tsx (188), ref_https (131), safe-date.ts (128)
+- símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (126)
-- docs/edge-functions/README.md (61)
+- docs/edge-functions/README.md (62)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (32)
 - docs/qa/04-PLANO.md (17)
@@ -471,6 +471,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `271c8a5` test: tipos do teste de papel em verify-voice (E196) (#997)
 - 2026-12-29 `4885b2f` fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)
 - 2026-12-29 `6d70f02` feat: prova no ar que a resposta do ramal nao traz a senha (#988)
 - 2026-12-29 `b7f93d6` fix(sip): a senha do tronco nao sai mais para o navegador (#987)
@@ -485,7 +486,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `a6687f6` feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)
 - 2026-12-29 `b45f3a8` feat(login): a tentativa é reservada antes de conferir a senha (#977)
 - 2026-12-28 `41e3dfa` feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)
-- 2026-12-28 `7ec5ea6` feat(banco): tentativas de login contadas por conta e endereço (#976)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

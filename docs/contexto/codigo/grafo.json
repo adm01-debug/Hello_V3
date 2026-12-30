@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1098,
- "arestas": 4268,
+ "nos": 1108,
+ "arestas": 4296,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -53,16 +53,16 @@
    "importado_por": 81
   },
   {
+   "arquivo": "supabase/functions/_shared/testing/backend-falso.ts",
+   "importado_por": 81
+  },
+  {
    "arquivo": "src/components/ui/select.tsx",
    "importado_por": 80
   },
   {
    "arquivo": "supabase/functions/_shared/errors.ts",
    "importado_por": 77
-  },
-  {
-   "arquivo": "supabase/functions/_shared/testing/backend-falso.ts",
-   "importado_por": 70
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -94,6 +94,10 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 34
+  },
+  {
+   "arquivo": "supabase/functions/_shared/auth.ts",
    "importado_por": 34
   },
   {
@@ -159,10 +163,6 @@
   {
    "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 19
-  },
-  {
-   "arquivo": "supabase/functions/_shared/ai-gateway.ts",
-   "importado_por": 18
   }
  ],
  "ciclos": {

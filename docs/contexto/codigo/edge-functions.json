@@ -324,7 +324,7 @@
    "nome": "approve-password-reset",
    "entrada": "supabase/functions/approve-password-reset/index.ts",
    "arquivos": 2,
-   "linhas": 205,
+   "linhas": 180,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -333,12 +333,9 @@
     "audit_logs",
     "password_reset_requests"
    ],
-   "rpcs": [
-    "is_admin_user"
-   ],
+   "rpcs": [],
    "env": [
     "APP_SITE_URL",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -348,6 +345,7 @@
     "hello-v3.vercel.app"
    ],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -625,8 +623,8 @@
   {
    "nome": "check-goals",
    "entrada": "supabase/functions/check-goals/index.ts",
-   "arquivos": 1,
-   "linhas": 300,
+   "arquivos": 2,
+   "linhas": 287,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -640,7 +638,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -648,6 +645,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "queue-metrics.ts"
@@ -658,7 +656,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "check-hold-alerts",
@@ -898,8 +896,8 @@
   {
    "nome": "compute-deal-health",
    "entrada": "supabase/functions/compute-deal-health/index.ts",
-   "arquivos": 1,
-   "linhas": 115,
+   "arquivos": 2,
+   "linhas": 112,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -919,6 +917,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"
@@ -929,7 +928,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "data-lake-flush",
@@ -970,19 +969,17 @@
   {
    "nome": "database-backup",
    "entrada": "supabase/functions/database-backup/index.ts",
-   "arquivos": 1,
-   "linhas": 101,
+   "arquivos": 2,
+   "linhas": 76,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "audit_logs",
-    "user_roles"
+    "audit_logs"
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -990,6 +987,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [
@@ -998,27 +996,25 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "database-cleanup",
    "entrada": "supabase/functions/database-cleanup/index.ts",
-   "arquivos": 1,
-   "linhas": 85,
+   "arquivos": 2,
+   "linhas": 60,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "audit_logs",
-    "user_roles"
+    "audit_logs"
    ],
    "rpcs": [
     "cleanup_expired_challenges",
     "cleanup_old_logs"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1026,13 +1022,14 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "detect-churn-risk",
@@ -1225,8 +1222,8 @@
   {
    "nome": "enforce-sla",
    "entrada": "supabase/functions/enforce-sla/index.ts",
-   "arquivos": 1,
-   "linhas": 250,
+   "arquivos": 2,
+   "linhas": 233,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1240,7 +1237,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1248,6 +1244,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "business-hours.ts",
     "cors.ts",
     "cron-db-token.ts",
@@ -1265,7 +1262,7 @@
    "nome": "enroll-voice",
    "entrada": "supabase/functions/enroll-voice/index.ts",
    "arquivos": 3,
-   "linhas": 183,
+   "linhas": 170,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1275,7 +1272,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1283,6 +1279,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -1295,7 +1292,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "eventos-despachante",
@@ -1330,18 +1327,16 @@
    "nome": "export-data-lake",
    "entrada": "supabase/functions/export-data-lake/index.ts",
    "arquivos": 3,
-   "linhas": 140,
+   "linhas": 134,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "data_lake_exports",
-    "user_roles"
+    "data_lake_exports"
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1351,6 +1346,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -1781,7 +1777,7 @@
    "nome": "ldap-sync",
    "entrada": "supabase/functions/ldap-sync/index.ts",
    "arquivos": 2,
-   "linhas": 392,
+   "linhas": 380,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1789,17 +1785,14 @@
    "tabelas": [
     "audit_logs",
     "contacts",
-    "system_settings",
-    "user_roles"
+    "system_settings"
    ],
    "rpcs": [
-    "is_admin_user",
     "ldap_bind_password_read",
     "ldap_bind_password_upsert"
    ],
    "env": [
     "LDAP_ALLOW_SELF_SIGNED",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1807,6 +1800,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -2080,8 +2074,8 @@
   {
    "nome": "record-consent",
    "entrada": "supabase/functions/record-consent/index.ts",
-   "arquivos": 2,
-   "linhas": 154,
+   "arquivos": 3,
+   "linhas": 161,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2091,7 +2085,6 @@
     "user_profiles"
    ],
    "rpcs": [
-    "is_admin_user",
     "log_audit_event"
    ],
    "env": [
@@ -2102,6 +2095,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "client-ip.ts",
     "contract.ts",
     "cors.ts",
@@ -2113,7 +2107,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "redact-sensitive-audio",
@@ -2376,8 +2370,8 @@
   {
    "nome": "send-survey",
    "entrada": "supabase/functions/send-survey/index.ts",
-   "arquivos": 1,
-   "linhas": 106,
+   "arquivos": 2,
+   "linhas": 85,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2388,7 +2382,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2397,6 +2390,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -2413,7 +2407,7 @@
    "nome": "sip-config",
    "entrada": "supabase/functions/sip-config/index.ts",
    "arquivos": 2,
-   "linhas": 176,
+   "linhas": 166,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2427,7 +2421,6 @@
     "SIP_PASSWORD",
     "SIP_SERVER",
     "SIP_USERNAME",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2435,6 +2428,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -2645,8 +2639,8 @@
   {
    "nome": "translate-summary",
    "entrada": "supabase/functions/translate-summary/index.ts",
-   "arquivos": 1,
-   "linhas": 97,
+   "arquivos": 2,
+   "linhas": 92,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2656,7 +2650,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2666,6 +2659,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "ai-chat.ts",
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -2676,7 +2670,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "translate-utterance",
@@ -2792,8 +2786,8 @@
   {
    "nome": "validate-ip",
    "entrada": "supabase/functions/validate-ip/index.ts",
-   "arquivos": 1,
-   "linhas": 119,
+   "arquivos": 2,
+   "linhas": 108,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2814,6 +2808,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "client-ip.ts",
     "cors.ts",
     "errors.ts",
@@ -2825,13 +2820,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "verify-voice",
    "entrada": "supabase/functions/verify-voice/index.ts",
    "arquivos": 2,
-   "linhas": 108,
+   "linhas": 100,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2843,7 +2838,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2852,6 +2846,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -2864,13 +2859,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "voice-command",
    "entrada": "supabase/functions/voice-command/index.ts",
-   "arquivos": 1,
-   "linhas": 94,
+   "arquivos": 2,
+   "linhas": 80,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2878,7 +2873,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -2888,6 +2882,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "ai-chat.ts",
+    "auth.ts",
     "cors.ts",
     "validator.ts"
    ],
@@ -2897,7 +2892,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "voice-transcribe",
@@ -3534,7 +3529,7 @@
    "nome": "voip-trunks-healthcheck",
    "entrada": "supabase/functions/voip-trunks-healthcheck/index.ts",
    "arquivos": 3,
-   "linhas": 678,
+   "linhas": 663,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3544,12 +3539,9 @@
     "voip_trunk_health_checks",
     "voip_trunks"
    ],
-   "rpcs": [
-    "is_admin_user"
-   ],
+   "rpcs": [],
    "env": [
     "FAILOVER_NOTIFY_TOKEN",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -3560,6 +3552,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "allowed-hosts.ts",
+    "auth.ts",
     "cors.ts",
     "cron-db-token.ts",
     "errors.ts",
@@ -3571,13 +3564,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "voip-trunks-manage",
    "entrada": "supabase/functions/voip-trunks-manage/index.ts",
    "arquivos": 2,
-   "linhas": 228,
+   "linhas": 204,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3585,14 +3578,10 @@
    "tabelas": [
     "agent_trunk_assignments",
     "call_control_audit_logs",
-    "user_roles",
     "voip_trunks"
    ],
-   "rpcs": [
-    "is_admin_user"
-   ],
+   "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -3600,6 +3589,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "auth.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",

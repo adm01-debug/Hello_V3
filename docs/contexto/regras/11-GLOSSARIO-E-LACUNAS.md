@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4885b2fa12` · branch `main` · 2026-12-30 01:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `271c8a553d` · branch `main` · 2026-12-30 14:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -438,7 +438,7 @@
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useQueueAudioPrompts.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/__tests__/useExtensionsOverview.coverage.test.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/data-lake-flush/index.ts` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/database-backup/index.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/database-backup/handler.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/export-data-lake/handler.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/global-load-test/index.ts` |
 | segurança | função `check_rls_enabled` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/migrations/20260515172240_fa26b542-4abd-4df6-8bf6-37088ffbe1cb.sql` |

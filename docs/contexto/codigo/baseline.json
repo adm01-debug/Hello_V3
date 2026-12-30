@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4885b2fa12122070eba47679b88da983577976c0",
+  "commit": "271c8a553d590d576c5bd22cb6e4a410c8f14a81",
   "branch": "main",
-  "data_commit": "2026-12-29T22:10:26-03:00",
+  "data_commit": "2026-12-30T11:00:37-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "271c8a5",
+    "data": "2026-12-30",
+    "assunto": "test: tipos do teste de papel em verify-voice (E196) (#997)"
+   },
    {
     "sha": "4885b2f",
     "data": "2026-12-29",
@@ -126,22 +131,17 @@
     "sha": "b3de8a7",
     "data": "2026-12-27",
     "assunto": "fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)"
-   },
-   {
-    "sha": "9451626",
-    "data": "2026-12-27",
-    "assunto": "ci: rodada da main termina em vez de ser cancelada pela entrada seguinte (#968)"
    }
   ],
-  "arquivos_mudados_7d": 523,
+  "arquivos_mudados_7d": 546,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 277
+    "mudancas": 276
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 139
+    "mudancas": 141
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "src/components/calls",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2468,
-  "arquivos_codigo": 1732,
-  "linhas_codigo": 234324,
+  "arquivos_total": 2489,
+  "arquivos_codigo": 1753,
+  "linhas_codigo": 234837,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 189,
   "migrations": 401,
   "cron_jobs": 36,
-  "testes": 736,
+  "testes": 747,
   "workflows": 11,
   "scripts": 55,
   "docs_md": 154
@@ -455,8 +455,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 421,
-   "linhas": 52626
+   "arquivos": 442,
+   "linhas": 53139
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -557,10 +557,6 @@
    "linhas": 403
   },
   {
-   "arquivo": "supabase/functions/voip-trunks-healthcheck/index.ts",
-   "linhas": 401
-  },
-  {
    "arquivo": "scripts/ci/check-contratos-edge.mjs",
    "linhas": 400
   },
@@ -575,6 +571,10 @@
   {
    "arquivo": "src/components/calls/ActiveCallBar.tsx",
    "linhas": 398
+  },
+  {
+   "arquivo": "src/components/layout/AppSidebar.tsx",
+   "linhas": 397
   }
  ],
  "qualidade": {

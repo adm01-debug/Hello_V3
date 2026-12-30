@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (593)",
+   "co-localizado (__tests__) (604)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test: tipos do teste de papel em verify-voice (E196) (#997)",
    "fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)",
    "feat: prova no ar que a resposta do ramal nao traz a senha (#988)",
    "fix(sip): a senha do tronco nao sai mais para o navegador (#987)",
-   "chore(banco): completa a pausa da exportação diária em arquivo (#979)",
-   "doc: runbook de reversao de migration com o ensaio de 29/12 (#985)"
+   "chore(banco): completa a pausa da exportação diária em arquivo (#979)"
   ]
  },
  "pr_template": null,

@@ -22006,14 +22006,9 @@
    "criada_em": "20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql",
    "usada_no_front": 3,
    "usada_em_edges": [
-    "database-backup",
-    "database-cleanup",
-    "export-data-lake",
     "fuzz-test-runner",
     "health-check",
-    "ldap-sync",
-    "suggest-shift-swaps",
-    "voip-trunks-manage"
+    "suggest-shift-swaps"
    ],
    "triggers": [
     "audit_user_roles_changes",
@@ -24158,7 +24153,7 @@
   {
    "nome": "is_admin_user",
    "definida": true,
-   "usada_em": 11
+   "usada_em": 6
   },
   {
    "nome": "ldap_bind_password_read",

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 736,
+ "total": 747,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 611
+  "unit": 622
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 593
+   "arquivos": 604
   },
   {
    "padrao": "tests/",
@@ -4745,6 +4745,16 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/check-goals/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/check-goals/handler.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
    "tipo": "unit",
    "linhas": 101,
@@ -4815,7 +4825,7 @@
   {
    "arquivo": "supabase/functions/compute-deal-health/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 164,
+   "linhas": 166,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
@@ -4831,6 +4841,16 @@
    "casos": 9
   },
   {
+   "arquivo": "supabase/functions/compute-deal-health/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/compute-deal-health/handler.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/data-lake-flush/__tests__/contrato.test.ts",
    "tipo": "unit",
    "linhas": 204,
@@ -4843,9 +4863,29 @@
    "casos": 14
   },
   {
+   "arquivo": "supabase/functions/database-backup/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/database-backup/handler.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/database-cleanup/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/database-cleanup/handler.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
    "tipo": "unit",
-   "linhas": 32,
+   "linhas": 35,
    "testa": [
     "supabase/functions/database-cleanup/index.ts"
    ],
@@ -4910,7 +4950,7 @@
   {
    "arquivo": "supabase/functions/enforce-sla/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 159,
    "testa": [
     "supabase/functions/enforce-sla/index.ts"
    ],
@@ -4919,7 +4959,7 @@
   {
    "arquivo": "supabase/functions/enroll-voice/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 188,
+   "linhas": 195,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
@@ -4927,6 +4967,16 @@
     "supabase/functions/enroll-voice/schema.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "supabase/functions/enroll-voice/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/enroll-voice/handler.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
@@ -5079,7 +5129,7 @@
   {
    "arquivo": "supabase/functions/ldap-sync/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 276,
+   "linhas": 277,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/numeric-body-schemas.ts",
@@ -5236,7 +5286,7 @@
   {
    "arquivo": "supabase/functions/record-consent/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 210,
+   "linhas": 212,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
@@ -5248,11 +5298,21 @@
   {
    "arquivo": "supabase/functions/record-consent/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 96,
    "testa": [
     "supabase/functions/record-consent/index.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/record-consent/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/record-consent/handler.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/redact-sensitive-audio/__tests__/acesso.test.ts",
@@ -5400,7 +5460,7 @@
   {
    "arquivo": "supabase/functions/send-survey/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 197,
+   "linhas": 200,
    "testa": [
     "supabase/functions/_shared/ai-body-schemas.ts",
     "supabase/functions/_shared/contract.ts",
@@ -5468,6 +5528,16 @@
    "casos": 14
   },
   {
+   "arquivo": "supabase/functions/translate-summary/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/translate-summary/handler.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
    "tipo": "unit",
    "linhas": 247,
@@ -5496,9 +5566,19 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/validate-ip/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/validate-ip/handler.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/verify-voice/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 222,
+   "linhas": 229,
    "testa": [
     "supabase/functions/_shared/ai-body-schemas.ts",
     "supabase/functions/_shared/contract.ts",
@@ -5506,6 +5586,16 @@
     "supabase/functions/verify-voice/handler.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/verify-voice/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/verify-voice/handler.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/voice-command/__tests__/contrato.test.ts",
@@ -5518,6 +5608,16 @@
     "supabase/functions/voice-command/index.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "supabase/functions/voice-command/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/voice-command/handler.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/voip-anomaly-detector/__tests__/index.test.ts",
@@ -5582,9 +5682,9 @@
   {
    "arquivo": "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 54,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
@@ -5601,12 +5701,12 @@
   {
    "arquivo": "supabase/functions/voip-executive-narrative/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 77,
+   "linhas": 83,
    "testa": [
     "supabase/functions/_shared/validator.ts",
     "supabase/functions/voip-executive-narrative/index.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/voip-executive-summary/__tests__/index.test.ts",
@@ -5641,9 +5741,9 @@
   {
    "arquivo": "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 46,
+   "linhas": 52,
    "testa": [],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/voip-quality-forecast/__tests__/index.test.ts",
@@ -5712,14 +5812,24 @@
   {
    "arquivo": "supabase/functions/voip-sla-report/__tests__/index.test.ts",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 70,
    "testa": [],
-   "casos": 6
+   "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    "supabase/functions/voip-trunks-healthcheck/index.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/voip-trunks-healthcheck/index.test.ts",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 135,
    "testa": [
     "supabase/functions/voip-trunks-healthcheck/index.ts"
    ],
@@ -5728,7 +5838,7 @@
   {
    "arquivo": "supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 246,
+   "linhas": 247,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/numeric-body-schemas.ts",
@@ -6546,7 +6656,7 @@
   "supabase/functions/_shared/promo-tarefas/versionamento.ts": 1,
   "supabase/functions/_shared/rate-limit.ts": 1,
   "supabase/functions/_shared/resilience.ts": 2,
-  "supabase/functions/_shared/testing/backend-falso.ts": 70,
+  "supabase/functions/_shared/testing/backend-falso.ts": 81,
   "supabase/functions/_shared/validator.ts": 3,
   "supabase/functions/_shared/webhook-signature.ts": 3,
   "supabase/functions/analyze-call/handler.ts": 2,
@@ -6571,6 +6681,7 @@
   "supabase/functions/check-alerts/handler.ts": 1,
   "supabase/functions/check-calling-hours/index.ts": 1,
   "supabase/functions/check-dnc/index.ts": 1,
+  "supabase/functions/check-goals/handler.ts": 1,
   "supabase/functions/check-hold-alerts/severity.ts": 1,
   "supabase/functions/cleanup-lock-conflicts/index.ts": 1,
   "supabase/functions/cleanup-recordings/index.ts": 1,
@@ -6578,8 +6689,11 @@
   "supabase/functions/compute-adherence/index.ts": 1,
   "supabase/functions/compute-best-time/index.ts": 1,
   "supabase/functions/compute-best-time/schema.ts": 1,
+  "supabase/functions/compute-deal-health/handler.ts": 1,
   "supabase/functions/compute-deal-health/index.ts": 1,
   "supabase/functions/data-lake-flush/index.ts": 1,
+  "supabase/functions/database-backup/handler.ts": 1,
+  "supabase/functions/database-cleanup/handler.ts": 1,
   "supabase/functions/database-cleanup/index.ts": 1,
   "supabase/functions/detect-churn-risk/index.ts": 1,
   "supabase/functions/detect-key-moments/index.ts": 1,
@@ -6588,7 +6702,7 @@
   "supabase/functions/embed-kb-article/index.ts": 2,
   "supabase/functions/embed-kb-article/schema.ts": 1,
   "supabase/functions/enforce-sla/index.ts": 1,
-  "supabase/functions/enroll-voice/handler.ts": 1,
+  "supabase/functions/enroll-voice/handler.ts": 2,
   "supabase/functions/enroll-voice/schema.ts": 1,
   "supabase/functions/export-data-lake/csv.ts": 1,
   "supabase/functions/export-data-lake/handler.ts": 1,
@@ -6615,6 +6729,7 @@
   "supabase/functions/ouvir-gravacao/index.ts": 2,
   "supabase/functions/realtime-analysis/handler.ts": 1,
   "supabase/functions/realtime-analysis/schema.ts": 1,
+  "supabase/functions/record-consent/handler.ts": 1,
   "supabase/functions/record-consent/index.ts": 2,
   "supabase/functions/record-consent/schema.ts": 1,
   "supabase/functions/redact-sensitive-audio/handler.ts": 1,
@@ -6637,10 +6752,13 @@
   "supabase/functions/teams-fetch-recordings/schema.ts": 1,
   "supabase/functions/transcribe-recording/index.ts": 2,
   "supabase/functions/transcribe-recording/trechos.ts": 1,
+  "supabase/functions/translate-summary/handler.ts": 1,
   "supabase/functions/translate-summary/index.ts": 1,
   "supabase/functions/translate-utterance/index.ts": 1,
   "supabase/functions/validate-geo/decide.ts": 1,
-  "supabase/functions/verify-voice/handler.ts": 1,
+  "supabase/functions/validate-ip/handler.ts": 1,
+  "supabase/functions/verify-voice/handler.ts": 2,
+  "supabase/functions/voice-command/handler.ts": 1,
   "supabase/functions/voice-command/index.ts": 1,
   "supabase/functions/voip-anomaly-detector/index.ts": 1,
   "supabase/functions/voip-anomaly-remediation/index.ts": 2,
@@ -6659,7 +6777,7 @@
   "supabase/functions/voip-recommendation-simulate/index.ts": 2,
   "supabase/functions/voip-recommendation-simulate/schema.ts": 1,
   "supabase/functions/voip-recommendations/index.ts": 1,
-  "supabase/functions/voip-trunks-healthcheck/index.ts": 1,
+  "supabase/functions/voip-trunks-healthcheck/index.ts": 2,
   "supabase/functions/voip-trunks-manage/handler.ts": 1,
   "supabase/functions/webauthn-authenticate/index.ts": 3,
   "supabase/functions/webauthn-authenticate/verify.ts": 1,
@@ -6769,8 +6887,6 @@
   ],
   "edges": [
    "check-contact-alerts",
-   "check-goals",
-   "database-backup",
    "dialer-pacing-tick",
    "eventos-despachante",
    "forecast-call-volume",

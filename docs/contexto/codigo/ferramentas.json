@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1671)",
+   "TypeScript (1692)",
    "SQL (533)",
    "Markdown (154)",
    "JavaScript (53)",
@@ -747,7 +747,7 @@
   "hosts_externos": [
    {
     "host": "test.invalid",
-    "arquivos": 64
+    "arquivos": 75
    },
    {
     "host": "hello-v3.vercel.app",
@@ -1032,11 +1032,11 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 43
+    "ocorrencias": 41
    },
    {
     "papel": "agent",
-    "ocorrencias": 29
+    "ocorrencias": 34
    },
    {
     "papel": "user",
@@ -1128,6 +1128,10 @@
    },
    {
     "papel": "menuitem",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "owner",
     "ocorrencias": 1
    },
    {

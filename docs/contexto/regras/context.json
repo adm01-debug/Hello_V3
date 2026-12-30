@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4885b2fa12122070eba47679b88da983577976c0",
+  "sha": "271c8a553d590d576c5bd22cb6e4a410c8f14a81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 01:18 UTC",
-  "files_total": 2518,
-  "code_files": 2266,
-  "code_lines": 287378
+  "generated_at": "2026-12-30 14:01 UTC",
+  "files_total": 2539,
+  "code_files": 2287,
+  "code_lines": 287891
  },
  "version": "1.3.2",
- "facts_hash": "244db0c601db2f44",
+ "facts_hash": "74dfe41b1f0c0dc0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -211,7 +211,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 895,
+   ".ts": 916,
    ".tsx": 776,
    ".sql": 533,
    ".mjs": 51,
@@ -43243,7 +43243,6 @@
     ],
     "env": [
      "APP_SITE_URL",
-     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -43437,29 +43436,23 @@
     "name": "check-goals",
     "file": "supabase/functions/check-goals/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "audit_logs",
      "call_alerts",
      "call_sessions",
      "dashboard_goals",
      "goal_violations",
      "queue_metrics_settings"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
     "doc": "",
     "errors": [],
-    "side_effects": [
-     "notify_on_critical",
-     "notify_on_warning"
-    ],
+    "side_effects": [],
     "webhook_events": [],
     "idempotency": false
    },
@@ -43630,9 +43623,9 @@
     "name": "compute-deal-health",
     "file": "supabase/functions/compute-deal-health/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
      "call_key_moments",
@@ -43640,10 +43633,7 @@
      "call_summaries",
      "deals"
     ],
-    "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
     "doc": "",
@@ -43681,21 +43671,16 @@
     "name": "database-backup",
     "file": "supabase/functions/database-backup/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
-     "audit_logs",
-     "user_roles"
+     "audit_logs"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "Transporte: so registra o corpo. Ver `handler.ts`.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -43705,21 +43690,16 @@
     "name": "database-cleanup",
     "file": "supabase/functions/database-cleanup/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
-     "audit_logs",
-     "user_roles"
+     "audit_logs"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "Transporte: so registra o corpo. Ver `handler.ts`.",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -43848,24 +43828,21 @@
     "name": "enforce-sla",
     "file": "supabase/functions/enforce-sla/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "audit_logs",
      "calling_hours_config",
      "conversations",
      "holidays",
      "notifications",
      "sla_policies"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "Transporte da enforce-sla: o corpo vive em `handler.ts`, que e importavel em teste (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta).",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -43879,6 +43856,7 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "audit_logs",
      "rate_limit_logs",
      "voice_prints"
     ],
@@ -43921,8 +43899,7 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
-     "data_lake_exports",
-     "user_roles"
+     "data_lake_exports"
     ],
     "env": [],
     "external": [],
@@ -44204,8 +44181,7 @@
     "tables": [
      "audit_logs",
      "contacts",
-     "system_settings",
-     "user_roles"
+     "system_settings"
     ],
     "env": [],
     "external": [],
@@ -44381,20 +44357,18 @@
     "name": "record-consent",
     "file": "supabase/functions/record-consent/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "audit_logs",
      "consent_records",
      "user_profiles"
     ],
-    "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
-    "doc": "",
+    "doc": "Transporte da record-consent: o corpo vive em `handler.ts`, que e importavel em teste (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta).",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -44574,22 +44548,18 @@
     "name": "send-survey",
     "file": "supabase/functions/send-survey/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
      "survey_responses",
      "surveys"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
-    "doc": "Send a survey trigger record (in-app notification) — channel delivery handled elsewhere",
+    "doc": "Transporte da send-survey: o corpo vive em `handler.ts`, que e importavel em teste (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta).",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -44743,18 +44713,14 @@
     "name": "translate-summary",
     "file": "supabase/functions/translate-summary/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
      "call_summaries"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
     "doc": "",
@@ -44843,20 +44809,17 @@
     "name": "validate-ip",
     "file": "supabase/functions/validate-ip/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
+     "audit_logs",
      "blocked_access_logs",
      "ip_whitelist",
      "user_allowed_ips",
      "user_ip_restrictions"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
     "doc": "",
@@ -44892,17 +44855,13 @@
     "name": "voice-command",
     "file": "supabase/functions/voice-command/index.ts",
     "methods": [
-     "OPTIONS"
+     "POST?"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs"
     ],
-    "env": [
-     "SUPABASE_ANON_KEY",
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
     "doc": "",
@@ -45351,12 +45310,12 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "agent_trunk_assignments",
+     "audit_logs",
      "voip_trunk_health_checks",
      "voip_trunks"
     ],
     "env": [
      "FAILOVER_NOTIFY_TOKEN",
-     "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -45364,7 +45323,6 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "Missing SUPABASE_ANON_KEY",
      "Missing environment variables"
     ],
     "side_effects": [],
@@ -45382,7 +45340,6 @@
      "agent_trunk_assignments",
      "audit_logs",
      "call_control_audit_logs",
-     "user_roles",
      "voip_trunks"
     ],
     "env": [],
@@ -48171,8 +48128,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 421,
-   "lines": 52626,
+   "files": 442,
+   "lines": 53139,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48878,8 +48835,8 @@
     "insert": [
      "supabase/functions/_shared/validator.ts",
      "supabase/functions/approve-password-reset/index.ts",
-     "supabase/functions/database-backup/index.ts",
-     "supabase/functions/database-cleanup/index.ts",
+     "supabase/functions/database-backup/handler.ts",
+     "supabase/functions/database-cleanup/handler.ts",
      "supabase/functions/ldap-sync/handler.ts",
      "supabase/functions/webauthn-authenticate/index.ts",
      "supabase/functions/webhook-handler/handler.ts"
@@ -48937,7 +48894,7 @@
      "src/hooks/useSecurityDashboard.ts"
     ],
     "insert": [
-     "supabase/functions/validate-ip/index.ts"
+     "supabase/functions/validate-ip/handler.ts"
     ]
    },
    "bot_conversations": {
@@ -48997,7 +48954,7 @@
      "src/hooks/useExecutiveDashboard.ts",
      "src/hooks/useRealtimeHoldAlerts.ts",
      "src/pages/HoldAlerts.tsx",
-     "supabase/functions/check-goals/index.ts",
+     "supabase/functions/check-goals/handler.ts",
      "supabase/functions/check-hold-alerts/index.ts",
      "supabase/functions/check-queue-metrics/index.ts"
     ],
@@ -49009,7 +48966,7 @@
     "insert": [
      "src/hooks/useAlerts.ts",
      "supabase/functions/check-alerts/handler.ts",
-     "supabase/functions/check-goals/index.ts",
+     "supabase/functions/check-goals/handler.ts",
      "supabase/functions/check-hold-alerts/index.ts",
      "supabase/functions/check-queue-metrics/index.ts"
     ]
@@ -49050,7 +49007,7 @@
     "select": [
      "src/components/executive/ConversationIntelligenceCard.tsx",
      "src/hooks/useKeyMoments.ts",
-     "supabase/functions/compute-deal-health/index.ts",
+     "supabase/functions/compute-deal-health/handler.ts",
      "supabase/functions/detect-churn-risk/index.ts",
      "supabase/functions/search-calls/index.ts"
     ],
@@ -49176,10 +49133,10 @@
      "src/hooks/useTodayCallStats.ts",
      "src/pages/Scorecards.tsx",
      "supabase/functions/auto-scorecard/index.ts",
-     "supabase/functions/check-goals/index.ts",
+     "supabase/functions/check-goals/handler.ts",
      "supabase/functions/check-queue-metrics/index.ts",
      "supabase/functions/compute-account-health/index.ts",
-     "supabase/functions/compute-deal-health/index.ts",
+     "supabase/functions/compute-deal-health/handler.ts",
      "supabase/functions/detect-churn-risk/index.ts",
      "supabase/functions/forecast-call-volume/index.ts",
      "supabase/functions/generate-coaching-plan/index.ts",
@@ -49199,7 +49156,7 @@
     ],
     "insert": [
      "src/hooks/useAlerts.ts",
-     "supabase/functions/check-goals/index.ts"
+     "supabase/functions/check-goals/handler.ts"
     ],
     "update": [
      "src/hooks/useCallSession.ts"
@@ -49213,11 +49170,11 @@
      "src/hooks/useCallHistory.ts",
      "src/hooks/useExecutiveDashboard.ts",
      "supabase/functions/compute-account-health/index.ts",
-     "supabase/functions/compute-deal-health/index.ts",
+     "supabase/functions/compute-deal-health/handler.ts",
      "supabase/functions/detect-churn-risk/index.ts",
      "supabase/functions/generate-coaching/handler.ts",
      "supabase/functions/score-call/index.ts",
-     "supabase/functions/translate-summary/index.ts"
+     "supabase/functions/translate-summary/handler.ts"
     ],
     "ref": [
      "src/hooks/useAgentRanking.ts"
@@ -49229,7 +49186,7 @@
      "supabase/functions/analyze-sentiment/handler.ts"
     ],
     "update": [
-     "supabase/functions/translate-summary/index.ts"
+     "supabase/functions/translate-summary/handler.ts"
     ]
    },
    "call_transcriptions": {
@@ -49268,7 +49225,7 @@
     "select": [
      "src/components/compliance/calling-hours/useCallingHoursManager.ts",
      "src/hooks/useDNCCompliance.ts",
-     "supabase/functions/enforce-sla/index.ts"
+     "supabase/functions/enforce-sla/handler.ts"
     ],
     "insert": [
      "src/components/compliance/calling-hours/useCallingHoursManager.ts"
@@ -49388,10 +49345,10 @@
     "select": [
      "src/components/executive/OutboundComplianceCard.tsx",
      "src/hooks/useConsent.ts",
-     "supabase/functions/record-consent/index.ts"
+     "supabase/functions/record-consent/handler.ts"
     ],
     "insert": [
-     "supabase/functions/record-consent/index.ts"
+     "supabase/functions/record-consent/handler.ts"
     ]
    },
    "contact_alerts": {
@@ -49480,14 +49437,14 @@
      "src/hooks/useSLA.ts",
      "supabase/functions/chat-widget-session/index.ts",
      "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/enforce-sla/index.ts",
+     "supabase/functions/enforce-sla/handler.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ],
     "update": [
      "src/hooks/useConversations.ts",
      "supabase/functions/chat-widget-session/index.ts",
      "supabase/functions/chatbot-respond/index.ts",
-     "supabase/functions/enforce-sla/index.ts",
+     "supabase/functions/enforce-sla/handler.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ],
     "insert": [
@@ -49530,7 +49487,7 @@
     "select": [
      "src/hooks/useDashboardGoals.ts",
      "src/hooks/useQueueMetrics.ts",
-     "supabase/functions/check-goals/index.ts"
+     "supabase/functions/check-goals/handler.ts"
     ],
     "update": [
      "src/hooks/useDashboardGoals.ts"
@@ -49570,7 +49527,7 @@
    "deals": {
     "select": [
      "src/hooks/useDeals.ts",
-     "supabase/functions/compute-deal-health/index.ts",
+     "supabase/functions/compute-deal-health/handler.ts",
      "supabase/functions/forecast-deals/index.ts"
     ],
     "insert": [
@@ -49578,7 +49535,7 @@
     ],
     "update": [
      "src/hooks/useDeals.ts",
-     "supabase/functions/compute-deal-health/index.ts"
+     "supabase/functions/compute-deal-health/handler.ts"
     ]
    },
    "dialer_campaigns": {
@@ -49708,7 +49665,7 @@
      "src/hooks/useGoalViolations.ts"
     ],
     "insert": [
-     "supabase/functions/check-goals/index.ts"
+     "supabase/functions/check-goals/handler.ts"
     ]
    },
    "gravacao_transcricoes": {
@@ -49751,7 +49708,7 @@
    "holidays": {
     "select": [
      "src/components/compliance/HolidaysManager.tsx",
-     "supabase/functions/enforce-sla/index.ts"
+     "supabase/functions/enforce-sla/handler.ts"
     ],
     "insert": [
      "src/components/compliance/HolidaysManager.tsx"
@@ -49776,7 +49733,7 @@
    "ip_whitelist": {
     "select": [
      "src/hooks/useIPWhitelist.ts",
-     "supabase/functions/validate-ip/index.ts"
+     "supabase/functions/validate-ip/handler.ts"
     ],
     "insert": [
      "src/hooks/useIPWhitelist.ts"
@@ -49903,7 +49860,7 @@
     ],
     "insert": [
      "src/hooks/useAgentRanking.ts",
-     "supabase/functions/enforce-sla/index.ts",
+     "supabase/functions/enforce-sla/handler.ts",
      "supabase/functions/process-digest/index.ts",
      "supabase/functions/send-notification/index.ts",
      "supabase/functions/voip-failover-notifier/handler.ts"
@@ -50017,7 +49974,7 @@
      "src/components/queue-alerts/useQueueMetricsSettings.ts",
      "src/hooks/useQueueMetrics.ts",
      "src/hooks/useSupervisorPanel.ts",
-     "supabase/functions/check-goals/index.ts",
+     "supabase/functions/check-goals/handler.ts",
      "supabase/functions/check-queue-metrics/index.ts"
     ],
     "insert": [
@@ -50263,7 +50220,7 @@
    "sla_policies": {
     "select": [
      "src/hooks/useSLA.ts",
-     "supabase/functions/enforce-sla/index.ts"
+     "supabase/functions/enforce-sla/handler.ts"
     ],
     "upsert": [
      "src/hooks/useSLA.ts"
@@ -50300,16 +50257,16 @@
     "select": [
      "src/hooks/useSurveys.ts",
      "supabase/functions/compute-account-health/index.ts",
-     "supabase/functions/send-survey/index.ts"
+     "supabase/functions/send-survey/handler.ts"
     ],
     "insert": [
-     "supabase/functions/send-survey/index.ts"
+     "supabase/functions/send-survey/handler.ts"
     ]
    },
    "surveys": {
     "select": [
      "src/hooks/useSurveys.ts",
-     "supabase/functions/send-survey/index.ts"
+     "supabase/functions/send-survey/handler.ts"
     ],
     "insert": [
      "src/hooks/useSurveys.ts"
@@ -50408,7 +50365,7 @@
    "user_allowed_ips": {
     "select": [
      "src/hooks/useIPWhitelist.ts",
-     "supabase/functions/validate-ip/index.ts"
+     "supabase/functions/validate-ip/handler.ts"
     ],
     "insert": [
      "src/hooks/useIPWhitelist.ts"
@@ -50421,7 +50378,7 @@
     "select": [
      "src/hooks/useIPWhitelist.ts",
      "src/hooks/useSecurityDashboard.ts",
-     "supabase/functions/validate-ip/index.ts"
+     "supabase/functions/validate-ip/handler.ts"
     ],
     "update": [
      "src/hooks/useIPWhitelist.ts"
@@ -50488,7 +50445,7 @@
      "src/pages/roles/useRoles.ts",
      "supabase/functions/data-lake-flush/index.ts",
      "supabase/functions/generate-coaching-track/index.ts",
-     "supabase/functions/record-consent/index.ts",
+     "supabase/functions/record-consent/handler.ts",
      "supabase/functions/sip-config/handler.ts",
      "supabase/functions/webauthn-challenge/index.ts"
     ]
@@ -50498,14 +50455,9 @@
      "src/hooks/auth/useAuthProfile.ts",
      "src/hooks/usePermissions.ts",
      "src/pages/roles/useRoles.ts",
-     "supabase/functions/database-backup/index.ts",
-     "supabase/functions/database-cleanup/index.ts",
-     "supabase/functions/export-data-lake/handler.ts",
      "supabase/functions/fuzz-test-runner/index.ts",
      "supabase/functions/health-check/slo-alerta-entrega.ts",
-     "supabase/functions/ldap-sync/handler.ts",
-     "supabase/functions/suggest-shift-swaps/index.ts",
-     "supabase/functions/voip-trunks-manage/handler.ts"
+     "supabase/functions/suggest-shift-swaps/index.ts"
     ],
     "insert": [
      "src/pages/roles/useRoles.ts"
@@ -51893,24 +51845,17 @@
     "supabase/functions/analyze-contact-profile/handler.ts",
     "supabase/functions/analyze-live-utterance/handler.ts",
     "supabase/functions/analyze-sentiment/handler.ts",
-    "supabase/functions/approve-password-reset/index.ts",
     "supabase/functions/check-calling-hours/index.ts",
     "supabase/functions/check-contact-alerts/index.ts",
     "supabase/functions/check-dnc/index.ts",
-    "supabase/functions/check-goals/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-adherence/index.ts",
     "supabase/functions/data-lake-flush/index.ts",
-    "supabase/functions/database-backup/index.ts",
-    "supabase/functions/database-cleanup/index.ts",
     "supabase/functions/detect-churn-risk/index.ts",
     "supabase/functions/detect-key-moments/index.ts",
     "supabase/functions/dialer-pacing-tick/index.ts",
     "supabase/functions/elevenlabs-conversation-token/handler.ts",
-    "supabase/functions/enforce-sla/index.ts",
-    "supabase/functions/enroll-voice/handler.ts",
-    "supabase/functions/export-data-lake/handler.ts",
     "supabase/functions/extract-crm-fields/handler.ts",
     "supabase/functions/forecast-call-volume/index.ts",
     "supabase/functions/fuzz-test-runner/index.ts",
@@ -51920,7 +51865,6 @@
     "supabase/functions/generate-meeting-summary/index.ts",
     "supabase/functions/generate-summary/handler.ts",
     "supabase/functions/global-load-test/index.ts",
-    "supabase/functions/ldap-sync/handler.ts",
     "supabase/functions/login-attempt/index.ts",
     "supabase/functions/ocr-virtual-fax/handler.ts",
     "supabase/functions/realtime-analysis/handler.ts",
@@ -51929,18 +51873,13 @@
     "supabase/functions/score-call/index.ts",
     "supabase/functions/search-calls/index.ts",
     "supabase/functions/send-notification/index.ts",
-    "supabase/functions/send-survey/index.ts",
-    "supabase/functions/sip-config/handler.ts",
     "supabase/functions/suggest-shift-swaps/index.ts",
     "supabase/functions/sync-crm-queue/index.ts",
     "supabase/functions/teams-fetch-recordings/index.ts",
     "supabase/functions/transcribe-recording/index.ts",
-    "supabase/functions/translate-summary/index.ts",
     "supabase/functions/translate-utterance/index.ts",
     "supabase/functions/validate-geo/index.ts",
-    "supabase/functions/validate-ip/index.ts",
-    "supabase/functions/verify-voice/handler.ts",
-    "supabase/functions/voice-command/index.ts",
+    "supabase/functions/validate-ip/handler.ts",
     "supabase/functions/voice-transcribe/index.ts",
     "supabase/functions/voip-anomaly-detector/index.ts",
     "supabase/functions/voip-anomaly-remediation/index.ts",
@@ -51962,8 +51901,6 @@
     "supabase/functions/voip-recommendations/index.ts",
     "supabase/functions/voip-sla-report/__tests__/index.test.ts",
     "supabase/functions/voip-sla-report/index.ts",
-    "supabase/functions/voip-trunks-healthcheck/index.ts",
-    "supabase/functions/voip-trunks-manage/handler.ts",
     "supabase/functions/wavoip-call/index.ts",
     "supabase/functions/whatsapp-rewrite/handler.ts"
    ],
@@ -52008,20 +51945,20 @@
     "supabase/functions/chatbot-respond/index.ts",
     "supabase/functions/check-alerts/handler.ts",
     "supabase/functions/check-contact-alerts/index.ts",
-    "supabase/functions/check-goals/index.ts",
+    "supabase/functions/check-goals/handler.ts",
     "supabase/functions/check-hold-alerts/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-best-time/index.ts",
-    "supabase/functions/compute-deal-health/index.ts",
+    "supabase/functions/compute-deal-health/handler.ts",
     "supabase/functions/data-lake-flush/index.ts",
-    "supabase/functions/database-backup/index.ts",
-    "supabase/functions/database-cleanup/index.ts",
+    "supabase/functions/database-backup/handler.ts",
+    "supabase/functions/database-cleanup/handler.ts",
     "supabase/functions/detect-churn-risk/index.ts",
     "supabase/functions/detect-key-moments/index.ts",
     "supabase/functions/dialer-pacing-tick/index.ts",
     "supabase/functions/embed-kb-article/index.ts",
-    "supabase/functions/enforce-sla/index.ts",
+    "supabase/functions/enforce-sla/handler.ts",
     "supabase/functions/enroll-voice/handler.ts",
     "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/export-data-lake/handler.ts",
@@ -52038,25 +51975,25 @@
     "supabase/functions/ocr-virtual-fax/handler.ts",
     "supabase/functions/ouvir-gravacao/index.ts",
     "supabase/functions/process-digest/index.ts",
-    "supabase/functions/record-consent/index.ts",
+    "supabase/functions/record-consent/handler.ts",
     "supabase/functions/redact-sensitive-audio/handler.ts",
     "supabase/functions/request-password-reset/index.ts",
     "supabase/functions/rls-audit/index.ts",
     "supabase/functions/score-call-attempt/index.ts",
     "supabase/functions/score-call/index.ts",
     "supabase/functions/send-notification/index.ts",
-    "supabase/functions/send-survey/index.ts",
+    "supabase/functions/send-survey/handler.ts",
     "supabase/functions/sip-config/handler.ts",
     "supabase/functions/suggest-shift-swaps/index.ts",
     "supabase/functions/sync-colaboradores-dp/index.ts",
     "supabase/functions/sync-crm-queue/index.ts",
     "supabase/functions/transcribe-recording/index.ts",
-    "supabase/functions/translate-summary/index.ts",
+    "supabase/functions/translate-summary/handler.ts",
     "supabase/functions/translate-utterance/index.ts",
     "supabase/functions/validate-geo/index.ts",
-    "supabase/functions/validate-ip/index.ts",
+    "supabase/functions/validate-ip/handler.ts",
     "supabase/functions/verify-voice/handler.ts",
-    "supabase/functions/voice-command/index.ts",
+    "supabase/functions/voice-command/handler.ts",
     "supabase/functions/voip-capacity-forecast/index.ts",
     "supabase/functions/voip-executive-summary/index.ts",
     "supabase/functions/voip-failover-notifier/handler.ts",
@@ -52101,22 +52038,22 @@
     "supabase/functions/check-calling-hours/index.ts",
     "supabase/functions/check-contact-alerts/index.ts",
     "supabase/functions/check-dnc/index.ts",
-    "supabase/functions/check-goals/index.ts",
+    "supabase/functions/check-goals/handler.ts",
     "supabase/functions/check-hold-alerts/index.ts",
     "supabase/functions/check-queue-metrics/index.ts",
     "supabase/functions/compute-account-health/index.ts",
     "supabase/functions/compute-adherence/index.ts",
     "supabase/functions/compute-best-time/index.ts",
-    "supabase/functions/compute-deal-health/index.ts",
+    "supabase/functions/compute-deal-health/handler.ts",
     "supabase/functions/data-lake-flush/index.ts",
-    "supabase/functions/database-backup/index.ts",
-    "supabase/functions/database-cleanup/index.ts",
+    "supabase/functions/database-backup/handler.ts",
+    "supabase/functions/database-cleanup/handler.ts",
     "supabase/functions/detect-churn-risk/index.ts",
     "supabase/functions/detect-key-moments/index.ts",
     "supabase/functions/dialer-pacing-tick/index.ts",
     "supabase/functions/elevenlabs-conversation-token/handler.ts",
     "supabase/functions/embed-kb-article/index.ts",
-    "supabase/functions/enforce-sla/index.ts",
+    "supabase/functions/enforce-sla/handler.ts",
     "supabase/functions/enroll-voice/handler.ts",
     "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/export-data-lake/handler.ts",
@@ -52137,7 +52074,7 @@
     "supabase/functions/ouvir-gravacao/index.ts",
     "supabase/functions/process-digest/index.ts",
     "supabase/functions/realtime-analysis/handler.ts",
-    "supabase/functions/record-consent/index.ts",
+    "supabase/functions/record-consent/handler.ts",
     "supabase/functions/redact-sensitive-audio/handler.ts",
     "supabase/functions/request-password-reset/index.ts",
     "supabase/functions/rls-audit/index.ts",
@@ -52145,19 +52082,19 @@
     "supabase/functions/score-call/index.ts",
     "supabase/functions/search-calls/index.ts",
     "supabase/functions/send-notification/index.ts",
-    "supabase/functions/send-survey/index.ts",
+    "supabase/functions/send-survey/handler.ts",
     "supabase/functions/sip-config/handler.ts",
     "supabase/functions/suggest-shift-swaps/index.ts",
     "supabase/functions/sync-colaboradores-dp/index.ts",
     "supabase/functions/sync-crm-queue/index.ts",
     "supabase/functions/teams-fetch-recordings/index.ts",
     "supabase/functions/transcribe-recording/index.ts",
-    "supabase/functions/translate-summary/index.ts",
+    "supabase/functions/translate-summary/handler.ts",
     "supabase/functions/translate-utterance/index.ts",
     "supabase/functions/validate-geo/index.ts",
-    "supabase/functions/validate-ip/index.ts",
+    "supabase/functions/validate-ip/handler.ts",
     "supabase/functions/verify-voice/handler.ts",
-    "supabase/functions/voice-command/index.ts",
+    "supabase/functions/voice-command/handler.ts",
     "supabase/functions/voice-transcribe/index.ts",
     "supabase/functions/voip-anomaly-detector/index.ts",
     "supabase/functions/voip-anomaly-remediation/index.ts",
@@ -52333,10 +52270,10 @@
     "src/hooks/predictive-dialer/api.ts"
    ],
    "cleanup_expired_challenges": [
-    "supabase/functions/database-cleanup/index.ts"
+    "supabase/functions/database-cleanup/handler.ts"
    ],
    "cleanup_old_logs": [
-    "supabase/functions/database-cleanup/index.ts"
+    "supabase/functions/database-cleanup/handler.ts"
    ],
    "contact_insights_metrics": [
     "src/hooks/useContactInsights.ts"
@@ -52448,17 +52385,12 @@
     "scripts/ai-context/gerar.unit.mjs"
    ],
    "is_admin_user": [
-    "supabase/functions/approve-password-reset/index.ts",
     "supabase/functions/dialer-pacing-tick/index.ts",
     "supabase/functions/fuzz-test-runner/index.ts",
     "supabase/functions/generate-coaching-track/index.ts",
     "supabase/functions/generate-coaching/handler.ts",
     "supabase/functions/global-load-test/index.ts",
-    "supabase/functions/ldap-sync/handler.ts",
-    "supabase/functions/record-consent/index.ts",
-    "supabase/functions/voip-load-test/index.ts",
-    "supabase/functions/voip-trunks-healthcheck/index.ts",
-    "supabase/functions/voip-trunks-manage/handler.ts"
+    "supabase/functions/voip-load-test/index.ts"
    ],
    "ldap_bind_password_read": [
     "supabase/functions/ldap-sync/handler.ts"
@@ -52480,7 +52412,7 @@
     "src/hooks/useColaboradores.ts",
     "src/hooks/useExtensionAudit.ts",
     "src/lib/audit/index.ts",
-    "supabase/functions/record-consent/index.ts"
+    "supabase/functions/record-consent/handler.ts"
    ],
    "log_index_drop_copy": [
     "src/pages/admin/database-health/IdleIndexesCard.tsx"
@@ -53032,7 +52964,7 @@
     "count": 1
    },
    {
-    "file": "supabase/functions/database-backup/index.ts",
+    "file": "supabase/functions/database-backup/handler.ts",
     "count": 1
    },
    {
@@ -55170,7 +55102,7 @@
     "values": "critical | warning"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "name": "STATUS_AVALIADOS",
     "values": "\"open\", \"pending\", \"snoozed\", \"closed\", \"resolved\""
    },
@@ -57561,10 +57493,6 @@
    },
    {
     "file": "supabase/functions/voip-trunks-healthcheck/index.ts",
-    "msg": "Missing SUPABASE_ANON_KEY"
-   },
-   {
-    "file": "supabase/functions/voip-trunks-healthcheck/index.ts",
     "msg": "Missing environment variables"
    },
    {
@@ -58536,6 +58464,10 @@
     "text": "`allowPrivate` remove apenas o bloqueio de faixas privadas."
    },
    {
+    "file": "supabase/functions/_shared/auth.ts",
+    "text": "forma tambem nao pode virar papel nenhum por acidente."
+   },
+   {
     "file": "supabase/functions/_shared/business-hours.ts",
     "text": "* Cálculo de prazo em minutos úteis, respeitando o horário comercial da"
    },
@@ -58880,7 +58812,7 @@
     "text": "Edge function ausente: existiam apenas os testes. As regras de negocio"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "text": "Create a dummy call session for the alert (since call_session_id is required)"
    },
    {
@@ -58916,7 +58848,7 @@
     "text": "e impedem que string sem limite nenhum siga para a consulta."
    },
    {
-    "file": "supabase/functions/database-cleanup/index.ts",
+    "file": "supabase/functions/database-cleanup/handler.ts",
     "text": "Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono)."
    },
    {
@@ -58944,44 +58876,48 @@
     "text": "validacao de corpo com corpo de erro proprio, sem `code` — virou o `.refine`"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "text": "fechada nao desfaz o prazo que ja passou."
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "text": "Sem configuração ativa, `business_hours_only` cai no prazo por tempo"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "text": "depois do prazo violou o SLA. Resolucao ATE o prazo nao viola."
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "text": "* Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "text": "2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "text": "* `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "text": "`sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "text": "protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento."
    },
    {
     "file": "supabase/functions/enforce-sla/index.ts",
-    "text": "entao a anon key publica nao pode ser suficiente para invoca-las."
+    "text": "(o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
    },
    {
     "file": "supabase/functions/enroll-voice/handler.ts",
     "text": "e as falhas de validacao passaram a sair no formato unico de `_shared/contract.ts`"
+   },
+   {
+    "file": "supabase/functions/enroll-voice/handler.ts",
+    "text": "chama tem papel de gestao. A conferencia vem antes de gastar rate limit."
    },
    {
     "file": "supabase/functions/export-data-lake/handler.ts",
@@ -59052,6 +58988,10 @@
     "text": "Contrato de corpo da edge. Cada regra veio, uma a uma, do validador declarativo"
    },
    {
+    "file": "supabase/functions/record-consent/index.ts",
+    "text": "(o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
+   },
+   {
     "file": "supabase/functions/redact-sensitive-audio/handler.ts",
     "text": "A trilha de redacao e prova do tratamento de dado sensivel: falha nao pode sumir."
    },
@@ -59113,7 +59053,7 @@
    },
    {
     "file": "supabase/functions/send-survey/index.ts",
-    "text": "entao a anon key publica nao pode ser suficiente para invoca-las."
+    "text": "(o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
    },
    {
     "file": "supabase/functions/sync-crm-queue/index.ts",
@@ -59172,7 +59112,7 @@
     "text": "Falha aberta por decisao de negocio: nao bloqueia o usuario se a checagem cair."
    },
    {
-    "file": "supabase/functions/validate-ip/index.ts",
+    "file": "supabase/functions/validate-ip/handler.ts",
     "text": "Header e controlado pelo cliente: sem validação, a whitelist de IP é"
    },
    {
@@ -73121,6 +73061,12 @@
    {
     "file": "supabase/functions/_shared/auth.ts",
     "field": "role",
+    "value": "owner",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/auth.ts",
+    "field": "role",
     "value": "string",
     "kind": "compara"
    },
@@ -73485,61 +73431,61 @@
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "status",
     "value": "ok",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "status",
     "value": "system",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "status",
     "value": "ok",
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "status",
     "value": "warning",
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "status",
     "value": "critical",
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "type",
     "value": "avg_wait_time",
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "type",
     "value": "avg_handle_time",
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "status",
     "value": "critical",
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "status",
     "value": "completed",
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "field": "status",
     "value": "abandoned",
     "kind": "filtra"
@@ -73593,22 +73539,10 @@
     "kind": "filtra"
    },
    {
-    "file": "supabase/functions/database-backup/index.ts",
+    "file": "supabase/functions/database-backup/handler.ts",
     "field": "status",
     "value": "completed",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/database-backup/index.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "filtra"
-   },
-   {
-    "file": "supabase/functions/database-cleanup/index.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "filtra"
    },
    {
     "file": "supabase/functions/detect-key-moments/index.ts",
@@ -73641,7 +73575,7 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/enforce-sla/index.ts",
+    "file": "supabase/functions/enforce-sla/handler.ts",
     "field": "type",
     "value": "sla_breach",
     "kind": "escreve"
@@ -73669,12 +73603,6 @@
     "field": "status",
     "value": "completed",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/export-data-lake/handler.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "filtra"
    },
    {
     "file": "supabase/functions/extract-crm-fields/handler.ts",
@@ -74139,12 +74067,6 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/ldap-sync/handler.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "filtra"
-   },
-   {
     "file": "supabase/functions/login-attempt/index.ts",
     "field": "situacao",
     "value": "certa",
@@ -74355,19 +74277,19 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/translate-summary/index.ts",
+    "file": "supabase/functions/translate-summary/handler.ts",
     "field": "role",
     "value": "system",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/translate-summary/index.ts",
+    "file": "supabase/functions/translate-summary/handler.ts",
     "field": "role",
     "value": "user",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/translate-summary/index.ts",
+    "file": "supabase/functions/translate-summary/handler.ts",
     "field": "type",
     "value": "json_object",
     "kind": "escreve"
@@ -74391,13 +74313,13 @@
     "kind": "compara"
    },
    {
-    "file": "supabase/functions/voice-command/index.ts",
+    "file": "supabase/functions/voice-command/handler.ts",
     "field": "role",
     "value": "system",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/voice-command/index.ts",
+    "file": "supabase/functions/voice-command/handler.ts",
     "field": "role",
     "value": "user",
     "kind": "escreve"
@@ -74545,12 +74467,6 @@
     "field": "status",
     "value": "offline",
     "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/voip-trunks-manage/handler.ts",
-    "field": "role",
-    "value": "admin",
-    "kind": "filtra"
    },
    {
     "file": "supabase/functions/wavoip-call/index.ts",
@@ -75561,11 +75477,11 @@
     "line": "z.number().finite().min(0).max(24 * 60 * 60 * 1000 * 365);"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "line": "const fifteenMinutesAgo = new Date(Date.now() - 15 * 60 * 1000).toISOString();"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "line": "const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();"
    },
    {
@@ -76119,11 +76035,11 @@
     "line": "// nulo; inventar 100% (o comportamento antigo) escondia a falta de dado."
    },
    {
-    "file": "supabase/functions/compute-deal-health/index.ts",
+    "file": "supabase/functions/compute-deal-health/handler.ts",
     "line": "recencyScore * 0.2 + sentimentScore * 0.25 + momentScore * 0.25 +"
    },
    {
-    "file": "supabase/functions/compute-deal-health/index.ts",
+    "file": "supabase/functions/compute-deal-health/handler.ts",
     "line": "satScore * 0.15 + probabilityScore * 0.15"
    },
    {
@@ -93721,6 +93637,18 @@
     "name": "check-dnc: normaliza telefone removendo não-numéricos (contrato)"
    },
    {
+    "file": "supabase/functions/check-goals/__tests__/papel.test.ts",
+    "name": "check-goals: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/check-goals/__tests__/papel.test.ts",
+    "name": "check-goals: token invalido responde 401"
+   },
+   {
+    "file": "supabase/functions/check-goals/__tests__/papel.test.ts",
+    "name": "check-goals: usuario logado passa da conferencia de acesso"
+   },
+   {
     "file": "supabase/functions/check-hold-alerts/__tests__/index.test.ts",
     "name": "check-hold-alerts: abaixo do limiar de aviso nao gera alerta"
    },
@@ -93985,6 +93913,18 @@
     "name": "compute-deal-health: probability default = 50 quando ausente"
    },
    {
+    "file": "supabase/functions/compute-deal-health/__tests__/papel.test.ts",
+    "name": "compute-deal-health: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/compute-deal-health/__tests__/papel.test.ts",
+    "name": "compute-deal-health: token invalido responde 401"
+   },
+   {
+    "file": "supabase/functions/compute-deal-health/__tests__/papel.test.ts",
+    "name": "compute-deal-health: usuario logado passa da conferencia de acesso"
+   },
+   {
     "file": "supabase/functions/data-lake-flush/__tests__/contrato.test.ts",
     "name": "data-lake-flush: payload valido passa no schema"
    },
@@ -94039,6 +93979,34 @@
    {
     "file": "supabase/functions/data-lake-flush/__tests__/contrato.test.ts",
     "name": "data-lake-flush (handler): corpo ausente devolve 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/database-backup/__tests__/papel.test.ts",
+    "name": "database-backup: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/database-backup/__tests__/papel.test.ts",
+    "name": "database-backup: quem nao e admin recebe 403"
+   },
+   {
+    "file": "supabase/functions/database-backup/__tests__/papel.test.ts",
+    "name": "database-backup: admin roda e a auditoria leva quem chamou"
+   },
+   {
+    "file": "supabase/functions/database-backup/__tests__/papel.test.ts",
+    "name": "database-backup: papel ilegivel no banco falha fechado (500)"
+   },
+   {
+    "file": "supabase/functions/database-cleanup/__tests__/papel.test.ts",
+    "name": "database-cleanup: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/database-cleanup/__tests__/papel.test.ts",
+    "name": "database-cleanup: quem nao e admin recebe 403"
+   },
+   {
+    "file": "supabase/functions/database-cleanup/__tests__/papel.test.ts",
+    "name": "database-cleanup: admin roda e registra a auditoria"
    },
    {
     "file": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
@@ -94375,6 +94343,22 @@
    {
     "file": "supabase/functions/enroll-voice/__tests__/contrato.test.ts",
     "name": "enroll-voice: corpo ausente devolve 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/enroll-voice/__tests__/papel.test.ts",
+    "name": "enroll-voice: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/enroll-voice/__tests__/papel.test.ts",
+    "name": "enroll-voice: usuario comum nao cadastra voz de outro (403)"
+   },
+   {
+    "file": "supabase/functions/enroll-voice/__tests__/papel.test.ts",
+    "name": "enroll-voice: usuario comum cadastra a propria voz"
+   },
+   {
+    "file": "supabase/functions/enroll-voice/__tests__/papel.test.ts",
+    "name": "enroll-voice: papel de gestao cadastra voz de qualquer usuario"
    },
    {
     "file": "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
@@ -95473,6 +95457,18 @@
     "name": "record-consent: JSON quebrado nao vira 200"
    },
    {
+    "file": "supabase/functions/record-consent/__tests__/papel.test.ts",
+    "name": "record-consent: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/record-consent/__tests__/papel.test.ts",
+    "name": "record-consent: usuario sem papel de gestao nao grava (403)"
+   },
+   {
+    "file": "supabase/functions/record-consent/__tests__/papel.test.ts",
+    "name": "record-consent: admin e supervisor passam da checagem de papel"
+   },
+   {
     "file": "supabase/functions/redact-sensitive-audio/__tests__/acesso.test.ts",
     "name": "transcricao que a pessoa nao enxerga: resposta igual a de ligacao sem texto, e nada gravado"
    },
@@ -96221,6 +96217,18 @@
     "name": "translate-summary: corpo ausente devolve 400 INVALID_JSON"
    },
    {
+    "file": "supabase/functions/translate-summary/__tests__/papel.test.ts",
+    "name": "translate-summary: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/translate-summary/__tests__/papel.test.ts",
+    "name": "translate-summary: token invalido responde 401"
+   },
+   {
+    "file": "supabase/functions/translate-summary/__tests__/papel.test.ts",
+    "name": "translate-summary: usuario logado passa da conferencia de acesso"
+   },
+   {
     "file": "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
     "name": "translate-utterance: payload valido passa no schema"
    },
@@ -96337,6 +96345,18 @@
     "name": "validate-ip: clientIp null quando nenhum header presente"
    },
    {
+    "file": "supabase/functions/validate-ip/__tests__/papel.test.ts",
+    "name": "validate-ip: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/validate-ip/__tests__/papel.test.ts",
+    "name": "validate-ip: token invalido responde 401"
+   },
+   {
+    "file": "supabase/functions/validate-ip/__tests__/papel.test.ts",
+    "name": "validate-ip: usuario logado passa da conferencia de acesso"
+   },
+   {
     "file": "supabase/functions/verify-voice/__tests__/contrato.test.ts",
     "name": "verify-voice: payload valido passa no schema"
    },
@@ -96393,6 +96413,22 @@
     "name": "verify-voice: corpo ausente devolve 400 INVALID_JSON"
    },
    {
+    "file": "supabase/functions/verify-voice/__tests__/papel.test.ts",
+    "name": "verify-voice: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/verify-voice/__tests__/papel.test.ts",
+    "name": "verify-voice: usuario comum nao verifica voz de outro (403)"
+   },
+   {
+    "file": "supabase/functions/verify-voice/__tests__/papel.test.ts",
+    "name": "verify-voice: usuario comum verifica a propria voz"
+   },
+   {
+    "file": "supabase/functions/verify-voice/__tests__/papel.test.ts",
+    "name": "verify-voice: papel de gestao verifica voz de qualquer usuario"
+   },
+   {
     "file": "supabase/functions/voice-command/__tests__/contrato.test.ts",
     "name": "voice-command: payload valido passa no schema"
    },
@@ -96439,6 +96475,18 @@
    {
     "file": "supabase/functions/voice-command/__tests__/contrato.test.ts",
     "name": "voice-command: corpo ausente devolve 400 INVALID_JSON"
+   },
+   {
+    "file": "supabase/functions/voice-command/__tests__/papel.test.ts",
+    "name": "voice-command: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/voice-command/__tests__/papel.test.ts",
+    "name": "voice-command: token invalido responde 401"
+   },
+   {
+    "file": "supabase/functions/voice-command/__tests__/papel.test.ts",
+    "name": "voice-command: usuario logado passa da conferencia de acesso"
    },
    {
     "file": "supabase/functions/voip-anomaly-detector/__tests__/index.test.ts",
@@ -97103,6 +97151,22 @@
    {
     "file": "supabase/functions/voip-trunks-healthcheck/index.test.ts",
     "name": "voip-trunks-healthcheck: UDP sem resposta nao vira saudavel"
+   },
+   {
+    "file": "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
+    "name": "voip-trunks-healthcheck: sem Bearer responde 401"
+   },
+   {
+    "file": "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
+    "name": "voip-trunks-healthcheck: quem nao e admin nem cron recebe 403"
+   },
+   {
+    "file": "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
+    "name": "voip-trunks-healthcheck: admin mede os troncos"
+   },
+   {
+    "file": "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
+    "name": "voip-trunks-healthcheck: o dono do segredo de servico continua entrando"
    },
    {
     "file": "supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts",
@@ -98464,11 +98528,11 @@
     "call": ".add('sem_resposta'"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "call": "notify_on_critical"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "call": "notify_on_warning"
    },
    {
@@ -111593,7 +111657,7 @@
     "limit": "6"
    },
    {
-    "file": "supabase/functions/check-goals/index.ts",
+    "file": "supabase/functions/check-goals/handler.ts",
     "limit": "1"
    },
    {
@@ -111617,7 +111681,7 @@
     "limit": "500"
    },
    {
-    "file": "supabase/functions/compute-deal-health/index.ts",
+    "file": "supabase/functions/compute-deal-health/handler.ts",
     "limit": "20"
    },
    {
@@ -112584,7 +112648,7 @@
       "escreve:src/hooks/useCoachingAssignments.ts",
       "escreve:src/hooks/useScheduledCallbacks.ts",
       "escreve:supabase/functions/data-lake-flush/index.ts",
-      "escreve:supabase/functions/database-backup/index.ts",
+      "escreve:supabase/functions/database-backup/handler.ts",
       "escreve:supabase/functions/export-data-lake/handler.ts",
       "escreve:supabase/functions/generate-meeting-summary/index.ts",
       "escreve:supabase/functions/global-load-test/index.ts",
@@ -112593,7 +112657,7 @@
       "filtra:src/hooks/useMeetingSummary.ts",
       "filtra:src/hooks/useSupervisorPanel.ts",
       "filtra:src/pages/Scorecards.tsx",
-      "filtra:supabase/functions/check-goals/index.ts",
+      "filtra:supabase/functions/check-goals/handler.ts",
       "filtra:supabase/functions/check-queue-metrics/index.ts",
       "filtra:supabase/functions/data-lake-flush/index.ts",
       "filtra:supabase/functions/generate-coaching-plan/index.ts",
@@ -112729,7 +112793,7 @@
       "compara:src/hooks/useQueueMetrics.ts",
       "compara:src/pages/CallHistory.tsx",
       "filtra:src/hooks/useSupervisorPanel.ts",
-      "filtra:supabase/functions/check-goals/index.ts",
+      "filtra:supabase/functions/check-goals/handler.ts",
       "filtra:supabase/functions/check-queue-metrics/index.ts"
      ],
      "operational": [
@@ -112817,11 +112881,11 @@
       "compara:src/components/queue/QueueGoalsTab.tsx",
       "compara:src/hooks/useQueueMetrics.ts",
       "compara:src/pages/QueueMetricsDashboard.tsx",
-      "compara:supabase/functions/check-goals/index.ts",
+      "compara:supabase/functions/check-goals/handler.ts",
       "escreve:src/components/queue/QueueGoalsTab.tsx",
       "escreve:src/hooks/useQueueMetrics.ts",
       "escreve:src/pages/QueueMetricsDashboard.tsx",
-      "escreve:supabase/functions/check-goals/index.ts",
+      "escreve:supabase/functions/check-goals/handler.ts",
       "escreve:supabase/functions/data-lake-flush/index.ts"
      ],
      "warning": [
@@ -112829,7 +112893,7 @@
       "compara:src/hooks/useQueueMetrics.ts",
       "compara:src/pages/QueueMetricsDashboard.tsx",
       "compara:src/pages/admin/SloDashboard.tsx",
-      "compara:supabase/functions/check-goals/index.ts"
+      "compara:supabase/functions/check-goals/handler.ts"
      ],
      "processing": [
       "compara:src/components/settings/FilaCrmStatus.tsx",
@@ -112911,7 +112975,7 @@
      "critical": [
       "compara:src/hooks/useQueueMetrics.ts",
       "compara:src/pages/QueueMetricsDashboard.tsx",
-      "compara:supabase/functions/check-goals/index.ts"
+      "compara:supabase/functions/check-goals/handler.ts"
      ],
      "on_hold": [
       "compara:src/hooks/useQueueMetrics.ts"
@@ -113022,7 +113086,7 @@
       "escreve:supabase/functions/auto-scorecard/index.ts"
      ],
      "system": [
-      "escreve:supabase/functions/check-goals/index.ts"
+      "escreve:supabase/functions/check-goals/handler.ts"
      ],
      "fulfilled": [
       "compara:supabase/functions/health-check/index.ts"
@@ -113249,7 +113313,7 @@
       "escreve:supabase/functions/auto-scorecard/index.ts",
       "escreve:supabase/functions/detect-key-moments/index.ts",
       "escreve:supabase/functions/generate-coaching/handler.ts",
-      "escreve:supabase/functions/translate-summary/index.ts"
+      "escreve:supabase/functions/translate-summary/handler.ts"
      ],
      "function": [
       "escreve:supabase/functions/chatbot-respond/index.ts",
@@ -113271,16 +113335,16 @@
       "escreve:supabase/functions/generate-meeting-summary/index.ts"
      ],
      "avg_wait_time": [
-      "compara:supabase/functions/check-goals/index.ts"
+      "compara:supabase/functions/check-goals/handler.ts"
      ],
      "avg_handle_time": [
-      "compara:supabase/functions/check-goals/index.ts"
+      "compara:supabase/functions/check-goals/handler.ts"
      ],
      "positive": [
       "escreve:supabase/functions/detect-key-moments/index.ts"
      ],
      "sla_breach": [
-      "escreve:supabase/functions/enforce-sla/index.ts"
+      "escreve:supabase/functions/enforce-sla/handler.ts"
      ],
      "array": [
       "escreve:supabase/functions/extract-crm-fields/handler.ts",
@@ -113382,9 +113446,9 @@
       "escreve:supabase/functions/ocr-virtual-fax/handler.ts",
       "escreve:supabase/functions/realtime-analysis/handler.ts",
       "escreve:supabase/functions/score-call/index.ts",
-      "escreve:supabase/functions/translate-summary/index.ts",
+      "escreve:supabase/functions/translate-summary/handler.ts",
       "escreve:supabase/functions/translate-utterance/index.ts",
-      "escreve:supabase/functions/voice-command/index.ts",
+      "escreve:supabase/functions/voice-command/handler.ts",
       "escreve:supabase/functions/voip-diagnostic-voice-qa/index.ts",
       "escreve:supabase/functions/voip-executive-narrative/index.ts",
       "escreve:supabase/functions/whatsapp-rewrite/handler.ts"
@@ -113399,14 +113463,9 @@
       "compara:src/pages/SecurityReport.tsx",
       "compara:src/pages/roles/RoleStatsCards.tsx",
       "compara:supabase/functions/data-lake-flush/index.ts",
-      "filtra:supabase/functions/database-backup/index.ts",
-      "filtra:supabase/functions/database-cleanup/index.ts",
-      "filtra:supabase/functions/export-data-lake/handler.ts",
       "filtra:supabase/functions/fuzz-test-runner/index.ts",
       "filtra:supabase/functions/health-check/slo-alerta-entrega.ts",
-      "filtra:supabase/functions/ldap-sync/handler.ts",
-      "filtra:supabase/functions/suggest-shift-swaps/index.ts",
-      "filtra:supabase/functions/voip-trunks-manage/handler.ts"
+      "filtra:supabase/functions/suggest-shift-swaps/index.ts"
      ],
      "supervisor": [
       "compara:src/components/layout/AppLayout.tsx",
@@ -113434,6 +113493,9 @@
      "viewer": [
       "compara:src/pages/roles/RoleStatsCards.tsx"
      ],
+     "owner": [
+      "escreve:supabase/functions/_shared/auth.ts"
+     ],
      "system": [
       "escreve:supabase/functions/analyze-call/handler.ts",
       "escreve:supabase/functions/analyze-live-utterance/handler.ts",
@@ -113446,9 +113508,9 @@
       "escreve:supabase/functions/ocr-virtual-fax/handler.ts",
       "escreve:supabase/functions/realtime-analysis/handler.ts",
       "escreve:supabase/functions/score-call/index.ts",
-      "escreve:supabase/functions/translate-summary/index.ts",
+      "escreve:supabase/functions/translate-summary/handler.ts",
       "escreve:supabase/functions/translate-utterance/index.ts",
-      "escreve:supabase/functions/voice-command/index.ts",
+      "escreve:supabase/functions/voice-command/handler.ts",
       "escreve:supabase/functions/voip-diagnostic-voice-qa/index.ts",
       "escreve:supabase/functions/voip-executive-narrative/index.ts",
       "escreve:supabase/functions/whatsapp-rewrite/handler.ts"
@@ -116909,7 +116971,8 @@
    "supabase/functions/check-alerts/__tests__/contrato.test.ts",
    "supabase/functions/check-alerts/handler.ts",
    "supabase/functions/check-contact-alerts/index.ts",
-   "supabase/functions/check-goals/index.ts",
+   "supabase/functions/check-goals/__tests__/papel.test.ts",
+   "supabase/functions/check-goals/handler.ts",
    "supabase/functions/check-hold-alerts/index.ts",
    "supabase/functions/check-hold-alerts/severity.ts",
    "supabase/functions/check-queue-metrics/index.ts",
@@ -116918,12 +116981,15 @@
    "supabase/functions/compute-best-time/__tests__/contrato.test.ts",
    "supabase/functions/compute-best-time/index.ts",
    "supabase/functions/compute-deal-health/__tests__/contrato.test.ts",
-   "supabase/functions/compute-deal-health/index.ts",
+   "supabase/functions/compute-deal-health/__tests__/papel.test.ts",
+   "supabase/functions/compute-deal-health/handler.ts",
    "supabase/functions/data-lake-flush/__tests__/contrato.test.ts",
    "supabase/functions/data-lake-flush/index.ts",
-   "supabase/functions/database-backup/index.ts",
+   "supabase/functions/database-backup/__tests__/papel.test.ts",
+   "supabase/functions/database-backup/handler.ts",
+   "supabase/functions/database-cleanup/__tests__/papel.test.ts",
    "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-   "supabase/functions/database-cleanup/index.ts",
+   "supabase/functions/database-cleanup/handler.ts",
    "supabase/functions/detect-churn-risk/__tests__/contrato.test.ts",
    "supabase/functions/detect-churn-risk/index.ts",
    "supabase/functions/detect-key-moments/__tests__/contrato.test.ts",
@@ -116931,8 +116997,9 @@
    "supabase/functions/dialer-pacing-tick/index.ts",
    "supabase/functions/embed-kb-article/__tests__/contrato.test.ts",
    "supabase/functions/embed-kb-article/index.ts",
-   "supabase/functions/enforce-sla/index.ts",
+   "supabase/functions/enforce-sla/handler.ts",
    "supabase/functions/enroll-voice/__tests__/contrato.test.ts",
+   "supabase/functions/enroll-voice/__tests__/papel.test.ts",
    "supabase/functions/enroll-voice/handler.ts",
    "supabase/functions/eventos-despachante/index.ts",
    "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
@@ -116968,7 +117035,8 @@
    "supabase/functions/process-digest/index.ts",
    "supabase/functions/realtime-analysis/__tests__/contrato.test.ts",
    "supabase/functions/record-consent/__tests__/contrato.test.ts",
-   "supabase/functions/record-consent/index.ts",
+   "supabase/functions/record-consent/__tests__/papel.test.ts",
+   "supabase/functions/record-consent/handler.ts",
    "supabase/functions/redact-sensitive-audio/__tests__/contrato.test.ts",
    "supabase/functions/redact-sensitive-audio/handler.ts",
    "supabase/functions/request-password-reset/__tests__/contrato.test.ts",
@@ -116981,7 +117049,7 @@
    "supabase/functions/send-notification/__tests__/contrato.test.ts",
    "supabase/functions/send-notification/index.ts",
    "supabase/functions/send-survey/__tests__/contrato.test.ts",
-   "supabase/functions/send-survey/index.ts",
+   "supabase/functions/send-survey/handler.ts",
    "supabase/functions/sip-config/__tests__/contrato.test.ts",
    "supabase/functions/sip-config/handler.ts",
    "supabase/functions/suggest-shift-swaps/index.ts",
@@ -116992,15 +117060,19 @@
    "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
    "supabase/functions/transcribe-recording/index.ts",
    "supabase/functions/translate-summary/__tests__/contrato.test.ts",
-   "supabase/functions/translate-summary/index.ts",
+   "supabase/functions/translate-summary/__tests__/papel.test.ts",
+   "supabase/functions/translate-summary/handler.ts",
    "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
    "supabase/functions/translate-utterance/index.ts",
    "supabase/functions/validate-geo/index.ts",
-   "supabase/functions/validate-ip/index.ts",
+   "supabase/functions/validate-ip/__tests__/papel.test.ts",
+   "supabase/functions/validate-ip/handler.ts",
    "supabase/functions/verify-voice/__tests__/contrato.test.ts",
+   "supabase/functions/verify-voice/__tests__/papel.test.ts",
    "supabase/functions/verify-voice/handler.ts",
    "supabase/functions/voice-command/__tests__/contrato.test.ts",
-   "supabase/functions/voice-command/index.ts",
+   "supabase/functions/voice-command/__tests__/papel.test.ts",
+   "supabase/functions/voice-command/handler.ts",
    "supabase/functions/voip-capacity-forecast/index.ts",
    "supabase/functions/voip-executive-summary/index.ts",
    "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
@@ -117008,6 +117080,7 @@
    "supabase/functions/voip-failover-notifier/handler.ts",
    "supabase/functions/voip-load-test/index.ts",
    "supabase/functions/voip-recommendations/index.ts",
+   "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
    "supabase/functions/voip-trunks-healthcheck/index.test.ts",
    "supabase/functions/voip-trunks-healthcheck/index.ts",
    "supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts",
@@ -124454,7 +124527,7 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
-     "supabase/functions/database-backup/index.ts"
+     "supabase/functions/database-backup/handler.ts"
     ]
    },
    {
@@ -154469,14 +154542,15 @@
   },
   "supabase/functions/_shared/auth.ts": {
    "path": "supabase/functions/_shared/auth.ts",
-   "lines": 90,
+   "lines": 136,
    "exports": [
     "type AuthContext",
     "type RoleContext",
     "function requireUser",
     "function roleAllowed",
     "function requireRole",
-    "function requireCronToken"
+    "function requireCronToken",
+    "function requireOwnerOrRole"
    ],
    "rpc": [
     "get_user_role"
@@ -154488,6 +154562,11 @@
    "status_values": [
     {
      "field": "role",
+     "value": "owner",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
      "value": "string",
      "kind": "compara"
     }
@@ -154495,6 +154574,9 @@
    "role_checks": [
     "role",
     "string"
+   ],
+   "rule_comments": [
+    "forma tambem nao pode virar papel nenhum por acidente."
    ],
    "doc": "Autenticacao compartilhada das edge functions. Antes desta etapa cada funcao que verificava o chamador reimplementava a checagem — e seis nao verificavam nada (achados A-013 a A-017). Aqui ficam os tres casos que as funcoes realmente precisam: usuario logado, usuario logado com papel especifico e ch …"
   },
@@ -157031,7 +157113,7 @@
   },
   "supabase/functions/_shared/testing/backend-falso.ts": {
    "path": "supabase/functions/_shared/testing/backend-falso.ts",
-   "lines": 125,
+   "lines": 149,
    "exports": [
     "type Registro",
     "type Falha",
@@ -157666,7 +157748,10 @@
   },
   "supabase/functions/approve-password-reset/index.ts": {
    "path": "supabase/functions/approve-password-reset/index.ts",
-   "lines": 162,
+   "lines": 137,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "password_reset_requests",
@@ -157690,12 +157775,8 @@
      "id"
     ]
    },
-   "rpc": [
-    "is_admin_user"
-   ],
    "env": [
     "APP_SITE_URL",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -157757,7 +157838,7 @@
     "Nao pode ser confundido com o 400 de JSON invalido.",
     "5. Valor acima do limite do schema."
    ],
-   "doc": "Contrato de corpo da edge approve-password-reset. A validacao acontece em index.ts:58 (`validateBody` com `ApprovePasswordResetBodySchema`, de `_shared/numeric-body-schemas.ts:114`), DEPOIS do 401 de Authorization (index.ts:24), do 401 de sessao (index.ts:37) e do 403 de admin (index.ts:51). Por iss …",
+   "doc": "Contrato de corpo da edge approve-password-reset. A validacao acontece em index.ts:58 (`validateBody` com `ApprovePasswordResetBodySchema`, de `_shared/numeric-body-schemas.ts:114`), DEPOIS do 401 de Authorization (index.ts:24), do 401 de sessao (index.ts:37) e do 403 de admin (o `requireRole` do `_ …",
    "tests": [
     "approve-password-reset: payload valido passa no schema",
     "approve-password-reset (handler): payload valido aprova e responde 200",
@@ -158638,9 +158719,12 @@
     "check-dnc: normaliza telefone removendo não-numéricos (contrato)"
    ]
   },
-  "supabase/functions/check-goals/index.ts": {
-   "path": "supabase/functions/check-goals/index.ts",
-   "lines": 300,
+  "supabase/functions/check-goals/handler.ts": {
+   "path": "supabase/functions/check-goals/handler.ts",
+   "lines": 283,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "dashboard_goals",
@@ -158700,7 +158784,6 @@
     ]
    },
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -158769,6 +158852,22 @@
    ],
    "pagination": [
     "1"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/check-goals/index.ts": {
+   "path": "supabase/functions/check-goals/index.ts",
+   "lines": 4
+  },
+  "supabase/functions/check-goals/__tests__/papel.test.ts": {
+   "path": "supabase/functions/check-goals/__tests__/papel.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "doc": "E196: a funcao usa chave de servico depois de `requireUser`; antes so o `getUser` manual conferia o token e nenhum papel era exigido. Aqui se prova que sem token nao passa (401) e que qualquer papel logado passa. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "check-goals: sem Bearer responde 401",
+    "check-goals: token invalido responde 401",
+    "check-goals: usuario logado passa da conferencia de acesso"
    ],
    "uses_service_role": true
   },
@@ -159230,9 +159329,12 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/compute-deal-health/index.ts": {
-   "path": "supabase/functions/compute-deal-health/index.ts",
-   "lines": 115,
+  "supabase/functions/compute-deal-health/handler.ts": {
+   "path": "supabase/functions/compute-deal-health/handler.ts",
+   "lines": 108,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "deals",
@@ -159289,9 +159391,13 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/compute-deal-health/index.ts": {
+   "path": "supabase/functions/compute-deal-health/index.ts",
+   "lines": 4
+  },
   "supabase/functions/compute-deal-health/__tests__/contrato.test.ts": {
    "path": "supabase/functions/compute-deal-health/__tests__/contrato.test.ts",
-   "lines": 164,
+   "lines": 166,
    "is_test": true,
    "rule_comments": [
     "// A validacao de corpo acontece em `validateBody(req, ComputeDealHealthBodySchema, ...)`",
@@ -159332,6 +159438,18 @@
     "compute-deal-health: composição ponderada respeita pesos",
     "compute-deal-health: probability default = 50 quando ausente"
    ]
+  },
+  "supabase/functions/compute-deal-health/__tests__/papel.test.ts": {
+   "path": "supabase/functions/compute-deal-health/__tests__/papel.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "doc": "E196: a funcao usa chave de servico depois de `requireUser`; antes so o `getUser` manual conferia o token e nenhum papel era exigido. Aqui se prova que sem token nao passa (401) e que qualquer papel logado passa. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "compute-deal-health: sem Bearer responde 401",
+    "compute-deal-health: token invalido responde 401",
+    "compute-deal-health: usuario logado passa da conferencia de acesso"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/data-lake-flush/index.ts": {
    "path": "supabase/functions/data-lake-flush/index.ts",
@@ -159455,29 +159573,20 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/database-backup/index.ts": {
-   "path": "supabase/functions/database-backup/index.ts",
-   "lines": 101,
+  "supabase/functions/database-backup/handler.ts": {
+   "path": "supabase/functions/database-backup/handler.ts",
+   "lines": 71,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
-    {
-     "table": "user_roles",
-     "op": "select"
-    },
     {
      "table": "audit_logs",
      "op": "insert"
     }
    ],
-   "table_cols": {
-    "user_roles": [
-     "is_active",
-     "role",
-     "user_id"
-    ]
-   },
    "dyn_from": 1,
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -159486,59 +159595,75 @@
      "field": "status",
      "value": "completed",
      "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "filtra"
     }
+   ],
+   "doc": "Corpo da funcao separado de `index.ts` so para ser testavel: `index.ts` chama `Deno.serve` no topo do modulo, entao importa-lo em teste subiria uma porta. O corpo veio inteiro de `index.ts`; alem do transporte, entrou so a conferencia de papel do chamador pelo helper comum (E196).",
+   "uses_service_role": true
+  },
+  "supabase/functions/database-backup/index.ts": {
+   "path": "supabase/functions/database-backup/index.ts",
+   "lines": 5,
+   "doc": "Transporte: so registra o corpo. Ver `handler.ts`."
+  },
+  "supabase/functions/database-backup/__tests__/papel.test.ts": {
+   "path": "supabase/functions/database-backup/__tests__/papel.test.ts",
+   "lines": 61,
+   "is_test": true,
+   "doc": "E196: o backup le contagens e grava auditoria com chave de servico; antes so olhava `user_roles` direto. Agora so admin passa, conferido por `requireRole`. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "database-backup: sem Bearer responde 401",
+    "database-backup: quem nao e admin recebe 403",
+    "database-backup: admin roda e a auditoria leva quem chamou",
+    "database-backup: papel ilegivel no banco falha fechado (500)"
    ],
    "uses_service_role": true
   },
-  "supabase/functions/database-cleanup/index.ts": {
-   "path": "supabase/functions/database-cleanup/index.ts",
-   "lines": 85,
+  "supabase/functions/database-cleanup/handler.ts": {
+   "path": "supabase/functions/database-cleanup/handler.ts",
+   "lines": 55,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
-    {
-     "table": "user_roles",
-     "op": "select"
-    },
     {
      "table": "audit_logs",
      "op": "insert"
     }
    ],
-   "table_cols": {
-    "user_roles": [
-     "is_active",
-     "role",
-     "user_id"
-    ]
-   },
    "rpc": [
     "cleanup_expired_challenges",
     "cleanup_old_logs"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "filtra"
-    }
-   ],
    "rule_comments": [
     "Alerta, tentativa de login e bloqueio de conta sao registro: nao se apagam (regra do dono)."
+   ],
+   "doc": "Corpo da funcao separado de `index.ts` so para ser testavel: `index.ts` chama `Deno.serve` no topo do modulo, entao importa-lo em teste subiria uma porta. O corpo veio inteiro de `index.ts`; alem do transporte, entrou so a conferencia de papel do chamador pelo helper comum (E196).",
+   "uses_service_role": true
+  },
+  "supabase/functions/database-cleanup/index.ts": {
+   "path": "supabase/functions/database-cleanup/index.ts",
+   "lines": 5,
+   "doc": "Transporte: so registra o corpo. Ver `handler.ts`."
+  },
+  "supabase/functions/database-cleanup/__tests__/papel.test.ts": {
+   "path": "supabase/functions/database-cleanup/__tests__/papel.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "doc": "E196: a limpeza apaga registro com chave de servico; antes so olhava `user_roles` direto. Agora so admin passa, conferido por `requireRole`. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "database-cleanup: sem Bearer responde 401",
+    "database-cleanup: quem nao e admin recebe 403",
+    "database-cleanup: admin roda e registra a auditoria"
    ],
    "uses_service_role": true
   },
   "supabase/functions/database-cleanup/__tests__/registros.test.ts": {
    "path": "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-   "lines": 32,
+   "lines": 35,
    "is_test": true,
    "doc": "O botao \"Limpeza do Banco\" so tira contador tecnico: registro de login, alerta e bloqueio ficam.",
    "tests": [
@@ -159903,10 +160028,11 @@
     "embed-kb-article: preflight OPTIONS responde com CORS da origem permitida"
    ]
   },
-  "supabase/functions/enforce-sla/index.ts": {
-   "path": "supabase/functions/enforce-sla/index.ts",
-   "lines": 250,
+  "supabase/functions/enforce-sla/handler.ts": {
+   "path": "supabase/functions/enforce-sla/handler.ts",
+   "lines": 225,
    "exports": [
+    "function handler",
     "const STATUS_AVALIADOS",
     "function pickPolicy"
    ],
@@ -159973,7 +160099,6 @@
     ]
    },
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -159998,14 +160123,21 @@
     "2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o",
     "* `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era",
     "`sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua",
-    "protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento.",
-    "entao a anon key publica nao pode ser suficiente para invoca-las."
+    "protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento."
    ],
    "uses_service_role": true
   },
+  "supabase/functions/enforce-sla/index.ts": {
+   "path": "supabase/functions/enforce-sla/index.ts",
+   "lines": 8,
+   "rule_comments": [
+    "(o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
+   ],
+   "doc": "Transporte da enforce-sla: o corpo vive em `handler.ts`, que e importavel em teste (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
+  },
   "supabase/functions/enforce-sla/__tests__/index.test.ts": {
    "path": "supabase/functions/enforce-sla/__tests__/index.test.ts",
-   "lines": 157,
+   "lines": 159,
    "is_test": true,
    "rule_comments": [
     "A regra que protege quem resolveu no prazo tem de continuar valendo agora",
@@ -160031,7 +160163,7 @@
   },
   "supabase/functions/enroll-voice/handler.ts": {
    "path": "supabase/functions/enroll-voice/handler.ts",
-   "lines": 115,
+   "lines": 102,
    "exports": [
     "function handler"
    ],
@@ -160059,12 +160191,12 @@
     ]
    },
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "rule_comments": [
-    "e as falhas de validacao passaram a sair no formato unico de `_shared/contract.ts`"
+    "e as falhas de validacao passaram a sair no formato unico de `_shared/contract.ts`",
+    "chama tem papel de gestao. A conferencia vem antes de gastar rate limit."
    ],
    "doc": "Corpo do handler da edge enroll-voice, separado de `index.ts` so para ser testavel: `index.ts` chama `serve(...)` no topo do modulo, entao importa-lo em teste subiria uma porta. O corpo veio inteiro de `index.ts`; alem da mudanca de transporte, so entraram as desta etapa — o schema de corpo saiu par …",
    "uses_service_role": true
@@ -160104,7 +160236,7 @@
   },
   "supabase/functions/enroll-voice/__tests__/contrato.test.ts": {
    "path": "supabase/functions/enroll-voice/__tests__/contrato.test.ts",
-   "lines": 188,
+   "lines": 195,
    "is_test": true,
    "rule_comments": [
     "nem era JSON virava 500 no catch generico. Agora toda falha de validacao de corpo"
@@ -160124,6 +160256,19 @@
     "enroll-voice: corpo nao-objeto devolve 422 em _body",
     "enroll-voice: corpo nao-JSON devolve 400 INVALID_JSON",
     "enroll-voice: corpo ausente devolve 400 INVALID_JSON"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/enroll-voice/__tests__/papel.test.ts": {
+   "path": "supabase/functions/enroll-voice/__tests__/papel.test.ts",
+   "lines": 68,
+   "is_test": true,
+   "doc": "E196: cadastrar voz mexe em biometria com chave de servico. Antes bastava estar logado; agora so o dono (user_id do corpo) ou um papel de gestao passa. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "enroll-voice: sem Bearer responde 401",
+    "enroll-voice: usuario comum nao cadastra voz de outro (403)",
+    "enroll-voice: usuario comum cadastra a propria voz",
+    "enroll-voice: papel de gestao cadastra voz de qualquer usuario"
    ],
    "uses_service_role": true
   },
@@ -160152,15 +160297,11 @@
   },
   "supabase/functions/export-data-lake/handler.ts": {
    "path": "supabase/functions/export-data-lake/handler.ts",
-   "lines": 98,
+   "lines": 92,
    "exports": [
     "function handler"
    ],
    "tables": [
-    {
-     "table": "user_roles",
-     "op": "select"
-    },
     {
      "table": "data_lake_exports",
      "op": "insert,select"
@@ -160179,11 +160320,6 @@
     }
    ],
    "table_cols": {
-    "user_roles": [
-     "is_active",
-     "role",
-     "user_id"
-    ],
     "data_lake_exports": [
      "id"
     ]
@@ -160193,7 +160329,6 @@
     "data-lake-exports"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -160217,11 +160352,6 @@
      "field": "status",
      "value": "completed",
      "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "filtra"
     }
    ],
    "rule_comments": [
@@ -161581,7 +161711,7 @@
   },
   "supabase/functions/ldap-sync/handler.ts": {
    "path": "supabase/functions/ldap-sync/handler.ts",
-   "lines": 387,
+   "lines": 375,
    "exports": [
     "function handler"
    ],
@@ -161593,10 +161723,6 @@
     {
      "table": "audit_logs",
      "op": "insert"
-    },
-    {
-     "table": "user_roles",
-     "op": "select"
     },
     {
      "table": "system_settings",
@@ -161624,11 +161750,6 @@
      "key",
      "value"
     ],
-    "user_roles": [
-     "is_active",
-     "role",
-     "user_id"
-    ],
     "audit_logs": [
      "action",
      "created_at",
@@ -161642,13 +161763,11 @@
     ]
    },
    "rpc": [
-    "is_admin_user",
     "ldap_bind_password_read",
     "ldap_bind_password_upsert"
    ],
    "env": [
     "LDAP_ALLOW_SELF_SIGNED",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -161675,11 +161794,6 @@
      "field": "status",
      "value": "success",
      "kind": "escreve"
-    },
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "filtra"
     }
    ],
    "doc": "Corpo da edge ldap-sync, separado de `index.ts` so para ser testavel: `index.ts` chama `serve(...)` no topo do modulo, entao importa-lo em teste subiria uma porta e o 422/400 do contrato de corpo ficava com cobertura zero. O corpo veio inteiro de `index.ts`, sem uma linha de logica alterada: so o tr …",
@@ -161694,15 +161808,14 @@
   },
   "supabase/functions/ldap-sync/__tests__/contrato.test.ts": {
    "path": "supabase/functions/ldap-sync/__tests__/contrato.test.ts",
-   "lines": 276,
+   "lines": 277,
    "is_test": true,
    "rule_comments": [
     "// A validacao acontece em handler.ts (`validateBody` com `LdapSyncBodySchema`,",
     "\"supabaseKey is required\" e tudo viraria 500 em vez de 422.",
-    "`is_admin_user` verdadeiro: sem isso o handler para no 403 antes da validacao.",
     "Nao ha enum no schema: qualquer string de ate 30 chars passa a validacao."
    ],
-   "doc": "Contrato de corpo da edge ldap-sync. A validacao acontece em handler.ts (`validateBody` com `LdapSyncBodySchema`, de `_shared/numeric-body-schemas.ts:108`), DEPOIS do 401 de Authorization, do 401 de sessao e do 403 de admin. Por isso todo teste manda Authorization e o cenario responde `is_admin_user …",
+   "doc": "Contrato de corpo da edge ldap-sync. A validacao acontece em handler.ts (`validateBody` com `LdapSyncBodySchema`, de `_shared/numeric-body-schemas.ts:108`), DEPOIS do 401 de Authorization, do 401 de sessao e do 403 de admin. Por isso todo teste manda Authorization e o cenario responde papel admin em …",
    "tests": [
     "ldap-sync: payload valido passa no schema",
     "ldap-sync (handler): action get-config responde 200 com a configuracao",
@@ -162377,9 +162490,12 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/record-consent/index.ts": {
-   "path": "supabase/functions/record-consent/index.ts",
-   "lines": 100,
+  "supabase/functions/record-consent/handler.ts": {
+   "path": "supabase/functions/record-consent/handler.ts",
+   "lines": 101,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "user_profiles",
@@ -162397,7 +162513,6 @@
     ]
    },
    "rpc": [
-    "is_admin_user",
     "log_audit_event"
    ],
    "env": [
@@ -162405,6 +162520,14 @@
     "SUPABASE_URL"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/record-consent/index.ts": {
+   "path": "supabase/functions/record-consent/index.ts",
+   "lines": 6,
+   "rule_comments": [
+    "(o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
+   ],
+   "doc": "Transporte da record-consent: o corpo vive em `handler.ts`, que e importavel em teste (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
   },
   "supabase/functions/record-consent/schema.ts": {
    "path": "supabase/functions/record-consent/schema.ts",
@@ -162425,7 +162548,7 @@
   },
   "supabase/functions/record-consent/__tests__/contrato.test.ts": {
    "path": "supabase/functions/record-consent/__tests__/contrato.test.ts",
-   "lines": 210,
+   "lines": 212,
    "is_test": true,
    "rule_comments": [
     "`400 { code: \"BAD_REQUEST\", error: \"Validation failed\", details: {...} }` — formato"
@@ -162449,7 +162572,7 @@
   },
   "supabase/functions/record-consent/__tests__/index.test.ts": {
    "path": "supabase/functions/record-consent/__tests__/index.test.ts",
-   "lines": 92,
+   "lines": 96,
    "is_test": true,
    "rule_comments": [
     "titular autorizou contato. Um bug aqui nao quebra a tela, gera multa."
@@ -162463,6 +162586,18 @@
     "record-consent: consent_type fora do enum nao e aceito",
     "record-consent: JSON quebrado nao vira 200"
    ]
+  },
+  "supabase/functions/record-consent/__tests__/papel.test.ts": {
+   "path": "supabase/functions/record-consent/__tests__/papel.test.ts",
+   "lines": 66,
+   "is_test": true,
+   "doc": "E196: o record-consent grava prova legal com chave de servico. Antes bastava estar logado; agora o papel tem que vir de get_user_role (requireRole). Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "record-consent: sem Bearer responde 401",
+    "record-consent: usuario sem papel de gestao nao grava (403)",
+    "record-consent: admin e supervisor passam da checagem de papel"
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/redact-sensitive-audio/handler.ts": {
    "path": "supabase/functions/redact-sensitive-audio/handler.ts",
@@ -163178,9 +163313,12 @@
     "send-notification: contemHtml barra markup e libera texto comum"
    ]
   },
-  "supabase/functions/send-survey/index.ts": {
-   "path": "supabase/functions/send-survey/index.ts",
-   "lines": 106,
+  "supabase/functions/send-survey/handler.ts": {
+   "path": "supabase/functions/send-survey/handler.ts",
+   "lines": 79,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "surveys",
@@ -163199,19 +163337,23 @@
     ]
    },
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
-   ],
-   "rule_comments": [
-    "entao a anon key publica nao pode ser suficiente para invoca-las."
    ],
    "doc": "Send a survey trigger record (in-app notification) — channel delivery handled elsewhere",
    "uses_service_role": true
   },
+  "supabase/functions/send-survey/index.ts": {
+   "path": "supabase/functions/send-survey/index.ts",
+   "lines": 6,
+   "rule_comments": [
+    "(o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
+   ],
+   "doc": "Transporte da send-survey: o corpo vive em `handler.ts`, que e importavel em teste (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta)."
+  },
   "supabase/functions/send-survey/__tests__/contrato.test.ts": {
    "path": "supabase/functions/send-survey/__tests__/contrato.test.ts",
-   "lines": 197,
+   "lines": 200,
    "is_test": true,
    "rule_comments": [
     "contrato: corpo `{}` e `survey_id: \"\"` passam a validacao e morrem na regra de negocio de",
@@ -163240,7 +163382,7 @@
   },
   "supabase/functions/sip-config/handler.ts": {
    "path": "supabase/functions/sip-config/handler.ts",
-   "lines": 171,
+   "lines": 161,
    "exports": [
     "function handler"
    ],
@@ -163269,7 +163411,6 @@
     "SIP_PASSWORD",
     "SIP_SERVER",
     "SIP_USERNAME",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -163795,9 +163936,12 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/translate-summary/index.ts": {
-   "path": "supabase/functions/translate-summary/index.ts",
-   "lines": 97,
+  "supabase/functions/translate-summary/handler.ts": {
+   "path": "supabase/functions/translate-summary/handler.ts",
+   "lines": 88,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "call_summaries",
@@ -163815,7 +163959,6 @@
     ]
    },
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -163837,6 +163980,10 @@
     }
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/translate-summary/index.ts": {
+   "path": "supabase/functions/translate-summary/index.ts",
+   "lines": 4
   },
   "supabase/functions/translate-summary/__tests__/contrato.test.ts": {
    "path": "supabase/functions/translate-summary/__tests__/contrato.test.ts",
@@ -163864,6 +164011,18 @@
     "translate-summary: corpo nao-objeto devolve 422 em _body",
     "translate-summary: corpo nao-JSON devolve 400 INVALID_JSON",
     "translate-summary: corpo ausente devolve 400 INVALID_JSON"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/translate-summary/__tests__/papel.test.ts": {
+   "path": "supabase/functions/translate-summary/__tests__/papel.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "doc": "E196: a funcao usa chave de servico depois de `requireUser`; antes so o `getUser` manual conferia o token e nenhum papel era exigido. Aqui se prova que sem token nao passa (401) e que qualquer papel logado passa. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "translate-summary: sem Bearer responde 401",
+    "translate-summary: token invalido responde 401",
+    "translate-summary: usuario logado passa da conferencia de acesso"
    ],
    "uses_service_role": true
   },
@@ -164052,9 +164211,12 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/validate-ip/index.ts": {
-   "path": "supabase/functions/validate-ip/index.ts",
-   "lines": 119,
+  "supabase/functions/validate-ip/handler.ts": {
+   "path": "supabase/functions/validate-ip/handler.ts",
+   "lines": 104,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "user_ip_restrictions",
@@ -164098,6 +164260,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/validate-ip/index.ts": {
+   "path": "supabase/functions/validate-ip/index.ts",
+   "lines": 4
+  },
   "supabase/functions/validate-ip/__tests__/index.test.ts": {
    "path": "supabase/functions/validate-ip/__tests__/index.test.ts",
    "lines": 69,
@@ -164111,9 +164277,21 @@
     "validate-ip: clientIp null quando nenhum header presente"
    ]
   },
+  "supabase/functions/validate-ip/__tests__/papel.test.ts": {
+   "path": "supabase/functions/validate-ip/__tests__/papel.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "doc": "E196: a funcao usa chave de servico depois de `requireUser`; antes so o `getUser` manual conferia o token e nenhum papel era exigido. Aqui se prova que sem token nao passa (401) e que qualquer papel logado passa. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "validate-ip: sem Bearer responde 401",
+    "validate-ip: token invalido responde 401",
+    "validate-ip: usuario logado passa da conferencia de acesso"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/verify-voice/handler.ts": {
    "path": "supabase/functions/verify-voice/handler.ts",
-   "lines": 103,
+   "lines": 95,
    "exports": [
     "function handler"
    ],
@@ -164151,7 +164329,6 @@
     ]
    },
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -164164,7 +164341,7 @@
   },
   "supabase/functions/verify-voice/__tests__/contrato.test.ts": {
    "path": "supabase/functions/verify-voice/__tests__/contrato.test.ts",
-   "lines": 222,
+   "lines": 229,
    "is_test": true,
    "rule_comments": [
     "// A validacao de corpo acontece em `handler.ts:45` (`validateBody` com",
@@ -164191,11 +164368,26 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/voice-command/index.ts": {
-   "path": "supabase/functions/voice-command/index.ts",
-   "lines": 94,
+  "supabase/functions/verify-voice/__tests__/papel.test.ts": {
+   "path": "supabase/functions/verify-voice/__tests__/papel.test.ts",
+   "lines": 76,
+   "is_test": true,
+   "doc": "E196: verificar voz le a biometria com chave de servico. Antes bastava estar logado; agora so o dono (user_id/agent_id do corpo) ou um papel de gestao passa. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "verify-voice: sem Bearer responde 401",
+    "verify-voice: usuario comum nao verifica voz de outro (403)",
+    "verify-voice: usuario comum verifica a propria voz",
+    "verify-voice: papel de gestao verifica voz de qualquer usuario"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/voice-command/handler.ts": {
+   "path": "supabase/functions/voice-command/handler.ts",
+   "lines": 76,
+   "exports": [
+    "function handler"
+   ],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -164212,6 +164404,10 @@
     }
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/voice-command/index.ts": {
+   "path": "supabase/functions/voice-command/index.ts",
+   "lines": 4
   },
   "supabase/functions/voice-command/__tests__/contrato.test.ts": {
    "path": "supabase/functions/voice-command/__tests__/contrato.test.ts",
@@ -164238,6 +164434,18 @@
     "voice-command: corpo nao-objeto devolve 422 em _body",
     "voice-command: corpo nao-JSON devolve 400 INVALID_JSON",
     "voice-command: corpo ausente devolve 400 INVALID_JSON"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/voice-command/__tests__/papel.test.ts": {
+   "path": "supabase/functions/voice-command/__tests__/papel.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "doc": "E196: a funcao usa chave de servico depois de `requireUser`; antes so o `getUser` manual conferia o token e nenhum papel era exigido. Aqui se prova que sem token nao passa (401) e que qualquer papel logado passa. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "voice-command: sem Bearer responde 401",
+    "voice-command: token invalido responde 401",
+    "voice-command: usuario logado passa da conferencia de acesso"
    ],
    "uses_service_role": true
   },
@@ -164634,7 +164842,7 @@
   },
   "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
-   "lines": 46,
+   "lines": 54,
    "is_test": true,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -164762,7 +164970,7 @@
   },
   "supabase/functions/voip-executive-narrative/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-executive-narrative/__tests__/index.test.ts",
-   "lines": 77,
+   "lines": 83,
    "is_test": true,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -165054,7 +165262,7 @@
   },
   "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
-   "lines": 46,
+   "lines": 52,
    "is_test": true,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -165590,7 +165798,7 @@
   },
   "supabase/functions/voip-sla-report/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-sla-report/__tests__/index.test.ts",
-   "lines": 64,
+   "lines": 70,
    "is_test": true,
    "env": [
     "SUPABASE_ANON_KEY",
@@ -165610,7 +165818,7 @@
   },
   "supabase/functions/voip-trunks-healthcheck/index.test.ts": {
    "path": "supabase/functions/voip-trunks-healthcheck/index.test.ts",
-   "lines": 134,
+   "lines": 135,
    "is_test": true,
    "tests": [
     "voip-trunks-healthcheck: CORS handling",
@@ -165624,7 +165832,7 @@
   },
   "supabase/functions/voip-trunks-healthcheck/index.ts": {
    "path": "supabase/functions/voip-trunks-healthcheck/index.ts",
-   "lines": 401,
+   "lines": 386,
    "exports": [
     "function checkTrunk"
    ],
@@ -165668,17 +165876,12 @@
      "trunk_id"
     ]
    },
-   "rpc": [
-    "is_admin_user"
-   ],
    "env": [
     "FAILOVER_NOTIFY_TOKEN",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "Missing SUPABASE_ANON_KEY",
     "Missing environment variables"
    ],
    "params": [
@@ -165793,17 +165996,32 @@
    "path": "supabase/functions/voip-trunks-healthcheck/sip-health_test.ts",
    "lines": 141
   },
+  "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts": {
+   "path": "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
+   "lines": 59,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SERVICE",
+     "value": "\"service-role-obviamente-falsa\""
+    }
+   ],
+   "doc": "E196: a medicao dos troncos escreve em `voip_trunks` e dispara o failover com chave de servico. O chamador de cron continua entrando pelo segredo do Vault; quem chama de fora so entra sendo admin, conferido por `requireRole`. Nada toca banco nem rede: o backend e falso (comBackendFalso).",
+   "tests": [
+    "voip-trunks-healthcheck: sem Bearer responde 401",
+    "voip-trunks-healthcheck: quem nao e admin nem cron recebe 403",
+    "voip-trunks-healthcheck: admin mede os troncos",
+    "voip-trunks-healthcheck: o dono do segredo de servico continua entrando"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/voip-trunks-manage/handler.ts": {
    "path": "supabase/functions/voip-trunks-manage/handler.ts",
-   "lines": 223,
+   "lines": 199,
    "exports": [
     "function handler"
    ],
    "tables": [
-    {
-     "table": "user_roles",
-     "op": "select"
-    },
     {
      "table": "voip_trunks",
      "op": "select"
@@ -165858,11 +166076,6 @@
     }
    ],
    "table_cols": {
-    "user_roles": [
-     "is_active",
-     "role",
-     "user_id"
-    ],
     "voip_trunks": [
      "created_at",
      "id",
@@ -165887,23 +166100,12 @@
      "version"
     ]
    },
-   "rpc": [
-    "is_admin_user"
-   ],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "Nao foi possivel gravar a senha do tronco no cofre (Vault). Tente novamente."
-   ],
-   "status_values": [
-    {
-     "field": "role",
-     "value": "admin",
-     "kind": "filtra"
-    }
    ],
    "doc": "Handler de voip-trunks-manage, separado de `index.ts` so para ser testavel: `index.ts` chama `serve(...)` no topo do modulo, entao importa-lo em teste subiria uma porta de verdade. O corpo veio inteiro de `index.ts`, sem uma linha de logica alterada — so a mudanca de transporte (o handler anonimo do …",
    "temporal": [
@@ -165917,7 +166119,7 @@
   },
   "supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts": {
    "path": "supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts",
-   "lines": 246,
+   "lines": 247,
    "is_test": true,
    "rule_comments": [
     "passar a fiacao errada (validacao removida, ou 422 trocado por outro formato).",
@@ -169886,10 +170088,77 @@
   }
  },
  "git": {
-  "sha": "4885b2fa12122070eba47679b88da983577976c0",
+  "sha": "271c8a553d590d576c5bd22cb6e4a410c8f14a81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "271c8a5",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "test: tipos do teste de papel em verify-voice (E196) (#997)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "supabase/functions/_shared/auth.ts",
+     "supabase/functions/_shared/testing/backend-falso.ts",
+     "supabase/functions/approve-password-reset/__tests__/contrato.test.ts",
+     "supabase/functions/approve-password-reset/index.ts",
+     "supabase/functions/check-goals/__tests__/papel.test.ts",
+     "supabase/functions/check-goals/handler.ts",
+     "supabase/functions/check-goals/index.ts",
+     "supabase/functions/compute-deal-health/__tests__/contrato.test.ts",
+     "supabase/functions/compute-deal-health/__tests__/papel.test.ts",
+     "supabase/functions/compute-deal-health/handler.ts",
+     "supabase/functions/compute-deal-health/index.ts",
+     "supabase/functions/database-backup/__tests__/papel.test.ts",
+     "supabase/functions/database-backup/handler.ts",
+     "supabase/functions/database-backup/index.ts",
+     "supabase/functions/database-cleanup/__tests__/papel.test.ts",
+     "supabase/functions/database-cleanup/__tests__/registros.test.ts",
+     "supabase/functions/database-cleanup/handler.ts",
+     "supabase/functions/database-cleanup/index.ts",
+     "supabase/functions/enforce-sla/__tests__/index.test.ts",
+     "supabase/functions/enforce-sla/handler.ts",
+     "supabase/functions/enforce-sla/index.ts",
+     "supabase/functions/enroll-voice/__tests__/contrato.test.ts",
+     "supabase/functions/enroll-voice/__tests__/papel.test.ts",
+     "supabase/functions/enroll-voice/handler.ts",
+     "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
+     "supabase/functions/export-data-lake/handler.ts",
+     "supabase/functions/ldap-sync/__tests__/contrato.test.ts",
+     "supabase/functions/ldap-sync/handler.ts",
+     "supabase/functions/record-consent/__tests__/contrato.test.ts",
+     "supabase/functions/record-consent/__tests__/index.test.ts",
+     "supabase/functions/record-consent/__tests__/papel.test.ts",
+     "supabase/functions/record-consent/handler.ts",
+     "supabase/functions/record-consent/index.ts",
+     "supabase/functions/send-survey/__tests__/contrato.test.ts",
+     "supabase/functions/send-survey/handler.ts",
+     "supabase/functions/send-survey/index.ts",
+     "supabase/functions/sip-config/handler.ts",
+     "supabase/functions/translate-summary/__tests__/papel.test.ts",
+     "supabase/functions/translate-summary/handler.ts",
+     "supabase/functions/translate-summary/index.ts",
+     "supabase/functions/validate-ip/__tests__/papel.test.ts",
+     "supabase/functions/validate-ip/handler.ts",
+     "supabase/functions/validate-ip/index.ts",
+     "supabase/functions/verify-voice/__tests__/contrato.test.ts",
+     "supabase/functions/verify-voice/__tests__/papel.test.ts",
+     "supabase/functions/verify-voice/handler.ts",
+     "supabase/functions/voice-command/__tests__/papel.test.ts",
+     "supabase/functions/voice-command/handler.ts",
+     "supabase/functions/voice-command/index.ts",
+     "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
+     "supabase/functions/voip-executive-narrative/__tests__/index.test.ts",
+     "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
+     "supabase/functions/voip-sla-report/__tests__/index.test.ts",
+     "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
+     "supabase/functions/voip-trunks-healthcheck/index.test.ts",
+     "supabase/functions/voip-trunks-healthcheck/index.ts",
+     "supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts",
+     "supabase/functions/voip-trunks-manage/handler.ts"
+    ]
+   },
    {
     "sha": "4885b2f",
     "date": "2026-12-29",
@@ -170332,27 +170601,15 @@
      "supabase/migrations/manifest.json",
      "supabase/voltas/20261227_limpeza_diaria_pausada.sql"
     ]
-   },
-   {
-    "sha": "e758e72",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(avaliacoes): servidor consegue gravar avaliação em rascunho (#960)",
-    "files": [
-     "supabase/migrations/20261227060000_avaliacao_nasce_rascunho.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
-     "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/migrations/manifest.json",
+    "docs/edge-functions/README.md",
     9
    ],
    [
-    "docs/edge-functions/README.md",
+    "supabase/migrations/manifest.json",
     8
    ],
    [
@@ -170378,6 +170635,18 @@
    [
     "supabase/tests/transcricao_automatica_rls_test.sql",
     3
+   ],
+   [
+    "supabase/functions/database-cleanup/__tests__/registros.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/database-cleanup/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/sip-config/handler.ts",
+    2
    ],
    [
     "src/pages/Login.tsx",
@@ -170413,18 +170682,6 @@
    ],
    [
     "src/pages/__tests__/Recordings.pagination.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/__tests__/login.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/index.ts",
-    2
-   ],
-   [
-    "supabase/tests/registro_protegido_rls_test.sql",
     2
    ]
   ]
