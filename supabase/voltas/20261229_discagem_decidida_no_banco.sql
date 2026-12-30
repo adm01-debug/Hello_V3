@@ -109,7 +109,9 @@ end;
 $cd$;
 
 -- Acesso como estava: o usuario logado continua executando check_dnc (regra
--- anterior a esta etapa); pode_discar e a normalizacao somem por inteiro.
+-- anterior a esta etapa); pode_discar e a normalizacao somem por inteiro.-- O comentario da check_dnc nao existia antes (a copia da producao nao tem nenhum).
+comment on function public.check_dnc(text) is null;
+
 drop function if exists public.pode_discar(text);
 drop function if exists public.telefone_normalizado(text);
 
