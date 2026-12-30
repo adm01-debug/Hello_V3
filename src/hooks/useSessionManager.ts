@@ -142,23 +142,32 @@ export function useSessionManager() {
 
   const revokeSession = useCallback(async (sessionId: string) => {
     try {
-      const { error } = await supabase
+      // Apagar aqui encerra o login daquele aparelho no servidor (gatilho em
+      // migration 20261230130000_sessao_revogada_de_verdade.sql).
+      const { data, error } = await supabase
         .from('active_sessions')
-        .update({ is_active: false })
-        .eq('id', sessionId);
+        .delete()
+        .eq('id', sessionId)
+        .select('id');
 
       if (error) throw error;
 
+      // A propria sessao sai pelo navegador: sem a linha guardada nao ha como
+      // o servidor saber qual login encerrar (migration 20261230130000).
       if (sessionId === currentSessionId) {
         const { error: signOutError } = (await supabase.auth.signOut()) ?? {};
         if (signOutError) {
           logger.error('Falha ao encerrar a sessão no dispositivo', signOutError);
-          toast.warning('Sessão revogada no servidor, mas este navegador não confirmou a saída. Saia novamente para encerrar aqui.');
+          toast.warning('Sessão encerrada no servidor, mas este navegador não confirmou a saída. Saia novamente para encerrar aqui.');
         } else {
           toast.success('Sessão encerrada');
         }
+      } else if (!data || data.length === 0) {
+        toast.error('Sessão não revogada', {
+          description: 'Não foi possível identificar a sessão deste aparelho. Entre novamente nele e tente de novo.',
+        });
       } else {
-        toast.success('Sessão revogada');
+        toast.success('Sessão revogada', { description: 'Aquele aparelho foi desconectado.' });
         await loadSessions();
       }
     } catch (error: unknown) {
@@ -170,15 +179,23 @@ export function useSessionManager() {
     if (!user || !currentSessionId) return;
 
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('active_sessions')
-        .update({ is_active: false })
+        .delete()
         .eq('user_id', user.id)
-        .neq('id', currentSessionId);
+        .neq('id', currentSessionId)
+        .select('id');
 
       if (error) throw error;
 
-      toast.success('Todas as outras sessões foram encerradas');
+      const encerradas = data?.length ?? 0;
+      if (encerradas === 0) {
+        toast.info('Nenhum outro aparelho estava conectado');
+      } else {
+        toast.success(`${encerradas} ${encerradas === 1 ? 'sessão encerrada' : 'sessões encerradas'}`, {
+          description: 'Os outros aparelhos foram desconectados.',
+        });
+      }
       await loadSessions();
     } catch (error: unknown) {
       toast.error('Erro ao revogar sessões', { description: (error instanceof Error ? error.message : String(error)) });
