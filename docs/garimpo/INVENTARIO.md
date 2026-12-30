@@ -22,7 +22,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G10 | #94 fix: fuzz-test-runner exige admin e valida o alvo | C | 19 de 50 linhas amostradas NAO estao na main; ex.: `import fc from "https://esm.sh/fast-check";` |
 | G11 | #104 fix: conflitos de optimistic lock passam a ser registrados e purgados | C | 16 de 50 linhas amostradas NAO estao na main; ex.: `import { assert, assertEquals } from 'https://deno.land/std@0.224.0/as` |
 | G12 | #106 fix: acesso de admin quebrado - reconcilia as duas fontes de papel e c | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `useSipCall: () => ({ startCall: vi.fn(() => Promise.resolve(true)), en` |
-| G13 | #169 feat: persistir transcrições no banco e corrigir allTranscriptsRef (E0 | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `const { activeCalls, activeCallId, endCall, currentSession, endDbSessi` |
+| G13 | #169 feat: persistir transcrições no banco e corrigir allTranscriptsRef (E0 |  A  |  medido: 38 de 40 linhas significativas ja estao na main. O comentario E063 (empilhar antes do insert), a limpeza E071, a janela de 24h do hold-alert com `window_hours` e o `CallContext.tsx` estao todos la. E067 e comentario
 | G14 | #309 test: congela a validação de IP literal que a geo usa (resgate de outr | A | conferido linha a linha: 24 de 24 linhas amostradas ja estao na main (24 acrescentadas) |
 | G15 | #388 fix: tempo de espera da chamada passa a ser calculado a partir dos hol | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (78 acrescentadas) |
 | G16 | #389 fix: tempo de espera da chamada passa a ser calculado pelos hold_event | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (105 acrescentadas) |
@@ -49,23 +49,23 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G37 | #507 feat(geo): consulta de geolocalizacao unificada no servidor (etapa 228 | C | 4 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 282: o baseline da etapa 041 saiu (o que fica cresce). O job` |
 | G38 | #509 perf(banco): indice em call_sessions.created_at (etapa 241) | A | conferido linha a linha: 1 de 1 linhas amostradas ja estao na main (1 acrescentadas) |
 | G39 | #510 fix: gravar historico da reordenacao de favoritos so apos persistir (e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (115 acrescentadas) |
-| G40 | #513 feat: agregar ranking de qualidade e origens de alerta no banco (etapa | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `insert into public.voip_quality_alerts (created_at) values` |
-| G41 | #514 feat(status): agrega as duas consultas da pagina publica no banco (eta | C | 4 de 50 linhas amostradas NAO estao na main; ex.: `if not has_function_privilege('anon', format('public.%I(integer)', v_f` |
-| G42 | #515 feat(insights): agrega as metricas de insights de contato no banco (et | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `{ checked_at: new Date().toISOString(), reachable: true },` |
+| G40 | #513 feat: agregar ranking de qualidade e origens de alerta no banco (etapa |  A  |  a migration e os 15 arquivos ja estao na main, nenhum ausente 
+| G41 | #514 feat(status): agrega as duas consultas da pagina publica no banco (eta | C |  a migration ja esta na main; faltava SO o teste de gate. Recuperado sem alteracao para `supabase/tests/etapa_240_status_diario_publico_test.sql`, PR #1012, provado: 5 de 5 checks, exit 0 
+| G42 | #515 feat(insights): agrega as metricas de insights de contato no banco (et | C |  a migration ja esta na main; faltava SO o teste de gate. Recuperado sem alteracao para `supabase/tests/etapa_239_contact_insights_test.sql`, PR #1012, provado: 5 de 5 checks, exit 0 
 | G43 | #516 perf(banco): índice de call_quality_metrics derivado do uso medido (et | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `select 'agente ' // (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'b` |
 | G44 | #517 perf(banco): índices trigram para as buscas por substring reais (etapa | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (114 acrescentadas) |
 | G45 | #518 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
 | G46 | #520 infra(ci): Deno e setup-bun fixados por SHA, sem curl / sh (etapa 289, | C | 9 de 11 linhas amostradas NAO estao na main; ex.: `uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.` |
 | G47 | #522 infra(ci): guard do catálogo de edge functions (etapa 287, A-112) | C | 5 de 5 linhas amostradas NAO estao na main; ex.: `# O catalogo de docs/edge-functions/README.md e a fonte que o dono e o` |
 | G48 | #524 infra(deps): um lockfile so, npm publico, package-lock removido (etapa | C | 14 de 31 linhas amostradas NAO estao na main; ex.: `const regex = new RegExp(pattern);` |
-| G49 | #525 feat(admin): agrega no banco as listagens administrativas e os insight | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `expect(m.interactionsTrend.length).toBe(1); // agregado por dia devolv` |
+| G49 | #525 feat(admin): agrega no banco as listagens administrativas e os insight |  A  |  a migration e os 17 arquivos ja estao na main, nenhum ausente 
 | G50 | #526 fix(status): bucket de dia na pagina publica passa a usar UTC | C | 6 de 16 linhas amostradas NAO estao na main; ex.: `describe('Status — bucket de dia em UTC (etapa 240)', () => {` |
 | G51 | #530 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
 | G52 | #536 perf(banco): indice em call_sessions.created_at (etapa 241) — substitu | A | conferido linha a linha: 1 de 1 linhas amostradas ja estao na main (1 acrescentadas) |
 | G53 | #537 perf(banco): indice de call_quality_metrics derivado do uso medido (et | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `select 'agente ' // (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'b` |
 | G54 | #538 perf(banco): indices trigram para as buscas por substring reais (etapa | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (114 acrescentadas) |
 | G55 | #540 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
-| G56 | #541 feat(admin): agrega no banco as listagens administrativas (etapas 238  | C | 4 de 50 linhas amostradas NAO estao na main; ex.: `const { data: ranking, error: rErr } = await supabase.rpc('get_agent_q` |
+| G56 | #541 feat(admin): agrega no banco as listagens administrativas (etapas 238  |  A  |  a migration e os 17 arquivos ja estao na main, nenhum ausente 
 | G57 | #542 fix(scorecard): rubrica unica nas duas edges e avaliacao por IA nasce  | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `if (error) { toast.error("Erro ao atualizar a avaliação", { descriptio` |
 | G58 | #543 fix(best-time): calcular a melhor hora no fuso da operacao, nao em UTC | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (94 acrescentadas) |
 | G59 | #545 fix(db): remove os dois indices exatamente redundantes (etapa 138) | A | conferido linha a linha: 4 de 4 linhas amostradas ja estao na main (4 acrescentadas) |
@@ -73,24 +73,24 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G61 | #552 feat(ci): conferir se a migration esta aplicada pelo objeto (etapa 135 | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
 | G62 | #554 fix(banco): CHECK nas colunas governadas por regra (etapa 139) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (165 acrescentadas) |
 | G63 | #555 fix(banco): CHECK nas 13 colunas de tipo restantes (etapa 140) | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `SELECT id, 'inventado' FROM public.call_sessions LIMIT 1;` |
-| G64 | #556 feat(retencao): apaga logs antigos em lotes com prazo por classe (etap | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `values ('velho@retencao.test', false, now() - interval '200 days'),` |
+| G64 | #556 feat(retencao): apaga logs antigos em lotes com prazo por classe (etap |  A  |  todas as migrations e todos os arquivos ja existem na main, no caminho exato (diff de arquivos ausentes = 0) 
 | G65 | #558 feat(scorecard): uma rubrica só para as duas rotas de avaliação (etapa | C | 24 de 50 linhas amostradas NAO estao na main; ex.: `/** Percentual 0-100 do total sobre o maximo pontuado. 0 quando nada f` |
 | G66 | #562 fix(fila): um limiar e uma janela para o nivel de servico (etapa 103) | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `WHERE table_schema='public' AND table_name='queue_metrics_settings'` |
-| G67 | #564 fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (et | C | 9 de 50 linhas amostradas NAO estao na main; ex.: `const STATUS_AVALIADOS = ['open', 'pending', 'snoozed', 'closed'];` |
+| G67 | #564 fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (et |  A  |  todos os 6 arquivos do PR ja existem na main, nenhum ausente; nao tem migration 
 | G68 | #565 test(banco): suite de RLS 52/52 em Postgres descartavel (etapa 053) | C | 9 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 053: a imagem oficial ja traz auth.users, entao o shim acima n` |
 | G69 | #567 feat(voip): senha de tronco SIP so no Vault e remocao do XOR (etapas 0 | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (137 acrescentadas) |
 | G70 | #569 feat(infra): CSP bloqueante com a lista levantada do bundle (etapa 026 | A | o PR nao acrescenta nenhuma linha de codigo |
 | G71 | #570 feat: etapas de banco e indices (incorpora #536-#564) | C | 7 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
 | G72 | #571 fix(banco): etapa 241 — índice de call_sessions.created_at decidido co | C | 5 de 37 linhas amostradas NAO estao na main; ex.: `select count(*), count(*) filter (where created_at is not null and sta` |
 | G73 | #572 fix(infra): fila de migrations não pode marcar como aplicado por slug  | C | 23 de 50 linhas amostradas NAO estao na main; ex.: `# `// true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pip` |
-| G74 | #573 fix(banco): restringe a authenticated as 6 policies que anon ainda ava | C | 2 de 24 linhas amostradas NAO estao na main; ex.: `alter policy "Users can view versions" on public.entity_versions to au` |
+| G74 | #573 fix(banco): restringe a authenticated as 6 policies que anon ainda ava |  A  |  a main faz o mesmo em `20261205161000`, lendo os nomes do catalogo (pega policy renomeada). Medido em producao: 6/6 policies de `entity_versions` e `saved_filters` estao `to authenticated`, zero para `anon` 
 | G75 | #574 fix(banco): etapas 242 e 243 registradas no repositorio + progresso de | A | conferido linha a linha: 10 de 10 linhas amostradas ja estao na main (10 acrescentadas) |
-| G76 | #575 feat(etapa022): senha SIP so no Vault e remocao da coluna XOR | C | 1 de 27 linhas amostradas NAO estao na main; ex.: `raise exception 'etapa 022: % tronco(s) com senha legada e sem segredo` |
+| G76 | #575 feat(etapa022): senha SIP so no Vault e remocao da coluna XOR |  A  |  medido em producao: a coluna `sip_password_encrypted` nao existe; 2/2 troncos com segredo no Vault; nenhum codigo le a coluna. A main removeu em `20261204340000` linha 199 com guard de orfao 
 | G77 | #577 feat(banco): derruba a coluna XOR da senha de tronco SIP (regra 8) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (137 acrescentadas) |
 | G78 | #578 feat(banco): derruba a coluna XOR da senha de tronco SIP (etapas 018/0 | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (123 acrescentadas) |
 | G79 | #579 fix(banco): recupera migrations das etapas 139/140/147/255 que ficaram | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `SELECT id, 'inventado' FROM public.call_sessions LIMIT 1;` |
 | G80 | #582 feat(ci): conferir se a migration esta aplicada pelo objeto (etapa 135 | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
-| G81 | #583 feat(admin): agregar no banco as metricas das telas de auditoria (etap | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `const { data: ranking, error: rErr } = await supabase.rpc('get_agent_q` |
+| G81 | #583 feat(admin): agregar no banco as metricas das telas de auditoria (etap |  A  |  a migration e os 17 arquivos ja estao na main, nenhum ausente 
 | G82 | #584 fix(db): agregacoes das listagens administrativas (etapa 238, regra 8  | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (466 acrescentadas) |
 | G83 | #586 fix(db): limiar do nivel de servico numa configuracao so (etapa 103, r | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `RAISE NOTICE '1/3 pulado: a coluna do limiar ainda nao existe neste ba` |
 | G84 | #589 fix(db): recupera as migrations de indices que ficaram fora da main (e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (297 acrescentadas) |
@@ -107,7 +107,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G95 | #605 fix(banco): policies restantes deixam de ser avaliadas por anon (etapa | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (57 acrescentadas) |
 | G96 | #606 chore(edge): remove check-dnc e check-calling-hours; a regra continua  | A | o PR nao acrescenta nenhuma linha de codigo |
 | G97 | #607 fix(hold-events): fecha orfaos preservando a linha e agenda consumo da | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (85 acrescentadas) |
-| G98 | #608 fix(db): freio do discador usa a mesma taxa de abandono do painel (eta | C | 12 de 50 linhas amostradas NAO estao na main; ex.: `COUNT(*) FILTER (WHERE status IN ('completed', 'abandoned')), 0` |
+| G98 | #608 fix(db): freio do discador usa a mesma taxa de abandono do painel (eta |  A  |  e a mesma entrega da #628: `20261205000000_abandono_formula_unica.sql` esta na main e o teste e identico ao recuperado na PR #1011, ja provado em Postgres descartavel 
 | G99 | #609 feat(infra): CSP bloqueante e cabecalhos de seguranca completos no dep | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
 | G100 | #610 test(banco): suite de RLS 55/55 em Postgres descartavel (etapa 053 --  | C | 10 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 053: prova que o repositorio cria o banco do zero. Sem isso, m` |
 | G101 | #620 feat(infra): CSP bloqueante e cabecalhos completos no deploy (etapa 02 | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
@@ -115,7 +115,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G103 | #622 fix(banco): recria o limiar unico do nivel de servico (etapa 103) | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `RAISE NOTICE '1/3 pulado: a coluna do limiar ainda nao existe neste ba` |
 | G104 | #623 fix(banco): transição de scorecard no banco + DDL de constraint (recup | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (117 acrescentadas) |
 | G105 | #624 fix(banco): agenda SLA e health check do tronco, retenção por classe e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (445 acrescentadas) |
-| G106 | #625 test(banco): suíte de RLS roda completa em Postgres descartável (etapa | C | 13 de 50 linhas amostradas NAO estao na main; ex.: `# A imagem oficial supabase/postgres tem supabase_admin como superusua` |
+| G106 | #625 test(banco): suíte de RLS roda completa em Postgres descartável (etapa |  A  |  os 12 arquivos ja estao na main (suite de RLS em Postgres descartavel), nenhum ausente; nao tem migration 
 | G107 | #626 ci: guard da CSP bloqueante e conferência de migration pelo objeto (et | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
 | G108 | #627 ci(migrations): fila não pode considerar aplicado o que só tem slug ig | C | 23 de 25 linhas amostradas NAO estao na main; ex.: `# `// true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pip` |
 | G109 | #628 fix(banco): lote final de recuperação — cron de SLA e tronco, retenção | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
@@ -156,11 +156,11 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G139 | 5 ramos `feat-ia-com-reserva-*` (27/12) | A | o teto diario JA esta na main: `20261227050000_teto_diario_ia.sql` (`public.ia_reservar`) e `_shared/ai-chat.ts` central — arquitetura superior a dos ramos, que cobriam 13 funcoes uma a uma |
 | G140 | 4 edges chamam IA sem passar pelo teto: embed-kb-article, generate-coaching, generate-meeting-summary, ocr-virtual-fax | C | 2 tem codigo pronto em ramo (generate-coaching, generate-meeting-summary); as outras 2 sao trabalho novo. Retomar com `_shared/ai-chat.ts` da main |
 | G141 | PR #943 (`copilot/fila-192`) | E | regressao: apaga `carregarGravacao()` que a main tem desde a #944 |
-| G142 | stash: 1 linha em `supabase/voltas/20261229_discagem_decidida_no_banco.sql` | C | conteudo unico nao esta na main |
-| G143 | stash: `verify-voice/__tests__/papel.test.ts` (75 linhas) e `handler.ts`, 4 arquivos | C | teste novo de papel nao esta na main |
-| G144 | stash: 12 linhas em `20261129220000_queue_health_watchdog.sql` | C | ajuste nao esta na main |
+| G142 | stash: 1 linha em `supabase/voltas/20261229_discagem_decidida_no_banco.sql` | E | e uma linha de DEBUG (`raise notice 'VOLTA_DEBUG:%'`) que sobe em `voltas/`, script de volta manual, nao migration. Nao vai para a main |
+| G143 | stash: `verify-voice/__tests__/papel.test.ts` (75 linhas) e `handler.ts`, 4 arquivos | A | medido: `supabase/functions/verify-voice/__tests__/papel.test.ts` na main tem 75 linhas, os MESMOS 4 testes do stash (diferenca = 0). Absorvida |
+| G144 | stash: 12 linhas em `20261129220000_queue_health_watchdog.sql` | E | WIP quebrado: declara `v_inseridos` e nunca incrementa, entao `v_notificacoes` fica sempre 0. Contador nunca funciona |
 | G145 | stash: 24 arquivos, -620 linhas (resgate de 06/12) | B | e um revert do que virou a main; conteudo ja esta la |
-| G146 | stash: `src/hooks/useScorecards.ts` (22/-18) | C | refatoracao nao esta na main |
+| G146 | stash: `src/hooks/useScorecards.ts` (22/-18) | E | REGRESSAO: remove a checagem de `atualizado.length === 0` (RLS sem policy devolve 0 linhas sem erro, e o botao diria "aprovada" sem ter aprovado nada) e o `canTransitionScorecard`. A main ja tem versao melhor |
 
 ## F3 — arquivos apagados na historia inteira e ausentes hoje
 
