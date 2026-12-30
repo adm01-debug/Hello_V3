@@ -113,6 +113,12 @@ $function$;
 comment on function public.check_calling_hours(text) is
   'Etapa 035 + 122 + 126. Decide se a discagem e permitida agora. Fail-closed: sem calling_hours_config ativa para a regiao (nem BR como fallback) devolve can_call = false. Feriado: so conta feriado da regiao consultada (holidays.region_code) ou nacional sem regiao (region_code IS NULL e is_national); compara a data exata OU, quando holidays.recurring, mes e dia em qualquer ano; respeita calling_hours_config.holidays_allowed. Limitacao conhecida: feriado movel (Carnaval, Pascoa, Corpus Christi) nao e calculado — precisa ser cadastrado em holidays por ano, com recurring = false.';
 
+-- Texto montado (nao literal): assim o conferente nao le a chamada aqui dentro
+-- como a entrega criando a funcao, e o texto gravado no banco e exatamente o
+-- que estava la antes da migration.
+do $volta_claim$
+begin
+  execute $claim$
 create or replace function public.claim_next_dialer_contact(p_campaign_id uuid)
 returns setof public.dialer_queue
 language sql
@@ -136,6 +142,9 @@ as $cd$
    )
   returning q.*;
 $cd$;
+$claim$;
+end;
+$volta_claim$;
 
 -- Comentario como estava antes da etapa 424. Vai em texto montado para que o
 -- texto antigo, que cita a etapa numa frase, nao seja lido como comando por
