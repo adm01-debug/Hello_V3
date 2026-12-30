@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6d70f02f4d9278d58fd43c7b01f4c16dd45135dd",
+  "sha": "4885b2fa12122070eba47679b88da983577976c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-29 21:40 UTC",
-  "files_total": 2515,
-  "code_files": 2263,
-  "code_lines": 287110
+  "generated_at": "2026-12-30 01:18 UTC",
+  "files_total": 2518,
+  "code_files": 2266,
+  "code_lines": 287378
  },
  "version": "1.3.2",
- "facts_hash": "1db2116cbec9deea",
+ "facts_hash": "244db0c601db2f44",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -212,7 +212,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 895,
-   ".tsx": 773,
+   ".tsx": 776,
    ".sql": 533,
    ".mjs": 51,
    ".py": 9,
@@ -45843,7 +45843,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 418,
+  "components_count": 420,
   "hooks": [
    {
     "name": "useContacts",
@@ -47161,8 +47161,8 @@
   },
   {
    "module": "src/components",
-   "files": 418,
-   "lines": 49715,
+   "files": 420,
+   "lines": 49865,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47431,7 +47431,7 @@
   {
    "module": "src/hooks",
    "files": 418,
-   "lines": 54919,
+   "lines": 54925,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -47933,8 +47933,8 @@
   },
   {
    "module": "src/pages",
-   "files": 177,
-   "lines": 27805,
+   "files": 178,
+   "lines": 27917,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -55616,6 +55616,18 @@
     "msg": "Não foi possível copiar o número"
    },
    {
+    "file": "src/components/dialer/DialerControlPanel.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/dialer/DialerControlPanel.tsx",
+    "msg": "Não foi possível mudar ${rotulo.toLowerCase()} na chamada"
+   },
+   {
+    "file": "src/components/dialer/PredictiveDialerPanel.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/dialer/PredictiveDialerPanel.tsx",
     "msg": "Erro ao priorizar contato"
    },
@@ -57254,6 +57266,10 @@
    {
     "file": "src/pages/PhoneDialer.tsx",
     "msg": "Número inválido"
+   },
+   {
+    "file": "src/pages/PredictiveDialer.tsx",
+    "msg": " className="
    },
    {
     "file": "src/pages/QRProvisioning.tsx",
@@ -74617,6 +74633,12 @@
     "body": "const value = editing[s.id] ?? s.suggested_value; accept({ id: s.id, contactId: contactId ?? null, field: s.field_name, value }); cancelEdit(s.id);"
    },
    {
+    "file": "src/components/dialer/DialerControlPanel.tsx",
+    "name": "aplicarAudio",
+    "params": "rotulo: string, acao: (",
+    "body": "void, desfazer: () => void) => {"
+   },
+   {
     "file": "src/components/gamification/WeeklyRanking.tsx",
     "name": "fetchRanking",
     "params": "",
@@ -77221,6 +77243,38 @@
    {
     "file": "src/components/dialer/__tests__/CreateCampaignDialog.autor.test.tsx",
     "name": "grava quem criou a campanha em vez de um nome ficticio"
+   },
+   {
+    "file": "src/components/dialer/__tests__/DialerControlPanel.audio.test.tsx",
+    "name": "DialerControlPanel — falha ao mudar o audio"
+   },
+   {
+    "file": "src/components/dialer/__tests__/DialerControlPanel.audio.test.tsx",
+    "name": "mostra o erro e desfaz o mudo quando o telefone recusa"
+   },
+   {
+    "file": "src/components/dialer/__tests__/DialerControlPanel.audio.test.tsx",
+    "name": "mostra o erro na espera e nao marca a chamada como em espera"
+   },
+   {
+    "file": "src/components/dialer/__tests__/DialerControlPanel.audio.test.tsx",
+    "name": "sem erro muda o mudo e nao mostra alerta"
+   },
+   {
+    "file": "src/components/dialer/__tests__/PredictiveDialerPanel.erroLeitura.test.tsx",
+    "name": "PredictiveDialerPanel — falha de leitura das campanhas"
+   },
+   {
+    "file": "src/components/dialer/__tests__/PredictiveDialerPanel.erroLeitura.test.tsx",
+    "name": "mostra a falha e nao diz que nao existe campanha"
+   },
+   {
+    "file": "src/components/dialer/__tests__/PredictiveDialerPanel.erroLeitura.test.tsx",
+    "name": "tentar de novo le a fila outra vez"
+   },
+   {
+    "file": "src/components/dialer/__tests__/PredictiveDialerPanel.erroLeitura.test.tsx",
+    "name": "sem falha continua dizendo que nao ha campanha criada"
    },
    {
     "file": "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx",
@@ -90913,6 +90967,22 @@
    {
     "file": "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx",
     "name": "limpa os parametros da URL depois de consumir"
+   },
+   {
+    "file": "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx",
+    "name": "PredictiveDialer — falha de leitura"
+   },
+   {
+    "file": "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx",
+    "name": "avisa a falha em vez de dizer que nao ha campanha"
+   },
+   {
+    "file": "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx",
+    "name": "tentar de novo le a campanha outra vez"
+   },
+   {
+    "file": "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx",
+    "name": "sem falha e sem campanha continua dizendo que nao ha campanha"
    },
    {
     "file": "src/pages/__tests__/QueueMetricsDashboard.test.tsx",
@@ -129364,15 +129434,27 @@
   },
   "src/components/dialer/DialerControlPanel.tsx": {
    "path": "src/components/dialer/DialerControlPanel.tsx",
-   "lines": 174
+   "lines": 197,
+   "errors": [
+    " className=",
+    "Não foi possível mudar ${rotulo.toLowerCase()} na chamada"
+   ],
+   "calc_fns": [
+    {
+     "name": "aplicarAudio",
+     "params": "rotulo: string, acao: (",
+     "body": "void, desfazer: () => void) => {"
+    }
+   ]
   },
   "src/components/dialer/PredictiveDialerPanel.tsx": {
    "path": "src/components/dialer/PredictiveDialerPanel.tsx",
-   "lines": 262,
+   "lines": 272,
    "exports": [
     "function PredictiveDialerPanel"
    ],
    "errors": [
+    " className=",
     "Erro ao priorizar contato"
    ],
    "status_values": [
@@ -129455,6 +129537,36 @@
    "tests": [
     "CreateCampaignDialog - autor da campanha",
     "grava quem criou a campanha em vez de um nome ficticio"
+   ]
+  },
+  "src/components/dialer/__tests__/DialerControlPanel.audio.test.tsx": {
+   "path": "src/components/dialer/__tests__/DialerControlPanel.audio.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "errors": [
+    ")).textContent).toContain(",
+    "recusado pelo PBX",
+    "sem sessao SIP"
+   ],
+   "tests": [
+    "DialerControlPanel — falha ao mudar o audio",
+    "mostra o erro e desfaz o mudo quando o telefone recusa",
+    "mostra o erro na espera e nao marca a chamada como em espera",
+    "sem erro muda o mudo e nao mostra alerta"
+   ]
+  },
+  "src/components/dialer/__tests__/PredictiveDialerPanel.erroLeitura.test.tsx": {
+   "path": "src/components/dialer/__tests__/PredictiveDialerPanel.erroLeitura.test.tsx",
+   "lines": 51,
+   "is_test": true,
+   "errors": [
+    ").textContent).toContain("
+   ],
+   "tests": [
+    "PredictiveDialerPanel — falha de leitura das campanhas",
+    "mostra a falha e nao diz que nao existe campanha",
+    "tentar de novo le a fila outra vez",
+    "sem falha continua dizendo que nao ha campanha criada"
    ]
   },
   "src/components/dialer/__tests__/PredictiveDialerPanel.exclusao.test.tsx": {
@@ -138279,7 +138391,7 @@
   },
   "src/hooks/usePredictiveDialer.ts": {
    "path": "src/hooks/usePredictiveDialer.ts",
-   "lines": 503,
+   "lines": 509,
    "exports": [
     "type PreDialCheck",
     "type DialCall",
@@ -151697,7 +151809,7 @@
   },
   "src/pages/PredictiveDialer.tsx": {
    "path": "src/pages/PredictiveDialer.tsx",
-   "lines": 200,
+   "lines": 249,
    "exports": [
     "function PredictiveDialer"
    ],
@@ -151719,6 +151831,9 @@
      "target_abandon_rate"
     ]
    },
+   "errors": [
+    " className="
+   ],
    "percents": [
     "Meta Anatel: abandono &lt; 3%."
    ]
@@ -152898,6 +153013,23 @@
     "disca sozinho quando a URL pede (auto=1)",
     "apenas preenche o numero quando a URL nao pede discagem",
     "limpa os parametros da URL depois de consumir"
+   ]
+  },
+  "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx": {
+   "path": "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx",
+   "lines": 63,
+   "is_test": true,
+   "temporal": [
+    "await screen.findByText('Não foi possível ler as campanhas preditivas', {}, { timeout: 6000 });",
+    "await waitFor(() => expect(mocks.from.mock.calls.length).toBeGreaterThan(antes), { timeout: 6000 });",
+    "expect(await screen.findByText('Nenhuma campanha preditiva cadastrada.', {}, { timeout: 6000 })).toBeTruthy();",
+    "expect(await screen.findByText('Não foi possível ler as campanhas preditivas', {}, { timeout: 6000 })).toBeTruthy();"
+   ],
+   "tests": [
+    "PredictiveDialer — falha de leitura",
+    "avisa a falha em vez de dizer que nao ha campanha",
+    "tentar de novo le a campanha outra vez",
+    "sem falha e sem campanha continua dizendo que nao ha campanha"
    ]
   },
   "src/pages/__tests__/QueueMetricsDashboard.test.tsx": {
@@ -169754,10 +169886,25 @@
   }
  },
  "git": {
-  "sha": "6d70f02f4d9278d58fd43c7b01f4c16dd45135dd",
+  "sha": "4885b2fa12122070eba47679b88da983577976c0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "4885b2f",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)",
+    "files": [
+     "src/components/dialer/DialerControlPanel.tsx",
+     "src/components/dialer/PredictiveDialerPanel.tsx",
+     "src/components/dialer/__tests__/DialerControlPanel.audio.test.tsx",
+     "src/components/dialer/__tests__/PredictiveDialerPanel.erroLeitura.test.tsx",
+     "src/hooks/usePredictiveDialer.ts",
+     "src/pages/PredictiveDialer.tsx",
+     "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx"
+    ]
+   },
    {
     "sha": "6d70f02",
     "date": "2026-12-29",
@@ -170197,42 +170344,16 @@
      "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
      "supabase/voltas/20261227_avaliacao_nasce_rascunho.sql"
     ]
-   },
-   {
-    "sha": "c72bd03",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ia): quatro funções escolhem o provedor de IA por configuração, com reserva (#956)",
-    "files": [
-     ".env.example",
-     "docs/agentes/edge-functions.md",
-     "docs/edge-functions/README.md",
-     "scripts/inventario/gerar-catalogo-edges.mjs",
-     "src/components/calls/MeetingSummaryCard.tsx",
-     "src/components/calls/__tests__/MeetingSummaryCard.traducao.test.tsx",
-     "src/components/coaching/CoachingCopilotCard.tsx",
-     "supabase/functions/_shared/__tests__/banco-por-acesso.ts",
-     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
-     "supabase/functions/_shared/ai-chat.ts",
-     "supabase/functions/_shared/ai-chat_test.ts",
-     "supabase/functions/_shared/ai-gateway_test.ts",
-     "supabase/functions/_shared/testing/backend-falso.ts",
-     "supabase/functions/generate-coaching-plan/index.ts",
-     "supabase/functions/translate-summary/index.ts",
-     "supabase/functions/translate-utterance/__tests__/contrato.test.ts",
-     "supabase/functions/translate-utterance/index.ts",
-     "supabase/functions/voice-command/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/edge-functions/README.md",
+    "supabase/migrations/manifest.json",
     9
    ],
    [
-    "supabase/migrations/manifest.json",
-    9
+    "docs/edge-functions/README.md",
+    8
    ],
    [
     ".github/workflows/ci.yml",

@@ -2234,6 +2234,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "button",
     "user"
    ],
@@ -2273,7 +2274,9 @@
    ],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "arquivos_puxados": 11
   },
   {

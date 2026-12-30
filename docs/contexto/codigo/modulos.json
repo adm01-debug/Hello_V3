@@ -1246,8 +1246,8 @@
   {
    "modulo": "components/dialer",
    "arquivos": 16,
-   "testes": 3,
-   "linhas": 2293,
+   "testes": 5,
+   "linhas": 2326,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1328,6 +1328,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "button",
     "group",
     "status",
@@ -3911,7 +3912,7 @@
    "modulo": "hooks",
    "arquivos": 194,
    "testes": 0,
-   "linhas": 25584,
+   "linhas": 25590,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6365,7 +6366,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19441,
+   "linhas": 19490,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7235,7 +7236,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 35,
+   "testes": 36,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

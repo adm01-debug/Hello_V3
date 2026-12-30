@@ -2089,7 +2089,7 @@
     "DialerControlPanel"
    ],
    "export_default": null,
-   "linhas": 174,
+   "linhas": 197,
    "dominio": "components/dialer",
    "hooks_locais": [
     "useSipContext"
@@ -2272,7 +2272,7 @@
     "PredictiveDialerPanel"
    ],
    "export_default": null,
-   "linhas": 262,
+   "linhas": 272,
    "dominio": "components/dialer",
    "hooks_locais": [
     "useDNCCompliance",
@@ -6757,7 +6757,7 @@
     "PredictiveDialer"
    ],
    "export_default": "PredictiveDialer",
-   "linhas": 200,
+   "linhas": 249,
    "dominio": "pages",
    "hooks_locais": [
     "useApplyPacingNow",

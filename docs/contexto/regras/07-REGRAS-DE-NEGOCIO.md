@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6d70f02f4d` · branch `main` · 2026-12-29 21:40 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4885b2fa12` · branch `main` · 2026-12-30 01:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1927,6 +1927,10 @@ _nenhum item encontrado_
   ```
   const value = editing[s.id] ?? s.suggested_value; accept({ id: s.id, contactId: contactId ?? null, field: s.field_name, value }); cancelEdit(s.id);
   ```
+- **aplicarAudio(rotulo: string, acao: ()** — `src/components/dialer/DialerControlPanel.tsx`
+  ```
+  void, desfazer: () => void) => {
+  ```
 - **fetchRanking()** — `src/components/gamification/WeeklyRanking.tsx`
   ```
   try { const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - weekStart.getDay()); weekStart.setHours(0, 0, 0, 0); const { data: stats, error: statsError } = await supabase .from("agent_weekly_stats") .select("*, agents(name)") .gte("week_start", weekStart.toISOString().split("T")[0]) .order("points_earned", { ascending: false }); if (statsError) { // Ranking vazio por falha de consulta parece desempenho ("ninguém // produziu nada"), não cegueira (A-009, etapa 201). setError(statsE …
@@ -2977,6 +2981,9 @@ _nenhum item encontrado_
 |  className= | `src/components/dashboard/ActiveCallsRealtime.tsx` |
 |  className= | `src/components/dashboard/HoldTrendChart.tsx` |
 | Não foi possível copiar o número | `src/components/dashboard/RecentCalls.tsx` |
+|  className= | `src/components/dialer/DialerControlPanel.tsx` |
+| Não foi possível mudar ${rotulo.toLowerCase()} na chamada | `src/components/dialer/DialerControlPanel.tsx` |
+|  className= | `src/components/dialer/PredictiveDialerPanel.tsx` |
 | Erro ao priorizar contato | `src/components/dialer/PredictiveDialerPanel.tsx` |
 | Não foi possível exportar o histórico | `src/components/dialer/phone/SyncHistoryPanel.tsx` |
 | >       <Card className= | `src/components/error-boundary/ChunkOutdatedFallback.tsx` |
@@ -3178,10 +3185,7 @@ _nenhum item encontrado_
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +301 linhas — lista completa em `context.json` | |
+| … +305 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3234,7 +3238,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5436 testes em 619 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5448 testes em 622 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3538,7 +3542,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHoldReminder.coverage.test.tsx` | 7 | useHoldReminder (coverage) · exposes settings and toggles · triggers warning then critical alerts as hold time crosses thresholds · requestBrowserNotifications resolves to granted … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| … +319 linhas — lista completa em `context.json` | | |
+| … +322 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
