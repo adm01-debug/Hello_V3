@@ -77,12 +77,24 @@ begin
   -- (4) administradora com papel inativo nao abre: quem decide e get_user_role().
   perform pg_temp.cobrar('admin inativa', pg_temp.contar('authenticated', v_eva), 'vazio');
 
-  -- (3) anonimo nao le, e a API nao escreve.
+  -- (3) anonimo nao le.
   perform pg_temp.cobrar('anonimo', pg_temp.contar('anon', null), 'recusado');
-  if has_table_privilege('authenticated', 'public.rh_colaboradores_espelho', 'INSERT') then
-    raise exception 'FALHA escrita: authenticated pode inserir no espelho';
+
+  -- E ninguem pela API escreve: o espelho e copia do DP, so a sincronizacao
+  -- (service_role) grava. O banco do CI da mais privilegio que a producao -- la
+  -- o GRANT e so de SELECT --, entao o que se cobra aqui e a policy de escrita:
+  -- existe alguma permissiva para authenticated? Se houver, a leitura pela API
+  -- deixa de ser so de gestao.
+  if exists (
+    select 1 from pg_policies
+     where schemaname = 'public'
+       and tablename in ('rh_colaboradores_espelho', 'rh_colaboradores_espelho_estado')
+       and cmd <> 'SELECT'
+       and ('authenticated' = any(roles) or 'public' = any(roles))
+  ) then
+    raise exception 'FALHA escrita: existe policy de escrita aberta a authenticated no espelho';
   end if;
-  raise notice 'OK escrita pela API: recusada';
+  raise notice 'OK escrita pela API: nenhuma policy de escrita para authenticated';
 end $teste$;
 
 rollback;
