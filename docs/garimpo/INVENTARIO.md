@@ -28,9 +28,9 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G16 | #389 fix: tempo de espera da chamada passa a ser calculado pelos hold_event | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (105 acrescentadas) |
 | G17 | #408 chore: verify_jwt declarado para as 99 edge functions (etapa 054) | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `- name: Guard • verify_jwt declarado em toda edge function (etapa 054)` |
 | G18 | #419 chore: supabase/setup-cli de v1 para v3.2.0 pinado por SHA | C | 1 de 1 linhas amostradas NAO estao na main; ex.: `- uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # ` |
-| G19 | #421 feat: assinatura HMAC no email-inbound (etapa 014) | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `- uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # ` |
-| G20 | #422 feat: assinatura HMAC no whatsapp-inbound (etapa 013) | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `Deno.test('whatsapp-inbound: assinatura errada com enforce ligado devo` |
-| G21 | #427 infra: Content-Security-Policy em modo Report-Only (etapa 026) | C | 7 de 10 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` para todos os arquivos: um por arquivo` |
+| G19 | #421 feat: assinatura HMAC no email-inbound (etapa 014) | A | email-inbound removida na main pela #908 `221b397c0` por nao ter chamador; HMAC dela e irrelevante |
+| G20 | #422 feat: assinatura HMAC no whatsapp-inbound (etapa 013) | A | `verifyHmac` em `whatsapp-inbound/index.ts:36` + `_shared/webhook-signature.ts` e os 2 testes na main |
+| G21 | #427 infra: Content-Security-Policy em modo Report-Only (etapa 026) | A | `Content-Security-Policy` no `vercel.json` + guard `scripts/ci/check-csp.mjs` em `ci.yml:65` + `deno cache` em lote em `ci.yml:160-174` |
 | G22 | #449 fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao | C | 9 de 50 linhas amostradas NAO estao na main; ex.: `agentPerformance: { clarity: 7, empathy: 8, resolution: 5 },` |
 | G23 | #459 fix: lock otimista recusa update sem version e sonda que prova (etapa  | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` com todos os arquivos: um por arquivo` |
 | G24 | #462 ci: guard contra timestamp duplicado de migration (etapa 289) | C | 22 de 50 linhas amostradas NAO estao na main; ex.: `- name: Guard • Fila de migrations (timestamp duplicado, padrao e data` |
@@ -52,7 +52,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G40 | #513 feat: agregar ranking de qualidade e origens de alerta no banco (etapa |  A  |  a migration e os 15 arquivos ja estao na main, nenhum ausente 
 | G41 | #514 feat(status): agrega as duas consultas da pagina publica no banco (eta | C |  a migration ja esta na main; faltava SO o teste de gate. Recuperado sem alteracao para `supabase/tests/etapa_240_status_diario_publico_test.sql`, PR #1012, provado: 5 de 5 checks, exit 0 
 | G42 | #515 feat(insights): agrega as metricas de insights de contato no banco (et | C |  a migration ja esta na main; faltava SO o teste de gate. Recuperado sem alteracao para `supabase/tests/etapa_239_contact_insights_test.sql`, PR #1012, provado: 5 de 5 checks, exit 0 
-| G43 | #516 perf(banco): índice de call_quality_metrics derivado do uso medido (et | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `select 'agente ' // (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'b` |
+| G43 | #516 perf(banco): índice de call_quality_metrics derivado do uso medido (et | A | md5 da migration `20261204050000_indices_uso_real.sql` identico ao da main: `a26f293a58f21713c28eb1d6415e0fe4` |
 | G44 | #517 perf(banco): índices trigram para as buscas por substring reais (etapa | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (114 acrescentadas) |
 | G45 | #518 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
 | G46 | #520 infra(ci): Deno e setup-bun fixados por SHA, sem curl / sh (etapa 289, | C | 9 de 11 linhas amostradas NAO estao na main; ex.: `uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.` |
@@ -62,7 +62,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G50 | #526 fix(status): bucket de dia na pagina publica passa a usar UTC | C | 6 de 16 linhas amostradas NAO estao na main; ex.: `describe('Status — bucket de dia em UTC (etapa 240)', () => {` |
 | G51 | #530 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
 | G52 | #536 perf(banco): indice em call_sessions.created_at (etapa 241) — substitu | A | conferido linha a linha: 1 de 1 linhas amostradas ja estao na main (1 acrescentadas) |
-| G53 | #537 perf(banco): indice de call_quality_metrics derivado do uso medido (et | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `select 'agente ' // (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'b` |
+| G53 | #537 perf(banco): indice de call_quality_metrics derivado do uso medido (et | A | mesma entrega da #516, ja na main; e `20261205170000_indices_uso_real_etapa242.sql` repete o efeito |
 | G54 | #538 perf(banco): indices trigram para as buscas por substring reais (etapa | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (114 acrescentadas) |
 | G55 | #540 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
 | G56 | #541 feat(admin): agrega no banco as listagens administrativas (etapas 238  |  A  |  a migration e os 17 arquivos ja estao na main, nenhum ausente 
@@ -72,7 +72,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G60 | #550 fix(banco): CHECK no status de call_sessions (etapa 147) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (84 acrescentadas) |
 | G61 | #552 feat(ci): conferir se a migration esta aplicada pelo objeto (etapa 135 | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
 | G62 | #554 fix(banco): CHECK nas colunas governadas por regra (etapa 139) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (165 acrescentadas) |
-| G63 | #555 fix(banco): CHECK nas 13 colunas de tipo restantes (etapa 140) | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `SELECT id, 'inventado' FROM public.call_sessions LIMIT 1;` |
+| G63 | #555 fix(banco): CHECK nas 13 colunas de tipo restantes (etapa 140) | A | md5 de `20261204230000_check_colunas_tipo_restantes.sql` identico ao da main: `93d7f33bd967ca2e6ad9afcefb0cd103`, 10 CHECK presentes |
 | G64 | #556 feat(retencao): apaga logs antigos em lotes com prazo por classe (etap |  A  |  todas as migrations e todos os arquivos ja existem na main, no caminho exato (diff de arquivos ausentes = 0) 
 | G65 | #558 feat(scorecard): uma rubrica só para as duas rotas de avaliação (etapa | C | 24 de 50 linhas amostradas NAO estao na main; ex.: `/** Percentual 0-100 do total sobre o maximo pontuado. 0 quando nada f` |
 | G66 | #562 fix(fila): um limiar e uma janela para o nivel de servico (etapa 103) |  A  |  a migration foi renumerada para `20261205005600_queue_metrics_service_level_threshold.sql` e o conteudo e o mesmo (coluna, CHECK 1..600, singleton); o teste `queue_metrics_service_level_threshold_rls_test.sql` e o `useQueueMetrics.ts` tambem estao na main 
@@ -144,7 +144,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G132 | #949 fix(edge): quatro funções leem com a sessão de quem pede |  A  |  os 10 arquivos ja estao na main, nenhum ausente 
 | G133 | #986 feat(indicadores): porta indicadores-360 para o Promo 360 | C | 34 de 50 linhas amostradas NAO estao na main; ex.: `CREATE TABLE IF NOT EXISTS public.indicadores_360_chaves (` |
 | G134 | #994 fix: lista de nao-perturbe reconhece o numero com e sem 55 |  A  |  os 12 arquivos do PR ja existem na main no caminho exato; e o mesmo assunto do #990 (DND com e sem 55), que a #996 absorveu 
-| G135 | #995 fix: volta da discagem devolve o banco ao original | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `v_decisao := public.pode_discar(v_phone);` |
+| G135 | #995 fix: volta da discagem devolve o banco ao original | A | main tem o `reset` da discagem e o `check_calling_hours` |
 | G136 | #998 feat(lead): ligacao de entrada sem contato vira lead.captado para o Si | C | 17 de 50 linhas amostradas NAO estao na main; ex.: `after insert on public.call_sessions` |
 | G137 | as 18 PRs de dependabot fechadas sem juntar | B | as PRs de dependabot fechadas sem juntar sao: #406, #415, #418, #420, #819, #820, #821, #822, #823, #900, #901, #902, #903, #904, #937, #938, #940, #941. Bump de versao. Mesma classe da #938 — o ESLint 10 quebra o Lint por `no-useless-assignment`; o bump nao deve entrar sem consertar essa regra. Os bumps de Vite 8, @types/node 26 e @hookform/resolvers 7 estao no `bun.lock` como residuo de `bun install` |
 
