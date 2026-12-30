@@ -53,7 +53,10 @@ begin
       'origem_sistema', 'hello',
       'canal',          'telefone',
       'telefone',       v_telefone,
-      'campanha',       'ligacao-recebida'
+      'campanha',       'ligacao-recebida',
+      -- Nome que o discador mostrou, quando houver: ajuda o Singu a nao criar
+      -- lead duplicado de quem ja e contato cadastrado.
+      'nome',           nullif(btrim(coalesce(new.caller_name, '')), '')
     ),
     v_ids,
     'lead:' || new.id::text || ':captado',
@@ -75,6 +78,14 @@ create trigger z_lead_captado_publica
   for each row
   when (new.direction = 'inbound' and new.contact_id is null)
   execute function public.publica_lead_captado();
+
+-- O destino `singu` passa a assinar o tipo novo. Sem esta linha o evento cai em
+-- `evento_publicacao_falha` com motivo `sem_destino_ativo` mesmo depois de o
+-- HMAC ser ligado no Vault. `ativo` fica como esta: ligar o envio e decisao do dono.
+update public.evento_destinos
+   set tipos = array(select distinct unnest(tipos || 'lead.captado'::text) order by 1)
+ where nome = 'singu'
+   and not ('lead.captado' = any (tipos));
 
 -- Conferencia: a transacao falha em vez de deixar a captacao pela metade.
 do $conferencia$
