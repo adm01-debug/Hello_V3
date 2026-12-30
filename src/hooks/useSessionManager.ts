@@ -68,11 +68,16 @@ export function useSessionManager() {
       const expiresAt = new Date();
       expiresAt.setHours(expiresAt.getHours() + SESSION_DURATION_HOURS);
 
+      // O servidor identifica o aparelho pelo id da sessao do GoTrue, que e o
+      // prefixo do refresh_token (`<id>.<hmac>`). Os 32 primeiros caracteres
+      // do access_token sao iguais em todo login, e nao identificam nada.
+      const chaveSessao = (session.refresh_token ?? '').split('.')[0];
+
       const { data, error } = await supabase
         .from('active_sessions')
         .upsert({
           user_id: user.id,
-          session_token: session.access_token.substring(0, 32),
+          session_token: chaveSessao,
           user_agent: navigator.userAgent,
           ip_address: ipInfo.ip,
           device_info: getDeviceInfo(),

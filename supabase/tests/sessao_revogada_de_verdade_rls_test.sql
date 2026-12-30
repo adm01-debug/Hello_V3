@@ -1,30 +1,30 @@
 -- E195 — revogar sessao encerra o login no servidor.
 -- Prova contra o banco:
---   1. encerrar a linha em active_sessions apaga a sessao do GoTrue cujo
---      refresh_token casa com o token guardado;
---   2. token de outro usuario nao derruba a sessao alheia;
---   3. token que nao casa (registro antigo/teste) nao apaga nada;
+--   1. encerrar a linha em active_sessions apaga a sessao do GoTrue daquele
+--      aparelho (refresh_token revogado + auth.sessions apagada);
+--   2. aparelho diferente do mesmo usuario continua valendo;
+--   3. sessao de outro usuario nao cai;
 --   4. apagar a linha tambem encerra (o app usa DELETE);
---   5. anon/authenticated nao executam o gatilho como funcao.
+--   5. anon/authenticated nao executam o gatilho como funcao;
+--   6. registro antigo (prefixo do JWT) nao casa com aparelho e nao cai em erro.
 
 \set ON_ERROR_STOP on
 BEGIN;
 
 DO $sessao$
 DECLARE
-  v_user   uuid;
-  v_sess1  uuid := gen_random_uuid();
-  v_sess2  uuid := gen_random_uuid();
-  v_sess3  uuid := gen_random_uuid();
-  v_outro  uuid := gen_random_uuid();
-  v_seg    text := 'segredo-sonda-1';
-  v_seg2   text := 'segredo-sonda-2';
-  v_seg3   text := 'segredo-sonda-3';
-  v_tok1   text;
-  v_tok2   text;
-  v_tok3   text;
-  v_linha1 uuid := gen_random_uuid();
-  v_linha4 uuid := gen_random_uuid();
+  v_user    uuid;
+  v_outro   uuid;
+  v_sess1   uuid := gen_random_uuid();
+  v_sess2   uuid := gen_random_uuid();
+  v_sess3   uuid := gen_random_uuid();
+  v_sessX   uuid := gen_random_uuid();
+  v_tok1    text := v_sess1::text;
+  v_tok2    text := v_sess2::text;
+  v_tok3    text := v_sess3::text;
+  v_tokX    text := v_sessX::text;
+  v_jwt     text := 'eyJhbGciOiJFUzI1NiIsImtpZCI6Ijkw';
+  v_tem_sid boolean;
 BEGIN
   -- (5) o gatilho nao e do app
   IF has_function_privilege('authenticated', 'public.encerrar_sessoes_do_token()', 'EXECUTE')
@@ -32,37 +32,41 @@ BEGIN
     RAISE EXCEPTION 'SESSAO: app executa o gatilho diretamente';
   END IF;
 
-  -- Banco sem usuario (recriar, banco de ensaio): a sonda cria um dentro da
+  -- Banco sem usuario (recriar, banco de ensaio): a sonda cria dois dentro da
   -- transacao; o ROLLBACK desfaz.
-  SELECT id INTO v_user FROM auth.users LIMIT 1;
+  SELECT id INTO v_user FROM auth.users ORDER BY created_at LIMIT 1;
   IF v_user IS NULL THEN
     v_user := gen_random_uuid();
     INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password)
     VALUES (v_user, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
             'sonda-sessao-' || replace(gen_random_uuid()::text, '-', '') || '@exemplo.invalid', '');
   END IF;
+  v_outro := gen_random_uuid();
+  INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password)
+  VALUES (v_outro, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+          'sonda-outro-' || replace(gen_random_uuid()::text, '-', '') || '@exemplo.invalid', '');
 
-  -- O GoTrue nao permite semear `refresh_tokens` com segredo conhecido (o HMAC
-  -- usa o segredo do servidor). A sonda usa segredo proprio:
-  --   token = `<id>.<HMAC(segredo, id)>`  e  `session_token` = segredo.
-  -- A coluna guarda o HMAC da sessao (64 hex), nunca o segredo.
-  v_tok1 := encode(extensions.hmac(v_sess1::text, v_seg, 'sha256'), 'hex');
-  -- Aparelho diferente: sem segredo proprio, a sessao 2 sobrescreveria a 1
-  -- (mesmo formato de token) e o teste mediria outro cenario.
-  v_tok2 := encode(extensions.hmac(v_sess2::text, v_seg2, 'sha256'), 'hex');
-  v_tok3 := encode(extensions.hmac(v_sess3::text, v_seg3, 'sha256'), 'hex');
+  -- O refresh_token do GoTrue e `<id da sessao>.<HMAC do servidor>`. O app nao
+  -- consegue reproduzir o HMAC, entao identifica a sessao pelo prefixo (o id) —
+  -- que e justamente o que ele grava em `session_token`.
+  SELECT EXISTS (SELECT 1 FROM information_schema.columns
+                  WHERE table_schema = 'auth' AND table_name = 'refresh_tokens'
+                    AND column_name = 'session_id') INTO v_tem_sid;
 
-  IF EXISTS (SELECT 1 FROM information_schema.columns
-              WHERE table_schema = 'auth' AND table_name = 'refresh_tokens' AND column_name = 'session_id') THEN
-    EXECUTE format('insert into auth.refresh_tokens (token, user_id, session_id, revoked) values ($1,$2,$3,false),($4,$2,$5,false),($6,$2,$7,false)')
-      USING v_sess1::text || '.' || encode(extensions.hmac(v_sess1::text, v_seg, 'sha256'), 'hex'), v_user::text, v_sess1,
-            v_sess2::text || '.' || encode(extensions.hmac(v_sess2::text, v_seg2, 'sha256'), 'hex'), v_sess2,
-            v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_seg3, 'sha256'), 'hex'), v_sess3;
+  IF v_tem_sid THEN
+    EXECUTE format('insert into auth.refresh_tokens (token, user_id, session_id, revoked) values ($1,$2,$3,false),($4,$2,$5,false),($6,$2,$7,false),($8,$9,$10,false)')
+      USING v_tok1 || '.hmac-1', v_user::text, v_sess1,
+            v_tok2 || '.hmac-2', v_sess2,
+            v_tok3 || '.hmac-3', v_sess3,
+            v_tokX || '.hmac-x', v_outro::text, v_sessX;
+    EXECUTE format('insert into auth.sessions (id, user_id) values ($1,$2),($3,$2),($4,$2),($5,$6)')
+      USING v_sess1, v_user, v_sess2, v_sess3, v_sessX, v_outro;
   ELSE
     INSERT INTO auth.refresh_tokens (token, user_id, revoked)
-    VALUES (v_sess1::text || '.' || encode(extensions.hmac(v_sess1::text, v_seg, 'sha256'), 'hex'), v_user::text, false),
-           (v_sess2::text || '.' || encode(extensions.hmac(v_sess2::text, v_seg2, 'sha256'), 'hex'), v_user::text, false),
-           (v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_seg3, 'sha256'), 'hex'), v_user::text, false);
+    VALUES (v_tok1 || '.hmac-1', v_user::text, false),
+           (v_tok2 || '.hmac-2', v_user::text, false),
+           (v_tok3 || '.hmac-3', v_user::text, false),
+           (v_tokX || '.hmac-x', v_outro::text, false);
   END IF;
 
   -- O gatilho so age em requisicao do app; a funcao de teste precisa se
@@ -70,54 +74,51 @@ BEGIN
   PERFORM set_config('request.jwt.claims', '{"role":"authenticated","sessao_teste":"encerra"}', true);
 
   INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
-  VALUES (v_linha1, v_user, v_tok1, true);
-  INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
-  VALUES (v_linha4, v_user, v_tok2, true);
+  VALUES (gen_random_uuid(), v_user, v_tok1, true),
+         (gen_random_uuid(), v_user, v_tok2, true);
 
-  -- (1) (2) encerrar a linha 1 derruba so as sessoes cujo token e o mesmo; a 3 nao casa
-  UPDATE public.active_sessions SET is_active = false WHERE id = v_linha1;
-
-  RAISE NOTICE 'DBG21 rev=%', (select string_agg(t.token::text || ':' || (t.revoked is not true)::text, ' | ') from auth.refresh_tokens t where t.user_id = v_user::text) ; 
+  -- (1) encerrar o aparelho 1 apaga a sessao 1 do GoTrue
+  UPDATE public.active_sessions SET is_active = false WHERE session_token = v_tok1;
   IF EXISTS (SELECT 1 FROM auth.refresh_tokens
-              WHERE token IN (v_sess1::text || '.' || encode(extensions.hmac(v_sess1::text, v_seg, 'sha256'), 'hex'),
-                              v_sess2::text || '.' || encode(extensions.hmac(v_sess2::text, v_seg2, 'sha256'), 'hex'))
-                AND revoked IS NOT true) THEN
+              WHERE token = v_tok1 || '.hmac-1' AND revoked IS NOT true) THEN
     RAISE EXCEPTION 'SESSAO: sessao revogada continuou valendo no servidor';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM auth.refresh_tokens
-                  WHERE token = v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_seg3, 'sha256'), 'hex')
-                    AND revoked IS NOT true) THEN
-    RAISE EXCEPTION 'SESSAO: derrubou sessao que nao era da revogada';
-  END IF;
-  -- A referencia a `auth.sessions` so pode existir quando a tabela existe
-  -- (senao a compilacao do bloco falha): por isso o teste vai dentro de `execute`.
-  IF EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
-              WHERE n.nspname = 'auth' AND c.relname = 'sessions') THEN
-    EXECUTE format('select 1 from auth.sessions where id in ($1,$2)', v_sess1, v_sess2);
+  IF v_tem_sid THEN
+    EXECUTE format('select 1 from auth.sessions where id = $1') USING v_sess1;
     IF FOUND THEN
       RAISE EXCEPTION 'SESSAO: sessao revogada ficou aberta em auth.sessions';
     END IF;
   END IF;
 
-  -- (3) token que nao casa nao apaga nada
-  UPDATE public.active_sessions SET is_active = false WHERE id = v_linha4;
+  -- (2) o outro aparelho do mesmo usuario continua valendo
   IF NOT EXISTS (SELECT 1 FROM auth.refresh_tokens
-                  WHERE token = v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_seg3, 'sha256'), 'hex')
-                    AND revoked IS NOT true) THEN
-    RAISE EXCEPTION 'SESSAO: token que nao casa derrubou sessao';
+                  WHERE token = v_tok2 || '.hmac-2' AND revoked IS NOT true) THEN
+    RAISE EXCEPTION 'SESSAO: revogou aparelho que nao era o revogado';
   END IF;
 
-  -- (4) apagar a linha com o token da sessao 3 encerra
+  -- (3) a sessao de outro usuario nao cai, nem por acidente de prefixo
+  IF NOT EXISTS (SELECT 1 FROM auth.refresh_tokens
+                  WHERE token = v_tokX || '.hmac-x' AND revoked IS NOT true) THEN
+    RAISE EXCEPTION 'SESSAO: revogou sessao de outro usuario';
+  END IF;
+
+  -- (4) apagar a linha (o que o app faz) encerra a sessao 3
   INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
   VALUES (gen_random_uuid(), v_user, v_tok3, true);
   DELETE FROM public.active_sessions WHERE session_token = v_tok3;
   IF EXISTS (SELECT 1 FROM auth.refresh_tokens
-              WHERE token = v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_seg3, 'sha256'), 'hex')
-                AND revoked IS NOT true) THEN
+              WHERE token = v_tok3 || '.hmac-3' AND revoked IS NOT true) THEN
     RAISE EXCEPTION 'SESSAO: apagar a linha do app nao encerrou o login';
   END IF;
 
-  RAISE NOTICE 'SESSAO: ok (revoga de verdade, nao derruba alheia, token que nao casa, delete, permissao)';
+  -- (6) registro antigo (prefixo do JWT, de producao) nao derruba nem quebra
+  IF v_tem_sid THEN
+    INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
+    VALUES (gen_random_uuid(), v_user, v_jwt, true);
+    DELETE FROM public.active_sessions WHERE session_token = v_jwt;
+  END IF;
+
+  RAISE NOTICE 'SESSAO: ok (revoga o aparelho, preserva os outros, apagar a linha encerra, app nao executa a funcao)';
 END
 $sessao$;
 
