@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Phone, User, Calendar, Check, X, Trash2, Bell, AlertTriangle, MoreHorizontal, Loader2, Pencil } from 'lucide-react';
+import { Phone, User, Calendar, Check, X, Trash2, Bell, AlertTriangle, AlertCircle, RefreshCw, MoreHorizontal, Loader2, Pencil } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -34,6 +34,7 @@ export function ScheduledCallbacksList() {
     callbacks, 
     isLoading, 
     upcomingCount,
+    readError,
     fetchCallbacks,
     fetchUpcomingCount,
     completeCallback, 
@@ -213,6 +214,16 @@ export function ScheduledCallbacksList() {
               {isLoading ? (
                 <div className="flex items-center justify-center py-8 text-muted-foreground">
                   Carregando...
+                </div>
+              ) : readError ? (
+                <div role="alert" className="flex flex-col items-start gap-3 rounded-lg border border-destructive/50 bg-destructive/10 p-4">
+                  <div className="flex items-center gap-2">
+                    <AlertCircle className="h-5 w-5 text-destructive" />
+                    <p className="text-sm">Não foi possível carregar os retornos. {readError}</p>
+                  </div>
+                  <Button variant="outline" size="sm" onClick={() => fetchCallbacks()}>
+                    <RefreshCw className="h-4 w-4 mr-2" />Tentar novamente
+                  </Button>
                 </div>
               ) : callbacks.length === 0 ? (
                 <EmptyState 

@@ -267,4 +267,32 @@ describe('useScheduledCallbacks', () => {
     vi.restoreAllMocks();
   });
 
+  // E162: falha de leitura precisa aparecer como erro, nunca como "nenhum retorno".
+  it('expoe readError quando a leitura dos retornos falha', async () => {
+    selectResult = { data: null, error: { message: 'permission denied for table scheduled_callbacks' } };
+    const { result } = renderHook(() => useScheduledCallbacks());
+
+    await waitFor(() =>
+      expect(result.current.readError).toBe('Não foi possível carregar os retornos. Tente novamente.'),
+    );
+    expect(result.current.callbacks).toEqual([]);
+    expect(toast.error).toHaveBeenCalledWith('Erro ao carregar callbacks');
+  });
+
+  it('limpa o readError quando a releitura volta a funcionar', async () => {
+    selectResult = { data: null, error: { message: 'network error' } };
+    const { result } = renderHook(() => useScheduledCallbacks());
+    await waitFor(() =>
+      expect(result.current.readError).toBe('Não foi possível carregar os retornos. Tente novamente.'),
+    );
+
+    selectResult = { data: [sampleCb], error: null };
+    await act(async () => {
+      await result.current.fetchCallbacks();
+    });
+
+    await waitFor(() => expect(result.current.readError).toBeNull());
+    expect(result.current.callbacks).toHaveLength(1);
+  });
+
 });
