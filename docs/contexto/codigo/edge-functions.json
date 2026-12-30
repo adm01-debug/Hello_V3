@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 101,
+ "total": 100,
  "verify_jwt_false": [
   "approve-password-reset",
   "auto-scorecard",
@@ -19,7 +19,6 @@
   "ldap-sync",
   "login-attempt",
   "request-password-reset",
-  "sync-colaboradores-dp",
   "sync-crm-queue",
   "webauthn-authenticate",
   "webauthn-challenge",
@@ -363,7 +362,7 @@
    "nome": "auto-scorecard",
    "entrada": "supabase/functions/auto-scorecard/index.ts",
    "arquivos": 2,
-   "linhas": 287,
+   "linhas": 298,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -390,8 +389,10 @@
     "contract.ts",
     "cors.ts",
     "errors.ts",
+    "rate-limit.ts",
     "resilience.ts",
-    "scorecard.ts"
+    "scorecard.ts",
+    "validator.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -1074,7 +1075,7 @@
    "nome": "detect-key-moments",
    "entrada": "supabase/functions/detect-key-moments/index.ts",
    "arquivos": 2,
-   "linhas": 224,
+   "linhas": 234,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1097,6 +1098,7 @@
     "contract.ts",
     "cors.ts",
     "errors.ts",
+    "rate-limit.ts",
     "resilience.ts"
    ],
    "chamada_pelo_front": [
@@ -1494,7 +1496,7 @@
    "nome": "generate-coaching",
    "entrada": "supabase/functions/generate-coaching/index.ts",
    "arquivos": 2,
-   "linhas": 292,
+   "linhas": 302,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1524,6 +1526,7 @@
     "ai-body-schemas.ts",
     "ai-gateway.ts",
     "cors.ts",
+    "rate-limit.ts",
     "resilience.ts",
     "validator.ts"
    ],
@@ -1539,7 +1542,7 @@
    "nome": "generate-coaching-plan",
    "entrada": "supabase/functions/generate-coaching-plan/index.ts",
    "arquivos": 1,
-   "linhas": 110,
+   "linhas": 115,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1560,6 +1563,7 @@
     "ai-chat.ts",
     "cors.ts",
     "errors.ts",
+    "rate-limit.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -1919,7 +1923,7 @@
    "nome": "ocr-virtual-fax",
    "entrada": "supabase/functions/ocr-virtual-fax/index.ts",
    "arquivos": 2,
-   "linhas": 124,
+   "linhas": 134,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1945,6 +1949,7 @@
     "ai-body-schemas.ts",
     "cors.ts",
     "errors.ts",
+    "rate-limit.ts",
     "resilience.ts",
     "validator.ts"
    ],
@@ -2212,7 +2217,7 @@
    "nome": "score-call",
    "entrada": "supabase/functions/score-call/index.ts",
    "arquivos": 1,
-   "linhas": 151,
+   "linhas": 157,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2239,6 +2244,7 @@
     "ai-body-schemas.ts",
     "ai-gateway.ts",
     "cors.ts",
+    "rate-limit.ts",
     "resilience.ts",
     "scorecard.ts",
     "validator.ts"
@@ -2469,41 +2475,6 @@
    "testes": 0
   },
   {
-   "nome": "sync-colaboradores-dp",
-   "entrada": "supabase/functions/sync-colaboradores-dp/index.ts",
-   "arquivos": 1,
-   "linhas": 120,
-   "verify_jwt": false,
-   "metodos": [
-    "OPTIONS",
-    "POST"
-   ],
-   "tabelas": [
-    "rh_colaboradores_espelho"
-   ],
-   "rpcs": [
-    "dp_ler_colaboradores",
-    "rh_espelho_registrar_sync"
-   ],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "cors.ts",
-    "cron-db-token.ts",
-    "errors.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": false,
-   "testes": 0
-  },
-  {
    "nome": "sync-crm-queue",
    "entrada": "supabase/functions/sync-crm-queue/index.ts",
    "arquivos": 1,
@@ -2629,7 +2600,7 @@
    "nome": "translate-summary",
    "entrada": "supabase/functions/translate-summary/index.ts",
    "arquivos": 2,
-   "linhas": 92,
+   "linhas": 97,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2651,6 +2622,7 @@
     "auth.ts",
     "cors.ts",
     "errors.ts",
+    "rate-limit.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2665,7 +2637,7 @@
    "nome": "translate-utterance",
    "entrada": "supabase/functions/translate-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 83,
+   "linhas": 88,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2687,6 +2659,7 @@
     "ai-chat.ts",
     "cors.ts",
     "errors.ts",
+    "rate-limit.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2854,7 +2827,7 @@
    "nome": "voice-command",
    "entrada": "supabase/functions/voice-command/index.ts",
    "arquivos": 2,
-   "linhas": 80,
+   "linhas": 90,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2873,6 +2846,7 @@
     "ai-chat.ts",
     "auth.ts",
     "cors.ts",
+    "rate-limit.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -3058,7 +3032,7 @@
    "nome": "voip-diagnostic-voice-qa",
    "entrada": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
    "arquivos": 2,
-   "linhas": 236,
+   "linhas": 243,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3083,6 +3057,7 @@
     "contract.ts",
     "cors.ts",
     "errors.ts",
+    "rate-limit.ts",
     "resilience.ts"
    ],
    "chamada_pelo_front": [
@@ -3097,7 +3072,7 @@
    "nome": "voip-executive-narrative",
    "entrada": "supabase/functions/voip-executive-narrative/index.ts",
    "arquivos": 2,
-   "linhas": 218,
+   "linhas": 225,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3122,6 +3097,7 @@
     "contract.ts",
     "cors.ts",
     "errors.ts",
+    "rate-limit.ts",
     "resilience.ts"
    ],
    "chamada_pelo_front": [

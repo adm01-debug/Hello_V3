@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ia): teto de requisicoes nas 11 edges que pagavam IA sem limite (G140) (#1013)",
+   "docs(garimpo): inventario das 6 fontes do Hello_V3 — 288 itens com veredito (#1010)",
    "test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)",
    "test(banco): recupera o teste da formula unica de abandono (etapa 104/114) (#1011)",
-   "feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)",
-   "fix: normaliza o 55 na lista de nao-perturbe da discagem (#996)",
-   "fix: revogar sessao passa a encerrar o login no servidor (#999)"
+   "feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)"
   ]
  },
  "pr_template": null,

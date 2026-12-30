@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `112b07c37c` · branch `main` · 2026-12-30 20:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c82523fb9e` · branch `main` · 2026-12-30 21:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2511,8 +2511,6 @@ _nenhum item encontrado_
 | `VALIDADE_SEGUNDOS` | `60` | `supabase/functions/ouvir-gravacao/index.ts` |
 | `TAMANHO_MAXIMO_EMAIL` | `255` | `supabase/functions/request-password-reset/email.ts` |
 | `PER_PAGE` | `1000` | `supabase/functions/request-password-reset/index.ts` |
-| `SEGREDO_CRON` | `"colaboradores_dp_cron_token"` | `supabase/functions/sync-colaboradores-dp/index.ts` |
-| `TAMANHO_LOTE` | `500` | `supabase/functions/sync-colaboradores-dp/index.ts` |
 | `ITENS_POR_EXECUCAO` | `50` | `supabase/functions/sync-crm-queue/index.ts` |
 | `SEGREDO_CRON` | `'transcricao_cron_token'` | `supabase/functions/transcribe-recording/index.ts` |
 | `PRAZO_DA_FILA_MS` | `25` | `supabase/functions/transcribe-recording/index.ts` |
@@ -3227,7 +3225,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5449 testes em 632 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5450 testes em 632 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "112b07c37cb6bb18e16c6f404432133116f75747",
+  "sha": "c82523fb9e56b3c444590cce7e12baed87da7c08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 20:44 UTC",
-  "files_total": 2564,
-  "code_files": 2306,
-  "code_lines": 288488
+  "generated_at": "2026-12-30 21:10 UTC",
+  "files_total": 2565,
+  "code_files": 2305,
+  "code_lines": 288478
  },
  "version": "1.3.2",
- "facts_hash": "acf206dedbc15edb",
+ "facts_hash": "9eacbf6356061cf4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,7 +219,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 913,
+   ".ts": 912,
    ".tsx": 775,
    ".sql": 554,
    ".mjs": 53,
@@ -43496,6 +43496,7 @@
      "audit_logs",
      "call_scorecards",
      "call_sessions",
+     "rate_limit_logs",
      "scorecard_criteria",
      "scorecard_responses",
      "scorecard_templates"
@@ -43972,7 +43973,8 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "call_key_moments"
+     "call_key_moments",
+     "rate_limit_logs"
     ],
     "env": [
      "DEEPSEEK_API_KEY",
@@ -44238,7 +44240,8 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_logs",
-     "call_sessions"
+     "call_sessions",
+     "rate_limit_logs"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -44294,7 +44297,8 @@
      "call_summaries",
      "call_transcriptions",
      "coaching_recommendations",
-     "coaching_timestamps"
+     "coaching_timestamps",
+     "rate_limit_logs"
     ],
     "env": [],
     "external": [],
@@ -44507,6 +44511,7 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
+     "rate_limit_logs",
      "virtual_fax"
     ],
     "env": [],
@@ -44709,6 +44714,7 @@
      "call_sessions",
      "call_summaries",
      "call_transcripts_searchable",
+     "rate_limit_logs",
      "scorecard_criteria",
      "scorecard_responses"
     ],
@@ -44843,28 +44849,6 @@
     "idempotency": false
    },
    {
-    "name": "sync-colaboradores-dp",
-    "file": "supabase/functions/sync-colaboradores-dp/index.ts",
-    "methods": [
-     "OPTIONS"
-    ],
-    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [
-     "rh_colaboradores_espelho"
-    ],
-    "env": [
-     "SUPABASE_SERVICE_ROLE_KEY",
-     "SUPABASE_URL"
-    ],
-    "external": [],
-    "invokes": [],
-    "doc": "",
-    "errors": [],
-    "side_effects": [],
-    "webhook_events": [],
-    "idempotency": false
-   },
-   {
     "name": "sync-crm-queue",
     "file": "supabase/functions/sync-crm-queue/index.ts",
     "methods": [
@@ -44948,7 +44932,8 @@
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
-     "call_summaries"
+     "call_summaries",
+     "rate_limit_logs"
     ],
     "env": [],
     "external": [],
@@ -44968,7 +44953,8 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_logs",
-     "call_translations"
+     "call_translations",
+     "rate_limit_logs"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -45089,7 +45075,8 @@
     ],
     "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
-     "audit_logs"
+     "audit_logs",
+     "rate_limit_logs"
     ],
     "env": [],
     "external": [],
@@ -45224,9 +45211,10 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "call_quality_metrics",
+     "rate_limit_logs",
      "voip_quality_alerts",
      "voip_recommendation_actions"
     ],
@@ -45251,9 +45239,10 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "JWT do usuário",
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "call_quality_metrics",
+     "rate_limit_logs",
      "voip_quality_alerts",
      "voip_recommendation_actions"
     ],
@@ -47613,7 +47602,7 @@
   {
    "module": "src/hooks",
    "files": 414,
-   "lines": 54198,
+   "lines": 54200,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -47799,7 +47788,7 @@
    ],
    "docs": [
     "useArquivarLigacao.ts: Ligação não se apaga: sai das telas com motivo e autor, e pode voltar. O banco decide quem pode (gestor da equipe e administrador) e guarda cada passo na auditoria.",
-    "useColaboradores.ts: Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.",
+    "useColaboradores.ts: Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a rotina `rh_espelho_sincronizar()` mantem de hora em hora (cron `sync-colaboradores-dp-hourly`; a edge de mesmo nome foi arquivada em `docs/arquivo/edges/` quando …",
     "useMinhaEquipe.ts: Papel de quem está logado, se o login tem pessoa do DP e quantas pessoas há na equipe.",
     "usePageVisibility.ts: usePageVisibility — retorna `true` quando a aba está visível. Fonte: Page Visibility API (document.visibilityState). Uso típico: const isVisible = usePageVisibility(); useEffect(() => { if (!isVisible) return; // subscribe... }, [isVisible]); SSR-safe: assume visível quando `document` não existe.",
     "useSituacaoDaTranscricao.ts: Situação da transcrição de cada gravação da tela: `pronta`, `enviando`, `falhou`, `sem_texto` ou `sem_fala`.",
@@ -48349,8 +48338,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 442,
-   "lines": 52960,
+   "files": 441,
+   "lines": 52948,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48412,7 +48401,6 @@
     "queue_metrics_settings",
     "rate_limit_logs",
     "redaction_log",
-    "rh_colaboradores_espelho",
     "rls_audit_logs",
     "routing_rules",
     "scorecard_criteria",
@@ -50281,9 +50269,6 @@
     "select": [
      "src/hooks/useColaboradores.ts",
      "src/hooks/useExtensionsOverview.ts"
-    ],
-    "upsert": [
-     "supabase/functions/sync-colaboradores-dp/index.ts"
     ]
    },
    "rh_colaboradores_espelho_estado": {
@@ -52222,7 +52207,6 @@
     "supabase/functions/send-survey/handler.ts",
     "supabase/functions/sip-config/handler.ts",
     "supabase/functions/suggest-shift-swaps/index.ts",
-    "supabase/functions/sync-colaboradores-dp/index.ts",
     "supabase/functions/sync-crm-queue/index.ts",
     "supabase/functions/transcribe-recording/index.ts",
     "supabase/functions/translate-summary/handler.ts",
@@ -52321,7 +52305,6 @@
     "supabase/functions/send-survey/handler.ts",
     "supabase/functions/sip-config/handler.ts",
     "supabase/functions/suggest-shift-swaps/index.ts",
-    "supabase/functions/sync-colaboradores-dp/index.ts",
     "supabase/functions/sync-crm-queue/index.ts",
     "supabase/functions/teams-fetch-recordings/index.ts",
     "supabase/functions/transcribe-recording/index.ts",
@@ -52520,9 +52503,6 @@
    "demo": [
     "scripts/supabase_snapshot/test_snapshot.py"
    ],
-   "dp_ler_colaboradores": [
-    "supabase/functions/sync-colaboradores-dp/index.ts"
-   ],
    "eventos_cron_valido": [
     "supabase/functions/eventos-despachante/index.ts"
    ],
@@ -52676,9 +52656,6 @@
    ],
    "reorder_dialer_favorites": [
     "src/hooks/useDialerFavorites.ts"
-   ],
-   "rh_espelho_registrar_sync": [
-    "supabase/functions/sync-colaboradores-dp/index.ts"
    ],
    "runtime_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
@@ -69008,16 +68985,6 @@
     "file": "supabase/functions/request-password-reset/index.ts",
     "name": "PER_PAGE",
     "value": "1000"
-   },
-   {
-    "file": "supabase/functions/sync-colaboradores-dp/index.ts",
-    "name": "SEGREDO_CRON",
-    "value": "\"colaboradores_dp_cron_token\""
-   },
-   {
-    "file": "supabase/functions/sync-colaboradores-dp/index.ts",
-    "name": "TAMANHO_LOTE",
-    "value": "500"
    },
    {
     "file": "supabase/functions/sync-crm-queue/index.ts",
@@ -91808,6 +91775,10 @@
    {
     "file": "supabase/functions/_shared/__tests__/gravacao.test.ts",
     "name": "arquivoDaGravacao: caminho estranho vindo do banco e tratado como sem arquivo"
+   },
+   {
+    "file": "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
+    "name": "toda edge que paga IA tem teto de requisicoes"
    },
    {
     "file": "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
@@ -116952,6 +116923,7 @@
    "supabase/functions/forecast-deals/__tests__/contrato.test.ts",
    "supabase/functions/forecast-deals/index.ts",
    "supabase/functions/fuzz-test-runner/index.ts",
+   "supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts",
    "supabase/functions/generate-coaching-track/index.ts",
    "supabase/functions/generate-coaching/__tests__/contrato.test.ts",
    "supabase/functions/generate-coaching/handler.ts",
@@ -116996,7 +116968,6 @@
    "supabase/functions/sip-config/__tests__/contrato.test.ts",
    "supabase/functions/sip-config/handler.ts",
    "supabase/functions/suggest-shift-swaps/index.ts",
-   "supabase/functions/sync-colaboradores-dp/index.ts",
    "supabase/functions/sync-crm-queue/index.ts",
    "supabase/functions/teams-fetch-recordings/index.ts",
    "supabase/functions/transcribe-recording/__tests__/contrato.test.ts",
@@ -117017,6 +116988,8 @@
    "supabase/functions/voice-command/__tests__/papel.test.ts",
    "supabase/functions/voice-command/handler.ts",
    "supabase/functions/voip-capacity-forecast/index.ts",
+   "supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts",
+   "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
    "supabase/functions/voip-executive-summary/index.ts",
    "supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts",
    "supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts",
@@ -135277,7 +135250,7 @@
   },
   "src/hooks/useColaboradores.ts": {
    "path": "src/hooks/useColaboradores.ts",
-   "lines": 114,
+   "lines": 116,
    "exports": [
     "interface ColaboradorEspelho",
     "function useColaboradores",
@@ -135338,7 +135311,7 @@
      "kind": "escreve"
     }
    ],
-   "doc": "Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.",
+   "doc": "Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3. O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a rotina `rh_espelho_sincronizar()` mantem de hora em hora (cron `sync-colaboradores-dp-hourly`; a edge de mesmo nome foi arquivada em `docs/arquivo/edges/` quando …",
    "hooks": [
     "useColaboradores",
     "useColaborador",
@@ -155941,7 +155914,7 @@
   },
   "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts": {
    "path": "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
-   "lines": 52,
+   "lines": 65,
    "is_test": true,
    "rule_comments": [
     "* Etapa 012: rate limit que falha fechado nas edges que gastam dinheiro.",
@@ -155950,6 +155923,7 @@
    ],
    "doc": "Etapa 012: rate limit que falha fechado nas edges que gastam dinheiro. Se a checagem de rate limit cair (RPC `check_rate_limit` fora do ar, banco indisponivel), o caminho antigo (`onError: 'allow'`, o padrao) deixava a edge seguir - e cada chamada paga modelo de IA. A regra vale para toda edge que f …",
    "tests": [
+    "toda edge que paga IA tem teto de requisicoes",
     "toda edge que paga IA fecha o rate limit quando a checagem cai"
    ]
   },
@@ -157849,7 +157823,7 @@
   },
   "supabase/functions/auto-scorecard/index.ts": {
    "path": "supabase/functions/auto-scorecard/index.ts",
-   "lines": 248,
+   "lines": 259,
    "exports": [
     "const handler"
    ],
@@ -159742,7 +159716,7 @@
   },
   "supabase/functions/detect-key-moments/index.ts": {
    "path": "supabase/functions/detect-key-moments/index.ts",
-   "lines": 189,
+   "lines": 199,
    "tables": [
     {
      "table": "call_key_moments",
@@ -160591,7 +160565,7 @@
   },
   "supabase/functions/generate-coaching/handler.ts": {
    "path": "supabase/functions/generate-coaching/handler.ts",
-   "lines": 287,
+   "lines": 297,
    "exports": [
     "function handler"
    ],
@@ -160712,7 +160686,7 @@
   },
   "supabase/functions/generate-coaching-plan/index.ts": {
    "path": "supabase/functions/generate-coaching-plan/index.ts",
-   "lines": 110,
+   "lines": 115,
    "tables": [
     {
      "table": "call_sessions",
@@ -160750,12 +160724,13 @@
   },
   "supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts": {
    "path": "supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts",
-   "lines": 173,
+   "lines": 176,
    "is_test": true,
    "rule_comments": [
     "(validacao removida de index.ts:42, ou formato de erro proprio). Nada toca",
     "handler, DEPOIS da validacao — `index.ts:45-47` responde `400 { error:",
     "\"agent_name required\" }`, num formato so dele. O teste abaixo fixa esse 400.",
+    "rate limit cai fechado e todo caso valido viraria 429. O fetch e falso.",
     "* `index.ts:39` chama `supabase.auth.getClaims(token)` ANTES da validacao de",
     "o que prova que o corpo passou pela validacao e chegou ao negocio.",
     "2. Presenca cobrada FORA da validacao (documenta a lacuna, nao a aprova).",
@@ -160775,7 +160750,8 @@
     "generate-coaching-plan: corpo nao-objeto devolve 422 em _body",
     "generate-coaching-plan: corpo nao-JSON devolve 400 INVALID_JSON",
     "generate-coaching-plan: corpo ausente devolve 400 INVALID_JSON"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/generate-coaching-track/index.ts": {
    "path": "supabase/functions/generate-coaching-track/index.ts",
@@ -162072,7 +162048,7 @@
   },
   "supabase/functions/ocr-virtual-fax/handler.ts": {
    "path": "supabase/functions/ocr-virtual-fax/handler.ts",
-   "lines": 117,
+   "lines": 127,
    "exports": [
     "function handler"
    ],
@@ -162788,7 +162764,7 @@
   },
   "supabase/functions/score-call/index.ts": {
    "path": "supabase/functions/score-call/index.ts",
-   "lines": 151,
+   "lines": 157,
    "exports": [
     "function computeWeightedTotal"
    ],
@@ -163411,35 +163387,6 @@
    ],
    "uses_service_role": true
   },
-  "supabase/functions/sync-colaboradores-dp/index.ts": {
-   "path": "supabase/functions/sync-colaboradores-dp/index.ts",
-   "lines": 120,
-   "tables": [
-    {
-     "table": "rh_colaboradores_espelho",
-     "op": "upsert"
-    }
-   ],
-   "rpc": [
-    "dp_ler_colaboradores",
-    "rh_espelho_registrar_sync"
-   ],
-   "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "params": [
-    {
-     "name": "SEGREDO_CRON",
-     "value": "\"colaboradores_dp_cron_token\""
-    },
-    {
-     "name": "TAMANHO_LOTE",
-     "value": "500"
-    }
-   ],
-   "uses_service_role": true
-  },
   "supabase/functions/sync-crm-queue/index.ts": {
    "path": "supabase/functions/sync-crm-queue/index.ts",
    "lines": 136,
@@ -163830,7 +163777,7 @@
   },
   "supabase/functions/translate-summary/handler.ts": {
    "path": "supabase/functions/translate-summary/handler.ts",
-   "lines": 88,
+   "lines": 93,
    "exports": [
     "function handler"
    ],
@@ -163920,7 +163867,7 @@
   },
   "supabase/functions/translate-utterance/index.ts": {
    "path": "supabase/functions/translate-utterance/index.ts",
-   "lines": 83,
+   "lines": 88,
    "tables": [
     {
      "table": "call_translations",
@@ -164275,7 +164222,7 @@
   },
   "supabase/functions/voice-command/handler.ts": {
    "path": "supabase/functions/voice-command/handler.ts",
-   "lines": 76,
+   "lines": 86,
    "exports": [
     "function handler"
    ],
@@ -164597,7 +164544,7 @@
   },
   "supabase/functions/voip-diagnostic-voice-qa/index.ts": {
    "path": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-   "lines": 199,
+   "lines": 206,
    "exports": [
     "interface VoiceQAResponse"
    ],
@@ -164707,9 +164654,10 @@
   },
   "supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts": {
    "path": "supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts",
-   "lines": 191,
+   "lines": 194,
    "is_test": true,
    "rule_comments": [
+    "rate limit cai fechado e todo caso valido viraria 429. O fetch e falso.",
     "O default 'week' mora no handler (index.ts:88); o schema NAO pode preenche-lo,",
     "7. `request_id` no CORPO do erro de validacao.",
     "Antes da migracao o 400 de validacao desta edge ja levava o id"
@@ -164730,7 +164678,8 @@
     "voip-diagnostic-voice-qa: corpo ausente vira 400 INVALID_JSON",
     "voip-diagnostic-voice-qa: 422 de validacao repete o x-request-id no corpo",
     "voip-diagnostic-voice-qa: 400 INVALID_JSON repete o x-request-id no corpo"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
@@ -164751,7 +164700,7 @@
   },
   "supabase/functions/voip-executive-narrative/index.ts": {
    "path": "supabase/functions/voip-executive-narrative/index.ts",
-   "lines": 185,
+   "lines": 192,
    "exports": [
     "interface ExecKpis",
     "interface ExecutiveNarrativeResponse",
@@ -164836,9 +164785,10 @@
   },
   "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts": {
    "path": "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
-   "lines": 185,
+   "lines": 188,
    "is_test": true,
    "rule_comments": [
+    "rate limit cai fechado e todo caso valido viraria 429. O fetch e falso.",
     "O default 'markdown' mora no handler (index.ts:86); o schema NAO pode",
     "7. `request_id` no CORPO do erro de validacao.",
     "Antes da migracao o 400 de validacao desta edge ja levava o id"
@@ -164858,7 +164808,8 @@
     "voip-executive-narrative: corpo ausente vira 400 INVALID_JSON",
     "voip-executive-narrative: 422 de validacao repete o x-request-id no corpo",
     "voip-executive-narrative: 400 INVALID_JSON repete o x-request-id no corpo"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/functions/voip-executive-narrative/__tests__/index.test.ts": {
    "path": "supabase/functions/voip-executive-narrative/__tests__/index.test.ts",
@@ -170114,10 +170065,45 @@
   }
  },
  "git": {
-  "sha": "112b07c37cb6bb18e16c6f404432133116f75747",
+  "sha": "c82523fb9e56b3c444590cce7e12baed87da7c08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c82523f",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(ia): teto de requisicoes nas 11 edges que pagavam IA sem limite (G140) (#1013)",
+    "files": [
+     "docs/arquivo/edges/sync-colaboradores-dp.md",
+     "docs/edge-functions/README.md",
+     "src/hooks/useColaboradores.ts",
+     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
+     "supabase/functions/auto-scorecard/index.ts",
+     "supabase/functions/detect-key-moments/index.ts",
+     "supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts",
+     "supabase/functions/generate-coaching-plan/index.ts",
+     "supabase/functions/generate-coaching/handler.ts",
+     "supabase/functions/ocr-virtual-fax/handler.ts",
+     "supabase/functions/score-call/index.ts",
+     "supabase/functions/translate-summary/handler.ts",
+     "supabase/functions/translate-utterance/index.ts",
+     "supabase/functions/voice-command/handler.ts",
+     "supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts",
+     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
+     "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
+     "supabase/functions/voip-executive-narrative/index.ts"
+    ]
+   },
+   {
+    "sha": "50a0925",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): inventario das 6 fontes do Hello_V3 — 288 itens com veredito (#1010)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "112b07c",
     "date": "2026-12-30",
@@ -170536,34 +170522,13 @@
      "src/hooks/useAlerts.ts",
      "src/pages/Alerts.tsx"
     ]
-   },
-   {
-    "sha": "422fe2f",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)",
-    "files": [
-     "src/components/gamification/AgentGoalsProgress.tsx",
-     "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
-     "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
-     "src/hooks/useAgentRanking.ts"
-    ]
-   },
-   {
-    "sha": "c314b68",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)",
-    "files": [
-     "scripts/regras_negocio/__pycache__/indice.cpython-312.pyc",
-     "scripts/supabase_snapshot/__pycache__/snapshot.cpython-312.pyc",
-     "scripts/supabase_snapshot/__pycache__/test_snapshot.cpython-312-pytest-9.2.0.pyc",
-     "scripts/supabase_snapshot/snapshot.py",
-     "scripts/supabase_snapshot/test_snapshot.py"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/edge-functions/README.md",
+    4
+   ],
    [
     "supabase/migrations/manifest.json",
     4
@@ -170581,8 +170546,12 @@
     3
    ],
    [
-    "docs/edge-functions/README.md",
-    3
+    "supabase/functions/translate-summary/handler.ts",
+    2
+   ],
+   [
+    "supabase/functions/voice-command/handler.ts",
+    2
    ],
    [
     "scripts/ci/testes-em-producao.txt",
@@ -170613,35 +170582,27 @@
     2
    ],
    [
-    "supabase/tests/etapa_239_contact_insights_test.sql",
+    "docs/arquivo/edges/sync-colaboradores-dp.md",
     1
    ],
    [
-    "supabase/tests/etapa_240_status_diario_publico_test.sql",
+    "src/hooks/useColaboradores.ts",
     1
    ],
    [
-    "supabase/tests/etapa_104_abandono_unico_test.sql",
+    "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
     1
    ],
    [
-    "docs/contratos/indicadores-360/hello.md",
+    "supabase/functions/auto-scorecard/index.ts",
     1
    ],
    [
-    "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql",
+    "supabase/functions/detect-key-moments/index.ts",
     1
    ],
    [
-    "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
-    1
-   ],
-   [
-    "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
-    1
-   ],
-   [
-    "scripts/ci/apply-migrations.sh",
+    "supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts",
     1
    ]
   ]

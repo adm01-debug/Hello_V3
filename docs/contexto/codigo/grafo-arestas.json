@@ -5295,8 +5295,10 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/scorecard.ts",
+   "supabase/functions/_shared/validator.ts",
    "supabase/functions/auto-scorecard/schema.ts"
   ],
   "supabase/functions/chat-widget-session/index.ts": [
@@ -5444,6 +5446,7 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/detect-key-moments/schema.ts"
   ],
@@ -5535,6 +5538,7 @@
    "supabase/functions/_shared/ai-chat.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/generate-coaching-track/index.ts": [
@@ -5550,6 +5554,7 @@
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/ai-gateway.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validator.ts"
   ],
@@ -5635,6 +5640,7 @@
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/validator.ts"
   ],
@@ -5714,6 +5720,7 @@
    "supabase/functions/_shared/ai-body-schemas.ts",
    "supabase/functions/_shared/ai-gateway.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/_shared/scorecard.ts",
    "supabase/functions/_shared/validator.ts"
@@ -5755,11 +5762,6 @@
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts"
   ],
-  "supabase/functions/sync-colaboradores-dp/index.ts": [
-   "supabase/functions/_shared/cors.ts",
-   "supabase/functions/_shared/cron-db-token.ts",
-   "supabase/functions/_shared/errors.ts"
-  ],
   "supabase/functions/sync-crm-queue/index.ts": [
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/cron-db-token.ts",
@@ -5794,6 +5796,7 @@
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/translate-summary/index.ts": [
@@ -5804,6 +5807,7 @@
    "supabase/functions/_shared/ai-chat.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/turn-credentials/index.ts": [
@@ -5847,6 +5851,7 @@
    "supabase/functions/_shared/ai-chat.ts",
    "supabase/functions/_shared/auth.ts",
    "supabase/functions/_shared/cors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/validator.ts"
   ],
   "supabase/functions/voice-command/index.ts": [
@@ -5883,6 +5888,7 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/voip-diagnostic-voice-qa/schema.ts"
   ],
@@ -5891,6 +5897,7 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/cors.ts",
    "supabase/functions/_shared/errors.ts",
+   "supabase/functions/_shared/rate-limit.ts",
    "supabase/functions/_shared/resilience.ts",
    "supabase/functions/voip-executive-narrative/schema.ts"
   ],

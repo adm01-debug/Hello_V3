@@ -4278,9 +4278,9 @@
   {
    "arquivo": "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
    "tipo": "unit",
-   "linhas": 52,
+   "linhas": 65,
    "testa": [],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/__tests__/rate-limit.test.ts",
@@ -5011,7 +5011,7 @@
   {
    "arquivo": "supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 173,
+   "linhas": 176,
    "testa": [
     "supabase/functions/_shared/ai-body-schemas.ts",
     "supabase/functions/_shared/contract.ts",
@@ -5656,7 +5656,7 @@
   {
    "arquivo": "supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 191,
+   "linhas": 194,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
@@ -5675,7 +5675,7 @@
   {
    "arquivo": "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 185,
+   "linhas": 188,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
@@ -6887,7 +6887,6 @@
    "global-load-test",
    "process-digest",
    "suggest-shift-swaps",
-   "sync-colaboradores-dp",
    "sync-crm-queue",
    "turn-credentials",
    "validate-geo",

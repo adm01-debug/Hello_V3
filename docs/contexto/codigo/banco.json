@@ -17914,9 +17914,7 @@
    "fks": [],
    "criada_em": "20261206210000_espelho_colaboradores_dp.sql",
    "usada_no_front": 2,
-   "usada_em_edges": [
-    "sync-colaboradores-dp"
-   ],
+   "usada_em_edges": [],
    "triggers": [
     "gestor_desligado_perde_papel"
    ],
@@ -24093,11 +24091,6 @@
    "usada_em": 1
   },
   {
-   "nome": "dp_ler_colaboradores",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
    "nome": "eventos_cron_valido",
    "definida": true,
    "usada_em": 1
@@ -24289,11 +24282,6 @@
   },
   {
    "nome": "reorder_dialer_favorites",
-   "definida": true,
-   "usada_em": 1
-  },
-  {
-   "nome": "rh_espelho_registrar_sync",
    "definida": true,
    "usada_em": 1
   },

@@ -1864,7 +1864,7 @@
     "useEstadoEspelhoColaboradores",
     "useVincularColaborador"
    ],
-   "linhas": 114,
+   "linhas": 116,
    "dominio": "hooks",
    "tabelas": [
     "agents",
