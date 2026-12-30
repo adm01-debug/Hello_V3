@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8bb0c692f8e7e320230a4e43ad9db85f820eb7b5",
+  "sha": "112b07c37cb6bb18e16c6f404432133116f75747",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 20:42 UTC",
-  "files_total": 2562,
-  "code_files": 2304,
-  "code_lines": 288262
+  "generated_at": "2026-12-30 20:44 UTC",
+  "files_total": 2564,
+  "code_files": 2306,
+  "code_lines": 288488
  },
  "version": "1.3.2",
- "facts_hash": "6235954006d593b9",
+ "facts_hash": "acf206dedbc15edb",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 913,
    ".tsx": 775,
-   ".sql": 552,
+   ".sql": 554,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -35259,7 +35259,9 @@
    "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
    "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
+   "supabase/tests/etapa_239_contact_insights_test.sql",
    "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
+   "supabase/tests/etapa_240_status_diario_publico_test.sql",
    "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
    "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
@@ -48703,8 +48705,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 109,
-   "lines": 13809,
+   "files": 111,
+   "lines": 14035,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48752,7 +48754,9 @@
     "supabase/tests/etapa_232_vigia_filas_rls_test.sql",
     "supabase/tests/etapa_238_agregacoes_admin_rls_test.sql",
     "supabase/tests/etapa_239_contact_insights_rls_test.sql",
+    "supabase/tests/etapa_239_contact_insights_test.sql",
     "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
+    "supabase/tests/etapa_240_status_diario_publico_test.sql",
     "supabase/tests/etapa_242_indices_uso_real_rls_test.sql",
     "supabase/tests/etapa_243_indices_trigram_rls_test.sql",
     "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
@@ -48788,9 +48792,7 @@
     "supabase/tests/probe_083_crm_queue_rls_test.sql",
     "supabase/tests/probe_083b_cron_tick_rls_test.sql",
     "supabase/tests/probe_085_cadence_motor_rls_test.sql",
-    "supabase/tests/probe_091_viewer_rls_test.sql",
-    "supabase/tests/probe_129_polymorphic_rls_test.sql",
-    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql"
+    "supabase/tests/probe_091_viewer_rls_test.sql"
    ]
   },
   {
@@ -117143,6 +117145,7 @@
    "supabase/tests/crm_sync_queue_cron_rls_test.sql",
    "supabase/tests/etapa_225_lock_otimista_rls_test.sql",
    "supabase/tests/etapa_239_contact_insights_rls_test.sql",
+   "supabase/tests/etapa_239_contact_insights_test.sql",
    "supabase/tests/etapa_248_padroes_melhor_horario_test.sql",
    "supabase/tests/etapa_espelho_colaboradores_dp_rls_test.sql",
    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
@@ -169202,6 +169205,16 @@
    ],
    "uses_service_role": true
   },
+  "supabase/tests/etapa_239_contact_insights_test.sql": {
+   "path": "supabase/tests/etapa_239_contact_insights_test.sql",
+   "lines": 103,
+   "is_test": true,
+   "temporal": [
+    "(v_contact, 'chat', now() - interval '1 day'),",
+    "(v_contact, 'email', now() - interval '200 days');"
+   ],
+   "uses_service_role": true
+  },
   "supabase/tests/etapa_240_status_diario_publico_rls_test.sql": {
    "path": "supabase/tests/etapa_240_status_diario_publico_rls_test.sql",
    "lines": 151,
@@ -169212,6 +169225,17 @@
     "(3, 0, now() - interval '400 days');",
     "(5, 5, now() - interval '1 day'),",
     "v_velho date := ((now() at time zone 'UTC') - interval '400 days')::date;"
+   ]
+  },
+  "supabase/tests/etapa_240_status_diario_publico_test.sql": {
+   "path": "supabase/tests/etapa_240_status_diario_publico_test.sql",
+   "lines": 123,
+   "is_test": true,
+   "temporal": [
+    "('11111111-1111-1111-1111-111111111111', now() - interval '2 days', true),",
+    "('11111111-1111-1111-1111-111111111111', now() - interval '400 days', true);",
+    "(3, 0, now() - interval '400 days');",
+    "(5, 5, now() - interval '1 day'),"
    ]
   },
   "supabase/tests/etapa_242_indices_uso_real_rls_test.sql": {
@@ -170090,10 +170114,20 @@
   }
  },
  "git": {
-  "sha": "8bb0c692f8e7e320230a4e43ad9db85f820eb7b5",
+  "sha": "112b07c37cb6bb18e16c6f404432133116f75747",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "112b07c",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)",
+    "files": [
+     "supabase/tests/etapa_239_contact_insights_test.sql",
+     "supabase/tests/etapa_240_status_diario_publico_test.sql"
+    ]
+   },
    {
     "sha": "8bb0c69",
     "date": "2026-12-30",
@@ -170527,35 +170561,12 @@
      "scripts/supabase_snapshot/snapshot.py",
      "scripts/supabase_snapshot/test_snapshot.py"
     ]
-   },
-   {
-    "sha": "d320f77",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/agentes/telefonia-voip.md",
-     "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
-     "src/hooks/__tests__/useGamification.coverage.test.tsx",
-     "src/hooks/useAgentRanking.ts",
-     "src/hooks/useGamification.ts",
-     "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
-     "supabase/migrations/20261229111000_atendente_por_codigo.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-     "supabase/tests/historico_por_equipe_rls_test.sql",
-     "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
-     "supabase/tests/transcricao_automatica_rls_test.sql",
-     "supabase/voltas/20261229_atendente_por_codigo.sql",
-     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/manifest.json",
-    5
+    4
    ],
    [
     "package.json",
@@ -170602,20 +170613,12 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
-    2
+    "supabase/tests/etapa_239_contact_insights_test.sql",
+    1
    ],
    [
-    "docs/agentes/telefonia-voip.md",
-    2
-   ],
-   [
-    "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/useAgentRanking.ts",
-    2
+    "supabase/tests/etapa_240_status_diario_publico_test.sql",
+    1
    ],
    [
     "supabase/tests/etapa_104_abandono_unico_test.sql",
@@ -170631,6 +170634,14 @@
    ],
    [
     "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
+    1
+   ],
+   [
+    "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
+    1
+   ],
+   [
+    "scripts/ci/apply-migrations.sh",
     1
    ]
   ]

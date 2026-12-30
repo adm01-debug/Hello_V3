@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8bb0c692f8e7e320230a4e43ad9db85f820eb7b5",
+  "commit": "112b07c37cb6bb18e16c6f404432133116f75747",
   "branch": "main",
-  "data_commit": "2026-12-30T17:42:02-03:00",
+  "data_commit": "2026-12-30T17:42:07-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "112b07c",
+    "data": "2026-12-30",
+    "assunto": "test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)"
+   },
    {
     "sha": "8bb0c69",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "d34bdbc",
     "data": "2026-12-29",
     "assunto": "doc: runbook de reversao de migration com o ensaio de 29/12 (#985)"
-   },
-   {
-    "sha": "dea466c",
-    "data": "2026-12-29",
-    "assunto": "fix: senha sozinha nao entra mais em conta com segundo fator (#984)"
    }
   ],
-  "arquivos_mudados_7d": 568,
+  "arquivos_mudados_7d": 570,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 117
+    "mudancas": 116
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 117
+    "mudancas": 116
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2512,
+  "arquivos_total": 2514,
   "arquivos_codigo": 1751,
   "linhas_codigo": 233190,
   "rotas": 109,
@@ -328,7 +328,7 @@
   "tabelas": 190,
   "migrations": 406,
   "cron_jobs": 36,
-  "testes": 753,
+  "testes": 755,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 159
