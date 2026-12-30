@@ -1,0 +1,338 @@
+# INVENTARIO DO GARIMPO — Hello_V3
+
+Metodo: `~/projetos/_docs/ECOSSISTEMA-COORDENACAO/PLANO-MESTRE/GARIMPO.md`. Onda: Hello_V3 = onda 2.
+Vereditos: A = ja na main (ou versao melhor), B = nao se aplica, C = falta e vou fazer, D = falta e depende de outro, E = obsoleto/proibido, nao ressuscitar.
+Nada foi apagado. Proibido `git prune`, `gc --prune`, `worktree prune`, `reflog expire`, `stash drop`.
+
+Base de medicao: historico COMPLETO do clone principal (4414 commits na main). Antes desta rodada o clone estava raso (112 commits), o que escondia quase tudo.
+
+## F1 — entregas fechadas sem juntar (154)
+
+| id | item | veredito | prova |
+|---|---|---|---|
+| G1 | #1 fix: exhaustive bug sweep — toolchain, security, hooks, runtime safety | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `type GlowColor = 'primary' / 'success' / 'warning' / 'info' / 'destruc` |
+| G2 | #9 fix(voice): usa safeParseFloat no parse de HSL do tema | A | conferido linha a linha: 2 de 2 linhas amostradas ja estao na main (2 acrescentadas) |
+| G3 | #12 fix(tests): [SUBSTITUÍDA por #13] remove caracteres de controle invisí | C | 8 de 10 linhas amostradas NAO estao na main; ex.: `const parts = raw.split(/\s+/).map((s) => safeParseFloat(s.replace('%'` |
+| G4 | #15 fix(tests): corrige no-control-regex e safe-number herdados de main | C | 5 de 5 linhas amostradas NAO estao na main; ex.: `const parts = raw.split(/\s+/).map((s) => safeParseFloat(s.replace('%'` |
+| G5 | #18 fix(ci): forca IPv4 no apt do playwright install (E2E) | C | 1 de 1 linhas amostradas NAO estao na main; ex.: `echo 'Acquire::ForceIPv4 "true";' / sudo tee /etc/apt/apt.conf.d/99for` |
+| G6 | #19 fix(ci): injeta secrets Supabase no job E2E (raiz: SPA nao montava) | C | 18 de 23 linhas amostradas NAO estao na main; ex.: `echo 'Acquire::ForceIPv4 "true";' / sudo tee /etc/apt/apt.conf.d/99for` |
+| G7 | #20 fix(deno): suite green 204/204 | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `headers: { Origin: "http://localhost:8086" },` |
+| G8 | #47 chore: workflow minimo para diagnosticar startup_failure | C | 6 de 12 linhas amostradas NAO estao na main; ex.: `name: Diagnostico CI startup_failure` |
+| G9 | #49 chore(diag): dump error-context no log do E2E (temporário) | A | o PR nao acrescenta nenhuma linha de codigo |
+| G10 | #94 fix: fuzz-test-runner exige admin e valida o alvo | C | 19 de 50 linhas amostradas NAO estao na main; ex.: `import fc from "https://esm.sh/fast-check";` |
+| G11 | #104 fix: conflitos de optimistic lock passam a ser registrados e purgados | C | 16 de 50 linhas amostradas NAO estao na main; ex.: `import { assert, assertEquals } from 'https://deno.land/std@0.224.0/as` |
+| G12 | #106 fix: acesso de admin quebrado - reconcilia as duas fontes de papel e c | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `useSipCall: () => ({ startCall: vi.fn(() => Promise.resolve(true)), en` |
+| G13 | #169 feat: persistir transcrições no banco e corrigir allTranscriptsRef (E0 | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `const { activeCalls, activeCallId, endCall, currentSession, endDbSessi` |
+| G14 | #309 test: congela a validação de IP literal que a geo usa (resgate de outr | A | conferido linha a linha: 24 de 24 linhas amostradas ja estao na main (24 acrescentadas) |
+| G15 | #388 fix: tempo de espera da chamada passa a ser calculado a partir dos hol | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (78 acrescentadas) |
+| G16 | #389 fix: tempo de espera da chamada passa a ser calculado pelos hold_event | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (105 acrescentadas) |
+| G17 | #408 chore: verify_jwt declarado para as 99 edge functions (etapa 054) | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `- name: Guard • verify_jwt declarado em toda edge function (etapa 054)` |
+| G18 | #419 chore: supabase/setup-cli de v1 para v3.2.0 pinado por SHA | C | 1 de 1 linhas amostradas NAO estao na main; ex.: `- uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # ` |
+| G19 | #421 feat: assinatura HMAC no email-inbound (etapa 014) | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `- uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # ` |
+| G20 | #422 feat: assinatura HMAC no whatsapp-inbound (etapa 013) | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `Deno.test('whatsapp-inbound: assinatura errada com enforce ligado devo` |
+| G21 | #427 infra: Content-Security-Policy em modo Report-Only (etapa 026) | C | 7 de 10 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` para todos os arquivos: um por arquivo` |
+| G22 | #449 fix: decide o pais pela borda e tira o HTTP em claro da geolocalizacao | C | 9 de 50 linhas amostradas NAO estao na main; ex.: `agentPerformance: { clarity: 7, empathy: 8, resolution: 5 },` |
+| G23 | #459 fix: lock otimista recusa update sem version e sonda que prova (etapa  | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` com todos os arquivos: um por arquivo` |
+| G24 | #462 ci: guard contra timestamp duplicado de migration (etapa 289) | C | 22 de 50 linhas amostradas NAO estao na main; ex.: `- name: Guard • Fila de migrations (timestamp duplicado, padrao e data` |
+| G25 | #463 docs: documentar as variaveis de ambiente e cobrar no CI (etapa 290) | C | 12 de 50 linhas amostradas NAO estao na main; ex.: `- name: Guard • Fila de migrations (timestamp duplicado, padrao e data` |
+| G26 | #467 fix: locale explicito em data e numero, com guard (etapa 277) | C | 11 de 50 linhas amostradas NAO estao na main; ex.: `- name: Guard • Formatação sem locale explícito` |
+| G27 | #471 chore: auditoria de dependencias reprova de verdade, sem baseline (eta | C | 32 de 38 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` com todos os arquivos: um por arquivo` |
+| G28 | #474 ci: guard de timestamp duplicado de migration e actions fixadas por SH | C | 28 de 50 linhas amostradas NAO estao na main; ex.: `uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2` |
+| G29 | #480 chore: catálogo de edge functions regenerado e cobrado no CI | C | 16 de 19 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` com todos os arquivos: um por arquivo` |
+| G30 | #485 chore(deps): bump de 53 pacotes com consumidores ajustados e lock rege | C | 19 de 50 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` com todos os arquivos: um por arquivo` |
+| G31 | #490 fix: bun.lock alinhado ao package.json na main | A | o PR nao acrescenta nenhuma linha de codigo |
+| G32 | #498 feat: guard da fila de migrations no CI (etapa 289) | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `# O timestamp do nome e a chave de versao no ledger do CLI: duplicado` |
+| G33 | #500 infra: CSP em modo somente-relatorio no vercel.json (etapa 026) | A | o PR nao acrescenta nenhuma linha de codigo |
+| G34 | #501 chore: bump de 53 pacotes reaplicado sobre a main atual | C | 3 de 45 linhas amostradas NAO estao na main; ex.: `"gzip_kb": 334.9,` |
+| G35 | #502 chore: eslint 9 com react-hooks 7 (regras do React Compiler desligadas | A | o PR nao acrescenta nenhuma linha de codigo |
+| G36 | #505 fix(deps): auditoria de dependencias reprova sem baseline (etapa 282) | C | 4 de 17 linhas amostradas NAO estao na main; ex.: `# Etapa 282: o baseline da etapa 041 saiu (o que fica cresce). O job` |
+| G37 | #507 feat(geo): consulta de geolocalizacao unificada no servidor (etapa 228 | C | 4 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 282: o baseline da etapa 041 saiu (o que fica cresce). O job` |
+| G38 | #509 perf(banco): indice em call_sessions.created_at (etapa 241) | A | conferido linha a linha: 1 de 1 linhas amostradas ja estao na main (1 acrescentadas) |
+| G39 | #510 fix: gravar historico da reordenacao de favoritos so apos persistir (e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (115 acrescentadas) |
+| G40 | #513 feat: agregar ranking de qualidade e origens de alerta no banco (etapa | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `insert into public.voip_quality_alerts (created_at) values` |
+| G41 | #514 feat(status): agrega as duas consultas da pagina publica no banco (eta | C | 4 de 50 linhas amostradas NAO estao na main; ex.: `if not has_function_privilege('anon', format('public.%I(integer)', v_f` |
+| G42 | #515 feat(insights): agrega as metricas de insights de contato no banco (et | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `{ checked_at: new Date().toISOString(), reachable: true },` |
+| G43 | #516 perf(banco): índice de call_quality_metrics derivado do uso medido (et | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `select 'agente ' // (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'b` |
+| G44 | #517 perf(banco): índices trigram para as buscas por substring reais (etapa | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (114 acrescentadas) |
+| G45 | #518 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
+| G46 | #520 infra(ci): Deno e setup-bun fixados por SHA, sem curl / sh (etapa 289, | C | 9 de 11 linhas amostradas NAO estao na main; ex.: `uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.` |
+| G47 | #522 infra(ci): guard do catálogo de edge functions (etapa 287, A-112) | C | 5 de 5 linhas amostradas NAO estao na main; ex.: `# O catalogo de docs/edge-functions/README.md e a fonte que o dono e o` |
+| G48 | #524 infra(deps): um lockfile so, npm publico, package-lock removido (etapa | C | 14 de 31 linhas amostradas NAO estao na main; ex.: `const regex = new RegExp(pattern);` |
+| G49 | #525 feat(admin): agrega no banco as listagens administrativas e os insight | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `expect(m.interactionsTrend.length).toBe(1); // agregado por dia devolv` |
+| G50 | #526 fix(status): bucket de dia na pagina publica passa a usar UTC | C | 6 de 16 linhas amostradas NAO estao na main; ex.: `describe('Status — bucket de dia em UTC (etapa 240)', () => {` |
+| G51 | #530 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
+| G52 | #536 perf(banco): indice em call_sessions.created_at (etapa 241) — substitu | A | conferido linha a linha: 1 de 1 linhas amostradas ja estao na main (1 acrescentadas) |
+| G53 | #537 perf(banco): indice de call_quality_metrics derivado do uso medido (et | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `select 'agente ' // (g % 60), (3.2 + (g % 18) * 0.1)::numeric(3,2), 'b` |
+| G54 | #538 perf(banco): indices trigram para as buscas por substring reais (etapa | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (114 acrescentadas) |
+| G55 | #540 feat(edge): melhor horario no fuso da operacao e sem N+1 (etapas 116 e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (479 acrescentadas) |
+| G56 | #541 feat(admin): agrega no banco as listagens administrativas (etapas 238  | C | 4 de 50 linhas amostradas NAO estao na main; ex.: `const { data: ranking, error: rErr } = await supabase.rpc('get_agent_q` |
+| G57 | #542 fix(scorecard): rubrica unica nas duas edges e avaliacao por IA nasce  | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `if (error) { toast.error("Erro ao atualizar a avaliação", { descriptio` |
+| G58 | #543 fix(best-time): calcular a melhor hora no fuso da operacao, nao em UTC | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (94 acrescentadas) |
+| G59 | #545 fix(db): remove os dois indices exatamente redundantes (etapa 138) | A | conferido linha a linha: 4 de 4 linhas amostradas ja estao na main (4 acrescentadas) |
+| G60 | #550 fix(banco): CHECK no status de call_sessions (etapa 147) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (84 acrescentadas) |
+| G61 | #552 feat(ci): conferir se a migration esta aplicada pelo objeto (etapa 135 | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
+| G62 | #554 fix(banco): CHECK nas colunas governadas por regra (etapa 139) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (165 acrescentadas) |
+| G63 | #555 fix(banco): CHECK nas 13 colunas de tipo restantes (etapa 140) | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `SELECT id, 'inventado' FROM public.call_sessions LIMIT 1;` |
+| G64 | #556 feat(retencao): apaga logs antigos em lotes com prazo por classe (etap | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `values ('velho@retencao.test', false, now() - interval '200 days'),` |
+| G65 | #558 feat(scorecard): uma rubrica só para as duas rotas de avaliação (etapa | C | 24 de 50 linhas amostradas NAO estao na main; ex.: `/** Percentual 0-100 do total sobre o maximo pontuado. 0 quando nada f` |
+| G66 | #562 fix(fila): um limiar e uma janela para o nivel de servico (etapa 103) | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `WHERE table_schema='public' AND table_name='queue_metrics_settings'` |
+| G67 | #564 fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (et | C | 9 de 50 linhas amostradas NAO estao na main; ex.: `const STATUS_AVALIADOS = ['open', 'pending', 'snoozed', 'closed'];` |
+| G68 | #565 test(banco): suite de RLS 52/52 em Postgres descartavel (etapa 053) | C | 9 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 053: a imagem oficial ja traz auth.users, entao o shim acima n` |
+| G69 | #567 feat(voip): senha de tronco SIP so no Vault e remocao do XOR (etapas 0 | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (137 acrescentadas) |
+| G70 | #569 feat(infra): CSP bloqueante com a lista levantada do bundle (etapa 026 | A | o PR nao acrescenta nenhuma linha de codigo |
+| G71 | #570 feat: etapas de banco e indices (incorpora #536-#564) | C | 7 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
+| G72 | #571 fix(banco): etapa 241 — índice de call_sessions.created_at decidido co | C | 5 de 37 linhas amostradas NAO estao na main; ex.: `select count(*), count(*) filter (where created_at is not null and sta` |
+| G73 | #572 fix(infra): fila de migrations não pode marcar como aplicado por slug  | C | 23 de 50 linhas amostradas NAO estao na main; ex.: `# `// true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pip` |
+| G74 | #573 fix(banco): restringe a authenticated as 6 policies que anon ainda ava | C | 2 de 24 linhas amostradas NAO estao na main; ex.: `alter policy "Users can view versions" on public.entity_versions to au` |
+| G75 | #574 fix(banco): etapas 242 e 243 registradas no repositorio + progresso de | A | conferido linha a linha: 10 de 10 linhas amostradas ja estao na main (10 acrescentadas) |
+| G76 | #575 feat(etapa022): senha SIP so no Vault e remocao da coluna XOR | C | 1 de 27 linhas amostradas NAO estao na main; ex.: `raise exception 'etapa 022: % tronco(s) com senha legada e sem segredo` |
+| G77 | #577 feat(banco): derruba a coluna XOR da senha de tronco SIP (regra 8) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (137 acrescentadas) |
+| G78 | #578 feat(banco): derruba a coluna XOR da senha de tronco SIP (etapas 018/0 | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (123 acrescentadas) |
+| G79 | #579 fix(banco): recupera migrations das etapas 139/140/147/255 que ficaram | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `SELECT id, 'inventado' FROM public.call_sessions LIMIT 1;` |
+| G80 | #582 feat(ci): conferir se a migration esta aplicada pelo objeto (etapa 135 | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
+| G81 | #583 feat(admin): agregar no banco as metricas das telas de auditoria (etap | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `const { data: ranking, error: rErr } = await supabase.rpc('get_agent_q` |
+| G82 | #584 fix(db): agregacoes das listagens administrativas (etapa 238, regra 8  | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (466 acrescentadas) |
+| G83 | #586 fix(db): limiar do nivel de servico numa configuracao so (etapa 103, r | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `RAISE NOTICE '1/3 pulado: a coluna do limiar ainda nao existe neste ba` |
+| G84 | #589 fix(db): recupera as migrations de indices que ficaram fora da main (e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (297 acrescentadas) |
+| G85 | #591 fix(db): fuso dos padroes e RPC agregada por contato (etapas 116/248,  | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (151 acrescentadas) |
+| G86 | #592 fix(db): metricas agregadas de contact insights (etapa 239, regra 8 -- | A | conferido linha a linha: 39 de 39 linhas amostradas ja estao na main (39 acrescentadas) |
+| G87 | #594 fix(db): abandono unico e ritmo dentro do limite no freio do discador  | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (119 acrescentadas) |
+| G88 | #595 feat(sla): agendar a varredura de violacoes e aceitar o token do cron  | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `const bearer = req.headers.get("Authorization")?.replace(/^Bearer\s+/i` |
+| G89 | #597 feat(fonia): agendar o health check do tronco e fechar o furo da servi | C | 5 de 50 linhas amostradas NAO estao na main; ex.: `const isCron = isServiceRole // (bearer.length >= 32 && await (async (` |
+| G90 | #600 fix(banco): vocabulario fechado nas colunas de status e tipo (etapas 1 | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (141 acrescentadas) |
+| G91 | #601 docs(banco): tabelas sem consumidor medidas e decididas (etapa 149 --  | A | o PR nao acrescenta nenhuma linha de codigo |
+| G92 | #602 fix(banco): CHECK nas colunas de tipo restantes (etapa 140 -- regra 8) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (144 acrescentadas) |
+| G93 | #603 feat(banco): retenção por classe de dado em lotes (etapa 255 -- regra  | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (122 acrescentadas) |
+| G94 | #604 docs(qa): fecha as ondas 1/4/6, aposenta os documentos que mentiam e m | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (64 acrescentadas) |
+| G95 | #605 fix(banco): policies restantes deixam de ser avaliadas por anon (etapa | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (57 acrescentadas) |
+| G96 | #606 chore(edge): remove check-dnc e check-calling-hours; a regra continua  | A | o PR nao acrescenta nenhuma linha de codigo |
+| G97 | #607 fix(hold-events): fecha orfaos preservando a linha e agenda consumo da | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (85 acrescentadas) |
+| G98 | #608 fix(db): freio do discador usa a mesma taxa de abandono do painel (eta | C | 12 de 50 linhas amostradas NAO estao na main; ex.: `COUNT(*) FILTER (WHERE status IN ('completed', 'abandoned')), 0` |
+| G99 | #609 feat(infra): CSP bloqueante e cabecalhos de seguranca completos no dep | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
+| G100 | #610 test(banco): suite de RLS 55/55 em Postgres descartavel (etapa 053 --  | C | 10 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 053: prova que o repositorio cria o banco do zero. Sem isso, m` |
+| G101 | #620 feat(infra): CSP bloqueante e cabecalhos completos no deploy (etapa 02 | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
+| G102 | #621 fix(banco): recupera em lote as migrations de 12 PRs antigas (regra 8) | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `raise exception 'origem geral deveria ter total 3';` |
+| G103 | #622 fix(banco): recria o limiar unico do nivel de servico (etapa 103) | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `RAISE NOTICE '1/3 pulado: a coluna do limiar ainda nao existe neste ba` |
+| G104 | #623 fix(banco): transição de scorecard no banco + DDL de constraint (recup | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (117 acrescentadas) |
+| G105 | #624 fix(banco): agenda SLA e health check do tronco, retenção por classe e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (445 acrescentadas) |
+| G106 | #625 test(banco): suíte de RLS roda completa em Postgres descartável (etapa | C | 13 de 50 linhas amostradas NAO estao na main; ex.: `# A imagem oficial supabase/postgres tem supabase_admin como superusua` |
+| G107 | #626 ci: guard da CSP bloqueante e conferência de migration pelo objeto (et | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
+| G108 | #627 ci(migrations): fila não pode considerar aplicado o que só tem slug ig | C | 23 de 25 linhas amostradas NAO estao na main; ex.: `# `// true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pip` |
+| G109 | #628 fix(banco): lote final de recuperação — cron de SLA e tronco, retenção | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
+| G110 | #629 ci(migrations): fila nao pode considerar aplicado o que so tem slug ig | C | 30 de 42 linhas amostradas NAO estao na main; ex.: `# `// true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pip` |
+| G111 | #630 fix(banco): agendamentos de SLA e tronco, retenção por classe, CHECKs  | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (1161 acrescentadas) |
+| G112 | #636 feat: espelho de colaboradores do DP e vinculo ramal -> colaborador | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (802 acrescentadas) |
+| G113 | #637 fix: resgata regressoes de regra de negocio e robustez de branches orf | C | 1 de 47 linhas amostradas NAO estao na main; ex.: `if v_lidas = 0 then` |
+| G114 | #640 feat(softphone): atalhos de teclado da chamada e Central de Ajuda | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (205 acrescentadas) |
+| G115 | #650 fix(edges): nao perder sugestao nem handoff quando a IA omite campo | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `Deno.env.set("OPENROUTER_API_KEY", "or-key-de-teste");` |
+| G116 | #656 feat: espelho de colaboradores do DP e vínculo ramal → colaborador (re | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (802 acrescentadas) |
+| G117 | #659 fix(storage): qualquer autenticado apagava gravacao de ligacao, export | A | conferido linha a linha: 26 de 26 linhas amostradas ja estao na main (26 acrescentadas) |
+| G118 | #690 fix: aderencia a escala passa a medir historico real de status | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (365 acrescentadas) |
+| G119 | #693 fix(storage): so admin/supervisor apaga gravacao, export e documento d | A | conferido linha a linha: 26 de 26 linhas amostradas ja estao na main (26 acrescentadas) |
+| G120 | #756 feat(ramais): liga o seletor de colaborador do DP na tabela de ramais | C | 1 de 5 linhas amostradas NAO estao na main; ex.: `import SeletorColaborador from './SeletorColaborador';` |
+| G121 | #798 fix(seguranca): auditoria de RLS passa a cobrir a base de conhecimento | A | conferido linha a linha: 1 de 1 linhas amostradas ja estao na main (1 acrescentadas) |
+| G122 | #806 chore(infra): diagnosticar a fila de runners do CI | C | 7 de 17 linhas amostradas NAO estao na main; ex.: `name: diag-runner-261213` |
+| G123 | #833 docs: remove marcadores de conflito deixados em auditoria-pendencias-2 | A | o PR nao acrescenta nenhuma linha de codigo |
+| G124 | #837 docs(qa): registra A-365 (fila de runners travada) com a medicao de 0  | A | o ramo do PR nao tem commit proprio: tudo que ele tinha ja esta na main |
+| G125 | #855 perf(banco): apagar os 2 pares de policies realmente identicas (etapa  | C | 47 de 50 linhas amostradas NAO estao na main; ex.: `drop policy if exists "CSM can update their accounts" on public.accoun` |
+| G126 | #873 feat(banco): devolve 33 tabelas para a publicacao realtime (sem meetin | A | conferido linha a linha: 30 de 30 linhas amostradas ja estao na main (30 acrescentadas) |
+| G127 | #874 fix(realtime): fecha a varredura - coaching, alertas, toque, sentiment | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (187 acrescentadas) |
+| G128 | #875 feat(ui): estado vazio explicativo nas telas de configuracao - ramais, | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (58 acrescentadas) |
+| G129 | #876 feat(ramais): devolve o vinculo com o colaborador do DP para a lista d | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (91 acrescentadas) |
+| G130 | #907 fix: despachante de eventos confere o segredo do cron no Vault | C | 10 de 13 linhas amostradas NAO estao na main; ex.: `import { tokenCronValido } from '../_shared/cron-db-token.ts';` |
+| G131 | #933 docs(auditoria): relatorio de auditoria front-end de src/ em 2026-12-2 | A | o PR nao acrescenta nenhuma linha de codigo |
+| G132 | #949 fix(edge): quatro funções leem com a sessão de quem pede | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `const { data: session, error: sessionErr } = await userClient` |
+| G133 | #986 feat(indicadores): porta indicadores-360 para o Promo 360 | C | 34 de 50 linhas amostradas NAO estao na main; ex.: `CREATE TABLE IF NOT EXISTS public.indicadores_360_chaves (` |
+| G134 | #994 fix: lista de nao-perturbe reconhece o numero com e sem 55 | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `v_decisao := public.pode_discar(v_phone);` |
+| G135 | #995 fix: volta da discagem devolve o banco ao original | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `v_decisao := public.pode_discar(v_phone);` |
+| G136 | #998 feat(lead): ligacao de entrada sem contato vira lead.captado para o Si | C | 17 de 50 linhas amostradas NAO estao na main; ex.: `after insert on public.call_sessions` |
+| G137 | as 18 PRs de dependabot fechadas sem juntar | B | Dependabot: bump de versao. Mesma classe da #938 — o ESLint 10 quebra o Lint por `no-useless-assignment`; o bump nao deve entrar sem consertar essa regra. Os bumps de Vite 8, @types/node 26 e @hookform/resolvers 7 estao no `bun.lock` como residuo de `bun install` |
+
+## F2 — o que o Git tem e a main nao
+
+| id | item | veredito | prova |
+|---|---|---|---|
+| G138 | 60 heads remotos fora da main: 1 ANCESTRAL, 59 DIFERE (58 com conteudo unico) | A | grupos por tema abaixo |
+| G139 | 5 ramos `feat-ia-com-reserva-*` (27/12) | A | o teto diario JA esta na main: `20261227050000_teto_diario_ia.sql` (`public.ia_reservar`) e `_shared/ai-chat.ts` central — arquitetura superior a dos ramos, que cobriam 13 funcoes uma a uma |
+| G140 | 4 edges chamam IA sem passar pelo teto: embed-kb-article, generate-coaching, generate-meeting-summary, ocr-virtual-fax | C | 2 tem codigo pronto em ramo (generate-coaching, generate-meeting-summary); as outras 2 sao trabalho novo. Retomar com `_shared/ai-chat.ts` da main |
+| G141 | PR #943 (`copilot/fila-192`) | E | regressao: apaga `carregarGravacao()` que a main tem desde a #944 |
+| G142 | stash: 1 linha em `supabase/voltas/20261229_discagem_decidida_no_banco.sql` | C | conteudo unico nao esta na main |
+| G143 | stash: `verify-voice/__tests__/papel.test.ts` (75 linhas) e `handler.ts`, 4 arquivos | C | teste novo de papel nao esta na main |
+| G144 | stash: 12 linhas em `20261129220000_queue_health_watchdog.sql` | C | ajuste nao esta na main |
+| G145 | stash: 24 arquivos, -620 linhas (resgate de 06/12) | B | e um revert do que virou a main; conteudo ja esta la |
+| G146 | stash: `src/hooks/useScorecards.ts` (22/-18) | C | refatoracao nao esta na main |
+
+## F3 — arquivos apagados na historia inteira e ausentes hoje
+
+| id | item | veredito | prova |
+|---|---|---|---|
+| G147 | `src/__tests__/rls/audit-logs.test.ts` | A | apagado em `a09baeba0` — chore: remove os 8 testes-espelho restantes e mede cobe |
+| G148 | `src/__tests__/rls/contacts.test.ts` | A | apagado em `a09baeba0` — chore: remove os 8 testes-espelho restantes e mede cobe |
+| G149 | `src/__tests__/rls/deals.test.ts` | A | apagado em `a09baeba0` — chore: remove os 8 testes-espelho restantes e mede cobe |
+| G150 | `src/__tests__/rls/learning-completions.test.ts` | A | apagado em `a09baeba0` — chore: remove os 8 testes-espelho restantes e mede cobe |
+| G151 | `src/__tests__/rls/rate-limit-logs.test.ts` | A | apagado em `a09baeba0` — chore: remove os 8 testes-espelho restantes e mede cobe |
+| G152 | `src/__tests__/rls/rls-policies.test.ts` | A | apagado em `a09baeba0` — chore: remove os 8 testes-espelho restantes e mede cobe |
+| G153 | `src/__tests__/rls/storage-recordings.test.ts` | A | apagado em `a09baeba0` — chore: remove os 8 testes-espelho restantes e mede cobe |
+| G154 | `src/components/SearchInput.tsx` | A | apagado em `5c05c5ac9` — chore(ui): unificar o campo de busca e ligar spinner/de |
+| G155 | `src/components/alerts/AlertsDropdown.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G156 | `src/components/calls/CallQualityIndicator.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G157 | `src/components/calls/PostCallSummary.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G158 | `src/components/calls/WebRTCCall.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G159 | `src/components/calls/WebRTCMetricsPanel.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G160 | `src/components/calls/__tests__/PostCallSummary.test.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G161 | `src/components/calls/__tests__/WebRTCCall.test.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G162 | `src/components/contacts/useBitrixSync.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G163 | `src/components/dashboard/PerformanceNarrative.tsx` | A | apagado em `61a323baa` — fix: remove painel decorativo e corrige relatório de se |
+| G164 | `src/components/executive/SecurityAuditCard.tsx` | A | apagado em `0942091cc` — fix: liga painel de integridade a dados reais e remove  |
+| G165 | `src/components/lazy/LazyComponent.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G166 | `src/components/loading/GlobalLoading.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G167 | `src/components/notifications/NotificationBell.tsx` | A | apagado em `724596463` — chore: remover componentes orfaos (etapa 296) e reaprov |
+| G168 | `src/components/settings/BitrixIntegration.tsx` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G169 | `src/components/settings/BitrixSyncStatus.tsx` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G170 | `src/components/settings/__tests__/BitrixIntegration.preservaConfig.test.tsx` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G171 | `src/components/ui/animations.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G172 | `src/components/ui/aspect-ratio.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G173 | `src/components/ui/breadcrumb.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G174 | `src/components/ui/carousel.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G175 | `src/components/ui/chart.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G176 | `src/components/ui/context-menu.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G177 | `src/components/ui/drawer.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G178 | `src/components/ui/hover-card.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G179 | `src/components/ui/input-otp.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G180 | `src/components/ui/menubar.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G181 | `src/components/ui/navigation-menu.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G182 | `src/components/ui/pagination.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G183 | `src/components/ui/resizable.tsx` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G184 | `src/components/ui/use-toast.ts` | E | apagado em `60488ab2b` — chore(ui): remove 14 primitivos orfaos e as 9 deps excl |
+| G185 | `src/hooks/__tests__/useAlertSoundAndNotifications.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G186 | `src/hooks/__tests__/useAlertsExport.test.ts` | E | apagado em `31aaa2c1d` — feat(exportacoes): retira os botoes de exportar e desli |
+| G187 | `src/hooks/__tests__/useAuthAndDataIntegrity.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G188 | `src/hooks/__tests__/useBitrix.coverage.test.tsx` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G189 | `src/hooks/__tests__/useBitrixAndWebAuthn.test.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G190 | `src/hooks/__tests__/useCallSession.test.ts` | A | apagado em `9660f91df` — fix: remove 5 testes-espelho e cobre crypto.getRandomVa |
+| G191 | `src/hooks/__tests__/useCoachingAndRecording.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G192 | `src/hooks/__tests__/useComprehensive.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G193 | `src/hooks/__tests__/useContactsAndCompliance.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G194 | `src/hooks/__tests__/useDataLakeExports.test.tsx` | E | apagado em `31aaa2c1d` — feat(exportacoes): retira os botoes de exportar e desli |
+| G195 | `src/hooks/__tests__/useDeviceAndSecurity.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G196 | `src/hooks/__tests__/useEdgeFunctionIntegrity.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G197 | `src/hooks/__tests__/useEdgeFunctions.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G198 | `src/hooks/__tests__/useGamificationAndCallbacks.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G199 | `src/hooks/__tests__/useHoldReminder.test.ts` | A | apagado em `9660f91df` — fix: remove 5 testes-espelho e cobre crypto.getRandomVa |
+| G200 | `src/hooks/__tests__/useMFA.test.ts` | A | apagado em `9660f91df` — fix: remove 5 testes-espelho e cobre crypto.getRandomVa |
+| G201 | `src/hooks/__tests__/useMultiChannelCall.bitrixBridge.test.tsx` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G202 | `src/hooks/__tests__/useMultiChannelCall.test.ts` | A | apagado em `9660f91df` — fix: remove 5 testes-espelho e cobre crypto.getRandomVa |
+| G203 | `src/hooks/__tests__/useMultiChannelCallConference.coverage.test.tsx` | A | apagado em `92474f77d` — chore: remove o hook de conferencia orfao e defeituoso  |
+| G204 | `src/hooks/__tests__/usePredictiveDialer.test.ts` | A | apagado em `9660f91df` — fix: remove 5 testes-espelho e cobre crypto.getRandomVa |
+| G205 | `src/hooks/__tests__/useSecurityHardening.test.ts` | A | apagado em `a09baeba0` — chore: remove os 8 testes-espelho restantes e mede cobe |
+| G206 | `src/hooks/__tests__/useSessionAndAgent.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G207 | `src/hooks/__tests__/useUncoveredHooks.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G208 | `src/hooks/__tests__/useWavoipAndReauth.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G209 | `src/hooks/useAlertsExport.ts` | E | apagado em `31aaa2c1d` — feat(exportacoes): retira os botoes de exportar e desli |
+| G210 | `src/hooks/useBitrix.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G211 | `src/hooks/useDataLakeExports.ts` | E | apagado em `31aaa2c1d` — feat(exportacoes): retira os botoes de exportar e desli |
+| G212 | `src/hooks/useMultiChannelCallConference.ts` | A | apagado em `92474f77d` — chore: remove o hook de conferencia orfao e defeituoso  |
+| G213 | `src/lib/__tests__/bitrix-sync-status.test.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G214 | `src/lib/__tests__/cache.stress.test.ts` | A | apagado em `8cf611ed0` — fix: remove 13 testes-espelho de hooks e de cache (etap |
+| G215 | `src/lib/__tests__/encryption-webauthn.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G216 | `src/lib/__tests__/security-advanced.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G217 | `src/lib/__tests__/security-infrastructure.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G218 | `src/lib/__tests__/security-observability.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G219 | `src/lib/__tests__/security-sanitizers.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G220 | `src/lib/bitrix/__tests__/retry.test.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G221 | `src/lib/bitrix/circuit-breaker.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G222 | `src/lib/bitrix/retry.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G223 | `src/lib/bitrix/sync-log.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G224 | `src/lib/security/__tests__/encryption.coverage.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G225 | `src/lib/security/__tests__/helmet-config.coverage.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G226 | `src/lib/security/__tests__/hsts-headers.coverage.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G227 | `src/lib/security/__tests__/https-enforcer.coverage.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G228 | `src/lib/security/__tests__/security-headers-validator.coverage.test.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G229 | `src/lib/security/api-key-rotation.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G230 | `src/lib/security/content-security-policy.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G231 | `src/lib/security/cors-config.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G232 | `src/lib/security/csrf-token.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G233 | `src/lib/security/encryption.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G234 | `src/lib/security/helmet-config.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G235 | `src/lib/security/hsts-headers.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G236 | `src/lib/security/https-enforcer.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G237 | `src/lib/security/index.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G238 | `src/lib/security/input-sanitizer.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G239 | `src/lib/security/jwt-handler.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G240 | `src/lib/security/penetration-test-reporter.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G241 | `src/lib/security/rate-limiter.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G242 | `src/lib/security/secrets-scanner.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G243 | `src/lib/security/security-headers-validator.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G244 | `src/lib/security/sql-sanitizer.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G245 | `src/lib/security/xss-prevention.ts` | A | apagado em `0e58c6977` — chore: remover os 17 modulos de seguranca do cliente se |
+| G246 | `src/pages/admin/DataExport.tsx` | E | apagado em `95e63d33a` — fix(exportacao): tira do Hello a exportacao integral do |
+| G247 | `src/pages/admin/SecurityDashboard.tsx` | A | apagado em `ce4911ded` — docs: registra seed das tabelas dormentes e remoção do  |
+| G248 | `supabase/.temp/gotrue-version` | A | apagado em `18f694879` — chore: remove .env e coverage do versionamento (#51) |
+| G249 | `supabase/.temp/linked-project.json` | A | apagado em `18f694879` — chore: remove .env e coverage do versionamento (#51) |
+| G250 | `supabase/.temp/pooler-url` | A | apagado em `18f694879` — chore: remove .env e coverage do versionamento (#51) |
+| G251 | `supabase/.temp/postgres-version` | A | apagado em `18f694879` — chore: remove .env e coverage do versionamento (#51) |
+| G252 | `supabase/.temp/project-ref` | A | apagado em `18f694879` — chore: remove .env e coverage do versionamento (#51) |
+| G253 | `supabase/.temp/rest-version` | A | apagado em `18f694879` — chore: remove .env e coverage do versionamento (#51) |
+| G254 | `supabase/.temp/storage-migration` | A | apagado em `18f694879` — chore: remove .env e coverage do versionamento (#51) |
+| G255 | `supabase/.temp/storage-version` | A | apagado em `18f694879` — chore: remove .env e coverage do versionamento (#51) |
+| G256 | `supabase/functions/__ping-deploy/index.ts` | A | apagado em `38ec1e81b` — chore: remover a sonda __ping-deploy (#387) |
+| G257 | `supabase/functions/bitrix-api/__tests__/index.test.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G258 | `supabase/functions/bitrix-api/__tests__/upstream-falha.test.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G259 | `supabase/functions/bitrix-api/index.test.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G260 | `supabase/functions/bitrix-api/index.ts` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G261 | `supabase/functions/cleanup-lock-conflicts/__tests__/cron_auth_test.ts` | A | apagado em `5318ba91e` — [NAO APLICAR AINDA] fix(banco): registro de login, audi |
+| G262 | `supabase/functions/cleanup-lock-conflicts/index.test.ts` | A | apagado em `5318ba91e` — [NAO APLICAR AINDA] fix(banco): registro de login, audi |
+| G263 | `supabase/functions/cleanup-recordings/__tests__/retencao_test.ts` | A | apagado em `9e3c09045` — feat(gravacoes): escuta e transcrição por papel, tela e |
+| G264 | `supabase/functions/email-inbound/__tests__/index.test.ts` | E | apagado em `221b397c0` — infra: tira email-inbound (sem chamador) e cria workflo |
+| G265 | `supabase/functions/email-inbound/index.ts` | E | apagado em `221b397c0` — infra: tira email-inbound (sem chamador) e cria workflo |
+| G266 | `supabase/functions/email-inbound/schema.ts` | E | apagado em `221b397c0` — infra: tira email-inbound (sem chamador) e cria workflo |
+| G267 | `supabase/functions/email-inbound/schema_test.ts` | E | apagado em `221b397c0` — infra: tira email-inbound (sem chamador) e cria workflo |
+| G268 | `supabase/functions/migrate-helper/index.test.ts` | A | apagado em `6ffab7ad0` — chore: remove migrate-helper do código (funcao ja exclu |
+| G269 | `supabase/functions/migrate-helper/index.ts` | A | apagado em `6ffab7ad0` — chore: remove migrate-helper do código (funcao ja exclu |
+| G270 | `supabase/functions/migrate-helper/index_test.ts` | A | apagado em `916062306` — security: remove migrate-helper edge function (exposes  |
+| G271 | `supabase/functions/validate-geo/ip_literal_test.ts` | A | apagado em `4aeee51fe` — fix: valida IP de header antes de usar em URL, log e au |
+| G272 | `supabase/migrations/20250102000000_performance_indexes.sql` | A | apagado em `6be552254` — fix: renumera e enxuga a migration de indices morta (#3 |
+| G273 | `supabase/migrations/20261123030000_hold_time_from_events.sql` | A | apagado em `7af904e24` — fix: tempo de espera dos eventos entra na main com os t |
+| G274 | `supabase/tests/call_sessions_bitrix_call_id_rls_test.sql` | E | apagado em `db8226510` — feat(crm): remove o Bitrix24 e usa o CRM proprio do eco |
+| G275 | `supabase/tests/etapa_240_status_diario_publico_test.sql` | A | apagado em `040f922c4` — fix(teste): renomear 6 gates SQL que a CI nunca executa |
+
+## F4 — desligado (teste pulado, botao sem acao, tela sem entrada)
+
+| id | item | veredito | prova |
+|---|---|---|---|
+| G276 | testes `.skip`/`.todo`/`xit` | B | 0 no repositorio |
+| G277 | "em breve" e `onClick` vazio | B | 0 |
+| G278 | TODO no codigo | B | os 7 achados sao a palavra portuguesa "TODOS" em comentario |
+| G279 | `ContactDetailSheet` e `CreateContactDialog` | A | ESTAO ligados: `lazy()` em `src/pages/Contacts.tsx:22,25`, renderizados nas linhas 393 e 404 |
+| G280 | `LiveTranslationPanel` | A | ESTA ligado: `lazy()` em `src/pages/Calls.tsx:19`, renderizado na linha 67 |
+| G281 | `_shared/promo-tarefas/` (kit vendorizado) | E | nenhum arquivo fora do proprio kit importa o kit; 0 tabela `tarefa*` em producao. Codigo inerte, nao e tela desligada |
+
+## F5 — banco (producao cfmlmcdyjuotqobjapng, so leitura)
+
+| id | item | veredito | prova |
+|---|---|---|---|
+| G282 | 74 `.rpc()` do codigo x 359 funcoes de producao | A | 71 existem; as 3 que faltam sao o item abaixo |
+| G283 | `promo-tarefas` chama `tarefas_api_atualizar`, `tarefas_api_listar`, `tarefas_processar_evento` | E | kit sem chamador e sem tabela `tarefa*` em producao. Codigo inerte |
+| G284 | migrations das PRs juntadas (#993, #996, #999, #1003, #1008, #1009) | D | NAO aplicadas em producao: 0 objetos. Correto — juntar na main nao aplica DDL. Depende do workflow `Aplicar migration (manual)` |
+| G285 | ledger `supabase_migrations.schema_migrations` | B | tem so 3 colunas (version, statements, name) e 0 linhas dessas migrations; conferir por objeto, nao pelo ledger |
+
+## F6 — planejado e nao feito
+
+| id | item | veredito | prova |
+|---|---|---|---|
+| G286 | VoIP em producao (`voip_recommendation_actions`, `call_quality_metrics`) | B | 0 registros: nao ha trafego VoIP, nao e defeito |
+| G287 | e-mail por Resend (`RESEND_API_KEY`, `FROM_EMAIL`, `ADMIN_EMAIL`) | D | os 3 secrets nao existem no projeto. Depende do dono abrir conta no Resend e verificar o dominio |
+| G288 | alerta real por e-mail | D | mesma dependencia acima |
+
+## Andamento
+
+| onda | fonte | estado |
+|---|---|---|
+| 2 | F1 | fechada (1a varredura) |
+| 2 | F2 | fechada (1a varredura) |
+| 2 | F3 | fechada (1a varredura) |
+| 2 | F4 | fechada (1a varredura) |
+| 2 | F5 | fechada (1a varredura) |
+| 2 | F6 | fechada (1a varredura) |
+
+Segunda varredura: pendente. Os 81 itens com veredito C da F1 sao o trabalho de recuperacao.
