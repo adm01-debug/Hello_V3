@@ -13,6 +13,19 @@ test.describe('Authentication Flow', () => {
     await expect(page.locator('#password')).toBeVisible();
     await expect(page.locator('button[type="submit"]')).toBeVisible();
   });
+
+  test('entra pela tela com senha certa, e com a errada diz quantas faltam', async ({ page }) => {
+    await page.goto('/login');
+    await page.locator('#email').fill('ninguem@outro.invalid');
+    await page.locator('#password').fill('errada');
+    await page.locator('button[type="submit"]').click();
+    await expect(page.getByText('Email ou senha incorretos. 4 tentativas restantes.')).toBeVisible();
+    await expect(page).toHaveURL(/\/login/);
+
+    await page.locator('#email').fill('admin@ficticio.invalid');
+    await page.locator('button[type="submit"]').click();
+    await expect(page).not.toHaveURL(/\/login/);
+  });
 });
 
 test.describe('Dashboard and Critical Lists', () => {

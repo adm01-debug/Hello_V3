@@ -580,6 +580,7 @@ export type Database = {
           sincronizacao_erro: string | null
           sincronizado_em: string
           status: string
+          supervisor_origem_id: string | null
         }
         Insert: {
           cargo: string
@@ -597,6 +598,7 @@ export type Database = {
           sincronizacao_erro?: string | null
           sincronizado_em?: string
           status: string
+          supervisor_origem_id?: string | null
         }
         Update: {
           cargo?: string
@@ -614,6 +616,7 @@ export type Database = {
           sincronizacao_erro?: string | null
           sincronizado_em?: string
           status?: string
+          supervisor_origem_id?: string | null
         }
         Relationships: []
       }
@@ -956,6 +959,7 @@ export type Database = {
       bitrix_users: {
         Row: {
           active: boolean | null
+          colaborador_origem_id: string | null
           email: string | null
           id: string
           last_name: string | null
@@ -966,6 +970,7 @@ export type Database = {
         }
         Insert: {
           active?: boolean | null
+          colaborador_origem_id?: string | null
           email?: string | null
           id: string
           last_name?: string | null
@@ -976,6 +981,7 @@ export type Database = {
         }
         Update: {
           active?: boolean | null
+          colaborador_origem_id?: string | null
           email?: string | null
           id?: string
           last_name?: string | null
@@ -1808,6 +1814,7 @@ export type Database = {
       }
       call_recordings: {
         Row: {
+          atendente_ref: string | null
           call_session_id: string | null
           conference_id: string | null
           created_at: string
@@ -1817,9 +1824,11 @@ export type Database = {
           id: string
           participant_count: number | null
           recorded_at: string
+          sha256: string | null
           source: string
         }
         Insert: {
+          atendente_ref?: string | null
           call_session_id?: string | null
           conference_id?: string | null
           created_at?: string
@@ -1829,9 +1838,11 @@ export type Database = {
           id?: string
           participant_count?: number | null
           recorded_at?: string
+          sha256?: string | null
           source?: string
         }
         Update: {
+          atendente_ref?: string | null
           call_session_id?: string | null
           conference_id?: string | null
           created_at?: string
@@ -1841,6 +1852,7 @@ export type Database = {
           id?: string
           participant_count?: number | null
           recorded_at?: string
+          sha256?: string | null
           source?: string
         }
         Relationships: [
@@ -1975,9 +1987,12 @@ export type Database = {
       call_sessions: {
         Row: {
           agent_name: string | null
+          atendente_ref: string | null
           bitrix_call_id: string | null
           caller_name: string | null
           caller_phone: string | null
+          cliente_singu_contato_id: string | null
+          cliente_singu_empresa_id: string | null
           contact_id: string | null
           created_at: string
           deal_id: string | null
@@ -1987,6 +2002,7 @@ export type Database = {
           hold_count: number | null
           hold_time_seconds: number | null
           id: string
+          origem_detalhe: Json | null
           origem_ref: string | null
           origem_sistema: string | null
           started_at: string
@@ -1994,9 +2010,12 @@ export type Database = {
         }
         Insert: {
           agent_name?: string | null
+          atendente_ref?: string | null
           bitrix_call_id?: string | null
           caller_name?: string | null
           caller_phone?: string | null
+          cliente_singu_contato_id?: string | null
+          cliente_singu_empresa_id?: string | null
           contact_id?: string | null
           created_at?: string
           deal_id?: string | null
@@ -2006,6 +2025,7 @@ export type Database = {
           hold_count?: number | null
           hold_time_seconds?: number | null
           id?: string
+          origem_detalhe?: Json | null
           origem_ref?: string | null
           origem_sistema?: string | null
           started_at?: string
@@ -2013,9 +2033,12 @@ export type Database = {
         }
         Update: {
           agent_name?: string | null
+          atendente_ref?: string | null
           bitrix_call_id?: string | null
           caller_name?: string | null
           caller_phone?: string | null
+          cliente_singu_contato_id?: string | null
+          cliente_singu_empresa_id?: string | null
           contact_id?: string | null
           created_at?: string
           deal_id?: string | null
@@ -2025,6 +2048,7 @@ export type Database = {
           hold_count?: number | null
           hold_time_seconds?: number | null
           id?: string
+          origem_detalhe?: Json | null
           origem_ref?: string | null
           origem_sistema?: string | null
           started_at?: string
@@ -2096,33 +2120,43 @@ export type Database = {
       }
       call_transcriptions: {
         Row: {
-          call_session_id: string
+          call_session_id: string | null
           created_at: string
           end_time: number | null
+          gravacao_id: string | null
           id: string
           speaker: string
           start_time: number | null
           text: string
         }
         Insert: {
-          call_session_id: string
+          call_session_id?: string | null
           created_at?: string
           end_time?: number | null
+          gravacao_id?: string | null
           id?: string
           speaker: string
           start_time?: number | null
           text: string
         }
         Update: {
-          call_session_id?: string
+          call_session_id?: string | null
           created_at?: string
           end_time?: number | null
+          gravacao_id?: string | null
           id?: string
           speaker?: string
           start_time?: number | null
           text?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "call_transcriptions_gravacao_id_fkey"
+            columns: ["gravacao_id"]
+            isOneToOne: false
+            referencedRelation: "call_recordings"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "call_transcriptions_call_session_id_fkey"
             columns: ["call_session_id"]
@@ -4181,6 +4215,62 @@ export type Database = {
           },
         ]
       }
+      gravacao_escutas: {
+        Row: {
+          acesso: string | null
+          finalidade: string
+          gravacao_id: string
+          id: string
+          ligacao_id: string | null
+          ouvida_em: string
+          papel: string | null
+          resultado: string
+          usuario_email: string | null
+          usuario_id: string
+          usuario_nome: string | null
+        }
+        Insert: {
+          acesso?: string | null
+          finalidade?: string
+          gravacao_id: string
+          id?: string
+          ligacao_id?: string | null
+          ouvida_em?: string
+          papel?: string | null
+          resultado: string
+          usuario_email?: string | null
+          usuario_id: string
+          usuario_nome?: string | null
+        }
+        Update: {
+          acesso?: string | null
+          finalidade?: string
+          gravacao_id?: string
+          id?: string
+          ligacao_id?: string | null
+          ouvida_em?: string
+          papel?: string | null
+          resultado?: string
+          usuario_email?: string | null
+          usuario_id?: string
+          usuario_nome?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "gravacao_escutas_gravacao_id_fkey"
+            columns: ["gravacao_id"]
+            isOneToOne: false
+            referencedRelation: "call_recordings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      gravacao_transcricoes: {
+        Row: { gravacao_id: string; situacao: string }
+        Insert: never
+        Update: never
+        Relationships: []
+      }
       hold_alert_settings: {
         Row: {
           created_at: string
@@ -4355,6 +4445,12 @@ export type Database = {
           sql_generated?: string
           table_name?: string
         }
+        Relationships: []
+      }
+      ia_uso_diario: {
+        Row: { chamadas: number; dia: string; funcao: string; recusadas: number; teto: number }
+        Insert: { chamadas?: number; dia: string; funcao: string; recusadas?: number; teto: number }
+        Update: { chamadas?: number; dia?: string; funcao?: string; recusadas?: number; teto?: number }
         Relationships: []
       }
       ip_whitelist: {
@@ -8053,6 +8149,24 @@ export type Database = {
       }
     }
     Views: {
+      gravacoes_lista: {
+        Row: {
+          atendente_nome: string | null
+          audio_arquivado: boolean | null
+          cliente_nome: string | null
+          direcao: string | null
+          duracao_segundos: number | null
+          gravacao_id: string | null
+          id: string | null
+          iniciada_em: string | null
+          ligacao_id: string | null
+          origem: string | null
+          status: string | null
+          telefone: string | null
+          tem_audio: boolean | null
+        }
+        Relationships: []
+      }
       financial_impact_daily: {
         Row: {
           day: string | null
@@ -8379,6 +8493,11 @@ export type Database = {
         Args: { _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"][]
       }
+      gravacao_atendentes_visiveis: { Args: never; Returns: string[] }
+      gravacao_registrar_escuta: {
+        Args: { p_finalidade?: string; p_gravacao: string }
+        Returns: Json
+      }
       has_permission: {
         Args: { _permission_name: string; _user_id: string }
         Returns: boolean
@@ -8390,6 +8509,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      ia_reservar: { Args: { p_funcao: string }; Returns: Json }
       increment_weekly_stats: {
         Args: {
           p_agent_id: string
@@ -8420,6 +8540,24 @@ export type Database = {
       is_admin_or_supervisor: { Args: never; Returns: boolean }
       is_admin_user: { Args: { _user_id: string }; Returns: boolean }
       is_supervisor: { Args: never; Returns: boolean }
+      ligacao_arquivar: { Args: { p_ligacao: string; p_motivo: string }; Returns: undefined }
+      ligacao_ouvivel: { Args: { p_ligacao: string }; Returns: boolean }
+      ligacao_reabrir: { Args: { p_ligacao: string; p_motivo: string }; Returns: undefined }
+      ligacoes_arquivadas: {
+        Args: never
+        Returns: {
+          arquivada_em: string
+          arquivada_por_nome: string
+          atendente_nome: string
+          cliente_nome: string
+          duracao_segundos: number
+          iniciada_em: string
+          ligacao_id: string
+          motivo: string
+          telefone: string
+        }[]
+      }
+      minha_equipe: { Args: never; Returns: Json }
       log_audit_event: {
         Args: {
           p_action: string

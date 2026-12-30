@@ -3,9 +3,10 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { validateBody, createErrorResponse } from '../_shared/validator.ts';
+import { type ContractVersion, descontinuacaoHeaders } from '../_shared/contract.ts';
 import { verifyHmac } from '../_shared/webhook-signature.ts';
 
-const assinaturaObrigatoria = () => Deno.env.get('WEBHOOK_ENFORCE_WAVOIP_SIGNATURE') === 'true';
+// Quem escreve aqui e o provedor: todo pedido vem assinado com o WAVOIP_WEBHOOK_SECRET.
 import { WhatsAppInboundV1Schema, WhatsAppInboundV2Schema } from './schema.ts';
 import { detectReplay, normalizePhone, isDuplicateMessageError } from './idempotency.ts';
 import { loadAgentSkills, matchRoutingRules, pickAgent, recordRuleMatch } from '../_shared/routing-rules.ts';
@@ -22,21 +23,28 @@ export async function handler(req: Request): Promise<Response> {
 
     const url = new URL(req.url);
     const version = url.searchParams.get('v') || 'v1';
+    // Esta edge NAO usa o `resolveContractVersionDetalhada` compartilhado: ele le
+    // tambem o header `x-contract-version`, e unificar mudaria de 200 para 422 um
+    // pedido hoje aceito (payload v1 com `x-contract-version: v2`) — e 4xx num
+    // webhook DESCARTA o evento, porque provedor nao reentrega 4xx.
+    const versaoServida: ContractVersion = version === 'v2' ? 'v2' : 'v1';
+    // Aviso de descontinuacao da versao servida: so informa, nunca recusa.
+    const corsComAviso = { ...cors, ...descontinuacaoHeaders(versaoServida) };
 
     // Corpo cru lido uma vez: HMAC do provedor so bate sobre os bytes originais.
     const rawBody = await req.text();
     const assinatura = await verifyHmac(req, rawBody, 'WAVOIP_WEBHOOK_SECRET');
-    // Enforce de verdade: 'not_configured' NAO pode passar quando WEBHOOK_ENFORCE_WAVOIP_SIGNATURE=true,
-    // senao bastava o segredo nunca ser configurado para o enforcement virar um no-op (etapa 013).
-    if (assinaturaObrigatoria() && assinatura !== 'valid') {
+    // So 'valid' segue. Segredo ainda nao cadastrado responde igual a assinatura errada; o motivo
+    // fica no log da funcao.
+    if (assinatura !== 'valid') {
       return createErrorResponse('Assinatura do webhook inválida', 'invalid_signature', undefined, 401, cors);
     }
 
     let validationResult;
     if (version === 'v2') {
-      validationResult = await validateBody(req, WhatsAppInboundV2Schema, cors, { rawBody });
+      validationResult = await validateBody(req, WhatsAppInboundV2Schema, corsComAviso, { rawBody });
     } else {
-      validationResult = await validateBody(req, WhatsAppInboundV1Schema, cors, { rawBody });
+      validationResult = await validateBody(req, WhatsAppInboundV1Schema, corsComAviso, { rawBody });
     }
 
     if (validationResult.errorResponse) return validationResult.errorResponse;
@@ -80,7 +88,7 @@ export async function handler(req: Request): Promise<Response> {
     if (replay) {
       return new Response(JSON.stringify(replay), {
         status: 200,
-        headers: { ...cors, 'Content-Type': 'application/json' },
+        headers: { ...corsComAviso, 'Content-Type': 'application/json' },
       });
     }
 
@@ -234,7 +242,7 @@ export async function handler(req: Request): Promise<Response> {
         if (conflictReplay) {
           return new Response(JSON.stringify(conflictReplay), {
             status: 200,
-            headers: { ...cors, 'Content-Type': 'application/json' },
+            headers: { ...corsComAviso, 'Content-Type': 'application/json' },
           });
         }
       }
@@ -243,7 +251,7 @@ export async function handler(req: Request): Promise<Response> {
 
     return new Response(
       JSON.stringify({ success: true, conversation_id: conversationId, version }),
-      { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } }
+      { status: 200, headers: { ...corsComAviso, 'Content-Type': 'application/json' } }
     );
   } catch (error) {
     console.error('whatsapp-inbound error:', error);

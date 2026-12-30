@@ -43,6 +43,8 @@ export function useAlerts() {
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [isLoading, setIsLoading] = useState(true);
   const [isCheckingAlerts, setIsCheckingAlerts] = useState(false);
+  // Falha de leitura nao pode virar "nenhum alerta": a tela diria zero quando na verdade nao conseguiu ler.
+  const [readError, setReadError] = useState<string | null>(null);
 
   useEffect(() => {
     fetchAllAlerts();
@@ -92,18 +94,29 @@ export function useAlerts() {
 
   const fetchAllAlerts = async () => {
     setIsLoading(true);
+    setReadError(null);
     await Promise.all([fetchCallAlerts(), fetchContactAlerts()]);
     setIsLoading(false);
   };
 
   const fetchCallAlerts = async () => {
     const { data, error } = await supabase.from('call_alerts').select('*').order('created_at', { ascending: false });
-    if (!error) setCallAlerts(data || []);
+    if (error) {
+      logger.error('Falha ao ler os alertas de chamadas:', error);
+      setReadError('Não foi possível carregar os alertas. Tente novamente.');
+      return;
+    }
+    setCallAlerts(data || []);
   };
 
   const fetchContactAlerts = async () => {
     const { data, error } = await supabase.from('contact_alerts').select('*, contact:contacts(name, company)').order('created_at', { ascending: false });
-    if (!error) setContactAlerts((data || []) as unknown as ContactAlert[]);
+    if (error) {
+      logger.error('Falha ao ler os alertas de contatos:', error);
+      setReadError('Não foi possível carregar os alertas. Tente novamente.');
+      return;
+    }
+    setContactAlerts((data || []) as unknown as ContactAlert[]);
   };
 
   const checkForNewAlerts = async () => {
@@ -281,7 +294,7 @@ export function useAlerts() {
     callAlerts, filteredCallAlerts, selectedCallAlerts,
     contactAlerts, filteredContactAlerts, selectedContactAlerts,
     severityFilter, setSeverityFilter, typeFilter, setTypeFilter, statusFilter, setStatusFilter,
-    isLoading, isCheckingAlerts,
+    isLoading, isCheckingAlerts, readError,
     checkForNewAlerts, markCallAlertAsRead, markAllCallAlertsAsRead, batchMarkCallAlertsAsRead,
     markContactAlertAsRead, markContactAlertAsActioned, deleteContactAlert,
     batchMarkContactAlertsAsRead, batchMarkContactAlertsAsActioned, batchDeleteContactAlerts,

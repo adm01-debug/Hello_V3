@@ -89,7 +89,6 @@ const SecurityAudit = lazy(() => import("@/pages/admin/SecurityAuditDashboard"))
 const FinancialImpact = lazy(() => import("@/pages/FinancialImpact"));
 const ShiftSwapSuggestions = lazy(() => import("@/pages/ShiftSwapSuggestions"));
 const Gamification = lazy(() => import("@/pages/Gamification"));
-const DataExport = lazy(() => import("@/pages/admin/DataExport"));
 const DatabaseHealth = lazy(() => import("@/pages/admin/DatabaseHealth"));
 const SecurityAlerts = lazy(() => import("@/pages/admin/SecurityAlerts"));
 const WebhookHealth = lazy(() => import("@/pages/admin/WebhookHealth"));
@@ -124,7 +123,7 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/ranking", element: AgentRanking, roles: ["supervisor", "admin"] },
   { path: "/ai", element: AIAssistant, roles: ["agent", "supervisor", "admin"] },
   { path: "/reports", element: Reports, roles: ["supervisor", "admin"] },
-  { path: "/recordings", element: Recordings, roles: ["supervisor", "admin"] },
+  { path: "/recordings", element: Recordings, roles: ["agent", "supervisor", "admin"] },
   { path: "/hold-metrics", element: HoldMetrics, roles: ["supervisor", "admin"] },
   { path: "/hold-alerts", element: HoldAlerts, roles: ["supervisor", "admin"] },
   { path: "/hold-settings", element: HoldAlertSettings, roles: ["admin"] },
@@ -203,7 +202,6 @@ export const protectedRoutes: RouteConfig[] = [
   { path: "/admin/security-audit", element: SecurityAudit, roles: ["admin"] },
   { path: "/financial-impact", element: FinancialImpact, roles: ["supervisor", "admin"] },
   { path: "/shift-swap-suggestions", element: ShiftSwapSuggestions, roles: ["supervisor", "admin"] },
-  { path: "/admin/data-export", element: DataExport, roles: ["admin"] },
   { path: "/admin/database-health", element: DatabaseHealth, roles: ["admin"] },
   { path: "/admin/security-alerts", element: SecurityAlerts, roles: ["admin"] },
   { path: "/admin/webhook-health", element: WebhookHealth, roles: ["admin"] },

@@ -189,42 +189,8 @@ export function useGamification(agentId?: string) {
     const badge = (data as Record<string, unknown>).badge as Badge;
     toast.success('🏆 Nova Conquista!', { description: `Você ganhou a badge "${badge.name}"!` });
 
+    // Os pontos da medalha quem soma e o banco, na mesma gravacao. Aqui so se le de novo.
     fetchAgentBadges();
-    updateWeeklyStats({ badges_earned: 1, points_earned: badge.points });
-  };
-
-  const updateWeeklyStats = async (updates: Partial<{
-    total_calls: number;
-    total_duration_seconds: number;
-    avg_satisfaction: number;
-    avg_performance: number;
-    badges_earned: number;
-    points_earned: number;
-  }>) => {
-    if (!agentId) return;
-
-    const weekStart = getWeekStart();
-
-    // A soma acontece no banco (etapa 126): ler-e-depois-gravar perdia pontos quando duas
-    // gravacoes da mesma semana coincidiam — a segunda caia no insert, batia no
-    // UNIQUE(agent_id, week_start) e o erro era descartado.
-    const { error: statsError } = await supabase.rpc('increment_weekly_stats', {
-      p_agent_id: agentId,
-      p_week_start: weekStart,
-      p_calls: updates.total_calls ?? 0,
-      p_duration_seconds: updates.total_duration_seconds ?? 0,
-      p_badges: updates.badges_earned ?? 0,
-      p_points: updates.points_earned ?? 0,
-      p_avg_satisfaction: updates.avg_satisfaction ?? null,
-      p_avg_performance: updates.avg_performance ?? null,
-    });
-
-    if (statsError) {
-      logger.error('useGamification.updateWeeklyStats.rpc', { err: statsError, agentId });
-      toast.error('Não foi possível salvar as estatísticas da semana');
-      return;
-    }
-
     fetchWeeklyStats();
     fetchRankings();
   };
@@ -287,7 +253,6 @@ export function useGamification(agentId?: string) {
     rankings,
     isLoading,
     awardBadge,
-    updateWeeklyStats,
     checkAndAwardBadges,
     refetch: () => {
       fetchBadges();

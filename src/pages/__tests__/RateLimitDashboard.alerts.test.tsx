@@ -17,7 +17,6 @@ const data = {
   refresh: vi.fn(),
   resolveAlert: vi.fn(),
   unblockIP: vi.fn(),
-  cleanOldLogs: vi.fn(),
 };
 
 vi.mock('@/hooks/useRateLimitData', () => ({ useRateLimitData: () => data }));

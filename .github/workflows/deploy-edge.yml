@@ -21,7 +21,7 @@ on:
   workflow_dispatch:
     inputs:
       funcao:
-        description: 'Função a publicar (com vazio, todas as que mudaram no último commit)'
+        description: 'Função a publicar (com vazio, todas as que mudaram desde a última publicação)'
         required: false
         default: ''
         type: string
@@ -33,54 +33,69 @@ on:
 
 permissions:
   contents: read
+  actions: read # le qual foi a ultima execucao que publicou
 
+# Uma por vez, na ordem de chegada, sem derrubar quem espera. `queue: max` guarda ate 100; sem ele o GitHub guarda so uma
+# e cancela a anterior. deploy-edge-functions.yml e remover-edge-function.yml usam a mesma fila.
 concurrency:
   group: deploy-edge
+  queue: max
   cancel-in-progress: false
 
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # `github.ref` e o nome da branch, entao o checkout pega o TIP da main no instante em que o
-          # job comeca -- nao o commit que disparou o run. Com dois merges em sequencia (05:37 e
-          # 05:50 em 2026-12-13) o run do primeiro pegou o diff do segundo: as 4 edges de #860 foram
-          # publicadas duas vezes e `request-password-reset` (#859) NUNCA foi publicada, ficando
-          # 500 em producao. `github.sha` e o commit que disparou, e o `git diff HEAD~1 HEAD` volta a
-          # ser exatamente o que esse push mudou.
-          ref: ${{ inputs.ref || github.sha }}
+          # Sempre a ponta da main, e nao o commit que disparou: repetir uma execucao antiga poria codigo velho por
+          # cima do novo. Nada fica para tras por isso (como ficou em 2026-12-13, quando a conta era HEAD~1): o que
+          # publicar sai de tudo o que mudou desde a ultima publicacao que deu certo.
+          ref: ${{ inputs.ref || github.ref }}
           fetch-depth: 0
+
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: latest
 
       - name: Descobrir o alvo
         id: alvo
         env:
           ENTRADA: ${{ inputs.funcao }}
+          ANTES: ${{ github.event.before }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           if [ -n "${ENTRADA:-}" ]; then
             lista="$(printf '%s' "$ENTRADA" | tr ',' ' ')"
           else
-            lista="$(git diff --name-only HEAD~1 HEAD -- supabase/functions \
-              | sed -n 's#^supabase/functions/\([^/]*\)/index\.ts$#\1#p' | sort -u | tr '\n' ' ')"
-          fi
-          # _shared nao e function: mudar helper compartilhado nao gera alvo no diff
-          # acima, mas as functions que o importam ficam com o codigo velho em
-          # producao. Avisa em vez de publicar tudo as cegas.
-          if git diff --name-only HEAD~1 HEAD -- supabase/functions/_shared | grep -q .; then
-            echo "::warning::supabase/functions/_shared mudou: republique as functions que o importam (workflow_dispatch com 'funcao')"
+            # Tudo o que mudou desde o ultimo envio que publicou com sucesso, e nao so o que este mudou.
+            # "com sucesso" nao basta: a execucao 52769214117 (2026-12-30, commit 9afaa1d6a) terminou verde com
+            # "alvos: <nenhum>" e virou base. As 34 funcoes mergeadas em 27/12 (#936, #931) e em 11-12/12 ficaram
+            # ANTES dela e nunca mais entraram no diff -- no ar ficaram com o codigo de 27/12. So avanca a conta a
+            # execucao que publicou pelo menos uma funcao; ela deixa o registro em "Publicar", e e ele que se le aqui.
+            publicado=""
+            for run in $(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy-edge.yml/runs?branch=main&event=push&status=success&per_page=20" \
+              --jq '.workflow_runs[] | "\(.id) \(.head_sha)"'); do
+              id="${run%% *}"; sha="${run##* }"
+              [ "$sha" = "${GITHUB_SHA}" ] && continue
+              if gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${id}/jobs" --jq '[.jobs[].steps[] | select(.name == "Publicar pela CLI (deploy-edge-functions.yml ja provou que funciona)") | select(.conclusion == "success")] | length > 0' 2>/dev/null | grep -qx true; then
+                publicado="$sha"; break
+              fi
+            done
+            echo "ultima publicacao: ${publicado:-<nenhuma>}"
+            supabase functions list --project-ref cfmlmcdyjuotqobjapng -o json > /tmp/publicadas.json
+            # Entra a funcao que carrega qualquer arquivo mudado: index.ts, vizinho ou _shared importado.
+            lista="$(node scripts/ci/base-da-publicacao.mjs "$publicado" "${ANTES:-}" \
+              | node scripts/ci/edges-a-publicar.mjs --publicadas /tmp/publicadas.json)"
           fi
           echo "alvos: ${lista:-<nenhum>}"
           echo "lista=${lista}" >> "$GITHUB_OUTPUT"
 
-      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
-        if: steps.alvo.outputs.lista != ''
-        with:
-          version: latest
-
       - name: Publicar pela CLI (deploy-edge-functions.yml ja provou que funciona)
+        id: publicar
         if: steps.alvo.outputs.lista != ''
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
@@ -96,10 +111,15 @@ jobs:
           # {"message":"Cannot POST .../functions/<nome>/body"} e nada foi publicado.
           # A CLI le verify_jwt do supabase/config.toml versionado (mesma regra da
           # versao anterior) e e o mesmo comando do deploy-edge-functions.yml.
+          # Uma que falha nao segura as outras: no fim o job reprova e diz quais foram.
+          falhas=""
           for nome in ${LISTA}; do
             if [ ! -f "supabase/functions/${nome}/index.ts" ]; then
               echo "::warning::${nome} sem index.ts, ignorada"; continue
             fi
             echo "== publicando ${nome}"
-            supabase functions deploy "${nome}" --project-ref cfmlmcdyjuotqobjapng --yes
+            supabase functions deploy "${nome}" --project-ref cfmlmcdyjuotqobjapng --yes || falhas="${falhas} ${nome}"
           done
+          if [ -n "$falhas" ]; then
+            echo "::error::nao foram publicadas:${falhas}"; exit 1
+          fi

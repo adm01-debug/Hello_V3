@@ -3,18 +3,17 @@ import { renderHook, act } from '@testing-library/react';
 import { useAuthActions } from '../useAuthActions';
 import type { AuthState, UserProfile } from '../useAuthState';
 
-const signInWithPassword = vi.fn();
+const entrar = vi.fn();
 const signUp = vi.fn();
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     auth: {
-      signInWithPassword: (...args: unknown[]) =>
-        (signInWithPassword as (...a: unknown[]) => unknown)(...args),
       signUp: (...args: unknown[]) => (signUp as (...a: unknown[]) => unknown)(...args),
     },
   },
 }));
+vi.mock('@/lib/entrar', () => ({ entrar: (...args: unknown[]) => (entrar as (...a: unknown[]) => unknown)(...args) }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 
 // withTimeout simply races the promise; with these resolved/rejected mocks it returns immediately.
@@ -41,10 +40,7 @@ describe('useAuthActions', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('signIn success returns data and loads profile', async () => {
-    signInWithPassword.mockResolvedValue({
-      data: { user: { id: 'u1' }, session: { access_token: 't' } },
-      error: null,
-    });
+    entrar.mockResolvedValue({ user: { id: 'u1' }, session: { access_token: 't' } });
     const { result, getProfile, setAuthState } = setup();
     let res!: Awaited<ReturnType<typeof result.current.signIn>>;
     await act(async () => {
@@ -55,22 +51,8 @@ describe('useAuthActions', () => {
     expect(setAuthState).toHaveBeenCalled();
   });
 
-  it('signIn returns supabase error branch', async () => {
-    signInWithPassword.mockResolvedValue({
-      data: { user: null, session: null },
-      error: new Error('bad creds'),
-    });
-    const { result } = setup();
-    let res!: Awaited<ReturnType<typeof result.current.signIn>>;
-    await act(async () => {
-      res = await result.current.signIn('a@b.com', 'pw');
-    });
-    expect(res.error).toBeTruthy();
-    expect(res.data.user).toBeNull();
-  });
-
   it('signIn catch branch when request throws', async () => {
-    signInWithPassword.mockRejectedValue(new Error('network'));
+    entrar.mockRejectedValue(new Error('network'));
     const { result } = setup();
     let res!: Awaited<ReturnType<typeof result.current.signIn>>;
     await act(async () => {
@@ -78,10 +60,11 @@ describe('useAuthActions', () => {
     });
     expect(res.error).toBeInstanceOf(Error);
     expect((res.error as Error).message).toBe('network');
+    expect(res.data.user).toBeNull();
   });
 
   it('signIn catch branch with non-Error rejection', async () => {
-    signInWithPassword.mockRejectedValue('boom');
+    entrar.mockRejectedValue('boom');
     const { result } = setup();
     let res!: Awaited<ReturnType<typeof result.current.signIn>>;
     await act(async () => {

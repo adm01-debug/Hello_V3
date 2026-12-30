@@ -8,8 +8,11 @@ const state = vi.hoisted(() => ({
   handleSessionClick: vi.fn(),
 }));
 
+vi.mock('@/components/calls/AvisoDeEquipe', () => ({ AvisoDeEquipe: () => null }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() } }));
 vi.mock("@/hooks/usePageTitle", () => ({ usePageTitle: vi.fn() }));
+vi.mock("@/hooks/useAuth", () => ({ useAuth: () => ({ hasRole: () => false }) }));
+vi.mock("@/components/call-history/LigacoesArquivadas", () => ({ LigacoesArquivadas: () => null }));
 vi.mock("@/hooks/useCallHistory", () => ({
   useCallHistory: () => ({
     sessions: state.sessions,
@@ -43,7 +46,6 @@ vi.mock("@/hooks/useCallHistory", () => ({
     activeFiltersCount: 0,
     clearFilters: vi.fn(),
     handleSessionClick: state.handleSessionClick,
-    exportTranscript: vi.fn(),
     fetchSessions: vi.fn(),
     loadMore: vi.fn(),
     hasMore: false,

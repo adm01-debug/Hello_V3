@@ -2,6 +2,14 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { buildCorsHeaders } from "./cors.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { trackMetric } from "./observability.ts";
+import {
+  type ContractFieldError,
+  fieldErrorsFromZod,
+  INVALID_JSON_CODE,
+  INVALID_JSON_MESSAGE,
+  VALIDATION_ERROR_CODE,
+  VALIDATION_ERROR_MESSAGE,
+} from "./contract.ts";
 
 // Um unico modulo de validacao para as edge functions. Os helpers declarativos
 // (string/optional/oneOf/validate) nasceram em _shared/validator.ts; ficam aqui
@@ -18,10 +26,10 @@ export {
   validate,
 } from "./validate-schema.ts";
 
-export type ValidationError = {
-  field: string;
-  error: string;
-};
+// O formato de campo vem de `contract.ts`: `{ field, message, error }`. So `error`
+// (como era aqui) faz `src/lib/edgeError.ts:78` descartar o campo, e a tela mostra
+// "Confira os campos destacados" sem destacar nenhum.
+export type ValidationError = ContractFieldError;
 
 export type StandardErrorResponse = {
   code: string;
@@ -89,10 +97,9 @@ export const validateBody = async <T>(
     const result = schema.safeParse(body);
 
     if (!result.success) {
-      const fields = result.error.errors.map((e) => ({
-        field: e.path.join("."),
-        error: e.message,
-      }));
+      // Uma implementacao so do mapeamento issue->campo: `fieldErrorsFromZod` ja
+      // garante o fallback "_body" e que `fields` nunca saia vazio.
+      const fields = fieldErrorsFromZod(result.error);
 
       if (options.audit && options.endpoint) {
         // Run audit logging in background
@@ -102,8 +109,8 @@ export const validateBody = async <T>(
 
       return {
         errorResponse: createErrorResponse(
-          "Validation failed",
-          "VALIDATION_ERROR",
+          VALIDATION_ERROR_MESSAGE,
+          VALIDATION_ERROR_CODE,
           fields,
           422,
           corsHeaders
@@ -115,8 +122,8 @@ export const validateBody = async <T>(
   } catch (err) {
     return {
       errorResponse: createErrorResponse(
-        "Invalid JSON payload",
-        "INVALID_JSON",
+        INVALID_JSON_MESSAGE,
+        INVALID_JSON_CODE,
         undefined,
         400,
         corsHeaders

@@ -121,7 +121,7 @@ describe('useCallHistory', () => {
     expect(result.current.activeFiltersCount).toBe(0);
   });
 
-  it('handleSessionClick loads details and exportTranscript writes a blob', async () => {
+  it('handleSessionClick carrega o detalhe e o texto não tem saída para arquivo', async () => {
     const fromSelect = vi.fn(() => makeChain({ data: [{ id: 't1', speaker: 'agent', text: 'hi', start_time: 0, end_time: 1, created_at: 'now' }], error: null }));
     const mod = await import('@/integrations/supabase/client');
     (mod.supabase.from as unknown as ReturnType<typeof vi.fn>).mockImplementation(() => ({ select: fromSelect }));
@@ -146,32 +146,7 @@ describe('useCallHistory', () => {
     await waitFor(() => expect(result.current.isLoadingDetails).toBe(false));
     expect(result.current.selectedSession?.id).toBe('s1');
 
-    // export with empty transcripts -> early return (no transcripts set yet may have some)
-    const createObjectURL = vi.fn(() => 'blob:url');
-    const revokeObjectURL = vi.fn();
-    (URL as unknown as { createObjectURL: unknown }).createObjectURL = createObjectURL;
-    (URL as unknown as { revokeObjectURL: unknown }).revokeObjectURL = revokeObjectURL;
-    const clickSpy = vi.fn();
-    const origCreate = document.createElement.bind(document);
-    vi.spyOn(document, 'createElement').mockImplementation((tag: string) => {
-      const el = origCreate(tag) as HTMLElement;
-      if (tag === 'a') (el as HTMLAnchorElement).click = clickSpy;
-      return el;
-    });
-
-    act(() => {
-      result.current.exportTranscript();
-    });
-    // either it exported (transcripts present) or no-op; both fine for coverage
-  });
-
-  it('exportTranscript early-returns with no selected session', async () => {
-    const { result } = renderHook(() => useCallHistory());
-    await waitFor(() => expect(result.current.isLoading).toBe(false));
-    act(() => {
-      result.current.exportTranscript();
-    });
-    expect(result.current.selectedSession).toBeNull();
+    expect(result.current).not.toHaveProperty('exportTranscript');
   });
 
   it('loadMore fetches next page', async () => {

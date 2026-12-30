@@ -47,7 +47,11 @@ Deno.test("record-consent: OPTIONS devolve preflight", async () => {
 Deno.test("record-consent: sem Authorization responde 401", async () => {
   const res = await handler(post({ channel: "voice", consent_type: "recording" }));
   assertEquals(res.status, 401);
-  assertEquals((await res.json()).error, "Missing auth");
+  // E196: a recusa sem sessao vem do helper compartilhado (UNAUTHORIZED), nao
+  // de uma mensagem propria deste handler.
+  const corpo = await res.json();
+  assertEquals(corpo.code, "UNAUTHORIZED");
+  assert(typeof corpo.message === "string" && corpo.message.length > 0);
 });
 
 Deno.test("record-consent: token invalido nao grava consentimento", async () => {

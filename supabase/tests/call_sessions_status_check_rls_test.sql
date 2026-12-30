@@ -73,7 +73,6 @@ declare
   v_id uuid;
 begin
   insert into public.call_sessions (status) values ('missed') returning id into v_id;
-  delete from public.call_sessions where id = v_id;
 end $$;
 
 -- 5. conversations ja tinha o CHECK e ele segue la.

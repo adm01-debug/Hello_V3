@@ -5,7 +5,8 @@ import { Button } from '@/components/ui/button';
  import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
  import { Input } from '@/components/ui/input';
  import { Label } from '@/components/ui/label';
-import { PhoneCall } from 'lucide-react';
+import { PhoneCall, AlertTriangle } from 'lucide-react';
+ import { toast } from 'sonner';
  import { AddContactsDialog } from './AddContactsDialog';
  import { DialerQueueItem } from '@/hooks/usePredictiveDialer';
  import { useSipContext } from '@/contexts/SipContext';
@@ -35,25 +36,41 @@ const formatTimer = (seconds: number) => {
     const { toggleMute, toggleHold } = useSipContext();
     const [isMuted, setIsMuted] = useState(false);
     const [isOnHold, setIsOnHold] = useState(false);
+    // O botao mostrava "mudo"/"espera" mesmo quando o SIP recusava a acao:
+    // o estado mudava na tela e o audio seguia igual (o agente continuava ouvindo).
+    const [audioError, setAudioError] = useState<string | null>(null);
   
     useEffect(() => {
       if (!currentCall) {
         setNotes('');
         setIsMuted(false);
         setIsOnHold(false);
+        setAudioError(null);
       }
     }, [currentCall]);
+
+    const aplicarAudio = (rotulo: string, acao: () => void, desfazer: () => void) => {
+      try {
+        acao();
+        setAudioError(null);
+      } catch (err) {
+        desfazer();
+        const msg = err instanceof Error ? err.message : 'Recusado pelo telefone';
+        setAudioError(`${rotulo} não foi aplicado: ${msg}`);
+        toast.error(`Não foi possível mudar ${rotulo.toLowerCase()} na chamada`, { description: msg });
+      }
+    };
 
     const handleToggleMute = () => {
       const newMuted = !isMuted;
       setIsMuted(newMuted);
-      toggleMute(newMuted);
+      aplicarAudio('Mudo', () => toggleMute(newMuted), () => setIsMuted(!newMuted));
     };
 
     const handleToggleHold = () => {
       const newHold = !isOnHold;
       setIsOnHold(newHold);
-      toggleHold(newHold);
+      aplicarAudio('Espera', () => toggleHold(newHold), () => setIsOnHold(!newHold));
     };
   return (
     <Card className="lg:col-span-1">
@@ -83,6 +100,12 @@ const formatTimer = (seconds: number) => {
                    {isMuted && <Badge variant="outline" className="text-destructive border-destructive/50">Mudo</Badge>}
                    {isOnHold && <Badge variant="outline" className="text-warning border-warning/50">Em Espera</Badge>}
                  </div>
+                 {audioError && (
+                   <p role="alert" className="flex items-center justify-center gap-1 text-xs text-destructive">
+                     <AlertTriangle className="h-3 w-3 shrink-0" />
+                     {audioError}
+                   </p>
+                 )}
                </div>
 
                <div className="flex items-center justify-center gap-4 mt-4">

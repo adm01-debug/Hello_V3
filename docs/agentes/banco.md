@@ -88,6 +88,10 @@ Histórico (mantido porque a revogação continua válida): sete scripts — `ch
 | `CREATE POLICY` | **714** | grep nas migrations |
 | Jobs `cron.schedule` | **7** (`daily-cleanup-old-logs`, `data-lake-flush-daily`, `quarterly-reset-index-stats`, `weekly-bloat-monitor`, `weekly-idle-index-monitor`, `weekly-pgss-reset`, `weekly-vacuum-analyze-hot-tables`) | grep nas migrations |
 
+`data-lake-flush-daily` está **pausado** desde a migration `20261229120000_exportacao_diaria_parada.sql`
+(o registro continua em `cron.job`, com `active = false`); religar só com ordem do dono, por
+`supabase/voltas/20261229_exportacao_diaria_parada.sql`. Guarda: `supabase/tests/exportacao_diaria_parada_rls_test.sql`.
+
 Contagem estática de RLS é **limite inferior por construção**: existe migration que cria policy em runtime
 via `format('CREATE POLICY %I …')` (`supabase/migrations/20260711192700_…`).
 
@@ -117,6 +121,12 @@ via `format('CREATE POLICY %I …')` (`supabase/migrations/20260711192700_…`).
 8. Ao mexer em policy de tabela já existente, leia primeiro as policies vigentes nas migrations
    (`grep -rn "ON public.<tabela>" supabase/migrations/`): há tabelas com várias rodadas de reescrita, e a
    última a rodar é a que vale.
+
+## A integração do Supabase no GitHub não pode destravar (27/12/2026)
+
+Ela tenta aplicar migrations na produção a cada entrada na `main` e só para porque falta na pasta a `20261123030000`. **Não
+crie nem restaure esse arquivo**, nem mexa em `supabase_migrations.schema_migrations`. Quem aplica é o `migrations.yml`. O
+*Supabase Preview* vermelho na `main` é isso, e é esperado. Detalhes: `docs/banco/aplicadas-sem-arquivo/README.md`.
 
 ## Migrations conhecidas como não reaplicáveis (etapa 131)
 
@@ -172,6 +182,28 @@ asserta que a matriz contém os próprios valores (`contacts.test.ts:11-36`, `rl
 Não podem detectar regressão de RLS. Teste de RLS que vale lê a migration ou roda contra Postgres
 descartável — ao mexer em RLS, não aceite essas suítes como evidência.
 
+## O que se apaga e o que se guarda (27/12/2026)
+
+- **Regra do dono: guardar tudo, para sempre.** Se uma tabela pesar um dia, a saída é mover para arquivo, e não apagar.
+- **Registro não se apaga:** login, bloqueio de conta, pedido (`rate_limit_logs`), alerta, auditoria, conferência de acesso,
+  conflito de edição, evento recebido de fora, qualidade da ligação. Desde a `20261227090000` o banco recusa apagar e
+  esvaziar os de login, bloqueio, auditoria, segurança e pedido, até com a chave do servidor.
+- **Nenhuma limpeza por prazo está ligada.** `daily-cleanup-old-logs` parou na `20261227085000`; `retencao_logs_diaria` e a
+  limpeza manual das configurações, na `20261227113000`. Guarda: `supabase/tests/retencao_parada_rls_test.sql`.
+- Ainda sai sozinho só o que é infraestrutura: histórico do agendador com mais de 30 dias (`cron-watchdog-hourly`, a partir
+  de 19/01) e resposta bruta de chamada interna (`net._http_response`, que o próprio Supabase apaga em 6 horas).
+- Tabela nova que cresce entra em um dos dois grupos; na dúvida, é registro. Limpeza só por `retencao_apagar_lote`, que
+  recusa o que não estiver na lista. Prova: `supabase/tests/registros_nao_se_apagam_rls_test.sql`.
+- Pausadas pela `20261227020000`, com a volta em `supabase/voltas/20261227_registros.sql`.
+
+## Teste de banco nunca escreve na produção (27/12/2026)
+
+- Todo `supabase/tests/*_rls_test.sql` roda no banco descartável (`ci.yml`). Na produção (`migrations.yml`: PR que mexe em
+  migration ou teste, toda segunda e modo `verificar`) rodam só os de `scripts/ci/testes-em-producao.txt`, com a sessão em
+  somente leitura.
+- Transação revertida não é desculpa: `drop`, `delete` e `alter` travam tabela em uso, e `dblink` grava fora dela.
+- Teste novo não entra na lista sozinho. Só entra se não escreve; o CI reprova o que escrever.
+
 ## Placar semanal da gamificação — contrato medido em 2026-11-27
 
 O placar de `agent_weekly_stats` é escrito por **uma** RPC, `public.increment_weekly_stats(...)`
@@ -186,11 +218,10 @@ descartado e os pontos da semana se perdiam.
 | Média enviada | **substitui** o valor da linha |
 | Média ausente (`null`) | **preserva** o valor da linha — no ramo de update o que decide é o parâmetro, não o valor inserido |
 | Incremento negativo | erro `increment_weekly_stats: incremento negativo nao e aceito` |
-| `anon` | sem `EXECUTE` (só `authenticated` e `service_role`) |
+| Tela (`anon` e `authenticated`) | sem `EXECUTE` e sem gravar na tabela: só o servidor soma (`20261229110000`) |
+| Medalha dada ou tirada | o banco soma, ou desconta, os pontos dela na semana (gatilho `medalha_soma_pontos`) |
 
 Gate: `supabase/tests/increment_weekly_stats_rpc_rls_test.sql` (6 passos) pelo `migrations.yml modo=verificar`.
-**Aberto:** as policies da tabela seguem `FOR INSERT/UPDATE USING (true)` — um autenticado ainda escreve
-a estatística de qualquer agente por fora da RPC.
 
 
 ## Ponteiros polimórficos — contrato medido em 2026-11-27

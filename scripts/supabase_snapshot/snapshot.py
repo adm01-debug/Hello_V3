@@ -1330,7 +1330,8 @@ def render_tables(db: dict) -> None:
         md.append("\n## Grants\n")
         md.append(md_table(["role", "privilégios"], [[g["grantee"], g["privileges"]] for g in grants.get(key, [])]))
         if colgrants.get(key):
-            md.append("\nGrants por coluna:\n\n" + md_table(["coluna", "role", "privilégios"], [[g["column"], g["grantee"], g["privileges"]] for g in colgrants[key]]))
+            # get_grants() devolve a coluna em `column_name` (o SELECT usa esse alias desde o aclexplode).
+            md.append("\nGrants por coluna:\n\n" + md_table(["coluna", "role", "privilégios"], [[g["column_name"], g["grantee"], g["privileges"]] for g in colgrants[key]]))
         write(OUT / rel, "\n".join(md))
 
     write(OUT / "tables.md", "# Tabelas\n\n" + banner("tables") + "Um arquivo por tabela em `tables/<schema>/<tabela>.md` "
@@ -1472,7 +1473,7 @@ def render_simple(db: dict, api_: dict, caller_sources: dict[str, str] | None = 
           "Grants de sistema (postgres, supabase_*) omitidos.\n", "## Tabelas e views\n",
           md_table(["objeto", "role", "privilégios"], [[f"{x['schema']}.{x['table']}", x["grantee"], x["privileges"]] for x in g.get("tables") or []]),
           "\n## Colunas (grants parciais)\n",
-          md_table(["coluna", "role", "privilégios"], [[f"{x['schema']}.{x['table']}.{x['column']}", x["grantee"], x["privileges"]] for x in g.get("columns") or []]),
+          md_table(["coluna", "role", "privilégios"], [[f"{x['schema']}.{x['table']}.{x['column_name']}", x["grantee"], x["privileges"]] for x in g.get("columns") or []]),
           "\n## Sequences (roles da API)\n",
           md_table(["sequence", "role", "privilégios"], [[f"{x['schema']}.{x['sequence']}", x["grantee"], x["privileges"]] for x in g.get("sequences") or []]),
           "\n## Default privileges (aplicam-se a objetos NOVOS)\n",

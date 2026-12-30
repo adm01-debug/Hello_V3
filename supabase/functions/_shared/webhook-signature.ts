@@ -16,32 +16,29 @@ export type HmacResult = 'valid' | 'invalid' | 'missing' | 'not_configured';
  * O corpo tem que ser o `await req.text()` original: `JSON.stringify(await req.json())`
  * muda espacos e ordem de chaves e a assinatura nunca bate.
  *
- * Rollout em duas fases: com `WEBHOOK_ENFORCE_<NOME>_SIGNATURE` diferente de 'true',
- * o resultado invalido apenas loga e o handler segue aceitando (modo observacao).
+ * So 'valid' autoriza: qualquer outro resultado, inclusive 'not_configured', e motivo de recusa em quem chama.
  */
 export async function verifyHmac(
   req: Request,
   rawBody: string,
   secretEnvName: string,
   headerName = 'x-signature',
-): Promise<HmacResult & { enforced?: boolean }> {
+): Promise<HmacResult> {
   const secret = Deno.env.get(secretEnvName);
   const signature = req.headers.get(headerName)?.trim().toLowerCase().replace(/^sha256=/, '') ?? '';
-  const enforceEnv = `WEBHOOK_ENFORCE_${secretEnvName.replace(/_SECRET$/, '')}_SIGNATURE`;
-  const enforced = Deno.env.get(enforceEnv) === 'true';
 
   if (!secret) {
-    console.warn(`[webhook-signature] ${secretEnvName} ausente: corpo aceito sem verificacao (${enforceEnv}=${enforced})`);
+    console.warn(`[webhook-signature] ${secretEnvName} nao cadastrado`);
     return 'not_configured';
   }
   if (!signature) {
-    console.warn(`[webhook-signature] cabecalho ${headerName} ausente (${enforceEnv}=${enforced})`);
+    console.warn(`[webhook-signature] cabecalho ${headerName} ausente`);
     return 'missing';
   }
 
   const expected = createHmac('sha256', secret).update(rawBody).digest('hex');
   const ok = sameString(signature, expected);
-  if (!ok) console.warn(`[webhook-signature] assinatura invalida em ${secretEnvName} (${enforceEnv}=${enforced})`);
+  if (!ok) console.warn(`[webhook-signature] assinatura invalida em ${secretEnvName}`);
   return ok ? 'valid' : 'invalid';
 }
 

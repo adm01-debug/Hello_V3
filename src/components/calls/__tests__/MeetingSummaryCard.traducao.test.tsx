@@ -105,12 +105,17 @@ describe("MeetingSummaryCard — tradução do resumo (etapa 161)", () => {
   });
 
   it("mostra erro sem quebrar a tela quando a edge falha", async () => {
-    estado.invoke.mockResolvedValue({ data: null, error: new Error("503") });
+    estado.invoke.mockResolvedValue({ data: null, error: Object.assign(new Error("Edge Function returned a non-2xx status code"), {
+      context: new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "A inteligência artificial não respondeu agora." }), { status: 503 }),
+    }) });
     render(<MeetingSummaryCard callSessionId="s1" />);
 
     await escolherIdioma("Español");
 
-    await waitFor(() => expect(estado.toastError).toHaveBeenCalled());
+    await waitFor(() => expect(estado.toastError).toHaveBeenCalledWith(
+      "Não foi possível traduzir o resumo",
+      { description: "A inteligência artificial não respondeu agora." },
+    ));
     expect(screen.getByText("Cliente pediu proposta revisada.")).toBeInTheDocument();
   });
 

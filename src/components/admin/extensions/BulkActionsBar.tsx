@@ -1,18 +1,17 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Download, Loader2, Network, PowerOff, X } from 'lucide-react';
+import { Loader2, Network, PowerOff, X } from 'lucide-react';
 
 export interface BulkActionsBarProps {
   count: number;
   bulkOffline: boolean;
   onAssignTrunk: () => void;
   onForceOffline: () => void;
-  onExport: () => void;
   onClear: () => void;
 }
 
 export function BulkActionsBar({
-  count, bulkOffline, onAssignTrunk, onForceOffline, onExport, onClear,
+  count, bulkOffline, onAssignTrunk, onForceOffline, onClear,
 }: BulkActionsBarProps) {
   if (count === 0) return null;
   return (
@@ -29,9 +28,6 @@ export function BulkActionsBar({
           <Button size="sm" variant="outline" onClick={onForceOffline} disabled={bulkOffline}>
             {bulkOffline ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <PowerOff className="h-4 w-4 mr-2" />}
             Forçar offline
-          </Button>
-          <Button size="sm" variant="outline" onClick={onExport}>
-            <Download className="h-4 w-4 mr-2" /> Exportar CSV
           </Button>
           <Button size="sm" variant="ghost" onClick={onClear} aria-label="Limpar seleção">
             <X className="h-4 w-4" />

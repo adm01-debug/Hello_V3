@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
- import { Wrench, Play, Loader2, ShieldAlert, Timer, BarChart3, Database, Trash2, Mail } from 'lucide-react';
+ import { Wrench, Play, Loader2, ShieldAlert, Timer, BarChart3, Database, Mail } from 'lucide-react';
  import { SystemLogs } from './SystemLogs';
 import { supabase } from '@/integrations/supabase/client';
 import { useMutation } from '@tanstack/react-query';
@@ -13,7 +13,6 @@ const BACKGROUND_FUNCTIONS = [
   { name: 'check-hold-alerts', label: 'Verificar Alertas de Espera', description: 'Detecta chamadas em espera acima do limite', icon: Timer },
   { name: 'check-queue-metrics', label: 'Verificar Métricas de Fila', description: 'Analisa métricas das filas de atendimento', icon: BarChart3 },
   { name: 'database-backup', label: 'Backup do Banco', description: 'Executa backup dos dados críticos', icon: Database },
-  { name: 'database-cleanup', label: 'Limpeza do Banco', description: 'Remove registros expirados e temporários', icon: Trash2 },
   { name: 'process-digest', label: 'Processar Digest', description: 'Gera e envia resumo por e-mail aos usuários', icon: Mail },
 ];
 

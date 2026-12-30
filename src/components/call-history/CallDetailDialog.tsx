@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
- import { Phone, MessageSquare, Brain, Download, Loader2, TrendingUp, TrendingDown, Minus, BarChart3, Sparkles, Lightbulb, Activity, PlayCircle, FileText, Search } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+ import { Phone, MessageSquare, Brain, Loader2, TrendingUp, TrendingDown, Minus, BarChart3, Sparkles, Lightbulb, Activity, PlayCircle, FileText, Search, Archive } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
- import { Button } from '@/components/ui/button';
  import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
@@ -22,8 +22,12 @@ import { useKeyMoments } from '@/hooks/useKeyMoments';
 import { useLiveSentiment } from '@/hooks/useLiveSentiment';
 import { MeetingSummaryCard } from '@/components/calls/MeetingSummaryCard';
 import { safeFormatDate, safeFormatDatePtBR } from "@/lib/safe-date";
+import { carregarGravacao } from '@/lib/recordings/ouvirGravacao';
+import { toast } from 'sonner';
 
 const log = logger.create('CallDetailDialog');
+// So quem arquiva baixa o formulario: a tela do historico ja esta no limite de tamanho.
+const MotivoDoArquivo = lazy(() => import('./MotivoDoArquivo').then((m) => ({ default: m.MotivoDoArquivo })));
 
 interface Props {
   selectedSession: SessionWithSummary | null;
@@ -32,7 +36,10 @@ interface Props {
   sessionTranscripts: Transcription[];
   sessionAnalyses: Analysis[];
   sessionSummary: CallSummary | null;
-  onExportTranscript: () => void;
+  /** Gestor ou administrador: mostra o botão de arquivar. O banco confere de novo. */
+  podeArquivar?: boolean;
+  /** Chamado depois de arquivar, para o histórico buscar de novo. */
+  onArquivada?: () => void;
 }
 
 interface CoachingTs { id: string; timestamp_seconds: number; message: string; severity: string; }
@@ -52,38 +59,42 @@ const getSentimentBadge = (sentiment: string | null | undefined) => {
   );
 };
 
-export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, sessionTranscripts, sessionAnalyses, sessionSummary, onExportTranscript }: Props) {
+export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, sessionTranscripts, sessionAnalyses, sessionSummary, podeArquivar, onArquivada }: Props) {
   const sessionId = selectedSession?.id;
+  const [arquivando, setArquivando] = useState(false);
   const { data: talkData, analyze, loading: talkLoading } = useTalkRatio();
   const { moments } = useKeyMoments(sessionId);
   const { snapshots } = useLiveSentiment(sessionId);
 
-  const [audioUrl, setAudioUrl] = useState<string | undefined>(undefined);
+  const [gravacaoId, setGravacaoId] = useState<string | null>(null);
+  const [audio, setAudio] = useState<{ url: string; liberar: () => void } | null>(null);
+  const [carregandoAudio, setCarregandoAudio] = useState(false);
+  const sessaoAtual = useRef<string | undefined>(sessionId);
    const [coachingTs, setCoachingTs] = useState<CoachingTs[]>([]);
    const [seekTo, setSeekTo] = useState<number | undefined>(undefined);
    const [activeTab, setActiveTab] = useState('player');
    const [transcriptSearch, setTranscriptSearch] = useState('');
 
   useEffect(() => {
-    if (!sessionId) { setAudioUrl(undefined); setCoachingTs([]); return; }
+    sessaoAtual.current = sessionId;
+    setGravacaoId(null); setAudio(null); setCarregandoAudio(false); setArquivando(false);
+    if (!sessionId) { setCoachingTs([]); return; }
     let cancelled = false;
     (async () => {
       try {
+        // Mesma lista da tela de gravações: sem linha com áudio, a pessoa não pode ouvir esta
+        // chamada. Aqui só se sabe que existe; a escuta é pedida (e registrada) no botão.
         const { data: rec, error: recError } = await supabase
-          .from('call_recordings')
-          .select('file_path')
-          .eq('call_session_id', sessionId)
-          .order('recorded_at', { ascending: false })
+          .from('gravacoes_lista')
+          .select('gravacao_id')
+          .eq('ligacao_id', sessionId)
+          .eq('tem_audio', true)
           .limit(1)
           .maybeSingle();
         // Gravação e coaching são enriquecimento do detalhe: a falha não bloqueia
         // a tela, mas fica registrada em vez de sumir (etapa 201).
         if (recError) log.warn('Falha ao localizar gravação da chamada', recError);
-        if (rec?.file_path && !cancelled) {
-          const { data: signed, error: signedError } = await supabase.storage.from('call-recordings').createSignedUrl(rec.file_path, 3600);
-          if (signedError) log.warn('Falha ao assinar URL da gravação', signedError);
-          if (!cancelled) setAudioUrl(signed?.signedUrl);
-        }
+        if (!cancelled) setGravacaoId(rec?.gravacao_id ?? null);
         const { data: cts, error: ctsError } = await supabase.from('coaching_timestamps')
           .select('id, timestamp_seconds, message, severity')
           .eq('call_session_id', sessionId)
@@ -96,6 +107,18 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
     })();
     return () => { cancelled = true; };
   }, [sessionId]);
+
+  // Libera o áudio da memória ao trocar de chamada ou fechar.
+  useEffect(() => () => audio?.liberar(), [audio]);
+
+  const ouvir = async () => {
+    if (!gravacaoId) return;
+    setCarregandoAudio(true);
+    const carregado = await carregarGravacao(gravacaoId);
+    if (sessaoAtual.current !== sessionId) { if (carregado.ok) carregado.liberar(); return; }
+    setCarregandoAudio(false);
+    if (carregado.ok) setAudio(carregado); else toast.error(carregado.erro.mensagem);
+  };
 
   const segments = useMemo(() => sessionTranscripts.map((t, idx) => ({
     speaker: (t.speaker === 'agent' ? 'agent' : 'customer') as 'agent' | 'customer',
@@ -131,6 +154,19 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
           </DialogDescription>
         </DialogHeader>
 
+        {sessionId && podeArquivar && (arquivando ? (
+          <Suspense fallback={null}>
+            <MotivoDoArquivo ligacaoId={sessionId} arquivar onCancelar={() => setArquivando(false)}
+              onFeito={() => { setArquivando(false); onClose(); onArquivada?.(); }} />
+          </Suspense>
+        ) : (
+          <div className="flex justify-end">
+            <Button variant="outline" size="sm" className="gap-2" onClick={() => setArquivando(true)}>
+              <Archive className="h-4 w-4" /> Arquivar
+            </Button>
+          </div>
+        ))}
+
         {isLoadingDetails ? (
           <div className="flex items-center justify-center py-12"><Loader2 className="h-8 w-8 animate-spin text-muted-foreground" /></div>
         ) : (
@@ -146,9 +182,6 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
                 <TabsTrigger value="coaching" className="gap-2"><Lightbulb className="h-4 w-4" /> Coaching</TabsTrigger>
                 <TabsTrigger value="sentiment" className="gap-2"><Activity className="h-4 w-4" /> Sentimento</TabsTrigger>
               </TabsList>
-              {sessionTranscripts.length > 0 && (
-                <Button variant="outline" size="sm" className="gap-2" onClick={onExportTranscript}><Download className="h-4 w-4" /> Exportar</Button>
-              )}
             </div>
 
             {sessionSummary && (
@@ -175,7 +208,7 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
             )}
 
             <TabsContent value="player">
-              <CallPlayerWithTranscript audioUrl={audioUrl} segments={segments} seekTo={seekTo} markers={playerMarkers} />
+              <CallPlayerWithTranscript audioUrl={audio?.url} onOuvir={gravacaoId ? ouvir : undefined} carregando={carregandoAudio} segments={segments} seekTo={seekTo} markers={playerMarkers} />
             </TabsContent>
 
             <TabsContent value="ai-summary">

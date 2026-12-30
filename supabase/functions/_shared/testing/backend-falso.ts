@@ -40,10 +40,27 @@ function urlDe(input: unknown): string {
 }
 
 /**
+ * Fila das trocas de `fetch`. Dois testes podem rodar ao mesmo tempo no mesmo
+ * processo (arquivos diferentes em paralelo) e o `finally` de um restauraria o
+ * `fetch` que o outro ja tinha trocado — o de fora voltava a falar com a rede de
+ * verdade e quebrava com "fetch failed" no meio da suite. Um de cada vez.
+ */
+let fila: Promise<unknown> = Promise.resolve();
+
+/**
  * Troca `globalThis.fetch` por um roteador de teste, roda `fn` e restaura o fetch
  * original no `finally` (sem isso os testes seguintes herdam o mock).
  */
-export async function comBackendFalso<T>(
+export function comBackendFalso<T>(
+  cenario: Cenario,
+  fn: (registro: Registro[]) => Promise<T>,
+): Promise<T> {
+  const vez = fila.then(() => executar(cenario, fn));
+  fila = vez.catch(() => {});
+  return vez;
+}
+
+async function executar<T>(
   cenario: Cenario,
   fn: (registro: Registro[]) => Promise<T>,
 ): Promise<T> {
@@ -85,7 +102,14 @@ export async function comBackendFalso<T>(
 
     const rpc = /\/rest\/v1\/rpc\/([\w.-]+)/.exec(url);
     if (rpc) {
-      const r = cenario.rpc?.[rpc[1]] ?? { body: { allowed: true, remaining: 9 } };
+      // `get_user_role` e a fonte do papel (requireRole). Sem cenario explicito ela
+      // seria tratada como um "check" qualquer e devolveria um objeto, que nunca e
+      // um papel valido: quem sobe backend falso sem falar de papel receberia 403
+      // por acidente. O padrao e "agent", um usuario comum logado.
+      const padrao: { status?: number; body?: unknown } = rpc[1] === 'get_user_role'
+        ? { body: 'agent' }
+        : { body: { allowed: true, remaining: 9, permitido: true } };
+      const r: { status?: number; body?: unknown } = cenario.rpc?.[rpc[1]] ?? padrao;
       return json(r.body ?? {}, r.status ?? 200);
     }
 

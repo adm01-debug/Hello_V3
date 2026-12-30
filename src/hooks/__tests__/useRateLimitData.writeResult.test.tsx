@@ -49,17 +49,14 @@ describe('useRateLimitData — resultado real das escritas', () => {
   // O mock devolve o count que o teste mandar; sem esta assercao, remover
   // { count: 'exact' } do hook nao quebraria nenhum caso — e no Supabase real o
   // count volta null, entao a tela voltaria a anunciar sucesso sem gravar.
-  it('pede a contagem ao banco nas duas escritas', async () => {
+  it('pede a contagem ao banco ao desbloquear', async () => {
     estado.update = { error: null, count: 1 };
-    estado.delete = { error: null, count: 2 };
     const { result } = renderHook(() => useRateLimitData());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
     await act(async () => { await result.current.unblockIP('9.9.9.9'); });
-    await act(async () => { await result.current.cleanOldLogs(); });
 
     expect(estado.updateArgs).toEqual([[{ is_blocked: false }, { count: 'exact' }]]);
-    expect(estado.deleteArgs).toEqual([[{ count: 'exact' }]]);
   });
 
   it('unblockIP nao anuncia sucesso quando 0 linhas foram alteradas', async () => {
@@ -82,23 +79,9 @@ describe('useRateLimitData — resultado real das escritas', () => {
     expect(toast.success).toHaveBeenCalledWith(expect.stringContaining('desbloqueado'));
   });
 
-  it('cleanOldLogs informa quando nao havia log antigo', async () => {
+  it('a tela nao oferece apagar o contador', async () => {
     const { result } = renderHook(() => useRateLimitData());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
-
-    await act(async () => { await result.current.cleanOldLogs(); });
-
-    expect(toast.info).toHaveBeenCalled();
-    expect(toast.success).not.toHaveBeenCalled();
-  });
-
-  it('cleanOldLogs informa quantos logs foram removidos', async () => {
-    estado.delete = { error: null, count: 3 };
-    const { result } = renderHook(() => useRateLimitData());
-    await waitFor(() => expect(result.current.isLoading).toBe(false));
-
-    await act(async () => { await result.current.cleanOldLogs(); });
-
-    expect(toast.success).toHaveBeenCalledWith(expect.stringContaining('3'));
+    expect(Object.keys(result.current).some((k) => /clean|delete|limpar/i.test(k))).toBe(false);
   });
 });

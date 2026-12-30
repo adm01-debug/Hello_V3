@@ -1,7 +1,7 @@
 # docs:
 #   gatilho: dispatch manual (nenhum push aplica DDL em producao). Pull request que toque
-#     supabase/migrations/ ou supabase/tests/ roda SO os testes de RLS (read-only, tudo
-#     revertido no fim) -- e o que impede um bug ja corrigido de voltar sem ninguem ver
+#     supabase/migrations/ ou supabase/tests/ roda SO os testes de leitura, em sessao somente
+#     leitura (lista em scripts/ci/testes-em-producao.txt); quem escreve roda no descartavel (ci.yml)
 #   prova: dry-run executa o arquivo e reverte; APLICAR grava e registra em public.schema_migrations
 #   transacao: linhas BEGIN;/COMMIT;/ROLLBACK; do proprio arquivo sao neutralizadas antes de
 #     executar -- o COMMIT do arquivo encerraria a transacao externa e o dry-run gravaria de
@@ -10,7 +10,7 @@
 #     arquivo    -> aplica (ou simula) UM arquivo de supabase/migrations/
 #     registrar  -> anota no historico um arquivo que ja esta no banco, SEM executar o SQL
 #     pendentes  -> lista o que existe no repositorio e nao esta em public.schema_migrations e aplica em ordem
-#     verificar  -> roda supabase/tests/*_rls_test.sql (transacoes revertidas no fim, nada fica gravado)
+#     verificar  -> roda os testes de scripts/ci/testes-em-producao.txt, em sessao somente leitura
 #     vigia      -> confere o caminho inverso: objeto que existe em producao e nenhuma migration cria
 #   falha: nome fora do padrao, arquivo inexistente, versao ja aplicada, erro de SQL, secret ausente
 #   alerta: toda segunda 12:00 UTC o levantamento da fila roda sozinho e abre uma issue quando ha
@@ -18,14 +18,14 @@
 #   vigia: no mesmo cron, lista tabela/funcao/policy/trigger/CHECK de producao e compara com o texto
 #     de todas as migrations. Objeto que nenhuma migration cria = issue (fecha sozinha quando zerar).
 #     Foi assim que a hold_events_exige_chamada passou meses invisivel ate a varredura de 09/12.
-#   sondas: toda segunda 12:00 UTC os testes de RLS rodam tambem (mesmo cron, mesmo job, read-only).
+#   sondas: toda segunda 12:00 UTC os testes de leitura rodam tambem (mesmo cron, mesmo job).
 name: Aplicar migration (manual)
 
 on:
   workflow_dispatch:
     inputs:
       modo:
-        description: 'arquivo = aplica um | pendentes = fila do que falta | registrar = anota sem executar | verificar = testes de RLS | vigia = objeto de producao sem migration'
+        description: 'arquivo = aplica um | pendentes = fila do que falta | registrar = anota sem executar | verificar = testes de leitura | vigia = objeto de producao sem migration'
         required: true
         default: arquivo
         type: choice
@@ -62,15 +62,34 @@ permissions:
   contents: read
   issues: write
 
+# So o disparo manual grava em producao, um por vez. O GitHub guarda um pedido em espera por grupo: com todos no mesmo,
+# a verificacao de uma PR derrubava a aplicacao que esperava a vez (27/12/2026). Por isso cada PR, e o agendamento, tem o
+# proprio grupo. Ainda vale: dispare uma aplicacao e espere terminar antes da proxima.
 concurrency:
-  group: migrations-producao
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'workflow_dispatch' && 'migrations-producao' || format('migrations-{0}-{1}', github.event_name, github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   aplicar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Gravar em producao so a partir da main. Sem esta guarda, `ref` (ou uma execucao num ramo) levaria
+      # para o banco uma migration que ainda nao passou por revisao nem por merge. Os modos de leitura
+      # (dry-run, pendentes, verificar, vigia) continuam aceitando qualquer ramo.
+      - name: Recusar gravacao fora da main
+        if: inputs.confirmar == 'APLICAR'
+        env:
+          MOTIVO: ${{ inputs.ref != '' && inputs.ref || github.ref }}
+          TIPO: ${{ inputs.ref != '' && 'input ref' || 'ramo da execucao' }}
+        run: |
+          set -euo pipefail
+          if [ "$MOTIVO" != "refs/heads/main" ] && [ "$MOTIVO" != "main" ]; then
+            echo "::error::Recusado: com confirmar=APLICAR so a main grava em producao; veio $TIPO '$MOTIVO'. Rode de novo com ref=main depois do merge."
+            exit 1
+          fi
+          echo "alvo ok: main"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || github.ref }}
@@ -282,35 +301,17 @@ jobs:
             echo "::endgroup::"
           done
 
-      - name: Testes de RLS (transacao revertida em cada arquivo)
+      # So os testes que nao escrevem nada, em sessao somente leitura. Ate 27/12/2026 rodava aqui a pasta
+      # inteira: um dos testes apagava tres tabelas em cascata e revertia, outros gravavam por conexao
+      # paralela. A pasta inteira roda no banco descartavel (ci.yml, "Banco descartavel • apply + RLS").
+      - name: Testes de leitura (nenhuma escrita no banco)
         if: inputs.modo == 'verificar' || github.event_name == 'pull_request' || github.event_name == 'schedule'
         env:
-          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          DATABASE_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           set -euo pipefail
-          shopt -s nullglob
-          testes=(supabase/tests/*_rls_test.sql)
-          if [ ${#testes[@]} -eq 0 ]; then
-            echo "::error::Nenhum supabase/tests/*_rls_test.sql encontrado"; exit 1
-          fi
-          for t in "${testes[@]}"; do
-            echo "::group::${t}"
-            # etapa224.dsn: sondas de concorrencia (etapa 224) abrem conexoes
-            # proprias via dblink; o DSN vem da sessao, nunca do arquivo.
-            # etapa224.superuser/superdsn: a sonda de concorrencia abre conexoes
-            # proprias via dblink e o dblink do projeto recusa alvo que nao pede
-            # senha. Em producao a URL ja autentica; no harness local o teste cai
-            # no socket com o superusuario da imagem. Sem a GUC ele segue usando
-            # so a conninfo (comportamento anterior).
-            psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -v conninfo="$SUPABASE_DB_URL" \
-              -c "select set_config('etapa224.superuser', coalesce('${ETAPA224_SUPERUSER:-}',''), false),
-                         set_config('etapa224.superdsn', coalesce('${ETAPA224_SUPERDSN:-}',''), false),
-                         set_config('etapa224.nouser', current_user, false),
-                         set_config('etapa224.senha', coalesce('${DATABASE_URL_SENHA:-}',''), false);" \
-              -f "$t"
-            echo "::endgroup::"
-          done
-          echo "todos os testes de RLS passaram"
+          node --test scripts/ci/__tests__/testes-em-producao.test.mjs
+          node scripts/ci/testes-em-producao.mjs
 
       - name: Avisar a fila pendente (semanal)
         if: github.event_name == 'schedule'
