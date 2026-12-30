@@ -144,30 +144,60 @@ begin
 end;
 $cch$;
 
--- Sem DEFAULT de proposito: `check_calling_hours(text)` com argumento padrao faria
--- uma chamada com um argumento ficar ambigua ("function ... is not unique") porque
--- a sobrecarga de tres argumentos nao tem padrao e a de um sim. A de um argumento
--- continua valendo para quem chama com zero ou com um.
+-- O texto vigente desta funcao (migrations 20261127233000 + 20261125190000) tinha
+-- DEFAULT 'BR'. Manter o padrao ao lado da sobrecarga de tres argumentos faria a
+-- chamada com um argumento ficar ambigua ("function ... is not unique"), e create
+-- or replace mantem o padrao antigo. Por isso o corpo vigente e copiado inteiro
+-- (mesmas regras de feriado, região e fail-closed) e o padrao sai: a de um
+-- argumento continua valendo para quem chama com zero ou com um.
+do $cchd$ begin
+  if exists (select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+              where n.nspname='public' and p.proname='check_calling_hours'
+                and p.pronargs = 1 and p.pronargdefaults > 0) then
+    -- Postgres 15 nao tem 'alter function ... drop default': a versao com padrao
+    -- sai de cena com outro nome e e apagada depois da criacao abaixo.
+    alter function public.check_calling_hours(text) rename to check_calling_hours_com_default;
+  end if;
+end $cchd$;
+
 create or replace function public.check_calling_hours(p_region_code text)
 returns jsonb
-language sql
+language plpgsql
 security definer
 set search_path = public
 as $cch1$
-  select public.check_calling_hours(
-           p_region_code,
-           (now() at time zone coalesce(
-              (select timezone from public.calling_hours_config
-                where region_code = p_region_code and is_active = true),
-              'America/Sao_Paulo'))::date,
-           (now() at time zone coalesce(
-              (select timezone from public.calling_hours_config
-                where region_code = p_region_code and is_active = true),
-              'America/Sao_Paulo'))::time);
+  declare
+    v_tz text;
+  begin
+    select c.timezone into v_tz
+      from public.calling_hours_config c
+     where c.region_code = p_region_code and c.is_active = true;
+    if v_tz is null then
+      select c.timezone into v_tz
+        from public.calling_hours_config c
+       where c.region_code = 'BR' and c.is_active = true;
+    end if;
+    if v_tz is null then
+      v_tz := 'America/Sao_Paulo';
+    end if;
+
+    return public.check_calling_hours(
+             p_region_code,
+             (now() at time zone v_tz)::date,
+             (now() at time zone v_tz)::time);
+  end;
 $cch1$;
 
 revoke all on function public.check_calling_hours(text) from public, anon;
 grant execute on function public.check_calling_hours(text) to authenticated, service_role;
+
+comment on function public.check_calling_hours(text) is
+  'Etapa 035 + 122 + 126. Decide se a discagem e permitida agora. Fail-closed: sem calling_hours_config ativa para a regiao (nem BR como fallback) devolve can_call = false. Feriado: so conta feriado da regiao consultada (holidays.region_code) ou nacional sem regiao (region_code IS NULL e is_national); compara a data exata OU, quando holidays.recurring, mes e dia em qualquer ano; respeita calling_hours_config.holidays_allowed. Limitacao conhecida: feriado movel (Carnaval, Pascoa, Corpus Christi) nao e calculado — precisa ser cadastrado em holidays por ano, com recurring = false.';
+
+comment on function public.check_calling_hours(text, date, time) is
+  'Etapa 424. Mesmo contrato da de um argumento (feriado da regiao, recurring por mes/dia, fail-closed, holidays_allowed), mas decide com a data e a hora recebidas — e o que permite testar a janela legal sem depender do relogio do banco.';
+
+drop function if exists public.check_calling_hours_com_default(text);
 
 revoke all on function public.check_calling_hours(text, date, time) from public, anon;
 grant execute on function public.check_calling_hours(text, date, time) to authenticated, service_role;
