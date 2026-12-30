@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c82523fb9e` · branch `main` · 2026-12-30 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26673d569e` · branch `main` · 2026-12-30 21:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2932,6 +2932,7 @@ _nenhum item encontrado_
 | Senha comprometida detectada | `src/components/auth/PasswordStrength.tsx` |
 | Cadastre e selecione uma pesquisa antes de enviar | `src/components/call-library/SurveysPanel.tsx` |
 | Informe o nome da pesquisa | `src/components/call-library/SurveysPanel.tsx` |
+|  className= | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | Callback em ${minutesUntil} minutos! | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | A chamada foi encerrada, mas não foi possível salvar o histórico | `src/components/calls/ActiveCallBar.tsx` |
 | Erro ao gerar resumo, salvando sem resumo | `src/components/calls/ActiveCallBar.tsx` |
@@ -3171,8 +3172,7 @@ _nenhum item encontrado_
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
-| Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
-| … +297 linhas — lista completa em `context.json` | |
+| … +298 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3225,7 +3225,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5450 testes em 632 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5452 testes em 632 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3309,6 +3309,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCallSession.coverage.test.tsx` | 14 | useCallSession · starts a session successfully · returns null on start error · addTranscript/addAnalysis no-op without session … |
 | `src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx` | 14 | limite de chamadas simultaneas do agente (etapa 118) · respeita max_concurrent_calls = 1 do agente em vez do 3 do navegador · cai no teto de 3 quando o agente nao informa o limite · nao aceita limite acima do teto absoluto … |
 | `src/hooks/__tests__/useReauth.coverage.test.tsx` | 14 | useReauth · needsReauth true sem verificação prévia · requestReauth marca isRequired · verifyWithPassword sucesso atualiza lastVerified e dispensa reauth … |
+| `src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx` | 14 | useScheduledCallbacks · loads pending callbacks and upcoming count on mount · fetchCallbacks with status filter and error branch · fetchUpcomingCount error branch … |
 | `src/lib/__tests__/dnc-reconcile.test.ts` | 14 | normalizarTelefone · leva o numero BR para a forma canonica +55 · cai para digitos quando nao da para reconhecer a forma BR · reconciliarDNC … |
 | `src/lib/__tests__/safe-date.test.ts` | 14 | safe-date · entradas hostis nunca lançam · PBT: qualquer string arbitrária é tolerada · PBT: qualquer número (inclui NaN, ±Infinity, valores fora do range) é tolerado · null / undefined /  … |
 | `src/lib/__tests__/sync-history.test.ts` | 14 | sync-history · sanitizeEntry só aceita timestamps finitos e positivos · nunca ultrapassa o limite de entradas · appendEntry mantém a entrada mais recente no topo … |
@@ -3346,7 +3347,6 @@ _nenhum item encontrado_
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 12 | useAlerts · mostra a falha de leitura em vez de dizer que nao ha alerta · loads alerts and computes counts · applies filters … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
-| `src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx` | 12 | useScheduledCallbacks · loads pending callbacks and upcoming count on mount · fetchCallbacks with status filter and error branch · fetchUpcomingCount error branch … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
 | `src/hooks/__tests__/useWebhookSecrets.test.tsx` | 12 | useWebhookSecrets · lista os segredos ordenados por provedor · cadastra provedor normalizado e invalida o cache · distingue rotação de cadastro na mensagem de sucesso … |
 | `src/lib/__tests__/call-audio.test.ts` | 12 | findAudioSender · prefere o sender com trilha de audio · cai para o primeiro sender quando nao ha trilha de audio · devolve null sem senders … |

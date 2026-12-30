@@ -4176,7 +4176,7 @@
    "hooks_exportados": [
     "useScheduledCallbacks"
    ],
-   "linhas": 266,
+   "linhas": 272,
    "dominio": "hooks",
    "tabelas": [
     "scheduled_callbacks"
