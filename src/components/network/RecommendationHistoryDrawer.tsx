@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { History, Download, Filter } from 'lucide-react';
+import { History, Filter } from 'lucide-react';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -8,7 +8,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { LineChart, Line, ResponsiveContainer, Tooltip as RTooltip, XAxis } from 'recharts';
 import { useVoipRecommendationHistory, type HistoryPeriod, type HistoryOutcome } from '@/hooks/useVoipRecommendationHistory';
 import { cn } from '@/lib/utils';
-import { toast } from 'sonner';
 
 import { safeToLocaleDateString, safeToLocaleString } from "@/lib/safe-date";
 const OUTCOME_LABEL: Record<HistoryOutcome, string> = {
@@ -34,16 +33,6 @@ const CATEGORY_LABEL: Record<string, string> = {
   process: 'Processo',
 };
 
-function toCsv(rows: Array<Record<string, unknown>>): string {
-  if (!rows.length) return '';
-  const headers = Object.keys(rows[0]);
-  const escape = (v: unknown) => {
-    const s = v === null || v === undefined ? '' : String(v);
-    return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
-  const lines = [headers.join(','), ...rows.map(r => headers.map(h => escape(r[h])).join(','))];
-  return '\uFEFF' + lines.join('\n'); // BOM UTF-8
-}
 
 export function RecommendationHistoryDrawer() {
   const [open, setOpen] = useState(false);
@@ -60,32 +49,6 @@ export function RecommendationHistoryDrawer() {
       (outcomeFilter === 'all' || i.outcome === outcomeFilter)
     );
   }, [data, categoryFilter, outcomeFilter]);
-
-  const handleExport = () => {
-    if (!filtered.length) {
-      toast.warning('Sem ações para exportar');
-      return;
-    }
-    const csv = toCsv(filtered.map(i => ({
-      data: safeToLocaleString(i.applied_at, 'pt-BR'),
-      categoria: CATEGORY_LABEL[i.category] ?? i.category,
-      severidade: i.severity,
-      outcome: OUTCOME_LABEL[i.outcome] ?? i.outcome,
-      acao: i.action_type,
-      recomendacao: i.recommendation_id,
-      notas: i.notes ?? '',
-    })));
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `recomendacoes-historico-${period}-${Date.now()}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    toast.success(`${filtered.length} ações exportadas`);
-  };
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -136,9 +99,6 @@ export function RecommendationHistoryDrawer() {
                 <SelectItem value="dismissed">Dispensada</SelectItem>
               </SelectContent>
             </Select>
-            <Button size="sm" variant="outline" className="h-8 gap-1.5 text-xs" onClick={handleExport}>
-              <Download className="h-3.5 w-3.5" /> CSV
-            </Button>
           </div>
 
           {/* Sparkline 14d */}

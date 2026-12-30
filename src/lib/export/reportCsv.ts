@@ -66,15 +66,3 @@ export function buildReportCsv(data: {
 
   return parts.join('\n');
 }
-
-/** Dispara o download do CSV do relatório no navegador. */
-export function downloadReportCsv(data: Parameters<typeof buildReportCsv>[0], filename = 'relatorio.csv'): void {
-  const csv = buildReportCsv(data);
-  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}

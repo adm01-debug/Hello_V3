@@ -4,16 +4,14 @@ import { useAuth } from "@/hooks/useAuth";
 import { NeonPageHeader } from "@/components/layout/NeonPageHeader";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Progress } from "@/components/ui/progress";
-import { Shield, ShieldCheck, ShieldAlert, Lock, Users, Database, FileText, Eye, CheckCircle2, AlertTriangle, Info, Download, RefreshCw } from "lucide-react";
+import { Shield, ShieldCheck, ShieldAlert, Lock, Users, Database, FileText, Eye, CheckCircle2, AlertTriangle, Info, RefreshCw } from "lucide-react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
-import { toast } from "sonner";
 import { securityFeatures, securityDecisions } from '@/lib/security-report-data';
 
 const getStatusIcon = (status: string) => {
@@ -60,50 +58,6 @@ const SecurityReport = () => {
     }
   };
 
-  const handleExportReport = () => {
-    const protectedCount = rlsStatus.filter(t => t.rls_enabled).length;
-    const totalCount = rlsStatus.length;
-    
-    const reportContent = `
-AUDITORIA DE SEGURANÇA E CONFORMIDADE VOIP
-==========================================
-Gerado em: ${format(reportDate, "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })}
-
-1. RESUMO EXECUTIVO
-------------------
-- Tabelas Totais Analisadas: ${totalCount}
-- Tabelas com RLS Ativo: ${protectedCount}
-- Nível de Proteção RLS: ${totalCount > 0 ? Math.round((protectedCount / totalCount) * 100) : 0}%
-
-CONTROLES DE SEGURANÇA (estado e origem)
----------------------------------------
-${securityFeatures.map(f => `- ${f.name} [${f.status}] | Origem: ${f.evidence}`).join('\n')}
-
-2. DETALHAMENTO DE TABELAS CRÍTICAS (CONFIRMADAS)
------------------------------------------------
-${rlsStatus.map(t => `- ${t.table_name.padEnd(30)} | Status: ${t.rls_enabled ? 'PROTEGIDO' : 'ALERTA (SEM RLS)'}`).join('\n')}
-
-3. POLÍTICAS DE ISOLAMENTO DE EXTENSÃO
--------------------------------------
-- Agentes: Restritos às próprias chamadas e gravações.
-- Supervisores: Acesso a relatórios de equipe.
-- Admins: Acesso total de auditoria.
-
-------------------------------------------
-Fim do Relatório Corporativo
-`;
-    const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `relatorio-seguranca-${format(reportDate, 'yyyy-MM-dd')}.txt`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    toast.success('Relatório gerado com sucesso!');
-  };
-
   if (loading) return (<div className="flex items-center justify-center h-64"><RefreshCw className="h-8 w-8 animate-spin text-muted-foreground" /></div>);
 
   const protectedCount = rlsStatus.filter(t => t.rls_enabled).length;
@@ -115,7 +69,6 @@ Fim do Relatório Corporativo
         title="Relatório de Segurança"
         description={`Gerado em ${format(reportDate, "dd 'de' MMMM 'de' yyyy 'às' HH:mm", { locale: ptBR })}`}
         icon={<Shield className="h-5 w-5" />}
-        actions={<Button onClick={handleExportReport} className="gap-2"><Download className="h-4 w-4" />Exportar Relatório</Button>}
       />
 
       <div className="grid gap-4 md:grid-cols-3">
