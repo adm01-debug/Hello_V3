@@ -40,6 +40,13 @@ declare
 begin
   -- Copia explicita: dentro do gatilho, ler `old.session_token` a cada linha
   -- de `refresh_tokens` nao devolve o mesmo valor (medido no banco de ensaio).
+  -- So encerra em requisicao do app. Sem isto, qualquer manutencao que mexa em
+  -- `active_sessions` (teste, correcao, rotina de limpeza) derrubaria o login de
+  -- quem o script nem estava vendo.
+  if current_setting('request.jwt.claims', true) is null then
+    return old;
+  end if;
+
   v_token := old.session_token;
 
   -- Token com menos de 32 digitos e registro antigo ou de teste: nao casa.
