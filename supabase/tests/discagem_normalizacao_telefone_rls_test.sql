@@ -25,8 +25,8 @@ begin
 
   -- A regra de discagem passou a usar a normalizacao: se ela sumir, pode_discar
   -- quebra. Este teste fica aqui para avisar antes.
-  if to_regprocedure('public.pode_discar(text)') is null then
-    raise exception 'FALHA 1: pode_discar(text) sumiu, a normalizacao ficou sem uso';
+  if to_regprocedure('public.pode_discar(text, timestamptz)') is null then
+    raise exception 'FALHA 1: pode_discar(text, timestamptz) sumiu, a normalizacao ficou sem uso';
   end if;
 
   -- 1. A normalizacao em si.
@@ -96,7 +96,7 @@ begin
     raise exception 'FALHA 14: pode_discar devolveu vazio';
   end if;
 
-  select pg_get_functiondef('public.pode_discar(text)'::regprocedure) into v_funcao;
+  select pg_get_functiondef('public.pode_discar(text, timestamptz)'::regprocedure) into v_funcao;
   if v_funcao not like '%telefone_normalizado%' then
     raise exception 'FALHA 15: pode_discar voltou a comparar telefone por texto exato';
   end if;
