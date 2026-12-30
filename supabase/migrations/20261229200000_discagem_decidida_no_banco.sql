@@ -21,6 +21,62 @@
 -- Contato recusado NAO e descartado: continua `pending` com `next_attempt_at`
 -- empurrado, para a campanha nao perder o contato e ele sair na proxima rodada.
 
+-- Normalizacao UNICA de telefone (recado 4854): tira tudo que nao e digito e,
+-- quando sobram 10 ou 11 digitos, tira o 55 do pais. Assim a lista de
+-- nao-perturbe cadastrada com 55 e o numero discado sem 55 (ou o contrario)
+-- comparam iguais — antes eram comparados por texto exato e a pessoa era
+-- chamada mesmo tendo pedido para nao receber ligacao. Numero de emergencia
+-- (190/191/192/193) e numero internacional que nao seja 55 ficam como estao.
+create or replace function public.telefone_normalizado(p_phone text)
+returns text
+language sql
+immutable
+set search_path = public
+as $fn$
+  with d as (
+    select regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g') as n
+  )
+  select case
+           when n in ('190', '191', '192', '193') then n
+           when length(n) in (12, 13) and left(n, 2) = '55' then substr(n, 3)
+           else n
+         end
+    from d;
+$fn$;
+
+comment on function public.telefone_normalizado(text) is
+  'Etapa 424: normaliza telefone para comparar lista de nao-perturbe e pedido de nao contato: so digitos, sem o 55 do pais quando sobram 10 ou 11 digitos. Emergencia fica como esta.';
+
+revoke all on function public.telefone_normalizado(text) from public, anon;
+grant execute on function public.telefone_normalizado(text) to authenticated, service_role;
+
+-- Lista de nao-perturbe: mesma normalizacao dos dois lados (lista e pedido).
+create or replace function public.check_dnc(p_phone text)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $cd$
+declare
+  v_normalized text;
+  v_in_dnc boolean;
+begin
+  v_normalized := public.telefone_normalizado(p_phone);
+
+  select exists (
+    select 1 from public.dnc_list
+     where public.telefone_normalizado(phone_normalized) = v_normalized
+       and is_active = true
+       and (expires_at is null or expires_at > now())
+  ) into v_in_dnc;
+
+  return v_in_dnc;
+end;
+$cd$;
+
+revoke all on function public.check_dnc(text) from public, anon;
+grant execute on function public.check_dnc(text) to authenticated, service_role;
+
 create or replace function public.pode_discar(p_phone text)
 returns jsonb
 language plpgsql
@@ -33,7 +89,7 @@ declare
   v_optout boolean;
   v_hours jsonb;
 begin
-  v_norm := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
+  v_norm := public.telefone_normalizado(p_phone);
 
   if v_norm = '' then
     return jsonb_build_object('can_dial', false, 'emergency', false, 'reason', 'Número vazio',
@@ -45,7 +101,7 @@ begin
     return jsonb_build_object('can_dial', true, 'emergency', true, 'reason', null);
   end if;
 
-  v_dnc := public.check_dnc(p_phone);
+  v_dnc := public.check_dnc(v_norm);
   if v_dnc then
     return jsonb_build_object('can_dial', false, 'emergency', false,
                               'reason', 'Número na lista de não-perturbe (DNC)',
@@ -55,7 +111,7 @@ begin
   select exists (
     select 1
       from public.consent_records cr
-     where regexp_replace(coalesce(cr.phone, ''), '[^0-9]', '', 'g') = v_norm
+     where public.telefone_normalizado(cr.phone) = v_norm
        and cr.channel = 'voice'
        and cr.granted = false
        and cr.revoked_at is not null
