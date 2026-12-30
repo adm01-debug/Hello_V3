@@ -4,8 +4,11 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ApprovePasswordResetBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { decidirPedido, marcarExpirado, resolverSiteUrl, urlResetSenha } from "./regra.ts";
+import { requireRole } from "../_shared/auth.ts";
 
-Deno.serve(async (req) => {
+// Corpo separado de `index.ts` so para ser testavel: `index.ts` chama
+// `Deno.serve` no topo do modulo, entao importa-lo em teste subiria uma porta.
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: buildCorsHeaders(req) });
   }
@@ -13,47 +16,18 @@ Deno.serve(async (req) => {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabaseAnon = Deno.env.get('SUPABASE_ANON_KEY')!;
     // Destino do link de recuperacao. Derivar de SUPABASE_URL produzia
     // `*.lovable.app` (dominio da plataforma de origem), que nao e a producao:
     // o usuario caia em pagina inexistente e nao trocava a senha.
     const siteUrl = resolverSiteUrl(() => Deno.env.get('APP_SITE_URL'));
     
-    // Get the authorization header to identify the admin
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: 'Authorization required' }),
-        { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
-    }
-
-    // SEC-002 FIX: Use user client for auth AND admin check (not service role)
-    const userClient = createClient(supabaseUrl, supabaseAnon, {
-      global: { headers: { Authorization: authHeader } }
-    });
-
-    const { data: { user: adminUser }, error: userError } = await userClient.auth.getUser();
-    if (userError || !adminUser) {
-      return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: 'Invalid user session' }),
-        { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
-    }
+    // E196: so administradores aprovam a troca de senha, pela fonte unica de
+    // papel (get_user_role honra is_active/expires_at).
+    const acesso = await requireRole(req, ['admin']);
+    if (acesso instanceof Response) return acesso;
 
     // Create service client for admin operations
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
-
-    // SEC-002 FIX: checa o papel pela fonte de verdade (user_roles), com
-    // precedencia e respeitando is_active/expires_at via is_admin_user().
-    const { data: isAdmin } = await supabase.rpc('is_admin_user', { _user_id: adminUser.id });
-
-    if (!isAdmin) {
-      return new Response(
-        JSON.stringify({ code: "FORBIDDEN", error: 'Admin privileges required' }),
-        { status: 403, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
-    }
 
     const validation = await validateBody(req, ApprovePasswordResetBodySchema, buildCorsHeaders(req), { endpoint: 'approve-password-reset' });
     if (validation.errorResponse) return validation.errorResponse;
@@ -123,8 +97,8 @@ Deno.serve(async (req) => {
       .update({
         status: 'approved',
         reviewed_at: new Date().toISOString(),
-        reviewed_by: adminUser.id,
-        reviewer_email: adminUser.email
+        reviewed_by: acesso.user.id,
+        reviewer_email: acesso.user.email
       })
       .eq('id', requestId);
     if (approveErr) {
@@ -135,8 +109,8 @@ Deno.serve(async (req) => {
 
     // Log audit event
     const { error: auditErr } = await supabase.from('audit_logs').insert({
-      user_id: adminUser.id,
-      user_email: adminUser.email,
+      user_id: acesso.user.id,
+      user_email: acesso.user.email,
       action: 'password_reset_approved',
       resource_type: 'password_reset_request',
       resource_id: requestId,
@@ -158,4 +132,5 @@ Deno.serve(async (req) => {
     console.error('Error in approve-password-reset:', error);
     return internalErrorResponse(error, getCorrelationId(req), buildCorsHeaders(req), { fn: 'approve-password-reset' });
   }
-});
+}
+Deno.serve(handler);

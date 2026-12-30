@@ -62,6 +62,10 @@ const CENARIO: Cenario = {
       body: { id: "vp-1", embedding: vetor(16), confidence_baseline: 0.85, sample_count: 3 },
     },
   },
+  // E196: a verificacao so passa depois da checagem de dono/papel (RPC get_user_role).
+  // O teste aqui e do contrato de corpo, entao o chamador tem papel de gestao
+  // (o caso de papel tem arquivo proprio: papel.test.ts).
+  rpc: { get_user_role: { body: "supervisor" } },
 };
 
 function post(corpo: unknown): Request {
@@ -153,7 +157,10 @@ Deno.test("verify-voice: label e callSessionId de tipo errado viram 422 nos dois
 // verdadeiro: a busca vai com label "", nenhuma voice print casa e a resposta e 404.
 Deno.test("verify-voice: label vazio passa no schema e vira busca por label vazio (404)", async () => {
   assertEquals(VerifyVoiceBodySchema.safeParse({ embedding: vetor(16), label: "" }).success, true);
-  const res = await comBackendFalso({ tabelas: { voice_prints: { body: [] } } }, () =>
+  const res = await comBackendFalso({
+    tabelas: { voice_prints: { body: [] } },
+    rpc: { get_user_role: { body: "supervisor" } },
+  }, () =>
     handler(post({ embedding: vetor(16), label: "" })));
   assertEquals(res.status, 404);
   assertEquals((await res.json()).enrolled, false);

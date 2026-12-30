@@ -5,6 +5,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { assertSafeOutboundUrl, SsrfBlockedError } from "../_shared/allowed-hosts.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { tokenCronValido } from "../_shared/cron-db-token.ts";
+import { requireRole } from "../_shared/auth.ts";
 
 import { classificarSaude, codigoRespostaSip, montarOptionsSip, parseSipServer, type DestinoSip, type SaudeTronco } from "./sip-health.ts";
 
@@ -260,27 +261,11 @@ export async function checkTrunk(server: string, transport: string): Promise<Res
 
     const isCron = isServiceRole || await tokenCronValido(supabase, bearer, 'trunk_health_cron_token');
 
-    // Se chamada manual, valida admin
+    // Se chamada manual, so admin entra. O papel vem da RPC `get_user_role`
+    // (helper comum), que honra `is_active`/`expires_at`; `is_admin_user` nao.
     if (!isCron) {
-         const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY");
-         if (!supabaseAnonKey) throw new Error("Missing SUPABASE_ANON_KEY");
- 
-         const userClient = createClient(supabaseUrl, supabaseAnonKey, {
-           global: { headers: { Authorization: authHeader } },
-           auth: { persistSession: false, autoRefreshToken: false }
-         });
-      const { data: { user } } = await userClient.auth.getUser();
-      if (!user) {
-        return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
-          status: 401, headers: { ...cors, "Content-Type": "application/json" },
-        });
-      }
-      const { data: isAdmin } = await userClient.rpc("is_admin_user", { _user_id: user.id });
-      if (!isAdmin) {
-        return new Response(JSON.stringify({ code: "FORBIDDEN", error: "Forbidden" }), {
-          status: 403, headers: { ...cors, "Content-Type": "application/json" },
-        });
-      }
+      const acesso = await requireRole(req, ["admin"]);
+      if (acesso instanceof Response) return acesso;
     }
 
      const { data: trunks, error } = await supabase
