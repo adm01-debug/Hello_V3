@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "26673d569ee3a7f11962118a673d73ef45df2835",
+  "sha": "70aabe612d5b12c6e8eea8cd3375e83a1fa3f774",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 21:26 UTC",
-  "files_total": 2565,
-  "code_files": 2305,
-  "code_lines": 288523
+  "generated_at": "2026-12-30 22:05 UTC",
+  "files_total": 2568,
+  "code_files": 2308,
+  "code_lines": 288793
  },
  "version": "1.3.2",
- "facts_hash": "24818c0714750a89",
+ "facts_hash": "7e217fae3475e90c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 912,
    ".tsx": 775,
-   ".sql": 554,
+   ".sql": 557,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -35209,6 +35209,7 @@
    "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
    "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql",
    "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+   "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
    "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
@@ -35283,6 +35284,7 @@
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/internal_tables_rls_test.sql",
    "supabase/tests/kb_article_history_rls_test.sql",
+   "supabase/tests/lead_captado_do_hello_rls_test.sql",
    "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
    "supabase/tests/learning_completions_update_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
@@ -35350,6 +35352,7 @@
    "supabase/voltas/20261229_numeros_e_segredos.sql",
    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
    "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
+   "supabase/voltas/20261230_lead_captado_do_hello.sql",
    "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
@@ -39149,6 +39152,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230120000_lead_captado_do_hello.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230120000_lead_captado_do_hello.sql"
    },
    {
     "kind": "revoke",
@@ -48571,8 +48590,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 406,
-   "lines": 32895,
+   "files": 407,
+   "lines": 33005,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48693,8 +48712,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 111,
-   "lines": 14035,
+   "files": 112,
+   "lines": 14188,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48766,6 +48785,7 @@
     "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
     "supabase/tests/internal_tables_rls_test.sql",
     "supabase/tests/kb_article_history_rls_test.sql",
+    "supabase/tests/lead_captado_do_hello_rls_test.sql",
     "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
     "supabase/tests/learning_completions_update_rls_test.sql",
     "supabase/tests/login_lockout_acl_rls_test.sql",
@@ -48779,14 +48799,13 @@
     "supabase/tests/probe_065_101_rls_test.sql",
     "supabase/tests/probe_083_crm_queue_rls_test.sql",
     "supabase/tests/probe_083b_cron_tick_rls_test.sql",
-    "supabase/tests/probe_085_cadence_motor_rls_test.sql",
-    "supabase/tests/probe_091_viewer_rls_test.sql"
+    "supabase/tests/probe_085_cadence_motor_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 24,
-   "lines": 1149,
+   "files": 25,
+   "lines": 1156,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48814,6 +48833,7 @@
     "supabase/voltas/20261229_numeros_e_segredos.sql",
     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
     "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
+    "supabase/voltas/20261230_lead_captado_do_hello.sql",
     "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
     "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
@@ -117117,6 +117137,7 @@
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+   "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
    "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -121002,6 +121023,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230120000_lead_captado_do_hello.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230120000_lead_captado_do_hello.sql"
    },
    {
     "kind": "revoke",
@@ -168833,6 +168870,11 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261230120000_lead_captado_do_hello.sql": {
+   "path": "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
+   "lines": 110,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql": {
    "path": "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "lines": 113,
@@ -169339,6 +169381,11 @@
    "lines": 232,
    "is_test": true
   },
+  "supabase/tests/lead_captado_do_hello_rls_test.sql": {
+   "path": "supabase/tests/lead_captado_do_hello_rls_test.sql",
+   "lines": 153,
+   "is_test": true
+  },
   "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql": {
    "path": "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
    "lines": 141,
@@ -169764,6 +169811,10 @@
    "path": "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
    "lines": 6
   },
+  "supabase/voltas/20261230_lead_captado_do_hello.sql": {
+   "path": "supabase/voltas/20261230_lead_captado_do_hello.sql",
+   "lines": 7
+  },
   "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql": {
    "path": "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "lines": 17
@@ -170080,10 +170131,22 @@
   }
  },
  "git": {
-  "sha": "26673d569ee3a7f11962118a673d73ef45df2835",
+  "sha": "70aabe612d5b12c6e8eea8cd3375e83a1fa3f774",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "70aabe6",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)",
+    "files": [
+     "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/lead_captado_do_hello_rls_test.sql",
+     "supabase/voltas/20261230_lead_captado_do_hello.sql"
+    ]
+   },
    {
     "sha": "26673d5",
     "date": "2026-12-30",
@@ -170526,26 +170589,15 @@
      "src/pages/__tests__/TwoFactorAuth.test.tsx",
      "src/pages/two-factor/ConfirmLoginCard.tsx"
     ]
-   },
-   {
-    "sha": "95e63d3",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)",
-    "files": [
-     "src/components/layout/AppSidebar.tsx",
-     "src/pages/admin/DataExport.tsx",
-     "src/routes/protectedRoutes.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/edge-functions/README.md",
-    4
+    "supabase/migrations/manifest.json",
+    5
    ],
    [
-    "supabase/migrations/manifest.json",
+    "docs/edge-functions/README.md",
     4
    ],
    [
@@ -170597,6 +170649,18 @@
     2
    ],
    [
+    "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
+    1
+   ],
+   [
+    "supabase/tests/lead_captado_do_hello_rls_test.sql",
+    1
+   ],
+   [
+    "supabase/voltas/20261230_lead_captado_do_hello.sql",
+    1
+   ],
+   [
     "src/components/callbacks/ScheduledCallbacksList.tsx",
     1
    ],
@@ -170606,18 +170670,6 @@
    ],
    [
     "src/hooks/useScheduledCallbacks.ts",
-    1
-   ],
-   [
-    "docs/arquivo/edges/sync-colaboradores-dp.md",
-    1
-   ],
-   [
-    "src/hooks/useColaboradores.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
     1
    ]
   ]

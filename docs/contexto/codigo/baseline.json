@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "26673d569ee3a7f11962118a673d73ef45df2835",
+  "commit": "70aabe612d5b12c6e8eea8cd3375e83a1fa3f774",
   "branch": "main",
-  "data_commit": "2026-12-30T18:25:54-03:00",
+  "data_commit": "2026-12-30T21:57:40Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "70aabe6",
+    "data": "2026-12-30",
+    "assunto": "feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)"
+   },
    {
     "sha": "26673d5",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "4885b2f",
     "data": "2026-12-29",
     "assunto": "fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)"
-   },
-   {
-    "sha": "6d70f02",
-    "data": "2026-12-29",
-    "assunto": "feat: prova no ar que a resposta do ramal nao traz a senha (#988)"
    }
   ],
-  "arquivos_mudados_7d": 576,
+  "arquivos_mudados_7d": 579,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 113
+    "mudancas": 112
    },
    {
     "pasta": "src/lib/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 113
+    "mudancas": 112
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 35
+    "mudancas": 36
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2515,
+  "arquivos_total": 2518,
   "arquivos_codigo": 1750,
   "linhas_codigo": 233225,
   "rotas": 109,
@@ -326,9 +326,9 @@
   "hooks": 218,
   "edge_functions": 100,
   "tabelas": 190,
-  "migrations": 406,
+  "migrations": 407,
   "cron_jobs": 36,
-  "testes": 755,
+  "testes": 756,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 161

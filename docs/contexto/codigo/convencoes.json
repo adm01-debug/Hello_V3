@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)",
    "fix: retornos mostram falha de leitura em vez de lista vazia (#1015)",
    "fix(ia): teto de requisicoes nas 11 edges que pagavam IA sem limite (G140) (#1013)",
    "docs(garimpo): inventario das 6 fontes do Hello_V3 — 288 itens com veredito (#1010)",
-   "test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)",
-   "test(banco): recupera o teste da formula unica de abandono (etapa 104/114) (#1011)"
+   "test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)"
   ]
  },
  "pr_template": null,
