@@ -81,6 +81,9 @@ begin
 end;
 $$;
 
+comment on function public.claim_next_dialer_contact(uuid) is
+  'Reivindica o proximo contato pendente da campanha que PODE receber a chamada (etapa 424: lista de nao-perturbe, pedido de nao contato e janela legal conferidos no servidor). Concorrentes recebem contatos diferentes (FOR UPDATE SKIP LOCKED). Fora da janela legal nao entrega nada (a campanha espera o horario). Contato bloqueado por lista ou pedido de nao contato continua na fila, empurrado 1 dia. Exige usuario autenticado.';
+
 -- check_dnc como estava antes da normalizacao (texto exato).
 create or replace function public.check_dnc(p_phone text)
 returns boolean
