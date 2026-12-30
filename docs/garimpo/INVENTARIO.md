@@ -146,7 +146,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G134 | #994 fix: lista de nao-perturbe reconhece o numero com e sem 55 | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `v_decisao := public.pode_discar(v_phone);` |
 | G135 | #995 fix: volta da discagem devolve o banco ao original | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `v_decisao := public.pode_discar(v_phone);` |
 | G136 | #998 feat(lead): ligacao de entrada sem contato vira lead.captado para o Si | C | 17 de 50 linhas amostradas NAO estao na main; ex.: `after insert on public.call_sessions` |
-| G137 | as 18 PRs de dependabot fechadas sem juntar | B | Dependabot: bump de versao. Mesma classe da #938 — o ESLint 10 quebra o Lint por `no-useless-assignment`; o bump nao deve entrar sem consertar essa regra. Os bumps de Vite 8, @types/node 26 e @hookform/resolvers 7 estao no `bun.lock` como residuo de `bun install` |
+| G137 | as 18 PRs de dependabot fechadas sem juntar | B | as PRs de dependabot fechadas sem juntar sao: #406, #415, #418, #420, #819, #820, #821, #822, #823, #900, #901, #902, #903, #904, #937, #938, #940, #941. Bump de versao. Mesma classe da #938 — o ESLint 10 quebra o Lint por `no-useless-assignment`; o bump nao deve entrar sem consertar essa regra. Os bumps de Vite 8, @types/node 26 e @hookform/resolvers 7 estao no `bun.lock` como residuo de `bun install` |
 
 ## F2 — o que o Git tem e a main nao
 
