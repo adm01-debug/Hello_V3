@@ -1403,6 +1403,24 @@
         }
       ],
       "observacao": "E296: ligacao recebida de numero desconhecido publica lead.captado para o Singu (contrato lead.captado@1, cujo dono inclui Hello_V3). Tambem inclui lead.captado na lista de tipos do destino singu. Volta: supabase/voltas/20261230_lead_captado_numero_desconhecido.sql."
+    },
+    {
+      "arquivo": "20261229200000_discagem_decidida_no_banco.sql",
+      "objetos": [
+        {
+          "tipo": "function",
+          "nome": "telefone_normalizado"
+        },
+        {
+          "tipo": "function",
+          "nome": "check_dnc"
+        },
+        {
+          "tipo": "function",
+          "nome": "pode_discar"
+        }
+      ],
+      "observacao": "normaliza o 55 dos dois lados da lista de nao-perturbe; volta unica em supabase/voltas/20261229_discagem_decidida_no_banco.sql"
     }
   ],
   "medicao20261209": {
