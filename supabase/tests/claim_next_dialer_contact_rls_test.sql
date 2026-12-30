@@ -55,6 +55,7 @@ declare
   v_c2 public.dialer_queue;
   v_c3 public.dialer_queue;
   v_ids uuid[];
+  v_agora timestamptz;
 begin
   for r in select u.id from auth.users u order by u.created_at limit 200 loop
     perform set_config('request.jwt.claims', json_build_object('sub', r.id)::text, true);
@@ -83,8 +84,13 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', v_user)::text, true);
   execute 'set local role authenticated';
 
+  -- Horario fixo dentro da janela legal: a decisao de discar depende do relogio
+  -- e este teste roda no banco descartavel a qualquer hora (falhava a noite com
+  -- "a reserva devolveu <NULL>"). 10h de uma terca-feira comum nao e feriado.
+  v_agora := timestamptz '2026-01-06 10:00:00-03';
+
   -- 2/5: respeita prioridade (10 antes de 0) e ignora o que nao esta pendente.
-  execute 'select * from public.claim_next_dialer_contact($1)' into v_c1 using v_camp;
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c1 using v_camp, v_agora;
   execute 'reset role';
   if v_c1.id is distinct from v_alta then
     raise exception 'FALHA 2: a reserva devolveu % (esperado o contato de maior prioridade %)', v_c1.id, v_alta;
