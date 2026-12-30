@@ -371,9 +371,9 @@
         "name": "auto-scorecard",
         "slug": "auto-scorecard",
         "status": "ACTIVE",
-        "updated_at": 1798639289871,
+        "updated_at": 1798665007479,
         "verify_jwt": false,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -611,9 +611,9 @@
         "name": "detect-key-moments",
         "slug": "detect-key-moments",
         "status": "ACTIVE",
-        "updated_at": 1798380518992,
+        "updated_at": 1798665009296,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -755,9 +755,9 @@
         "name": "generate-coaching",
         "slug": "generate-coaching",
         "status": "ACTIVE",
-        "updated_at": 1798382350090,
+        "updated_at": 1798665011581,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -767,9 +767,9 @@
         "name": "generate-coaching-plan",
         "slug": "generate-coaching-plan",
         "status": "ACTIVE",
-        "updated_at": 1798398592743,
+        "updated_at": 1798665013541,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -887,9 +887,9 @@
         "name": "ocr-virtual-fax",
         "slug": "ocr-virtual-fax",
         "status": "ACTIVE",
-        "updated_at": 1798382362334,
+        "updated_at": 1798665015306,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1798377360196,
@@ -983,9 +983,9 @@
         "name": "score-call",
         "slug": "score-call",
         "status": "ACTIVE",
-        "updated_at": 1798540837612,
+        "updated_at": 1798665017168,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -1103,9 +1103,9 @@
         "name": "translate-summary",
         "slug": "translate-summary",
         "status": "ACTIVE",
-        "updated_at": 1798639357233,
+        "updated_at": 1798665018962,
         "verify_jwt": true,
-        "version": 27
+        "version": 28
       },
       {
         "created_at": 1785928545315,
@@ -1115,9 +1115,9 @@
         "name": "translate-utterance",
         "slug": "translate-utterance",
         "status": "ACTIVE",
-        "updated_at": 1798398596672,
+        "updated_at": 1798665020810,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1796507475346,
@@ -1175,9 +1175,9 @@
         "name": "voice-command",
         "slug": "voice-command",
         "status": "ACTIVE",
-        "updated_at": 1798639369666,
+        "updated_at": 1798665022655,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -1247,9 +1247,9 @@
         "name": "voip-diagnostic-voice-qa",
         "slug": "voip-diagnostic-voice-qa",
         "status": "ACTIVE",
-        "updated_at": 1798380545849,
+        "updated_at": 1798665024566,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -1259,9 +1259,9 @@
         "name": "voip-executive-narrative",
         "slug": "voip-executive-narrative",
         "status": "ACTIVE",
-        "updated_at": 1798380547887,
+        "updated_at": 1798665026351,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -40388,10 +40388,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/sync-colaboradores-dp/index.ts",
-              "hits": 2
-            },
-            {
               "file": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
               "hits": 3
             },
@@ -40404,7 +40400,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.rh_espelho_sincronizar"
@@ -46386,10 +46382,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/sync-colaboradores-dp/index.ts",
-              "hits": 2
-            },
-            {
               "file": "supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql",
               "hits": 2
             },
@@ -46398,7 +46390,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.rh_espelho_sincronizar"

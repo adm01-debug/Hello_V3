@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 21:11 UTC
+
+- **edge functions** alterado (11): `auto-scorecard`, `detect-key-moments`, `generate-coaching`, `generate-coaching-plan`, `ocr-virtual-fax`, `score-call`, `translate-summary`, `translate-utterance`, `voice-command`, `voip-diagnostic-voice-qa`, `voip-executive-narrative`
+- **functions** alterado (2): `public.dp_ler_colaboradores()`, `public.rh_espelho_registrar_sync(p_origem_max timestamp with time zone, p_total integer, p_erro text)`
+
 ## 2026-12-30 20:13 UTC
 
 - **functions** alterado (2): `public.check_calling_hours(p_region_code text)`, `public.check_dnc(p_phone text)`
