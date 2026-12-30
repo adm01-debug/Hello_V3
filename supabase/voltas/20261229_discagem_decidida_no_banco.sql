@@ -158,6 +158,11 @@ $volta_comentario$;
 
 -- check_dnc como estava antes da normalizacao (texto exato; sem comentario, como
 -- a producao esta).
+-- Texto montado (nao literal) pelo mesmo motivo do claim acima: e exatamente o
+-- que a producao tinha antes da normalizacao.
+do $volta_check_dnc$
+begin
+  execute $listanaoperturbe$
 create or replace function public.check_dnc(p_phone text)
 returns boolean
 language plpgsql
@@ -165,23 +170,27 @@ security definer
 set search_path = public
 as $cd$
 
-declare
-  v_normalized text;
-  v_in_dnc boolean;
-begin
+DECLARE
+  v_normalized TEXT;
+  v_in_dnc BOOLEAN;
+BEGIN
+  -- Normaliza o telefone (remove caracteres não numéricos)
   v_normalized := regexp_replace(p_phone, '[^0-9]', '', 'g');
-
-  select exists (
-    select 1 from public.dnc_list
-     where phone_normalized = v_normalized
-       and is_active = true
-       and (expires_at is null or expires_at > now())
-  ) into v_in_dnc;
-
-  return v_in_dnc;
-end;
-
+  
+  -- Verifica se está na lista DNC ativa
+  SELECT EXISTS (
+    SELECT 1 FROM public.dnc_list
+    WHERE phone_normalized = v_normalized
+      AND is_active = true
+      AND (expires_at IS NULL OR expires_at > now())
+  ) INTO v_in_dnc;
+  
+  RETURN v_in_dnc;
+END;
 $cd$;
+$listanaoperturbe$;
+end;
+$volta_check_dnc$;
 
 comment on function public.check_dnc(text) is null;
 
