@@ -52,7 +52,7 @@ Deno.test("verify-voice: sem Bearer responde 401", async () => {
 
 Deno.test("verify-voice: usuario comum nao verifica voz de outro (403)", async () => {
   for (const papel of [null, "agent", "viewer"]) {
-    for (const campos of [{ user_id: "u-de-outra-pessoa" }, { agent_id: "ag-de-outro" }]) {
+    for (const campos of [{ user_id: "u-de-outra-pessoa" }, { agent_id: "ag-de-outro" }] as Record<string, string>[]) {
       const res = await chamar(papel, campos);
       assertEquals(res.status, 403, `papel ${papel} com ${JSON.stringify(campos)} deveria ser recusado`);
       assertEquals((await res.json()).code, "FORBIDDEN");
@@ -61,7 +61,7 @@ Deno.test("verify-voice: usuario comum nao verifica voz de outro (403)", async (
 });
 
 Deno.test("verify-voice: usuario comum verifica a propria voz", async () => {
-  for (const campos of [{ user_id: "u-teste-1" }, { agent_id: "u-teste-1" }]) {
+  for (const campos of [{ user_id: "u-teste-1" }, { agent_id: "u-teste-1" }] as Record<string, string>[]) {
     const res = await chamar("agent", campos);
     assertEquals(res.status, 200, `${JSON.stringify(campos)} deveria entrar`);
   }
