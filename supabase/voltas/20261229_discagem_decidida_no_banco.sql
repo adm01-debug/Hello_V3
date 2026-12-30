@@ -169,6 +169,7 @@ begin
     end if;
 
     v_decisao := public.pode_discar(v_phone, now());
+    raise notice 'VOLTA_DEBUG:%', v_decisao;
 
     -- Fora da janela legal de discagem para a campanha inteira, nao o contato:
     -- afastar cada numero por 1 dia marcaria como tratado algo que so estava
