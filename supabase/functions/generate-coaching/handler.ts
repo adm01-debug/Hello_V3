@@ -9,6 +9,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { GenerateCoachingBodySchema } from '../_shared/ai-body-schemas.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 
 
 export async function handler(req: Request): Promise<Response> {
@@ -50,6 +51,15 @@ export async function handler(req: Request): Promise<Response> {
     if (!isAdmin) {
       return new Response(JSON.stringify({ code: "FORBIDDEN", error: 'Acesso negado' }), {
         status: 403,
+        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    }
+    // A chamada seguinte paga modelo de IA: sem teto, uma conta valida dispara
+    // em serie e o gasto so aparece na fatura do fim do mes (G140).
+    const limite = await checkRateLimitDB(getClientIp(req), 'generate-coaching', user.id, { onError: 'deny' });
+    if (!limite.allowed) {
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisicoes excedido' }), {
+        status: 429,
         headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
       });
     }

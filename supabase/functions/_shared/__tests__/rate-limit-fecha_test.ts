@@ -33,11 +33,24 @@ async function edgesComIA(): Promise<string[]> {
     const fonte = await fonteDaEdge(item.name);
     if (fonte === null) continue;
     if (!/openrouter|ai-gateway|ai-chat|gemini-|gpt-4o|claude-/.test(fonte)) continue;
-    if (!fonte.includes('checkRateLimitDB')) continue;
     encontradas.push(item.name);
   }
   return encontradas.sort();
 }
+
+Deno.test('toda edge que paga IA tem teto de requisicoes', async () => {
+  const edges = await edgesComIA();
+  assert(edges.length >= 10, `esperava pelo menos 10 edges de IA, achei ${edges.length}`);
+  // G140: cinco edges falavam com a IA sem teto nenhum. O teste antigo pulava
+  // justamente quem nao tinha `checkRateLimitDB`, entao o esquecimento passava
+  // verde; agora ele e o que reprova.
+  const semTeto: string[] = [];
+  for (const edge of edges) {
+    const fonte = (await fonteDaEdge(edge)) ?? '';
+    if (!fonte.includes('checkRateLimitDB(')) semTeto.push(edge);
+  }
+  assertEquals(semTeto, [], `edges pagas sem teto de requisicoes: ${semTeto.join(', ')}`);
+});
 
 Deno.test('toda edge que paga IA fecha o rate limit quando a checagem cai', async () => {
   const edges = await edgesComIA();
