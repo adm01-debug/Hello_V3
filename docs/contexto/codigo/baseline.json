@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d81235495a1008967c14d0cee43638aab1f80ed4",
+  "commit": "8bb0c692f8e7e320230a4e43ad9db85f820eb7b5",
   "branch": "main",
-  "data_commit": "2026-12-30T16:47:10-03:00",
+  "data_commit": "2026-12-30T17:42:02-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "8bb0c69",
+    "data": "2026-12-30",
+    "assunto": "test(banco): recupera o teste da formula unica de abandono (etapa 104/114) (#1011)"
+   },
    {
     "sha": "d812354",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "dea466c",
     "data": "2026-12-29",
     "assunto": "fix: senha sozinha nao entra mais em conta com segundo fator (#984)"
-   },
-   {
-    "sha": "95e63d3",
-    "data": "2026-12-29",
-    "assunto": "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)"
    }
   ],
-  "arquivos_mudados_7d": 567,
+  "arquivos_mudados_7d": 568,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 118
+    "mudancas": 117
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 118
+    "mudancas": 117
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2511,
+  "arquivos_total": 2512,
   "arquivos_codigo": 1751,
   "linhas_codigo": 233190,
   "rotas": 109,
@@ -328,7 +328,7 @@
   "tabelas": 190,
   "migrations": 406,
   "cron_jobs": 36,
-  "testes": 752,
+  "testes": 753,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 159

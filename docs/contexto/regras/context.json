@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d81235495a1008967c14d0cee43638aab1f80ed4",
+  "sha": "8bb0c692f8e7e320230a4e43ad9db85f820eb7b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 19:47 UTC",
-  "files_total": 2561,
-  "code_files": 2303,
-  "code_lines": 288219
+  "generated_at": "2026-12-30 20:42 UTC",
+  "files_total": 2562,
+  "code_files": 2304,
+  "code_lines": 288262
  },
  "version": "1.3.2",
- "facts_hash": "b47352595c905fa2",
+ "facts_hash": "6235954006d593b9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 913,
    ".tsx": 775,
-   ".sql": 551,
+   ".sql": 552,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -35248,6 +35248,7 @@
    "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
    "supabase/tests/dnc_removal_audit_rls_test.sql",
    "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
+   "supabase/tests/etapa_104_abandono_unico_test.sql",
    "supabase/tests/etapa_124_estados_rls_test.sql",
    "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
    "supabase/tests/etapa_150_conferencia_rls_test.sql",
@@ -48702,8 +48703,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 108,
-   "lines": 13766,
+   "files": 109,
+   "lines": 13809,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48740,6 +48741,7 @@
     "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
     "supabase/tests/dnc_removal_audit_rls_test.sql",
     "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
+    "supabase/tests/etapa_104_abandono_unico_test.sql",
     "supabase/tests/etapa_124_estados_rls_test.sql",
     "supabase/tests/etapa_125_scorecards_transicao_rls_test.sql",
     "supabase/tests/etapa_150_conferencia_rls_test.sql",
@@ -48788,8 +48790,7 @@
     "supabase/tests/probe_085_cadence_motor_rls_test.sql",
     "supabase/tests/probe_091_viewer_rls_test.sql",
     "supabase/tests/probe_129_polymorphic_rls_test.sql",
-    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
-    "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql"
+    "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql"
    ]
   },
   {
@@ -169109,6 +169110,11 @@
    "lines": 43,
    "is_test": true
   },
+  "supabase/tests/etapa_104_abandono_unico_test.sql": {
+   "path": "supabase/tests/etapa_104_abandono_unico_test.sql",
+   "lines": 43,
+   "is_test": true
+  },
   "supabase/tests/etapa_124_estados_rls_test.sql": {
    "path": "supabase/tests/etapa_124_estados_rls_test.sql",
    "lines": 11,
@@ -170084,10 +170090,19 @@
   }
  },
  "git": {
-  "sha": "d81235495a1008967c14d0cee43638aab1f80ed4",
+  "sha": "8bb0c692f8e7e320230a4e43ad9db85f820eb7b5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8bb0c69",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "test(banco): recupera o teste da formula unica de abandono (etapa 104/114) (#1011)",
+    "files": [
+     "supabase/tests/etapa_104_abandono_unico_test.sql"
+    ]
+   },
    {
     "sha": "d812354",
     "date": "2026-12-30",
@@ -170535,60 +170550,15 @@
      "supabase/voltas/20261229_atendente_por_codigo.sql",
      "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
     ]
-   },
-   {
-    "sha": "a6687f6",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)",
-    "files": [
-     "docs/agentes/telefonia-voip.md",
-     "docs/edge-functions/README.md",
-     "src/components/call-history/CallDetailDialog.tsx",
-     "src/components/call-history/LigacoesArquivadas.tsx",
-     "src/components/call-history/MotivoDoArquivo.tsx",
-     "src/components/call-history/__tests__/ArquivarLigacao.test.tsx",
-     "src/components/call-history/__tests__/CallDetailDialog.escuta.test.tsx",
-     "src/components/calls/AvisoDeEquipe.tsx",
-     "src/components/calls/__tests__/AvisoDeEquipe.test.tsx",
-     "src/components/supervisor/SupervisorPanel.tsx",
-     "src/hooks/useArquivarLigacao.ts",
-     "src/hooks/useMinhaEquipe.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/CallHistory.tsx",
-     "src/pages/Recordings.tsx",
-     "src/pages/__tests__/CallHistory.deeplink.test.tsx",
-     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-     "src/pages/__tests__/Recordings.pagination.test.tsx",
-     "supabase/functions/analyze-sentiment/__tests__/acesso.test.ts",
-     "supabase/functions/analyze-sentiment/handler.ts",
-     "supabase/functions/analyze-sentiment/index.ts",
-     "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
-     "supabase/migrations/20261227040000_historico_por_equipe.sql",
-     "supabase/migrations/20261229100000_numeros_e_segredos.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-     "supabase/tests/historico_por_equipe_rls_test.sql",
-     "supabase/tests/texto_segue_o_audio_rls_test.sql",
-     "supabase/tests/transcricao_automatica_rls_test.sql",
-     "supabase/tests/webhook_secrets_rls_test.sql",
-     "supabase/voltas/20261227_historico_por_equipe.sql",
-     "supabase/voltas/20261227_texto_segue_o_audio.sql",
-     "supabase/voltas/20261229_numeros_e_segredos.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/manifest.json",
-    6
+    5
    ],
    [
     "package.json",
-    4
-   ],
-   [
-    "docs/edge-functions/README.md",
     4
    ],
    [
@@ -170600,19 +170570,11 @@
     3
    ],
    [
-    "docs/agentes/telefonia-voip.md",
+    "docs/edge-functions/README.md",
     3
    ],
    [
     "scripts/ci/testes-em-producao.txt",
-    2
-   ],
-   [
-    "supabase/tests/texto_segue_o_audio_rls_test.sql",
-    2
-   ],
-   [
-    "src/pages/CallHistory.tsx",
     2
    ],
    [
@@ -170644,6 +170606,10 @@
     2
    ],
    [
+    "docs/agentes/telefonia-voip.md",
+    2
+   ],
+   [
     "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
     2
    ],
@@ -170652,12 +170618,20 @@
     2
    ],
    [
-    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-    2
+    "supabase/tests/etapa_104_abandono_unico_test.sql",
+    1
    ],
    [
-    "supabase/tests/historico_por_equipe_rls_test.sql",
-    2
+    "docs/contratos/indicadores-360/hello.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql",
+    1
+   ],
+   [
+    "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
+    1
    ]
   ]
  }
