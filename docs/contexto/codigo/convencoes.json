@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)",
+   "chore(banco): pausa a copia diaria em arquivo (E163) (#1009)",
    "chore(deps-dev): bump @types/react-dom from 18.3.7 to 19.3.0 (#939)",
    "infra(ci): avisa quando o deploy de edge functions fica preso (#1000)",
-   "infra(ci): migrations.yml recusa aplicar fora da main (#1001)",
-   "feat(seguranca): guarda que exige dizer quem chama cada edge com chave de servico (E196) (#1002)",
-   "fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)"
+   "infra(ci): migrations.yml recusa aplicar fora da main (#1001)"
   ]
  },
  "pr_template": null,

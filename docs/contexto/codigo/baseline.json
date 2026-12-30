@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1c233e5f3e3067b9e363ee2c4f5986b883b549ee",
+  "commit": "c7e81077497b8207e3a1058da08ba120283b8758",
   "branch": "main",
-  "data_commit": "2026-12-30T15:12:42-03:00",
+  "data_commit": "2026-12-30T15:54:36-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c7e8107",
+    "data": "2026-12-30",
+    "assunto": "fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)"
+   },
+   {
+    "sha": "b6e0bfe",
+    "data": "2026-12-30",
+    "assunto": "chore(banco): pausa a copia diaria em arquivo (E163) (#1009)"
+   },
    {
     "sha": "1c233e5",
     "data": "2026-12-30",
@@ -121,23 +131,13 @@
     "sha": "a6687f6",
     "data": "2026-12-29",
     "assunto": "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)"
-   },
-   {
-    "sha": "b45f3a8",
-    "data": "2026-12-29",
-    "assunto": "feat(login): a tentativa é reservada antes de conferir a senha (#977)"
-   },
-   {
-    "sha": "41e3dfa",
-    "data": "2026-12-28",
-    "assunto": "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)"
    }
   ],
-  "arquivos_mudados_7d": 534,
+  "arquivos_mudados_7d": 537,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 279
+    "mudancas": 278
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 125
+    "mudancas": 123
    },
    {
     "pasta": "src/lib/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "docs/edge-functions/README.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 125
+    "mudancas": 123
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2488,
+  "arquivos_total": 2491,
   "arquivos_codigo": 1751,
   "linhas_codigo": 233145,
   "rotas": 109,
@@ -326,9 +326,9 @@
   "hooks": 218,
   "edge_functions": 101,
   "tabelas": 189,
-  "migrations": 401,
+  "migrations": 402,
   "cron_jobs": 36,
-  "testes": 746,
+  "testes": 747,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 154

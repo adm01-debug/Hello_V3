@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 401,
+ "migrations": 402,
  "seeds": [],
  "avisos": [
   "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -17795,7 +17795,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Equipe ve o espelho de colaboradores",
+     "nome": "Gestao ve o espelho de colaboradores",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
@@ -17878,7 +17878,7 @@
    "rls": true,
    "policies": [
     {
-     "nome": "Equipe ve o estado do espelho de colaboradores",
+     "nome": "Gestao ve o estado do espelho de colaboradores",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"

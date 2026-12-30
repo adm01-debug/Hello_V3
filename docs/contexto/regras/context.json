@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1c233e5f3e3067b9e363ee2c4f5986b883b549ee",
+  "sha": "c7e81077497b8207e3a1058da08ba120283b8758",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 18:13 UTC",
-  "files_total": 2538,
-  "code_files": 2285,
-  "code_lines": 286199
+  "generated_at": "2026-12-30 18:55 UTC",
+  "files_total": 2541,
+  "code_files": 2288,
+  "code_lines": 286341
  },
  "version": "1.3.2",
- "facts_hash": "819fe87cb9d64385",
+ "facts_hash": "40fe3042593d89d6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 913,
    ".tsx": 775,
-   ".sql": 533,
+   ".sql": 536,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -23871,26 +23871,6 @@
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql"
    },
    {
-    "name": "Equipe ve o espelho de colaboradores",
-    "table": "rh_colaboradores_espelho",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
-   },
-   {
-    "name": "Equipe ve o estado do espelho de colaboradores",
-    "table": "rh_colaboradores_espelho_estado",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
-   },
-   {
     "name": "Agentes veem o proprio historico, supervisores todos",
     "table": "agent_status_history",
     "cmd": "SELECT",
@@ -24509,6 +24489,26 @@
     "using": "(select public.is_admin()) or usuario_id = (select auth.uid())",
     "check": "",
     "src": "supabase/voltas/20261227_gravacoes.sql"
+   },
+   {
+    "name": "Equipe ve o espelho de colaboradores",
+    "table": "rh_colaboradores_espelho",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
+   },
+   {
+    "name": "Equipe ve o estado do espelho de colaboradores",
+    "table": "rh_colaboradores_espelho_estado",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
    }
   ],
   "triggers": [
@@ -30281,6 +30281,20 @@
      "v"
     ]
    },
+   "contar": {
+    "args": "p_papel text, p_login uuid",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/rh_espelho_so_gestao_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v_n bigint; begin perform set_config('request.jwt.claims', case when p_login is null then '' else json_build_object('sub', p_login, 'role', p_papel)::text end, true); perform set_config('request.jwt.claim.sub', coalesce(p_login::text, ''), true); perform set_config('role', p_papel, true); begin select count(*) into v_n from public.rh_colaboradores_espelho; exception when insufficient_privilege then v_n := -1; end; perform set_config('role', 'none', true); return v_n; end",
+    "raises": [],
+    "tables": [
+     "rh_colaboradores_espelho",
+     "v_n"
+    ]
+   },
    "avisos": {
     "args": "p_tipo text",
     "returns": "bigint",
@@ -35207,6 +35221,7 @@
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229111000_atendente_por_codigo.sql",
    "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
+   "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35299,6 +35314,7 @@
    "supabase/tests/retencao_logs_rls_test.sql",
    "supabase/tests/retencao_parada_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
+   "supabase/tests/rh_espelho_so_gestao_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/role_source_of_truth_rls_test.sql",
    "supabase/tests/search_path_helpers_valido_rls_test.sql",
@@ -35332,6 +35348,7 @@
    "supabase/voltas/20261229_exportacao_diaria_parada.sql",
    "supabase/voltas/20261229_numeros_e_segredos.sql",
    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
+   "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -48360,8 +48377,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 401,
-   "lines": 32054,
+   "files": 402,
+   "lines": 32085,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48469,8 +48486,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 102,
-   "lines": 12983,
+   "files": 103,
+   "lines": 13084,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48561,8 +48578,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 18,
-   "lines": 883,
+   "files": 19,
+   "lines": 893,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48586,7 +48603,8 @@
     "supabase/voltas/20261229_atendente_por_codigo.sql",
     "supabase/voltas/20261229_exportacao_diaria_parada.sql",
     "supabase/voltas/20261229_numeros_e_segredos.sql",
-    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
+    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
+    "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
    ]
   },
   {
@@ -103656,26 +103674,6 @@
     "src": "supabase/migrations/20261204250000_contact_interactions_estrutura_ausente.sql"
    },
    {
-    "name": "Equipe ve o espelho de colaboradores",
-    "table": "rh_colaboradores_espelho",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
-   },
-   {
-    "name": "Equipe ve o estado do espelho de colaboradores",
-    "table": "rh_colaboradores_espelho_estado",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "true",
-    "check": "",
-    "src": "supabase/migrations/20261206210000_espelho_colaboradores_dp.sql"
-   },
-   {
     "name": "Agentes veem o proprio historico, supervisores todos",
     "table": "agent_status_history",
     "cmd": "SELECT",
@@ -104294,6 +104292,26 @@
     "using": "(select public.is_admin()) or usuario_id = (select auth.uid())",
     "check": "",
     "src": "supabase/voltas/20261227_gravacoes.sql"
+   },
+   {
+    "name": "Equipe ve o espelho de colaboradores",
+    "table": "rh_colaboradores_espelho",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
+   },
+   {
+    "name": "Equipe ve o estado do espelho de colaboradores",
+    "table": "rh_colaboradores_espelho_estado",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
    }
   ],
   "db_triggers": [
@@ -110064,6 +110082,20 @@
     "tables": [
      "call_control_audit_logs",
      "v"
+    ]
+   },
+   "contar": {
+    "args": "p_papel text, p_login uuid",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/rh_espelho_so_gestao_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v_n bigint; begin perform set_config('request.jwt.claims', case when p_login is null then '' else json_build_object('sub', p_login, 'role', p_papel)::text end, true); perform set_config('request.jwt.claim.sub', coalesce(p_login::text, ''), true); perform set_config('role', p_papel, true); begin select count(*) into v_n from public.rh_colaboradores_espelho; exception when insufficient_privilege then v_n := -1; end; perform set_config('role', 'none', true); return v_n; end",
+    "raises": [],
+    "tables": [
+     "rh_colaboradores_espelho",
+     "v_n"
     ]
    },
    "avisos": {
@@ -116865,6 +116897,7 @@
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
+   "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -116889,6 +116922,7 @@
    "supabase/tests/registro_travado_rls_test.sql",
    "supabase/tests/retencao_parada_rls_test.sql",
    "supabase/tests/revoke_anon_role_helpers_rls_test.sql",
+   "supabase/tests/rh_espelho_so_gestao_rls_test.sql",
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/teto_diario_ia_rls_test.sql",
    "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
@@ -168372,6 +168406,11 @@
    "path": "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
    "lines": 20
   },
+  "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql": {
+   "path": "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
+   "lines": 31,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -169003,6 +169042,12 @@
    "is_test": true,
    "uses_service_role": true
   },
+  "supabase/tests/rh_espelho_so_gestao_rls_test.sql": {
+   "path": "supabase/tests/rh_espelho_so_gestao_rls_test.sql",
+   "lines": 101,
+   "is_test": true,
+   "uses_service_role": true
+  },
   "supabase/tests/role_helpers_stable_rls_test.sql": {
    "path": "supabase/tests/role_helpers_stable_rls_test.sql",
    "lines": 256,
@@ -169193,6 +169238,10 @@
   "supabase/voltas/20261229_pontos_medalhas_e_metas.sql": {
    "path": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
    "lines": 22
+  },
+  "supabase/voltas/20261231_rh_espelho_so_gestao.sql": {
+   "path": "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
+   "lines": 10
   },
   "tests/e2e/auth.spec.ts": {
    "path": "tests/e2e/auth.spec.ts",
@@ -169498,10 +169547,28 @@
   }
  },
  "git": {
-  "sha": "1c233e5f3e3067b9e363ee2c4f5986b883b549ee",
+  "sha": "c7e81077497b8207e3a1058da08ba120283b8758",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c7e8107",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)",
+    "files": [
+     "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
+     "supabase/tests/rh_espelho_so_gestao_rls_test.sql",
+     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
+    ]
+   },
+   {
+    "sha": "b6e0bfe",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(banco): pausa a copia diaria em arquivo (E163) (#1009)",
+    "files": []
+   },
    {
     "sha": "1c233e5",
     "date": "2026-12-30",
@@ -169974,43 +170041,12 @@
      "scripts/carga-ligacoes-bitrix/test_transcrever.py",
      "scripts/carga-ligacoes-bitrix/transcrever.py"
     ]
-   },
-   {
-    "sha": "090154b",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(login): a tela entra pela função de login (#974)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "src/hooks/__tests__/useLoginLockout.coverage.test.tsx",
-     "src/hooks/auth/__tests__/useAuthActions.coverage.test.tsx",
-     "src/hooks/auth/useAuthActions.ts",
-     "src/hooks/useLoginLockout.ts",
-     "src/lib/__tests__/entrar.test.ts",
-     "src/lib/entrar.ts",
-     "src/pages/Login.tsx",
-     "src/pages/__tests__/Login.lockout.test.tsx",
-     "tests/e2e/auth.spec.ts",
-     "tests/e2e/helpers/supabase-ficticio.mjs"
-    ]
-   },
-   {
-    "sha": "eaa2302",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "ci(login): rotina manual que prova o login com a conta de teste (#975)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/prova-login.yml",
-     "scripts/ci/__tests__/prova-login.test.mjs",
-     "scripts/ci/prova-login.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    6
+    5
    ],
    [
     "supabase/migrations/manifest.json",
@@ -170021,12 +170057,12 @@
     4
    ],
    [
-    ".github/workflows/ci.yml",
+    "docs/agentes/telefonia-voip.md",
     4
    ],
    [
-    "docs/agentes/telefonia-voip.md",
-    4
+    ".github/workflows/ci.yml",
+    3
    ],
    [
     "bun.lock",
@@ -170073,19 +170109,19 @@
     2
    ],
    [
-    "src/pages/Login.tsx",
-    2
-   ],
-   [
-    "src/pages/__tests__/Login.lockout.test.tsx",
-    2
-   ],
-   [
     "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
     2
    ],
    [
     "src/hooks/useAgentRanking.ts",
+    2
+   ],
+   [
+    "supabase/tests/historico_por_equipe_rls_test.sql",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ]
   ]
