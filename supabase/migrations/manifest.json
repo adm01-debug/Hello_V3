@@ -1421,6 +1421,14 @@
         }
       ],
       "observacao": "normaliza o 55 dos dois lados da lista de nao-perturbe; volta unica em supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+    },
+    {
+      "arquivo": "20261229180000_porta_indicadores_360_hello.sql",
+      "objetos": [
+        { "tipo": "tabela", "nome": "indicadores_360_chaves" },
+        { "tipo": "funcao", "nome": "indicadores_360_hello" }
+      ],
+      "observacao": "Porta de leitura do Promo 360 no modelo da indicadores_360_champions: chave por consumidor (so o hash sha256), funcao SECURITY DEFINER que recusa chave ausente/invalida/desativada/expirada com errcode 42501 (PostgREST devolve 401) e devolve 5 indicadores de call_sessions e ia_uso_diario. Item sem dado nao vai na resposta. Estreia 2027-01-05."
     }
   ],
   "medicao20261209": {
