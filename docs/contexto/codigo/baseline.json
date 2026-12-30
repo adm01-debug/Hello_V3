@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c7e81077497b8207e3a1058da08ba120283b8758",
+  "commit": "ee73f9c2c7d9819647535a277a537e27d3bf3d20",
   "branch": "main",
-  "data_commit": "2026-12-30T15:54:36-03:00",
+  "data_commit": "2026-12-30T15:59:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ee73f9c",
+    "data": "2026-12-30",
+    "assunto": "feat(leads): ligação de número desconhecido vira lead captado para o Singu (E296) (#1008)"
+   },
    {
     "sha": "c7e8107",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "d320f77",
     "data": "2026-12-29",
     "assunto": "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)"
-   },
-   {
-    "sha": "a6687f6",
-    "data": "2026-12-29",
-    "assunto": "feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)"
    }
   ],
-  "arquivos_mudados_7d": 537,
+  "arquivos_mudados_7d": 540,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 123
+    "mudancas": 122
    },
    {
     "pasta": "src/lib/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 123
+    "mudancas": 122
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2491,
+  "arquivos_total": 2494,
   "arquivos_codigo": 1751,
   "linhas_codigo": 233145,
   "rotas": 109,
@@ -326,9 +326,9 @@
   "hooks": 218,
   "edge_functions": 101,
   "tabelas": 189,
-  "migrations": 402,
+  "migrations": 403,
   "cron_jobs": 36,
-  "testes": 747,
+  "testes": 748,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 154

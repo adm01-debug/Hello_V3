@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c7e8107749` · branch `main` · 2026-12-30 18:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ee73f9c2c7` · branch `main` · 2026-12-30 19:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4018,4 +4018,4 @@ _nenhum item encontrado_
 | // O criterio de "@" e proposital: NAO use `.email()` aqui. A regra do Zod recusa | `supabase/functions/login-attempt/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-blocked-ip/index.ts` |
 | (esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer | `supabase/functions/notify-blocked-ip/index.ts` |
-| … +74 linhas — lista completa em `context.json` | |
+| … +75 linhas — lista completa em `context.json` | |

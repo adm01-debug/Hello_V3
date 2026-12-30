@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c7e81077497b8207e3a1058da08ba120283b8758",
+  "sha": "ee73f9c2c7d9819647535a277a537e27d3bf3d20",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 18:55 UTC",
-  "files_total": 2541,
-  "code_files": 2288,
-  "code_lines": 286341
+  "generated_at": "2026-12-30 19:00 UTC",
+  "files_total": 2544,
+  "code_files": 2291,
+  "code_lines": 286607
  },
  "version": "1.3.2",
- "facts_hash": "40fe3042593d89d6",
+ "facts_hash": "8db3b1b4f2b8bb0b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 913,
    ".tsx": 775,
-   ".sql": 536,
+   ".sql": 539,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -35221,6 +35221,7 @@
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229111000_atendente_por_codigo.sql",
    "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
+   "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -35287,6 +35288,7 @@
    "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
    "supabase/tests/internal_tables_rls_test.sql",
    "supabase/tests/kb_article_history_rls_test.sql",
+   "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
    "supabase/tests/learning_completions_update_rls_test.sql",
    "supabase/tests/login_lockout_acl_rls_test.sql",
    "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
@@ -35348,6 +35350,7 @@
    "supabase/voltas/20261229_exportacao_diaria_parada.sql",
    "supabase/voltas/20261229_numeros_e_segredos.sql",
    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
+   "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -39000,6 +39003,14 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql"
    },
    {
     "kind": "revoke",
@@ -48377,8 +48388,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 402,
-   "lines": 32085,
+   "files": 403,
+   "lines": 32193,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48486,8 +48497,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 103,
-   "lines": 13084,
+   "files": 104,
+   "lines": 13225,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48554,6 +48565,7 @@
     "supabase/tests/increment_weekly_stats_rpc_rls_test.sql",
     "supabase/tests/internal_tables_rls_test.sql",
     "supabase/tests/kb_article_history_rls_test.sql",
+    "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
     "supabase/tests/learning_completions_update_rls_test.sql",
     "supabase/tests/login_lockout_acl_rls_test.sql",
     "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
@@ -48572,14 +48584,13 @@
     "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql",
     "supabase/tests/queue_skill_requirements_rls_test.sql",
     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
-    "supabase/tests/recurring_holidays_rls_test.sql",
-    "supabase/tests/redaction_log_rls_test.sql"
+    "supabase/tests/recurring_holidays_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 19,
-   "lines": 893,
+   "files": 20,
+   "lines": 910,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48604,6 +48615,7 @@
     "supabase/voltas/20261229_exportacao_diaria_parada.sql",
     "supabase/voltas/20261229_numeros_e_segredos.sql",
     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
+    "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
    ]
   },
@@ -59200,6 +59212,10 @@
    {
     "file": "supabase/migrations/20261213200000_restaurar_trigger_on_auth_user_created.sql",
     "text": "useAuthProfile.getProfile apenas LE (devolve null quando falta)"
+   },
+   {
+    "file": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+    "text": "chave de negocio `lead:<id da sessao>:captado`: a mesma ligacao reenviada"
    }
   ],
   "db_constraints": [
@@ -120640,6 +120656,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -168406,6 +168430,13 @@
    "path": "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
    "lines": 20
   },
+  "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql": {
+   "path": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+   "lines": 108,
+   "rule_comments": [
+    "chave de negocio `lead:<id da sessao>:captado`: a mesma ligacao reenviada"
+   ]
+  },
   "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql": {
    "path": "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "lines": 31,
@@ -168854,6 +168885,19 @@
    "lines": 232,
    "is_test": true
   },
+  "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql": {
+   "path": "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
+   "lines": 141,
+   "is_test": true,
+   "temporal": [
+    "'Sonda', 'completed', 'inbound', now() - interval '8 min');",
+    "'inbound', now() - interval '3 min');",
+    "'inbound', now() - interval '4 min'",
+    "'inbound', now() - interval '6 min');",
+    "'inbound', now() - interval '7 min');",
+    "'outbound', now() - interval '5 min');"
+   ]
+  },
   "supabase/tests/learning_completions_update_rls_test.sql": {
    "path": "supabase/tests/learning_completions_update_rls_test.sql",
    "lines": 211,
@@ -169239,6 +169283,10 @@
    "path": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
    "lines": 22
   },
+  "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql": {
+   "path": "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
+   "lines": 17
+  },
   "supabase/voltas/20261231_rh_espelho_so_gestao.sql": {
    "path": "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "lines": 10
@@ -169547,10 +169595,22 @@
   }
  },
  "git": {
-  "sha": "c7e81077497b8207e3a1058da08ba120283b8758",
+  "sha": "ee73f9c2c7d9819647535a277a537e27d3bf3d20",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "ee73f9c",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(leads): ligação de número desconhecido vira lead captado para o Singu (E296) (#1008)",
+    "files": [
+     "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
+     "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql"
+    ]
+   },
    {
     "sha": "c7e8107",
     "date": "2026-12-30",
@@ -170029,27 +170089,15 @@
      "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
      "supabase/voltas/20261227_transcricao_automatica.sql"
     ]
-   },
-   {
-    "sha": "76b34e9",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)",
-    "files": [
-     "scripts/carga-ligacoes-bitrix/README.md",
-     "scripts/carga-ligacoes-bitrix/carga.py",
-     "scripts/carga-ligacoes-bitrix/test_transcrever.py",
-     "scripts/carga-ligacoes-bitrix/transcrever.py"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/edge-functions/README.md",
-    5
+    "supabase/migrations/manifest.json",
+    6
    ],
    [
-    "supabase/migrations/manifest.json",
+    "docs/edge-functions/README.md",
     5
    ],
    [

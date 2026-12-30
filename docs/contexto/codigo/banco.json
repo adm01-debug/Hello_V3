@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 402,
+ "migrations": 403,
  "seeds": [],
  "avisos": [
   "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -211,6 +211,7 @@
   "primeiro_nome_normalizado",
   "process_audit_log",
   "publica_contato_registrado",
+  "publica_lead_captado",
   "publica_ligacao_registrada",
   "purgar_cron_job_run_details",
   "purgar_logs_por_classe",
@@ -559,6 +560,13 @@
    "evento": "truncate",
    "tabela": "call_sessions",
    "funcao": "gravacao_recusa_apagar"
+  },
+  {
+   "nome": "z_lead_captado_publica",
+   "quando": "after",
+   "evento": "insert or update of contact_id",
+   "tabela": "call_sessions",
+   "funcao": "publica_lead_captado"
   },
   {
    "nome": "z_ligacao_registrada_publica",
@@ -6769,6 +6777,7 @@
     "ligacao_atendente_entrada",
     "ligacao_nao_apaga",
     "ligacao_nao_trunca",
+    "z_lead_captado_publica",
     "z_ligacao_registrada_publica"
    ],
    "sem_rls": false,
