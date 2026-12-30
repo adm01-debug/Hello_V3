@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { ComputeDealHealthBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { requireUser } from "../_shared/auth.ts";
 
 interface Body { dealId: string }
 
@@ -17,20 +18,11 @@ function json(body: unknown, status = 200) {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
-    const authHeader = req.headers.get("Authorization");
-    if (!authHeader) return json({ error: "Missing auth" }, 401);
-
-    const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-
-    // Valida o JWT de fato. Checar so a presenca do header permitia que
-    // qualquer string passasse e a funcao operasse com service_role,
-    // expondo dados que a RLS esconderia.
-    const { data: authData, error: authError } = await createClient(supabaseUrl, serviceKey)
-      .auth.getUser(authHeader.replace("Bearer ", ""));
-    if (authError || !authData?.user) return json({ error: "Unauthorized" }, 401);
-
-    const supabase = createClient(supabaseUrl, serviceKey);
+    // Usuario logado, conferido pelo helper comum (E196). A chave de servico
+    // so e usada depois que o JWT foi validado.
+    const acesso = await requireUser(req);
+    if (acesso instanceof Response) return acesso;
+    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
     const validation = await validateBody(req, ComputeDealHealthBodySchema, buildCorsHeaders(req), { endpoint: 'compute-deal-health' });
     if (validation.errorResponse) return validation.errorResponse;

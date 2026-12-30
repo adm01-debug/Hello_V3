@@ -3,6 +3,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { VoiceCommandBodySchema } from "../_shared/ai-body-schemas.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
+import { requireUser } from "../_shared/auth.ts";
 
 
 Deno.serve(async (req) => {
@@ -11,30 +12,11 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const authHeader = req.headers.get("Authorization");
-    if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" },
-      });
-    }
-
+    // Usuario logado, conferido pelo helper comum (E196).
+    const acesso = await requireUser(req);
+    if (acesso instanceof Response) return acesso;
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const supabase = createClient(supabaseUrl, supabaseKey);
-
-    const { data: { user }, error: authError } = await createClient(
-      supabaseUrl,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
-      { global: { headers: { Authorization: authHeader } } }
-    ).auth.getUser();
-
-    if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
-        status: 401,
-        headers: { ...buildCorsHeaders(req), "Content-Type": "application/json" },
-      });
-    }
+    const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
     const bodyParsed = await validateBody(req, VoiceCommandBodySchema, buildCorsHeaders(req), { endpoint: 'voice-command' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;

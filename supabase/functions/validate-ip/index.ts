@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { clientIpFromHeaders } from "../_shared/client-ip.ts";
 import { ipMatchesAny } from "../_shared/ip-range.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
+import { requireUser } from "../_shared/auth.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -14,28 +15,12 @@ Deno.serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabaseAnon = Deno.env.get('SUPABASE_ANON_KEY')!;
 
-    // SEC-001 FIX: Extract userId from JWT, not from request body
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: 'Authorization required' }),
-        { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const userClient = createClient(supabaseUrl, supabaseAnon, {
-      global: { headers: { Authorization: authHeader } },
-    });
-    const { data: { user }, error: authError } = await userClient.auth.getUser();
-    if (authError || !user) {
-      return new Response(
-        JSON.stringify({ code: "UNAUTHORIZED", error: 'Invalid user session' }),
-        { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
-      );
-    }
-
-    const userId = user.id;
-    const userEmail = user.email || '';
+    // SEC-001: o userId vem do JWT, nunca do corpo. Desde a E196 passa pelo
+    // helper comum, como as demais edges.
+    const acesso = await requireUser(req);
+    if (acesso instanceof Response) return acesso;
+    const userId = acesso.user.id;
+    const userEmail = acesso.user.email || '';
 
     // Header e controlado pelo cliente: sem validação, a whitelist de IP é
     // anulável por quem sabe forjar x-forwarded-for.
