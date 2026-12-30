@@ -5,6 +5,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from "../_shared/validator.ts";
 import { GenerateCoachingPlanBodySchema } from "../_shared/ai-body-schemas.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
+import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 
 interface CallSummary {
   agent_performance_score: number | null;
@@ -37,6 +38,10 @@ function json(payload: unknown, status = 200): Response {
     const token = authHeader.replace('Bearer ', '');
     const { data: auth, error: authErr } = await supabase.auth.getClaims(token);
     if (authErr || !auth?.claims) return json({ error: 'Unauthorized' }, 401);
+    // A chamada seguinte paga modelo de IA: sem teto, uma conta valida dispara
+    // em serie e o gasto so aparece na fatura do fim do mes (G140).
+    const limite = await checkRateLimitDB(getClientIp(req), 'generate-coaching-plan', String(auth.claims.sub), { onError: 'deny' });
+    if (!limite.allowed) return json({ error: 'Limite de requisicoes excedido', code: 'RATE_LIMITED' }, 429);
 
     const bodyParsed = await validateBody(req, GenerateCoachingPlanBodySchema, corsHeaders, { endpoint: 'generate-coaching-plan' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;

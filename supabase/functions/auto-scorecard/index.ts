@@ -8,8 +8,8 @@ import { requireRole, requireCronToken } from "../_shared/auth.ts";
 import { computeScore } from "../_shared/scorecard.ts";
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
+import { createErrorResponse } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { createErrorResponse } from "../_shared/errors.ts";
 import { AutoScorecardBodySchema } from "./schema.ts";
 
 /**
