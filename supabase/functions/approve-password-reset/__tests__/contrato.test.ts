@@ -3,8 +3,8 @@
 // A validacao acontece em index.ts:58 (`validateBody` com
 // `ApprovePasswordResetBodySchema`, de `_shared/numeric-body-schemas.ts:114`),
 // DEPOIS do 401 de Authorization (index.ts:24), do 401 de sessao (index.ts:37) e
-// do 403 de admin (index.ts:51). Por isso todo teste aqui manda Authorization e
-// o cenario responde `is_admin_user: true` — sem isso o 422 nunca seria
+// do 403 de admin (o `requireRole` do `_shared/auth.ts`). Por isso todo teste aqui manda Authorization e
+// o cenario responde `get_user_role: "admin"` — sem isso o 422 nunca seria
 // exercitado.
 //
 // ATENCAO ao desenho do schema: os dois campos sao `.optional()`
@@ -49,7 +49,7 @@ const VALIDO = { requestId: "pedido-0001", action: "approve" };
 // Pedido pendente e ainda valido, para o payload valido chegar ao 200
 // (decidirPedido -> 'aprovar', regra.ts:14-20).
 const CENARIO = {
-  rpc: { is_admin_user: { body: true } },
+  rpc: { get_user_role: { body: "admin" } },
   tabelas: {
     password_reset_requests: {
       body: {

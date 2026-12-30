@@ -39,6 +39,7 @@ function semear(nome: string, valor: string) {
 // Valores obviamente falsos: nenhuma delas e credencial de verdade.
 semear("SUPABASE_URL", "https://test.invalid");
 semear("SUPABASE_ANON_KEY", "anon-obviamente-falsa");
+semear("SUPABASE_ANON_KEY", "anon-obviamente-falsa");
 semear("SUPABASE_SERVICE_ROLE_KEY", "service-obviamente-falsa");
 
 const URL_FN = "https://test.invalid/functions/v1/send-survey";
@@ -61,6 +62,8 @@ function chamar(body?: unknown): Promise<Response> {
     {
       tabelas: { surveys: { body: PESQUISA } },
       insercoes: { survey_responses: { id: "resp-1" } },
+      // E196: o handler so age para admin, supervisor ou agent (RPC get_user_role).
+      rpc: { get_user_role: { body: "agent" } },
     },
     () => handler(req) as Promise<Response>,
   );
