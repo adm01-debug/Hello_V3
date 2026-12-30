@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "271c8a553d590d576c5bd22cb6e4a410c8f14a81",
+  "sha": "9afaa1d6a7178cee8248c4ca79a7d91c406bac5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 14:01 UTC",
+  "generated_at": "2026-12-30 14:27 UTC",
   "files_total": 2539,
   "code_files": 2287,
   "code_lines": 287891
@@ -170088,10 +170088,20 @@
   }
  },
  "git": {
-  "sha": "271c8a553d590d576c5bd22cb6e4a410c8f14a81",
+  "sha": "9afaa1d6a7178cee8248c4ca79a7d91c406bac5b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "9afaa1d",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(teste): guarda de test.invalid e tipos do backend falso (#992)",
+    "files": [
+     "supabase/functions/_shared/testing/backend-falso.ts",
+     "supabase/functions/verify-voice/__tests__/papel.test.ts"
+    ]
+   },
    {
     "sha": "271c8a5",
     "date": "2026-12-30",
@@ -170590,17 +170600,6 @@
      "scripts/ci/__tests__/base-da-publicacao.test.mjs",
      "scripts/ci/base-da-publicacao.mjs"
     ]
-   },
-   {
-    "sha": "19b9f17",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(banco): pausa a limpeza diária enquanto a trava do registro não entra (#967)",
-    "files": [
-     "supabase/migrations/20261227085000_limpeza_diaria_pausada.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/voltas/20261227_limpeza_diaria_pausada.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -170610,7 +170609,7 @@
    ],
    [
     "supabase/migrations/manifest.json",
-    8
+    7
    ],
    [
     ".github/workflows/ci.yml",
@@ -170635,6 +170634,14 @@
    [
     "supabase/tests/transcricao_automatica_rls_test.sql",
     3
+   ],
+   [
+    "supabase/functions/_shared/testing/backend-falso.ts",
+    2
+   ],
+   [
+    "supabase/functions/verify-voice/__tests__/papel.test.ts",
+    2
    ],
    [
     "supabase/functions/database-cleanup/__tests__/registros.test.ts",
@@ -170674,14 +170681,6 @@
    ],
    [
     "src/pages/Recordings.tsx",
-    2
-   ],
-   [
-    "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-    2
-   ],
-   [
-    "src/pages/__tests__/Recordings.pagination.test.tsx",
     2
    ]
   ]

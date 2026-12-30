@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "271c8a553d590d576c5bd22cb6e4a410c8f14a81",
+  "commit": "9afaa1d6a7178cee8248c4ca79a7d91c406bac5b",
   "branch": "main",
-  "data_commit": "2026-12-30T11:00:37-03:00",
+  "data_commit": "2026-12-30T11:23:13-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "9afaa1d",
+    "data": "2026-12-30",
+    "assunto": "fix(teste): guarda de test.invalid e tipos do backend falso (#992)"
+   },
    {
     "sha": "271c8a5",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "efcef52",
     "data": "2026-12-27",
     "assunto": "refactor(whatsapp): entrada de mensagens confere a assinatura do provedor em um lugar só (#969)"
-   },
-   {
-    "sha": "b3de8a7",
-    "data": "2026-12-27",
-    "assunto": "fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)"
    }
   ],
   "arquivos_mudados_7d": 546,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 141
+    "mudancas": 142
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",

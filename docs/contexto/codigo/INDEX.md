@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `271c8a553d590d576c5bd22cb6e4a410c8f14a81` (2026-12-30T11:00:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9afaa1d6a7178cee8248c4ca79a7d91c406bac5b` (2026-12-30T11:23:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -403,7 +403,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14573 nós · 36493 arestas · 1300 comunidades · grafo do commit `271c8a55`
+- 14573 nós · 36493 arestas · 1300 comunidades · grafo do commit `9afaa1d6`
 - comunidades maiores: comBackendFalso (401), supabase/client.ts (335), usePageTitle (281), lucide-react (231), vitest (225), react (221), buildCorsHeaders (215), card.tsx (209), 5. Em uso por rota (199), badge.tsx (188), ref_https (131), safe-date.ts (128)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -471,6 +471,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `9afaa1d` fix(teste): guarda de test.invalid e tipos do backend falso (#992)
 - 2026-12-30 `271c8a5` test: tipos do teste de papel em verify-voice (E196) (#997)
 - 2026-12-29 `4885b2f` fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)
 - 2026-12-29 `6d70f02` feat: prova no ar que a resposta do ramal nao traz a senha (#988)
@@ -485,7 +486,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `d320f77` fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)
 - 2026-12-29 `a6687f6` feat(historico): gestor vê o histórico da própria equipe, e a tela explica quando não há equipe (#961)
 - 2026-12-29 `b45f3a8` feat(login): a tentativa é reservada antes de conferir a senha (#977)
-- 2026-12-28 `41e3dfa` feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
