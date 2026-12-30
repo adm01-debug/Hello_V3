@@ -68,17 +68,16 @@ BEGIN
   -- O gatilho so age em requisicao do app; a funcao de teste precisa se
   -- declarar assim, senao o proprio teste montando o cenario ja derrubaria tudo.
   PERFORM set_config('request.jwt.claims', '{"role":"authenticated","sessao_teste":"encerra"}', true);
-  RAISE NOTICE 'DBG8 calc=% tok1=%', encode(extensions.hmac(v_sess1::text, v_seg, 'sha256'), 'hex'), left(v_tok1,16);
 
   INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
   VALUES (v_linha1, v_user, v_tok1, true);
-  RAISE NOTICE 'DBG10 ant=%', (select left(session_token,16) from public.active_sessions where id = v_linha1);
   INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
   VALUES (v_linha4, v_user, v_tok2, true);
 
   -- (1) (2) encerrar a linha 1 derruba so as sessoes cujo token e o mesmo; a 3 nao casa
   UPDATE public.active_sessions SET is_active = false WHERE id = v_linha1;
 
+  RAISE NOTICE 'DBG21 rev=%', (select string_agg(t.token::text || ':' || (t.revoked is not true)::text, ' | ') from auth.refresh_tokens t where t.user_id = v_user::text) ; 
   IF EXISTS (SELECT 1 FROM auth.refresh_tokens
               WHERE token IN (v_sess1::text || '.' || encode(extensions.hmac(v_sess1::text, v_seg, 'sha256'), 'hex'),
                               v_sess2::text || '.' || encode(extensions.hmac(v_sess2::text, v_seg2, 'sha256'), 'hex'))
