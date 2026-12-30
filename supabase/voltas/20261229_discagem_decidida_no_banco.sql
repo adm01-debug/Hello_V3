@@ -5,7 +5,8 @@
 -- Arquivo UNICO de proposito: o conferente executa so a primeira volta que
 -- encontra, e esta precisa rodar tanto depois da etapa 424 quanto depois da
 -- correcao da normalizacao (recado 4854). Por isso regrava tambem
--- claim_next_dialer_contact e check_dnc, sem confiar em outra volta ter passado.
+-- claim_next_dialer_contact, o comentario dele (a etapa 424 trocou o texto) e
+-- check_dnc, sem confiar em outra volta ter passado.
 --
 -- NAO e migration e nenhum workflow roda este arquivo. So com ordem do dono.
 create or replace function public.claim_next_dialer_contact(p_campaign_id uuid)
@@ -81,10 +82,12 @@ begin
 end;
 $$;
 
+-- Comentario como estava antes da etapa 424.
 comment on function public.claim_next_dialer_contact(uuid) is
-  'Reivindica o proximo contato pendente da campanha que PODE receber a chamada (etapa 424: lista de nao-perturbe, pedido de nao contato e janela legal conferidos no servidor). Concorrentes recebem contatos diferentes (FOR UPDATE SKIP LOCKED). Fora da janela legal nao entrega nada (a campanha espera o horario). Contato bloqueado por lista ou pedido de nao contato continua na fila, empurrado 1 dia. Exige usuario autenticado.';
+  'Reivindica o proximo contato pendente da campanha. Concorrentes recebem contatos diferentes (FOR UPDATE SKIP LOCKED). Exige usuario autenticado.';
 
--- check_dnc como estava antes da normalizacao (texto exato).
+-- check_dnc como estava antes da normalizacao (texto exato; sem comentario, como
+-- a producao esta).
 create or replace function public.check_dnc(p_phone text)
 returns boolean
 language plpgsql
@@ -108,10 +111,10 @@ begin
 end;
 $cd$;
 
--- Acesso como estava: o usuario logado continua executando check_dnc (regra
--- anterior a esta etapa); pode_discar e a normalizacao somem por inteiro.-- O comentario da check_dnc nao existia antes (a copia da producao nao tem nenhum).
 comment on function public.check_dnc(text) is null;
 
+-- Acesso como estava: o usuario logado continua executando check_dnc (regra
+-- anterior a esta etapa); pode_discar e a normalizacao somem por inteiro.
 drop function if exists public.pode_discar(text);
 drop function if exists public.telefone_normalizado(text);
 
