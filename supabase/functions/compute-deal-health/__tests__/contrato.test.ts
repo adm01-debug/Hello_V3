@@ -40,10 +40,12 @@ function semear(nome: string, valor: string) {
   });
 }
 
-// Sem as duas o `createClient` de index.ts:23-24,29 estoura antes de qualquer
+// Sem elas o `createClient` de index.ts:23-24,29 estoura antes de qualquer
 // 422 ser exercitado.
 semear("SUPABASE_URL", "https://test.invalid");
 semear("SUPABASE_SERVICE_ROLE_KEY", "service-obviamente-falsa");
+// O helper comum de auth (E196) le a chave anonima para validar o JWT.
+semear("SUPABASE_ANON_KEY", "anon-obviamente-falsa");
 
 const URL_FN = "https://test.invalid/functions/v1/compute-deal-health";
 const handler = await capturarHandler(() => import("../index.ts"));

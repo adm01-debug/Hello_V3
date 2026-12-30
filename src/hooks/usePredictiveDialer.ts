@@ -84,14 +84,19 @@ export const usePredictiveDialer = (preDialCheck?: PreDialCheck, dialCall?: Dial
   // Incrementado quando um contato e pulado, para o laco automatico buscar o
   // proximo em vez de ficar parado esperando currentCall mudar.
   const [isLoading, setIsLoading] = useState(false);
+  // Falha de leitura da fila de campanhas. Sem isso a tela mostrava
+  // "nenhuma campanha" quando o banco recusava a leitura.
+  const [campaignsError, setCampaignsError] = useState<Error | null>(null);
   const dialerIntervalRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const fetchCampaigns = useCallback(async () => {
     setIsLoading(true);
     try {
       setCampaigns(await apiFetchCampaigns());
+      setCampaignsError(null);
     } catch (err) {
       log.error('Error fetching campaigns:', err);
+      setCampaignsError(err instanceof Error ? err : new Error(String(err)));
       toast.error('Erro ao carregar campanhas');
     } finally {
       setIsLoading(false);
@@ -486,6 +491,7 @@ export const usePredictiveDialer = (preDialCheck?: PreDialCheck, dialCall?: Dial
     activeCallId,
     endActiveCall,
     isLoading,
+    campaignsError,
     fetchCampaigns,
     fetchQueue,
     createCampaign,
