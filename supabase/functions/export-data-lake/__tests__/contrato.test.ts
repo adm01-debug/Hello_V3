@@ -15,7 +15,7 @@
 // comportamento real em vez de inventar um 422 que a edge nao da.
 //
 // A validacao de corpo so e alcancada DEPOIS da autorizacao (handler.ts:21-41): auth header,
-// `auth.getUser()` e papel admin em `user_roles`. A ordem das checagens da edge nao foi tocada.
+// `auth.getUser()` e papel admin em `get_user_role`. A ordem das checagens da edge nao foi tocada.
 //
 // Nada toca banco, storage nem rede: `comBackendFalso` troca o `fetch` global.
 
@@ -48,7 +48,7 @@ const URL_FN = "https://test.invalid/functions/v1/export-data-lake";
 const { handler } = await import("../handler.ts");
 
 /**
- * Chamada autenticada como admin: `user_roles` responde o papel que handler.ts:33-36 exige,
+ * Chamada autenticada como admin: `get_user_role` responde o papel que requireRole exige,
  * `data_lake_exports` responde o registro criado e cada dataset responde lista vazia.
  */
 function chamar(body?: unknown): Promise<Response> {
@@ -59,7 +59,7 @@ function chamar(body?: unknown): Promise<Response> {
   });
   return comBackendFalso(
     {
-      tabelas: { user_roles: { body: { role: "admin" } } },
+      rpc: { get_user_role: { body: "admin" } },
       insercoes: { data_lake_exports: { id: "exp-1" } },
     },
     () => handler(req),

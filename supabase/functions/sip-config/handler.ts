@@ -8,6 +8,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { SipConfigBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { resolverSenhaDoTrunk } from "../_shared/sip-secret.ts";
+import { requireUser } from "../_shared/auth.ts";
 
 interface TrunkRow {
   id: string;
@@ -30,23 +31,12 @@ export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
   try {
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Missing authorization header' }),
-        { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
+    // E196: a configuracao SIP e do proprio agente, entao basta usuario logado.
+    // O perfil (agent_id) sai com a chave de servico, mas so do id da sessao.
+    const acesso = await requireUser(req);
+    if (acesso instanceof Response) return acesso;
+    const user = acesso.user;
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
-    const supabase = createClient(supabaseUrl, anonKey, {
-      global: { headers: { Authorization: authHeader } },
-    });
-
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }),
-        { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
 
     const validation = await validateBody(req, SipConfigBodySchema, buildCorsHeaders(req), { endpoint: 'sip-config' });
     if (validation.errorResponse) return validation.errorResponse;

@@ -14,43 +14,19 @@ import { validateBody } from "../_shared/validator.ts";
 // o XOR saiu de vez — sem Vault nao ha gravacao, porque uma cifra com chave conhecida
 // (o prefixo do JWT e texto fixo) nao protege nada e quebra na rotacao da chave.
 import { gravarNoVault } from "../_shared/sip-secret.ts";
+import { requireRole } from "../_shared/auth.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
   try {
-    const authHeader = req.headers.get("Authorization");
-    if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Missing authorization" }), {
-        status: 401, headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
-
+    // E196: administradores pela fonte unica (get_user_role, que honra
+    // is_active/expires_at), como no resto das funcoes.
+    const acesso = await requireRole(req, ["admin"]);
+    if (acesso instanceof Response) return acesso;
+    const { user, supabase } = acesso;
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const supabase = createClient(supabaseUrl, anonKey, {
-      global: { headers: { Authorization: authHeader } },
-    });
-
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: "Unauthorized" }), {
-        status: 401, headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
-
-    const { data: isAdmin, error: rpcError } = await supabase.rpc("is_admin_user", { _user_id: user.id });
-    // Use fallback check if RPC is not found or fails
-    const adminCheck = !rpcError && isAdmin;
-    if (!adminCheck) {
-      const { data: userRole } = await supabase.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').eq('is_active', true).maybeSingle();
-      if (!userRole) {
-        return new Response(JSON.stringify({ code: "FORBIDDEN", error: "Forbidden", rpcError: rpcError?.message }), {
-          status: 403, headers: { ...cors, "Content-Type": "application/json" },
-        });
-      }
-    }
 
     const validation = await validateBody(req, VoipTrunksManageBodySchema, buildCorsHeaders(req), { endpoint: 'voip-trunks-manage' });
     if (validation.errorResponse) return validation.errorResponse;
