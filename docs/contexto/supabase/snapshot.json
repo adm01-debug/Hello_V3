@@ -39529,9 +39529,13 @@
             {
               "file": "supabase/migrations/20261129220000_queue_health_watchdog.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "80:cron-watchdog-hourly"
           ],
@@ -40234,9 +40238,13 @@
             {
               "file": "supabase/migrations/20261126190000_cron_watchdog_privilegios.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.check_cron_health",
@@ -46174,9 +46182,13 @@
             {
               "file": "supabase/migrations/20261227090000_registro_travado.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
