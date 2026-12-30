@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 19:10 UTC
+
+- **functions** alterado (2): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.get_user_role()`
+
 ## 2026-12-30 18:15 UTC
 
 - **functions** alterado (1): `public.eventos_cron_valido(p_token text)`

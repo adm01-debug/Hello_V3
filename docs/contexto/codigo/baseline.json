@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ee73f9c2c7d9819647535a277a537e27d3bf3d20",
+  "commit": "83f43236e1d3d74ac8218347f1447c2503bc815d",
   "branch": "main",
-  "data_commit": "2026-12-30T15:59:54-03:00",
+  "data_commit": "2026-12-30T16:00:45-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "83f4323",
+    "data": "2026-12-30",
+    "assunto": "chore(auditoria): registra auditoria técnica de 25/12 com nota 5,3 e plano de ação (#930)"
+   },
    {
     "sha": "ee73f9c",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "c314b68",
     "data": "2026-12-29",
     "assunto": "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)"
-   },
-   {
-    "sha": "d320f77",
-    "data": "2026-12-29",
-    "assunto": "fix(acessos): pontos, medalhas e metas no acesso de cada um, e a ligação segue o código do atendente (#978)"
    }
   ],
-  "arquivos_mudados_7d": 540,
+  "arquivos_mudados_7d": 545,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 122
+    "mudancas": 121
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 122
+    "mudancas": 121
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2494,
+  "arquivos_total": 2498,
   "arquivos_codigo": 1751,
   "linhas_codigo": 233145,
   "rotas": 109,
@@ -331,7 +331,7 @@
   "testes": 748,
   "workflows": 12,
   "scripts": 56,
-  "docs_md": 154
+  "docs_md": 158
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -659,7 +659,6 @@
    "Toaster"
   ],
   "scripts_orfaos": [
-   "scripts/ci/check-verify-jwt.mjs",
    "scripts/recuperacao/auditoria_da_copia.py"
   ],
   "env_usadas_nao_declaradas": [

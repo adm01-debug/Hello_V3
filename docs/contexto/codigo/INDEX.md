@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ee73f9c2c7d9819647535a277a537e27d3bf3d20` (2026-12-30T15:59:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `83f43236e1d3d74ac8218347f1447c2503bc815d` (2026-12-30T16:00:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1688), SQL (539), Markdown (154), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
+- linguagens: TypeScript (1688), SQL (539), Markdown (158), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2494 |
+| arquivos_total | 2498 |
 | arquivos_codigo | 1751 |
 | linhas_codigo | 233145 |
 | rotas | 109 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 748 |
 | workflows | 12 |
 | scripts | 56 |
-| docs_md | 154 |
+| docs_md | 158 |
 
 ## Onde ficam as coisas
 - telas: src/pages (108), src/routes (1)
@@ -397,19 +397,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: tarefas_api_atualizar, tarefas_api_listar, tarefas_processar_evento
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 3 — ex.: KpiCards, Skeleton, Toaster
-- scripts_orfaos: 2 — ex.: scripts/ci/check-verify-jwt.mjs, scripts/recuperacao/auditoria_da_copia.py
+- scripts_orfaos: 1 — ex.: scripts/recuperacao/auditoria_da_copia.py
 - env_usadas_nao_declaradas: 1 — ex.: DEV
 - ciclos_de_import: 2
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14548 nós · 36316 arestas · 1224 comunidades · grafo do commit `ee73f9c2`
-- comunidades maiores: comBackendFalso (385), lucide-react (347), vitest (324), buildCorsHeaders (254), supabase/client.ts (250), button.tsx (218), react (187), @tanstack/react-query (167), ref_https (133), useQueueMetrics.ts (128), useAuthContext (121), 5. Em uso por rota (120)
+- 14640 nós · 36482 arestas · 1251 comunidades · grafo do commit `83f43236`
+- comunidades maiores: comBackendFalso (361), lucide-react (331), react (284), protectedRoutes.tsx (243), vitest (242), button.tsx (214), buildCorsHeaders (205), getCorrelationId (195), usePageTitle (170), utils.ts (148), @tanstack/react-query (147), traceHeaders (135)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (122)
+- docs/qa/05-PROGRESSO.md (121)
 - docs/edge-functions/README.md (60)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (33)
@@ -468,10 +468,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/bitrix-mapeamento-champions-singu.md` — Hello_V3 — Mapeamento Bitrix24 → Champions + Singu (291 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/auditoria-design (4), docs/runbooks (3), docs/contexto (2), docs/analises (1), docs/audit (1), docs/banco (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/audit (5), docs/auditoria-design (4), docs/runbooks (3), docs/contexto (2), docs/analises (1), docs/banco (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-30 `83f4323` chore(auditoria): registra auditoria técnica de 25/12 com nota 5,3 e plano de ação (#930)
 - 2026-12-30 `ee73f9c` feat(leads): ligação de número desconhecido vira lead captado para o Singu (E296) (#1008)
 - 2026-12-30 `c7e8107` fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)
 - 2026-12-30 `b6e0bfe` chore(banco): pausa a copia diaria em arquivo (E163) (#1009)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `31aaa2c` feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)
 - 2026-12-30 `9afaa1d` fix(teste): guarda de test.invalid e tipos do backend falso (#992)
 - 2026-12-30 `271c8a5` test: tipos do teste de papel em verify-voice (E196) (#997)
-- 2026-12-29 `4885b2f` fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

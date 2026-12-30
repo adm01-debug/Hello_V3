@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "ee73f9c2c7d9819647535a277a537e27d3bf3d20",
+  "sha": "83f43236e1d3d74ac8218347f1447c2503bc815d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 19:00 UTC",
-  "files_total": 2544,
+  "generated_at": "2026-12-30 19:10 UTC",
+  "files_total": 2548,
   "code_files": 2291,
   "code_lines": 286607
  },
@@ -169595,10 +169595,23 @@
   }
  },
  "git": {
-  "sha": "ee73f9c2c7d9819647535a277a537e27d3bf3d20",
+  "sha": "83f43236e1d3d74ac8218347f1447c2503bc815d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "83f4323",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): registra auditoria técnica de 25/12 com nota 5,3 e plano de ação (#930)",
+    "files": [
+     "docs/audit/2026-12-25/A-frontend.md",
+     "docs/audit/2026-12-25/B-edge-functions.md",
+     "docs/audit/2026-12-25/C-ci-testes-docs-infra.md",
+     "docs/audit/2026-12-25/D-banco.md",
+     "docs/audit/scorecard-final.md"
+    ]
+   },
    {
     "sha": "ee73f9c",
     "date": "2026-12-30",
@@ -170064,37 +170077,12 @@
      "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
      "supabase/voltas/20261227_login_por_conta_e_endereco.sql"
     ]
-   },
-   {
-    "sha": "bbeab16",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)",
-    "files": [
-     "scripts/recuperacao/auditoria_da_copia.py",
-     "supabase/migrations/20261227070000_transcricao_automatica.sql",
-     "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
-     "supabase/migrations/20261227100000_auditoria_recuperada.sql",
-     "supabase/migrations/20261227110000_registro_guarda_anterior.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/auditoria_recuperada_rls_test.sql",
-     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-     "supabase/tests/registro_guarda_anterior_rls_test.sql",
-     "supabase/tests/registro_protegido_rls_test.sql",
-     "supabase/tests/texto_das_ligacoes_antigas_rls_test.sql",
-     "supabase/tests/transcricao_automatica_rls_test.sql",
-     "supabase/voltas/20261227_auditoria_recuperada.sql",
-     "supabase/voltas/20261227_registro_guarda_anterior.sql",
-     "supabase/voltas/20261227_registro_travado.sql",
-     "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
-     "supabase/voltas/20261227_transcricao_automatica.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/manifest.json",
-    6
+    5
    ],
    [
     "docs/edge-functions/README.md",
@@ -170114,14 +170102,6 @@
    ],
    [
     "bun.lock",
-    3
-   ],
-   [
-    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
-    3
-   ],
-   [
-    "supabase/tests/transcricao_automatica_rls_test.sql",
     3
    ],
    [
@@ -170165,7 +170145,15 @@
     2
    ],
    [
+    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
+    2
+   ],
+   [
     "supabase/tests/historico_por_equipe_rls_test.sql",
+    2
+   ],
+   [
+    "supabase/tests/transcricao_automatica_rls_test.sql",
     2
    ],
    [

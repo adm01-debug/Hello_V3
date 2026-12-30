@@ -40771,9 +40771,13 @@
             {
               "file": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino",
@@ -42264,9 +42268,13 @@
             {
               "file": "supabase/migrations/20261127200000_revoke_anon_role_helpers.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [],
           "triggers": [],
