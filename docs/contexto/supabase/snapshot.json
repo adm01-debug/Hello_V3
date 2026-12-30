@@ -39482,9 +39482,13 @@
             {
               "file": "supabase/migrations/20261127233000_calling_hours_holiday_region_fix.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39574,9 +39578,13 @@
             {
               "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
