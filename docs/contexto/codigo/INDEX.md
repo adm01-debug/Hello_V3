@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7bd326785ffeb77ce1fa2f4338a13c073a523c80` (2026-12-30T15:04:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9727f250a91f5d8b9c3556f7a6a330e421449d47` (2026-12-30T15:04:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1688), SQL (533), Markdown (154), JavaScript (54), JSON (16), YAML (12), Python (9), Shell (5)
+- linguagens: TypeScript (1688), SQL (533), Markdown (154), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2486 |
-| arquivos_codigo | 1750 |
-| linhas_codigo | 233054 |
+| arquivos_total | 2488 |
+| arquivos_codigo | 1751 |
+| linhas_codigo | 233145 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -49,8 +49,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 401 |
 | cron_jobs | 36 |
 | testes | 746 |
-| workflows | 11 |
-| scripts | 55 |
+| workflows | 12 |
+| scripts | 56 |
 | docs_md | 154 |
 
 ## Onde ficam as coisas
@@ -403,18 +403,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14530 nós · 36304 arestas · 1280 comunidades · grafo do commit `7bd32678`
-- comunidades maiores: comBackendFalso (388), react (358), lucide-react (337), vitest (227), buildCorsHeaders (209), Button (204), safe-date.ts (203), resilience.ts (196), A-283 — Extração de campos CRM sem gatilho manual (146), 5. Em uso por rota (144), usePageTitle (139), traceHeaders (137)
+- 14536 nós · 36310 arestas · 1218 comunidades · grafo do commit `9727f250`
+- comunidades maiores: vitest (342), comBackendFalso (330), card.tsx (319), supabase/client.ts (266), buildCorsHeaders (256), cn (232), react (228), usePageTitle (189), traceHeaders (162), lucide-react (158), @tanstack/react-query (151), safeFormatDistanceToNow (140)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (126)
-- docs/edge-functions/README.md (61)
+- docs/qa/05-PROGRESSO.md (125)
+- docs/edge-functions/README.md (60)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (32)
 - docs/qa/04-PLANO.md (17)
-- .github/workflows/ci.yml (14)
+- .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (12)
 - src/integrations/supabase/types.ts (12)
 - package.json (10)
@@ -432,6 +432,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `contexto.yml` — Contexto para agentes de IA (10 min) (push, schedule, workflow_dispatch; cron 3 * * * *)
 - `deploy-edge-functions.yml` — Deploy edge function (workflow_dispatch)
 - `deploy-edge.yml` — Deploy edge functions (push, workflow_dispatch)
+- `deploy-watchdog.yml` — Deploy Watchdog (schedule, workflow_dispatch; cron */30 * * * *)
 - `inventario-estado-semanal.yml` — Inventário do estado real (semanal) (schedule, workflow_dispatch; cron 23 10 * * 1)
 - `migrations.yml` — Aplicar migration (manual) (pull_request, schedule, workflow_dispatch; cron 0 12 * * 1)
 - `prova-login.yml` — Prova de login (workflow_dispatch)
@@ -471,6 +472,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `9727f25` infra(ci): migrations.yml recusa aplicar fora da main (#1001)
+- 2026-12-30 `e98658e` feat(seguranca): guarda que exige dizer quem chama cada edge com chave de servico (E196) (#1002)
 - 2026-12-30 `7bd3267` fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)
 - 2026-12-30 `476ee87` chore(deps): framer-motion 12 para 15 (#1006)
 - 2026-12-30 `6da20e0` chore(deps): lucide-react 0.577 para 1.96 (#1007)
@@ -484,8 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `86f0aa9` chore(banco): completa a pausa da exportação diária em arquivo (#979)
 - 2026-12-29 `d34bdbc` doc: runbook de reversao de migration com o ensaio de 29/12 (#985)
 - 2026-12-29 `dea466c` fix: senha sozinha nao entra mais em conta com segundo fator (#984)
-- 2026-12-29 `95e63d3` fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)
-- 2026-12-29 `25e2007` fix(alertas): falha de leitura aparece como erro, nao como zero (#982)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

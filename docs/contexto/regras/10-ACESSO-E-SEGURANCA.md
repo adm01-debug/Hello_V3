@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7bd326785f` · branch `main` · 2026-12-30 18:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9727f250a9` · branch `main` · 2026-12-30 18:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -247,7 +247,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 299 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 300 arquivo(s)
 
 - `docs/banco/aplicadas-sem-arquivo/20261127140000_create_geo_tables_retroativo.sql`
 - `docs/banco/aplicadas-sem-arquivo/20261205090000_hold_events_orfaos.sql`
@@ -263,6 +263,7 @@
 - `scripts/diagnostico/test-dashboard-rpcs.mjs`
 - `scripts/diagnostico/test-rls-access.mjs`
 - `scripts/diagnostico/test-validate-ip.mjs`
+- `scripts/guard-edge-servico.mjs`
 - `scripts/inventario/gerar-banco.mjs`
 - `scripts/inventario/gerar-catalogo-edges.mjs`
 - `scripts/migracao-vault-trunks/migrar.mjs`
@@ -398,8 +399,7 @@
 - `supabase/functions/validate-ip/__tests__/papel.test.ts`
 - `supabase/functions/validate-ip/handler.ts`
 - `supabase/functions/verify-voice/__tests__/contrato.test.ts`
-- `supabase/functions/verify-voice/__tests__/papel.test.ts`
-- … +149 (lista completa em `context.json`)
+- … +150 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 55,
+ "total": 56,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -500,6 +500,17 @@
    "arquivo": "scripts/guard-edge-numeric.mjs",
    "descricao": "* Guard: garante que Edge Functions Supabase usem schemas numéricos defensivos.",
    "linhas": 207,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/guard-edge-servico.mjs",
+   "descricao": "* Guard (E196): toda edge com service_role precisa dizer QUEM a chama.",
+   "linhas": 91,
    "env": [],
    "npm_scripts": [],
    "workflows": [

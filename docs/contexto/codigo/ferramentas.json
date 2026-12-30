@@ -6,9 +6,9 @@
    "TypeScript (1688)",
    "SQL (533)",
    "Markdown (154)",
-   "JavaScript (54)",
+   "JavaScript (55)",
    "JSON (16)",
-   "YAML (12)",
+   "YAML (13)",
    "Python (9)",
    "Shell (5)"
   ],
@@ -190,6 +190,7 @@
     "scripts/ci/testes-em-producao.mjs",
     "scripts/codemod-safe-number.mjs",
     "scripts/guard-edge-numeric.mjs",
+    "scripts/guard-edge-servico.mjs",
     "scripts/guard-supabase-error.mjs",
     "scripts/inventario/gerar-catalogo-edges.mjs"
    ],
@@ -306,6 +307,30 @@
     "actions/checkout",
     "supabase/setup-cli"
    ]
+  },
+  {
+   "arquivo": ".github/workflows/deploy-watchdog.yml",
+   "nome": "Deploy Watchdog",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "*/30 * * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "vigia"
+   ],
+   "permissoes": [
+    "contents: read",
+    "actions: read",
+    "issues: write"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [],
+   "actions": []
   },
   {
    "arquivo": ".github/workflows/inventario-estado-semanal.yml",

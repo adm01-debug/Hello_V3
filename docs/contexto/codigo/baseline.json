@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7bd326785ffeb77ce1fa2f4338a13c073a523c80",
+  "commit": "9727f250a91f5d8b9c3556f7a6a330e421449d47",
   "branch": "main",
-  "data_commit": "2026-12-30T15:04:41-03:00",
+  "data_commit": "2026-12-30T15:04:50-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "9727f25",
+    "data": "2026-12-30",
+    "assunto": "infra(ci): migrations.yml recusa aplicar fora da main (#1001)"
+   },
+   {
+    "sha": "e98658e",
+    "data": "2026-12-30",
+    "assunto": "feat(seguranca): guarda que exige dizer quem chama cada edge com chave de servico (E196) (#1002)"
+   },
    {
     "sha": "7bd3267",
     "data": "2026-12-30",
@@ -121,19 +131,9 @@
     "sha": "bbeab16",
     "data": "2026-12-28",
     "assunto": "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)"
-   },
-   {
-    "sha": "76b34e9",
-    "data": "2026-12-28",
-    "assunto": "feat(ligacoes): transcrever as ligações antigas da cópia local, com teto de gasto e retomada (#959)"
-   },
-   {
-    "sha": "090154b",
-    "data": "2026-12-28",
-    "assunto": "feat(login): a tela entra pela função de login (#974)"
    }
   ],
-  "arquivos_mudados_7d": 532,
+  "arquivos_mudados_7d": 534,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 126
+    "mudancas": 125
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "pasta": "src/components/calls",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 126
+    "mudancas": 125
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
@@ -274,6 +274,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/migrations.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/audits/pendencias-2026-07.md",
     "mudancas": 6
    },
@@ -292,31 +296,23 @@
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/analyze-sentiment/index.ts",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 294
+    "commits": 295
    },
    {
     "autor": "github-actions[bot]",
     "commits": 5
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 1
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2486,
-  "arquivos_codigo": 1750,
-  "linhas_codigo": 233054,
+  "arquivos_total": 2488,
+  "arquivos_codigo": 1751,
+  "linhas_codigo": 233145,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -329,8 +325,8 @@
   "migrations": 401,
   "cron_jobs": 36,
   "testes": 746,
-  "workflows": 11,
-  "scripts": 55,
+  "workflows": 12,
+  "scripts": 56,
   "docs_md": 154
  },
  "por_pasta": {
@@ -385,6 +381,10 @@
   "scripts/guard-edge-numeric.mjs": {
    "arquivos": 1,
    "linhas": 207
+  },
+  "scripts/guard-edge-servico.mjs": {
+   "arquivos": 1,
+   "linhas": 91
   },
   "scripts/guard-supabase-error.mjs": {
    "arquivos": 1,
@@ -579,7 +579,7 @@
  ],
  "qualidade": {
   "any": 146,
-  "console_log": 198,
+  "console_log": 200,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 6,
