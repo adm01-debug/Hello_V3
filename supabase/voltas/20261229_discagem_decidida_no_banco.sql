@@ -8,7 +8,93 @@
 -- claim_next_dialer_contact, o comentario dele (a etapa 424 trocou o texto) e
 -- check_dnc, sem confiar em outra volta ter passado.
 --
+-- As assinaturas novas (com a hora injetavel) sao desfeitas aqui primeiro: a
+-- decisao de discar volta a ler o relogio do banco (pode_discar(text)) e a
+-- reivindicacao volta a ser de um argumento. Sem o drop, a versao com horario
+-- continuaria na tabela e `pode_discar('<numero>')` ficaria ambiguo.
+--
 -- NAO e migration e nenhum workflow roda este arquivo. So com ordem do dono.
+
+drop function if exists public.check_calling_hours(text, date, time);
+drop function if exists public.claim_next_dialer_contact(uuid, timestamptz);
+
+-- check_calling_hours como estava antes da hora injetavel (texto exato da
+-- configuracao inicial; a versao nova devolvia data/hora por parametro).
+create or replace function public.check_calling_hours(p_region_code text default 'BR')
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $cch_volta$
+declare
+  v_config record;
+  v_current_time time;
+  v_current_dow integer;
+  v_is_holiday boolean;
+  v_can_call boolean := false;
+  v_reason text;
+begin
+  select * into v_config
+    from public.calling_hours_config
+   where region_code = p_region_code and is_active = true;
+
+  if not found then
+    select * into v_config
+      from public.calling_hours_config
+     where region_code = 'BR' and is_active = true;
+  end if;
+
+  if not found then
+    return jsonb_build_object('can_call', true, 'reason', 'No config found, allowing');
+  end if;
+
+  v_current_time := (now() at time zone v_config.timezone)::time;
+  v_current_dow := extract(dow from (now() at time zone v_config.timezone));
+
+  select exists (
+    select 1 from public.holidays
+     where date = (now() at time zone v_config.timezone)::date
+       and (is_national = true or region_code = p_region_code)
+  ) into v_is_holiday;
+
+  if v_is_holiday and not v_config.holidays_allowed then
+    return jsonb_build_object(
+      'can_call', false,
+      'reason', 'Hoje é feriado - ligações não permitidas'
+    );
+  end if;
+
+  case v_current_dow
+    when 0 then
+      if v_config.sunday_allowed and v_config.sunday_start is not null then
+        v_can_call := v_current_time between v_config.sunday_start and v_config.sunday_end;
+        v_reason := 'Domingo: ' || v_config.sunday_start || ' - ' || v_config.sunday_end;
+      else
+        v_can_call := false;
+        v_reason := 'Ligações não permitidas aos domingos';
+      end if;
+    when 6 then
+      if v_config.saturday_start is not null then
+        v_can_call := v_current_time between v_config.saturday_start and v_config.saturday_end;
+        v_reason := 'Sábado: ' || v_config.saturday_start || ' - ' || v_config.saturday_end;
+      else
+        v_can_call := false;
+        v_reason := 'Ligações não permitidas aos sábados';
+      end if;
+    else
+      v_can_call := v_current_time between v_config.weekday_start and v_config.weekday_end;
+      v_reason := 'Dias úteis: ' || v_config.weekday_start || ' - ' || v_config.weekday_end;
+  end case;
+
+  return jsonb_build_object(
+    'can_call', v_can_call,
+    'reason', v_reason,
+    'current_time', v_current_time,
+    'timezone', v_config.timezone,
+    'day_of_week', v_current_dow
+  );
+end;
+$cch_volta$;
 create or replace function public.claim_next_dialer_contact(p_campaign_id uuid)
 returns setof public.dialer_queue
 language plpgsql
@@ -121,6 +207,7 @@ comment on function public.check_dnc(text) is null;
 
 -- Acesso como estava: o usuario logado continua executando check_dnc (regra
 -- anterior a esta etapa); pode_discar e a normalizacao somem por inteiro.
+drop function if exists public.pode_discar(text, timestamptz);
 drop function if exists public.pode_discar(text);
 drop function if exists public.telefone_normalizado(text);
 

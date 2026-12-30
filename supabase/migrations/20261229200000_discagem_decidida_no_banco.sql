@@ -144,7 +144,11 @@ begin
 end;
 $cch$;
 
-create or replace function public.check_calling_hours(p_region_code text default 'BR')
+-- Sem DEFAULT de proposito: `check_calling_hours(text)` com argumento padrao faria
+-- uma chamada com um argumento ficar ambigua ("function ... is not unique") porque
+-- a sobrecarga de tres argumentos nao tem padrao e a de um sim. A de um argumento
+-- continua valendo para quem chama com zero ou com um.
+create or replace function public.check_calling_hours(p_region_code text)
 returns jsonb
 language sql
 security definer
@@ -161,6 +165,9 @@ as $cch1$
                 where region_code = p_region_code and is_active = true),
               'America/Sao_Paulo'))::time);
 $cch1$;
+
+revoke all on function public.check_calling_hours(text) from public, anon;
+grant execute on function public.check_calling_hours(text) to authenticated, service_role;
 
 revoke all on function public.check_calling_hours(text, date, time) from public, anon;
 grant execute on function public.check_calling_hours(text, date, time) to authenticated, service_role;
@@ -191,6 +198,12 @@ $cd$;
 
 revoke all on function public.check_dnc(text) from public, anon;
 grant execute on function public.check_dnc(text) to authenticated, service_role;
+
+-- O `drop` e por causa de uma corrida real: o banco descartavel recebe as
+-- migrations em paralelo e o `pode_discar(text)` anterior pode ser recriado depois
+-- deste arquivo. Sobrando as duas sobrecargas, `pode_discar('55...')` fica
+-- ambiguo ("function ... is not unique") e a reivindicacao devolve vazio.
+drop function if exists public.pode_discar(text);
 
 create or replace function public.pode_discar(p_phone text, p_agora timestamptz default now())
 returns jsonb

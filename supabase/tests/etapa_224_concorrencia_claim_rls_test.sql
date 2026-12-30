@@ -30,6 +30,9 @@ do $etapa224$
 declare
   v_campaign uuid;
   v_uid uuid;
+  -- Segunda-feira 05/01/2026 10h, dentro da janela legal (sem feriado no
+  -- calendario do banco descartavel). Fixa: o teste roda a qualquer hora.
+  v_agora timestamptz := timestamptz '2026-01-05 10:00:00-03';
   -- DSN passa por fora do bloco: `:'conninfo'` nao interpola dentro de $$ (o
   -- delimitador desliga o psql), entao o bloco recebe o texto por uma GUC
   -- definida ANTES dele.
@@ -143,17 +146,23 @@ begin
 
   perform dblink_exec('etapa224_seed', format($sql$
     insert into public.dialer_queue (campaign_id, phone, status, priority, next_attempt_at)
-    select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'
+    select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, %L::timestamptz - interval '1 minute'
       from generate_series(1, %s) g
-  $sql$, v_campaign, v_n));
+  $sql$, v_campaign, v_agora, v_n));
   perform dblink_disconnect('etapa224_seed');
 
   raise notice 'ETAPA_224 fila=% campanha=%', v_n, v_campaign;
 
+  -- Os workers herdam a GUC da hora fixa da sessao do teste (os DSNs acima nao
+  -- tem `options`, ela nao viaja sozinha). Sem isso todo worker consulta
+  -- pode_discar com o horario real do banco e, fora da janela legal (o
+  -- descartavel tambem roda de madrugada), a reivindicacao devolve vazio.
   for i in 1..v_n loop
     perform dblink_connect('etapa224_' || i, v_dsn);
     perform dblink_exec('etapa224_' || i,
       format('set request.jwt.claims = %L', json_build_object('sub', v_uid)::text));
+    perform dblink_exec('etapa224_' || i,
+      format('set etapa224.agora = %L', v_agora));
   end loop;
 
   -- Dispara TODAS antes de esperar: concorrencia de verdade.
@@ -163,7 +172,7 @@ begin
   for i in 1..v_n loop
     perform dblink_send_query('etapa224_' || i,
       format('select count(*) from public.claim_next_dialer_contact(%L, timestamptz %L)',
-             v_campaign, '2026-01-06 10:00:00-03'));
+             v_campaign, v_agora));
   end loop;
 
   for i in 1..v_n loop
