@@ -21,8 +21,16 @@ begin
   if has_table_privilege('authenticated', 'public.indicadores_360_chaves', 'SELECT') then
     raise exception 'FALHA 2: usuario logado consegue ler a tabela de chaves';
   end if;
-  if not has_function_privilege('anon', 'public.indicadores_360_hello(text)', 'EXECUTE') then
+  if not has_function_privilege('anon', 'public.indicadores_360_hello(timestamptz)', 'EXECUTE') then
     raise exception 'FALHA 3: a porta nao esta liberada para a chave publica do projeto';
+  end if;
+
+  -- A versao que recebe a chave como argumento e privada: ninguem de fora a chama.
+  if has_function_privilege('anon', 'public.indicadores_360_hello(text)', 'EXECUTE') then
+    raise exception 'FALHA 13: anon executa a versao com a chave como argumento';
+  end if;
+  if has_function_privilege('authenticated', 'public.indicadores_360_hello(text)', 'EXECUTE') then
+    raise exception 'FALHA 14: usuario logado executa a versao com a chave como argumento';
   end if;
 
   -- 2. Chave vazia e chave inventada recusam.
@@ -73,6 +81,49 @@ begin
        and (i ->> 'valor')::numeric >= 1
   ) then
     raise exception 'FALHA 10: ligacao perdida gravada nao apareceu na porta';
+  end if;
+
+  -- 3b. Casca publica (a que o Promo 360 chama): chave pelo cabecalho, `desde` aceito.
+  perform set_config('request.headers',
+    json_build_object('x-indicadores-chave', 'chave-de-teste')::text, true);
+  if (public.indicadores_360_hello() ->> 'fonte') is distinct from 'hello' then
+    raise exception 'FALHA 15: a casca nao leu a chave do cabecalho';
+  end if;
+  -- `desde` e aceito e nao muda a resposta (a porta serve a janela padrao).
+  if public.indicadores_360_hello(now() - interval '1 day') is distinct from public.indicadores_360_hello() then
+    raise exception 'FALHA 16: o parametro desde mudou a resposta';
+  end if;
+  perform set_config('request.headers',
+    json_build_object('x-indicadores-chave', 'chave-que-nao-existe')::text, true);
+  begin
+    perform public.indicadores_360_hello();
+    raise exception 'FALHA 17: a casca aceitou chave inventada no cabecalho';
+  exception when insufficient_privilege then
+    null;
+  end;
+  perform set_config('request.headers', '', true);
+  begin
+    perform public.indicadores_360_hello();
+    raise exception 'FALHA 18: a casca aceitou pedido sem cabecalho';
+  exception when insufficient_privilege then
+    null;
+  end;
+
+  -- Hora em UTC com "Z": o validador do Promo 360 recusa hora de Sao Paulo com +00.
+  if (public.indicadores_360_hello('chave-de-teste') ->> 'gerado_em')
+     !~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$' then
+    raise exception 'FALHA 19: gerado_em fora do formato UTC com Z: %',
+      public.indicadores_360_hello('chave-de-teste') ->> 'gerado_em';
+  end if;
+
+  -- Link de referencia tem de abrir tela que existe, com https://.
+  if exists (
+    select 1
+      from jsonb_array_elements(public.indicadores_360_hello('chave-de-teste') -> 'itens') as i
+     where i ? 'referencia_abrir'
+       and (i ->> 'referencia_abrir') !~ '^https://hello-v3\.vercel\.app/(calls|history|ai)$'
+  ) then
+    raise exception 'FALHA 20: referencia_abrir fora das rotas existentes do app';
   end if;
 
   -- 4. Chave desativada e chave vencida param de funcionar.

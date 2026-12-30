@@ -13,6 +13,15 @@
 --
 -- Chave: uma por consumidor, em `indicadores_360_chaves` (guarda so o hash).
 -- Sem registro ativo, a funcao recusa e o PostgREST responde 401.
+--
+-- A leitura e GET e a chave vai no cabecalho `X-Indicadores-Chave`, nunca no
+-- endereco (endereco fica em registro). Por isso a porta publica e
+-- `indicadores_360_hello(desde timestamptz)` — o `?desde=` que o Promo 360 manda
+-- a partir da segunda leitura precisa existir, senao o PostgREST responde 404 —
+-- e a versao com a chave como argumento e privada: ninguem de fora a executa.
+--
+-- Hora em UTC com "Z": `to_char(now() AT TIME ZONE 'America/Sao_Paulo', ...OF)`
+-- escreveria a hora de Sao Paulo com "+00" (3 h errada e fora do formato).
 
 CREATE TABLE IF NOT EXISTS public.indicadores_360_chaves (
   id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -40,6 +49,8 @@ AS $$
 DECLARE
   -- Data de estreia (Q51/Q55): antes dela o dado nao e real e nao entra.
   c_estreia constant date := DATE '2027-01-05';
+  -- Endereco completo: o clique do diretor abre a tela daqui (o contrato recusa link sem https://).
+  c_site constant text := 'https://hello-v3.vercel.app';
   v_empresa    text;
   v_nome       text;
   v_itens      jsonb := '[]'::jsonb;
@@ -76,7 +87,7 @@ BEGIN
       'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', NULL, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'dia', 'inicio', v_base, 'fim', v_base),
       'valor', v_n, 'unidade', 'ligacoes', 'n_amostra', v_n,
-      'referencia_abrir', '/chamadas?direcao=saida'
+      'referencia_abrir', c_site || '/calls'
     );
   END IF;
 
@@ -92,7 +103,7 @@ BEGIN
       'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', NULL, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'dia', 'inicio', v_base, 'fim', v_base),
       'valor', v_n, 'unidade', 'ligacoes', 'n_amostra', v_n,
-      'referencia_abrir', '/chamadas?direcao=entrada'
+      'referencia_abrir', c_site || '/calls'
     );
   END IF;
 
@@ -107,7 +118,7 @@ BEGIN
       'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', NULL, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'dia', 'inicio', v_base, 'fim', v_base),
       'valor', v_n, 'unidade', 'ligacoes', 'n_amostra', v_n,
-      'referencia_abrir', '/chamadas?status=perdida'
+      'referencia_abrir', c_site || '/history'
     );
   END IF;
 
@@ -125,40 +136,42 @@ BEGIN
       'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', NULL, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
       'periodo', jsonb_build_object('tipo', 'mes', 'inicio', GREATEST(date_trunc('month', v_base)::date, c_estreia), 'fim', v_base),
       'valor', v_n, 'unidade', 'ligacoes', 'n_amostra', v_n,
-      'referencia_abrir', '/chamadas?sem-atendente=sim'
-    );
-  END IF;
-
-  -- ---- 6. P13.F6.I03 custo de IA (mes) ----
-  -- `ia_uso_diario` conta chamadas por funcao e teto; enquanto nao houver
-  -- valor em reais gravado, a porta informa o volume, nao um custo inventado.
-  SELECT count(*), COALESCE(sum(i.chamadas), 0)
-    INTO v_n, v_soma
-    FROM public.ia_uso_diario i
-   WHERE i.dia BETWEEN GREATEST(date_trunc('month', v_base)::date, c_estreia) AND v_base;
-  IF v_n > 0 THEN
-    v_itens := v_itens || jsonb_build_object(
-      'codigo', 'P13.F6.I03',
-      'recorte', jsonb_build_object('empresa', v_empresa, 'setor', NULL, 'pessoa', NULL, 'cliente', NULL, 'ramo', NULL, 'produto', NULL),
-      'periodo', jsonb_build_object('tipo', 'mes', 'inicio', GREATEST(date_trunc('month', v_base)::date, c_estreia), 'fim', v_base),
-      'valor', v_soma, 'unidade', 'chamadas_ia', 'n_amostra', v_n,
-      'referencia_abrir', '/admin/ia-uso'
+      'referencia_abrir', c_site || '/history'
     );
   END IF;
 
   RETURN jsonb_build_object(
     'contrato_versao', '1',
     'fonte', 'hello',
-    'gerado_em', to_char(now() AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD"T"HH24:MI:SSOF'),
-    'sinal_de_vida', to_char(now() AT TIME ZONE 'America/Sao_Paulo', 'YYYY-MM-DD"T"HH24:MI:SSOF'),
+    'gerado_em', to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+    'sinal_de_vida', to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
     'data_de_estreia', to_char(c_estreia, 'YYYY-MM-DD'),
     'itens', v_itens
   );
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.indicadores_360_hello(text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.indicadores_360_hello(text) TO anon, authenticated;
+REVOKE ALL ON FUNCTION public.indicadores_360_hello(text) FROM PUBLIC, anon, authenticated;
 
 COMMENT ON FUNCTION public.indicadores_360_hello(text) IS
-  'Porta indicadores-360 do Hello V3 (Q70): telefonia e uso de IA, indicador ja calculado, sem dado pessoal.';
+  'Calculo da porta indicadores-360 do Hello V3 (Q70). Nao e chamavel pelo cliente: use a versao (timestamptz).';
+
+-- Casca publica: e esta que o Promo 360 chama, com GET ?desde=.
+-- A chave nunca anda no endereco: vem no cabecalho X-Indicadores-Chave.
+CREATE OR REPLACE FUNCTION public.indicadores_360_hello(desde timestamptz DEFAULT NULL)
+RETURNS jsonb
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+  SELECT public.indicadores_360_hello(
+    NULLIF(current_setting('request.headers', true), '')::jsonb ->> 'x-indicadores-chave'
+  );
+$$;
+
+COMMENT ON FUNCTION public.indicadores_360_hello(timestamptz) IS
+  'Porta indicadores-360 do Hello V3 (Q70): indicador ja calculado da telefonia, sem dado pessoal. Chave no cabecalho X-Indicadores-Chave; ausente ou invalida: 401.';
+
+REVOKE ALL ON FUNCTION public.indicadores_360_hello(timestamptz) FROM PUBLIC, authenticated;
+GRANT EXECUTE ON FUNCTION public.indicadores_360_hello(timestamptz) TO anon;

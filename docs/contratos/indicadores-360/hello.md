@@ -11,6 +11,18 @@ Porta: `GET /rest/v1/rpc/indicadores_360_hello`. Somente leitura. Cabeçalhos: `
 
 Data de estreia: `2027-01-05`. Antes dela a porta devolve `itens: []`.
 
+A função pública é `indicadores_360_hello(desde timestamptz DEFAULT NULL)`. O `?desde=`, que o
+Promo 360 manda a partir da segunda leitura, precisa existir como parâmetro: sem ele o PostgREST
+responde 404. O `desde` é aceito e **não muda a resposta** — a porta serve sempre a janela padrão
+do dia/mês corrente. A versão que recebe a chave como argumento (`indicadores_360_hello(text)`) é
+privada: `anon` e `authenticated` não a executam.
+
+Hora: `gerado_em` e `sinal_de_vida` vão em **UTC com `Z`** (`2026-12-29T18:00:00Z`). Hora de São
+Paulo com `+00` é recusada pelo validador.
+
+Link: `referencia_abrir` vem com `https://hello-v3.vercel.app` e só aponta para rota que existe no
+app: `/calls`, `/history` e `/ai`.
+
 ## Indicadores servidos
 
 | Código | Indicador | De onde sai | Unidade |
@@ -19,7 +31,6 @@ Data de estreia: `2027-01-05`. Antes dela a porta devolve `itens: []`.
 | `P09.F2.I02` | Ligações recebidas | `call_sessions.direction = 'inbound'` no dia | `ligacoes` |
 | `P09.F1.I05` | Ligações perdidas | `call_sessions.status = 'missed'` no dia | `ligacoes` |
 | `P10.F10.I03` | Ligação sem registro | chamada concluída sem atendente nem colaborador, no mês | `ligacoes` |
-| `P13.F6.I03` | Custo de IA | `ia_uso_diario.chamadas` somadas no mês | `chamadas_ia` |
 
 Sem dado no recorte → o item **não vai** na resposta. Nunca zero no lugar de "sem dado".
 
@@ -30,7 +41,7 @@ Medido em produção em 29/12/2026:
 | Indicador | Estado | Falta |
 | --- | --- | --- |
 | `P09.F2.I01`/`I02`, `P09.F1.I05` | **Pronto**: 43.268 chamadas em `call_sessions` (2019-09 a 25/12/2026); no dia 25/12 há saída, entrada e perdida reais | nada |
-| `P13.F6.I03` custo de IA | **Parcial**: `ia_uso_diario` existe mas está **vazia** (0 linhas). A porta informa volume de chamadas de IA, **não** reais: não há coluna de valor gravado. Inventar reais a partir de chamadas seria número falso | coluna de custo em `ia_uso_diario` e o preenchimento pela função que chama a IA |
+| `P13.F6.I03` custo de IA | **Fora da porta de propósito**: o catálogo (`P13.F6.I03`) pede custo **em reais**, separando a IA que constrói da que roda no sistema. `ia_uso_diario` só tem `chamadas` (e está vazia em produção): servir volume com o código de custo seria número falso | coluna de custo em reais em `ia_uso_diario`, preenchida por quem chama a IA (`ia_reservar`); só então o item entra na porta |
 | `P13.F6.I01` custo mensal do sistema | não servido | depende de fatura do fornecedor, fora do sistema |
 | `P10.F10.I03` ligação sem registro | **Pronto**, porém **toda chamada atual tem atendente**: o item só aparece quando houver chamada órfã | nada |
 | `voip_trunk_usage_metrics` | **Não serve ainda**: 3 linhas, todas de 15/05/2026 | a medição por tronco precisa voltar a gravar |
