@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85cecfba5778935cac6c8972e0300b12a2753ad7",
+  "commit": "6da20e0fc8ea7ba97a1996b1e0b63c1712b7ca8c",
   "branch": "main",
-  "data_commit": "2026-12-30T14:20:12-03:00",
+  "data_commit": "2026-12-30T14:34:58-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6da20e0",
+    "data": "2026-12-30",
+    "assunto": "chore(deps): lucide-react 0.577 para 1.96 (#1007)"
+   },
    {
     "sha": "85cecfb",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "18e9f77",
     "data": "2026-12-28",
     "assunto": "chore: inventario do estado real [auto] (#973)"
-   },
-   {
-    "sha": "c5475a4",
-    "data": "2026-12-27",
-    "assunto": "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)"
    }
   ],
   "arquivos_mudados_7d": 531,
@@ -238,11 +238,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 8
+    "arquivo": "package.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "package.json",
+    "arquivo": ".env.example",
     "mudancas": 8
    },
    {
@@ -251,6 +251,10 @@
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 7
    },
    {
@@ -268,10 +272,6 @@
    {
     "arquivo": "src/pages/Recordings.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 6
    },
    {
     "arquivo": "docs/audits/pendencias-2026-07.md",

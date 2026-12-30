@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "85cecfba5778935cac6c8972e0300b12a2753ad7",
+  "sha": "6da20e0fc8ea7ba97a1996b1e0b63c1712b7ca8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 17:20 UTC",
+  "generated_at": "2026-12-30 17:35 UTC",
   "files_total": 2535,
   "code_files": 2283,
   "code_lines": 286077
  },
  "version": "1.3.2",
- "facts_hash": "6c64a6267b235145",
+ "facts_hash": "b89172244314b382",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42,7 +42,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^0.577.0",
+    "version": "^1.96.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -169437,10 +169437,20 @@
   }
  },
  "git": {
-  "sha": "85cecfba5778935cac6c8972e0300b12a2753ad7",
+  "sha": "6da20e0fc8ea7ba97a1996b1e0b63c1712b7ca8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6da20e0",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(deps): lucide-react 0.577 para 1.96 (#1007)",
+    "files": [
+     "bun.lock",
+     "package.json"
+    ]
+   },
    {
     "sha": "85cecfb",
     "date": "2026-12-30",
@@ -169961,30 +169971,12 @@
      ".github/workflows/cancel-runs-obsoletos.yml",
      ".github/workflows/ci.yml"
     ]
-   },
-   {
-    "sha": "3063acb",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(segurança): a tela do limite de pedidos não apaga mais o contador (#965)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "src/components/settings/SystemMaintenancePanel.tsx",
-     "src/hooks/__tests__/useRateLimitData.coverage.test.tsx",
-     "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
-     "src/hooks/useRateLimitData.ts",
-     "src/lib/__tests__/registroNaoSeApaga.test.ts",
-     "src/pages/RateLimitDashboard.tsx",
-     "src/pages/__tests__/RateLimitDashboard.alerts.test.tsx",
-     "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-     "supabase/functions/database-cleanup/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    10
+    9
    ],
    [
     "supabase/migrations/manifest.json",
@@ -170015,6 +170007,14 @@
     3
    ],
    [
+    "bun.lock",
+    2
+   ],
+   [
+    "package.json",
+    2
+   ],
+   [
     "inventario/estado/edges.json",
     2
    ],
@@ -170040,14 +170040,6 @@
    ],
    [
     "supabase/functions/verify-voice/__tests__/papel.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/database-cleanup/index.ts",
     2
    ],
    [

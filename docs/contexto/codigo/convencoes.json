@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): lucide-react 0.577 para 1.96 (#1007)",
    "chore(deps): typescript-eslint 8.76 para 8.77 (#1005)",
    "feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)",
    "fix(teste): guarda de test.invalid e tipos do backend falso (#992)",
-   "test: tipos do teste de papel em verify-voice (E196) (#997)",
-   "fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)"
+   "test: tipos do teste de papel em verify-voice (E196) (#997)"
   ]
  },
  "pr_template": null,
