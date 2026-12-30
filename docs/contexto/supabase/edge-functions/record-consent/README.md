@@ -4,7 +4,7 @@
 |---|---|
 | nome | record-consent |
 | status | ACTIVE |
-| versão | 26 |
+| versão | 27 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/record-consent/index.ts |
 | import_map |  |

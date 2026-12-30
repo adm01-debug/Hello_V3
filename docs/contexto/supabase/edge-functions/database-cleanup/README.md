@@ -4,7 +4,7 @@
 |---|---|
 | nome | database-cleanup |
 | status | ACTIVE |
-| versão | 22 |
+| versão | 23 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/database-cleanup/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | voip-trunks-healthcheck |
 | status | ACTIVE |
-| versão | 27 |
+| versão | 28 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-trunks-healthcheck/index.ts |
 | import_map |  |

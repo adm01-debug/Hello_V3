@@ -4,7 +4,7 @@
 |---|---|
 | nome | ldap-sync |
 | status | ACTIVE |
-| versão | 16 |
+| versão | 17 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ldap-sync/index.ts |
 | import_map |  |

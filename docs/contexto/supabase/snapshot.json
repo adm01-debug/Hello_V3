@@ -347,9 +347,9 @@
         "name": "analyze-talk-ratio",
         "slug": "analyze-talk-ratio",
         "status": "ACTIVE",
-        "updated_at": 1798380506292,
+        "updated_at": 1798639283888,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -359,9 +359,9 @@
         "name": "approve-password-reset",
         "slug": "approve-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1798540810916,
+        "updated_at": 1798639286685,
         "verify_jwt": false,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -371,9 +371,9 @@
         "name": "auto-scorecard",
         "slug": "auto-scorecard",
         "status": "ACTIVE",
-        "updated_at": 1798380508694,
+        "updated_at": 1798639289871,
         "verify_jwt": false,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -395,9 +395,9 @@
         "name": "chatbot-respond",
         "slug": "chatbot-respond",
         "status": "ACTIVE",
-        "updated_at": 1798380513051,
+        "updated_at": 1798639293031,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -407,9 +407,9 @@
         "name": "check-alerts",
         "slug": "check-alerts",
         "status": "ACTIVE",
-        "updated_at": 1798540812818,
+        "updated_at": 1798639295925,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1795319321279,
@@ -455,9 +455,9 @@
         "name": "check-goals",
         "slug": "check-goals",
         "status": "ACTIVE",
-        "updated_at": 1797027702872,
+        "updated_at": 1798639298721,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -467,9 +467,9 @@
         "name": "check-hold-alerts",
         "slug": "check-hold-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797033238134,
+        "updated_at": 1798639301678,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -551,9 +551,9 @@
         "name": "compute-deal-health",
         "slug": "compute-deal-health",
         "status": "ACTIVE",
-        "updated_at": 1798540822308,
+        "updated_at": 1798639304539,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -575,9 +575,9 @@
         "name": "database-backup",
         "slug": "database-backup",
         "status": "ACTIVE",
-        "updated_at": 1797028368807,
+        "updated_at": 1798639308169,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -587,9 +587,9 @@
         "name": "database-cleanup",
         "slug": "database-cleanup",
         "status": "ACTIVE",
-        "updated_at": 1798402901579,
+        "updated_at": 1798639311108,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -647,9 +647,9 @@
         "name": "embed-kb-article",
         "slug": "embed-kb-article",
         "status": "ACTIVE",
-        "updated_at": 1798380520934,
+        "updated_at": 1798639314023,
         "verify_jwt": true,
-        "version": 26
+        "version": 27
       },
       {
         "created_at": 1785928545315,
@@ -659,9 +659,9 @@
         "name": "enforce-sla",
         "slug": "enforce-sla",
         "status": "ACTIVE",
-        "updated_at": 1797027742587,
+        "updated_at": 1798639317461,
         "verify_jwt": false,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -671,9 +671,9 @@
         "name": "enroll-voice",
         "slug": "enroll-voice",
         "status": "ACTIVE",
-        "updated_at": 1798380522826,
+        "updated_at": 1798639320416,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1798406790733,
@@ -695,9 +695,9 @@
         "name": "export-data-lake",
         "slug": "export-data-lake",
         "status": "ACTIVE",
-        "updated_at": 1798382345830,
+        "updated_at": 1798639323350,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -839,9 +839,9 @@
         "name": "ldap-sync",
         "slug": "ldap-sync",
         "status": "ACTIVE",
-        "updated_at": 1798382358284,
+        "updated_at": 1798639327206,
         "verify_jwt": false,
-        "version": 16
+        "version": 17
       },
       {
         "created_at": 1795651991637,
@@ -863,9 +863,9 @@
         "name": "notify-blocked-ip",
         "slug": "notify-blocked-ip",
         "status": "ACTIVE",
-        "updated_at": 1798380526578,
+        "updated_at": 1798639330164,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -875,9 +875,9 @@
         "name": "notify-new-device",
         "slug": "notify-new-device",
         "status": "ACTIVE",
-        "updated_at": 1798380528422,
+        "updated_at": 1798639333033,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -899,9 +899,9 @@
         "name": "ouvir-gravacao",
         "slug": "ouvir-gravacao",
         "status": "ACTIVE",
-        "updated_at": 1798540834090,
+        "updated_at": 1798639335939,
         "verify_jwt": true,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1785928545315,
@@ -911,9 +911,9 @@
         "name": "process-digest",
         "slug": "process-digest",
         "status": "ACTIVE",
-        "updated_at": 1797033239944,
+        "updated_at": 1798639338649,
         "verify_jwt": true,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1785928545315,
@@ -935,9 +935,9 @@
         "name": "record-consent",
         "slug": "record-consent",
         "status": "ACTIVE",
-        "updated_at": 1798380532209,
+        "updated_at": 1798639341503,
         "verify_jwt": true,
-        "version": 26
+        "version": 27
       },
       {
         "created_at": 1785928545315,
@@ -971,9 +971,9 @@
         "name": "rls-audit",
         "slug": "rls-audit",
         "status": "ACTIVE",
-        "updated_at": 1798540835777,
+        "updated_at": 1798639344996,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,
@@ -1019,9 +1019,9 @@
         "name": "send-notification",
         "slug": "send-notification",
         "status": "ACTIVE",
-        "updated_at": 1798380539795,
+        "updated_at": 1798639347972,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785928545315,
@@ -1031,9 +1031,9 @@
         "name": "send-survey",
         "slug": "send-survey",
         "status": "ACTIVE",
-        "updated_at": 1798540839516,
+        "updated_at": 1798639350787,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -1043,9 +1043,9 @@
         "name": "sip-config",
         "slug": "sip-config",
         "status": "ACTIVE",
-        "updated_at": 1798578566650,
+        "updated_at": 1798639353808,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -1103,9 +1103,9 @@
         "name": "translate-summary",
         "slug": "translate-summary",
         "status": "ACTIVE",
-        "updated_at": 1798398594614,
+        "updated_at": 1798639357233,
         "verify_jwt": true,
-        "version": 26
+        "version": 27
       },
       {
         "created_at": 1785928545315,
@@ -1127,9 +1127,9 @@
         "name": "turn-credentials",
         "slug": "turn-credentials",
         "status": "ACTIVE",
-        "updated_at": 1797029256163,
+        "updated_at": 1798639360317,
         "verify_jwt": true,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1785928545315,
@@ -1151,9 +1151,9 @@
         "name": "validate-ip",
         "slug": "validate-ip",
         "status": "ACTIVE",
-        "updated_at": 1797029260884,
+        "updated_at": 1798639363473,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1163,9 +1163,9 @@
         "name": "verify-voice",
         "slug": "verify-voice",
         "status": "ACTIVE",
-        "updated_at": 1798382370696,
+        "updated_at": 1798639367027,
         "verify_jwt": true,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1785928545315,
@@ -1175,9 +1175,9 @@
         "name": "voice-command",
         "slug": "voice-command",
         "status": "ACTIVE",
-        "updated_at": 1798398598977,
+        "updated_at": 1798639369666,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -1283,9 +1283,9 @@
         "name": "voip-failover-notifier",
         "slug": "voip-failover-notifier",
         "status": "ACTIVE",
-        "updated_at": 1798382374707,
+        "updated_at": 1798639372324,
         "verify_jwt": true,
-        "version": 25
+        "version": 26
       },
       {
         "created_at": 1785928545315,
@@ -1403,9 +1403,9 @@
         "name": "voip-trunks-healthcheck",
         "slug": "voip-trunks-healthcheck",
         "status": "ACTIVE",
-        "updated_at": 1797083116334,
+        "updated_at": 1798639375154,
         "verify_jwt": false,
-        "version": 27
+        "version": 28
       },
       {
         "created_at": 1785928545315,
@@ -1415,9 +1415,9 @@
         "name": "voip-trunks-manage",
         "slug": "voip-trunks-manage",
         "status": "ACTIVE",
-        "updated_at": 1798382379006,
+        "updated_at": 1798639377941,
         "verify_jwt": true,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1785928545315,
@@ -40042,7 +40042,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/database-cleanup/index.ts",
+              "file": "supabase/functions/database-cleanup/handler.ts",
               "hits": 1
             },
             {
@@ -40124,7 +40124,7 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/database-cleanup/index.ts",
+              "file": "supabase/functions/database-cleanup/handler.ts",
               "hits": 1
             },
             {
@@ -42211,7 +42211,7 @@
           "code": [
             {
               "file": "supabase/functions/_shared/auth.ts",
-              "hits": 1
+              "hits": 2
             },
             {
               "file": "supabase/migrations/20251224124524_38968a99-a0bc-4cff-a5c2-2fd2590d2e8e.sql",
@@ -43784,10 +43784,6 @@
         "callers": {
           "code": [
             {
-              "file": "supabase/functions/approve-password-reset/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/dialer-pacing-tick/index.ts",
               "hits": 1
             },
@@ -43808,23 +43804,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/ldap-sync/handler.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/functions/record-consent/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/functions/voip-load-test/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/functions/voip-trunks-healthcheck/index.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/functions/voip-trunks-manage/handler.ts",
               "hits": 1
             },
             {
@@ -43902,9 +43882,29 @@
             {
               "file": "supabase/migrations/20260805130000_fix_user_profiles_recursion.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261122200000_rls_initplan_remaining.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261122260000_is_admin_user_and_get_role_use_user_roles.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261122290000_sync_profile_role_from_user_roles.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261122340000_parked_calls_and_queues_scope_pii.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261123000000_fix_anon_rpc_exposure.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 38,
+          "code_total_files": 33,
           "cron": [],
           "db": [
             "public.check_idle_indexes",
@@ -44466,7 +44466,7 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/record-consent/index.ts",
+              "file": "supabase/functions/record-consent/handler.ts",
               "hits": 1
             },
             {
@@ -46725,7 +46725,7 @@
               "hits": 3
             },
             {
-              "file": "supabase/functions/enforce-sla/index.ts",
+              "file": "supabase/functions/enforce-sla/handler.ts",
               "hits": 1
             },
             {

@@ -4,7 +4,7 @@
 |---|---|
 | nome | turn-credentials |
 | status | ACTIVE |
-| versão | 2 |
+| versão | 3 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/turn-credentials/index.ts |
 | import_map |  |
