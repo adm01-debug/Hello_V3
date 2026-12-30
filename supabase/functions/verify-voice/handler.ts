@@ -10,30 +10,22 @@ import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { cosineSimilarity, verifyVerdict } from "../_shared/voice-utils.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { VerifyVoiceBodySchema } from "../_shared/ai-body-schemas.ts";
+import { requireOwnerOrRole } from "../_shared/auth.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
   try {
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
-        status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
-
+    // E196: comparar voz devolve dado biometrico com chave de servico. So o dono
+    // da identidade comparada ou a gestao podem chamar.
+    const corpoCru = await req.clone().json().catch(() => null);
+    const identidade = (corpoCru as { user_id?: unknown; agent_id?: unknown } | null)?.user_id
+      ?? (corpoCru as { agent_id?: unknown } | null)?.agent_id;
+    const acesso = await requireOwnerOrRole(req, typeof identidade === 'string' ? identidade : null, ['admin', 'supervisor']);
+    if (acesso instanceof Response) return acesso;
+    const user = acesso.user;
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
-      global: { headers: { Authorization: authHeader } },
-    });
-
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
-        status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
 
     const rl = await checkRateLimitDB(getClientIp(req), 'verify-voice', user.id);
     if (!rl.allowed) {

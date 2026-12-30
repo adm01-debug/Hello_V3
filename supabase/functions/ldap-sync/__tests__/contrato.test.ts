@@ -3,7 +3,7 @@
 // A validacao acontece em handler.ts (`validateBody` com `LdapSyncBodySchema`,
 // de `_shared/numeric-body-schemas.ts:108`), DEPOIS do 401 de Authorization, do
 // 401 de sessao e do 403 de admin. Por isso todo teste manda Authorization e o
-// cenario responde `is_admin_user: true` — sem isso o 422 nunca seria
+// cenario responde papel admin em `get_user_role` — sem isso o 422 nunca seria
 // exercitado. A ordem das checagens da edge nao muda aqui.
 //
 // O corpo da edge foi movido de `index.ts` para `handler.ts` nesta etapa (o
@@ -56,8 +56,9 @@ const { handler } = await import("../handler.ts");
 
 const URL_FN = "https://test.invalid/functions/v1/ldap-sync";
 
-// `is_admin_user` verdadeiro: sem isso o handler para no 403 antes da validacao.
-const CENARIO = { rpc: { is_admin_user: { body: true } } };
+// E196: papel admin em `get_user_role`: sem isso o handler para no 403 antes da
+// validacao.
+const CENARIO = { rpc: { get_user_role: { body: "admin" } } };
 
 function chamar(body?: unknown): Promise<Response> {
   const req = new Request(URL_FN, {

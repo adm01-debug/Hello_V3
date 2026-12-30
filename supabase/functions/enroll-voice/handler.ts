@@ -13,30 +13,27 @@ import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { EnrollVoiceBodySchema } from "./schema.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { averageEmbeddings } from "../_shared/voice-utils.ts";
+import { requireOwnerOrRole } from "../_shared/auth.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
   try {
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
-        status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
+    // E196: cadastrar voz mexe em biometria com chave de servico. Estar logado
+    // nao basta: ou o cadastro e do proprio chamador (user_id do corpo), ou quem
+    // chama tem papel de gestao. A conferencia vem antes de gastar rate limit.
+    let corpoCru: unknown;
+    try {
+      corpoCru = await req.json();
+    } catch {
+      return invalidJsonResponse(cors);
     }
-
+    const dono = (corpoCru as { user_id?: unknown } | null)?.user_id;
+    const acesso = await requireOwnerOrRole(req, typeof dono === 'string' ? dono : null, ['admin', 'supervisor']);
+    if (acesso instanceof Response) return acesso;
+    const user = acesso.user;
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
-      global: { headers: { Authorization: authHeader } },
-    });
-
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), {
-        status: 401, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
 
     const rl = await checkRateLimitDB(getClientIp(req), 'enroll-voice', user.id);
     if (!rl.allowed) {
@@ -45,17 +42,7 @@ export async function handler(req: Request): Promise<Response> {
       });
     }
 
-    // Corpo que nem chega a ser JSON tem resposta propria no contrato unico (400
-    // INVALID_JSON): sem o try/catch o `req.json()` estourava no catch generico do
-    // handler e virava 500, como se o erro fosse do servidor.
-    let body: unknown;
-    try {
-      body = await req.json();
-    } catch {
-      return invalidJsonResponse(cors);
-    }
-
-    const parsed = parseContract(EnrollVoiceBodySchema, body, cors);
+    const parsed = parseContract(EnrollVoiceBodySchema, corpoCru, cors);
     if (!parsed.ok) return parsed.response;
 
     // body.embedding: number[] (uma amostra) ou number[][] (múltiplas). A mesma

@@ -33,6 +33,7 @@ function semear(nome: string, valor: string) {
 
 semear("SUPABASE_URL", "https://test.invalid");
 semear("SUPABASE_SERVICE_ROLE_KEY", "service-role-obviamente-falsa");
+semear("SUPABASE_ANON_KEY", "anon-obviamente-falsa");
 
 const URL_FN = "https://test.invalid/functions/v1/record-consent";
 const handler = await capturarHandler(() => import("../index.ts"));
@@ -42,7 +43,8 @@ const VALIDO = { channel: "voice", consent_type: "recording" };
 function cenario() {
   return {
     tabelas: { user_profiles: { body: { email: "dono@exemplo.com" } } },
-    rpc: { is_admin_user: { body: true } },
+    // E196: o handler confere o papel pela RPC get_user_role (honra is_active/expires_at).
+    rpc: { get_user_role: { body: "admin" } },
     insercoes: { consent_records: { id: "cr-1" } },
   };
 }
