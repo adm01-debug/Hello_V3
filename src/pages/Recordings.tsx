@@ -1,3 +1,4 @@
+import { AvisoDeEquipe } from '@/components/calls/AvisoDeEquipe';
 import { Play, Pause, Disc, Volume2, VolumeX, SkipBack, SkipForward, Loader2, Clock, FileText, ChevronDown, Phone, User, Headphones } from 'lucide-react';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -9,6 +10,8 @@ import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, Tabl
  import { formatDuration } from '@/lib/utils';
 import { useRecordings, podeOuvir, type Recording } from '@/hooks/useRecordings';
 import { TranscriptionDialog } from '@/components/recordings/TranscriptionDialog';
+import { MarcaDaTranscricao } from '@/components/recordings/MarcaDaTranscricao';
+import { useSituacaoDaTranscricao } from '@/hooks/useSituacaoDaTranscricao';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useEffect, useState } from 'react';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
@@ -36,6 +39,7 @@ export default function Recordings() {
     transcribing, analyzingSentiment, transcriptionDialog, setTranscriptionDialog, currentTranscription,
     currentRecording, handlePlay, handleSeek, handleSkip, handleTranscribe, handleAnalyzeSentiment,
   } = useRecordings();
+  const situacoes = useSituacaoDaTranscricao(recordings.flatMap((r) => r.gravacao_id ?? []), transcribing);
 
   // A busca vai ao banco, com um respiro para não consultar a cada tecla.
   const [searchInput, setSearchInput] = useState(searchTerm);
@@ -52,6 +56,8 @@ export default function Recordings() {
         description="Ouça as gravações das suas chamadas e da sua equipe"
         actions={situacao === 'ok' && <Badge variant="secondary" className="text-lg px-4 py-2"><Disc className="h-4 w-4 mr-2" />{allRecordingsCount}{totalCount !== null && totalCount !== allRecordingsCount ? ` de ${totalCount}` : ''} ligações</Badge>}
       />
+
+      <AvisoDeEquipe />
 
       {playingId && currentRecording && (
         <Card className="bg-card border-border" role="region" aria-label="Reprodutor da gravação">
@@ -147,10 +153,11 @@ export default function Recordings() {
                         <div className="flex items-center justify-end gap-2">
                           {podeOuvir(recording) ? (
                             <>
+                              <MarcaDaTranscricao situacao={situacoes[recording.gravacao_id ?? '']} />
                               <Button aria-label={ouvindo ? `Pausar a gravação de ${quando}` : `Ouvir a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={ouvindo ? 'text-primary' : ''}>
                                 {ouvindo ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Headphones className="h-4 w-4" aria-hidden="true" />}
                               </Button>
-                              <Button aria-label={`Transcrever a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id} title="Transcrever gravação">
+                              <Button aria-label={`Transcrever a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id || situacoes[recording.gravacao_id ?? ''] === 'sem_fala'} title={situacoes[recording.gravacao_id ?? ''] === 'pronta' ? 'Ver transcrição' : 'Transcrever gravação'}>
                                 {transcribing === recording.id ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <FileText className="h-4 w-4" aria-hidden="true" />}
                               </Button>
                             </>

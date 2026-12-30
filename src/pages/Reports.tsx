@@ -25,15 +25,12 @@ import {
   Cell,
   Legend
 } from 'recharts';
-import { Download, Calendar, TrendingUp, Phone, Clock, Users } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Calendar, TrendingUp, Phone, Clock, Users } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useMemo, useState } from 'react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
  import { formatDuration } from '@/lib/utils';
-import { toast } from 'sonner';
-import { downloadReportCsv } from '@/lib/export/reportCsv';
  
  const COLORS = ['hsl(var(--primary))', 'hsl(var(--success))', 'hsl(var(--warning))', 'hsl(var(--destructive))'];
 
@@ -118,20 +115,6 @@ import { downloadReportCsv } from '@/lib/export/reportCsv';
             </SelectContent>
           </Select>
           
-          <Button variant="outline" className="gap-2"
-            onClick={() => {
-              downloadReportCsv({
-                kpis: stats || undefined,
-                volume: volumeData || undefined,
-                agents: agentPerformance.length ? agentPerformance : undefined,
-                distribution: callTypeData.length ? callTypeData : undefined,
-              });
-              toast.success('Relatório exportado');
-            }}
-          >
-            <Download className="h-4 w-4" />
-            Exportar
-          </Button>
         </div>
       </div>
 

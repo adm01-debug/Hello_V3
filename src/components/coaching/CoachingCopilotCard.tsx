@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Sparkles, Brain } from 'lucide-react';
 import { toast } from 'sonner';
+import { parseEdgeErrorFromContext } from '@/lib/edgeError';
 import { logger } from '@/lib/logger';
 
 interface CoachingPlan {
@@ -32,9 +33,9 @@ export function CoachingCopilotCard({ defaultAgent = '' }: { defaultAgent?: stri
       setPlan(data);
       toast.success('Plano de coaching gerado');
     },
-    onError: (err: Error) => {
+    onError: async (err: Error) => {
       logger.error('Falha ao gerar plano', err);
-      toast.error('Falha ao gerar plano', { description: err.message });
+      toast.error('Falha ao gerar plano', { description: (await parseEdgeErrorFromContext(err)).message });
     },
   });
 

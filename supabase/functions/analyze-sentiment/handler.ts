@@ -48,6 +48,15 @@ export async function handler(req: Request): Promise<Response> {
     const parsed = parseContract(AnalyzeSentimentBodySchema, corpoCru, cors);
     if (!parsed.ok) return parsed.response;
 
+    // O resultado e guardado no resumo da ligacao: so por quem pode ouvi-la. Vem antes da IA, que custa.
+    if (parsed.data.callSessionId) {
+      const { data: podeOuvir, error: acessoErr } = await supabase.rpc('ligacao_ouvivel', { p_ligacao: parsed.data.callSessionId });
+      if (acessoErr) throw acessoErr;
+      if (podeOuvir !== true) {
+        return new Response(JSON.stringify({ code: "NOT_FOUND", error: 'Ligação não encontrada' }), { status: 404, headers: { ...cors, 'Content-Type': 'application/json' } });
+      }
+    }
+
     const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
     if (!DEEPSEEK_API_KEY) {
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });

@@ -13,6 +13,11 @@
  *
  * Falha de verificacao bloqueia a ligacao (fail-closed): sem resposta da lista
  * de nao-perturbe nao existe prova de que o numero pode receber a chamada.
+ *
+ * Etapa 424: esta consulta e AVISO ao atendente, nao a barreira. A decisao de
+ * entregar o contato passou a ser do banco (`public.pode_discar`), porque
+ * navegador modificado contornava esta checagem. Ver
+ * supabase/migrations/20261229200000_discagem_decidida_no_banco.sql.
  */
 
 import { supabase } from '@/integrations/supabase/client';

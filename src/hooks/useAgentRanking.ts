@@ -161,7 +161,13 @@ export function useAgentRanking() {
       performance_target: editingGoals.performance_target,
     }, { onConflict: 'agent_name' });
 
-    if (error) { toast.error('Erro ao salvar metas'); logger.error('Error saving goals:', error); return; }
+    if (error) {
+      // 42501: o banco so aceita o gestor direto da pessoa ou o administrador.
+      if (error.code === '42501') toast.error('Só o gestor direto ou o administrador muda a meta desta pessoa');
+      else toast.error('Erro ao salvar metas');
+      logger.error('Error saving goals:', error);
+      return;
+    }
     toast.success('Metas salvas', {
       description: `${editingGoals.agent_name}: ${editingGoals.calls_target} chamadas, nota ${editingGoals.satisfaction_target}, performance ${editingGoals.performance_target}`,
     });
@@ -172,7 +178,9 @@ export function useAgentRanking() {
 
   const fetchAgentStats = async () => {
     setIsLoading(true);
-    let sessionsQuery = supabase.from('call_sessions').select('agent_name, duration_seconds, status');
+    // As ligacoes antigas (origem_sistema='bitrix') ficam fora do ranking: sao historico, nao producao de agora.
+    let sessionsQuery = supabase.from('call_sessions').select('agent_name, duration_seconds, status')
+      .or('origem_sistema.is.null,origem_sistema.neq.bitrix');
 
     if (period !== 'all') {
       const now = new Date();

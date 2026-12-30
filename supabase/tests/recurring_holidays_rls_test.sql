@@ -20,7 +20,9 @@ do $$
 declare
   v_def text;
 begin
-  v_def := pg_get_functiondef('public.check_calling_hours(text)'::regprocedure);
+  -- A regra mora na sobrecarga que recebe data e hora; a de um argumento so passa
+  -- o relogio do fuso da regiao para ela.
+  v_def := pg_get_functiondef('public.check_calling_hours(text,date,time)'::regprocedure);
 
   if position('recurring' in v_def) = 0 then
     raise exception 'FALHA 1: check_calling_hours nao referencia holidays.recurring';

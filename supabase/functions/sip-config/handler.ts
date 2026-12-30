@@ -8,6 +8,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { SipConfigBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { resolverSenhaDoTrunk } from "../_shared/sip-secret.ts";
+import { requireUser } from "../_shared/auth.ts";
 
 interface TrunkRow {
   id: string;
@@ -30,23 +31,12 @@ export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
 
   try {
-    const authHeader = req.headers.get('Authorization');
-    if (!authHeader) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Missing authorization header' }),
-        { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
+    // E196: a configuracao SIP e do proprio agente, entao basta usuario logado.
+    // O perfil (agent_id) sai com a chave de servico, mas so do id da sessao.
+    const acesso = await requireUser(req);
+    if (acesso instanceof Response) return acesso;
+    const user = acesso.user;
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
-    const supabase = createClient(supabaseUrl, anonKey, {
-      global: { headers: { Authorization: authHeader } },
-    });
-
-    const { data: { user }, error: authError } = await supabase.auth.getUser();
-    if (authError || !user) {
-      return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }),
-        { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
 
     const validation = await validateBody(req, SipConfigBodySchema, buildCorsHeaders(req), { endpoint: 'sip-config' });
     if (validation.errorResponse) return validation.errorResponse;
@@ -113,11 +103,14 @@ export async function handler(req: Request): Promise<Response> {
 
       const payload: Record<string, unknown> = {
         configured: true, server: sipServer, username: sipUsername, source: 'legacy',
-      has_password: Boolean(sipPassword),
-      credential_source: 'secret',
+        has_password: Boolean(sipPassword),
+        credential_source: 'secret',
       };
       if (action !== 'check') {
-        payload.password = sipPassword;
+        // E381: a senha do SIP nao sai daqui. O navegador so recebe o lugar onde
+        // ela mora e o nome de quem pede; o valor e usado no servidor, que abre o
+        // WebSocket e assina o registro (sip-websocket).
+        payload.connectable = Boolean(sipPassword);
         payload.transport = 'wss';
         payload.realm = sipServer;
       }
@@ -143,9 +136,8 @@ export async function handler(req: Request): Promise<Response> {
         { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
-    // Etapa 020: a senha NAO vai no corpo. O WebSocket do SIP e aberto pela edge
-    // `sip-websocket`, que resolve o tronco no servidor. Aqui so se confirma que
-    // a credencial existe, para a tela avisar quando falta.
+    // Etapa 020: a senha NAO vai no corpo. Aqui so se confirma que a credencial
+    // existe, para a tela avisar quando falta (E381).
     const credencial = await resolverSenhaDoTrunk(adminClient, chosenTrunk);
 
     return new Response(JSON.stringify({
@@ -153,10 +145,11 @@ export async function handler(req: Request): Promise<Response> {
       has_password: Boolean(credencial),
       credential_source: credencial?.origem ?? null,
       connectable: Boolean(credencial),
-      // O navegador precisa da senha para registrar (o WebSocket do SIP e aberto no
-      // cliente), entao aqui ela continua saindo — mas so para quem e dono da linha.
-      // O Vault protege o valor em repouso e no dump, nao o canal TLS ja aberto.
-      ...(credencial && action !== 'check' ? { password: credencial.senha } : {}),
+      // E381: a senha NAO vai no corpo. A edge confere que a credencial existe no
+      // Vault e o navegador usa o mesmo Authorization para registrar pela
+      // `sip-websocket`, que resolve a senha no servidor a cada sessao. Antes da
+      // correcao o valor saia aqui e qualquer chave de desenvolvimento que abrisse
+      // o painel lia a senha do tronco.
       transport: chosenTrunk.transport,
       realm: chosenTrunk.sip_realm ?? chosenTrunk.sip_server,
     }), { status: 200, headers: { ...cors, 'Content-Type': 'application/json' } });

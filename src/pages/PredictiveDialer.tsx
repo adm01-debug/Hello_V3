@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Gauge, Activity, RefreshCw, Zap } from 'lucide-react';
+import { Gauge, Activity, RefreshCw, Zap, AlertTriangle } from 'lucide-react';
 import { useCampaignPacing, useApplyPacingNow } from '@/hooks/usePredictivePacing';
 
 import { ptBR } from 'date-fns/locale';
@@ -28,7 +28,13 @@ export default function PredictiveDialer() {
     document.title = 'Discador Preditivo · Pacing Automático';
   }, []);
 
-  const { data: campaigns } = useQuery({
+  const {
+    data: campaigns,
+    isLoading: campaignsLoading,
+    isError: campaignsError,
+    refetch: refetchCampaigns,
+    isFetching: campaignsFetching,
+  } = useQuery({
     queryKey: ['dialer-campaigns', 'predictive'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -40,13 +46,14 @@ export default function PredictiveDialer() {
       return (data ?? []) as Campaign[];
     },
     refetchInterval: 15_000,
+    retry: 1,
   });
 
   useEffect(() => {
     if (!selectedId && campaigns?.length) setSelectedId(campaigns[0].id);
   }, [campaigns, selectedId]);
 
-  const { data: pacing } = useCampaignPacing(selectedId);
+  const { data: pacing, isError: pacingError, isLoading: pacingLoading, refetch: refetchPacing } = useCampaignPacing(selectedId);
   const applyNow = useApplyPacingNow();
 
   const abandonPct = pacing ? Number(pacing.abandon_rate) * 100 : 0;
@@ -86,7 +93,49 @@ export default function PredictiveDialer() {
         </div>
       </header>
 
-      {!pacing ? (
+      {campaignsError ? (
+        <Card role="alert" className="border-destructive">
+          <CardContent className="py-12 flex flex-col items-center text-center text-destructive">
+            <AlertTriangle className="h-10 w-10 mb-3 opacity-60" />
+            <p className="font-medium">Não foi possível ler as campanhas preditivas</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              As campanhas continuam salvas; a leitura falhou. O pacing não é exibido sem os dados.
+            </p>
+            <Button
+              variant="outline"
+              className="mt-4 gap-2"
+              onClick={() => refetchCampaigns()}
+              disabled={campaignsFetching}
+            >
+              <RefreshCw className={`h-4 w-4 ${campaignsFetching ? 'animate-spin' : ''}`} />
+              Tentar de novo
+            </Button>
+          </CardContent>
+        </Card>
+      ) : campaignsLoading ? (
+        <Card>
+          <CardContent className="py-12 text-center text-muted-foreground">Carregando campanhas…</CardContent>
+        </Card>
+      ) : pacingError ? (
+        <Card role="alert" className="border-destructive">
+          <CardContent className="py-12 flex flex-col items-center text-center text-destructive">
+            <AlertTriangle className="h-10 w-10 mb-3 opacity-60" />
+            <p className="font-medium">Não foi possível calcular o pacing</p>
+            <p className="text-sm text-muted-foreground mt-1">
+              A campanha não foi alterada; apenas a leitura dos indicadores falhou.
+            </p>
+            <Button
+              variant="outline"
+              className="mt-4 gap-2"
+              onClick={() => refetchPacing()}
+              disabled={pacingLoading}
+            >
+              <RefreshCw className={`h-4 w-4 ${pacingLoading ? 'animate-spin' : ''}`} />
+              Tentar de novo
+            </Button>
+          </CardContent>
+        </Card>
+      ) : !pacing ? (
         <Card>
           <CardContent className="py-12 text-center text-muted-foreground">
             {campaigns?.length === 0

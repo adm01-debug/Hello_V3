@@ -62,15 +62,34 @@ permissions:
   contents: read
   issues: write
 
+# So o disparo manual grava em producao, um por vez. O GitHub guarda um pedido em espera por grupo: com todos no mesmo,
+# a verificacao de uma PR derrubava a aplicacao que esperava a vez (27/12/2026). Por isso cada PR, e o agendamento, tem o
+# proprio grupo. Ainda vale: dispare uma aplicacao e espere terminar antes da proxima.
 concurrency:
-  group: migrations-producao
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'workflow_dispatch' && 'migrations-producao' || format('migrations-{0}-{1}', github.event_name, github.ref) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   aplicar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Gravar em producao so a partir da main. Sem esta guarda, `ref` (ou uma execucao num ramo) levaria
+      # para o banco uma migration que ainda nao passou por revisao nem por merge. Os modos de leitura
+      # (dry-run, pendentes, verificar, vigia) continuam aceitando qualquer ramo.
+      - name: Recusar gravacao fora da main
+        if: inputs.confirmar == 'APLICAR'
+        env:
+          MOTIVO: ${{ inputs.ref != '' && inputs.ref || github.ref }}
+          TIPO: ${{ inputs.ref != '' && 'input ref' || 'ramo da execucao' }}
+        run: |
+          set -euo pipefail
+          if [ "$MOTIVO" != "refs/heads/main" ] && [ "$MOTIVO" != "main" ]; then
+            echo "::error::Recusado: com confirmar=APLICAR so a main grava em producao; veio $TIPO '$MOTIVO'. Rode de novo com ref=main depois do merge."
+            exit 1
+          fi
+          echo "alvo ok: main"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.ref || github.ref }}

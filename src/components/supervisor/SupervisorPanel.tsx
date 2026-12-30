@@ -1,5 +1,6 @@
 import { AlertTriangle } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { AvisoDeEquipe } from '@/components/calls/AvisoDeEquipe';
 import { useSupervisorPanel } from '@/hooks/useSupervisorPanel';
 import { ActiveCallsList } from './panel/ActiveCallsList';
 import { BargeInBanner } from './panel/BargeInBanner';
@@ -15,6 +16,7 @@ export const SupervisorPanel = () => {
     <Card className="h-full">
       <PanelHeader s={s} />
       <CardContent className="space-y-4">
+        <AvisoDeEquipe />
         {s.erroLeitura && (
           <div
             role="alert"

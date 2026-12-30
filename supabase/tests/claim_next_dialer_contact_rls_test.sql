@@ -24,10 +24,10 @@ begin
   select p.prosecdef, p.proconfig into v_secdef, v_cfg
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and p.proname = 'claim_next_dialer_contact'
-     and pg_get_function_identity_arguments(p.oid) = 'p_campaign_id uuid';
+     and pg_get_function_identity_arguments(p.oid) = 'p_campaign_id uuid, p_agora timestamp with time zone';
 
   if not found then
-    raise exception 'FALHA 1: public.claim_next_dialer_contact(uuid) nao existe: o discador continua fazendo leitura e escrita em duas idas ao banco';
+    raise exception 'FALHA 1: public.claim_next_dialer_contact(uuid, timestamptz) nao existe: o discador continua fazendo leitura e escrita em duas idas ao banco';
   end if;
   if not v_secdef then
     raise exception 'FALHA 1: claim_next_dialer_contact nao e SECURITY DEFINER: sem isso o UPDATE roda sob RLS e o FOR UPDATE SKIP LOCKED nao garante a reserva';
@@ -36,7 +36,7 @@ begin
     raise exception 'FALHA 1: claim_next_dialer_contact sem search_path fixo (risco de hijack em SECURITY DEFINER)';
   end if;
 
-  v_anon := has_function_privilege('anon', 'public.claim_next_dialer_contact(uuid)', 'execute');
+  v_anon := has_function_privilege('anon', 'public.claim_next_dialer_contact(uuid, timestamptz)', 'execute');
   if v_anon then
     raise exception 'FALHA 1: anon pode executar claim_next_dialer_contact: qualquer visitante reservaria contatos da operacao';
   end if;
@@ -55,6 +55,7 @@ declare
   v_c2 public.dialer_queue;
   v_c3 public.dialer_queue;
   v_ids uuid[];
+  v_agora timestamptz;
 begin
   for r in select u.id from auth.users u order by u.created_at limit 200 loop
     perform set_config('request.jwt.claims', json_build_object('sub', r.id)::text, true);
@@ -67,6 +68,28 @@ begin
     raise notice '2/5 pulado: nenhum usuario nao-admin em auth.users';
     return;
   end if;
+
+  -- Sem janela legal ativa ninguem disca (fail-closed), e o discador so roda
+  -- dentro da janela. A sonda abre a janela para o dia inteiro, como uma
+  -- operacao que disca 24h: sem isso a reivindicacao para, e o que se quer
+  -- provar aqui e a reserva, nao o horario (que tem sonda propria).
+  insert into public.calling_hours_config (
+    region_code, region_name, timezone,
+    weekday_start, weekday_end, saturday_start, saturday_end,
+    sunday_allowed, sunday_start, sunday_end, holidays_allowed, is_active
+  ) values (
+    'BR', 'Brasil', 'America/Sao_Paulo',
+    '00:00'::time, '23:59'::time, '00:00'::time, '23:59'::time,
+    true, '00:00'::time, '23:59'::time, true, true
+  )
+  on conflict (region_code) do update
+     set weekday_start = '00:00'::time, weekday_end = '23:59'::time,
+         saturday_start = '00:00'::time, saturday_end = '23:59'::time,
+         sunday_allowed = true, sunday_start = '00:00'::time, sunday_end = '23:59'::time,
+         holidays_allowed = true, is_active = true;
+
+  -- Feriado de hoje nao bloqueia a sonda.
+  delete from public.holidays where date = current_date;
 
   insert into public.dialer_campaigns (name) values ('gate-079')
   returning id into v_camp;
@@ -83,8 +106,13 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', v_user)::text, true);
   execute 'set local role authenticated';
 
+  -- Horario fixo dentro da janela legal: a decisao de discar depende do relogio
+  -- e este teste roda no banco descartavel a qualquer hora (falhava a noite com
+  -- "a reserva devolveu <NULL>"). 10h de uma terca-feira comum nao e feriado.
+  v_agora := timestamptz '2026-01-06 10:00:00-03';
+
   -- 2/5: respeita prioridade (10 antes de 0) e ignora o que nao esta pendente.
-  execute 'select * from public.claim_next_dialer_contact($1)' into v_c1 using v_camp;
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c1 using v_camp, v_agora;
   execute 'reset role';
   if v_c1.id is distinct from v_alta then
     raise exception 'FALHA 2: a reserva devolveu % (esperado o contato de maior prioridade %)', v_c1.id, v_alta;
@@ -97,7 +125,7 @@ begin
   -- 3/5: a segunda reserva pega OUTRO contato (nunca o mesmo).
   perform set_config('request.jwt.claims', json_build_object('sub', v_user)::text, true);
   execute 'set local role authenticated';
-  execute 'select * from public.claim_next_dialer_contact($1)' into v_c2 using v_camp;
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c2 using v_camp, v_agora;
   execute 'reset role';
   if v_c2.id is distinct from v_baixa then
     raise exception 'FALHA 3: a segunda reserva devolveu % (esperado o outro pendente %) — risco de duas ligacoes para o mesmo cliente', v_c2.id, v_baixa;
@@ -121,7 +149,7 @@ begin
   -- 5/5: sem pendente elegivel a reserva devolve vazio (nao insiste nem repete).
   perform set_config('request.jwt.claims', json_build_object('sub', v_user)::text, true);
   execute 'set local role authenticated';
-  execute 'select * from public.claim_next_dialer_contact($1)' into v_c3 using v_camp;
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c3 using v_camp, v_agora;
   execute 'reset role';
   if v_c3.id is not null then
     raise exception 'FALHA 5: a reserva devolveu % mesmo sem contato pendente elegivel (o nao pendente e a retentativa futura nao podem ser discados)', v_c3.id;
@@ -131,7 +159,7 @@ begin
   begin
     perform set_config('request.jwt.claims', '', true);
     execute 'set local role anon';
-    execute 'select * from public.claim_next_dialer_contact($1)' into v_c3 using v_camp;
+    execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c3 using v_camp, v_agora;
     execute 'reset role';
     if v_c3.id is not null then
       raise exception 'FALHA 5: anon reservou o contato %', v_c3.id;

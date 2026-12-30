@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMFA } from '@/hooks/useMFA';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Badge } from '@/components/ui/badge';
@@ -17,6 +17,9 @@ import { TotpCard } from './two-factor/TotpCard';
 import { SmsCard } from './two-factor/SmsCard';
 import { BackupCodesCard } from './two-factor/BackupCodesCard';
 import { DevicesCard } from './two-factor/DevicesCard';
+import { ConfirmLoginCard } from './two-factor/ConfirmLoginCard';
+import { supabase } from '@/integrations/supabase/client';
+import { useNavigate } from 'react-router-dom';
 
 type EnrollmentType = 'totp' | 'phone';
 
@@ -52,6 +55,31 @@ export default function TwoFactorAuth() {
   const [backupCodes, setBackupCodes] = useState<string[]>([]);
   const [showBackupCodes, setShowBackupCodes] = useState(false);
   const [verifying, setVerifying] = useState(false);
+  const [precisaConfirmar, setPrecisaConfirmar] = useState(false);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    let ativo = true;
+    supabase.auth.mfa.getAuthenticatorAssuranceLevel().then(({ data }) => {
+      if (ativo) setPrecisaConfirmar(data?.nextLevel === 'aal2' && data.currentLevel !== 'aal2');
+    }).catch(() => { /* sem leitura, segue o cadastro normal */ });
+    return () => { ativo = false; };
+  }, []);
+
+  const confirmLoginFactorId = factors.find((f) => f.status === 'verified')?.id ?? '';
+
+  const confirmarLogin = async () => {
+    if (!confirmLoginFactorId || verificationCode.length !== 6) return;
+    setVerifying(true);
+    const ok = await verifyFactor(confirmLoginFactorId, verificationCode);
+    setVerifying(false);
+    if (ok !== true) return;
+    const { data } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (data?.currentLevel === 'aal2') {
+      setVerificationCode('');
+      navigate('/inicio', { replace: true });
+    }
+  };
 
   const startTOTPEnrollment = async () => {
     const result = await enrollTOTP('CallCenter Pro Authenticator');
@@ -81,7 +109,7 @@ export default function TwoFactorAuth() {
     if (!enrollmentData?.factorId || verificationCode.length !== 6) return;
     setVerifying(true);
     const success = await verifyFactor(enrollmentData.factorId, verificationCode);
-    if (success) {
+    if (success === true) {
       await saveSettings({
         mfa_enabled: true,
         mfa_method:
@@ -174,6 +202,15 @@ export default function TwoFactorAuth() {
       />
 
       <Tabs defaultValue="setup" className="space-y-4">
+        {precisaConfirmar && (
+          <ConfirmLoginCard
+            factorId={confirmLoginFactorId}
+            code={verificationCode}
+            onCodeChange={setVerificationCode}
+            onConfirm={confirmarLogin}
+            verifying={verifying}
+          />
+        )}
         <TabsList>
           <TabsTrigger value="setup">Configuração</TabsTrigger>
           <TabsTrigger value="backup">Códigos de Backup</TabsTrigger>

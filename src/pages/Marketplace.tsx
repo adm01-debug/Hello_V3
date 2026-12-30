@@ -11,7 +11,6 @@ import {
   Radio,
   Bot,
   Mic,
-  BarChart3,
   ArrowRight,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -83,14 +82,6 @@ const INTEGRATIONS: Integration[] = [
     category: "IA",
     description: "Sumário de chamadas, coaching e reescrita de mensagens via Lovable AI Gateway.",
     icon: Bot,
-    status: "disponivel",
-  },
-  {
-    slug: "data-lake",
-    name: "Data Lake (export NDJSON)",
-    category: "Analytics",
-    description: "Export incremental de chamadas, métricas e transcrições em NDJSON, pronto para carga no seu warehouse.",
-    icon: BarChart3,
     status: "disponivel",
   },
 ];

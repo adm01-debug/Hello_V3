@@ -48,9 +48,10 @@ const TRONCOS = [
 ];
 
 // Antes da validacao a edge exige Bearer, usuario e papel admin (handler.ts:18-48):
-// sem o `is_admin_user` verdadeiro o teste pararia em 403 e nenhum 422 seria visto.
+// E196: sem papel admin em `get_user_role` o teste pararia em 403 e nenhum 422
+// seria visto.
 const CENARIO = {
-  rpc: { is_admin_user: { body: true } },
+  rpc: { get_user_role: { body: "admin" } },
   tabelas: { voip_trunks: { body: TRONCOS } },
 };
 
@@ -97,8 +98,8 @@ Deno.test("voip-trunks-manage: sem Authorization o corpo invalido ainda devolve 
 
 Deno.test("voip-trunks-manage: sem papel admin o corpo invalido ainda devolve 403, nao 422", async () => {
   const res = await comBackendFalso(
-    // is_admin_user falso e `user_roles` vazio -> 403 (handler.ts:41-47).
-    { rpc: { is_admin_user: { body: false } }, tabelas: { user_roles: { body: null } } },
+    // get_user_role devolve papel sem poder de gestao -> 403.
+    { rpc: { get_user_role: { body: "agent" } } },
     () => handler(post({ action: 42 })) as Promise<Response>,
   );
   assertEquals(res.status, 403);

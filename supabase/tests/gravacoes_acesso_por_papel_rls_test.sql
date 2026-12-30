@@ -102,8 +102,8 @@ begin
   update public.user_profiles set colaborador_origem_id = pg_temp.id('c_ivo') where id = pg_temp.id('ivo');
 
   -- Quatro ligacoes do Hello com audio, uma gravacao sem ligacao.
-  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, started_at, status, duration_seconds)
-  select pg_temp.id('s_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', now(), 'completed', 30
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, started_at, status, duration_seconds)
+  select pg_temp.id('s_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', 'agente:' || pg_temp.id('a_' || p), now(), 'completed', 30
     from unnest(array['ana','beto','caio','edu']) p;
   insert into public.call_recordings (id, call_session_id, file_path)
   select pg_temp.id('r_' || p), pg_temp.id('s_' || p),
@@ -216,18 +216,18 @@ begin
     -- metas e relatorios que somam call_sessions contam so o Hello.
     perform pg_temp.cobrar('ligacoes antigas pela tabela: ' || v_pessoa,
       (select count(*) from public.call_sessions where origem_ref like 'gravtest-%'), 0::bigint);
-    -- A tela de historico (funcao) nao pode mostrar mais do que a tabela mostra. A gestora continua
-    -- vendo as ligacoes do Hello inteiras, como hoje; as antigas nao entram aqui.
+    -- A tela de historico (funcao) nao pode mostrar mais do que a tabela mostra. A gestora ve a propria e a da
+    -- equipe, e o desligado no DP nao ve nada (20261227040000); as antigas nao entram aqui.
     perform pg_temp.cobrar('historico de ' || v_pessoa,
       (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000001')) h
         where (h->>'id')::uuid in (select id from pg_temp.t_ids)),
-      case v_pessoa when 'duda' then 4 when 'gil' then 4 when 'ana' then 1 when 'beto' then 1 when 'caio' then 1 when 'edu' then 1 else 0 end::bigint);
-    -- Transcricao: a de gravacao segue o audio; a feita ao vivo segue a ligacao, como ja era.
+      case v_pessoa when 'duda' then 4 when 'gil' then 2 when 'ana' then 1 when 'beto' then 1 when 'caio' then 1 else 0 end::bigint);
+    -- Transcricao: a de gravacao e a feita ao vivo seguem o audio (20261227030000). O texto ao vivo e do beto.
     perform pg_temp.cobrar('transcricoes de ' || v_pessoa,
       (select count(*) filter (where gravacao_id is not null) || ' de gravacao, ' || count(*) filter (where gravacao_id is null) || ' ao vivo'
          from public.call_transcriptions where text like 'gravtest%'),
       case v_pessoa when 'duda' then '4 de gravacao, 1 ao vivo' when 'ana' then '2 de gravacao, 0 ao vivo'
-        when 'gil' then '2 de gravacao, 1 ao vivo' when 'beto' then '1 de gravacao, 1 ao vivo' else '0 de gravacao, 0 ao vivo' end);
+        when 'gil' then '2 de gravacao, 0 ao vivo' when 'beto' then '1 de gravacao, 1 ao vivo' else '0 de gravacao, 0 ao vivo' end);
     perform pg_temp.cobrar('alterar transcricao de gravacao: ' || v_pessoa,
       pg_temp.tentar('update public.call_transcriptions set text = ''x'' where gravacao_id is not null and text = ''gravtest'''), 'linhas=0');
     perform pg_temp.cobrar('inventar transcricao de gravacao: ' || v_pessoa,
@@ -418,8 +418,8 @@ begin
   perform set_config('role', 'none', true);
 
   -- ---- ligacao sem audio: arquiva com motivo e autor, nao apaga ----------------
-  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, started_at, status, duration_seconds)
-  select pg_temp.id('m_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', now(),
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, started_at, status, duration_seconds)
+  select pg_temp.id('m_' || p), 'Cliente ficticio', '5511900000001', initcap(p) || ' Gravtest', 'agente:' || pg_temp.id('a_' || p), now(),
          case when p = 'caio' then 'active' else 'missed' end, 0
     from unnest(array['ana','beto','caio']) p;
   foreach v_pessoa in array array['ana','gil','duda'] loop
@@ -523,7 +523,7 @@ begin
     (has_table_privilege('authenticated', 'public.gravacao_transcricoes', 'select')),
     (has_function_privilege('authenticated', 'public.gravacao_arquivo(uuid)', 'execute')),
     (has_function_privilege('authenticated', 'public.transcricao_reservar(uuid,uuid)', 'execute')),
-    (has_function_privilege('authenticated', 'public.transcricao_concluir(uuid,uuid,jsonb)', 'execute')),
+    (has_function_privilege('authenticated', 'public.transcricao_concluir(uuid,uuid,jsonb,numeric)', 'execute')),
     (has_function_privilege('anon', 'public.gravacoes_lista_linhas()', 'execute')),
     (has_function_privilege('authenticated', 'public.gravacao_colaboradores_visiveis()', 'execute')),
     (has_function_privilege('authenticated', 'public.dp_ler_superiores()', 'execute'))) x(pode) where pode;
