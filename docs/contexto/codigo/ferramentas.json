@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1687)",
-   "SQL (557)",
-   "Markdown (161)",
+   "SQL (559)",
+   "Markdown (162)",
    "JavaScript (55)",
    "JSON (16)",
    "YAML (13)",
@@ -513,6 +513,11 @@
    "arquivo": "SYSTEM_FEATURES.md",
    "titulo": "📋 Levantamento Completo de Funcionalidades do Sistema",
    "linhas": 362
+  },
+  {
+   "arquivo": "docs/BANCO-FORA-DO-AR.md",
+   "titulo": "Banco fora do ar — as 26 migrations recentes da main, medidas pelo objeto",
+   "linhas": 117
   },
   {
    "arquivo": "docs/CONTEXTO-PARA-AGENTES.md",

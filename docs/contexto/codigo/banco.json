@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 407,
+ "migrations": 408,
  "seeds": [],
  "avisos": [
   "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -40,6 +40,7 @@
   ]
  },
  "views": [
+  "agendador_historico_linhas",
   "evento_fila_saude",
   "financial_impact_daily",
   "gravacoes_lista",
@@ -50,6 +51,7 @@
  ],
  "funcoes": [
   "add_to_dnc",
+  "agendador_arquivar",
   "agent_quality_ranking",
   "apply_migration",
   "apply_predictive_pacing",
@@ -305,6 +307,20 @@
    "evento": "update of is_active",
    "tabela": "active_sessions",
    "funcao": "encerrar_sessoes_do_token"
+  },
+  {
+   "nome": "registro_nao_apaga",
+   "quando": "before",
+   "evento": "delete or update",
+   "tabela": "agendador_historico",
+   "funcao": "registro_recusa_apagar"
+  },
+  {
+   "nome": "registro_nao_trunca",
+   "quando": "before",
+   "evento": "truncate",
+   "tabela": "agendador_historico",
+   "funcao": "registro_recusa_apagar"
   },
   {
    "nome": "medalha_calcula_pontos",
@@ -2063,6 +2079,127 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "agendador_historico": {
+   "colunas": {
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "command": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "database": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dia": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fins": {
+     "tipo": "timestamptz[]",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "inicios": {
+     "tipo": "timestamptz[]",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "jobid": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "pids": {
+     "tipo": "integer[]",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "quantidade": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "return_message": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "runids": {
+     "tipo": "bigint[]",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "username": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_agendador_historico_dia",
+     "colunas": "dia, jobid",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261228100000_historico_do_agendador_arquivado.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [
+    "registro_nao_apaga",
+    "registro_nao_trunca"
+   ],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "agent_badges": {
    "colunas": {

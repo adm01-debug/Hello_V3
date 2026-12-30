@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70aabe612d` · branch `main` · 2026-12-30 22:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2bcad5854e` · branch `main` · 2026-12-30 23:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -617,7 +617,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `permissions` | `name` | obrigatório; único |
 | `permissions` | `module` | obrigatório |
 | `permissions` | `action` | obrigatório |
-| … +1398 linhas — lista completa em `context.json` | | |
+| … +1407 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -763,6 +763,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | nao_apaga | BEFORE DELETE | `transcricoes_antigas` | `gravacao_recusa_apagar` |  |
 | nao_trunca | BEFORE TRUNCATE | `transcricoes_antigas` | `gravacao_recusa_apagar` |  |
 | texto_fixo | BEFORE UPDATE | `transcricoes_antigas` | `gravacao_nao_muda` |  |
+| registro_nao_apaga | BEFORE DELETE OR UPDATE | `agendador_historico` | `registro_recusa_apagar` |  |
+| registro_nao_trunca | BEFORE TRUNCATE | `agendador_historico` | `registro_recusa_apagar` |  |
 | trg_evento_inbox_processar | AFTER INSERT | `evento_inbox` | `evento_inbox_ao_receber` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -990,6 +992,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `outbox_entregas` | `status` | `entregue`, `enviando`, `erro`, `morto`, `pendente` | `pendente` |
 | `gravacao_transcricoes` | `situacao` | `enviando`, `falhou`, `pronta`, `sem_fala`, `sem_texto` |  |
 | `transcricao_gastos` | `situacao` | `cobrado`, `incerto`, `nao_cobrado`, `reservado`, `servico_recusou` | `reservado` |
+| `agendador_historico` | `status` | **livre (sem enum/CHECK)** |  |
 | `acesso_usuario` | `situacao` | **livre (sem enum/CHECK)** |  |
 | `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
 | `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
@@ -1909,6 +1912,7 @@ _nenhum item encontrado_
 | `voip_trunk_senha_pendente` | `select t.id, t.name, t.vault_secret_name, t.sip_password_encrypted is not null as tem_formato_antigo from public.voip_trunks t where t.sip_password_encrypted is not null and (t.vault_secret_name is null or not exists (select 1 from vault.secrets s where s.name = t.vault_secret_name))` |
 | `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
 | `gravacoes_lista` | `select * from public.gravacoes_lista_linhas()` |
+| `agendador_historico_linhas` | `select h.jobid, e.runid, e.job_pid, h.database, h.username, h.command, h.status, h.return_message, e.start_time, e.end_time from public.agendador_historico h cross join lateral unnest(h.runids, h.pids, h.inicios, h.fins) as e(runid, job_pid, start_time, end_time)` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 | `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
 | `evento_inbox_sem_tratador` | `select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id …` |
@@ -2717,6 +2721,9 @@ _nenhum item encontrado_
 | `v_par_fim := case when v_par >= 5 then v_par_fim + least(power(2, least(v_par - 5, 10)), 30) * interval '1 minute' end;` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
 | `where a.email = p_email and a.success and a.created_at > clock_timestamp() - interval '30 days'` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
 | `where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `ELSE interval '6 hours'` | `supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql` |
+| `WHEN v_row.state = 'nunca_executou' THEN interval '24 hours'` | `supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql` |
+| `where start_time < date_trunc('day', now() - interval '30 days', 'UTC')` | `supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql` |
 | `set next_attempt_at = p_agora + interval '1 day',` | `supabase/migrations/20261229200000_discagem_decidida_no_banco.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |

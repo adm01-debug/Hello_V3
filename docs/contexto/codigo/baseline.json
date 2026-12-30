@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "70aabe612d5b12c6e8eea8cd3375e83a1fa3f774",
+  "commit": "2bcad5854eb776e0cdfafa4dafe3cb92b0116752",
   "branch": "main",
-  "data_commit": "2026-12-30T21:57:40Z",
+  "data_commit": "2026-12-30T19:59:51-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2bcad58",
+    "data": "2026-12-30",
+    "assunto": "feat(banco): historico antigo do agendador vai para arquivo em vez de ser apagado (#1017)"
+   },
+   {
+    "sha": "27d16f9",
+    "data": "2026-12-30",
+    "assunto": "docs(garimpo): vereditos medidos de 7 itens C (#1016)"
+   },
    {
     "sha": "70aabe6",
     "data": "2026-12-30",
@@ -121,19 +131,9 @@
     "sha": "9afaa1d",
     "data": "2026-12-30",
     "assunto": "fix(teste): guarda de test.invalid e tipos do backend falso (#992)"
-   },
-   {
-    "sha": "271c8a5",
-    "data": "2026-12-30",
-    "assunto": "test: tipos do teste de papel em verify-voice (E196) (#997)"
-   },
-   {
-    "sha": "4885b2f",
-    "data": "2026-12-29",
-    "assunto": "fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)"
    }
   ],
-  "arquivos_mudados_7d": 579,
+  "arquivos_mudados_7d": 583,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 112
+    "mudancas": 110
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 58
+    "mudancas": 54
    },
    {
     "pasta": "src/components/admin",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 112
+    "mudancas": 110
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 7
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "docs/audits/pendencias-2026-07.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 6
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2518,
+  "arquivos_total": 2521,
   "arquivos_codigo": 1750,
   "linhas_codigo": 233225,
   "rotas": 109,
@@ -325,13 +325,13 @@
   "componentes": 463,
   "hooks": 218,
   "edge_functions": 100,
-  "tabelas": 190,
-  "migrations": 407,
+  "tabelas": 191,
+  "migrations": 408,
   "cron_jobs": 36,
   "testes": 756,
   "workflows": 12,
   "scripts": 56,
-  "docs_md": 161
+  "docs_md": 162
  },
  "por_pasta": {
   "eslint.config.js": {

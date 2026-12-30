@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "70aabe612d5b12c6e8eea8cd3375e83a1fa3f774",
+  "sha": "2bcad5854eb776e0cdfafa4dafe3cb92b0116752",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 22:05 UTC",
-  "files_total": 2568,
-  "code_files": 2308,
-  "code_lines": 288793
+  "generated_at": "2026-12-30 23:01 UTC",
+  "files_total": 2571,
+  "code_files": 2310,
+  "code_lines": 289035
  },
  "version": "1.3.2",
- "facts_hash": "7e217fae3475e90c",
+ "facts_hash": "79c08b67d643a98f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 912,
    ".tsx": 775,
-   ".sql": 557,
+   ".sql": 559,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -15397,6 +15397,114 @@
     "comment": "Texto das ligacoes do sistema anterior. Leitura so por transcricao_antiga(); escrita so pela carga.",
     "origin": "migration"
    },
+   "agendador_historico": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigint generated always as identity primary key",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "dia",
+      "type": "date not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "jobid",
+      "type": "bigint",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "database",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "username",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "command",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "status",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "return_message",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "quantidade",
+      "type": "integer not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "runids",
+      "type": "bigint[] not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "pids",
+      "type": "integer[] not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "inicios",
+      "type": "timestamptz[] not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "fins",
+      "type": "timestamptz[] not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     },
+     {
+      "name": "arquivado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+     }
+    ],
+    "constraints": [
+     "constraint agendador_historico_listas_iguais check ( quantidade > 0 and cardinality(runids) = quantidade and cardinality(pids) = quantidade and cardinality(inicios) = quantidade and cardinality(fins) = quantidade)"
+    ],
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+    "comment": "Execucoes antigas do pg_cron. Uma linha por dia, rotina e resultado; as listas guardam cada execucao, na mesma ordem.",
+    "origin": "migration"
+   },
    "chave_mestra_registro": {
     "columns": [
      {
@@ -25773,6 +25881,24 @@
     "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
    },
    {
+    "name": "registro_nao_apaga",
+    "when": "BEFORE DELETE OR UPDATE",
+    "table": "agendador_historico",
+    "function": "registro_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "name": "registro_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "agendador_historico",
+    "function": "registro_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -27302,13 +27428,12 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261126170000_cron_watchdog.sql",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_row record; v_admin record; v_jobs integer := 0; v_notified integer := 0; v_deleted bigint := 0; v_detalhe text; BEGIN FOR v_row IN SELECT * FROM public.cron_health_rows() WHERE state IN ('falhando', 'parado', 'nunca_executou') LOOP v_jobs := v_jobs + 1; CONTINUE WHEN EXISTS ( SELECT 1 FROM public.notifications WHERE source_type = 'cron_health' AND source_id = v_row.jobname AND created_at > now() - CASE WHEN v_row.state = 'nunca_executou' THEN interval '24 hours' ELSE interval '6 hours' END ); v_detalhe := CASE v_row.state WHEN 'falhando' THEN 'A última execução falhou (' || COALESCE(v_row.last_status, 'sem status') || ')' || CASE WHEN v_row.failures_24h > 0 THEN ' — ' || v_row.fai …",
+    "body": "DECLARE v_row record; v_admin record; v_jobs integer := 0; v_notified integer := 0; v_arquivadas bigint; v_detalhe text; BEGIN FOR v_row IN SELECT * FROM public.cron_health_rows() WHERE state IN ('falhando', 'parado', 'nunca_executou') LOOP v_jobs := v_jobs + 1; CONTINUE WHEN EXISTS ( SELECT 1 FROM public.notifications WHERE source_type = 'cron_health' AND source_id = v_row.jobname AND created_at > now() - CASE WHEN v_row.state = 'nunca_executou' THEN interval '24 hours' ELSE interval '6 hours' END ); v_detalhe := CASE v_row.state WHEN 'falhando' THEN 'A última execução falhou (' || COALESCE(v_row.last_status, 'sem status') || ')' || CASE WHEN v_row.failures_24h > 0 THEN ' — ' || v_row.failu …",
     "raises": [],
     "tables": [
-     "cron",
      "cron_health_rows",
      "notifications",
      "user_profiles",
@@ -28655,6 +28780,17 @@
     "raises": [
      "%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)"
     ],
+    "tables": []
+   },
+   "agendador_arquivar": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select 0::bigint",
+    "raises": [],
     "tables": []
    },
    "chaves_mestras_aplicar": {
@@ -34055,6 +34191,14 @@
     "src": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql"
    },
    {
+    "name": "idx_agendador_historico_dia",
+    "table": "agendador_historico",
+    "columns": "dia, jobid",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -34780,6 +34924,10 @@
     "body": "select * from public.gravacoes_lista_linhas()",
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
+   "agendador_historico_linhas": {
+    "body": "select h.jobid, e.runid, e.job_pid, h.database, h.username, h.command, h.status, h.return_message, e.start_time, e.end_time from public.agendador_historico h cross join lateral unnest(h.runids, h.pids, h.inicios, h.fins) as e(runid, job_pid, start_time, end_time)",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
@@ -35203,6 +35351,7 @@
    "supabase/migrations/20261227110000_registro_guarda_anterior.sql",
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+   "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
    "supabase/migrations/20261229100000_numeros_e_segredos.sql",
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229111000_atendente_por_codigo.sql",
@@ -35345,6 +35494,7 @@
    "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
    "supabase/voltas/20261227_texto_segue_o_audio.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
+   "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
    "supabase/voltas/20261229_atendente_por_codigo.sql",
    "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
    "supabase/voltas/20261229_discagem_normalizacao_telefone.sql",
@@ -35536,6 +35686,7 @@
    "gravacao_escutas": "enabled",
    "ia_uso_diario": "enabled",
    "transcricoes_antigas": "enabled",
+   "agendador_historico": "enabled",
    "indicadores_360_chaves": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
@@ -38956,6 +39107,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "agendador_historico",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "agendador_historico",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agendador_historico_linhas",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "agendador_historico_linhas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agendador_arquivar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_health",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_health",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "gravacao_equipe_direta",
     "objkind": "function",
     "roles": "public, anon",
@@ -41706,6 +41913,7 @@
    "table:transcricoes_antigas": "Texto das ligacoes do sistema anterior. Leitura so por transcricao_antiga(); escrita so pela carga.",
    "column:login_attempts.situacao": "Nulo nas tentativas anteriores a 27/12/2026. indisponivel = o Auth nao respondeu, e nao conta como senha errada.",
    "column:login_attempts.rede": "De onde veio, para contar erros: o proprio IPv4, ou a rede /64 do IPv6. Nula nas tentativas anteriores a 27/12/2026.",
+   "table:agendador_historico": "Execucoes antigas do pg_cron. Uma linha por dia, rotina e resultado; as listas guardam cada execucao, na mesma ordem.",
    "column:agent_badges.pontos_creditados": "Pontos que o banco somou ao dar a medalha. Nulo = medalha anterior a 29/12/2026, sem soma pelo banco.",
    "column:agent_badges.semana_creditada": "Segunda-feira da semana (horario de Brasilia) em que os pontos entraram.",
    "column:agent_goals.atendente_ref": "De quem e: agente:<agents.id>. O banco tira do nome na gravacao; decide quem muda. Nulo = so o administrador.",
@@ -48590,8 +48798,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 407,
-   "lines": 33005,
+   "files": 408,
+   "lines": 33199,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48713,7 +48921,7 @@
   {
    "module": "supabase/tests",
    "files": 112,
-   "lines": 14188,
+   "lines": 14229,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48804,8 +49012,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 25,
-   "lines": 1156,
+   "files": 26,
+   "lines": 1163,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48826,6 +49034,7 @@
     "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
     "supabase/voltas/20261227_texto_segue_o_audio.sql",
     "supabase/voltas/20261227_transcricao_automatica.sql",
+    "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
     "supabase/voltas/20261229_atendente_por_codigo.sql",
     "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
     "supabase/voltas/20261229_discagem_normalizacao_telefone.sql",
@@ -53371,6 +53580,7 @@
    "acesso_delegacao",
    "acesso_papeis",
    "acesso_usuario",
+   "agendador_historico",
    "bitrix_departments",
    "bitrix_users",
    "call_records",
@@ -66724,6 +66934,51 @@
     "rule": "default now()"
    },
    {
+    "table": "agendador_historico",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "agendador_historico",
+    "column": "dia",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "agendador_historico",
+    "column": "quantidade",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "agendador_historico",
+    "column": "runids",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "agendador_historico",
+    "column": "pids",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "agendador_historico",
+    "column": "inicios",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "agendador_historico",
+    "column": "fins",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "agendador_historico",
+    "column": "arquivado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "agendador_historico",
+    "column": "(tabela)",
+    "rule": "constraint agendador_historico_listas_iguais check ( quantidade > 0 and cardinality(runids) = quantidade and cardinality(pids) = quantidade and cardinality(inicios) = quantidade and cardinality(fins) = quantidade)"
+   },
+   {
     "table": "chave_mestra_registro",
     "column": "entidade",
     "rule": "PK"
@@ -75867,6 +76122,18 @@
    {
     "file": "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
     "line": "where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;"
+   },
+   {
+    "file": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+    "line": "ELSE interval '6 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+    "line": "WHEN v_row.state = 'nunca_executou' THEN interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+    "line": "where start_time < date_trunc('day', now() - interval '30 days', 'UTC')"
    },
    {
     "file": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
@@ -105826,6 +106093,24 @@
     "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
    },
    {
+    "name": "registro_nao_apaga",
+    "when": "BEFORE DELETE OR UPDATE",
+    "table": "agendador_historico",
+    "function": "registro_recusa_apagar",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "name": "registro_nao_trunca",
+    "when": "BEFORE TRUNCATE",
+    "table": "agendador_historico",
+    "function": "registro_recusa_apagar",
+    "condition": "",
+    "each": "statement",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
     "name": "trg_evento_inbox_processar",
     "when": "AFTER INSERT",
     "table": "evento_inbox",
@@ -107355,13 +107640,12 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261126170000_cron_watchdog.sql",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_row record; v_admin record; v_jobs integer := 0; v_notified integer := 0; v_deleted bigint := 0; v_detalhe text; BEGIN FOR v_row IN SELECT * FROM public.cron_health_rows() WHERE state IN ('falhando', 'parado', 'nunca_executou') LOOP v_jobs := v_jobs + 1; CONTINUE WHEN EXISTS ( SELECT 1 FROM public.notifications WHERE source_type = 'cron_health' AND source_id = v_row.jobname AND created_at > now() - CASE WHEN v_row.state = 'nunca_executou' THEN interval '24 hours' ELSE interval '6 hours' END ); v_detalhe := CASE v_row.state WHEN 'falhando' THEN 'A última execução falhou (' || COALESCE(v_row.last_status, 'sem status') || ')' || CASE WHEN v_row.failures_24h > 0 THEN ' — ' || v_row.fai …",
+    "body": "DECLARE v_row record; v_admin record; v_jobs integer := 0; v_notified integer := 0; v_arquivadas bigint; v_detalhe text; BEGIN FOR v_row IN SELECT * FROM public.cron_health_rows() WHERE state IN ('falhando', 'parado', 'nunca_executou') LOOP v_jobs := v_jobs + 1; CONTINUE WHEN EXISTS ( SELECT 1 FROM public.notifications WHERE source_type = 'cron_health' AND source_id = v_row.jobname AND created_at > now() - CASE WHEN v_row.state = 'nunca_executou' THEN interval '24 hours' ELSE interval '6 hours' END ); v_detalhe := CASE v_row.state WHEN 'falhando' THEN 'A última execução falhou (' || COALESCE(v_row.last_status, 'sem status') || ')' || CASE WHEN v_row.failures_24h > 0 THEN ' — ' || v_row.failu …",
     "raises": [],
     "tables": [
-     "cron",
      "cron_health_rows",
      "notifications",
      "user_profiles",
@@ -108708,6 +108992,17 @@
     "raises": [
      "%.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026)"
     ],
+    "tables": []
+   },
+   "agendador_arquivar": {
+    "args": "",
+    "returns": "bigint",
+    "lang": "sql",
+    "src": "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "select 0::bigint",
+    "raises": [],
     "tables": []
    },
    "chaves_mestras_aplicar": {
@@ -111282,6 +111577,10 @@
     "body": "select * from public.gravacoes_lista_linhas()",
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
+   "agendador_historico_linhas": {
+    "body": "select h.jobid, e.runid, e.job_pid, h.database, h.username, h.command, h.status, h.return_message, e.start_time, e.end_time from public.agendador_historico h cross join lateral unnest(h.runids, h.pids, h.inicios, h.fins) as e(runid, job_pid, start_time, end_time)",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
@@ -112327,6 +112626,14 @@
      ],
      "default": "reservado",
      "type": "text not null default 'reservado' check (situacao in ('reservado', 'cobrado', 'incerto', 'nao_cobrado', 'servico_recusou'))"
+    },
+    {
+     "table": "agendador_historico",
+     "column": "status",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "text"
     },
     {
      "table": "acesso_usuario",
@@ -113753,6 +114060,13 @@
     "DELETE": [
      "public: auth.uid() = user_id"
     ]
+   },
+   "agendador_historico": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "agent_badges": {
     "rls": "enabled",
@@ -117135,6 +117449,7 @@
    "supabase/migrations/20261227100000_auditoria_recuperada.sql",
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
+   "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
    "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
@@ -117185,6 +117500,7 @@
    "acesso_pode",
    "acesso_tem_papel",
    "add_to_dnc",
+   "agendador_arquivar",
    "agent_quality_ranking",
    "apply_predictive_pacing",
    "assert_voip_trunk_admin",
@@ -120827,6 +121143,62 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "agendador_historico",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "agendador_historico",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agendador_historico_linhas",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "agendador_historico_linhas",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "agendador_arquivar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_cron_health",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_cron_health",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "gravacao_equipe_direta",
     "objkind": "function",
     "roles": "public, anon",
@@ -123562,6 +123934,7 @@
    "transcricoes_antigas": [
     "created_at"
    ],
+   "agendador_historico": [],
    "chave_mestra_registro": [
     "criado_em"
    ],
@@ -124786,6 +125159,7 @@
    "`outbox_entregas.status` tem valores ['entregue', 'enviando', 'erro', 'morto', 'pendente'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`gravacao_transcricoes.situacao` tem valores ['enviando', 'falhou', 'pronta', 'sem_fala', 'sem_texto'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`transcricao_gastos.situacao` tem valores ['cobrado', 'incerto', 'nao_cobrado', 'reservado', 'servico_recusou'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
+   "`agendador_historico.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`tarefa_colunas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
    "`tarefas.status` tem valores ['backlog', 'cancelled', 'doing', 'done', 'todo', 'waiting'] mas nenhum mapa de transições foi encontrado no código — a ordem permitida (ex.: pago → cancelado?) não está declarada.",
@@ -124797,7 +125171,7 @@
    "`_s.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`gravacoes_lista.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`migration_status.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "207/228 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
+   "207/229 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `entity_versions`, `migration_rollbacks`, `contacts`, `call_records`, `queue_items`, `agents`, `call_sessions`, `call_transcriptions`, `call_analyses`, `call_summaries`, `call_alerts`, `agent_goals` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -168841,6 +169215,16 @@
    ],
    "uses_service_role": true
   },
+  "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql": {
+   "path": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+   "lines": 194,
+   "temporal": [
+    "ELSE interval '6 hours'",
+    "WHEN v_row.state = 'nunca_executou' THEN interval '24 hours'",
+    "where start_time < date_trunc('day', now() - interval '30 days', 'UTC')"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261229100000_numeros_e_segredos.sql": {
    "path": "supabase/migrations/20261229100000_numeros_e_segredos.sql",
    "lines": 73
@@ -169078,11 +169462,11 @@
   },
   "supabase/tests/cron_watchdog_rls_test.sql": {
    "path": "supabase/tests/cron_watchdog_rls_test.sql",
-   "lines": 165,
+   "lines": 206,
    "is_test": true,
    "temporal": [
-    "delete from cron.job_run_details where start_time < now() - interval '30 days';",
-    "where start_time < now() - interval '30 days';"
+    "declare v_job bigint; v_movidas bigint; v_dif bigint; v_corte timestamptz := date_trunc('day', now() - interval '30 days', 'UTC');",
+    "v_corte - n * interval '20 minutes', case when n <> 7 then v_corte - n * interval '20 minutes' + interval '1 second' end"
    ]
   },
   "supabase/tests/deal_pipeline_snapshots_rls_test.sql": {
@@ -169782,6 +170166,10 @@
    ],
    "uses_service_role": true
   },
+  "supabase/voltas/20261228_historico_do_agendador_arquivado.sql": {
+   "path": "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
+   "lines": 7
+  },
   "supabase/voltas/20261229_atendente_por_codigo.sql": {
    "path": "supabase/voltas/20261229_atendente_por_codigo.sql",
    "lines": 58
@@ -170131,10 +170519,32 @@
   }
  },
  "git": {
-  "sha": "70aabe612d5b12c6e8eea8cd3375e83a1fa3f774",
+  "sha": "2bcad5854eb776e0cdfafa4dafe3cb92b0116752",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2bcad58",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(banco): historico antigo do agendador vai para arquivo em vez de ser apagado (#1017)",
+    "files": [
+     "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/cron_watchdog_rls_test.sql",
+     "supabase/voltas/20261228_historico_do_agendador_arquivado.sql"
+    ]
+   },
+   {
+    "sha": "27d16f9",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): vereditos medidos de 7 itens C (#1016)",
+    "files": [
+     "docs/BANCO-FORA-DO-AR.md",
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "70aabe6",
     "date": "2026-12-30",
@@ -170565,36 +170975,12 @@
      "supabase/tests/exportacao_diaria_parada_rls_test.sql",
      "supabase/voltas/20261229_exportacao_diaria_parada.sql"
     ]
-   },
-   {
-    "sha": "d34bdbc",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "doc: runbook de reversao de migration com o ensaio de 29/12 (#985)",
-    "files": [
-     "docs/runbooks/reversao-de-migration.md"
-    ]
-   },
-   {
-    "sha": "dea466c",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix: senha sozinha nao entra mais em conta com segundo fator (#984)",
-    "files": [
-     "src/hooks/__tests__/useMFA.coverage.test.tsx",
-     "src/hooks/useMFA.ts",
-     "src/pages/Login.tsx",
-     "src/pages/TwoFactorAuth.tsx",
-     "src/pages/__tests__/Login.lockout.test.tsx",
-     "src/pages/__tests__/TwoFactorAuth.test.tsx",
-     "src/pages/two-factor/ConfirmLoginCard.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/manifest.json",
-    5
+    6
    ],
    [
     "docs/edge-functions/README.md",
@@ -170611,6 +170997,10 @@
    [
     "bun.lock",
     3
+   ],
+   [
+    "docs/garimpo/INVENTARIO.md",
+    2
    ],
    [
     "supabase/functions/translate-summary/handler.ts",
@@ -170649,27 +171039,23 @@
     2
    ],
    [
+    "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+    1
+   ],
+   [
+    "supabase/tests/cron_watchdog_rls_test.sql",
+    1
+   ],
+   [
+    "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
+    1
+   ],
+   [
+    "docs/BANCO-FORA-DO-AR.md",
+    1
+   ],
+   [
     "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
-    1
-   ],
-   [
-    "supabase/tests/lead_captado_do_hello_rls_test.sql",
-    1
-   ],
-   [
-    "supabase/voltas/20261230_lead_captado_do_hello.sql",
-    1
-   ],
-   [
-    "src/components/callbacks/ScheduledCallbacksList.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useScheduledCallbacks.ts",
     1
    ]
   ]
