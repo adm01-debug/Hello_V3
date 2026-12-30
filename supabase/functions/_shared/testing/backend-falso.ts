@@ -92,7 +92,7 @@ export async function comBackendFalso<T>(
       const padrao = rpc[1] === 'get_user_role'
         ? { body: 'agent' }
         : { body: { allowed: true, remaining: 9, permitido: true } };
-      const r = cenario.rpc?.[rpc[1]] ?? padrao;
+      const r: { status?: number; body?: unknown } = cenario.rpc?.[rpc[1]] ?? padrao;
       return json(r.body ?? {}, r.status ?? 200);
     }
 

@@ -23,7 +23,7 @@ const TABELAS = {
   },
 };
 
-function post(campos: Record<string, string>, comBearer = true): Request {
+function post(campos: { user_id?: string; agent_id?: string }, comBearer = true): Request {
   return new Request(URL_FN, {
     method: "POST",
     headers: {
@@ -34,7 +34,7 @@ function post(campos: Record<string, string>, comBearer = true): Request {
   });
 }
 
-function chamar(papel: string | null, campos: Record<string, string>, comBearer = true): Promise<Response> {
+function chamar(papel: string | null, campos: { user_id?: string; agent_id?: string }, comBearer = true): Promise<Response> {
   return comBackendFalso(
     {
       usuario: { id: "u-teste-1", email: "chamador@exemplo.com" },
