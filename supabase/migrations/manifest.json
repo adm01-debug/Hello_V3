@@ -811,9 +811,32 @@
       "observacao": "useDashboardLayout.ts so persistia em localStorage (docs/estado/hooks-parte1.md achado 5); adiciona coluna JSONB para sincronizar o layout de widgets entre dispositivos, no mesmo padrao das demais colunas de user_preferences."
     },
     {
-      "arquivo": "20261212170000_expurgar_dados_de_teste.sql",
+      "arquivo": "20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
       "objetos": [],
-      "observacao": "DML puro, sem DDL. Apaga o que a ferramenta de teste de carga e o botao 'Criar Testes' da Central de Alertas gravaram em producao, medido em 2026-12-12: 100 call_sessions com agent_name 'Load Test Bot', 100 contacts com source 'load_test', 100 deals 'Load Test Deal', 100 audit_logs com details msg 'Global load test automated run' e 1 call_session 'Cliente Teste'/'Agente Teste'. Seleciona por assinatura literal (nenhum registro real usa esses nomes); idempotente, DELETE afeta 0 linhas se os dados ja estiverem limpos."
+      "observacao": "Remocao de tres tabelas (password_reset_tokens, email_verification_tokens, queue_skill_requirements). Aqui a conferencia e a ausencia: medido em producao em 2026-12-12, nenhuma das tres existe em information_schema.tables de public."
+    },
+    {
+      "arquivo": "20261212120000_guard_ultimo_admin.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "user_roles_guard_ultimo_admin"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "trg_user_roles_guard_ultimo_admin"
+        }
+      ]
+    },
+    {
+      "arquivo": "20261212130000_guard_agent_id_em_user_profiles.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "prevent_role_escalation"
+        }
+      ],
+      "observacao": "CREATE OR REPLACE de funcao que ja existia (prevent_role_escalation): o objeto nao e exclusivo desta migration, a evidencia da mudanca e o ramo de agent_id no corpo."
     },
     {
       "arquivo": "20261212150000_reagendar_jobs_manutencao.sql",
@@ -886,6 +909,16 @@
       "observacao": "Jobs de manutencao versionados em 2026-07 estavam registrados como aplicados mas ausentes de cron.job; a migration os reagenda (um VACUUM por job, porque pg_cron aceita um statement) e cria daily-indices-sem-uso, o retrato diario que registrar_indices_sem_uso() prometia desde a etapa 294 e nenhum job chamava."
     },
     {
+      "arquivo": "20261212160000_seed_base_conhecimento.sql",
+      "objetos": [],
+      "observacao": "Seed idempotente por slug, sem objeto de schema a conferir. Medido em producao em 2026-12-12: 5 categorias (uma por slug do seed) e 16 artigos publicados."
+    },
+    {
+      "arquivo": "20261212170000_expurgar_dados_de_teste.sql",
+      "objetos": [],
+      "observacao": "DML puro, sem DDL. Apaga o que a ferramenta de teste de carga e o botao 'Criar Testes' da Central de Alertas gravaram em producao, medido em 2026-12-12: 100 call_sessions com agent_name 'Load Test Bot', 100 contacts com source 'load_test', 100 deals 'Load Test Deal', 100 audit_logs com details msg 'Global load test automated run' e 1 call_session 'Cliente Teste'/'Agente Teste'. Seleciona por assinatura literal (nenhum registro real usa esses nomes); idempotente, DELETE afeta 0 linhas se os dados ja estiverem limpos."
+    },
+    {
       "arquivo": "20261212180000_sync_colaboradores_dp_no_banco.sql",
       "objetos": [
         {
@@ -921,39 +954,6 @@
         }
       ],
       "observacao": "useVoipAutoRemediation.ts so emitia toast e a sugestao de reconectar o SIP morria com a sessao do navegador (docs/audits/auditoria-pendencias-2026-12-05.md item H2-12); o hook agora grava a trilha em voip_recommendation_actions com outcome suggested/applied/dismissed e a acao reconnect_sip entra no CHECK de action_type."
-    },
-    {
-      "arquivo": "20261211140000_drop_tabelas_sem_consumidor_etapa149.sql",
-      "objetos": [],
-      "observacao": "Remocao de tres tabelas (password_reset_tokens, email_verification_tokens, queue_skill_requirements). Aqui a conferencia e a ausencia: medido em producao em 2026-12-12, nenhuma das tres existe em information_schema.tables de public."
-    },
-    {
-      "arquivo": "20261212120000_guard_ultimo_admin.sql",
-      "objetos": [
-        {
-          "tipo": "funcao",
-          "nome": "user_roles_guard_ultimo_admin"
-        },
-        {
-          "tipo": "trigger",
-          "nome": "trg_user_roles_guard_ultimo_admin"
-        }
-      ]
-    },
-    {
-      "arquivo": "20261212130000_guard_agent_id_em_user_profiles.sql",
-      "objetos": [
-        {
-          "tipo": "funcao",
-          "nome": "prevent_role_escalation"
-        }
-      ],
-      "observacao": "CREATE OR REPLACE de funcao que ja existia (prevent_role_escalation): o objeto nao e exclusivo desta migration, a evidencia da mudanca e o ramo de agent_id no corpo."
-    },
-    {
-      "arquivo": "20261212160000_seed_base_conhecimento.sql",
-      "objetos": [],
-      "observacao": "Seed idempotente por slug, sem objeto de schema a conferir. Medido em producao em 2026-12-12: 5 categorias (uma por slug do seed) e 16 artigos publicados."
     },
     {
       "arquivo": "20261213120000_dp_ler_colaboradores_nivel_hierarquico.sql",
@@ -1190,24 +1190,30 @@
       "observacao": "Avaliacao em rascunho pode ser gravada pelo servidor. Aplicar antes de publicar score-call e auto-scorecard."
     },
     {
-      "arquivo": "20261227085000_limpeza_diaria_pausada.sql",
+      "arquivo": "20261227070000_transcricao_automatica.sql",
       "objetos": [
         {
-          "tipo": "cron",
-          "nome": "daily-cleanup-old-logs"
-        }
-      ],
-      "observacao": "Plano B da 20261227090000: pausa a limpeza da noite. A 20261227090000 religa."
-    },
-    {
-      "arquivo": "20261227090000_registro_travado.sql",
-      "objetos": [
+          "tipo": "tabela",
+          "nome": "transcricao_gastos"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "transcricao_meses"
+        },
         {
           "tipo": "funcao",
-          "nome": "registro_recusa_apagar"
+          "nome": "transcricao_pendentes"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_config"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "transcricao_conferir_config"
         }
       ],
-      "observacao": "Registro de login, bloqueio, auditoria e seguranca nao se apaga nem com a chave do servidor."
+      "observacao": "Transcricao automatica das ligacoes novas, com teto de US$ por mes. Aplicar antes de publicar a transcribe-recording nova."
     },
     {
       "arquivo": "20261227080000_texto_das_ligacoes_antigas.sql",
@@ -1236,6 +1242,26 @@
       "observacao": "Texto das ligacoes do sistema anterior, com o acesso da gravacao. Nao carrega dado."
     },
     {
+      "arquivo": "20261227085000_limpeza_diaria_pausada.sql",
+      "objetos": [
+        {
+          "tipo": "cron",
+          "nome": "daily-cleanup-old-logs"
+        }
+      ],
+      "observacao": "Plano B da 20261227090000: pausa a limpeza da noite. A 20261227090000 religa."
+    },
+    {
+      "arquivo": "20261227090000_registro_travado.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "registro_recusa_apagar"
+        }
+      ],
+      "observacao": "Registro de login, bloqueio, auditoria e seguranca nao se apaga nem com a chave do servidor."
+    },
+    {
       "arquivo": "20261227100000_auditoria_recuperada.sql",
       "objetos": [
         {
@@ -1258,32 +1284,6 @@
         }
       ],
       "observacao": "Alterar registro de login, bloqueio, auditoria, seguranca ou contador guarda o valor anterior."
-    },
-    {
-      "arquivo": "20261227070000_transcricao_automatica.sql",
-      "objetos": [
-        {
-          "tipo": "tabela",
-          "nome": "transcricao_gastos"
-        },
-        {
-          "tipo": "tabela",
-          "nome": "transcricao_meses"
-        },
-        {
-          "tipo": "funcao",
-          "nome": "transcricao_pendentes"
-        },
-        {
-          "tipo": "funcao",
-          "nome": "transcricao_config"
-        },
-        {
-          "tipo": "funcao",
-          "nome": "transcricao_conferir_config"
-        }
-      ],
-      "observacao": "Transcricao automatica das ligacoes novas, com teto de US$ por mes. Aplicar antes de publicar a transcribe-recording nova."
     },
     {
       "arquivo": "20261227113000_retencao_parada.sql",
@@ -1330,6 +1330,24 @@
         }
       ],
       "observacao": "Senha errada conta por conta e endereco, com teto por conta e por endereco. A tentativa e reservada antes."
+    },
+    {
+      "arquivo": "20261228100000_historico_do_agendador_arquivado.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "agendador_historico"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "agendador_arquivar"
+        },
+        {
+          "tipo": "view",
+          "nome": "agendador_historico_linhas"
+        }
+      ],
+      "observacao": "Regra do dono (27/12/2026): guardar tudo; tabela que pesar vai para arquivo em vez de ser apagada. check_cron_health move os dias inteiros com mais de 30 dias de cron.job_run_details para public.agendador_historico, na mesma transacao. Nada e apagado."
     },
     {
       "arquivo": "20261229100000_numeros_e_segredos.sql",
@@ -1391,18 +1409,18 @@
       ]
     },
     {
-      "arquivo": "20261230153000_lead_captado_numero_desconhecido.sql",
+      "arquivo": "20261229180000_porta_indicadores_360_hello.sql",
       "objetos": [
         {
-          "tipo": "funcao",
-          "nome": "publica_lead_captado"
+          "tipo": "tabela",
+          "nome": "indicadores_360_chaves"
         },
         {
-          "tipo": "trigger",
-          "nome": "z_lead_captado_publica"
+          "tipo": "funcao",
+          "nome": "indicadores_360_hello"
         }
       ],
-      "observacao": "E296: ligacao recebida de numero desconhecido publica lead.captado para o Singu (contrato lead.captado@1, cujo dono inclui Hello_V3). Tambem inclui lead.captado na lista de tipos do destino singu. Volta: supabase/voltas/20261230_lead_captado_numero_desconhecido.sql."
+      "observacao": "Porta de leitura do Promo 360 no modelo da indicadores_360_champions: chave por consumidor (so o hash sha256), funcao SECURITY DEFINER que recusa chave ausente/invalida/desativada/expirada com errcode 42501 (PostgREST devolve 401) e devolve 5 indicadores de call_sessions e ia_uso_diario. Item sem dado nao vai na resposta. Estreia 2027-01-05."
     },
     {
       "arquivo": "20261229200000_discagem_decidida_no_banco.sql",
@@ -1423,20 +1441,6 @@
       "observacao": "normaliza o 55 dos dois lados da lista de nao-perturbe; volta unica em supabase/voltas/20261229_discagem_decidida_no_banco.sql"
     },
     {
-      "arquivo": "20261229180000_porta_indicadores_360_hello.sql",
-      "objetos": [
-        {
-          "tipo": "tabela",
-          "nome": "indicadores_360_chaves"
-        },
-        {
-          "tipo": "funcao",
-          "nome": "indicadores_360_hello"
-        }
-      ],
-      "observacao": "Porta de leitura do Promo 360 no modelo da indicadores_360_champions: chave por consumidor (so o hash sha256), funcao SECURITY DEFINER que recusa chave ausente/invalida/desativada/expirada com errcode 42501 (PostgREST devolve 401) e devolve 5 indicadores de call_sessions e ia_uso_diario. Item sem dado nao vai na resposta. Estreia 2027-01-05."
-    },
-    {
       "arquivo": "20261230120000_lead_captado_do_hello.sql",
       "objetos": [
         {
@@ -1449,6 +1453,20 @@
         }
       ],
       "observacao": "E296: ligacao de entrada sem contato publica lead.captado v1 na outbox (destino singu). Idempotente por lead:<id>:captado; nada se perde se o destino estiver desligado."
+    },
+    {
+      "arquivo": "20261230153000_lead_captado_numero_desconhecido.sql",
+      "objetos": [
+        {
+          "tipo": "funcao",
+          "nome": "publica_lead_captado"
+        },
+        {
+          "tipo": "trigger",
+          "nome": "z_lead_captado_publica"
+        }
+      ],
+      "observacao": "E296: ligacao recebida de numero desconhecido publica lead.captado para o Singu (contrato lead.captado@1, cujo dono inclui Hello_V3). Tambem inclui lead.captado na lista de tipos do destino singu. Volta: supabase/voltas/20261230_lead_captado_numero_desconhecido.sql."
     }
   ],
   "medicao20261209": {

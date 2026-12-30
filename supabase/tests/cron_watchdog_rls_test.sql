@@ -1,5 +1,5 @@
 -- Gate da etapa 231: o vigia de cron precisa classificar job que falha e job que
--- parou, avisar os admins uma vez por janela, manter a retenção do histórico e
+-- parou, avisar os admins uma vez por janela, mandar o histórico antigo para o arquivo e
 -- negar a leitura para quem não é admin.
 --
 -- Tudo roda em transação revertida: a execução simulada e as notificações não
@@ -112,7 +112,7 @@ begin
    where source_type = 'cron_health' and source_id = current_setting('teste.cron_job');
 
   v := public.check_cron_health();
-  if v is null or not (v ? 'jobs_com_problema' and v ? 'notificacoes' and v ? 'linhas_removidas') then
+  if v is null or not (v ? 'jobs_com_problema' and v ? 'notificacoes' and v ? 'linhas_arquivadas') then
     raise exception 'check_cron_health não devolveu o resumo esperado: %', v;
   end if;
   if (v ->> 'jobs_com_problema')::int = 0 then
@@ -146,20 +146,60 @@ begin
   raise notice '7/8 ok: % notificação(ões) de cron para o admin', v_total;
 end $$;
 
--- 8/8: a retenção está implementada e roda sem erro.
+-- 8/8: o histórico antigo muda de lugar e nenhuma execução some nem muda.
+create temp table antes on commit drop as
+  select jobid, runid, job_pid, database, username, command, status, return_message, start_time, end_time
+    from cron.job_run_details where false;
 do $$
-declare v_removidas bigint; v_antigas bigint;
+declare v_job bigint; v_movidas bigint; v_dif bigint; v_corte timestamptz := date_trunc('day', now() - interval '30 days', 'UTC');
 begin
-  select count(*) into v_antigas from cron.job_run_details
-   where start_time < now() - interval '30 days';
+  select jobid into v_job from cron.job limit 1;
+  -- 3 dias, dois resultados, uma sem fim registrado, uma no limite exato do corte.
+  insert into cron.job_run_details (jobid, runid, job_pid, database, username, command, status, return_message, start_time, end_time)
+  select v_job, 900000000 + n, n, 'postgres', current_user, 'select 1',
+         case when n % 5 = 0 then 'failed' else 'succeeded' end, case when n % 5 = 0 then 'erro ' || n % 2 else '1 row' end,
+         v_corte - n * interval '20 minutes', case when n <> 7 then v_corte - n * interval '20 minutes' + interval '1 second' end
+    from generate_series(0, 200) n;
+  insert into antes select jobid, runid, job_pid, database, username, command, status, return_message, start_time, end_time
+    from cron.job_run_details where start_time < v_corte;
 
-  delete from cron.job_run_details where start_time < now() - interval '30 days';
-  get diagnostics v_removidas = row_count;
-
-  if v_removidas <> v_antigas then
-    raise exception 'retenção removeu % de % linhas antigas', v_removidas, v_antigas;
+  v_movidas := (public.check_cron_health() ->> 'linhas_arquivadas')::bigint;
+  if v_movidas is distinct from (select count(*) from antes) or v_movidas < 200 then
+    raise exception 'arquivou %, eram %', v_movidas, (select count(*) from antes);
   end if;
-  raise notice '8/8 ok: retenção de 30 dias removeu % linha(s) antiga(s)', v_removidas;
+  if exists (select 1 from cron.job_run_details where start_time < v_corte) then
+    raise exception 'sobrou execução antiga na origem';
+  end if;
+  if not exists (select 1 from cron.job_run_details where runid = 900000000) then
+    raise exception 'a execução no limite do corte saiu antes da hora';
+  end if;
+  select count(*) into v_dif from (
+    (select * from antes except all select * from public.agendador_historico_linhas)
+    union all
+    (select * from public.agendador_historico_linhas where runid > 900000000 except all select * from antes)) d;
+  if v_dif <> 0 then raise exception '% execuções diferentes depois de arquivar', v_dif; end if;
+  if public.agendador_arquivar() <> 0 then raise exception 'arquivar de novo moveu linha repetida'; end if;
+  raise notice '8/8 ok: % execuções foram para % linhas do arquivo, todas iguais', v_movidas, (select count(*) from public.agendador_historico);
+end $$;
+
+-- O arquivo não se apaga nem se altera, e só o servidor lê.
+do $$
+declare v_cmd text; v_papel text;
+begin
+  foreach v_cmd in array array['delete from public.agendador_historico', 'update public.agendador_historico set status = null', 'truncate public.agendador_historico'] loop
+    begin
+      execute v_cmd;
+      raise exception 'aceitou: %', v_cmd using errcode = 'P0002';
+    exception when insufficient_privilege then null;
+    end;
+  end loop;
+  foreach v_papel in array array['anon', 'authenticated'] loop
+    if has_table_privilege(v_papel, 'public.agendador_historico', 'select') or has_table_privilege(v_papel, 'public.agendador_historico_linhas', 'select')
+       or has_function_privilege(v_papel, 'public.agendador_arquivar()', 'execute') then
+      raise exception '% alcança o arquivo do agendador', v_papel;
+    end if;
+  end loop;
+  raise notice 'ok: arquivo travado e interno';
 end $$;
 
 rollback;
