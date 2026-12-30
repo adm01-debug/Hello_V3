@@ -128,7 +128,24 @@ BEGIN
     RAISE EXCEPTION 'LEAD: ramal incompleto virou lead';
   END IF;
 
-  RAISE NOTICE 'LEAD: ok (contrato, destino, idempotencia, saida, conhecido, curto, permissao, sem_destino)';
+  -- (9) publicacao quebrada de proposito: a LIGACAO grava de qualquer jeito.
+  -- Este e o ponto que o coordenador cobrou: aviso ao Singu nao pode derrubar o
+  -- INSERT em call_sessions. Quebramos so o evento do lead: o insert do
+  -- registro de falha fica impossivel para aquela chave (CHECK). O resto do
+  -- INSERT (ligacao.registrada) segue com eventos_publicar intacto.
+  ALTER TABLE public.evento_publicacao_falha
+    ADD CONSTRAINT _teste_quebra_lead_0009
+    CHECK (chave_negocio IS DISTINCT FROM 'lead:bbbbbbb2-0000-4000-8000-000000000009:captado');
+
+  INSERT INTO public.call_sessions (id, caller_phone, status, direction, started_at)
+  VALUES ('bbbbbbb2-0000-4000-8000-000000000009', '5511944443333', 'completed', 'inbound', now());
+  IF NOT EXISTS (SELECT 1 FROM public.call_sessions
+                  WHERE id = 'bbbbbbb2-0000-4000-8000-000000000009') THEN
+    RAISE EXCEPTION 'LEAD: publicacao quebrada derrubou a ligacao (perda de chamada)';
+  END IF;
+
+  ALTER TABLE public.evento_publicacao_falha DROP CONSTRAINT _teste_quebra_lead_0009;
+  RAISE NOTICE 'LEAD: ok (contrato, destino, idempotencia, saida, conhecido, curto, permissao, sem_destino, publicacao_quebrada)';
 END
 $lead$;
 

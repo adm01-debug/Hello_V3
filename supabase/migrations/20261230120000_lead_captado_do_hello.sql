@@ -33,6 +33,9 @@ set search_path = ''
 as $$
 declare
   v_telefone text := regexp_replace(coalesce(new.caller_phone, ''), '\D', '', 'g');
+  v_falhou boolean := false;
+  v_erro text;
+  v_sqlstate text;
 begin
   if lower(coalesce(new.direction, '')) <> 'inbound'
      or new.contact_id is not null
@@ -40,25 +43,52 @@ begin
     return new;
   end if;
 
-  perform public.eventos_publicar(
-    'lead.captado',
-    'hello',
-    jsonb_strip_nulls(jsonb_build_object(
-      'captado_em',     to_char(new.started_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
-      'origem_sistema', 'hello',
-      'canal',          'telefone',
-      'telefone',       v_telefone,
-      'nome',           nullif(btrim(coalesce(new.caller_name, '')), '')
-    )),
-    jsonb_build_object(
-      'lead_captado_id',     new.id::text,
-      'hello_call_session_id', new.id::text
-    ),
-    -- Uma ligacao de entrada = um aviso. Republicar a mesma ligacao (chamada
-    -- repetida do gatilho, fila reenviada) nao cria lead em dobro.
-    'lead:' || new.id::text || ':captado',
-    1
-  );
+  -- A ligacao e o que nao pode se perder: se a publicacao falhar (outbox
+  -- indisponivel, destino quebrado, dado recusado), registra e segue. O
+  -- INSERT em call_sessions nunca e derrubado por causa do aviso ao Singu.
+  begin
+    perform public.eventos_publicar(
+      'lead.captado',
+      'hello',
+      jsonb_strip_nulls(jsonb_build_object(
+        'captado_em',     to_char(new.started_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
+        'origem_sistema', 'hello',
+        'canal',          'telefone',
+        'telefone',       v_telefone,
+        'nome',           nullif(btrim(coalesce(new.caller_name, '')), '')
+      )),
+      jsonb_build_object(
+        'lead_captado_id',     new.id::text,
+        'hello_call_session_id', new.id::text
+      ),
+      -- Uma ligacao de entrada = um aviso. Republicar a mesma ligacao (chamada
+      -- repetida do gatilho, fila reenviada) nao cria lead em dobro.
+      'lead:' || new.id::text || ':captado',
+      1
+    );
+  exception when others then
+    v_falhou := true;
+    v_erro := sqlerrm;
+    v_sqlstate := sqlstate;
+    raise warning 'lead.captado nao publicado para call_session %: % (%)',
+      new.id, sqlerrm, sqlstate;
+  end;
+
+  -- Registro da falha fora do bloco acima: se ate o registro quebrar, a ligacao
+  -- continua gravando (o warning vai para o log) -- nunca um erro em cascata.
+  if v_falhou then
+    begin
+      insert into public.evento_publicacao_falha (tipo, origem, chave_negocio, motivo, dados, ids)
+      values ('lead.captado', 'hello',
+              'lead:' || new.id::text || ':captado',
+              'gatilho_falhou',
+              jsonb_build_object('erro', v_erro, 'sqlstate', v_sqlstate),
+              jsonb_build_object('lead_captado_id', new.id::text,
+                                 'hello_call_session_id', new.id::text));
+    exception when others then
+      raise warning 'nao foi possivel registrar falha do lead.captado %: %', new.id, sqlerrm;
+    end;
+  end if;
   return new;
 end;
 $$;
