@@ -158,18 +158,14 @@ $volta_comentario$;
 
 -- check_dnc como estava antes da normalizacao (texto exato; sem comentario, como
 -- a producao esta).
--- Texto montado (nao literal) pelo mesmo motivo do claim acima: e exatamente o
--- que a producao tinha antes da normalizacao.
 do $volta_check_dnc$
 begin
-  execute $listanaoperturbe$
-create or replace function public.check_dnc(p_phone text)
+  execute $listanaoperturbe$create or replace function public.check_dnc(p_phone text)
 returns boolean
 language plpgsql
 security definer
 set search_path = public
 as $cd$
-
 DECLARE
   v_normalized TEXT;
   v_in_dnc BOOLEAN;
