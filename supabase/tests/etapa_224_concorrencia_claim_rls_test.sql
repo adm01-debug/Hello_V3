@@ -157,9 +157,13 @@ begin
   end loop;
 
   -- Dispara TODAS antes de esperar: concorrencia de verdade.
+  -- Horario fixo (terca 10h, dentro da janela legal): a reivindicacao so entrega
+  -- contato quando a hora permite discar, e este teste roda no banco descartavel
+  -- a qualquer hora do dia.
   for i in 1..v_n loop
     perform dblink_send_query('etapa224_' || i,
-      format('select count(*) from public.claim_next_dialer_contact(%L)', v_campaign));
+      format('select count(*) from public.claim_next_dialer_contact(%L, timestamptz %L)',
+             v_campaign, '2026-01-06 10:00:00-03'));
   end loop;
 
   for i in 1..v_n loop

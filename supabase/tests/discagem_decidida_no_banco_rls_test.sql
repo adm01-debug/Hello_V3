@@ -12,23 +12,24 @@ begin
   -- Este teste tambem roda na main, antes de a regra existir. La ele nao pode
   -- acusar falha: apenas diz que a regra ainda nao esta no banco. Depois de
   -- aplicada, prova que esta e como se comporta.
-  if to_regprocedure('public.pode_discar(text)') is null then
+  if to_regprocedure('public.pode_discar(text, timestamptz)') is null then
     raise notice 'OK: regra de discagem ainda nao esta no banco (antes da aplicacao)';
     return;
   end if;
 
-  if to_regprocedure('public.claim_next_dialer_contact(uuid)') is null then
-    raise exception 'FALHA 2: public.claim_next_dialer_contact(uuid) nao existe';
+  if to_regprocedure('public.claim_next_dialer_contact(uuid, timestamptz)') is null then
+    raise exception 'FALHA 2: public.claim_next_dialer_contact(uuid, timestamptz) nao existe';
   end if;
 
-  -- Emergencia passa direto, sem consultar lista nem horario.
-  select (public.pode_discar('192') ->> 'can_dial')::boolean into v_emergencia;
+  -- Emergencia passa direto, sem consultar lista nem horario. Horario fixo:
+  -- a regra depende do relogio e o teste roda a qualquer hora.
+  select (public.pode_discar('192', timestamptz '2026-01-06 10:00:00-03') ->> 'can_dial')::boolean into v_emergencia;
   if v_emergencia is not true then
     raise exception 'FALHA 3: 192 (emergencia) deveria estar liberado';
   end if;
 
   -- Numero vazio nunca pode.
-  select (public.pode_discar('') ->> 'can_dial')::boolean into v_ok;
+  select (public.pode_discar('', timestamptz '2026-01-06 10:00:00-03') ->> 'can_dial')::boolean into v_ok;
   if v_ok is not false then
     raise exception 'FALHA 4: numero vazio deveria ser recusado';
   end if;
@@ -43,15 +44,15 @@ begin
   end if;
 
   -- anon nao executa a regra.
-  if has_function_privilege('anon', 'public.pode_discar(text)', 'execute') then
+  if has_function_privilege('anon', 'public.pode_discar(text, timestamptz)', 'execute') then
     raise exception 'FALHA 6: anon pode executar pode_discar';
   end if;
 
   -- Fora da janela legal a campanha inteira espera: a fila nao pode ser mexida.
   -- Dentro da janela, quem consulta a regra precisa ver o motivo da recusa
   -- (`motivo`) para separar bloqueio do contato de espera de horario.
-  if (public.pode_discar('5511990001111') ->> 'motivo') is null
-     and (public.pode_discar('5511990001111') ->> 'can_dial') is distinct from 'true' then
+  if (public.pode_discar('5511990001111', timestamptz '2026-01-06 10:00:00-03') ->> 'motivo') is null
+     and (public.pode_discar('5511990001111', timestamptz '2026-01-06 10:00:00-03') ->> 'can_dial') is distinct from 'true' then
     raise exception 'FALHA 7: recusa sem motivo: nao da para distinguir bloqueio do contato de espera de horario';
   end if;
 

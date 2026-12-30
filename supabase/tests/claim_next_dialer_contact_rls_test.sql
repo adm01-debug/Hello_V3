@@ -24,10 +24,10 @@ begin
   select p.prosecdef, p.proconfig into v_secdef, v_cfg
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
    where n.nspname = 'public' and p.proname = 'claim_next_dialer_contact'
-     and pg_get_function_identity_arguments(p.oid) = 'p_campaign_id uuid';
+     and pg_get_function_identity_arguments(p.oid) = 'p_campaign_id uuid, p_agora timestamp with time zone';
 
   if not found then
-    raise exception 'FALHA 1: public.claim_next_dialer_contact(uuid) nao existe: o discador continua fazendo leitura e escrita em duas idas ao banco';
+    raise exception 'FALHA 1: public.claim_next_dialer_contact(uuid, timestamptz) nao existe: o discador continua fazendo leitura e escrita em duas idas ao banco';
   end if;
   if not v_secdef then
     raise exception 'FALHA 1: claim_next_dialer_contact nao e SECURITY DEFINER: sem isso o UPDATE roda sob RLS e o FOR UPDATE SKIP LOCKED nao garante a reserva';
@@ -36,7 +36,7 @@ begin
     raise exception 'FALHA 1: claim_next_dialer_contact sem search_path fixo (risco de hijack em SECURITY DEFINER)';
   end if;
 
-  v_anon := has_function_privilege('anon', 'public.claim_next_dialer_contact(uuid)', 'execute');
+  v_anon := has_function_privilege('anon', 'public.claim_next_dialer_contact(uuid, timestamptz)', 'execute');
   if v_anon then
     raise exception 'FALHA 1: anon pode executar claim_next_dialer_contact: qualquer visitante reservaria contatos da operacao';
   end if;
@@ -103,7 +103,7 @@ begin
   -- 3/5: a segunda reserva pega OUTRO contato (nunca o mesmo).
   perform set_config('request.jwt.claims', json_build_object('sub', v_user)::text, true);
   execute 'set local role authenticated';
-  execute 'select * from public.claim_next_dialer_contact($1)' into v_c2 using v_camp;
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c2 using v_camp, v_agora;
   execute 'reset role';
   if v_c2.id is distinct from v_baixa then
     raise exception 'FALHA 3: a segunda reserva devolveu % (esperado o outro pendente %) — risco de duas ligacoes para o mesmo cliente', v_c2.id, v_baixa;
@@ -127,7 +127,7 @@ begin
   -- 5/5: sem pendente elegivel a reserva devolve vazio (nao insiste nem repete).
   perform set_config('request.jwt.claims', json_build_object('sub', v_user)::text, true);
   execute 'set local role authenticated';
-  execute 'select * from public.claim_next_dialer_contact($1)' into v_c3 using v_camp;
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c3 using v_camp, v_agora;
   execute 'reset role';
   if v_c3.id is not null then
     raise exception 'FALHA 5: a reserva devolveu % mesmo sem contato pendente elegivel (o nao pendente e a retentativa futura nao podem ser discados)', v_c3.id;
@@ -137,7 +137,7 @@ begin
   begin
     perform set_config('request.jwt.claims', '', true);
     execute 'set local role anon';
-    execute 'select * from public.claim_next_dialer_contact($1)' into v_c3 using v_camp;
+    execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c3 using v_camp, v_agora;
     execute 'reset role';
     if v_c3.id is not null then
       raise exception 'FALHA 5: anon reservou o contato %', v_c3.id;
