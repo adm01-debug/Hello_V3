@@ -202,7 +202,9 @@ drop function if exists public.check_calling_hours_com_default(text);
 revoke all on function public.check_calling_hours(text, date, time) from public, anon;
 grant execute on function public.check_calling_hours(text, date, time) to authenticated, service_role;
 
--- Lista de nao-perturbe: mesma normalizacao dos dois lados (lista e pedido).
+-- Lista de nao-perturbe: a lista passa a ser gravada normalizada (migration
+-- anterior) e e conferida assim; o pedido tambem e normalizado, entao o mesmo
+-- numero com ou sem o 55 cai na mesma entrada.
 create or replace function public.check_dnc(p_phone text)
 returns boolean
 language plpgsql
@@ -210,14 +212,11 @@ security definer
 set search_path = public
 as $cd$
 declare
-  v_normalized text;
   v_in_dnc boolean;
 begin
-  v_normalized := public.telefone_normalizado(p_phone);
-
   select exists (
     select 1 from public.dnc_list
-     where public.telefone_normalizado(phone_normalized) = v_normalized
+     where phone_normalized = public.telefone_normalizado(p_phone)
        and is_active = true
        and (expires_at is null or expires_at > now())
   ) into v_in_dnc;

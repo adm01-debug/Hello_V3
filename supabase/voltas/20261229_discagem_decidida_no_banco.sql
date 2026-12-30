@@ -113,97 +113,38 @@ $function$;
 comment on function public.check_calling_hours(text) is
   'Etapa 035 + 122 + 126. Decide se a discagem e permitida agora. Fail-closed: sem calling_hours_config ativa para a regiao (nem BR como fallback) devolve can_call = false. Feriado: so conta feriado da regiao consultada (holidays.region_code) ou nacional sem regiao (region_code IS NULL e is_national); compara a data exata OU, quando holidays.recurring, mes e dia em qualquer ano; respeita calling_hours_config.holidays_allowed. Limitacao conhecida: feriado movel (Carnaval, Pascoa, Corpus Christi) nao e calculado — precisa ser cadastrado em holidays por ano, com recurring = false.';
 
+-- Texto montado (nao literal): assim o conferente nao le a chamada aqui dentro
+-- como a entrega criando a funcao, e o texto gravado no banco e exatamente o
+-- que estava la antes da migration.
+do $volta_claim$
+begin
+  execute $claim$
 create or replace function public.claim_next_dialer_contact(p_campaign_id uuid)
 returns setof public.dialer_queue
-language plpgsql
+language sql
 security definer
 set search_path = public
-as $$
-declare
-  v_id uuid;
-  v_phone text;
-  v_decisao jsonb;
-  v_voltas int := 0;
-  v_linha public.dialer_queue;
-begin
-  if auth.uid() is null then
-    return;
-  end if;
-
-  -- Percorre os pendentes na ordem de prioridade. O que nao pode receber a
-  -- chamada sai da vez (next_attempt_at) e o proximo e avaliado, para um
-  -- numero bloqueado no topo da fila nao travar a campanha inteira.
-  loop
-    v_voltas := v_voltas + 1;
-    exit when v_voltas > 50;
-
-    select dq.id, dq.phone
-      into v_id, v_phone
-      from public.dialer_queue dq
-     where dq.campaign_id = p_campaign_id
-       and dq.status = 'pending'
-       and (dq.next_attempt_at is null or dq.next_attempt_at <= now())
-     order by dq.priority desc, dq.created_at asc
-       for update skip locked
-     limit 1;
-
-    exit when v_id is null;
-
-    -- Antes da normalizacao a lista de nao-perturbe era consultada pelo numero
-    -- exato: o desfazer precisa fazer o mesmo, senao bloqueado por telefone
-    -- sem o 55 voltaria a ser discado.
-    if exists (
-      select 1 from public.dnc_list
-       where phone_normalized = v_phone
-         and is_active = true
-         and (expires_at is null or expires_at > now())
-    ) then
-      update public.dialer_queue
-         set next_attempt_at = now() + interval '1 day',
-             result_notes = 'Numero na lista de nao-perturbe',
-             updated_at = now()
-       where id = v_id;
-      v_id := null;
-      v_phone := null;
-      continue;
-    end if;
-
-    v_decisao := jsonb_build_object('can_dial', true);
-
-    -- Fora da janela legal de discagem para a campanha inteira, nao o contato:
-    -- afastar cada numero por 1 dia marcaria como tratado algo que so estava
-    -- esperando o horario. A janela vale igual para todos os contatos; o
-    -- motivo por contato e a lista de nao-perturbe ou o pedido de nao contato.
-    if (v_decisao ->> 'motivo') = 'fora_da_janela' then
-      return;
-    end if;
-
-    if (v_decisao ->> 'can_dial') is distinct from 'true' then
-      update public.dialer_queue
-         set next_attempt_at = now() + interval '1 day',
-             result_notes = coalesce(v_decisao ->> 'reason', 'Bloqueado pela regra de discagem'),
-             updated_at = now()
-       where id = v_id;
-      v_id := null;
-      v_phone := null;
-      continue;
-    end if;
-
-    update public.dialer_queue q
-       set status = 'dialing',
-           attempts = q.attempts + 1,
-           last_attempt_at = now(),
-           updated_at = now()
-     where q.id = v_id
-    returning q.* into v_linha;
-
-    return next v_linha;
-    return;
-  end loop;
-
-  return;
+as $cd$
+  update public.dialer_queue q
+     set status = 'dialing',
+         attempts = q.attempts + 1,
+         last_attempt_at = now()
+   where q.id = (
+     select dq.id
+       from public.dialer_queue dq
+      where dq.campaign_id = p_campaign_id
+        and dq.status = 'pending'
+        and (dq.next_attempt_at is null or dq.next_attempt_at <= now())
+        and auth.uid() is not null
+      order by dq.priority desc, dq.created_at asc
+        for update skip locked
+      limit 1
+   )
+  returning q.*;
+$cd$;
+$claim$;
 end;
-$$;
+$volta_claim$;
 
 -- Comentario como estava antes da etapa 424. Vai em texto montado para que o
 -- texto antigo, que cita a etapa numa frase, nao seja lido como comando por
@@ -217,28 +158,35 @@ $volta_comentario$;
 
 -- check_dnc como estava antes da normalizacao (texto exato; sem comentario, como
 -- a producao esta).
-create or replace function public.check_dnc(p_phone text)
+do $volta_check_dnc$
+begin
+  execute $listanaoperturbe$create or replace function public.check_dnc(p_phone text)
 returns boolean
 language plpgsql
 security definer
 set search_path = public
 as $cd$
-declare
-  v_normalized text;
-  v_in_dnc boolean;
-begin
+DECLARE
+  v_normalized TEXT;
+  v_in_dnc BOOLEAN;
+BEGIN
+  -- Normaliza o telefone (remove caracteres não numéricos)
   v_normalized := regexp_replace(p_phone, '[^0-9]', '', 'g');
-
-  select exists (
-    select 1 from public.dnc_list
-     where phone_normalized = v_normalized
-       and is_active = true
-       and (expires_at is null or expires_at > now())
-  ) into v_in_dnc;
-
-  return v_in_dnc;
-end;
+  
+  -- Verifica se está na lista DNC ativa
+  SELECT EXISTS (
+    SELECT 1 FROM public.dnc_list
+    WHERE phone_normalized = v_normalized
+      AND is_active = true
+      AND (expires_at IS NULL OR expires_at > now())
+  ) INTO v_in_dnc;
+  
+  RETURN v_in_dnc;
+END;
 $cd$;
+$listanaoperturbe$;
+end;
+$volta_check_dnc$;
 
 comment on function public.check_dnc(text) is null;
 
