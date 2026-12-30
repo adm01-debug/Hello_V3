@@ -64,7 +64,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `enforce-sla` | Transporte da enforce-sla: o corpo vive em `handler.ts`, que e importavel em teste | header-only | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 233 |
 | `enroll-voice` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 170 |
 | `eventos-despachante` | Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. | publico | sim | — | — | src 0 / mig 0 / edge 1 / e2e 0 | `PROMO_EVENTOS_CRON_SECRET` | 42 |
-| `export-data-lake` | — | publico | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 97 |
+| `export-data-lake` | — | publico | — | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 38 |
 | `extract-crm-fields` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 225 |
 | `forecast-call-volume` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 86 |
 | `forecast-deals` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 89 |
@@ -138,6 +138,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 Invocadas fora do repositório (cron, webhook de terceiro) ou disponíveis apenas para operação manual.
 
 - `database-cleanup` — Transporte: so registra o corpo. Ver `handler.ts`.
+- `export-data-lake`
 - `sync-colaboradores-dp`
 
 ## Funções públicas que usam `service_role`
@@ -158,7 +159,6 @@ exposição deve começar.
 - `embed-kb-article` (rate limit aplicado)
 - `enroll-voice` (rate limit aplicado)
 - `eventos-despachante`
-- `export-data-lake`
 - `health-check`
 - `ldap-sync`
 - `login-attempt` (rate limit aplicado)
