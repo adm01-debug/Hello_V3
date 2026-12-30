@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 22:18 UTC
+
+- **functions** alterado (2): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_republicar_sem_destino(p_tipo text, p_limite integer)`
+
 ## 2026-12-30 21:11 UTC
 
 - **edge functions** alterado (11): `auto-scorecard`, `detect-key-moments`, `generate-coaching`, `generate-coaching-plan`, `ocr-virtual-fax`, `score-call`, `translate-summary`, `translate-utterance`, `voice-command`, `voip-diagnostic-voice-qa`, `voip-executive-narrative`
