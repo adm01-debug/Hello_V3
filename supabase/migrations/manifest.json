@@ -1389,6 +1389,24 @@
           "nome": "data-lake-flush-daily"
         }
       ]
+    },
+    {
+      "arquivo": "20261229200000_discagem_decidida_no_banco.sql",
+      "objetos": [
+        {
+          "tipo": "function",
+          "nome": "telefone_normalizado"
+        },
+        {
+          "tipo": "function",
+          "nome": "check_dnc"
+        },
+        {
+          "tipo": "function",
+          "nome": "pode_discar"
+        }
+      ],
+      "observacao": "normaliza o 55 dos dois lados da lista de nao-perturbe; volta unica em supabase/voltas/20261229_discagem_decidida_no_banco.sql"
     }
   ],
   "medicao20261209": {
