@@ -73,6 +73,9 @@ jobs:
       - name: Guard • Gravações cegas no cliente Supabase
         run: node scripts/guard-supabase-error.mjs --check
 
+      - name: Guard • Edge com chave de serviço diz quem a chama (E196)
+        run: node scripts/guard-edge-servico.mjs --check
+
       - name: Guard • .env.example reflete o código
         run: node scripts/ci/check-env-example.mjs
 
