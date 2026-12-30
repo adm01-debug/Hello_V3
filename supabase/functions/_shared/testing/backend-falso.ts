@@ -40,10 +40,27 @@ function urlDe(input: unknown): string {
 }
 
 /**
+ * Fila das trocas de `fetch`. Dois testes podem rodar ao mesmo tempo no mesmo
+ * processo (arquivos diferentes em paralelo) e o `finally` de um restauraria o
+ * `fetch` que o outro ja tinha trocado — o de fora voltava a falar com a rede de
+ * verdade e quebrava com "fetch failed" no meio da suite. Um de cada vez.
+ */
+let fila: Promise<unknown> = Promise.resolve();
+
+/**
  * Troca `globalThis.fetch` por um roteador de teste, roda `fn` e restaura o fetch
  * original no `finally` (sem isso os testes seguintes herdam o mock).
  */
-export async function comBackendFalso<T>(
+export function comBackendFalso<T>(
+  cenario: Cenario,
+  fn: (registro: Registro[]) => Promise<T>,
+): Promise<T> {
+  const vez = fila.then(() => executar(cenario, fn));
+  fila = vez.catch(() => {});
+  return vez;
+}
+
+async function executar<T>(
   cenario: Cenario,
   fn: (registro: Registro[]) => Promise<T>,
 ): Promise<T> {
