@@ -149,7 +149,26 @@ begin
 
     exit when v_id is null;
 
-    v_decisao := public.pode_discar(v_phone);
+    -- Antes da normalizacao a lista de nao-perturbe era consultada pelo numero
+    -- exato: o desfazer precisa fazer o mesmo, senao bloqueado por telefone
+    -- sem o 55 voltaria a ser discado.
+    if exists (
+      select 1 from public.dnc_list
+       where phone_normalized = v_phone
+         and is_active = true
+         and (expires_at is null or expires_at > now())
+    ) then
+      update public.dialer_queue
+         set next_attempt_at = now() + interval '1 day',
+             result_notes = 'Numero na lista de nao-perturbe',
+             updated_at = now()
+       where id = v_id;
+      v_id := null;
+      v_phone := null;
+      continue;
+    end if;
+
+    v_decisao := public.pode_discar(v_phone, now());
 
     -- Fora da janela legal de discagem para a campanha inteira, nao o contato:
     -- afastar cada numero por 1 dia marcaria como tratado algo que so estava
