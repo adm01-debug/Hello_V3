@@ -134,6 +134,47 @@ BEGIN
     RAISE EXCEPTION 'E296: nome do chamador = %', coalesce(v_nome, 'nada');
   END IF;
 
+  -- (10) Barramento QUEBRADO de proposito: a ligacao continua sendo gravada.
+  --      Era o defeito da #1014: sem o begin/exception, a falha em
+  --      eventos_publicar derrubava o INSERT em call_sessions e a ligacao
+  --      se perdia. Quebramos pela outbox: um gatilho recusa a escrita nela.
+  CREATE OR REPLACE FUNCTION public.e296_recusa_outbox() RETURNS trigger
+    LANGUAGE plpgsql AS $e296$
+  BEGIN
+    IF new.tipo = 'lead.captado' THEN
+      RAISE EXCEPTION 'barramento fora do ar (teste E296)' USING ERRCODE = '08006';
+    END IF;
+    RETURN new;
+  END;
+  $e296$;
+  CREATE TRIGGER e296_recusa BEFORE INSERT ON public.outbox
+    FOR EACH ROW EXECUTE FUNCTION public.e296_recusa_outbox();
+
+  BEGIN
+    INSERT INTO public.call_sessions (id, caller_phone, agent_name, status, direction, started_at)
+    VALUES ('e296aaaa-0000-4000-8000-000000000007', '(11) 95555-4444', 'Sonda', 'ringing',
+            'inbound', now() - interval '9 min');
+  EXCEPTION WHEN others THEN
+    RAISE EXCEPTION 'E296: publicacao quebrada derrubou a ligacao: %', SQLERRM;
+  END;
+
+  DROP TRIGGER e296_recusa ON public.outbox;
+  DROP FUNCTION public.e296_recusa_outbox();
+
+  IF NOT EXISTS (SELECT 1 FROM public.call_sessions WHERE id = 'e296aaaa-0000-4000-8000-000000000007') THEN
+    RAISE EXCEPTION 'E296: a ligacao nao foi gravada quando a publicacao falhou';
+  END IF;
+
+  -- A falha precisa ficar registrada, nao sumir calada.
+  IF NOT EXISTS (
+    SELECT 1 FROM public.evento_publicacao_falha
+     WHERE tipo = 'lead.captado'
+       AND chave_negocio = 'lead:e296aaaa-0000-4000-8000-000000000007:captado'
+       AND motivo = 'gatilho_falhou'
+  ) THEN
+    RAISE EXCEPTION 'E296: a falha da publicacao nao foi registrada em evento_publicacao_falha';
+  END IF;
+
   RAISE NOTICE 'E296 OK: lead.captado publicado so para recebida de desconhecido, sem duplicar.';
 END
 $lead$;
