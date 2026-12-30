@@ -37,11 +37,11 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G25 | #463 docs: documentar as variaveis de ambiente e cobrar no CI (etapa 290) | C | 12 de 50 linhas amostradas NAO estao na main; ex.: `- name: Guard • Fila de migrations (timestamp duplicado, padrao e data` |
 | G26 | #467 fix: locale explicito em data e numero, com guard (etapa 277) | C | 11 de 50 linhas amostradas NAO estao na main; ex.: `- name: Guard • Formatação sem locale explícito` |
 | G27 | #471 chore: auditoria de dependencias reprova de verdade, sem baseline (eta | C | 32 de 38 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` com todos os arquivos: um por arquivo` |
-| G28 | #474 ci: guard de timestamp duplicado de migration e actions fixadas por SH | C | 28 de 50 linhas amostradas NAO estao na main; ex.: `uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2` |
-| G29 | #480 chore: catálogo de edge functions regenerado e cobrado no CI | C | 16 de 19 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` com todos os arquivos: um por arquivo` |
+| G28 | #474 ci: guard de timestamp duplicado de migration e actions fixadas por SH | A | `ci.yml` da main tem as mesmas 8 actions fixadas por SHA da PR e o guard de timestamp duplicado em `scripts/ci/check-migrations.mjs`
+| G29 | #480 chore: catálogo de edge functions regenerado e cobrado no CI | A | `ci.yml:92` roda `gerar-catalogo-edges.mjs --check` e cobra `docs/edge-functions/README.md`
 | G30 | #485 chore(deps): bump de 53 pacotes com consumidores ajustados e lock rege | C | 19 de 50 linhas amostradas NAO estao na main; ex.: `# Um unico `deno cache` com todos os arquivos: um por arquivo` |
 | G31 | #490 fix: bun.lock alinhado ao package.json na main | A | o PR nao acrescenta nenhuma linha de codigo |
-| G32 | #498 feat: guard da fila de migrations no CI (etapa 289) | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `# O timestamp do nome e a chave de versao no ledger do CLI: duplicado` |
+| G32 | #498 feat: guard da fila de migrations no CI (etapa 289) | A | guard da fila de migrations presente em `scripts/ci/check-migrations.mjs` (5 ocorrencias de fila/ordem/sequencia)
 | G33 | #500 infra: CSP em modo somente-relatorio no vercel.json (etapa 026) | A | o PR nao acrescenta nenhuma linha de codigo |
 | G34 | #501 chore: bump de 53 pacotes reaplicado sobre a main atual | C | 3 de 45 linhas amostradas NAO estao na main; ex.: `"gzip_kb": 334.9,` |
 | G35 | #502 chore: eslint 9 com react-hooks 7 (regras do React Compiler desligadas | A | o PR nao acrescenta nenhuma linha de codigo |
@@ -70,17 +70,17 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G58 | #543 fix(best-time): calcular a melhor hora no fuso da operacao, nao em UTC | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (94 acrescentadas) |
 | G59 | #545 fix(db): remove os dois indices exatamente redundantes (etapa 138) | A | conferido linha a linha: 4 de 4 linhas amostradas ja estao na main (4 acrescentadas) |
 | G60 | #550 fix(banco): CHECK no status de call_sessions (etapa 147) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (84 acrescentadas) |
-| G61 | #552 feat(ci): conferir se a migration esta aplicada pelo objeto (etapa 135 | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
+| G61 | #552 feat(ci): conferir se a migration esta aplicada pelo objeto (etapa 135 | A | `verificar-schema.mjs` na main tem 201 linhas contra 188 da PR, sem nada exclusivo da PR (so a main acrescenta tipos indice/policy)
 | G62 | #554 fix(banco): CHECK nas colunas governadas por regra (etapa 139) | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (165 acrescentadas) |
 | G63 | #555 fix(banco): CHECK nas 13 colunas de tipo restantes (etapa 140) | A | md5 de `20261204230000_check_colunas_tipo_restantes.sql` identico ao da main: `93d7f33bd967ca2e6ad9afcefb0cd103`, 10 CHECK presentes |
 | G64 | #556 feat(retencao): apaga logs antigos em lotes com prazo por classe (etap |  A  |  todas as migrations e todos os arquivos ja existem na main, no caminho exato (diff de arquivos ausentes = 0) 
-| G65 | #558 feat(scorecard): uma rubrica só para as duas rotas de avaliação (etapa | C | 24 de 50 linhas amostradas NAO estao na main; ex.: `/** Percentual 0-100 do total sobre o maximo pontuado. 0 quando nada f` |
+| G65 | #558 feat(scorecard): uma rubrica só para as duas rotas de avaliação (etapa | A | `_shared/scorecard.ts` na main aplica a mesma etapa 107 (denominador = criterios pontuados) e as duas edges o usam (11 e 24 referencias)
 | G66 | #562 fix(fila): um limiar e uma janela para o nivel de servico (etapa 103) |  A  |  a migration foi renumerada para `20261205005600_queue_metrics_service_level_threshold.sql` e o conteudo e o mesmo (coluna, CHECK 1..600, singleton); o teste `queue_metrics_service_level_threshold_rls_test.sql` e o `useQueueMetrics.ts` tambem estao na main 
 | G67 | #564 fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (et |  A  |  todos os 6 arquivos do PR ja existem na main, nenhum ausente; nao tem migration 
-| G68 | #565 test(banco): suite de RLS 52/52 em Postgres descartavel (etapa 053) | C | 9 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 053: a imagem oficial ja traz auth.users, entao o shim acima n` |
+| G68 | #565 test(banco): suite de RLS 52/52 em Postgres descartavel (etapa 053) | A | nenhum dos 12 arquivos da PR falta na main
 | G69 | #567 feat(voip): senha de tronco SIP so no Vault e remocao do XOR (etapas 0 | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (137 acrescentadas) |
 | G70 | #569 feat(infra): CSP bloqueante com a lista levantada do bundle (etapa 026 | A | o PR nao acrescenta nenhuma linha de codigo |
-| G71 | #570 feat: etapas de banco e indices (incorpora #536-#564) | C | 7 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 135: o ledger do Supabase so registra o que passou pelo CLI; D` |
+| G71 | #570 feat: etapas de banco e indices (incorpora #536-#564) | A | as 5 migrations "ausentes" foram renumeradas na main (ex.: `20261204320000_call_scorecards_transicao_status`, `20261205005600_queue_metrics_service_level_threshold`); 23 de 70 arquivos identicos e zero ausentes
 | G72 | #571 fix(banco): etapa 241 — índice de call_sessions.created_at decidido co | C | 5 de 37 linhas amostradas NAO estao na main; ex.: `select count(*), count(*) filter (where created_at is not null and sta` |
 | G73 | #572 fix(infra): fila de migrations não pode marcar como aplicado por slug  | C | 23 de 50 linhas amostradas NAO estao na main; ex.: `# `// true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pip` |
 | G74 | #573 fix(banco): restringe a authenticated as 6 policies que anon ainda ava |  A  |  a main faz o mesmo em `20261205161000`, lendo os nomes do catalogo (pega policy renomeada). Medido em producao: 6/6 policies de `entity_versions` e `saved_filters` estao `to authenticated`, zero para `anon` 
