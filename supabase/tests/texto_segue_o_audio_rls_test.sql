@@ -200,7 +200,11 @@ begin
   perform pg_temp.cobrar('trava contra esvaziar', (select count(*) from pg_trigger where tgenabled = 'O' and tgname = 'gravacao_transcricao_nao_trunca'), 1::bigint);
   -- Em producao o servidor pula a RLS; no banco de teste, nao. O teste imita a producao, senao nem veria a linha.
   -- O banco de teste tambem devolve o privilegio de apagar; a recusa vale com ou sem ele.
-  alter role service_role bypassrls;
+  -- Atributo reservado: so superusuario concede. No banco do CI quem roda e
+  -- `postgres`; em producao a role ja nasce com o atributo.
+  if not exists (select 1 from pg_roles where rolname = 'service_role' and rolbypassrls) then
+    alter role service_role bypassrls;
+  end if;
   perform set_config('role', 'service_role', true);
   perform pg_temp.cobrar('servidor nao apaga o controle', pg_temp.tentar('delete from public.gravacao_transcricoes'), '42501');
   perform set_config('role', 'none', true);
