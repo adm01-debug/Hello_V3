@@ -36,25 +36,27 @@ BEGIN
     v_user := gen_random_uuid();
     INSERT INTO auth.users (id, instance_id, aud, role, email, encrypted_password)
     VALUES (v_user, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
-            'sonda-sessao@exemplo.invalid', '');
+            'sonda-sessao-' || replace(gen_random_uuid()::text, '-', '') || '@exemplo.invalid', '');
   END IF;
 
-  -- sessoes do GoTrue: o refresh_token guarda id.sessao + HMAC
-  IF to_regclass('auth.sessions') IS NOT NULL THEN
-    INSERT INTO auth.sessions (id, user_id) VALUES (v_sess1, v_user), (v_sess2, v_user), (v_sess3, v_user);
-  END IF;
-  -- Em producao `refresh_tokens` tem `session_id`; no banco de ensaio nao.
+  -- O GoTrue nao permite semear `refresh_tokens` com segredo conhecido (o HMAC
+  -- usa o segredo do servidor). A sonda usa segredo proprio:
+  --   token = `<id>.<HMAC(segredo, id)>`  e  `session_token` = segredo.
+  v_tok1 := encode(extensions.hmac('segredo-sonda-1', 'segredo-sonda-1', 'sha256'), 'hex');
+  v_tok2 := encode(extensions.hmac('segredo-sonda-2', 'segredo-sonda-2', 'sha256'), 'hex');
+  v_tok3 := encode(extensions.hmac('segredo-sonda-3', 'segredo-sonda-3', 'sha256'), 'hex');
+
   IF EXISTS (SELECT 1 FROM information_schema.columns
               WHERE table_schema = 'auth' AND table_name = 'refresh_tokens' AND column_name = 'session_id') THEN
     EXECUTE format('insert into auth.refresh_tokens (token, user_id, session_id, revoked) values ($1,$2,$3,false),($4,$2,$5,false),($6,$2,$7,false)')
-      USING v_sess1::text || '.' || v_tok1, v_user::text, v_sess1,
-            v_sess2::text || '.' || v_tok1, v_sess2,
-            v_sess3::text || '.' || v_tok3, v_sess3;
+      USING v_sess1::text || '.' || encode(extensions.hmac(v_sess1::text, v_tok1, 'sha256'), 'hex'), v_user::text, v_sess1,
+            v_sess2::text || '.' || encode(extensions.hmac(v_sess2::text, v_tok1, 'sha256'), 'hex'), v_sess2,
+            v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_tok3, 'sha256'), 'hex'), v_sess3;
   ELSE
     INSERT INTO auth.refresh_tokens (token, user_id, revoked)
-    VALUES (v_sess1::text || '.' || v_tok1, v_user::text, false),
-           (v_sess2::text || '.' || v_tok1, v_user::text, false),
-           (v_sess3::text || '.' || v_tok3, v_user::text, false);
+    VALUES (v_sess1::text || '.' || encode(extensions.hmac(v_sess1::text, v_tok1, 'sha256'), 'hex'), v_user::text, false),
+           (v_sess2::text || '.' || encode(extensions.hmac(v_sess2::text, v_tok1, 'sha256'), 'hex'), v_user::text, false),
+           (v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_tok3, 'sha256'), 'hex'), v_user::text, false);
   END IF;
 
   INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
@@ -69,17 +71,26 @@ BEGIN
               AND revoked IS NOT true) THEN
     RAISE EXCEPTION 'SESSAO: sessao revogada continuou valendo no servidor';
   END IF;
-  IF NOT EXISTS (SELECT 1 FROM auth.refresh_tokens WHERE token = v_sess3::text || '.' || v_tok3 AND revoked IS NOT true) THEN
+  IF NOT EXISTS (SELECT 1 FROM auth.refresh_tokens
+                  WHERE token = v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_tok3, 'sha256'), 'hex')
+                    AND revoked IS NOT true) THEN
     RAISE EXCEPTION 'SESSAO: derrubou sessao que nao era da revogada';
   END IF;
-  IF to_regclass('auth.sessions') IS NOT NULL
-     AND EXISTS (SELECT 1 FROM auth.sessions WHERE id IN (v_sess1, v_sess2)) THEN
-    RAISE EXCEPTION 'SESSAO: sessao revogada ficou aberta em auth.sessions';
+  -- A referencia a `auth.sessions` so pode existir quando a tabela existe
+  -- (senao a compilacao do bloco falha): por isso o teste vai dentro de `execute`.
+  IF EXISTS (SELECT 1 FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+              WHERE n.nspname = 'auth' AND c.relname = 'sessions') THEN
+    EXECUTE format('select 1 from auth.sessions where id in ($1,$2)', v_sess1, v_sess2);
+    IF FOUND THEN
+      RAISE EXCEPTION 'SESSAO: sessao revogada ficou aberta em auth.sessions';
+    END IF;
   END IF;
 
   -- (3) token que nao casa nao apaga nada
   UPDATE public.active_sessions SET is_active = false WHERE id = v_linha4;
-  IF NOT EXISTS (SELECT 1 FROM auth.refresh_tokens WHERE token = v_sess3::text || '.' || v_tok3 AND revoked IS NOT true) THEN
+  IF NOT EXISTS (SELECT 1 FROM auth.refresh_tokens
+                  WHERE token = v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_tok3, 'sha256'), 'hex')
+                    AND revoked IS NOT true) THEN
     RAISE EXCEPTION 'SESSAO: token que nao casa derrubou sessao';
   END IF;
 
@@ -87,7 +98,9 @@ BEGIN
   INSERT INTO public.active_sessions (id, user_id, session_token, is_active)
   VALUES (gen_random_uuid(), v_user, v_tok3, true);
   DELETE FROM public.active_sessions WHERE session_token = v_tok3;
-  IF EXISTS (SELECT 1 FROM auth.refresh_tokens WHERE token = v_sess3::text || '.' || v_tok3 AND revoked IS NOT true) THEN
+  IF EXISTS (SELECT 1 FROM auth.refresh_tokens
+              WHERE token = v_sess3::text || '.' || encode(extensions.hmac(v_sess3::text, v_tok3, 'sha256'), 'hex')
+                AND revoked IS NOT true) THEN
     RAISE EXCEPTION 'SESSAO: apagar a linha do app nao encerrou o login';
   END IF;
 

@@ -35,9 +35,15 @@ language plpgsql
 security definer
 set search_path = ''
 as $$
+declare
+  v_token text;
 begin
+  -- Copia explicita: dentro do gatilho, ler `old.session_token` a cada linha
+  -- de `refresh_tokens` nao devolve o mesmo valor (medido no banco de ensaio).
+  v_token := old.session_token;
+
   -- Token com menos de 32 digitos e registro antigo ou de teste: nao casa.
-  if length(coalesce(old.session_token, '')) < 32 then
+  if length(coalesce(v_token, '')) < 32 then
     return old;
   end if;
 
@@ -45,10 +51,13 @@ begin
      set revoked = true, updated_at = now()
    where t.user_id = old.user_id::text
      and t.revoked is not true
-     and encode(extensions.hmac(t.token::text, old.session_token, 'sha256'), 'hex')
-         = old.session_token;
+     and encode(extensions.hmac(t.token::text, v_token, 'sha256'), 'hex')
+         = v_token;
 
-  if to_regclass('auth.sessions') is not null then
+  -- `to_regclass` enxerga a tabela mesmo sem permissao; o catalogo so mostra o
+  -- que esta acessivel de fato (banco de ensaio nao traz `auth.sessions`).
+  if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+              where n.nspname = 'auth' and c.relname = 'sessions') then
     execute $sql$
       delete from auth.sessions s
        using auth.refresh_tokens t
@@ -56,7 +65,7 @@ begin
          and t.user_id = $1::text
          and t.revoked
          and encode(extensions.hmac(t.token::text, $2, 'sha256'), 'hex') = $2
-    $sql$ using old.user_id::text, old.session_token;
+    $sql$ using old.user_id::text, v_token;
   end if;
 
   return old;
