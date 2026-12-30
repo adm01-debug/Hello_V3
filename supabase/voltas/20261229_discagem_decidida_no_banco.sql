@@ -223,8 +223,16 @@ $cd$;
 
 comment on function public.check_dnc(text) is null;
 
--- Acesso como estava: o usuario logado continua executando check_dnc (regra
--- anterior a esta etapa); pode_discar e a normalizacao somem por inteiro.
+-- Acesso como estava: o usuario logado continua executando check_dnc e a
+-- reivindicacao (regra anterior a esta etapa); pode_discar e a normalizacao
+-- somem por inteiro. Sem o revoke, o `alter default privileges` do ambiente
+-- devolveria o execute a anon na funcao recriada -- e visitante sem login
+-- voltaria a reservar contatos.
+revoke all on function public.claim_next_dialer_contact(uuid) from public, anon;
+grant execute on function public.claim_next_dialer_contact(uuid) to authenticated, service_role;
+revoke all on function public.check_dnc(text) from public, anon;
+grant execute on function public.check_dnc(text) to authenticated, service_role;
+
 drop function if exists public.pode_discar(text, timestamptz);
 drop function if exists public.pode_discar(text);
 drop function if exists public.telefone_normalizado(text);
