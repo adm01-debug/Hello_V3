@@ -118,7 +118,15 @@ for t in "${testes[@]}"; do
   # -c etapa224.*: a sonda 224 monta o DSN das conexoes paralelas a partir de
   # GUCs (host/porta/usuario/senha do harness). Sem elas o fallback nao roda e o
   # teste falha com "password is required" em qualquer pg_hba que nao peca senha.
-  if PGOPTIONS="-c search_path=extensions,public -c etapa224.nouser=$PGUSER -c etapa224.senha=$PGPASSWORD -c etapa224.nohost=127.0.0.1 -c etapa224.noporta=$PGPORT -c etapa224.superuser=$RLS_SUPERUSUARIO -c etapa224.superdsn=$RLS_SUPERDSN" psql -w "$DATABASE_URL" -v ON_ERROR_STOP=1 -v conninfo="$DATABASE_URL" -f "$t" >/dev/null 2>"/tmp/rls-teste.$$"; then
+  # A sonda precisa da porta EXTERNA do servidor: dentro do container o Postgres
+  # escuta 5432 e o host publica em outra porta, entao o loopback por
+  # 127.0.0.1:$PGPORT so conecta quando a sessao ja fala com esse mesmo endereco.
+  # Quando o banco esta em container, o loopback dele e a porta interna.
+  _porta_sonda=$PGPORT
+  if [[ "$PGHOST" == "127.0.0.1" ]] && ! (exec 3<>"/dev/tcp/$PGHOST/$PGPORT") 2>/dev/null; then
+    _porta_sonda=$(psql -w "$DATABASE_URL" -At -c "select current_setting('port')" 2>/dev/null || echo "$PGPORT")
+  fi
+  if PGOPTIONS="-c search_path=extensions,public -c etapa224.nouser=$PGUSER -c etapa224.senha=$PGPASSWORD -c etapa224.nohost=127.0.0.1 -c etapa224.noporta=$_porta_sonda -c etapa224.superuser=$RLS_SUPERUSUARIO -c etapa224.superdsn=$RLS_SUPERDSN" psql -w "$DATABASE_URL" -v ON_ERROR_STOP=1 -v conninfo="$DATABASE_URL" -f "$t" >/dev/null 2>"/tmp/rls-teste.$$"; then
     ok=$((ok+1))
     registrar "PASSOU $(basename "$t")"
   else

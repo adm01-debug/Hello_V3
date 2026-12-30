@@ -26,7 +26,14 @@ end $$;
 
 -- Em producao o servidor pula a RLS, e ate hoje tinha permissao de apagar: o teste devolve as duas coisas, para a
 -- recusa vir da trava, e nao da falta de permissao.
-alter role service_role bypassrls;
+do $$
+begin
+  -- Atributo reservado: so superusuario concede. No banco do CI quem roda e
+  -- `postgres`; em producao a role ja nasce com o atributo.
+  if not exists (select 1 from pg_roles where rolname = 'service_role' and rolbypassrls) then
+    alter role service_role bypassrls;
+  end if;
+end $$;
 grant select, insert, update, delete, truncate on public.login_attempts, public.account_lockouts, public.audit_logs,
   public.call_control_audit_logs, public.security_alerts, public.password_reset_requests, public.rate_limit_logs to service_role, authenticated;
 
