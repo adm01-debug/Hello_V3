@@ -37,3 +37,4 @@ search_path_helpers_valido_rls_test.sql
 sync_colaboradores_dp_rls_test.sql
 exportacao_diaria_parada_rls_test.sql
 discagem_decidida_no_banco_rls_test.sql
+discagem_normalizacao_telefone_rls_test.sql
