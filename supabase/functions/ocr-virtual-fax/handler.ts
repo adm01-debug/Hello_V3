@@ -9,6 +9,7 @@ import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { OcrVirtualFaxBodySchema } from "../_shared/ai-body-schemas.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
+import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 
 export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: buildCorsHeaders(req) });
@@ -32,6 +33,15 @@ export async function handler(req: Request): Promise<Response> {
 
     const { data: { user }, error } = await supabase.auth.getUser();
     if (error || !user) return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Não autorizado' }), { status: 401, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
+    // A chamada seguinte paga modelo de IA: sem teto, uma conta valida dispara
+    // em serie e o gasto so aparece na fatura do fim do mes (G140).
+    const limite = await checkRateLimitDB(getClientIp(req), 'ocr-virtual-fax', user.id, { onError: 'deny' });
+    if (!limite.allowed) {
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisicoes excedido' }), {
+        status: 429,
+        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    }
 
     const bodyParsed = await validateBody(req, OcrVirtualFaxBodySchema, buildCorsHeaders(req), { endpoint: 'ocr-virtual-fax' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;

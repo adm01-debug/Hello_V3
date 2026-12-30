@@ -9,6 +9,7 @@ import { VoipDiagnosticVoiceQaBodySchema } from './schema.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { fetchComPrazo } from '../_shared/resilience.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 
 const PERIOD_DAYS: Record<string, number> = { day: 1, week: 7, month: 30 };
 
@@ -74,6 +75,12 @@ Deno.serve(async (req) => {
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));
     if (authError || !userData?.user) {
       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized', requestId }), { status: 401, headers });
+    }
+    // A geração seguinte paga modelo de IA: sem teto, uma conta válida dispara
+    // em série e o gasto só aparece na fatura do fim do mês.
+    const limite = await checkRateLimitDB(getClientIp(req), 'voip-diagnostic-voice-qa', userData.user.id, { onError: 'deny' });
+    if (!limite.allowed) {
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisições excedido', requestId }), { status: 429, headers });
     }
 
     let body: unknown;

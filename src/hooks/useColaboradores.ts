@@ -1,9 +1,11 @@
 /**
  * Colaboradores da Promo Brindes — espelho do Departamento Pessoal V3.
  *
- * O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a edge
- * `sync-colaboradores-dp` mantem de hora em hora. Nada aqui edita cadeira,
- * cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.
+ * O DP e o dono do dado. Esta tela le `rh_colaboradores_espelho`, que a rotina
+ * `rh_espelho_sincronizar()` mantem de hora em hora (cron
+ * `sync-colaboradores-dp-hourly`; a edge de mesmo nome foi arquivada em
+ * `docs/arquivo/edges/` quando o projeto bateu no teto de 100 funcoes). Nada
+ * aqui edita cadeira, cargo ou nome: o vinculo `colaborador_origem_id` e o id do DP.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';

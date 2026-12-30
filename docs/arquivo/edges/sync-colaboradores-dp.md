@@ -1,3 +1,20 @@
+# Arquivo: edge sync-colaboradores-dp (E089)
+
+Retirada da pasta publicada em 2026-12-30 a pedido do coordenador.
+
+## Por que ela saiu
+
+O projeto esta no teto de 100 funcoes do plano Supabase (402 `function.max_count`),
+entao a edge nunca chegou ao ar. O trabalho dela foi movido para o banco pela migration
+`supabase/migrations/20261212180000_sync_colaboradores_dp_no_banco.sql`, que cria
+`public.rh_espelho_sincronizar()` e o cron `sync-colaboradores-dp-hourly` (20 * * * *, ativo).
+
+Prova medida em 2026-12-30 via Management API: 6 ultimas execucoes do cron todas
+`succeeded`, `rh_colaboradores_espelho` com 16 linhas, ultimo `sincronizado_em` 20:20, 0 com erro.
+
+## Codigo original (preservado byte a byte)
+
+```ts
 /**
  * Sincroniza o espelho de colaboradores com o Departamento Pessoal V3.
  *
@@ -117,3 +134,4 @@ serve(async (req) => {
     return internalErrorResponse(err, correlationId, cors, { funcao: "sync-colaboradores-dp" });
   }
 });
+```

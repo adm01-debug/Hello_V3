@@ -32,6 +32,9 @@ function semear(nome: string, valor: string) {
 
 semear("SUPABASE_URL", "https://test.invalid");
 semear("SUPABASE_ANON_KEY", "anon-obviamente-falsa");
+// O teto de requisicoes (G140) le esta chave para falar com o banco; sem ela o
+// rate limit cai fechado e todo caso valido viraria 429. O fetch e falso.
+semear("SUPABASE_SERVICE_ROLE_KEY", "service-role-obviamente-falsa");
 semear("DEEPSEEK_API_KEY", "ia-obviamente-falsa");
 
 const URL_FN = "https://test.invalid/functions/v1/generate-coaching-plan";
