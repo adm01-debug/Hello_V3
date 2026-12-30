@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 745,
+ "total": 746,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 620
+  "unit": 621
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 602
+   "arquivos": 603
   },
   {
    "padrao": "tests/",
@@ -57,6 +57,13 @@
     "scripts/ci/base-da-publicacao.mjs"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "scripts/ci/__tests__/base-publicada.test.mjs",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "scripts/ci/__tests__/edges-a-publicar.test.mjs",

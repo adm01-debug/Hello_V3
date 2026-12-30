@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "476ee8741798d322f412a29ff4e1f5a5eb0075c2",
+  "sha": "7bd326785ffeb77ce1fa2f4338a13c073a523c80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 17:48 UTC",
-  "files_total": 2535,
-  "code_files": 2283,
-  "code_lines": 286077
+  "generated_at": "2026-12-30 18:05 UTC",
+  "files_total": 2536,
+  "code_files": 2284,
+  "code_lines": 286108
  },
  "version": "1.3.2",
- "facts_hash": "b89172244314b382",
+ "facts_hash": "46ec08717931b509",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -214,7 +214,7 @@
    ".ts": 913,
    ".tsx": 775,
    ".sql": 533,
-   ".mjs": 51,
+   ".mjs": 52,
    ".py": 9,
    ".js": 2
   },
@@ -46917,8 +46917,8 @@
   },
   {
    "module": "scripts",
-   "files": 62,
-   "lines": 14114,
+   "files": 63,
+   "lines": 14145,
    "tables": [
     "a",
     "contacts",
@@ -47036,6 +47036,7 @@
     "scripts/ci/verificar-schema.mjs",
     "scripts/ci/vigia-schema-producao.mjs",
     "scripts/ci/__tests__/base-da-publicacao.test.mjs",
+    "scripts/ci/__tests__/base-publicada.test.mjs",
     "scripts/ci/__tests__/edges-a-publicar.test.mjs",
     "scripts/ci/__tests__/prova-login.test.mjs",
     "scripts/ci/__tests__/prova-ramal.test.mjs",
@@ -75968,6 +75969,22 @@
    {
     "file": "scripts/ci/__tests__/base-da-publicacao.test.mjs",
     "name": "o envio le a ponta da main, e nao o commit da execucao"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-publicada.test.mjs",
+    "name": "a base so pode ser a execucao que publicou alguma funcao"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-publicada.test.mjs",
+    "name": "quem nao publicou nao fecha a conta: o laco continua procurando"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-publicada.test.mjs",
+    "name": "o step de publicar tem id para ser consultado nas execucoes anteriores"
+   },
+   {
+    "file": "scripts/ci/__tests__/base-publicada.test.mjs",
+    "name": "cada execucao antiga e consultada pela API, nao assumida verde"
    },
    {
     "file": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
@@ -125276,6 +125293,20 @@
     "o envio le a ponta da main, e nao o commit da execucao"
    ]
   },
+  "scripts/ci/__tests__/base-publicada.test.mjs": {
+   "path": "scripts/ci/__tests__/base-publicada.test.mjs",
+   "lines": 31,
+   "is_test": true,
+   "rule_comments": [
+    "Estes casos travam a regra: so avanca a conta a execucao que publicou de fato."
+   ],
+   "tests": [
+    "a base so pode ser a execucao que publicou alguma funcao",
+    "quem nao publicou nao fecha a conta: o laco continua procurando",
+    "o step de publicar tem id para ser consultado nas execucoes anteriores",
+    "cada execucao antiga e consultada pela API, nao assumida verde"
+   ]
+  },
   "scripts/ci/__tests__/edges-a-publicar.test.mjs": {
    "path": "scripts/ci/__tests__/edges-a-publicar.test.mjs",
    "lines": 55,
@@ -169437,10 +169468,21 @@
   }
  },
  "git": {
-  "sha": "476ee8741798d322f412a29ff4e1f5a5eb0075c2",
+  "sha": "7bd326785ffeb77ce1fa2f4338a13c073a523c80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "7bd3267",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)",
+    "files": [
+     ".github/workflows/ci.yml",
+     ".github/workflows/deploy-edge.yml",
+     "scripts/ci/__tests__/base-publicada.test.mjs"
+    ]
+   },
    {
     "sha": "476ee87",
     "date": "2026-12-30",
@@ -169953,24 +169995,6 @@
      "supabase/functions/whatsapp-inbound/hmac_test.ts",
      "supabase/functions/whatsapp-inbound/index.ts"
     ]
-   },
-   {
-    "sha": "b3de8a7",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(banco): registro de login, bloqueio, auditoria e segurança não se apaga (#966)",
-    "files": [
-     "docs/agentes/banco.md",
-     "scripts/ci/seed-rls-fixtures.sh",
-     "scripts/ci/testes-em-producao.txt",
-     "supabase/migrations/20261227090000_registro_travado.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
-     "supabase/tests/registro_protegido_rls_test.sql",
-     "supabase/tests/registro_travado_rls_test.sql",
-     "supabase/tests/registros_nao_se_apagam_rls_test.sql",
-     "supabase/voltas/20261227_registro_travado.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -169980,15 +170004,15 @@
    ],
    [
     "supabase/migrations/manifest.json",
-    7
-   ],
-   [
-    "docs/agentes/banco.md",
-    4
+    6
    ],
    [
     "docs/agentes/telefonia-voip.md",
     4
+   ],
+   [
+    ".github/workflows/ci.yml",
+    3
    ],
    [
     "bun.lock",
@@ -169999,7 +170023,7 @@
     3
    ],
    [
-    "scripts/ci/testes-em-producao.txt",
+    "docs/agentes/banco.md",
     3
    ],
    [
@@ -170043,7 +170067,7 @@
     2
    ],
    [
-    ".github/workflows/ci.yml",
+    "scripts/ci/testes-em-producao.txt",
     2
    ],
    [

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "476ee8741798d322f412a29ff4e1f5a5eb0075c2",
+  "commit": "7bd326785ffeb77ce1fa2f4338a13c073a523c80",
   "branch": "main",
-  "data_commit": "2026-12-30T14:47:57-03:00",
+  "data_commit": "2026-12-30T15:04:41-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7bd3267",
+    "data": "2026-12-30",
+    "assunto": "fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)"
+   },
    {
     "sha": "476ee87",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "090154b",
     "data": "2026-12-28",
     "assunto": "feat(login): a tela entra pela função de login (#974)"
-   },
-   {
-    "sha": "eaa2302",
-    "data": "2026-12-28",
-    "assunto": "ci(login): rotina manual que prova o login com a conta de teste (#975)"
    }
   ],
-  "arquivos_mudados_7d": 531,
+  "arquivos_mudados_7d": 532,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
@@ -246,16 +246,16 @@
     "mudancas": 8
    },
    {
+    "arquivo": ".github/workflows/deploy-edge.yml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "bun.lock",
     "mudancas": 8
    },
    {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/deploy-edge.yml",
-    "mudancas": 7
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2485,
-  "arquivos_codigo": 1749,
-  "linhas_codigo": 233023,
+  "arquivos_total": 2486,
+  "arquivos_codigo": 1750,
+  "linhas_codigo": 233054,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 189,
   "migrations": 401,
   "cron_jobs": 36,
-  "testes": 745,
+  "testes": 746,
   "workflows": 11,
   "scripts": 55,
   "docs_md": 154
@@ -371,8 +371,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 22,
-   "linhas": 2221
+   "arquivos": 23,
+   "linhas": 2252
   },
   "scripts/codemod-safe-number.mjs": {
    "arquivos": 1,

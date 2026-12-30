@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `476ee8741798d322f412a29ff4e1f5a5eb0075c2` (2026-12-30T14:47:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7bd326785ffeb77ce1fa2f4338a13c073a523c80` (2026-12-30T15:04:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1688), SQL (533), Markdown (154), JavaScript (53), JSON (16), YAML (12), Python (9), Shell (5)
+- linguagens: TypeScript (1688), SQL (533), Markdown (154), JavaScript (54), JSON (16), YAML (12), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2485 |
-| arquivos_codigo | 1749 |
-| linhas_codigo | 233023 |
+| arquivos_total | 2486 |
+| arquivos_codigo | 1750 |
+| linhas_codigo | 233054 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 189 |
 | migrations | 401 |
 | cron_jobs | 36 |
-| testes | 745 |
+| testes | 746 |
 | workflows | 11 |
 | scripts | 55 |
 | docs_md | 154 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (323), src/pages (132), src/contexts (6)
 - hooks: src/hooks (198), src/components (11), src/contexts (6)
 - servicos_logica: src/lib (90), src/integrations (3), scripts/carga-ligacoes-bitrix (2)
-- testes: co-localizado (__tests__) (602), tests/ (19), co-localizado (*.test) (16)
+- testes: co-localizado (__tests__) (603), tests/ (19), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (18), scripts/diagnostico (12), scripts/inventario (7)
@@ -403,8 +403,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14528 nós · 36300 arestas · 1236 comunidades · grafo do commit `476ee874`
-- comunidades maiores: comBackendFalso (328), vitest (324), lucide-react (295), supabase/client.ts (260), react (255), protectedRoutes.tsx (248), cn (230), buildCorsHeaders (227), resilience.ts (183), @tanstack/react-query (173), badge.tsx (122), A-283 — Extração de campos CRM sem gatilho manual (112)
+- 14530 nós · 36304 arestas · 1280 comunidades · grafo do commit `7bd32678`
+- comunidades maiores: comBackendFalso (388), react (358), lucide-react (337), vitest (227), buildCorsHeaders (209), Button (204), safe-date.ts (203), resilience.ts (196), A-283 — Extração de campos CRM sem gatilho manual (146), 5. Em uso por rota (144), usePageTitle (139), traceHeaders (137)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -414,16 +414,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (32)
 - docs/qa/04-PLANO.md (17)
-- .github/workflows/ci.yml (13)
+- .github/workflows/ci.yml (14)
 - docs/agentes/telefonia-voip.md (12)
 - src/integrations/supabase/types.ts (12)
 - package.json (10)
 - docs/agentes/banco.md (9)
 - docs/agentes/edge-functions.md (9)
 - .env.example (8)
+- .github/workflows/deploy-edge.yml (8)
 - bun.lock (8)
 - src/components/calls/UnifiedSoftphone.tsx (8)
-- .github/workflows/deploy-edge.yml (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -471,6 +471,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `7bd3267` fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)
 - 2026-12-30 `476ee87` chore(deps): framer-motion 12 para 15 (#1006)
 - 2026-12-30 `6da20e0` chore(deps): lucide-react 0.577 para 1.96 (#1007)
 - 2026-12-30 `85cecfb` chore(deps): typescript-eslint 8.76 para 8.77 (#1005)
@@ -485,7 +486,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `dea466c` fix: senha sozinha nao entra mais em conta com segundo fator (#984)
 - 2026-12-29 `95e63d3` fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)
 - 2026-12-29 `25e2007` fix(alertas): falha de leitura aparece como erro, nao como zero (#982)
-- 2026-12-29 `422fe2f` feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
