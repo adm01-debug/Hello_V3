@@ -10,11 +10,11 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 
 ## Resumo
 
-- **101** edge functions
+- **100** edge functions
 - **38** públicas (sem leitura de JWT no código)
-- **61** exigem usuário autenticado
+- **60** exigem usuário autenticado
 - **2** exigem papel admin/supervisor
-- **3** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
+- **2** sem chamador no repositório (invocadas por cron, webhook externo ou uso manual)
 
 ## Colunas
 
@@ -95,7 +95,6 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `send-survey` | Transporte da send-survey: o corpo vive em `handler.ts`, que e importavel em teste | publico | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 85 |
 | `sip-config` | — | publico | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `SIP_PASSWORD`, `SIP_SERVER`, `SIP_USERNAME` | 166 |
 | `suggest-shift-swaps` | — | admin/supervisor | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 111 |
-| `sync-colaboradores-dp` | — | header-only | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 120 |
 | `sync-crm-queue` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 136 |
 | `teams-fetch-recordings` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_TENANT_ID` | 207 |
 | `transcribe-recording` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 1 / e2e 0 | `ELEVENLABS_API_KEY` | 239 |
@@ -139,7 +138,6 @@ Invocadas fora do repositório (cron, webhook de terceiro) ou disponíveis apena
 
 - `database-cleanup` — Transporte: so registra o corpo. Ver `handler.ts`.
 - `export-data-lake`
-- `sync-colaboradores-dp`
 
 ## Funções públicas que usam `service_role`
 
