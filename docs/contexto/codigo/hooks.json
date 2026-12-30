@@ -4347,7 +4347,7 @@
    "hooks_exportados": [
     "useSessionManager"
    ],
-   "linhas": 257,
+   "linhas": 281,
    "dominio": "hooks",
    "tabelas": [
     "active_sessions"

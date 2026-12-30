@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "83f43236e1d3d74ac8218347f1447c2503bc815d",
+  "sha": "9151696c23ce0c7bf8b9b200becc5bc80954e787",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 19:10 UTC",
-  "files_total": 2548,
-  "code_files": 2291,
-  "code_lines": 286607
+  "generated_at": "2026-12-30 19:26 UTC",
+  "files_total": 2551,
+  "code_files": 2294,
+  "code_lines": 286906
  },
  "version": "1.3.2",
- "facts_hash": "8db3b1b4f2b8bb0b",
+ "facts_hash": "f69c3477ef80d4a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 913,
    ".tsx": 775,
-   ".sql": 539,
+   ".sql": 542,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -35221,6 +35221,7 @@
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229111000_atendente_por_codigo.sql",
    "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
+   "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -35320,6 +35321,7 @@
    "supabase/tests/role_helpers_stable_rls_test.sql",
    "supabase/tests/role_source_of_truth_rls_test.sql",
    "supabase/tests/search_path_helpers_valido_rls_test.sql",
+   "supabase/tests/sessao_revogada_de_verdade_rls_test.sql",
    "supabase/tests/storage_objects_policies_rls_test.sql",
    "supabase/tests/sync_colaboradores_dp_rls_test.sql",
    "supabase/tests/teto_diario_ia_rls_test.sql",
@@ -35351,6 +35353,7 @@
    "supabase/voltas/20261229_numeros_e_segredos.sql",
    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
    "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
+   "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -39003,6 +39006,22 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "encerrar_sessoes_do_token",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "encerrar_sessoes_do_token",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql"
    },
    {
     "kind": "revoke",
@@ -47418,7 +47437,7 @@
   {
    "module": "src/hooks",
    "files": 414,
-   "lines": 54158,
+   "lines": 54198,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48388,8 +48407,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 403,
-   "lines": 32193,
+   "files": 404,
+   "lines": 32306,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48497,8 +48516,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 104,
-   "lines": 13225,
+   "files": 105,
+   "lines": 13364,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48589,8 +48608,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 20,
-   "lines": 910,
+   "files": 21,
+   "lines": 917,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48616,6 +48635,7 @@
     "supabase/voltas/20261229_numeros_e_segredos.sql",
     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
     "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
+    "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
    ]
   },
@@ -48704,6 +48724,9 @@
     "update": [
      "src/hooks/useSessionManager.ts",
      "src/lib/session/index.ts"
+    ],
+    "delete": [
+     "src/hooks/useSessionManager.ts"
     ]
    },
    "agent_badges": {
@@ -56579,7 +56602,11 @@
    },
    {
     "file": "src/hooks/useSessionManager.ts",
-    "msg": "Sessão revogada no servidor, mas este navegador não confirmou a saída. Saia novamente para encerrar aqui."
+    "msg": "Sessão encerrada no servidor, mas este navegador não confirmou a saída. Saia novamente para encerrar aqui."
+   },
+   {
+    "file": "src/hooks/useSessionManager.ts",
+    "msg": "Sessão não revogada"
    },
    {
     "file": "src/hooks/useSessionManager.ts",
@@ -58012,6 +58039,10 @@
    {
     "file": "src/hooks/useSecurityMonitoringData.ts",
     "text": "').order('created_at', { ascending: false }).limit(20);"
+   },
+   {
+    "file": "src/hooks/useSessionManager.ts",
+    "text": "(no maximo 1 hora), nao no instante do clique."
    },
    {
     "file": "src/hooks/useSipCall.ts",
@@ -116913,6 +116944,7 @@
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
+   "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -120652,6 +120684,22 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261229111000_atendente_por_codigo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "encerrar_sessoes_do_token",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "encerrar_sessoes_do_token",
+    "objkind": "function",
+    "roles": "postgres, service_role",
+    "src": "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql"
    },
    {
     "kind": "revoke",
@@ -139510,7 +139558,7 @@
   },
   "src/hooks/useSessionManager.ts": {
    "path": "src/hooks/useSessionManager.ts",
-   "lines": 257,
+   "lines": 281,
    "exports": [
     "function useSessionManager"
    ],
@@ -139529,11 +139577,11 @@
     },
     {
      "table": "active_sessions",
-     "op": "update"
+     "op": "delete,select"
     },
     {
      "table": "active_sessions",
-     "op": "update"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -139546,7 +139594,8 @@
    "errors": [
     "Erro ao revogar sessão",
     "Erro ao revogar sessões",
-    "Sessão revogada no servidor, mas este navegador não confirmou a saída. Saia novamente para encerrar aqui.",
+    "Sessão encerrada no servidor, mas este navegador não confirmou a saída. Saia novamente para encerrar aqui.",
+    "Sessão não revogada",
     "Sua sessão expirou. Faça login novamente."
    ],
    "params": [
@@ -139558,6 +139607,9 @@
      "name": "REFRESH_THRESHOLD_MINUTES",
      "value": "30"
     }
+   ],
+   "rule_comments": [
+    "(no maximo 1 hora), nao no instante do clique."
    ],
    "hooks": [
     "useSessionManager"
@@ -144190,7 +144242,7 @@
   },
   "src/hooks/__tests__/useSessionManager.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
-   "lines": 134,
+   "lines": 150,
    "is_test": true,
    "tests": [
     "useSessionManager",
@@ -168430,6 +168482,11 @@
    "path": "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
    "lines": 20
   },
+  "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql": {
+   "path": "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
+   "lines": 113,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql": {
    "path": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
    "lines": 108,
@@ -169108,6 +169165,11 @@
    "lines": 46,
    "is_test": true
   },
+  "supabase/tests/sessao_revogada_de_verdade_rls_test.sql": {
+   "path": "supabase/tests/sessao_revogada_de_verdade_rls_test.sql",
+   "lines": 139,
+   "is_test": true
+  },
   "supabase/tests/storage_objects_policies_rls_test.sql": {
    "path": "supabase/tests/storage_objects_policies_rls_test.sql",
    "lines": 289,
@@ -169286,6 +169348,10 @@
   "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql": {
    "path": "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "lines": 17
+  },
+  "supabase/voltas/20261230_sessao_revogada_de_verdade.sql": {
+   "path": "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
+   "lines": 7
   },
   "supabase/voltas/20261231_rh_espelho_so_gestao.sql": {
    "path": "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
@@ -169595,10 +169661,23 @@
   }
  },
  "git": {
-  "sha": "83f43236e1d3d74ac8218347f1447c2503bc815d",
+  "sha": "9151696c23ce0c7bf8b9b200becc5bc80954e787",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "9151696",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix: revogar sessao passa a encerrar o login no servidor (#999)",
+    "files": [
+     "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
+     "src/hooks/useSessionManager.ts",
+     "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
+     "supabase/tests/sessao_revogada_de_verdade_rls_test.sql",
+     "supabase/voltas/20261230_sessao_revogada_de_verdade.sql"
+    ]
+   },
    {
     "sha": "83f4323",
     "date": "2026-12-30",
@@ -170065,28 +170144,16 @@
      "supabase/functions/transcribe-recording/index.ts",
      "supabase/functions/transcribe-recording/transcrever.ts"
     ]
-   },
-   {
-    "sha": "7ec5ea6",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(banco): tentativas de login contadas por conta e endereço (#976)",
-    "files": [
-     "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/login_por_conta_e_endereco_rls_test.sql",
-     "supabase/voltas/20261227_login_por_conta_e_endereco.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/migrations/manifest.json",
+    "docs/edge-functions/README.md",
     5
    ],
    [
-    "docs/edge-functions/README.md",
-    5
+    "supabase/migrations/manifest.json",
+    4
    ],
    [
     "package.json",

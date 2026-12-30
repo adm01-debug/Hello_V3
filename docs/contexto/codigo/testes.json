@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 748,
+ "total": 749,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
@@ -2292,7 +2292,7 @@
   {
    "arquivo": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 134,
+   "linhas": 150,
    "testa": [
     "src/hooks/useSessionManager.ts"
    ],
@@ -6197,6 +6197,7 @@
   "supabase/tests/role_helpers_stable_rls_test.sql",
   "supabase/tests/role_source_of_truth_rls_test.sql",
   "supabase/tests/search_path_helpers_valido_rls_test.sql",
+  "supabase/tests/sessao_revogada_de_verdade_rls_test.sql",
   "supabase/tests/storage_objects_policies_rls_test.sql",
   "supabase/tests/sync_colaboradores_dp_rls_test.sql",
   "supabase/tests/teto_diario_ia_rls_test.sql",

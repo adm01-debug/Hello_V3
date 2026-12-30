@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "83f43236e1d3d74ac8218347f1447c2503bc815d",
+  "commit": "9151696c23ce0c7bf8b9b200becc5bc80954e787",
   "branch": "main",
-  "data_commit": "2026-12-30T16:00:45-03:00",
+  "data_commit": "2026-12-30T16:23:14-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "9151696",
+    "data": "2026-12-30",
+    "assunto": "fix: revogar sessao passa a encerrar o login no servidor (#999)"
+   },
    {
     "sha": "83f4323",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "422fe2f",
     "data": "2026-12-29",
     "assunto": "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)"
-   },
-   {
-    "sha": "c314b68",
-    "data": "2026-12-29",
-    "assunto": "fix(contexto): grants por coluna leem `column_name` e o snapshot volta a fechar (#980)"
    }
   ],
-  "arquivos_mudados_7d": 545,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 278
+    "mudancas": 279
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 121
+    "mudancas": 120
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 60
+    "mudancas": 58
    },
    {
     "pasta": "src/components/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 121
+    "mudancas": 120
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -254,15 +254,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "inventario/estado/banco.json",
     "mudancas": 7
    },
    {
     "arquivo": "inventario/estado/edges.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2498,
+  "arquivos_total": 2501,
   "arquivos_codigo": 1751,
-  "linhas_codigo": 233145,
+  "linhas_codigo": 233185,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 218,
   "edge_functions": 101,
   "tabelas": 189,
-  "migrations": 403,
+  "migrations": 404,
   "cron_jobs": 36,
-  "testes": 748,
+  "testes": 749,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 158
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 414,
-   "linhas": 54158
+   "linhas": 54198
   },
   "src/integrations": {
    "arquivos": 4,

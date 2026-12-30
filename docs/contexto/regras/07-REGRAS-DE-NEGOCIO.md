@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `83f43236e1` · branch `main` · 2026-12-30 19:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9151696c23` · branch `main` · 2026-12-30 19:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3172,7 +3172,7 @@ _nenhum item encontrado_
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
 | Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
-| … +296 linhas — lista completa em `context.json` | |
+| … +297 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3792,6 +3792,7 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(5); | `src/hooks/useSecurityDashboard.ts` |
 | ').order('created_at', { ascending: false }).limit(50); | `src/hooks/useSecurityMonitoringData.ts` |
 | ').order('created_at', { ascending: false }).limit(20); | `src/hooks/useSecurityMonitoringData.ts` |
+| (no maximo 1 hora), nao no instante do clique. | `src/hooks/useSessionManager.ts` |
 | * Número/ramal do chamador (somente dígitos quando disponível). */ | `src/hooks/useSipCall.ts` |
 | ').eq('call_session_id', callId).order('created_at', { ascending: false }).limit(20); | `src/hooks/useSupervisorPanel.ts` |
 | ").order("created_at", { ascending: false }).limit(500); | `src/hooks/useTrackers.ts` |
@@ -4017,5 +4018,4 @@ _nenhum item encontrado_
 | O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts | `supabase/functions/login-attempt/schema.ts` |
 | // O criterio de "@" e proposital: NAO use `.email()` aqui. A regra do Zod recusa | `supabase/functions/login-attempt/schema.ts` |
 | 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-blocked-ip/index.ts` |
-| (esta function so escreve rate_limit_logs via _shared/rate-limit.ts). Dizer | `supabase/functions/notify-blocked-ip/index.ts` |
-| … +75 linhas — lista completa em `context.json` | |
+| … +76 linhas — lista completa em `context.json` | |

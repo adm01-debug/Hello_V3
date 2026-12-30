@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 403,
+ "migrations": 404,
  "seeds": [],
  "avisos": [
   "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -101,6 +101,7 @@
   "dp_ler_colaboradores",
   "dp_ler_superiores",
   "edge_function_url",
+  "encerrar_sessoes_do_token",
   "enforce_optimistic_lock",
   "ensure_single_default_filter",
   "eventos_cron_valido",
@@ -287,6 +288,20 @@
    "evento": "update",
    "tabela": "accounts",
    "funcao": "enforce_optimistic_lock"
+  },
+  {
+   "nome": "z_sessao_apagada_no_gotrue",
+   "quando": "after",
+   "evento": "delete",
+   "tabela": "active_sessions",
+   "funcao": "encerrar_sessoes_do_token"
+  },
+  {
+   "nome": "z_sessao_encerrada_no_gotrue",
+   "quando": "after",
+   "evento": "update of is_active",
+   "tabela": "active_sessions",
+   "funcao": "encerrar_sessoes_do_token"
   },
   {
    "nome": "medalha_calcula_pontos",
@@ -2039,7 +2054,10 @@
    "criada_em": "20251231115936_0cbef64e-8440-4db5-8f3d-164a7da98921.sql",
    "usada_no_front": 3,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "z_sessao_apagada_no_gotrue",
+    "z_sessao_encerrada_no_gotrue"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
