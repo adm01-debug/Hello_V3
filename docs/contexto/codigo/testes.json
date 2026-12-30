@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 751,
+ "total": 752,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
@@ -6176,6 +6176,7 @@
   "supabase/tests/policies_to_authenticated_lote1_rls_test.sql",
   "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
   "supabase/tests/polymorphic_pointer_comments_rls_test.sql",
+  "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
   "supabase/tests/probe_065_101_rls_test.sql",
   "supabase/tests/probe_083_crm_queue_rls_test.sql",
   "supabase/tests/probe_083b_cron_tick_rls_test.sql",

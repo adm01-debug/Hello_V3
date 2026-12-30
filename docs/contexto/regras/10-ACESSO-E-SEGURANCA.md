@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f826963ca` · branch `main` · 2026-12-30 19:29 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d81235495a` · branch `main` · 2026-12-30 19:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -683,6 +683,7 @@ Middleware matcher (Next.js): nenhum
 
 | Ação | Para/De | Privilégios | Objetos |
 |---|---|---|---|
+| grant | anon | execute | `indicadores_360_hello` |
 | grant | anon, authenticated | execute | `check_login_lockout`, `record_failed_login`, `record_successful_login`, `check_ip_allowed`, `status_trunk_daily`, `status_webhook_daily` |
 | grant | anon, authenticated | insert, update, delete, truncate | `agent_weekly_stats` |
 | grant | anon, authenticated | update, truncate | `agent_badges` |
@@ -708,14 +709,15 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | execute | `get_dashboard_stats`, `get_queue_stats`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `cleanup_old_logs`, `log_rls_event` |
 | revoke | PUBLIC, anon | all | `calculate_predictive_pace`, `recalc_deal_health`, `get_cron_health`, `get_cron_health`, `get_agent_quality_ranking`, `get_sla_compliance`, `get_contact_interaction_metrics`, `get_optimistic_lock_stats`, `get_webhook_flush_daily`, `calculate_predictive_pace`, `get_sla_compliance` |
 | revoke | PUBLIC, anon | execute | `get_user_roles`, `get_profile_role`, `has_permission`, `add_to_dnc`, `check_dnc`, `check_calling_hours`, `check_ip_allowed`, `get_auth_agent_id`, `sync_profile_role_from_user_roles`, `is_admin_user`, `has_role` |
-| revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health`, `webhook_inbox_receive`, `purge_webhook_inbox`, `call_patterns_by_contact`, `dp_ler_colaboradores`, `rh_espelho_registrar_sync`, `queue_health_rows` … +5 |
+| revoke | PUBLIC, anon, authenticated | all | `apply_predictive_pacing`, `snapshot_deals_daily`, `edge_function_url`, `snapshot_deals_daily`, `check_cron_health`, `check_cron_health`, `token_cron_valido`, `queue_health_rows`, `check_queue_health`, `webhook_inbox_receive`, `purge_webhook_inbox`, `call_patterns_by_contact`, `dp_ler_colaboradores`, `rh_espelho_registrar_sync`, `queue_health_rows` … +6 |
 | revoke | PUBLIC, anon, authenticated | execute | `update_saved_filters_updated_at` |
 | revoke | PUBLIC, anon, authenticated, service_role | all | `cron_health_rows` |
+| revoke | PUBLIC, authenticated | all | `indicadores_360_hello` |
 | revoke | anon | all | `financial_impact_daily`, `cadence_step_runs`, `agent_quality_ranking`, `security_alert_sources`, `contact_insights_metrics`, `agent_quality_ranking`, `security_alert_sources`, `ai_call_triage`, `agent_status_history`, `queue_skill_requirements` |
 | revoke | anon | execute | `cleanup_old_logs` |
 | revoke | anon | update, delete | `rate_limit_logs` |
 | revoke | anon, PUBLIC | execute | `get_agent_financial_leaderboard`, `get_agent_financial_leaderboard` |
-| revoke | anon, authenticated | all | `migration_rollbacks`, `webhook_inbox`, `retencao_execucoes`, `voip_trunk_senha_pendente`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `schema_migrations`, `migration_status`, `evento_publicacao_falha_id_seq`, `call_recordings`, `vw_chaves_sem_dono`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `tarefa_feriados`, `tarefa_ferias` … +1 |
+| revoke | anon, authenticated | all | `migration_rollbacks`, `webhook_inbox`, `retencao_execucoes`, `voip_trunk_senha_pendente`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `schema_migrations`, `migration_status`, `evento_publicacao_falha_id_seq`, `call_recordings`, `indicadores_360_chaves`, `vw_chaves_sem_dono`, `acesso_auditoria_id_seq`, `evento_publicacao_falha_id_seq`, `tarefa_feriados` … +2 |
 | revoke | anon, authenticated | delete, truncate | `call_sessions`, `parked_calls` |
 | revoke | anon, authenticated | execute | `cleanup_old_data`, `check_all_tables_rls_status`, `cleanup_expired_challenges`, `check_all_tables_rls_status`, `cleanup_old_data`, `cleanup_expired_challenges`, `check_rls_enabled` |
 | revoke | anon, authenticated | insert, update, delete, truncate | `agent_weekly_stats` |

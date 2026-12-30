@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7f826963ca8158eb3ab4af84399cd9fd38680cd3",
+  "sha": "d81235495a1008967c14d0cee43638aab1f80ed4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 19:29 UTC",
-  "files_total": 2557,
-  "code_files": 2300,
-  "code_lines": 287885
+  "generated_at": "2026-12-30 19:47 UTC",
+  "files_total": 2561,
+  "code_files": 2303,
+  "code_lines": 288219
  },
  "version": "1.3.2",
- "facts_hash": "2c2686572b2ffd33",
+ "facts_hash": "b47352595c905fa2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 913,
    ".tsx": 775,
-   ".sql": 548,
+   ".sql": 551,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -35207,6 +35207,7 @@
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229111000_atendente_por_codigo.sql",
    "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
+   "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql",
    "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
    "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
@@ -35288,6 +35289,7 @@
    "supabase/tests/policies_to_authenticated_lote1_rls_test.sql",
    "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
    "supabase/tests/polymorphic_pointer_comments_rls_test.sql",
+   "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
    "supabase/tests/probe_065_101_rls_test.sql",
    "supabase/tests/probe_083_crm_queue_rls_test.sql",
    "supabase/tests/probe_083b_cron_tick_rls_test.sql",
@@ -35344,6 +35346,7 @@
    "supabase/voltas/20261229_exportacao_diaria_parada.sql",
    "supabase/voltas/20261229_numeros_e_segredos.sql",
    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
+   "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
    "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
@@ -35527,6 +35530,7 @@
    "gravacao_escutas": "enabled",
    "ia_uso_diario": "enabled",
    "transcricoes_antigas": "enabled",
+   "indicadores_360_chaves": "enabled",
    "chave_mestra_registro": "enabled",
    "chave_mestra_alvo": "enabled",
    "acesso_usuario": "enabled",
@@ -39018,6 +39022,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_hello",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_hello",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated",
+    "src": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_hello",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "telefone_normalizado",
     "objkind": "function",
     "roles": "public, anon",
@@ -41651,6 +41687,7 @@
    "column:agent_badges.pontos_creditados": "Pontos que o banco somou ao dar a medalha. Nulo = medalha anterior a 29/12/2026, sem soma pelo banco.",
    "column:agent_badges.semana_creditada": "Segunda-feira da semana (horario de Brasilia) em que os pontos entraram.",
    "column:agent_goals.atendente_ref": "De quem e: agente:<agents.id>. O banco tira do nome na gravacao; decide quem muda. Nulo = so o administrador.",
+   "table:indicadores_360_chaves": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -48543,8 +48580,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 405,
-   "lines": 32717,
+   "files": 406,
+   "lines": 32895,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48665,8 +48702,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 107,
-   "lines": 13616,
+   "files": 108,
+   "lines": 13766,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48744,6 +48781,7 @@
     "supabase/tests/policies_to_authenticated_lote1_rls_test.sql",
     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
     "supabase/tests/polymorphic_pointer_comments_rls_test.sql",
+    "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
     "supabase/tests/probe_065_101_rls_test.sql",
     "supabase/tests/probe_083_crm_queue_rls_test.sql",
     "supabase/tests/probe_083b_cron_tick_rls_test.sql",
@@ -48751,14 +48789,13 @@
     "supabase/tests/probe_091_viewer_rls_test.sql",
     "supabase/tests/probe_129_polymorphic_rls_test.sql",
     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
-    "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql",
-    "supabase/tests/queue_skill_requirements_rls_test.sql"
+    "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 23,
-   "lines": 1143,
+   "files": 24,
+   "lines": 1149,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48785,6 +48822,7 @@
     "supabase/voltas/20261229_exportacao_diaria_parada.sql",
     "supabase/voltas/20261229_numeros_e_segredos.sql",
     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
+    "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
     "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
     "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
@@ -120851,6 +120889,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "indicadores_360_chaves",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_hello",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "indicadores_360_hello",
+    "objkind": "function",
+    "roles": "PUBLIC, authenticated",
+    "src": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "indicadores_360_hello",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "telefone_normalizado",
     "objkind": "function",
     "roles": "public, anon",
@@ -168781,6 +168851,10 @@
    "path": "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
    "lines": 20
   },
+  "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql": {
+   "path": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql",
+   "lines": 178
+  },
   "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql": {
    "path": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
    "lines": 401,
@@ -169324,6 +169398,15 @@
    "lines": 115,
    "is_test": true
   },
+  "supabase/tests/porta_indicadores_360_hello_rls_test.sql": {
+   "path": "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
+   "lines": 150,
+   "is_test": true,
+   "temporal": [
+    "if public.indicadores_360_hello(now() - interval '1 day') is distinct from public.indicadores_360_hello() then",
+    "set ativo = true, expira_em = now() - interval '1 day'"
+   ]
+  },
   "supabase/tests/probe_065_101_rls_test.sql": {
    "path": "supabase/tests/probe_065_101_rls_test.sql",
    "lines": 112,
@@ -169681,6 +169764,10 @@
    "path": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
    "lines": 22
   },
+  "supabase/voltas/20261229_porta_indicadores_360_hello.sql": {
+   "path": "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
+   "lines": 6
+  },
   "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql": {
    "path": "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "lines": 17
@@ -169997,10 +170084,23 @@
   }
  },
  "git": {
-  "sha": "7f826963ca8158eb3ab4af84399cd9fd38680cd3",
+  "sha": "d81235495a1008967c14d0cee43638aab1f80ed4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d812354",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)",
+    "files": [
+     "docs/contratos/indicadores-360/hello.md",
+     "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
+     "supabase/voltas/20261229_porta_indicadores_360_hello.sql"
+    ]
+   },
    {
     "sha": "7f82696",
     "date": "2026-12-30",
@@ -170476,23 +170576,12 @@
      "supabase/voltas/20261227_texto_segue_o_audio.sql",
      "supabase/voltas/20261229_numeros_e_segredos.sql"
     ]
-   },
-   {
-    "sha": "b45f3a8",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(login): a tentativa é reservada antes de conferir a senha (#977)",
-    "files": [
-     "supabase/functions/login-attempt/__tests__/contrato.test.ts",
-     "supabase/functions/login-attempt/__tests__/login.test.ts",
-     "supabase/functions/login-attempt/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/manifest.json",
-    5
+    6
    ],
    [
     "package.json",

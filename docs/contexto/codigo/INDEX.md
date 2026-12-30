@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7f826963ca8158eb3ab4af84399cd9fd38680cd3` (2026-12-30T16:23:28-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d81235495a1008967c14d0cee43638aab1f80ed4` (2026-12-30T16:47:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1688), SQL (548), Markdown (158), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
+- linguagens: TypeScript (1688), SQL (551), Markdown (159), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2507 |
+| arquivos_total | 2511 |
 | arquivos_codigo | 1751 |
 | linhas_codigo | 233190 |
 | rotas | 109 |
@@ -45,13 +45,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 463 |
 | hooks | 218 |
 | edge_functions | 101 |
-| tabelas | 189 |
-| migrations | 405 |
+| tabelas | 190 |
+| migrations | 406 |
 | cron_jobs | 36 |
-| testes | 751 |
+| testes | 752 |
 | workflows | 12 |
 | scripts | 56 |
-| docs_md | 158 |
+| docs_md | 159 |
 
 ## Onde ficam as coisas
 - telas: src/pages (108), src/routes (1)
@@ -403,16 +403,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14669 nós · 36505 arestas · 1325 comunidades · grafo do commit `7f826963`
-- comunidades maiores: lucide-react (337), comBackendFalso (303), supabase/client.ts (260), buildCorsHeaders (243), vitest (241), protectedRoutes.tsx (238), cn (214), 5. Em uso por rota (200), @tanstack/react-query (176), resilience.ts (170), react (170), safe-date.ts (119)
+- 14680 nós · 36513 arestas · 1226 comunidades · grafo do commit `d8123549`
+- comunidades maiores: comBackendFalso (360), vitest (344), lucide-react (334), badge.tsx (304), buildCorsHeaders (257), supabase (237), cn (225), react (214), supabase/client.ts (184), @tanstack/react-query (171), 5. Em uso por rota (144), Como retomar depois de uma interrupção (135)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (119)
+- docs/qa/05-PROGRESSO.md (118)
 - docs/edge-functions/README.md (60)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
-- supabase/migrations/manifest.json (34)
+- supabase/migrations/manifest.json (35)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (12)
@@ -468,10 +468,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/bitrix-mapeamento-champions-singu.md` — Hello_V3 — Mapeamento Bitrix24 → Champions + Singu (291 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/audit (5), docs/auditoria-design (4), docs/runbooks (3), docs/contexto (2), docs/analises (1), docs/banco (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/audit (5), docs/auditoria-design (4), docs/runbooks (3), docs/contexto (2), docs/analises (1), docs/banco (1), docs/contratos (1), docs/edge-functions (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-30 `d812354` feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)
 - 2026-12-30 `7f82696` fix: normaliza o 55 na lista de nao-perturbe da discagem (#996)
 - 2026-12-30 `9151696` fix: revogar sessao passa a encerrar o login no servidor (#999)
 - 2026-12-30 `83f4323` chore(auditoria): registra auditoria técnica de 25/12 com nota 5,3 e plano de ação (#930)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `476ee87` chore(deps): framer-motion 12 para 15 (#1006)
 - 2026-12-30 `6da20e0` chore(deps): lucide-react 0.577 para 1.96 (#1007)
 - 2026-12-30 `85cecfb` chore(deps): typescript-eslint 8.76 para 8.77 (#1005)
-- 2026-12-30 `31aaa2c` feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

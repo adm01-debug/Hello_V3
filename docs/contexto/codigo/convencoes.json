@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)",
    "fix: normaliza o 55 na lista de nao-perturbe da discagem (#996)",
    "fix: revogar sessao passa a encerrar o login no servidor (#999)",
    "chore(auditoria): registra auditoria técnica de 25/12 com nota 5,3 e plano de ação (#930)",
-   "feat(leads): ligação de número desconhecido vira lead captado para o Singu (E296) (#1008)",
-   "fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)"
+   "feat(leads): ligação de número desconhecido vira lead captado para o Singu (E296) (#1008)"
   ]
  },
  "pr_template": null,

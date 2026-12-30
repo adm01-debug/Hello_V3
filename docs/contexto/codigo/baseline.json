@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7f826963ca8158eb3ab4af84399cd9fd38680cd3",
+  "commit": "d81235495a1008967c14d0cee43638aab1f80ed4",
   "branch": "main",
-  "data_commit": "2026-12-30T16:23:28-03:00",
+  "data_commit": "2026-12-30T16:47:10-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d812354",
+    "data": "2026-12-30",
+    "assunto": "feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)"
+   },
    {
     "sha": "7f82696",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "95e63d3",
     "data": "2026-12-29",
     "assunto": "fix(exportacao): tira do Hello a exportacao integral do Data Lake (#983)"
-   },
-   {
-    "sha": "25e2007",
-    "data": "2026-12-29",
-    "assunto": "fix(alertas): falha de leitura aparece como erro, nao como zero (#982)"
    }
   ],
-  "arquivos_mudados_7d": 563,
+  "arquivos_mudados_7d": 567,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "pasta": "src/lib/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2507,
+  "arquivos_total": 2511,
   "arquivos_codigo": 1751,
   "linhas_codigo": 233190,
   "rotas": 109,
@@ -325,13 +325,13 @@
   "componentes": 463,
   "hooks": 218,
   "edge_functions": 101,
-  "tabelas": 189,
-  "migrations": 405,
+  "tabelas": 190,
+  "migrations": 406,
   "cron_jobs": 36,
-  "testes": 751,
+  "testes": 752,
   "workflows": 12,
   "scripts": 56,
-  "docs_md": 158
+  "docs_md": 159
  },
  "por_pasta": {
   "eslint.config.js": {
