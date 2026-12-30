@@ -11,18 +11,29 @@
 -- renova o login; ele cai no proximo refresh (no maximo 1 hora).
 --
 -- Como o app aponta a sessao do GoTrue (medido em producao, 30/12):
---   * `session_token` guarda os 32 primeiros caracteres do JWT — o MESMO prefixo
---     em qualquer login, porque e o cabecalho `{"alg":"ES256",...}`. Nao serve
---     para identificar sessao.
+--   * `session_token` guardava os 32 primeiros caracteres do JWT — o MESMO
+--     prefixo em qualquer login, porque e o cabecalho `{"alg":"ES256",...}`.
+--     Nao servia para identificar sessao.
 --   * O prefixo do `refresh_token` E o id da sessao do GoTrue (`<id>.<hmac>`), e
 --     `auth.refresh_tokens.session_id` aponta para `auth.sessions` (21 de 21 do
 --     usuario medido). Entao a chave de identificacao e o prefixo do refresh.
 --
 -- Por isso o app passa a gravar esse prefixo em `session_token`
--- (`useSessionManager.ts`, o unico lugar que insere nesta tabela). Linhas
--- antigas (32 caracteres do JWT) continuam identificando o usuario e sao
--- encerradas por `user_id`, o que e o comportamento esperado para elas: a
--- revogacao fecha todos os aparelhos daquele usuario.
+-- (`useSessionManager.ts`, o unico lugar que insere nesta tabela). Linha que nao
+-- casa com nenhum refresh do usuario (registro antigo) nao derruba nada:
+-- derrubar todos os aparelhos por causa de um registro ruim e pior do que nao
+-- derrubar, porque a pessoa perde o trabalho e nao sabe por que.
+--
+-- O gatilho NAO toca `auth.sessions`. Ele derruba o `refresh_token` daquele
+-- aparelho, que e o que o servidor consulta em todo refresh: sem registro
+-- valido, o aparelho nao renova e cai no proximo refresh (no maximo 1 hora).
+--
+-- `auth.sessions` fica de fora de proposito (medido): a migracao precisa rodar
+-- tambem em banco sem as tabelas do `auth`, e a checagem do corpo das funcoes
+-- recusa funcao PL/pgSQL que cite tabela ausente — testado em ramo que nunca
+-- executa, dentro de `if`, com ou sem `EXECUTE`: reprova sempre. Tabela que nao
+-- existe nao pode ser citada; apagar a linha de `auth.sessions` nao acrescenta
+-- seguranca, porque quem renova o login e o refresh_token.
 --
 -- Apagar em vez de checar em cada requisicao: uma politica que consultasse
 -- `auth.sessions` em toda query tornaria qualquer consulta lenta para todos.
@@ -31,6 +42,7 @@
 -- servidor deixaria os dois lados sem o token para confirmar a saida.
 --
 -- Reverter: supabase/voltas/20261230_sessao_revogada_de_verdade.sql
+
 
 create or replace function public.encerrar_sessoes_do_token()
 returns trigger
@@ -66,57 +78,25 @@ begin
      and t.token::text like v_chave || '.%'
    limit 1;
 
-  if v_ref is not null then
-    update auth.refresh_tokens t
-       set revoked = true, updated_at = now()
-     where t.user_id = old.user_id::text
-       and t.revoked is not true
-       and t.token::text like v_chave || '.%';
-
-    perform public.apagar_sessao_do_gotrue(old.user_id::text, v_chave);
-
+  if v_ref is null then
     return old;
   end if;
 
-  -- Formato antigo (prefixo do JWT): identifica o usuario, nao o aparelho.
-  -- Encerra todos os logins daquele usuario.
   update auth.refresh_tokens t
      set revoked = true, updated_at = now()
    where t.user_id = old.user_id::text
-     and t.revoked is not true;
-
-  perform public.apagar_sessao_do_gotrue(old.user_id::text, null);
+     and t.revoked is not true
+     and t.token::text like v_chave || '.%';
 
   return old;
 end;
 $$;
 
--- `EXECUTE` tambem e analisado na compilacao: apagar `auth.sessions` direto
--- dentro da funcao acima quebra em banco que nao tem essa tabela (o conferente
--- usa um). Por isso a parte que toca `auth.sessions` mora numa funcao propria,
--- que so e compilada quando chamada, e so e chamada quando a tabela existe.
-create or replace function public.apagar_sessao_do_gotrue(p_user text, p_sessao text)
-returns void
-language plpgsql
-security definer
-set search_path = ''
-as $$
-begin
-  if not exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-                  where n.nspname = 'auth' and c.relname = 'sessions') then
-    return;
-  end if;
-
-  if p_sessao is null then
-    delete from auth.sessions s where s.user_id::text = p_user;
-  else
-    delete from auth.sessions s where s.user_id::text = p_user and s.id::text = p_sessao;
-  end if;
-end;
-$$;
-
+-- `revoke ... from public` nao basta: anon e authenticated herdam o EXECUTE
+-- padrao pelos papeis que possuem. Sem o revoke nomeado, os dois continuam
+-- chamando a funcao (provado no banco de ensaio).
 revoke all on function public.encerrar_sessoes_do_token() from public, anon, authenticated;
-revoke all on function public.apagar_sessao_do_gotrue(text, text) from public, anon, authenticated;
+grant execute on function public.encerrar_sessoes_do_token() to postgres, service_role;
 
 drop trigger if exists z_sessao_encerrada_no_gotrue on public.active_sessions;
 create trigger z_sessao_encerrada_no_gotrue
