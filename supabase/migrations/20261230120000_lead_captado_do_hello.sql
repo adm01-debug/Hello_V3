@@ -33,6 +33,9 @@ set search_path = ''
 as $$
 declare
   v_telefone text := regexp_replace(coalesce(new.caller_phone, ''), '\D', '', 'g');
+  v_falhou boolean := false;
+  v_erro text;
+  v_sqlstate text;
 begin
   if lower(coalesce(new.direction, '')) <> 'inbound'
      or new.contact_id is not null
@@ -64,6 +67,9 @@ begin
       1
     );
   exception when others then
+    v_falhou := true;
+    v_erro := sqlerrm;
+    v_sqlstate := sqlstate;
     raise warning 'lead.captado nao publicado para call_session %: % (%)',
       new.id, sqlerrm, sqlstate;
   end;

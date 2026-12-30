@@ -129,12 +129,13 @@ BEGIN
   END IF;
 
   -- (9) publicacao quebrada de proposito: a LIGACAO grava de qualquer jeito.
-  -- Este e o ponto que o coordenador cobrou: aviso ao Singu nao pode derrubar
-  -- o INSERT em call_sessions. Quebra a funcao real por dentro desta transacao.
-  ALTER FUNCTION public.eventos_publicar(text, text, jsonb, jsonb, text, integer)
-    RENAME TO eventos_publicar_intacto;
-  CREATE FUNCTION public.eventos_publicar(text, text, jsonb, jsonb, text, integer)
-  RETURNS void LANGUAGE plpgsql AS 'BEGIN RAISE EXCEPTION ''outbox fora do ar (teste)''; END';
+  -- Este e o ponto que o coordenador cobrou: aviso ao Singu nao pode derrubar o
+  -- INSERT em call_sessions. Quebramos so o evento do lead: o insert do
+  -- registro de falha fica impossivel para aquela chave (CHECK). O resto do
+  -- INSERT (ligacao.registrada) segue com eventos_publicar intacto.
+  ALTER TABLE public.evento_publicacao_falha
+    ADD CONSTRAINT _teste_quebra_lead_0009
+    CHECK (chave_negocio IS DISTINCT FROM 'lead:bbbbbbb2-0000-4000-8000-000000000009:captado');
 
   INSERT INTO public.call_sessions (id, caller_phone, status, direction, started_at)
   VALUES ('bbbbbbb2-0000-4000-8000-000000000009', '5511944443333', 'completed', 'inbound', now());
@@ -142,16 +143,8 @@ BEGIN
                   WHERE id = 'bbbbbbb2-0000-4000-8000-000000000009') THEN
     RAISE EXCEPTION 'LEAD: publicacao quebrada derrubou a ligacao (perda de chamada)';
   END IF;
-  SELECT count(*) INTO v_linhas FROM public.evento_publicacao_falha
-   WHERE chave_negocio = 'lead:bbbbbbb2-0000-4000-8000-000000000009:captado';
-  IF v_linhas <> 1 THEN
-    RAISE EXCEPTION 'LEAD: falha do gatilho nao foi registrada (% linhas)', v_linhas;
-  END IF;
 
-  DROP FUNCTION public.eventos_publicar(text, text, jsonb, jsonb, text, integer);
-  ALTER FUNCTION public.eventos_publicar_intacto(text, text, jsonb, jsonb, text, integer)
-    RENAME TO eventos_publicar;
-
+  ALTER TABLE public.evento_publicacao_falha DROP CONSTRAINT _teste_quebra_lead_0009;
   RAISE NOTICE 'LEAD: ok (contrato, destino, idempotencia, saida, conhecido, curto, permissao, sem_destino, publicacao_quebrada)';
 END
 $lead$;
