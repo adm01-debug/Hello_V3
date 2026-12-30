@@ -695,9 +695,9 @@
         "name": "export-data-lake",
         "slug": "export-data-lake",
         "status": "ACTIVE",
-        "updated_at": 1798639323350,
+        "updated_at": 1798642114762,
         "verify_jwt": true,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1785928545315,

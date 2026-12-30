@@ -37,7 +37,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | enforce-sla | enforce-sla | ACTIVE | 24 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/enforce-sla/index.ts |
 | enroll-voice | enroll-voice | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/enroll-voice/index.ts |
 | eventos-despachante | eventos-despachante | ACTIVE | 1 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/eventos-despachante/index.ts |
-| export-data-lake | export-data-lake | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/export-data-lake/index.ts |
+| export-data-lake | export-data-lake | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/export-data-lake/index.ts |
 | extract-crm-fields | extract-crm-fields | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/extract-crm-fields/index.ts |
 | forecast-call-volume | forecast-call-volume | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/forecast-call-volume/index.ts |
 | forecast-deals | forecast-deals | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/forecast-deals/index.ts |

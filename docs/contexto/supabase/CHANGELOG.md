@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 15:11 UTC
+
+- **edge functions** alterado (1): `export-data-lake`
+
 ## 2026-12-30 14:17 UTC
 
 - **edge functions** alterado (32): `analyze-talk-ratio`, `approve-password-reset`, `auto-scorecard`, `chatbot-respond`, `check-alerts`, `check-goals`, `check-hold-alerts`, `compute-deal-health`, `database-backup`, `database-cleanup`, `embed-kb-article`, `enforce-sla`, `enroll-voice`, `export-data-lake`, `ldap-sync`, `notify-blocked-ip`, `notify-new-device`, `ouvir-gravacao`, `process-digest`, `record-consent`, `rls-audit`, `send-notification`, `send-survey`, `sip-config`, `translate-summary`, `turn-credentials`, `validate-ip`, `verify-voice`, `voice-command`, `voip-failover-notifier`, `voip-trunks-healthcheck`, `voip-trunks-manage`
