@@ -42,6 +42,9 @@ export const useScheduledCallbacks = () => {
   const [callbacks, setCallbacks] = useState<ScheduledCallback[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [upcomingCount, setUpcomingCount] = useState(0);
+  // Falha de leitura dos retornos. Sem isso a tela mostrava "Nenhum callback
+  // encontrado" quando o banco recusava a leitura (E162).
+  const [readError, setReadError] = useState<string | null>(null);
 
   const fetchCallbacks = useCallback(async (status?: string) => {
     setIsLoading(true);
@@ -59,9 +62,11 @@ export const useScheduledCallbacks = () => {
 
       if (error) throw error;
       setCallbacks((data || []) as ScheduledCallback[]);
+      setReadError(null);
       return data as ScheduledCallback[];
     } catch (err) {
       log.error('Error fetching callbacks:', err);
+      setReadError('Não foi possível carregar os retornos. Tente novamente.');
       toast.error('Erro ao carregar callbacks');
       return [];
     } finally {
@@ -254,6 +259,7 @@ export const useScheduledCallbacks = () => {
     callbacks,
     isLoading,
     upcomingCount,
+    readError,
     fetchCallbacks,
     fetchUpcomingCount,
     createCallback,
