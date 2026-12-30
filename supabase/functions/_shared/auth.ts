@@ -47,6 +47,19 @@ export async function requireUser(req: Request): Promise<AuthContext | Response>
   return { user, supabase };
 }
 
+/**
+ * Papel efetivo devolvido pela RPC.
+ *
+ * O PostgREST entrega `RETURNS TEXT` como string, mas uma funcao que devolva
+ * registro (`RETURNS TABLE`/`SETOF`) chega como lista de uma linha — e essa
+ * forma tambem nao pode virar papel nenhum por acidente.
+ */
+function papelDoRetorno(retorno: unknown): string | null {
+  if (typeof retorno === 'string') return retorno;
+  if (Array.isArray(retorno) && typeof retorno[0]?.role === 'string') return retorno[0].role;
+  return null;
+}
+
 /** `true` quando o papel efetivo do usuario esta na lista pedida. */
 export function roleAllowed(role: string | null | undefined, roles: string[]): boolean {
   if (!role) return false;
@@ -69,7 +82,7 @@ export async function requireRole(req: Request, roles: string[]): Promise<RoleCo
     return createErrorResponse('Não foi possível verificar o papel do usuário', 'ROLE_LOOKUP_FAILED', undefined, 500, buildCorsHeaders(req));
   }
 
-  const effective = typeof role === 'string' ? role : null;
+  const effective = papelDoRetorno(role);
   if (!roleAllowed(effective, roles)) {
     return createErrorResponse('Acesso negado', 'FORBIDDEN', undefined, 403, buildCorsHeaders(req));
   }
@@ -113,7 +126,7 @@ export async function requireOwnerOrRole(
     return createErrorResponse('Não foi possível verificar o papel do usuário', 'ROLE_LOOKUP_FAILED', undefined, 500, buildCorsHeaders(req));
   }
 
-  const effective = typeof role === 'string' ? role : null;
+  const effective = papelDoRetorno(role);
   if (!roleAllowed(effective, roles)) {
     return createErrorResponse('Acesso negado', 'FORBIDDEN', undefined, 403, buildCorsHeaders(req));
   }

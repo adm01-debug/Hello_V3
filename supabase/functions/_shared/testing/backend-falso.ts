@@ -85,7 +85,14 @@ export async function comBackendFalso<T>(
 
     const rpc = /\/rest\/v1\/rpc\/([\w.-]+)/.exec(url);
     if (rpc) {
-      const r = cenario.rpc?.[rpc[1]] ?? { body: { allowed: true, remaining: 9, permitido: true } };
+      // `get_user_role` e a fonte do papel (requireRole). Sem cenario explicito ela
+      // seria tratada como um "check" qualquer e devolveria um objeto, que nunca e
+      // um papel valido: quem sobe backend falso sem falar de papel receberia 403
+      // por acidente. O padrao e "agent", um usuario comum logado.
+      const padrao = rpc[1] === 'get_user_role'
+        ? { body: 'agent' }
+        : { body: { allowed: true, remaining: 9, permitido: true } };
+      const r = cenario.rpc?.[rpc[1]] ?? padrao;
       return json(r.body ?? {}, r.status ?? 200);
     }
 
