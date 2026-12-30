@@ -29,7 +29,7 @@ BEGIN
   -- (5) o gatilho nao e do app
   IF has_function_privilege('authenticated', 'public.encerrar_sessoes_do_token()', 'EXECUTE')
      OR has_function_privilege('anon', 'public.encerrar_sessoes_do_token()', 'EXECUTE')
-     OR has_function_privilege('authenticated', 'public.apagar_sessao_do_gotrue(text, text)', 'EXECUTE') THEN
+     THEN
     RAISE EXCEPTION 'SESSAO: app executa o gatilho diretamente';
   END IF;
 

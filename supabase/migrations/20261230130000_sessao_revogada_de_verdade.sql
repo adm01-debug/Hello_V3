@@ -76,39 +76,25 @@ begin
      and t.revoked is not true
      and t.token::text like v_chave || '.%';
 
-  perform public.apagar_sessao_do_gotrue(old.user_id::text, v_chave);
+  -- `EXECUTE` e analisado quando o comando roda, nao na criacao: o ramo sem
+  -- `auth.sessions` nao executa e nao e analisado (medido no banco de ensaio).
+  -- Isto mantem a migracao aplicavel em banco que nao traz as tabelas do GoTrue.
+  if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
+              where n.nspname = 'auth' and c.relname = 'sessions') then
+    execute 'delete from auth.sessions s
+              where s.user_id::text = $1
+                and s.id::text = $2' using old.user_id::text, v_chave;
+  end if;
 
   return old;
 end;
 $$;
 
--- `EXECUTE` e analisado quando o comando roda, nao na criacao: por isso os
--- comandos em `auth.sessions` ficam em `EXECUTE` dentro de um `IF`. O ramo sem
--- a tabela nao executa e nao e analisado (medido no banco de ensaio), o que
--- mantem a migracao aplicavel em banco que nao traz as tabelas do GoTrue.
-create or replace function public.apagar_sessao_do_gotrue(p_user text, p_sessao text)
-returns void
-language plpgsql
-security definer
-set search_path = ''
-as $$
-begin
-  if exists (select 1 from pg_class c join pg_namespace n on n.oid = c.relnamespace
-              where n.nspname = 'auth' and c.relname = 'sessions') then
-    execute 'delete from auth.sessions s
-              where s.user_id::text = $1
-                and ($2 is null or s.id::text = $2)' using p_user, p_sessao;
-  end if;
-end;
-$$;
-
 -- `revoke ... from public` nao basta: anon e authenticated herdam o EXECUTE
 -- padrao pelos papeis que possuem. Sem o revoke nomeado, os dois continuam
--- chamando as funcoes (provado no banco de ensaio).
+-- chamando a funcao (provado no banco de ensaio).
 revoke all on function public.encerrar_sessoes_do_token() from public, anon, authenticated;
-revoke all on function public.apagar_sessao_do_gotrue(text, text) from public, anon, authenticated;
 grant execute on function public.encerrar_sessoes_do_token() to postgres, service_role;
-grant execute on function public.apagar_sessao_do_gotrue(text, text) to postgres, service_role;
 
 drop trigger if exists z_sessao_encerrada_no_gotrue on public.active_sessions;
 create trigger z_sessao_encerrada_no_gotrue
