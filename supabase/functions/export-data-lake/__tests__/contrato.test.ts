@@ -31,7 +31,7 @@ const URL_FN = "https://test.invalid/functions/v1/export-data-lake";
 const { handler } = await import("../handler.ts");
 
 /**
- * Chamada autenticada como admin: `user_roles` responde o papel que handler.ts:33-36 exige,
+ * Chamada autenticada como admin: `get_user_role` responde o papel que requireRole exige,
  * `data_lake_exports` responde o registro criado e cada dataset responde lista vazia.
  */
 function chamar(body?: unknown): Promise<Response> {
@@ -42,7 +42,7 @@ function chamar(body?: unknown): Promise<Response> {
   });
   return comBackendFalso(
     {
-      tabelas: { user_roles: { body: { role: "admin" } } },
+      rpc: { get_user_role: { body: "admin" } },
       insercoes: { data_lake_exports: { id: "exp-1" } },
     },
     () => handler(req),

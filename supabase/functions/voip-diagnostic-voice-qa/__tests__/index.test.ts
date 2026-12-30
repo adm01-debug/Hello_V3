@@ -2,13 +2,16 @@ import { assertEquals, assert } from 'https://deno.land/std@0.224.0/assert/mod.t
 import { loadSync } from 'https://deno.land/std@0.224.0/dotenv/mod.ts';
 loadSync({ allowEmptyValues: true, examplePath: "" });
 
-const SUPABASE_URL = Deno.env.get('VITE_SUPABASE_URL') ?? Deno.env.get('SUPABASE_URL')!;
-
-// Os testes de contrato da mesma suite semeiam "https://test.invalid" para nao
-// tocar a rede. Com os arquivos rodando em paralelo o valor lido aqui pode ser
-// esse: sem esta lista o teste tentava resolver o DNS e quebrava a suite inteira.
+// A guarda de cada teste compara com "mock.supabase.co", mas os testes de
+// contrato da mesma suite semeiam "https://test.invalid" para nao tocar a rede.
+// Com os arquivos rodando em paralelo, o valor lido aqui pode ser esse: sem esta
+// lista, o teste tentava resolver o DNS de test.invalid e quebrava com
+// "fetch failed" no meio da suite inteira.
 const URL_FALSA = /^(https:\/\/)?(test\.invalid|example\.(com|invalid|org)|localhost)/i;
 const ehEnderecoDeTeste = (u: string | undefined) => !u || URL_FALSA.test(u) || u.includes('mock.supabase.co');
+
+const SUPABASE_URL = Deno.env.get('VITE_SUPABASE_URL') ?? Deno.env.get('SUPABASE_URL')!;
+
 const ANON = Deno.env.get('VITE_SUPABASE_PUBLISHABLE_KEY') ?? Deno.env.get('SUPABASE_ANON_KEY')!;
 const FN = `${SUPABASE_URL}/functions/v1/voip-diagnostic-voice-qa`;
 

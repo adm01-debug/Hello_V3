@@ -15,10 +15,13 @@ Deno.test("nao apaga nada direto: usa a rotina do banco", async () => {
     const u = new URL(req.url);
     await req.body?.cancel();
     if (req.method === "DELETE") apagados.push(u.pathname);
-    if (u.pathname.includes("/rpc/")) rotinas.push(u.pathname.split("/rpc/")[1]);
+    // `get_user_role` e a conferencia de papel (E196); as rotinas de limpeza sao as outras.
+    const rpc = u.pathname.split("/rpc/")[1];
+    if (rpc && rpc !== "get_user_role") rotinas.push(rpc);
     const json = (d: unknown) => new Response(JSON.stringify(d), { headers: { "Content-Type": "application/json" } });
     if (u.pathname === "/auth/v1/user") return json({ id: "u1", aud: "authenticated" });
-    if (u.pathname.endsWith("/user_roles")) return json({ role: "admin" });
+    // Papel agora vem da RPC (E196), nao de leitura direta de `user_roles`.
+    if (u.pathname.includes("/rpc/get_user_role")) return json("admin");
     return json([]);
   }) as typeof fetch;
   try {

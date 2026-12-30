@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Phone, Plus, Users, Target, TrendingUp, List, MoreHorizontal, Trash2, CheckCircle, XCircle, Voicemail, PhoneMissed, PhoneOff, RotateCcw, SkipForward, Loader2 } from 'lucide-react';
+import { Phone, Plus, Users, Target, TrendingUp, List, MoreHorizontal, Trash2, CheckCircle, XCircle, Voicemail, PhoneMissed, PhoneOff, RotateCcw, SkipForward, Loader2, AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -96,7 +96,7 @@ export function PredictiveDialerPanel() {
   // A barreira de DNC/horario e injetada no discador: sem isto o laco
   // automatico discaria para a fila inteira sem nenhuma checagem.
   const { preDialCheck } = useDNCCompliance();
-  const { campaigns, queue, isDialing, currentCall, endActiveCall, isLoading, fetchQueue, startCampaign, pauseCampaign, completeCall, deleteCampaign, removeFromQueue, setPriority, setActiveCampaign } = usePredictiveDialer(preDialCheck);
+  const { campaigns, campaignsError, queue, isDialing, currentCall, endActiveCall, isLoading, fetchCampaigns, fetchQueue, startCampaign, pauseCampaign, completeCall, deleteCampaign, removeFromQueue, setPriority, setActiveCampaign } = usePredictiveDialer(preDialCheck);
   const [selectedCampaignId, setSelectedCampaignId] = useState<string>('');
   // E278: excluir campanha apaga a fila junto e nao tem desfazer ? por isso passa
   // por confirmacao em vez de disparar no clique do menu.
@@ -207,6 +207,16 @@ export function PredictiveDialerPanel() {
             {campaigns.length === 0 ? (
               isLoading ? (
                 <div className="flex flex-col items-center justify-center py-12 text-muted-foreground"><Loader2 className="h-8 w-8 mb-4 animate-spin opacity-50" /><p className="text-sm">Carregando campanhas…</p></div>
+              ) : campaignsError ? (
+                <div role="alert" className="flex flex-col items-center justify-center py-12 text-destructive">
+                  <AlertTriangle className="h-12 w-12 mb-4 opacity-60" />
+                  <p className="text-sm font-medium">Não foi possível ler as campanhas</p>
+                  <p className="text-xs mt-1 text-muted-foreground">As campanhas continuam salvas; a leitura falhou.</p>
+                  <Button variant="outline" className="mt-4 gap-2" onClick={() => fetchCampaigns()} disabled={isLoading}>
+                    <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
+                    Tentar de novo
+                  </Button>
+                </div>
               ) : (
                 <div className="flex flex-col items-center justify-center py-12 text-muted-foreground"><Phone className="h-12 w-12 mb-4 opacity-50" /><p className="text-sm">Nenhuma campanha criada</p><CreateCampaignDialog trigger={<Button className="mt-4 gap-2"><Plus className="h-4 w-4" />Criar Primeira Campanha</Button>} /></div>
               )
