@@ -75,7 +75,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G63 | #555 fix(banco): CHECK nas 13 colunas de tipo restantes (etapa 140) | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `SELECT id, 'inventado' FROM public.call_sessions LIMIT 1;` |
 | G64 | #556 feat(retencao): apaga logs antigos em lotes com prazo por classe (etap |  A  |  todas as migrations e todos os arquivos ja existem na main, no caminho exato (diff de arquivos ausentes = 0) 
 | G65 | #558 feat(scorecard): uma rubrica só para as duas rotas de avaliação (etapa | C | 24 de 50 linhas amostradas NAO estao na main; ex.: `/** Percentual 0-100 do total sobre o maximo pontuado. 0 quando nada f` |
-| G66 | #562 fix(fila): um limiar e uma janela para o nivel de servico (etapa 103) | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `WHERE table_schema='public' AND table_name='queue_metrics_settings'` |
+| G66 | #562 fix(fila): um limiar e uma janela para o nivel de servico (etapa 103) |  A  |  a migration foi renumerada para `20261205005600_queue_metrics_service_level_threshold.sql` e o conteudo e o mesmo (coluna, CHECK 1..600, singleton); o teste `queue_metrics_service_level_threshold_rls_test.sql` e o `useQueueMetrics.ts` tambem estao na main 
 | G67 | #564 fix(sla): adiar ou fechar a conversa nao pode subir a conformidade (et |  A  |  todos os 6 arquivos do PR ja existem na main, nenhum ausente; nao tem migration 
 | G68 | #565 test(banco): suite de RLS 52/52 em Postgres descartavel (etapa 053) | C | 9 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 053: a imagem oficial ja traz auth.users, entao o shim acima n` |
 | G69 | #567 feat(voip): senha de tronco SIP so no Vault e remocao do XOR (etapas 0 | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (137 acrescentadas) |
@@ -110,26 +110,26 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G98 | #608 fix(db): freio do discador usa a mesma taxa de abandono do painel (eta |  A  |  e a mesma entrega da #628: `20261205000000_abandono_formula_unica.sql` esta na main e o teste e identico ao recuperado na PR #1011, ja provado em Postgres descartavel 
 | G99 | #609 feat(infra): CSP bloqueante e cabecalhos de seguranca completos no dep | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
 | G100 | #610 test(banco): suite de RLS 55/55 em Postgres descartavel (etapa 053 --  | C | 10 de 50 linhas amostradas NAO estao na main; ex.: `# Etapa 053: prova que o repositorio cria o banco do zero. Sem isso, m` |
-| G101 | #620 feat(infra): CSP bloqueante e cabecalhos completos no deploy (etapa 02 | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
-| G102 | #621 fix(banco): recupera em lote as migrations de 12 PRs antigas (regra 8) | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `raise exception 'origem geral deveria ter total 3';` |
+| G101 | #620 feat(infra): CSP bloqueante e cabecalhos completos no deploy (etapa 02 |  A  |  os 3 arquivos ja estao na main, nenhum ausente 
+| G102 | #621 fix(banco): recupera em lote as migrations de 12 PRs antigas (regra 8) |  A  |  os 17 arquivos existem, exceto `supabase/tests/etapa_104_abandono_unico_test.sql`, que e exatamente o teste recuperado na PR #1011 
 | G103 | #622 fix(banco): recria o limiar unico do nivel de servico (etapa 103) | C | 6 de 50 linhas amostradas NAO estao na main; ex.: `RAISE NOTICE '1/3 pulado: a coluna do limiar ainda nao existe neste ba` |
 | G104 | #623 fix(banco): transição de scorecard no banco + DDL de constraint (recup | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (117 acrescentadas) |
 | G105 | #624 fix(banco): agenda SLA e health check do tronco, retenção por classe e | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (445 acrescentadas) |
 | G106 | #625 test(banco): suíte de RLS roda completa em Postgres descartável (etapa |  A  |  os 12 arquivos ja estao na main (suite de RLS em Postgres descartavel), nenhum ausente; nao tem migration 
-| G107 | #626 ci: guard da CSP bloqueante e conferência de migration pelo objeto (et | C | 14 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
-| G108 | #627 ci(migrations): fila não pode considerar aplicado o que só tem slug ig | C | 23 de 25 linhas amostradas NAO estao na main; ex.: `# `// true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pip` |
+| G107 | #626 ci: guard da CSP bloqueante e conferência de migration pelo objeto (et |  A  |  os 3 arquivos ja estao na main, nenhum ausente 
+| G108 | #627 ci(migrations): fila não pode considerar aplicado o que só tem slug ig |  A  |  os 3 arquivos ja estao na main, nenhum ausente 
 | G109 | #628 fix(banco): lote final de recuperação — cron de SLA e tronco, retenção | C | 3 de 50 linhas amostradas NAO estao na main; ex.: `# A cadeia de suprimentos do front tem uma origem so. O guard recusa` |
-| G110 | #629 ci(migrations): fila nao pode considerar aplicado o que so tem slug ig | C | 30 de 42 linhas amostradas NAO estao na main; ex.: `# `// true`: `grep -v` sai 1 quando a tabela esta vazia e, sob `-e pip` |
+| G110 | #629 ci(migrations): fila nao pode considerar aplicado o que so tem slug ig |  A  |  os 5 arquivos ja estao na main, nenhum ausente 
 | G111 | #630 fix(banco): agendamentos de SLA e tronco, retenção por classe, CHECKs  | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (1161 acrescentadas) |
 | G112 | #636 feat: espelho de colaboradores do DP e vinculo ramal -> colaborador | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (802 acrescentadas) |
-| G113 | #637 fix: resgata regressoes de regra de negocio e robustez de branches orf | C | 1 de 47 linhas amostradas NAO estao na main; ex.: `if v_lidas = 0 then` |
+| G113 | #637 fix: resgata regressoes de regra de negocio e robustez de branches orf |  A  |  os 5 arquivos do PR ja existem na main no caminho exato, nenhum ausente 
 | G114 | #640 feat(softphone): atalhos de teclado da chamada e Central de Ajuda | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (205 acrescentadas) |
-| G115 | #650 fix(edges): nao perder sugestao nem handoff quando a IA omite campo | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `Deno.env.set("OPENROUTER_API_KEY", "or-key-de-teste");` |
+| G115 | #650 fix(edges): nao perder sugestao nem handoff quando a IA omite campo |  A  |  os 4 arquivos do PR ja existem na main no caminho exato, nenhum ausente 
 | G116 | #656 feat: espelho de colaboradores do DP e vínculo ramal → colaborador (re | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (802 acrescentadas) |
 | G117 | #659 fix(storage): qualquer autenticado apagava gravacao de ligacao, export | A | conferido linha a linha: 26 de 26 linhas amostradas ja estao na main (26 acrescentadas) |
 | G118 | #690 fix: aderencia a escala passa a medir historico real de status | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (365 acrescentadas) |
 | G119 | #693 fix(storage): so admin/supervisor apaga gravacao, export e documento d | A | conferido linha a linha: 26 de 26 linhas amostradas ja estao na main (26 acrescentadas) |
-| G120 | #756 feat(ramais): liga o seletor de colaborador do DP na tabela de ramais | C | 1 de 5 linhas amostradas NAO estao na main; ex.: `import SeletorColaborador from './SeletorColaborador';` |
+| G120 | #756 feat(ramais): liga o seletor de colaborador do DP na tabela de ramais |  A  |  o arquivo ja esta na main, nenhum ausente 
 | G121 | #798 fix(seguranca): auditoria de RLS passa a cobrir a base de conhecimento | A | conferido linha a linha: 1 de 1 linhas amostradas ja estao na main (1 acrescentadas) |
 | G122 | #806 chore(infra): diagnosticar a fila de runners do CI | C | 7 de 17 linhas amostradas NAO estao na main; ex.: `name: diag-runner-261213` |
 | G123 | #833 docs: remove marcadores de conflito deixados em auditoria-pendencias-2 | A | o PR nao acrescenta nenhuma linha de codigo |
@@ -141,9 +141,9 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | G129 | #876 feat(ramais): devolve o vinculo com o colaborador do DP para a lista d | A | conferido linha a linha: 50 de 50 linhas amostradas ja estao na main (91 acrescentadas) |
 | G130 | #907 fix: despachante de eventos confere o segredo do cron no Vault | C | 10 de 13 linhas amostradas NAO estao na main; ex.: `import { tokenCronValido } from '../_shared/cron-db-token.ts';` |
 | G131 | #933 docs(auditoria): relatorio de auditoria front-end de src/ em 2026-12-2 | A | o PR nao acrescenta nenhuma linha de codigo |
-| G132 | #949 fix(edge): quatro funções leem com a sessão de quem pede | C | 1 de 50 linhas amostradas NAO estao na main; ex.: `const { data: session, error: sessionErr } = await userClient` |
+| G132 | #949 fix(edge): quatro funções leem com a sessão de quem pede |  A  |  os 10 arquivos ja estao na main, nenhum ausente 
 | G133 | #986 feat(indicadores): porta indicadores-360 para o Promo 360 | C | 34 de 50 linhas amostradas NAO estao na main; ex.: `CREATE TABLE IF NOT EXISTS public.indicadores_360_chaves (` |
-| G134 | #994 fix: lista de nao-perturbe reconhece o numero com e sem 55 | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `v_decisao := public.pode_discar(v_phone);` |
+| G134 | #994 fix: lista de nao-perturbe reconhece o numero com e sem 55 |  A  |  os 12 arquivos do PR ja existem na main no caminho exato; e o mesmo assunto do #990 (DND com e sem 55), que a #996 absorveu 
 | G135 | #995 fix: volta da discagem devolve o banco ao original | C | 2 de 50 linhas amostradas NAO estao na main; ex.: `v_decisao := public.pode_discar(v_phone);` |
 | G136 | #998 feat(lead): ligacao de entrada sem contato vira lead.captado para o Si | C | 17 de 50 linhas amostradas NAO estao na main; ex.: `after insert on public.call_sessions` |
 | G137 | as 18 PRs de dependabot fechadas sem juntar | B | as PRs de dependabot fechadas sem juntar sao: #406, #415, #418, #420, #819, #820, #821, #822, #823, #900, #901, #902, #903, #904, #937, #938, #940, #941. Bump de versao. Mesma classe da #938 — o ESLint 10 quebra o Lint por `no-useless-assignment`; o bump nao deve entrar sem consertar essa regra. Os bumps de Vite 8, @types/node 26 e @hookform/resolvers 7 estao no `bun.lock` como residuo de `bun install` |
