@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9727f250a91f5d8b9c3556f7a6a330e421449d47",
+  "commit": "1c233e5f3e3067b9e363ee2c4f5986b883b549ee",
   "branch": "main",
-  "data_commit": "2026-12-30T15:04:50-03:00",
+  "data_commit": "2026-12-30T15:12:42-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "1c233e5",
+    "data": "2026-12-30",
+    "assunto": "chore(deps-dev): bump @types/react-dom from 18.3.7 to 19.3.0 (#939)"
+   },
+   {
+    "sha": "6685024",
+    "data": "2026-12-30",
+    "assunto": "infra(ci): avisa quando o deploy de edge functions fica preso (#1000)"
+   },
    {
     "sha": "9727f25",
     "data": "2026-12-30",
@@ -121,16 +131,6 @@
     "sha": "41e3dfa",
     "data": "2026-12-28",
     "assunto": "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)"
-   },
-   {
-    "sha": "7ec5ea6",
-    "data": "2026-12-28",
-    "assunto": "feat(banco): tentativas de login contadas por conta e endereço (#976)"
-   },
-   {
-    "sha": "bbeab16",
-    "data": "2026-12-28",
-    "assunto": "feat(banco): textos antigos, auditoria recuperada, trilha do valor anterior e transcrição automática (#972)"
    }
   ],
   "arquivos_mudados_7d": 534,
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -301,11 +301,15 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 295
+    "commits": 294
    },
    {
     "autor": "github-actions[bot]",
     "commits": 5
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 1
    }
   ]
  },

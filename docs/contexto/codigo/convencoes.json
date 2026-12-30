@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps-dev): bump @types/react-dom from 18.3.7 to 19.3.0 (#939)",
+   "infra(ci): avisa quando o deploy de edge functions fica preso (#1000)",
    "infra(ci): migrations.yml recusa aplicar fora da main (#1001)",
    "feat(seguranca): guarda que exige dizer quem chama cada edge com chave de servico (E196) (#1002)",
-   "fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)",
-   "chore(deps): framer-motion 12 para 15 (#1006)",
-   "chore(deps): lucide-react 0.577 para 1.96 (#1007)"
+   "fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)"
   ]
  },
  "pr_template": null,

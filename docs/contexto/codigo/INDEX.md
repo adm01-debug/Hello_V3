@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9727f250a91f5d8b9c3556f7a6a330e421449d47` (2026-12-30T15:04:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1c233e5f3e3067b9e363ee2c4f5986b883b549ee` (2026-12-30T15:12:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -403,7 +403,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14536 nós · 36310 arestas · 1218 comunidades · grafo do commit `9727f250`
+- 14536 nós · 36310 arestas · 1218 comunidades · grafo do commit `1c233e5f`
 - comunidades maiores: vitest (342), comBackendFalso (330), card.tsx (319), supabase/client.ts (266), buildCorsHeaders (256), cn (232), react (228), usePageTitle (189), traceHeaders (162), lucide-react (158), @tanstack/react-query (151), safeFormatDistanceToNow (140)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -417,7 +417,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (12)
 - src/integrations/supabase/types.ts (12)
-- package.json (10)
+- package.json (11)
 - docs/agentes/banco.md (9)
 - docs/agentes/edge-functions.md (9)
 - .env.example (8)
@@ -472,6 +472,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `1c233e5` chore(deps-dev): bump @types/react-dom from 18.3.7 to 19.3.0 (#939)
+- 2026-12-30 `6685024` infra(ci): avisa quando o deploy de edge functions fica preso (#1000)
 - 2026-12-30 `9727f25` infra(ci): migrations.yml recusa aplicar fora da main (#1001)
 - 2026-12-30 `e98658e` feat(seguranca): guarda que exige dizer quem chama cada edge com chave de servico (E196) (#1002)
 - 2026-12-30 `7bd3267` fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)
@@ -485,8 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `6d70f02` feat: prova no ar que a resposta do ramal nao traz a senha (#988)
 - 2026-12-29 `b7f93d6` fix(sip): a senha do tronco nao sai mais para o navegador (#987)
 - 2026-12-29 `86f0aa9` chore(banco): completa a pausa da exportação diária em arquivo (#979)
-- 2026-12-29 `d34bdbc` doc: runbook de reversao de migration com o ensaio de 29/12 (#985)
-- 2026-12-29 `dea466c` fix: senha sozinha nao entra mais em conta com segundo fator (#984)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "9727f250a91f5d8b9c3556f7a6a330e421449d47",
+  "sha": "1c233e5f3e3067b9e363ee2c4f5986b883b549ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 18:06 UTC",
+  "generated_at": "2026-12-30 18:13 UTC",
   "files_total": 2538,
   "code_files": 2285,
   "code_lines": 286199
@@ -169498,10 +169498,26 @@
   }
  },
  "git": {
-  "sha": "9727f250a91f5d8b9c3556f7a6a330e421449d47",
+  "sha": "1c233e5f3e3067b9e363ee2c4f5986b883b549ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "1c233e5",
+    "date": "2026-12-30",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump @types/react-dom from 18.3.7 to 19.3.0 (#939)",
+    "files": [
+     "package.json"
+    ]
+   },
+   {
+    "sha": "6685024",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "infra(ci): avisa quando o deploy de edge functions fica preso (#1000)",
+    "files": []
+   },
    {
     "sha": "9727f25",
     "date": "2026-12-30",
@@ -169989,45 +170005,20 @@
      "scripts/ci/__tests__/prova-login.test.mjs",
      "scripts/ci/prova-login.mjs"
     ]
-   },
-   {
-    "sha": "18e9f77",
-    "date": "2026-12-28",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#973)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
-    ]
-   },
-   {
-    "sha": "c5475a4",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(banco): para a retenção por prazo e desliga a limpeza manual (#970)",
-    "files": [
-     "docs/agentes/banco.md",
-     "docs/edge-functions/README.md",
-     "scripts/ci/testes-em-producao.txt",
-     "src/components/settings/SystemMaintenancePanel.tsx",
-     "supabase/migrations/20261227113000_retencao_parada.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/registros_nao_se_apagam_rls_test.sql",
-     "supabase/tests/retencao_logs_rls_test.sql",
-     "supabase/tests/retencao_parada_rls_test.sql",
-     "supabase/voltas/20261227_retencao_parada.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
-    7
+    6
    ],
    [
     "supabase/migrations/manifest.json",
-    6
+    5
+   ],
+   [
+    "package.json",
+    4
    ],
    [
     ".github/workflows/ci.yml",
@@ -170042,24 +170033,12 @@
     3
    ],
    [
-    "package.json",
-    3
-   ],
-   [
-    "docs/agentes/banco.md",
-    3
-   ],
-   [
     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
     3
    ],
    [
     "supabase/tests/transcricao_automatica_rls_test.sql",
     3
-   ],
-   [
-    "inventario/estado/edges.json",
-    2
    ],
    [
     "src/pages/CallHistory.tsx",
@@ -170090,7 +170069,7 @@
     2
    ],
    [
-    "scripts/ci/testes-em-producao.txt",
+    "docs/agentes/banco.md",
     2
    ],
    [
@@ -170099,6 +170078,14 @@
    ],
    [
     "src/pages/__tests__/Login.lockout.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/__tests__/useAgentRanking.coverage.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useAgentRanking.ts",
     2
    ]
   ]
