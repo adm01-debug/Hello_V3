@@ -34,6 +34,15 @@ const USA_SERVICO = /SERVICE_ROLE_KEY/;
 // injetada para o teste trocar.
 const CHECA_IDENTIDADE =
   /getUser\s*\(|(?:requireUser|requireRole|requireOwnerOrRole|requireCronToken)\b/;
+// Defesa que mora fora do `index.ts` e nao cabe como marca no arquivo: a copia
+// vendor de `promo-tarefas` nao se edita aqui (check-promo-tarefas.mjs recusa).
+// Cada caso diz ONDE esta a checagem, para o achado continuar rastreavel.
+const DISPENSAS = new Map([
+  [
+    "eventos-despachante",
+    "segredo de cron conferido em _shared/promo-tarefas/eventos.ts: header x-cron-secret contra a env e contra public.eventos_cron_valido()",
+  ],
+]);
 const DEFESAS = [
   ["edge-public-ok", /edge-public-ok/],
   ["segredo de cron", /tokenCronValido\s*\(|requireCronToken\s*\(|x-cron-secret/i],
@@ -62,10 +71,11 @@ for (const { nome, arquivo, codigo } of funcoes(RAIZ)) {
   if (!USA_SERVICO.test(codigo)) continue;
   if (CHECA_IDENTIDADE.test(codigo)) continue;
   const defensa = DEFESAS.find(([, re]) => re.test(codigo));
-  if (!defensa) achados.push({ nome, arquivo });
+  if (!defensa && !DISPENSAS.has(nome)) achados.push({ nome, arquivo });
 }
 
 if (achados.length === 0) {
+  for (const [nome, motivo] of DISPENSAS) console.log(`dispensada "${nome}": ${motivo}`);
   console.log("OK - toda edge com service_role diz quem a chama");
   process.exit(0);
 }

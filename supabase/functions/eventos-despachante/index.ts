@@ -1,6 +1,4 @@
 // Edge `eventos-despachante`: entrega a outbox aos destinos, assinada.
-// edge-cron-ok: quem chama e o pg_cron; a checagem esta em `_shared/promo-tarefas/eventos.ts`
-// (header `x-cron-secret` conferido contra a env e contra `eventos_cron_valido` no banco).
 // Chamada pelo cron (pg_cron + pg_net) a cada minuto com `x-cron-secret`.
 // Segredo do cron: o valor de `promo_eventos_cron_secret` no Vault, conferido pelo banco
 // (eventos_cron_valido) — o mesmo que o job do pg_cron lê, então não há cópia para
