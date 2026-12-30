@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9151696c23ce0c7bf8b9b200becc5bc80954e787",
+  "sha": "7f826963ca8158eb3ab4af84399cd9fd38680cd3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-30 19:26 UTC",
-  "files_total": 2551,
-  "code_files": 2294,
-  "code_lines": 286906
+  "generated_at": "2026-12-30 19:29 UTC",
+  "files_total": 2557,
+  "code_files": 2300,
+  "code_lines": 287885
  },
  "version": "1.3.2",
- "facts_hash": "f69c3477ef80d4a4",
+ "facts_hash": "2c2686572b2ffd33",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 913,
    ".tsx": 775,
-   ".sql": 542,
+   ".sql": 548,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -26331,35 +26331,17 @@
     ]
    },
    "check_dnc": {
-    "args": "p_phone TEXT",
-    "returns": "BOOLEAN",
+    "args": "p_phone text",
+    "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260103145030_b2c1f366-245b-4264-9139-4def0d930fd6.sql",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_normalized TEXT; v_in_dnc BOOLEAN; BEGIN v_normalized := regexp_replace(p_phone, '[^0-9]', '', 'g'); SELECT EXISTS ( SELECT 1 FROM public.dnc_list WHERE phone_normalized = v_normalized AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) INTO v_in_dnc; RETURN v_in_dnc; END;",
+    "body": "declare v_in_dnc boolean; begin select exists ( select 1 from public.dnc_list where phone_normalized = public.telefone_normalizado(p_phone) and is_active = true and (expires_at is null or expires_at > now()) ) into v_in_dnc; return v_in_dnc; end;",
     "raises": [],
     "tables": [
      "dnc_list",
      "v_in_dnc"
-    ]
-   },
-   "check_calling_hours": {
-    "args": "p_region_code text DEFAULT 'BR'::text",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261127233000_calling_hours_holiday_region_fix.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_config RECORD; v_current_time TIME; v_current_date DATE; v_current_dow INTEGER; v_is_holiday BOOLEAN; v_can_call BOOLEAN := false; v_reason TEXT; BEGIN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = p_region_code AND is_active = true; IF NOT FOUND THEN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = 'BR' AND is_active = true; END IF; IF NOT FOUND THEN RETURN jsonb_build_object( 'can_call', false, 'reason', 'Sem configuração de horário para a região — discagem bloqueada por segurança' ); END IF; v_current_time := (now() AT TIME ZONE v_config.timezone)::TIME; v_current_date := (now() AT TIME ZONE v_config.timezone)::DATE; v_cur …",
-    "raises": [],
-    "tables": [
-     "calling_hours_config",
-     "h",
-     "holidays",
-     "v_config",
-     "v_current_date",
-     "v_is_holiday"
     ]
    },
    "add_to_dnc": {
@@ -27402,20 +27384,6 @@
     "raises": [],
     "tables": [
      "vault"
-    ]
-   },
-   "claim_next_dialer_contact": {
-    "args": "p_campaign_id uuid",
-    "returns": "setof public.dialer_queue",
-    "lang": "sql",
-    "src": "supabase/migrations/20261128150000_claim_next_dialer_contact.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "update public.dialer_queue q set status = 'dialing', attempts = q.attempts + 1, last_attempt_at = now() where q.id = ( select dq.id from public.dialer_queue dq where dq.campaign_id = p_campaign_id and dq.status = 'pending' and (dq.next_attempt_at is null or dq.next_attempt_at <= now()) and auth.uid() is not null order by dq.priority desc, dq.created_at asc for update skip locked limit 1 ) returning q.*;",
-    "raises": [],
-    "tables": [
-     "dialer_queue",
-     "skip"
     ]
    },
    "recalc_hold_time_from_events": {
@@ -30441,6 +30409,24 @@
     "raises": [],
     "tables": [
      "gravacao_transcricoes"
+    ]
+   },
+   "check_calling_hours": {
+    "args": "p_region_code text DEFAULT 'BR'::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_config RECORD; v_current_time TIME; v_current_date DATE; v_current_dow INTEGER; v_is_holiday BOOLEAN; v_can_call BOOLEAN := false; v_reason TEXT; BEGIN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = p_region_code AND is_active = true; IF NOT FOUND THEN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = 'BR' AND is_active = true; END IF; IF NOT FOUND THEN RETURN jsonb_build_object( 'can_call', false, 'reason', 'Sem configuração de horário para a região — discagem bloqueada por segurança' ); END IF; v_current_time := (now() AT TIME ZONE v_config.timezone)::TIME; v_current_date := (now() AT TIME ZONE v_config.timezone)::DATE; v_cur …",
+    "raises": [],
+    "tables": [
+     "calling_hours_config",
+     "h",
+     "holidays",
+     "v_config",
+     "v_current_date",
+     "v_is_holiday"
     ]
    },
    "graphql": {
@@ -35221,6 +35207,7 @@
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
    "supabase/migrations/20261229111000_atendente_por_codigo.sql",
    "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
+   "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
    "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
@@ -35229,6 +35216,7 @@
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
    "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+   "supabase/seed/bootstrap-fixture.sql",
    "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
    "supabase/tests/add_missing_fks_rls_test.sql",
    "supabase/tests/agents_status_vocabulario_rls_test.sql",
@@ -35255,6 +35243,8 @@
    "supabase/tests/cron_watchdog_rls_test.sql",
    "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
    "supabase/tests/dialer_queue_status_check_rls_test.sql",
+   "supabase/tests/discagem_decidida_no_banco_rls_test.sql",
+   "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
    "supabase/tests/dnc_removal_audit_rls_test.sql",
    "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
    "supabase/tests/etapa_124_estados_rls_test.sql",
@@ -35349,6 +35339,8 @@
    "supabase/voltas/20261227_texto_segue_o_audio.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
    "supabase/voltas/20261229_atendente_por_codigo.sql",
+   "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
+   "supabase/voltas/20261229_discagem_normalizacao_telefone.sql",
    "supabase/voltas/20261229_exportacao_diaria_parada.sql",
    "supabase/voltas/20261229_numeros_e_segredos.sql",
    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
@@ -35567,6 +35559,22 @@
    "tarefa_robo_passos": "enabled"
   },
   "grants": [
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "migration_rollbacks",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20250101000000_versioning.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "migration_rollbacks",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20250101000000_versioning.sql"
+   },
    {
     "kind": "grant",
     "privs": "all privileges",
@@ -39010,6 +39018,102 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "telefone_normalizado",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "telefone_normalizado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_calling_hours",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_calling_hours",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_calling_hours",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_calling_hours",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_discar",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_discar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_next_dialer_contact",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_next_dialer_contact",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "encerrar_sessoes_do_token",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -40622,6 +40726,38 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_next_dialer_contact",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_next_dialer_contact",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
    },
    {
     "kind": "grant",
@@ -47766,7 +47902,7 @@
   {
    "module": "src/lib",
    "files": 189,
-   "lines": 21701,
+   "lines": 21706,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48407,8 +48543,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 404,
-   "lines": 32306,
+   "files": 405,
+   "lines": 32717,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48515,9 +48651,22 @@
    ]
   },
   {
+   "module": "supabase/seed",
+   "files": 1,
+   "lines": 85,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/seed/bootstrap-fixture.sql"
+   ]
+  },
+  {
    "module": "supabase/tests",
-   "files": 105,
-   "lines": 13364,
+   "files": 107,
+   "lines": 13616,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48550,6 +48699,8 @@
     "supabase/tests/cron_watchdog_rls_test.sql",
     "supabase/tests/deal_pipeline_snapshots_rls_test.sql",
     "supabase/tests/dialer_queue_status_check_rls_test.sql",
+    "supabase/tests/discagem_decidida_no_banco_rls_test.sql",
+    "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
     "supabase/tests/dnc_removal_audit_rls_test.sql",
     "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
     "supabase/tests/etapa_124_estados_rls_test.sql",
@@ -48601,15 +48752,13 @@
     "supabase/tests/probe_129_polymorphic_rls_test.sql",
     "supabase/tests/probe_132_lgpd_entity_versions_rls_test.sql",
     "supabase/tests/queue_metrics_service_level_threshold_rls_test.sql",
-    "supabase/tests/queue_skill_requirements_rls_test.sql",
-    "supabase/tests/rate_limit_logs_write_policies_rls_test.sql",
-    "supabase/tests/recurring_holidays_rls_test.sql"
+    "supabase/tests/queue_skill_requirements_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 21,
-   "lines": 917,
+   "files": 23,
+   "lines": 1143,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48631,6 +48780,8 @@
     "supabase/voltas/20261227_texto_segue_o_audio.sql",
     "supabase/voltas/20261227_transcricao_automatica.sql",
     "supabase/voltas/20261229_atendente_por_codigo.sql",
+    "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
+    "supabase/voltas/20261229_discagem_normalizacao_telefone.sql",
     "supabase/voltas/20261229_exportacao_diaria_parada.sql",
     "supabase/voltas/20261229_numeros_e_segredos.sql",
     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
@@ -75686,6 +75837,10 @@
     "line": "where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;"
    },
    {
+    "file": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+    "line": "set next_attempt_at = p_agora + interval '1 day',"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -75732,6 +75887,10 @@
    {
     "file": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "line": "v_resta := p_horas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/seed/bootstrap-fixture.sql",
+    "line": "now(), now() + interval '1 second', now() + interval '1 second'"
    },
    {
     "file": "supabase/voltas/20261227_registro_travado.sql",
@@ -106181,35 +106340,17 @@
     ]
    },
    "check_dnc": {
-    "args": "p_phone TEXT",
-    "returns": "BOOLEAN",
+    "args": "p_phone text",
+    "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260103145030_b2c1f366-245b-4264-9139-4def0d930fd6.sql",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_normalized TEXT; v_in_dnc BOOLEAN; BEGIN v_normalized := regexp_replace(p_phone, '[^0-9]', '', 'g'); SELECT EXISTS ( SELECT 1 FROM public.dnc_list WHERE phone_normalized = v_normalized AND is_active = true AND (expires_at IS NULL OR expires_at > now()) ) INTO v_in_dnc; RETURN v_in_dnc; END;",
+    "body": "declare v_in_dnc boolean; begin select exists ( select 1 from public.dnc_list where phone_normalized = public.telefone_normalizado(p_phone) and is_active = true and (expires_at is null or expires_at > now()) ) into v_in_dnc; return v_in_dnc; end;",
     "raises": [],
     "tables": [
      "dnc_list",
      "v_in_dnc"
-    ]
-   },
-   "check_calling_hours": {
-    "args": "p_region_code text DEFAULT 'BR'::text",
-    "returns": "jsonb",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261127233000_calling_hours_holiday_region_fix.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_config RECORD; v_current_time TIME; v_current_date DATE; v_current_dow INTEGER; v_is_holiday BOOLEAN; v_can_call BOOLEAN := false; v_reason TEXT; BEGIN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = p_region_code AND is_active = true; IF NOT FOUND THEN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = 'BR' AND is_active = true; END IF; IF NOT FOUND THEN RETURN jsonb_build_object( 'can_call', false, 'reason', 'Sem configuração de horário para a região — discagem bloqueada por segurança' ); END IF; v_current_time := (now() AT TIME ZONE v_config.timezone)::TIME; v_current_date := (now() AT TIME ZONE v_config.timezone)::DATE; v_cur …",
-    "raises": [],
-    "tables": [
-     "calling_hours_config",
-     "h",
-     "holidays",
-     "v_config",
-     "v_current_date",
-     "v_is_holiday"
     ]
    },
    "add_to_dnc": {
@@ -107252,20 +107393,6 @@
     "raises": [],
     "tables": [
      "vault"
-    ]
-   },
-   "claim_next_dialer_contact": {
-    "args": "p_campaign_id uuid",
-    "returns": "setof public.dialer_queue",
-    "lang": "sql",
-    "src": "supabase/migrations/20261128150000_claim_next_dialer_contact.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "update public.dialer_queue q set status = 'dialing', attempts = q.attempts + 1, last_attempt_at = now() where q.id = ( select dq.id from public.dialer_queue dq where dq.campaign_id = p_campaign_id and dq.status = 'pending' and (dq.next_attempt_at is null or dq.next_attempt_at <= now()) and auth.uid() is not null order by dq.priority desc, dq.created_at asc for update skip locked limit 1 ) returning q.*;",
-    "raises": [],
-    "tables": [
-     "dialer_queue",
-     "skip"
     ]
    },
    "recalc_hold_time_from_events": {
@@ -110291,6 +110418,24 @@
     "raises": [],
     "tables": [
      "gravacao_transcricoes"
+    ]
+   },
+   "check_calling_hours": {
+    "args": "p_region_code text DEFAULT 'BR'::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_config RECORD; v_current_time TIME; v_current_date DATE; v_current_dow INTEGER; v_is_holiday BOOLEAN; v_can_call BOOLEAN := false; v_reason TEXT; BEGIN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = p_region_code AND is_active = true; IF NOT FOUND THEN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = 'BR' AND is_active = true; END IF; IF NOT FOUND THEN RETURN jsonb_build_object( 'can_call', false, 'reason', 'Sem configuração de horário para a região — discagem bloqueada por segurança' ); END IF; v_current_time := (now() AT TIME ZONE v_config.timezone)::TIME; v_current_date := (now() AT TIME ZONE v_config.timezone)::DATE; v_cur …",
+    "raises": [],
+    "tables": [
+     "calling_hours_config",
+     "h",
+     "holidays",
+     "v_config",
+     "v_current_date",
+     "v_is_holiday"
     ]
    },
    "graphql": {
@@ -116857,6 +117002,7 @@
    "supabase/functions/whatsapp-inbound/hmac_test.ts",
    "supabase/functions/whatsapp-inbound/index.ts",
    "supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts",
+   "supabase/migrations/20250101000000_versioning.sql",
    "supabase/migrations/20260315143858_create_geo_tables_retroativo.sql",
    "supabase/migrations/20260417001429_4d360a46-05bd-40b3-a5db-9ad5586337f2.sql",
    "supabase/migrations/20260418123340_d3452a78-2e4f-4f47-9bd6-c59dabad34d6.sql",
@@ -116944,6 +117090,7 @@
    "supabase/migrations/20261227113000_retencao_parada.sql",
    "supabase/migrations/20261227120000_login_por_conta_e_endereco.sql",
    "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
+   "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
    "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -116977,7 +117124,8 @@
    "supabase/tests/texto_segue_o_audio_rls_test.sql",
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_retencao_parada.sql",
-   "supabase/voltas/20261227_transcricao_automatica.sql"
+   "supabase/voltas/20261227_transcricao_automatica.sql",
+   "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -117015,7 +117163,6 @@
    "check_rls_enabled",
    "check_suspicious_activity",
    "check_table_bloat",
-   "claim_next_dialer_contact",
    "cleanup_expired_challenges",
    "cleanup_old_data",
    "cleanup_old_logs",
@@ -117245,6 +117392,22 @@
   ],
   "auth_config": {},
   "grants": [
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "migration_rollbacks",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20250101000000_versioning.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "migration_rollbacks",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20250101000000_versioning.sql"
+   },
    {
     "kind": "grant",
     "privs": "all privileges",
@@ -120688,6 +120851,102 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "telefone_normalizado",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "telefone_normalizado",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_calling_hours",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_calling_hours",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_calling_hours",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_calling_hours",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pode_discar",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pode_discar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_next_dialer_contact",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_next_dialer_contact",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "encerrar_sessoes_do_token",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -122300,6 +122559,38 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/voltas/20261227_transcricao_automatica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "claim_next_dialer_contact",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "claim_next_dialer_contact",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
    },
    {
     "kind": "grant",
@@ -124171,6 +124462,13 @@
     "msg": "RPC `carga_bitrix_usuarios` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/carga-ligacoes-bitrix/carga.py"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `claim_next_dialer_contact` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/predictive-dialer/api.ts"
     ]
    },
    {
@@ -149494,7 +149792,7 @@
   },
   "src/lib/dialer/dialing-gate.ts": {
    "path": "src/lib/dialer/dialing-gate.ts",
-   "lines": 83,
+   "lines": 88,
    "exports": [
     "const EMERGENCY_NUMBERS",
     "function normalizeDialNumber",
@@ -166579,7 +166877,8 @@
   },
   "supabase/migrations/20250101000000_versioning.sql": {
    "path": "supabase/migrations/20250101000000_versioning.sql",
-   "lines": 94
+   "lines": 101,
+   "uses_service_role": true
   },
   "supabase/migrations/20250102000000_hello_production.sql": {
    "path": "supabase/migrations/20250102000000_hello_production.sql",
@@ -167442,7 +167741,7 @@
   },
   "supabase/migrations/20260723125329_cfbefc57-81be-44d7-a62b-adf192232b7a.sql": {
    "path": "supabase/migrations/20260723125329_cfbefc57-81be-44d7-a62b-adf192232b7a.sql",
-   "lines": 63
+   "lines": 66
   },
   "supabase/migrations/20260726160049_14fac8e9-52d1-4daf-b825-2005ac32e981.sql": {
    "path": "supabase/migrations/20260726160049_14fac8e9-52d1-4daf-b825-2005ac32e981.sql",
@@ -168482,6 +168781,14 @@
    "path": "supabase/migrations/20261229120000_exportacao_diaria_parada.sql",
    "lines": 20
   },
+  "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql": {
+   "path": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+   "lines": 401,
+   "temporal": [
+    "set next_attempt_at = p_agora + interval '1 day',"
+   ],
+   "uses_service_role": true
+  },
   "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql": {
    "path": "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "lines": 113,
@@ -168540,6 +168847,13 @@
    "lines": 170,
    "uses_service_role": true
   },
+  "supabase/seed/bootstrap-fixture.sql": {
+   "path": "supabase/seed/bootstrap-fixture.sql",
+   "lines": 85,
+   "temporal": [
+    "now(), now() + interval '1 second', now() + interval '1 second'"
+   ]
+  },
   "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql": {
    "path": "supabase/tests/acesso_ui_backend_sem_tela_rls_test.sql",
    "lines": 160,
@@ -168564,7 +168878,7 @@
   },
   "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql": {
    "path": "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
-   "lines": 67,
+   "lines": 74,
    "is_test": true,
    "uses_service_role": true
   },
@@ -168629,7 +168943,7 @@
   },
   "supabase/tests/claim_next_dialer_contact_rls_test.sql": {
    "path": "supabase/tests/claim_next_dialer_contact_rls_test.sql",
-   "lines": 146,
+   "lines": 174,
    "is_test": true,
    "temporal": [
     "values (v_camp, '5511900000004', 99, 'pending', now() + interval '1 hour');"
@@ -168695,6 +169009,19 @@
    "lines": 138,
    "is_test": true
   },
+  "supabase/tests/discagem_decidida_no_banco_rls_test.sql": {
+   "path": "supabase/tests/discagem_decidida_no_banco_rls_test.sql",
+   "lines": 61,
+   "is_test": true
+  },
+  "supabase/tests/discagem_normalizacao_telefone_rls_test.sql": {
+   "path": "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
+   "lines": 107,
+   "is_test": true,
+   "rule_comments": [
+    "into v_pode from public.pode_discar('+55 192') limit 1;"
+   ]
+  },
   "supabase/tests/dnc_removal_audit_rls_test.sql": {
    "path": "supabase/tests/dnc_removal_audit_rls_test.sql",
    "lines": 217,
@@ -168734,10 +169061,10 @@
   },
   "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql": {
    "path": "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-   "lines": 220,
+   "lines": 256,
    "is_test": true,
    "temporal": [
-    "select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, now() - interval '1 minute'"
+    "select %L, '551190000' || lpad(g::text, 4, '0'), 'pending', 0, %L::timestamptz - interval '1 minute'"
    ]
   },
   "supabase/tests/etapa_225_lock_otimista_rls_test.sql": {
@@ -169066,7 +169393,7 @@
   },
   "supabase/tests/recurring_holidays_rls_test.sql": {
    "path": "supabase/tests/recurring_holidays_rls_test.sql",
-   "lines": 128,
+   "lines": 130,
    "is_test": true,
    "temporal": [
     "raise notice '2/5 ok: feriado recorrente de % bloqueou o dia de hoje (%)', (current_setting('teste.hoje')::date - interval '1 year')::date, v_res->>'reason';",
@@ -169093,7 +169420,7 @@
   },
   "supabase/tests/registro_travado_rls_test.sql": {
    "path": "supabase/tests/registro_travado_rls_test.sql",
-   "lines": 91,
+   "lines": 98,
    "is_test": true,
    "temporal": [
     "('192.0.2.7', 'login-attempt', false, now() - interval '8 days'), ('192.0.2.7', 'trv-outra', false, now() - interval '8 days'),",
@@ -169194,7 +169521,7 @@
   },
   "supabase/tests/texto_segue_o_audio_rls_test.sql": {
    "path": "supabase/tests/texto_segue_o_audio_rls_test.sql",
-   "lines": 214,
+   "lines": 218,
    "is_test": true,
    "temporal": [
     "(select count(*) > 0 from public.audit_logs where created_at > now() - interval '1 minute' and details::text like '%' || pg_temp.id('gil') || '%'), true);"
@@ -169332,6 +169659,15 @@
   "supabase/voltas/20261229_atendente_por_codigo.sql": {
    "path": "supabase/voltas/20261229_atendente_por_codigo.sql",
    "lines": 58
+  },
+  "supabase/voltas/20261229_discagem_decidida_no_banco.sql": {
+   "path": "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
+   "lines": 212,
+   "uses_service_role": true
+  },
+  "supabase/voltas/20261229_discagem_normalizacao_telefone.sql": {
+   "path": "supabase/voltas/20261229_discagem_normalizacao_telefone.sql",
+   "lines": 14
   },
   "supabase/voltas/20261229_exportacao_diaria_parada.sql": {
    "path": "supabase/voltas/20261229_exportacao_diaria_parada.sql",
@@ -169661,10 +169997,37 @@
   }
  },
  "git": {
-  "sha": "9151696c23ce0c7bf8b9b200becc5bc80954e787",
+  "sha": "7f826963ca8158eb3ab4af84399cd9fd38680cd3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "7f82696",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix: normaliza o 55 na lista de nao-perturbe da discagem (#996)",
+    "files": [
+     "scripts/ci/apply-migrations.sh",
+     "scripts/ci/run-rls-tests.sh",
+     "scripts/ci/testes-em-producao.txt",
+     "src/lib/dialer/dialing-gate.ts",
+     "supabase/migrations/20250101000000_versioning.sql",
+     "supabase/migrations/20260723125329_cfbefc57-81be-44d7-a62b-adf192232b7a.sql",
+     "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+     "supabase/migrations/manifest.json",
+     "supabase/seed/bootstrap-fixture.sql",
+     "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
+     "supabase/tests/claim_next_dialer_contact_rls_test.sql",
+     "supabase/tests/discagem_decidida_no_banco_rls_test.sql",
+     "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
+     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
+     "supabase/tests/recurring_holidays_rls_test.sql",
+     "supabase/tests/registro_travado_rls_test.sql",
+     "supabase/tests/texto_segue_o_audio_rls_test.sql",
+     "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
+     "supabase/voltas/20261229_discagem_normalizacao_telefone.sql"
+    ]
+   },
    {
     "sha": "9151696",
     "date": "2026-12-30",
@@ -170124,43 +170487,19 @@
      "supabase/functions/login-attempt/__tests__/login.test.ts",
      "supabase/functions/login-attempt/index.ts"
     ]
-   },
-   {
-    "sha": "41e3dfa",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "feat(ligacoes): transcreve sozinha as ligações novas, até o teto de US$ 15 por mês (#964)",
-    "files": [
-     "docs/agentes/telefonia-voip.md",
-     "docs/edge-functions/README.md",
-     "src/components/recordings/MarcaDaTranscricao.tsx",
-     "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
-     "src/hooks/useSituacaoDaTranscricao.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/Recordings.tsx",
-     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-     "src/pages/__tests__/Recordings.pagination.test.tsx",
-     "supabase/functions/transcribe-recording/__tests__/transcricao.test.ts",
-     "supabase/functions/transcribe-recording/index.ts",
-     "supabase/functions/transcribe-recording/transcrever.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/edge-functions/README.md",
-    5
-   ],
-   [
     "supabase/migrations/manifest.json",
-    4
+    5
    ],
    [
     "package.json",
     4
    ],
    [
-    "docs/agentes/telefonia-voip.md",
+    "docs/edge-functions/README.md",
     4
    ],
    [
@@ -170170,6 +170509,18 @@
    [
     "bun.lock",
     3
+   ],
+   [
+    "docs/agentes/telefonia-voip.md",
+    3
+   ],
+   [
+    "scripts/ci/testes-em-producao.txt",
+    2
+   ],
+   [
+    "supabase/tests/texto_segue_o_audio_rls_test.sql",
+    2
    ],
    [
     "src/pages/CallHistory.tsx",
@@ -170217,14 +170568,6 @@
    ],
    [
     "supabase/tests/historico_por_equipe_rls_test.sql",
-    2
-   ],
-   [
-    "supabase/tests/transcricao_automatica_rls_test.sql",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9151696c23ce0c7bf8b9b200becc5bc80954e787",
+  "commit": "7f826963ca8158eb3ab4af84399cd9fd38680cd3",
   "branch": "main",
-  "data_commit": "2026-12-30T16:23:14-03:00",
+  "data_commit": "2026-12-30T16:23:28-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7f82696",
+    "data": "2026-12-30",
+    "assunto": "fix: normaliza o 55 na lista de nao-perturbe da discagem (#996)"
+   },
    {
     "sha": "9151696",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "25e2007",
     "data": "2026-12-29",
     "assunto": "fix(alertas): falha de leitura aparece como erro, nao como zero (#982)"
-   },
-   {
-    "sha": "422fe2f",
-    "data": "2026-12-29",
-    "assunto": "feat(ligacoes): antigas do sistema anterior fora do ranking e das metas (#981)"
    }
   ],
-  "arquivos_mudados_7d": 550,
+  "arquivos_mudados_7d": 563,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 120
+    "mudancas": 119
    },
    {
     "pasta": "src/lib/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 120
+    "mudancas": 119
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 7
    },
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "docs/audits/pendencias-2026-07.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2501,
+  "arquivos_total": 2507,
   "arquivos_codigo": 1751,
-  "linhas_codigo": 233185,
+  "linhas_codigo": 233190,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 218,
   "edge_functions": 101,
   "tabelas": 189,
-  "migrations": 404,
+  "migrations": 405,
   "cron_jobs": 36,
-  "testes": 749,
+  "testes": 751,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 158
@@ -440,7 +440,7 @@
   },
   "src/lib": {
    "arquivos": 189,
-   "linhas": 21701
+   "linhas": 21706
   },
   "src/main.tsx": {
    "arquivos": 1,

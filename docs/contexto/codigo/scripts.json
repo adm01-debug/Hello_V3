@@ -106,7 +106,7 @@
   {
    "arquivo": "scripts/ci/apply-migrations.sh",
    "descricao": "Etapa 134 - aplica as migrations do repositorio num Postgres vazio e registra cada falha. O objetivo nao e \"passar de qualquer jeito\": e provar (ou refutar)",
-   "linhas": 943,
+   "linhas": 949,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -253,7 +253,7 @@
   {
    "arquivo": "scripts/ci/run-rls-tests.sh",
    "descricao": "Etapa 053 - roda supabase/tests/*_rls_test.sql contra um Postgres DESCARTAVEL construido do zero a partir de supabase/migrations/, em vez de contra producao.",
-   "linhas": 149,
+   "linhas": 157,
    "env": [],
    "npm_scripts": [],
    "workflows": [

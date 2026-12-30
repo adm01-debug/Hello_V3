@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 404,
+ "migrations": 405,
  "seeds": [],
  "avisos": [
   "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -205,6 +205,7 @@
   "notify_trunk_offline",
   "notify_webhook_failure_spike",
   "pessoa_visivel",
+  "pode_discar",
   "preenche_atendente_ref",
   "preenche_criada_por",
   "prevent_active_call_deletion",
@@ -239,6 +240,7 @@
   "status_trunk_daily",
   "status_webhook_daily",
   "sync_profile_role_from_user_roles",
+  "telefone_normalizado",
   "token_cron_valido",
   "transcricao_antiga",
   "transcricao_avisar",

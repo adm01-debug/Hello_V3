@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9151696c23` · branch `main` · 2026-12-30 19:26 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7f826963ca` · branch `main` · 2026-12-30 19:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2719,6 +2719,7 @@ _nenhum item encontrado_
 | `v_par_fim := case when v_par >= 5 then v_par_fim + least(power(2, least(v_par - 5, 10)), 30) * interval '1 minute' end;` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
 | `where a.email = p_email and a.success and a.created_at > clock_timestamp() - interval '30 days'` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
 | `where a.email = v_email and not a.success and a.situacao is distinct from 'indisponivel' and a.created_at > v_agora - interval '15 minutes') x;` | `supabase/migrations/20261227120000_login_por_conta_e_endereco.sql` |
+| `set next_attempt_at = p_agora + interval '1 day',` | `supabase/migrations/20261229200000_discagem_decidida_no_banco.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -2731,6 +2732,7 @@ _nenhum item encontrado_
 | `return p_inicio + (p_horas * interval '1 hour');` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `v_resta := p_horas * interval '1 hour';` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
+| `now(), now() + interval '1 second', now() + interval '1 second'` | `supabase/seed/bootstrap-fixture.sql` |
 | `delete from public.performance_metrics where created_at < now() - interval '30 days';` | `supabase/voltas/20261227_registro_travado.sql` |
 | `delete from public.rate_limit_logs where created_at < now() - interval '7 days' and is_blocked is not true;` | `supabase/voltas/20261227_registro_travado.sql` |
 | `DELETE FROM public.call_quality_metrics WHERE created_at < now() - interval '90 days';` | `supabase/voltas/20261227_registros.sql` |
