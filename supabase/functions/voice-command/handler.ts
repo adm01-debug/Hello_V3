@@ -4,6 +4,7 @@ import { validateBody } from "../_shared/validator.ts";
 import { VoiceCommandBodySchema } from "../_shared/ai-body-schemas.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { requireUser } from "../_shared/auth.ts";
+import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 
 
 export async function handler(req: Request) {
@@ -15,6 +16,15 @@ export async function handler(req: Request) {
     // Usuario logado, conferido pelo helper comum (E196).
     const acesso = await requireUser(req);
     if (acesso instanceof Response) return acesso;
+    // A chamada seguinte paga modelo de IA: sem teto, uma conta valida dispara
+    // em serie e o gasto so aparece na fatura do fim do mes (G140).
+    const limite = await checkRateLimitDB(getClientIp(req), 'voice-command', acesso.user.id, { onError: 'deny' });
+    if (!limite.allowed) {
+      return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisicoes excedido' }), {
+        status: 429,
+        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
+      });
+    }
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 

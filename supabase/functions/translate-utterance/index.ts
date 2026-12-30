@@ -4,6 +4,7 @@ import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { TranslateUtteranceBodySchema } from '../_shared/ai-body-schemas.ts';
 import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
+import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 
 const SUPPORTED = ['pt','en','es','fr','it','de','ja','zh'];
 
@@ -27,6 +28,10 @@ Deno.serve(async (req) => {
     if (!userData?.user) {
       return new Response(JSON.stringify({ code: "UNAUTHORIZED", error: 'Unauthorized' }), { status: 401, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
+    // A chamada seguinte paga modelo de IA: sem teto, uma conta valida dispara
+    // em serie e o gasto so aparece na fatura do fim do mes (G140).
+    const limite = await checkRateLimitDB(getClientIp(req), 'translate-utterance', userData.user.id, { onError: 'deny' });
+    if (!limite.allowed) return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite de requisicoes excedido' }), { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
 
     const bodyParsed = await validateBody(req, TranslateUtteranceBodySchema, cors, { endpoint: 'translate-utterance' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;
