@@ -7,6 +7,7 @@ import {
   Star,
   Users,
 } from 'lucide-react';
+import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { SearchInput } from '@/components/ui/search-input';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Button } from '@/components/ui/button';
@@ -216,47 +217,44 @@ const Contacts = () => {
     <div className="space-y-6 relative">
       <div className="fixed inset-0 pointer-events-none gradient-mesh-intense opacity-30" />
 
-      <div className="relative flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gradient">Contatos</h1>
-          <p className="text-muted-foreground">
-            Gerencie seus contatos e histórico de interações
-          </p>
-        </div>
-
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            className="gap-2 border-border/50 hover:border-primary/30 hover:shadow-[0_0_12px_hsl(var(--primary)/0.1)]"
-            onClick={sincronizarComRede}
-            disabled={isSyncing || carregandoRede}
-          >
-            {isSyncing ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <CloudDownload className="h-4 w-4" />
-            )}
-            Sincronizar com a rede
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="border-border/50 hover:border-primary/30"
-            onClick={() => fetchContacts()}
-            disabled={isLoading}
-            aria-label="Recarregar contatos"
-          >
-            <RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />
-          </Button>
-          <Button
-            className="gap-2 shadow-[0_0_15px_hsl(var(--primary)/0.2)]"
-            onClick={() => setShowCreateDialog(true)}
-          >
-            <Plus className="h-4 w-4" />
-            Novo Contato
-          </Button>
-        </div>
-      </div>
+      <NeonPageHeader
+        title="Contatos"
+        description="Gerencie seus contatos e histórico de interações"
+        actions={
+          <>
+            <Button
+              variant="outline"
+              className="gap-2 border-border/50 hover:border-primary/30 hover:shadow-[0_0_12px_hsl(var(--primary)/0.1)]"
+              onClick={sincronizarComRede}
+              disabled={isSyncing || carregandoRede}
+            >
+              {isSyncing ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <CloudDownload className="h-4 w-4" />
+              )}
+              Sincronizar com a rede
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className="border-border/50 hover:border-primary/30"
+              onClick={() => fetchContacts()}
+              disabled={isLoading}
+              aria-label="Recarregar contatos"
+            >
+              <RefreshCw className={cn('h-4 w-4', isLoading && 'animate-spin')} />
+            </Button>
+            <Button
+              className="gap-2 shadow-[0_0_15px_hsl(var(--primary)/0.2)]"
+              onClick={() => setShowCreateDialog(true)}
+            >
+              <Plus className="h-4 w-4" />
+              Novo Contato
+            </Button>
+          </>
+        }
+      />
 
       <div className="relative flex items-center gap-4">
         <SearchInput
