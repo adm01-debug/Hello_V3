@@ -234,7 +234,7 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [
-    "scheduled-callbacks-changes"
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}"
    ],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -601,7 +601,7 @@
    "rpcs": [],
    "buckets": [],
    "canais_realtime": [
-    "scheduled-callbacks-changes"
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}"
    ],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1038,7 +1038,7 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "contact-alerts-changes"
+    "${CHANNEL_CONTACT_ALERTS_CHANGES}-${idInstancia.current}"
    ],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -1323,7 +1323,7 @@
    ],
    "buckets": [],
    "canais_realtime": [
-    "dialer-changes",
+    "${CHANNEL_DIALER_CHANGES}-${idInstancia.current}",
     "ringtone-profile-${userId}"
    ],
    "env": [
@@ -2269,6 +2269,9 @@
     "call-recordings"
    ],
    "canais_realtime": [
+    "${CHANNEL_CONTACT_ALERTS_CHANGES}-${idInstancia.current}",
+    "${CHANNEL_DIALER_CHANGES}-${idInstancia.current}",
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}",
     "active-calls-realtime",
     "admin-security-alerts",
     "agent-bargein-${agentName}",
@@ -2280,13 +2283,11 @@
     "blf-board",
     "blocked-access-notifications",
     "coaching-updates",
-    "contact-alerts-changes",
     "conversations-realtime",
     "critical-alerts-notifications",
     "crm-suggestions-${callSessionId}",
     "crm-sync-queue-live",
     "deals-rt",
-    "dialer-changes",
     "executive-dashboard-realtime",
     "extensions-overview-realtime",
     "goal-violations",
@@ -2301,7 +2302,6 @@
     "rate-limit-alerts",
     "rate-limit-notifications",
     "ringtone-profile-${userId}",
-    "scheduled-callbacks-changes",
     "security-alerts-notifications",
     "security-alerts-realtime",
     "sentiment-${callSessionId}",
@@ -3928,7 +3928,7 @@
    "modulo": "hooks",
    "arquivos": 193,
    "testes": 0,
-   "linhas": 25375,
+   "linhas": 25390,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4660,6 +4660,9 @@
     "call-recordings"
    ],
    "canais_realtime": [
+    "${CHANNEL_CONTACT_ALERTS_CHANGES}-${idInstancia.current}",
+    "${CHANNEL_DIALER_CHANGES}-${idInstancia.current}",
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}",
     "active-calls-realtime",
     "admin-security-alerts",
     "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
@@ -4670,12 +4673,10 @@
     "blf-board",
     "blocked-access-notifications",
     "coaching-updates",
-    "contact-alerts-changes",
     "conversations-realtime",
     "critical-alerts-notifications",
     "crm-suggestions-${callSessionId}",
     "deals-rt",
-    "dialer-changes",
     "executive-dashboard-realtime",
     "extensions-overview-realtime",
     "goal-achievements",
@@ -4690,7 +4691,6 @@
     "rate-limit-alerts",
     "rate-limit-notifications",
     "ringtone-profile-${userId}",
-    "scheduled-callbacks-changes",
     "security-alerts-notifications",
     "security-alerts-realtime",
     "sentiment-${callSessionId}",
@@ -5629,6 +5629,8 @@
     "call-recordings"
    ],
    "canais_realtime": [
+    "${CHANNEL_DIALER_CHANGES}-${idInstancia.current}",
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}",
     "active-calls-realtime",
     "agent-bargein-${agentName}",
     "agent-whispers-${agentName}",
@@ -5640,7 +5642,6 @@
     "critical-alerts-notifications",
     "crm-sync-queue-live",
     "deals-rt",
-    "dialer-changes",
     "executive-dashboard-realtime",
     "goal-violations",
     "hold-sound-settings",
@@ -5649,7 +5650,6 @@
     "messages-${conversationId}",
     "queue-metrics",
     "ringtone-profile-${userId}",
-    "scheduled-callbacks-changes",
     "sentiment-${callSessionId}",
     "supervisor-panel-updates",
     "whisper-history-${selectedCall.id}"
@@ -7079,6 +7079,8 @@
     "call-recordings"
    ],
    "canais_realtime": [
+    "${CHANNEL_DIALER_CHANGES}-${idInstancia.current}",
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}",
     "active-calls-realtime",
     "agent-bargein-${agentName}",
     "agent-whispers-${agentName}",
@@ -7093,7 +7095,6 @@
     "critical-alerts-notifications",
     "crm-sync-queue-live",
     "deals-rt",
-    "dialer-changes",
     "executive-dashboard-realtime",
     "goal-violations",
     "health-check-probe",
@@ -7105,7 +7106,6 @@
     "rate-limit-alerts",
     "rate-limit-notifications",
     "ringtone-profile-${userId}",
-    "scheduled-callbacks-changes",
     "security-alerts-notifications",
     "security-alerts-realtime",
     "sentiment-${callSessionId}",
@@ -8204,6 +8204,8 @@
     "call-recordings"
    ],
    "canais_realtime": [
+    "${CHANNEL_DIALER_CHANGES}-${idInstancia.current}",
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}",
     "active-calls-realtime",
     "admin-security-alerts",
     "agent-bargein-${agentName}",
@@ -8219,7 +8221,6 @@
     "critical-alerts-notifications",
     "crm-sync-queue-live",
     "deals-rt",
-    "dialer-changes",
     "executive-dashboard-realtime",
     "extensions-overview-realtime",
     "goal-violations",
@@ -8232,7 +8233,6 @@
     "rate-limit-alerts",
     "rate-limit-notifications",
     "ringtone-profile-${userId}",
-    "scheduled-callbacks-changes",
     "security-alerts-notifications",
     "security-alerts-realtime",
     "sentiment-${callSessionId}",

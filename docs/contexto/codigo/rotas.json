@@ -758,7 +758,7 @@
     "realtime-analysis"
    ],
    "canais_realtime": [
-    "scheduled-callbacks-changes"
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [],
@@ -1460,7 +1460,7 @@
     "login-attempt"
    ],
    "canais_realtime": [
-    "scheduled-callbacks-changes"
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [
@@ -2067,6 +2067,7 @@
     "login-attempt"
    ],
    "canais_realtime": [
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}",
     "active-calls-realtime",
     "agent-bargein-${agentName}",
     "agent-whispers-${agentName}",
@@ -2074,7 +2075,6 @@
     "hold-sound-settings",
     "hold-trend-realtime",
     "queue-metrics",
-    "scheduled-callbacks-changes",
     "supervisor-panel-updates",
     "whisper-history-${selectedCall.id}"
    ],
@@ -2234,7 +2234,7 @@
     "turn-credentials"
    ],
    "canais_realtime": [
-    "dialer-changes"
+    "${CHANNEL_DIALER_CHANGES}-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [

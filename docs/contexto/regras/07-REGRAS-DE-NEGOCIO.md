@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a74e30982e` · branch `main` · 2026-12-31 05:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c21920410` · branch `main` · 2026-12-31 06:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2361,6 +2361,7 @@ _nenhum item encontrado_
 | `PAGE_SIZE` | `50` | `src/hooks/useCallHistory.ts` |
 | `RECORDINGS_LIMIT` | `200` | `src/hooks/useCallRecording.ts` |
 | `CLIENT_ERRORS_PAGE_SIZE` | `25` | `src/hooks/useClientErrors.ts` |
+| `CHANNEL_CONTACT_ALERTS_CHANGES` | `'contact-alerts-changes'` | `src/hooks/useContactAlerts.ts` |
 | `INSIGHTS_WINDOW_DAYS` | `30` | `src/hooks/useContactInsights.ts` |
 | `CONTACTS_PAGE_SIZE` | `50` | `src/hooks/useContacts.ts` |
 | `CONTACTS_MAX_AUTO` | `2000` | `src/hooks/useContacts.ts` |
@@ -2381,6 +2382,7 @@ _nenhum item encontrado_
 | `LATENCY_OK` | `150` | `src/hooks/useNetworkMonitor.ts` |
 | `LATENCY_UNSTABLE` | `400` | `src/hooks/useNetworkMonitor.ts` |
 | `RECENT_CONFLICTS_LIMIT` | `50` | `src/hooks/useOptimisticLockConflicts.ts` |
+| `CHANNEL_DIALER_CHANGES` | `'dialer-changes'` | `src/hooks/usePredictiveDialer.ts` |
 | `COLUNAS_TRONCO` | `'id, trunk_id, duration_seconds, was_failover, created_at'` | `src/hooks/useQualityMetrics.ts` |
 | `BUCKET` | `'queue-audio'` | `src/hooks/useQueueAudioPrompts.ts` |
 | `SAFETY_POLL_MS` | `60` | `src/hooks/useQueueMetrics.ts` |
@@ -2393,6 +2395,7 @@ _nenhum item encontrado_
 | `SLA_VIOLATION_STATS_SAMPLE` | `2000` | `src/hooks/useSLA.ts` |
 | `SLA_LIVE_OVERDUE_LIMIT` | `20` | `src/hooks/useSLA.ts` |
 | `SLA_VIOLATIONS_PAGE_SIZE` | `20` | `src/hooks/useSLA.ts` |
+| `CHANNEL_SCHEDULED_CALLBACKS_CHANGES` | `'scheduled-callbacks-changes'` | `src/hooks/useScheduledCallbacks.ts` |
 | `ALL_SOURCES` | `"__all__"` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `PAGE_SIZE` | `50` | `src/hooks/useSecurityAlertNotifications.ts` |
 | `SESSION_DURATION_HOURS` | `24` | `src/hooks/useSessionManager.ts` |

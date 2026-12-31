@@ -1994,7 +1994,7 @@
    "hooks_exportados": [
     "useContactAlerts"
    ],
-   "linhas": 212,
+   "linhas": 217,
    "dominio": "hooks",
    "tabelas": [
     "contact_alerts"
@@ -2006,10 +2006,11 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "contact-alerts-changes"
+    "${CHANNEL_CONTACT_ALERTS_CHANGES}-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -3701,7 +3702,7 @@
    "hooks_exportados": [
     "usePredictiveDialer"
    ],
-   "linhas": 509,
+   "linhas": 514,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3710,11 +3711,12 @@
     "useCallContext",
     "useCallback",
     "useEffect",
+    "useRef",
     "useSipContext",
     "useState"
    ],
    "canais_realtime": [
-    "dialer-changes"
+    "${CHANNEL_DIALER_CHANGES}-${idInstancia.current}"
    ],
    "usado_por": 4,
    "usado_por_arquivos": [
@@ -4206,7 +4208,7 @@
    "hooks_exportados": [
     "useScheduledCallbacks"
    ],
-   "linhas": 272,
+   "linhas": 277,
    "dominio": "hooks",
    "tabelas": [
     "scheduled_callbacks"
@@ -4216,10 +4218,11 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "scheduled-callbacks-changes"
+    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}"
    ],
    "usado_por": 3,
    "usado_por_arquivos": [
