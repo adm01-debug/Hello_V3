@@ -1,29 +1,24 @@
--- Desfazer da migration 20261230153000_lead_captado_numero_desconhecido.sql
+-- Texto ANTERIOR de 20261230153000_lead_captado_numero_desconhecido.sql (versao sem a protecao).
 --
--- Guarda o texto EXATO da versao anterior dessa migration (a que estava na
--- main antes da unificacao com a protecao da 20261230120000).
---
--- A versao atualizada (na mesma PR desta migration) acrescenta ao
--- publica_lead_captado o begin/exception em volta de eventos_publicar, que
--- impede o aviso do barramento de derrubar o INSERT em call_sessions.
---
--- Ou seja: aplicar este arquivo DEVOLVE O DEFEITO (a ligacao se perde quando
--- a publicacao falha). Ele existe apenas para reversao de emergencia, caso a
--- versao protegida cause problema em producao.
+-- NAO e migration e nenhum workflow roda este arquivo: e para uma emergencia, com decisao do dono.
+-- ATENCAO: devolve o defeito. A versao protegida poe a publicacao do barramento dentro de begin/exception;
+-- aqui o aviso volta a derrubar o INSERT em call_sessions, e a LIGACAO se perde quando a publicacao falha.
+-- So o corpo de publica_lead_captado muda; regra do numero desconhecido, gatilho, tipo e grants ficam.
 --
 -- Reverter com:
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
---     -f supabase/desfazer/20261230153000_lead_captado_numero_desconhecido_antes.sql
+--     -f supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql
 --
--- Para reaplicar a versao protegida, rode a propria migration (idempotente,
--- usa create or replace):
+-- Para reaplicar a versao protegida, rode a propria migration (idempotente, usa create or replace):
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
 --     -f supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql
 --
--- Referencia cruzada: 20261230230000_barramento_nao_derruba_gravacao.sql
--- protege publica_ligacao_registrada e publica_contato_registrado da mesma
--- forma; as tres mudancas sao independentes e o desfazer de uma nao mexe nas
--- outras.
+-- Nao confundir com supabase/voltas/20261230_lead_captado_numero_desconhecido.sql, que DESMONTA a
+-- feature inteira (tira gatilho, funcao e tipo do destino). Este aqui so troca o corpo da funcao.
+--
+-- Referencia cruzada: 20261230000_barramento_nao_derruba_gravacao.sql protege
+-- publica_ligacao_registrada e publica_contato_registrado da mesma forma. As tres sao independentes:
+-- desfazer uma nao mexe nas outras.
 
 -- -----------------------------------------------------------------------------
 -- E296 -- Ligacao de numero desconhecido vira lead para o Singu.
