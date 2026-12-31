@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "95c9c1fdd802cf919639bcbc581643bdb60a3bfd",
+  "commit": "dd10b04295ad0d996d163d10c316f6baddd64506",
   "branch": "main",
-  "data_commit": "2026-12-31T06:18:35-03:00",
+  "data_commit": "2026-12-31T06:28:04-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "dd10b04",
+    "data": "2026-12-31",
+    "assunto": "fix(pwa-seo): icone proprio no app instalado e 404 em portugues (E527 56/55) (#1042)"
+   },
    {
     "sha": "95c9c1f",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "27d16f9",
     "data": "2026-12-30",
     "assunto": "docs(garimpo): vereditos medidos de 7 itens C (#1016)"
-   },
-   {
-    "sha": "70aabe6",
-    "data": "2026-12-30",
-    "assunto": "feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)"
    }
   ],
-  "arquivos_mudados_7d": 669,
+  "arquivos_mudados_7d": 675,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 90
+    "mudancas": 89
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "pasta": "src/pages/__tests__",
@@ -169,15 +169,15 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 48
-   },
-   {
-    "pasta": "src/pages/admin",
-    "mudancas": 38
+    "mudancas": 47
    },
    {
     "pasta": "supabase/migrations/manifest.json",
     "mudancas": 37
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 35
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 90
+    "mudancas": 89
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2564,
+  "arquivos_total": 2567,
   "arquivos_codigo": 1758,
   "linhas_codigo": 234260,
   "rotas": 109,

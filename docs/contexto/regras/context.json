@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "95c9c1fdd802cf919639bcbc581643bdb60a3bfd",
+  "sha": "dd10b04295ad0d996d163d10c316f6baddd64506",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 09:19 UTC",
+  "generated_at": "2026-12-31 09:28 UTC",
   "files_total": 2614,
   "code_files": 2325,
   "code_lines": 290663
@@ -171753,10 +171753,24 @@
   }
  },
  "git": {
-  "sha": "95c9c1fdd802cf919639bcbc581643bdb60a3bfd",
+  "sha": "dd10b04295ad0d996d163d10c316f6baddd64506",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "dd10b04",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(pwa-seo): icone proprio no app instalado e 404 em portugues (E527 56/55) (#1042)",
+    "files": [
+     "index.html",
+     "public/apple-touch-icon.png",
+     "public/icon-192.png",
+     "public/icon-512.png",
+     "public/manifest.json",
+     "src/pages/NotFound.tsx"
+    ]
+   },
    {
     "sha": "95c9c1f",
     "date": "2026-12-31",
@@ -172157,15 +172171,6 @@
      "supabase/tests/etapa_239_contact_insights_test.sql",
      "supabase/tests/etapa_240_status_diario_publico_test.sql"
     ]
-   },
-   {
-    "sha": "8bb0c69",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "test(banco): recupera o teste da formula unica de abandono (etapa 104/114) (#1011)",
-    "files": [
-     "supabase/tests/etapa_104_abandono_unico_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -172238,15 +172243,15 @@
     2
    ],
    [
-    "src/components/calls/ActiveCallBar.tsx",
+    "index.html",
     1
    ],
    [
-    "eslint.config.js",
+    "public/apple-touch-icon.png",
     1
    ],
    [
-    "src/components/admin/voip/TrunkAssignmentsTab.tsx",
+    "public/icon-192.png",
     1
    ]
   ]
