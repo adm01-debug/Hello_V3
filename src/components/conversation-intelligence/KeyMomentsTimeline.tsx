@@ -5,6 +5,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { DollarSign, Swords, ShieldAlert, ArrowRight, Handshake, TrendingDown, HelpCircle, Sparkles, Clock } from 'lucide-react';
 import type { KeyMoment } from '@/hooks/useKeyMoments';
 import { cn } from '@/lib/utils';
+import { activateOnKey } from '@/lib/a11y-clickable';
 
 interface Props {
   moments: KeyMoment[];
@@ -80,7 +81,7 @@ export function KeyMomentsTimeline({ moments, onSeek, loading }: Props) {
                   onClick={() => onSeek?.(m.timestamp_seconds)}
                   role="button"
                   tabIndex={0}
-                  onKeyDown={(e) => { if (e.key === 'Enter') onSeek?.(m.timestamp_seconds); }}
+                  onKeyDown={activateOnKey}
                 >
                   <div className="flex items-start gap-3">
                     <Icon className="h-4 w-4 mt-0.5 flex-shrink-0" />
