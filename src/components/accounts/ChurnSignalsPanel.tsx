@@ -16,11 +16,21 @@ const SEVERITY_VARIANT: Record<string, 'default' | 'secondary' | 'destructive'> 
 };
 
 export function ChurnSignalsPanel() {
-  const { signals, loading, resolve } = useChurnRisk();
+  const { signals, loading, error, refresh, resolve } = useChurnRisk();
   const [notes, setNotes] = useState<Record<string, string>>({});
 
   if (loading) {
     return <div className="space-y-2"><Skeleton className="h-16 w-full" /><Skeleton className="h-16 w-full" /></div>;
+  }
+
+  if (error) {
+    return (
+      <Card><CardContent className="p-6 text-center text-sm text-muted-foreground space-y-3">
+        <p>Nao foi possivel verificar o risco de churn: {error}</p>
+        <p className="text-xs">Painel vazio nao significa &quot;nenhum sinal ativo&quot;: a leitura falhou.</p>
+        <Button size="sm" variant="outline" onClick={() => { void refresh(); }}>Tentar novamente</Button>
+      </CardContent></Card>
+    );
   }
 
   if (signals.length === 0) {
