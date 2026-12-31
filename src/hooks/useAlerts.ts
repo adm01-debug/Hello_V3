@@ -31,6 +31,19 @@ export interface ContactAlert {
 }
 
 export function useAlerts() {
+  return useAlertasDoPainel(false);
+}
+
+/**
+ * Achado 26: o sino de notificacao monta em toda tela protegida e so precisa
+ * dos contadores. Antes ele baixava as duas tabelas de alertas inteiras (ate
+ * 1000 linhas do PostgREST, com join em contacts) a cada 30 s em qualquer tela.
+ * `somenteContadores` troca a lista por `count: exact, head: true`: nada de
+ * corpo, so o numero que o badge mostra.
+ */
+export function useAlertasDoPainel(somenteContadores: boolean) {
+  const [contadores, setContadores] = useState({ callUnread: 0, contactUnread: 0 });
+
   const [activeTab, setActiveTab] = useState('contacts');
   const [callAlerts, setCallAlerts] = useState<CallAlert[]>([]);
   const [filteredCallAlerts, setFilteredCallAlerts] = useState<CallAlert[]>([]);
@@ -46,22 +59,25 @@ export function useAlerts() {
   // Falha de leitura nao pode virar "nenhum alerta": a tela diria zero quando na verdade nao conseguiu ler.
   const [readError, setReadError] = useState<string | null>(null);
 
+  const atualizar = useCallback(async () => {
+    if (somenteContadores) { await contarNaoLidos(); return; }
+    await Promise.all([fetchCallAlerts(), fetchContactAlerts()]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetch* sao recriadas a cada render; as queries nao mudam
+  }, [somenteContadores, contarNaoLidos]);
+
   useEffect(() => {
     fetchAllAlerts();
     const callChannel = supabase
       .channel('alerts_page_calls')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'call_alerts' }, () => fetchCallAlerts())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'call_alerts' }, () => { void atualizar(); })
       .subscribe();
     const contactChannel = supabase
       .channel('alerts_page_contacts')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'contact_alerts' }, () => fetchContactAlerts())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'contact_alerts' }, () => { void atualizar(); })
       .subscribe();
     // Motivo: `supabase_realtime` ficou sem tabelas (migrations 20260403173838..20260418123303 as removem todas),
     // então `postgres_changes` nunca dispara. O intervalo relê as duas listas para não deixar a tela congelada.
-    const poll = setInterval(() => {
-      void fetchCallAlerts();
-      void fetchContactAlerts();
-    }, 30_000);
+    const poll = setInterval(() => { void atualizar(); }, 30_000);
     return () => {
       clearInterval(poll);
       supabase.removeChannel(callChannel);
@@ -95,9 +111,24 @@ export function useAlerts() {
   const fetchAllAlerts = async () => {
     setIsLoading(true);
     setReadError(null);
-    await Promise.all([fetchCallAlerts(), fetchContactAlerts()]);
+    if (somenteContadores) await contarNaoLidos();
+    else await Promise.all([fetchCallAlerts(), fetchContactAlerts()]);
     setIsLoading(false);
   };
+
+  const contarNaoLidos = useCallback(async () => {
+    const [chamadas, contatos] = await Promise.all([
+      supabase.from('call_alerts').select('id', { count: 'exact', head: true }).eq('is_read', false),
+      supabase.from('contact_alerts').select('id', { count: 'exact', head: true }).eq('is_read', false),
+    ]);
+    const falha = chamadas.error ?? contatos.error;
+    if (falha) {
+      logger.error('Falha ao contar os alertas nao lidos:', falha);
+      setReadError('N?o foi poss?vel carregar os alertas. Tente novamente.');
+      return;
+    }
+    setContadores({ callUnread: chamadas.count ?? 0, contactUnread: contatos.count ?? 0 });
+  }, []);
 
   const fetchCallAlerts = async () => {
     const { data, error } = await supabase.from('call_alerts').select('*').order('created_at', { ascending: false });
@@ -300,7 +331,9 @@ export function useAlerts() {
     batchMarkContactAlertsAsRead, batchMarkContactAlertsAsActioned, batchDeleteContactAlerts,
     toggleCallAlertSelection, toggleContactAlertSelection,
      selectAllCallAlerts, selectAllContactAlerts, createTestAlerts, fetchAllAlerts,
-    callUnreadCount, callCriticalCount, contactUnreadCount, contactPendingCount, contactCriticalCount,
-    totalUnread, totalCritical,
+    callUnreadCount: somenteContadores ? contadores.callUnread : callUnreadCount,
+    callCriticalCount, contactUnreadCount: somenteContadores ? contadores.contactUnread : contactUnreadCount, contactPendingCount, contactCriticalCount,
+    totalUnread: somenteContadores ? contadores.callUnread + contadores.contactUnread : totalUnread,
+    totalCritical,
   };
 }
