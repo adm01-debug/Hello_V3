@@ -12,7 +12,9 @@ interface NeonPageHeaderProps {
 
 export function NeonPageHeader({ title, description, icon, actions, badge, className }: NeonPageHeaderProps) {
   return (
-    <div className={cn("relative flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-500", className)}>
+    // E527 39: justify-start na base ? o sm:justify-between, sem contrapeso, empurra o bloco
+    // de a??es para fora da tela quando o cabe?alho empilha no celular/tablet.
+    <div className={cn("relative flex flex-col justify-start sm:flex-row sm:items-start sm:justify-between gap-4 animate-in fade-in slide-in-from-top-2 duration-500", className)}>
       <div className="space-y-1.5">
         <div className="flex items-center gap-3">
           <h1 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold tracking-tight text-gradient">
@@ -30,7 +32,8 @@ export function NeonPageHeader({ title, description, icon, actions, badge, class
         )}
       </div>
       {actions && (
-        <div className="flex items-center gap-2 flex-wrap">
+        // E527 39: shrink-0 no bloco de acoes para elas nao espremerem o titulo no tablet.
+        <div className="flex shrink-0 items-center gap-2 flex-wrap">
           {actions}
         </div>
       )}
