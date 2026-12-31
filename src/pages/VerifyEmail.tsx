@@ -40,7 +40,7 @@ export default function VerifyEmail() {
           
           // Redirecionar após 3 segundos
           setTimeout(() => {
-            navigate('/');
+            navigate('/discador');
           }, 3000);
         } else {
           setStatus('expired');
@@ -124,7 +124,7 @@ export default function VerifyEmail() {
               )}
             </div>
             <Button asChild className="w-full">
-              <Link to="/">Ir para o Dashboard</Link>
+              <Link to="/discador">Ir para o Discador</Link>
             </Button>
           </div>
         );

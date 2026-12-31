@@ -32,7 +32,7 @@ describe('papel declarado em toda rota protegida (A-292)', () => {
   });
 
   it('viewer continua entrando no painel e nos proprios dados de seguranca', () => {
-    for (const path of ['/', '/dashboard', '/two-factor-auth', '/passkeys', '/security', '*']) {
+    for (const path of ['/discador', '/dashboard', '/two-factor-auth', '/passkeys', '/security', '*']) {
       expect(routeRoles[path]).toContain('viewer');
     }
   });

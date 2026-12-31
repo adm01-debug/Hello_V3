@@ -26,8 +26,6 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { safeToLocaleTimeString } from "@/lib/safe-date";
 
 // Achados 25 e 27: graficos e painel de supervisao baixam sob demanda.
-const SupervisorPanel = lazy(() =>
-  import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })));
 const CallVolumeChart = lazy(() =>
   import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
 const HoldTrendChart = lazy(() =>

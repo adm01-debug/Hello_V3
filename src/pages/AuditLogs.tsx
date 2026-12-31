@@ -74,7 +74,7 @@ export default function AuditLogs() {
   useEffect(() => {
     if (!hasRole(['admin'])) {
       toast.error('Acesso negado. Apenas administradores podem ver logs de auditoria.');
-      navigate('/');
+      navigate('/discador');
       return;
     }
     fetchLogs();
