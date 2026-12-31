@@ -133,7 +133,7 @@
     "ExtensionDetailsDrawer"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 200,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],
@@ -164,7 +164,7 @@
     "ExtensionsTableProps"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 160,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],

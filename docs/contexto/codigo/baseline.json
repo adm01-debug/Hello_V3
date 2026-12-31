@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "30fcdd1dffdd70c0988af4775e792d9f54d75fe5",
+  "commit": "26b73380c9b123ed37cbc3bd1c58be8bfa7b68bc",
   "branch": "main",
-  "data_commit": "2026-12-31T10:07:02-03:00",
+  "data_commit": "2026-12-31T10:32:35-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "26b7338",
+    "data": "2026-12-31",
+    "assunto": "fix(ramais): volta o atalho Ligar a uma pessoa no menu e no detalhe (#1065)"
+   },
    {
     "sha": "30fcdd1",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "85194c6",
     "data": "2026-12-31",
     "assunto": "fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)"
-   },
-   {
-    "sha": "d4384a8",
-    "data": "2026-12-31",
-    "assunto": "fix(voz): comando de voz executado uma vez, nao a cada segundo (#1035)"
    }
   ],
-  "arquivos_mudados_7d": 894,
+  "arquivos_mudados_7d": 895,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,26 +157,26 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
-   },
-   {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 63
+    "mudancas": 71
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 61
+    "mudancas": 64
+   },
+   {
+    "pasta": "src/pages/__tests__",
+    "mudancas": 62
    },
    {
     "pasta": "docs/edge-functions/README.md",
     "mudancas": 48
    },
    {
-    "pasta": "src/components/network",
-    "mudancas": 45
+    "pasta": "src/pages/admin",
+    "mudancas": 46
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "src/components/network",
     "mudancas": 45
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2570,
-  "arquivos_codigo": 1760,
-  "linhas_codigo": 234646,
+  "arquivos_total": 2571,
+  "arquivos_codigo": 1761,
+  "linhas_codigo": 234696,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 410,
   "cron_jobs": 36,
-  "testes": 762,
+  "testes": 763,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -419,8 +419,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 424,
-   "linhas": 50187
+   "arquivos": 425,
+   "linhas": 50237
   },
   "src/contexts": {
    "arquivos": 7,

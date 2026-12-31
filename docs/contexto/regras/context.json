@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "30fcdd1dffdd70c0988af4775e792d9f54d75fe5",
+  "sha": "26b73380c9b123ed37cbc3bd1c58be8bfa7b68bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 13:59 UTC",
-  "files_total": 2617,
-  "code_files": 2327,
-  "code_lines": 291049
+  "generated_at": "2026-12-31 14:11 UTC",
+  "files_total": 2618,
+  "code_files": 2328,
+  "code_lines": 291099
  },
  "version": "1.3.2",
- "facts_hash": "46227ac77c8d5d06",
+ "facts_hash": "c84409c1f05e224f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,7 +220,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 917,
-   ".tsx": 780,
+   ".tsx": 781,
    ".sql": 566,
    ".mjs": 53,
    ".py": 9,
@@ -46431,7 +46431,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 424,
+  "components_count": 425,
   "hooks": [
    {
     "name": "useContacts",
@@ -47759,8 +47759,8 @@
   },
   {
    "module": "src/components",
-   "files": 424,
-   "lines": 50187,
+   "files": 425,
+   "lines": 50237,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47906,6 +47906,7 @@
     "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
     "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
     "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "src/components/admin/extensions/__tests__/ligarPessoa.test.tsx",
     "src/components/admin/ldap/LDAPConfigTab.tsx",
     "src/components/admin/ldap/LDAPLogsTab.tsx",
     "src/components/admin/ldap/LDAPMappingTab.tsx",
@@ -47965,8 +47966,7 @@
     "src/components/callbacks/__tests__/ScheduleCallbackDialog.autor.test.tsx",
     "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx",
     "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
-    "src/components/calls/ActiveCallBar.tsx",
-    "src/components/calls/ActiveCallsIndicator.tsx"
+    "src/components/calls/ActiveCallBar.tsx"
    ]
   },
   {
@@ -77336,6 +77336,18 @@
    {
     "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
     "name": "situações: pessoa vinda só do ramal conta; desligado e fora do DP aparecem"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/ligarPessoa.test.tsx",
+    "name": "atalho "
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/ligarPessoa.test.tsx",
+    "name": "no menu do ramal leva a aba Pessoas e mantem Editar agente"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/ligarPessoa.test.tsx",
+    "name": "no detalhe do ramal fecha o painel e leva a aba Pessoas"
    },
    {
     "file": "src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx",
@@ -128028,11 +128040,12 @@
   },
   "src/components/admin/extensions/ExtensionDetailsDrawer.tsx": {
    "path": "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
-   "lines": 197,
+   "lines": 200,
    "exports": [
     "function ExtensionDetailsDrawer"
    ],
    "navigates": [
+    "/admin/extensions?tab=pessoas",
     "/admin/users",
     "/admin/voip-trunks",
     "/calls?agent=",
@@ -128092,12 +128105,13 @@
   },
   "src/components/admin/extensions/ExtensionsTable.tsx": {
    "path": "src/components/admin/extensions/ExtensionsTable.tsx",
-   "lines": 157,
+   "lines": 160,
    "exports": [
     "interface ExtensionsTableProps",
     "function ExtensionsTable"
    ],
    "navigates": [
+    "/admin/extensions?tab=pessoas",
     "/admin/users",
     "/admin/voip-trunks",
     "/multi-device-ring",
@@ -128231,6 +128245,16 @@
     "recusa do banco aparece e a escolha não se perde",
     "falha de leitura vira erro com nova tentativa, não lista vazia",
     "situações: pessoa vinda só do ramal conta; desligado e fora do DP aparecem"
+   ]
+  },
+  "src/components/admin/extensions/__tests__/ligarPessoa.test.tsx": {
+   "path": "src/components/admin/extensions/__tests__/ligarPessoa.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "atalho ",
+    "no menu do ramal leva a aba Pessoas e mantem Editar agente",
+    "no detalhe do ramal fecha o painel e leva a aba Pessoas"
    ]
   },
   "src/components/admin/ldap/LDAPConfigTab.tsx": {
@@ -171836,10 +171860,22 @@
   }
  },
  "git": {
-  "sha": "30fcdd1dffdd70c0988af4775e792d9f54d75fe5",
+  "sha": "26b73380c9b123ed37cbc3bd1c58be8bfa7b68bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "26b7338",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ramais): volta o atalho Ligar a uma pessoa no menu e no detalhe (#1065)",
+    "files": [
+     "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
+     "src/components/admin/extensions/ExtensionsTable.tsx",
+     "src/components/admin/extensions/__tests__/ligarPessoa.test.tsx",
+     "src/pages/admin/ExtensionsAdmin.tsx"
+    ]
+   },
    {
     "sha": "30fcdd1",
     "date": "2026-12-31",
@@ -172468,15 +172504,6 @@
      "src/hooks/usePredictiveDialer.ts",
      "src/hooks/useScheduledCallbacks.ts"
     ]
-   },
-   {
-    "sha": "a74e309",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md"
-    ]
    }
   ],
   "hot_files": [
@@ -172545,19 +172572,19 @@
     3
    ],
    [
+    "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
+    2
+   ],
+   [
+    "src/components/admin/extensions/ExtensionsTable.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/ExtensionsAdmin.tsx",
+    2
+   ],
+   [
     "src/pages/PredictiveDialer.tsx",
-    2
-   ],
-   [
-    "tailwind.config.ts",
-    2
-   ],
-   [
-    "src/components/ai/LiveCallAnalysis.tsx",
-    2
-   ],
-   [
-    "src/components/ai/AICallAnalysis.tsx",
     2
    ]
   ]
