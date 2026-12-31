@@ -26,16 +26,13 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
 
-// Achado 25: carregar os graficos sob demanda evita baixar recharts quando o widget esta desligado.
+// Achados 25 e 27: graficos e painel do supervisor baixam sob demanda.
+const SupervisorPanel = lazy(() =>
+  import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })));
 const CallVolumeChart = lazy(() =>
   import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
 const HoldTrendChart = lazy(() =>
   import('@/components/dashboard/HoldTrendChart').then((m) => ({ default: m.HoldTrendChart })));
-
-// Achado 27: o painel de supervisao so faz sentido para supervisor e admin.
-const SupervisorPanel = lazy(() =>
-  import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })),
-);
 const Index = () => {
   usePageTitle('Dashboard');
   const queryClient = useQueryClient();
@@ -142,7 +139,6 @@ const Index = () => {
                     </section>
                   </SectionBoundary>
                 )}
-
                 {widget.id === 'active-calls' && (
                   <SectionBoundary section="Chamadas Ativas">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Chamadas ativas e tendência de espera">
@@ -153,7 +149,6 @@ const Index = () => {
                     </section>
                   </SectionBoundary>
                 )}
-
                 {widget.id === 'call-volume' && (
                   <SectionBoundary section="Volume e Fila">
                     <section className="relative grid gap-4 lg:grid-cols-3" aria-label="Volume de chamadas e fila de atendimento">
@@ -166,7 +161,6 @@ const Index = () => {
                     </section>
                   </SectionBoundary>
                 )}
-
                 {widget.id === 'callbacks' && (
                   <SectionBoundary section="Callbacks e Supervisão">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Callbacks agendados e painel do supervisor">
@@ -179,7 +173,6 @@ const Index = () => {
                     </section>
                   </SectionBoundary>
                 )}
-
                 {widget.id === 'recent-calls' && (
                   <SectionBoundary section="Chamadas Recentes">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Chamadas recentes e lista de agentes">
@@ -204,5 +197,4 @@ const Index = () => {
     </main>
   );
 };
-
 export default Index;
