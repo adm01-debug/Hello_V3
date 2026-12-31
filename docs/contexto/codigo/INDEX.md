@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `85194c6e840549ce36ae7f60948b9860dcb41633` (2026-12-31T03:58:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9b0db30c1e0df35cd47dbe4a0d7561b71d859ecf` (2026-12-31T04:21:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2564 |
 | arquivos_codigo | 1758 |
-| linhas_codigo | 234019 |
+| linhas_codigo | 234102 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,14 +402,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15051 nós · 37071 arestas · 1365 comunidades · grafo do commit `85194c6e`
-- comunidades maiores: comBackendFalso (356), lucide-react (302), buildCorsHeaders (276), supabase/client.ts (243), vitest (239), react (213), cn (205), supabase (202), protectedRoutes.tsx (199), 5. Em uso por rota (162), A-283 — Extração de campos CRM sem gatilho manual (138), react-router-dom (138)
+- 15051 nós · 37079 arestas · 1352 comunidades · grafo do commit `9b0db30c`
+- comunidades maiores: comBackendFalso (383), lucide-react (327), supabase/client.ts (269), usePageTitle (268), buildCorsHeaders (267), react (237), cn (236), vitest (226), 5. Em uso por rota (178), useAuthContext (166), A-283 — Extração de campos CRM sem gatilho manual (144), @tanstack/react-query (134)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (94)
-- docs/edge-functions/README.md (54)
+- docs/qa/05-PROGRESSO.md (93)
+- docs/edge-functions/README.md (53)
 - supabase/migrations/manifest.json (37)
 - docs/audits/auditoria-pendencias-2026-12-05.md (35)
 - docs/qa/04-PLANO.md (17)
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `9b0db30` fix(erro-vira-zero): telas nao afirmam vazio nem zero quando a leitura falha (#1037)
 - 2026-12-31 `85194c6` fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)
 - 2026-12-31 `d4384a8` fix(voz): comando de voz executado uma vez, nao a cada segundo (#1035)
 - 2026-12-31 `8c64387` fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `c0a3787` docs(garimpo): registra os vereditos medidos da onda 2 (#1024)
 - 2026-12-30 `ab35e75` feat(vinculos): termina a tela que liga login, ramal e pessoa do DP (#1023)
 - 2026-12-30 `a04f763` fix: lead captado mantem a protecao da 120000 (a 153000 desfazia a #1014) (#1018)
-- 2026-12-30 `c016d36` feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

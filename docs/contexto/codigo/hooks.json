@@ -1762,7 +1762,7 @@
    "hooks_exportados": [
     "useChurnRisk"
    ],
-   "linhas": 67,
+   "linhas": 72,
    "dominio": "hooks",
    "tabelas": [
     "churn_risk_signals"
@@ -2889,7 +2889,7 @@
    "hooks_exportados": [
     "useHoldMetrics"
    ],
-   "linhas": 106,
+   "linhas": 111,
    "dominio": "hooks",
    "tabelas": [
     "agents",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(erro-vira-zero): telas nao afirmam vazio nem zero quando a leitura falha (#1037)",
    "fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)",
    "fix(voz): comando de voz executado uma vez, nao a cada segundo (#1035)",
    "fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)",
-   "chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)",
-   "fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)"
+   "chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)"
   ]
  },
  "pr_template": null,

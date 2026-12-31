@@ -7,7 +7,7 @@
    "modulo": "components/accounts",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 212,
+   "linhas": 222,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1149,7 +1149,7 @@
    "modulo": "components/dashboard",
    "arquivos": 12,
    "testes": 3,
-   "linhas": 1462,
+   "linhas": 1501,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1530,7 +1530,7 @@
    "modulo": "components/financial",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 92,
+   "linhas": 102,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1551,7 +1551,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "status"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -3928,7 +3930,7 @@
    "modulo": "hooks",
    "arquivos": 193,
    "testes": 0,
-   "linhas": 25395,
+   "linhas": 25405,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6390,7 +6392,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19407,
+   "linhas": 19421,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",

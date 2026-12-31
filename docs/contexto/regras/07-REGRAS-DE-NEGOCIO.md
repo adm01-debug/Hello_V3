@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85194c6e84` · branch `main` · 2026-12-31 06:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9b0db30c1e` · branch `main` · 2026-12-31 07:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2318,9 +2318,11 @@ _nenhum item encontrado_
 | `transition={{ duration: 2.5 + w * 0.6, repeat: Infinity, ease: 'easeInOut' }}` | `src/components/voice/overlay/VoiceVisualEffects.tsx` |
 | `const score = (avgSatisfaction * 4) + (avgPerformance * 4) + (completionRate * 0.2);` | `src/hooks/useAgentRanking.ts` |
 | `case 'urgent': playBeep(currentTime, frequency); playBeep(currentTime + beepDuration + gapDuration, frequency * 0.75); playBeep(currentTime + 2 * (beepDuration …` | `src/hooks/useCriticalAlertNotifications.ts` |
+| `// imprime 0s, 0 chamadas e 0% de hold como se fosse medicao (auditoria 933, achado 22).` | `src/hooks/useHoldMetrics.ts` |
 | `// Sem nenhuma conversa vencida no periodo nao ha o que medir: 100% seria` | `src/hooks/useSLA.ts` |
 | `score = 0.3 + pattern.answer_rate * 0.4;` | `src/lib/outbound-scoring.ts` |
 | `targetAbandonRate: number; // percentual, ex: 3 = 3%` | `src/lib/dialer/predictive-pace.ts` |
+| `{/* Falha de leitura corta os numeros: 0s e 0% de hold sao medicao, nao ausencia` | `src/pages/HoldMetrics.tsx` |
 | `Webhooks, REST e edge functions abertas. Fale com a equipe — 80% das integrações` | `src/pages/Marketplace.tsx` |
 | `Meta Anatel: abandono &lt; 3%.` | `src/pages/PredictiveDialer.tsx` |
 | `SLA contratual: 99,9% mensal. Métricas alimentadas diretamente pelos health checks internos —` | `src/pages/Status.tsx` |

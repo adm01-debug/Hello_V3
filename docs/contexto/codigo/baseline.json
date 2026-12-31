@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "85194c6e840549ce36ae7f60948b9860dcb41633",
+  "commit": "9b0db30c1e0df35cd47dbe4a0d7561b71d859ecf",
   "branch": "main",
-  "data_commit": "2026-12-31T03:58:49-03:00",
+  "data_commit": "2026-12-31T04:21:16-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "9b0db30",
+    "data": "2026-12-31",
+    "assunto": "fix(erro-vira-zero): telas nao afirmam vazio nem zero quando a leitura falha (#1037)"
+   },
    {
     "sha": "85194c6",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "50a0925",
     "data": "2026-12-30",
     "assunto": "docs(garimpo): inventario das 6 fontes do Hello_V3 — 288 itens com veredito (#1010)"
-   },
-   {
-    "sha": "112b07c",
-    "data": "2026-12-30",
-    "assunto": "test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)"
    }
   ],
-  "arquivos_mudados_7d": 650,
+  "arquivos_mudados_7d": 656,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -144,12 +144,12 @@
     "mudancas": 141
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "src/lib/__tests__",
     "mudancas": 94
    },
    {
-    "pasta": "src/lib/__tests__",
-    "mudancas": 94
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 93
    },
    {
     "pasta": "src/components/ui",
@@ -160,12 +160,12 @@
     "mudancas": 61
    },
    {
-    "pasta": "docs/edge-functions/README.md",
+    "pasta": "src/components/calls",
     "mudancas": 54
    },
    {
-    "pasta": "src/components/calls",
-    "mudancas": 54
+    "pasta": "docs/edge-functions/README.md",
+    "mudancas": 53
    },
    {
     "pasta": "src/components/admin",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 94
+    "mudancas": 93
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 54
+    "mudancas": 53
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2564,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234019,
+  "linhas_codigo": 234102,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50020
+   "linhas": 50079
   },
   "src/contexts": {
    "arquivos": 7,
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 54375
+   "linhas": 54385
   },
   "src/integrations": {
    "arquivos": 4,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27794
+   "linhas": 27808
   },
   "src/routes": {
    "arquivos": 5,

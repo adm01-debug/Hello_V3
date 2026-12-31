@@ -53,7 +53,7 @@
     "ChurnSignalsPanel"
    ],
    "export_default": null,
-   "linhas": 72,
+   "linhas": 82,
    "dominio": "components/accounts",
    "hooks_locais": [
     "useChurnRisk"
@@ -1901,7 +1901,7 @@
     "AgentsList"
    ],
    "export_default": null,
-   "linhas": 130,
+   "linhas": 140,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useAgentsListData"
@@ -1917,7 +1917,7 @@
     "CallVolumeChart"
    ],
    "export_default": null,
-   "linhas": 107,
+   "linhas": 115,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useCallVolumeData"
@@ -1982,7 +1982,7 @@
     "QueueStatus"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 116,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useQueueStatsData"
@@ -2631,7 +2631,7 @@
     "AgentFinancialLeaderboard"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 102,
    "dominio": "components/financial",
    "hooks_locais": [
     "useAgentFinancialLeaderboard"
@@ -4576,7 +4576,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -6286,7 +6286,7 @@
     "HoldMetrics"
    ],
    "export_default": "HoldMetrics",
-   "linhas": 181,
+   "linhas": 195,
    "dominio": "pages",
    "hooks_locais": [
     "useHoldMetrics",
