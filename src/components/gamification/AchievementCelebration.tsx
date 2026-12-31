@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Trophy, Star, Sparkles, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Badge as BadgeType } from '@/hooks/useGamification';
@@ -56,6 +56,23 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
     setTimeout(onClose, 300);
   };
 
+  // O overlay cobre a tela inteira: sem papel de dialogo, Escape e foco inicial
+  // quem usa teclado ou leitor de tela ficava trancado ate a animacao acabar
+  // (E527-17).
+  const cardRef = useRef<HTMLDivElement>(null);
+  const botaoFecharRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    botaoFecharRef.current?.focus();
+  }, []);
+  useEffect(() => {
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    document.addEventListener('keydown', aoTeclar);
+    return () => document.removeEventListener('keydown', aoTeclar);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
       {/* Backdrop */}
@@ -65,6 +82,7 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
           isVisible ? 'opacity-100' : 'opacity-0'
         )}
         onClick={handleClose}
+        aria-hidden="true"
       />
 
       {/* Confetti particles */}
@@ -88,6 +106,11 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
 
       {/* Main celebration card */}
       <div
+        ref={cardRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="achv-title"
+        tabIndex={-1}
         className={cn(
           'relative bg-card border rounded-2xl p-8 shadow-2xl transition-all duration-500 pointer-events-auto max-w-md mx-4',
           isVisible ? 'scale-100 opacity-100' : 'scale-50 opacity-0',
@@ -97,6 +120,7 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
       >
         {/* Close button */}
         <Button aria-label="Fechar a comemoração"
+          ref={botaoFecharRef}
           variant="ghost"
           size="icon"
           className="absolute top-2 right-2"
@@ -136,7 +160,7 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
 
         {/* Title */}
         <div className="text-center space-y-2">
-          <h2 className="text-2xl font-bold flex items-center justify-center gap-2">
+          <h2 id="achv-title" className="text-2xl font-bold flex items-center justify-center gap-2">
             <Star className="h-5 w-5 text-warning fill-warning" />
             Nova Conquista!
             <Star className="h-5 w-5 text-warning fill-warning" />
