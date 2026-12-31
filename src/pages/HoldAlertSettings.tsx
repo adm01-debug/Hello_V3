@@ -130,12 +130,12 @@ interface HoldAlertSettings {
           <CardContent className="space-y-6">
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Alertas Automáticos</Label>
+                <Label htmlFor="hold-alert-settings-1">Alertas Automáticos</Label>
                 <p className="text-sm text-muted-foreground">
                   Gerar alertas quando o tempo de espera exceder os limites
                 </p>
               </div>
-              <Switch
+              <Switch aria-label="Alertas Automáticos"
                 checked={settings.enabled}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, enabled: checked })
@@ -145,12 +145,12 @@ interface HoldAlertSettings {
 
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Notificar em Warning</Label>
+                <Label htmlFor="hold-alert-settings-2">Notificar em Warning</Label>
                 <p className="text-sm text-muted-foreground">
                   Enviar notificação para alertas de aviso
                 </p>
               </div>
-              <Switch
+              <Switch aria-label="Notificar em aviso"
                 checked={settings.notify_on_warning}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, notify_on_warning: checked })
@@ -160,12 +160,12 @@ interface HoldAlertSettings {
 
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Notificar em Critical</Label>
+                <Label htmlFor="hold-alert-settings-3">Notificar em Critical</Label>
                 <p className="text-sm text-muted-foreground">
                   Enviar notificação para alertas críticos
                 </p>
               </div>
-              <Switch
+              <Switch aria-label="Notificar em critico"
                 checked={settings.notify_on_critical}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, notify_on_critical: checked })

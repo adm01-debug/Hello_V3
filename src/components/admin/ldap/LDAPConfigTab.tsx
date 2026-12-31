@@ -84,9 +84,9 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
             <div className="flex items-center gap-2">
               <Shield className="h-4 w-4 text-primary" />
-              <Label>Usar TLS/SSL (LDAPS)</Label>
+              <Label htmlFor="l-d-a-p-config-tab-1">Usar TLS/SSL (LDAPS)</Label>
             </div>
-            <Switch
+            <Switch aria-label="Usar TLS/SSL (LDAPS)"
               checked={config.useTLS}
               disabled={loading}
               onCheckedChange={(v) => setConfig(p => ({ ...p, useTLS: v, port: v ? '636' : '389' }))}

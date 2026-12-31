@@ -101,7 +101,7 @@ export default function IPWhitelist() {
                   <div className="space-y-4 py-4">
                     <div className="space-y-2"><Label htmlFor="ipwhitelist-endereco-ip">Endereço IP</Label><Input id="ipwhitelist-endereco-ip" placeholder={isCIDR ? "192.168.1.0/24" : "192.168.1.100"} value={newIP} onChange={(e) => setNewIP(e.target.value)} /></div>
                     <div className="space-y-2"><Label htmlFor="ipwhitelist-descricao-opcional">Descrição (opcional)</Label><Input id="ipwhitelist-descricao-opcional" placeholder="Ex: Escritório principal" value={newDescription} onChange={(e) => setNewDescription(e.target.value)} /></div>
-                    <div className="flex items-center space-x-2"><Switch checked={isCIDR} onCheckedChange={setIsCIDR} /><Label>Range CIDR</Label><Badge variant="outline" className="ml-2"><Network className="h-3 w-3 mr-1" />{isCIDR ? 'Range de rede' : 'IP único'}</Badge></div>
+                    <div className="flex items-center space-x-2"><Switch aria-label="Usar faixa CIDR" checked={isCIDR} onCheckedChange={setIsCIDR} /><Label>Range CIDR</Label><Badge variant="outline" className="ml-2"><Network className="h-3 w-3 mr-1" />{isCIDR ? 'Range de rede' : 'IP único'}</Badge></div>
                   </div>
                   <DialogFooter><Button variant="outline" onClick={() => setAddIPDialogOpen(false)}>Cancelar</Button><Button onClick={handleAddGlobalIP} disabled={savingIP}>Adicionar</Button></DialogFooter>
                 </DialogContent>
@@ -154,7 +154,7 @@ export default function IPWhitelist() {
                       <TableRow key={user.id}>
                         <TableCell>{user.full_name || 'Sem nome'}</TableCell>
                         <TableCell>{user.email}</TableCell>
-                        <TableCell><Switch checked={restriction?.enabled || false} onCheckedChange={(checked) => toggleUserRestriction(user.id, checked)} /></TableCell>
+                        <TableCell><Switch aria-label={`Restringir o acesso de ${user.email}`} checked={restriction?.enabled || false} onCheckedChange={(checked) => toggleUserRestriction(user.id, checked)} /></TableCell>
                         <TableCell><Button variant="outline" size="sm" onClick={() => { setSelectedUserId(user.id); fetchUserIPs(user.id); setAddUserIPDialogOpen(true); }} disabled={!restriction?.enabled}><Plus className="h-4 w-4 mr-1" />Gerenciar IPs</Button></TableCell>
                         <TableCell>{restriction?.enabled ? <Badge variant="default" className="bg-success"><Shield className="h-3 w-3 mr-1" />Protegido</Badge> : <Badge variant="secondary">Sem restrição</Badge>}</TableCell>
                       </TableRow>
@@ -171,7 +171,7 @@ export default function IPWhitelist() {
                 <div className="grid grid-cols-3 gap-4">
                   <div className="space-y-2"><Label htmlFor="ipwhitelist-novo-ip">Novo IP</Label><Input id="ipwhitelist-novo-ip" placeholder={isCIDR ? "192.168.1.0/24" : "192.168.1.100"} value={newIP} onChange={(e) => setNewIP(e.target.value)} /></div>
                   <div className="space-y-2"><Label htmlFor="ipwhitelist-descricao">Descrição</Label><Input id="ipwhitelist-descricao" placeholder="Ex: Casa" value={newDescription} onChange={(e) => setNewDescription(e.target.value)} /></div>
-                  <div className="space-y-2"><Label>Tipo</Label><div className="flex items-center gap-2 h-10"><Switch checked={isCIDR} onCheckedChange={setIsCIDR} /><span className="text-sm">{isCIDR ? 'CIDR' : 'IP'}</span><Button size="sm" onClick={handleAddUserIP} disabled={savingIP}><Plus className="h-4 w-4" /></Button></div></div>
+                  <div className="space-y-2"><Label>Tipo</Label><div className="flex items-center gap-2 h-10"><Switch aria-label="Descrição" checked={isCIDR} onCheckedChange={setIsCIDR} /><span className="text-sm">{isCIDR ? 'CIDR' : 'IP'}</span><Button size="sm" onClick={handleAddUserIP} disabled={savingIP}><Plus className="h-4 w-4" /></Button></div></div>
                 </div>
                 <div className="border rounded-lg">
                   <Table>
