@@ -222,9 +222,9 @@ export default function QRProvisioning() {
                 <div className="flex items-center justify-between rounded-lg border border-border p-3">
                   <div className="flex items-center gap-2">
                     <Shield className="h-4 w-4 text-primary" />
-                    <Label>SRTP (Criptografia de Mídia)</Label>
+                    <Label htmlFor="q-r-provisioning-1">SRTP (Criptografia de Mídia)</Label>
                   </div>
-                  <Switch
+                  <Switch aria-label="SRTP (Criptografia de Mídia)"
                     checked={config.srtp}
                     onCheckedChange={(v) => setConfig(p => ({ ...p, srtp: v }))}
                   />

@@ -68,8 +68,8 @@ export function TrunkAssignmentsTab() {
             </div>
           </div>
           <div className="flex items-center justify-between rounded-lg border p-3">
-            <Label>Definir como linha primária</Label>
-            <Switch checked={isPrimary} onCheckedChange={setIsPrimary} />
+            <Label htmlFor="trunk-assignments-tab-1">Definir como linha primária</Label>
+            <Switch aria-label="Definir como linha primária" checked={isPrimary} onCheckedChange={setIsPrimary} />
           </div>
           <Button onClick={handleAdd} disabled={!agentId || !trunkId || save.isPending} className="gap-2">
             <Plus className="h-4 w-4" /> Adicionar Atribuição
