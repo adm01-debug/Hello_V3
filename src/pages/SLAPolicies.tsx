@@ -218,8 +218,7 @@ export default function SLAPolicies() {
             </div>
             <div className="flex items-center justify-between">
               <span className="text-sm">Ativa</span>
-                aria-label="Politica ativa"
-                id="slapolicies-ativa"
+              <Switch aria-label="Ativa"
                 checked={editing?.is_active ?? true}
                 onCheckedChange={(v) => setEditing({ ...editing, is_active: v })}
               />

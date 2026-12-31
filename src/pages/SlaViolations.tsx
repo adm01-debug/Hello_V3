@@ -142,7 +142,7 @@ export default function SlaViolations() {
             </Select>
           </div>
           <div className="flex items-center gap-2 pb-2">
-              aria-label="Somente conversas abertas"
+            <Switch
               id="only-open"
               checked={onlyOpen}
               onCheckedChange={resetPage(setOnlyOpen)}

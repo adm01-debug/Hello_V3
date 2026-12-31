@@ -48,7 +48,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
             <Label className="flex items-center gap-2">
               <Mail className="h-4 w-4" /> E-mail
             </Label>
-              aria-label="preferences-panel"
+            <Switch aria-label="Opcao"
               checked={emailEnabled}
               onCheckedChange={(v) => onUpdate({ email_enabled: v })}
             />
@@ -57,7 +57,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
             <Label className="flex items-center gap-2">
               <Bell className="h-4 w-4" /> Push (Navegador)
             </Label>
-              aria-label="preferences-panel"
+            <Switch aria-label="Opcao"
               checked={pushEnabled}
               onCheckedChange={(v) => onUpdate({ push_enabled: v })}
             />
@@ -66,7 +66,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
             <Label className="flex items-center gap-2">
               <Volume2 className="h-4 w-4" /> Som
             </Label>
-              aria-label="preferences-panel"
+            <Switch aria-label="Opcao"
               checked={soundEnabled}
               onCheckedChange={(v) => onUpdate({ sound_enabled: v })}
             />
@@ -83,8 +83,8 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label>Ativar horário silencioso</Label>
-              id="preferences-panel-ativar-horario-silencioso"
+            <Label htmlFor="preferences-panel-4">Ativar horário silencioso</Label>
+            <Switch aria-label="Ativar horário silencioso"
               checked={quietHoursEnabled}
               onCheckedChange={(v) => onUpdate({ quiet_hours_enabled: v })}
             />
@@ -121,8 +121,8 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
-            <Label>Ativar digest</Label>
-              id="preferences-panel-ativar-digest"
+            <Label htmlFor="preferences-panel-5">Ativar digest</Label>
+            <Switch aria-label="Ativar digest"
               checked={digestEnabled}
               onCheckedChange={(v) => onUpdate({ digest_enabled: v })}
             />
@@ -163,7 +163,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
                 <Label className="flex items-center gap-2">
                   <CatIcon className="h-4 w-4" /> {label}
                 </Label>
-                  aria-label="preferences-panel"
+                <Switch aria-label="Opcao"
                   checked={categories[key] !== false}
                   onCheckedChange={(v) =>
                     onUpdate({ categories: { ...categories, [key]: v } })

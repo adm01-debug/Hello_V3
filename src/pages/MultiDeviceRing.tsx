@@ -75,7 +75,7 @@ const MultiDeviceRing = () => {
               </Select>
             </div>
             <Separator />
-            <div className="flex items-center justify-between"><div className="space-y-0.5"><Label htmlFor="multi-device-ring-nao-perturbe-dnd">Não Perturbe (DND)</Label><p className="text-xs text-muted-foreground">Silenciar todas as chamadas</p></div><Switch id="multi-device-ring-nao-perturbe-dnd" checked={ringSettings?.dnd_enabled || false} onCheckedChange={(v) => updateSettings.mutate({ dnd_enabled: v })} /></div>
+            <div className="flex items-center justify-between"><div className="space-y-0.5"><Label>Não Perturbe (DND)</Label><p className="text-xs text-muted-foreground">Silenciar todas as chamadas</p></div><Switch aria-label="Opcao" checked={ringSettings?.dnd_enabled || false} onCheckedChange={(v) => updateSettings.mutate({ dnd_enabled: v })} /></div>
             {ringSettings?.dnd_enabled && (<div className="rounded-lg bg-destructive/10 p-3 flex items-center gap-2"><BellOff className="h-4 w-4 text-destructive" /><span className="text-sm text-destructive font-medium">DND ativado — nenhum dispositivo tocará</span></div>)}
           </CardContent>
         </Card>
@@ -126,7 +126,7 @@ const MultiDeviceRing = () => {
                           {ringSettings?.ring_strategy === 'sequential' && <span>Atraso: {device.ring_delay_seconds}s</span>}
                         </div>
                       </div>
-                      <Switch aria-label="multi-device-ring" checked={device.is_enabled} onCheckedChange={(enabled) => toggleDevice.mutate({ id: device.id, enabled })} />
+                      <Switch aria-label="Atraso: device.ring_delay_secondss" checked={device.is_enabled} onCheckedChange={(enabled) => toggleDevice.mutate({ id: device.id, enabled })} />
                       <Button aria-label="Remover este dispositivo" variant="ghost" size="icon" className="text-destructive" onClick={() => deleteDevice.mutate(device.id)}><Trash2 className="h-4 w-4" /></Button>
                     </div>
                   );

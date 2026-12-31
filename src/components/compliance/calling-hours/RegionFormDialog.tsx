@@ -196,8 +196,8 @@ export const RegionFormDialog = ({
 
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label className="text-base font-medium">Domingo</Label>
-                id="region-form-dialog-domingo"
+              <Label htmlFor="region-form-dialog-1" className="text-base font-medium">Domingo</Label>
+              <Switch aria-label="Domingo"
                 checked={draft.sunday_allowed}
                 onCheckedChange={(v) =>
                   setDraft((d) => ({
@@ -237,12 +237,12 @@ export const RegionFormDialog = ({
 
           <div className="flex items-center justify-between rounded-md border p-3">
             <div>
-              <Label className="text-base font-medium">Permitir feriados</Label>
+              <Label htmlFor="region-form-dialog-2" className="text-base font-medium">Permitir feriados</Label>
               <p className="text-sm text-muted-foreground">
                 Autoriza discagem em feriados nacionais e regionais
               </p>
             </div>
-              aria-label="region-form-dialog"
+            <Switch aria-label="Permitir feriados"
               checked={draft.holidays_allowed}
               onCheckedChange={(v) => patch('holidays_allowed', v)}
             />
@@ -250,12 +250,12 @@ export const RegionFormDialog = ({
 
           <div className="flex items-center justify-between rounded-md border p-3">
             <div>
-              <Label className="text-base font-medium">Região ativa</Label>
+              <Label htmlFor="region-form-dialog-3" className="text-base font-medium">Região ativa</Label>
               <p className="text-sm text-muted-foreground">
                 Somente regiões ativas são consultadas na validação
               </p>
             </div>
-              aria-label="region-form-dialog"
+            <Switch aria-label="Região ativa"
               checked={draft.is_active}
               onCheckedChange={(v) => patch('is_active', v)}
             />

@@ -134,9 +134,10 @@ export const AnomalyDetectionCard = () => {
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-primary" />
-                <Label htmlFor="auto-remediate" className="text-xs cursor-pointer">
+                <Label className="text-xs cursor-pointer">
                   Auto-remediação (outage)
                 </Label>
+                <Switch
                   id="auto-remediate"
                   checked={autoEnabled}
                   onCheckedChange={setAutoEnabled}

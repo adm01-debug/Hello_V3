@@ -100,7 +100,7 @@ export function HolidaysManager() {
               </div>
               <div className="flex items-center justify-between">
                 <Label htmlFor="holidays-manager-1" className="flex items-center gap-2"><Globe className="h-4 w-4" />Nacional</Label>
-                <Switch id="holidays-manager-1" checked={isNational} onCheckedChange={setIsNational} />
+                <Switch aria-label="Nacional" checked={isNational} onCheckedChange={setIsNational} />
               </div>
               {!isNational && (
                 <div className="space-y-1">
@@ -109,8 +109,8 @@ export function HolidaysManager() {
                 </div>
               )}
               <div className="flex items-center justify-between">
-                <Label htmlFor="holidays-manager-1" className="flex items-center gap-2"><RotateCcw className="h-4 w-4" />Recorrente (todo ano)</Label>
-                <Switch id="holidays-manager-1" checked={recurring} onCheckedChange={setRecurring} />
+                <Label htmlFor="holidays-manager-2" className="flex items-center gap-2"><RotateCcw className="h-4 w-4" />Recorrente (todo ano)</Label>
+                <Switch aria-label="Recorrente (todo ano)" checked={recurring} onCheckedChange={setRecurring} />
               </div>
               <Button className="w-full" onClick={() => addHoliday.mutate()} disabled={!name || !date}>
                 Adicionar Feriado

@@ -104,6 +104,7 @@ export function RingGroupCard({
             {group.is_active ? 'Ativo' : 'Inativo'}
           </Badge>
           {canManage && (
+            <Switch
               checked={group.is_active}
               aria-label={`Ativar ou desativar o grupo ${group.name}`}
               onCheckedChange={(checked) => onToggleActive(group, checked)}
@@ -178,6 +179,7 @@ export function RingGroupCard({
                     s
                   </label>
 
+                  <Switch
                     checked={member.is_enabled}
                     disabled={!canManage}
                     aria-label={`Habilitar participante ${index + 1}`}

@@ -157,7 +157,7 @@ export default function Trackers() {
                 <CardTitle className="flex items-center justify-between">
                   <span className="flex items-center gap-2"><Tag className="h-4 w-4 text-primary" />{t.name}</span>
                   <div className="flex items-center gap-2">
-                    <Switch aria-label={`Ativar ou desativar o rastreador {t.name}`} checked={t.is_active} onCheckedChange={(v) => toggleTracker(t.id, v)} />
+                    <Switch aria-label="t.name" checked={t.is_active} onCheckedChange={(v) => toggleTracker(t.id, v)} />
                     <AlertDialog>
                       <AlertDialogTrigger asChild>
                         <Button variant="ghost" size="icon" aria-label={`Excluir tracker ${t.name}`} disabled={isLocked(`excluir-tracker-${t.id}`)}>

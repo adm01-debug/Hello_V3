@@ -101,7 +101,7 @@ export default function ClientErrors() {
               />
             </div>
             <div className="flex items-center gap-2">
-                aria-label="Somente nao resolvidos"
+              <Switch
                 id="only-open"
                 checked={onlyOpen}
                 onCheckedChange={(v) => {

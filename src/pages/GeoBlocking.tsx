@@ -45,7 +45,7 @@ export default function GeoBlocking() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center justify-between">
-            <div className="space-y-0.5"><Label htmlFor="geo-enabled">Bloqueio Geográfico Ativo</Label><p className="text-sm text-muted-foreground">Quando ativo, apenas países na whitelist podem acessar</p></div>
+            <div className="space-y-0.5"><Label>Bloqueio Geográfico Ativo</Label><p className="text-sm text-muted-foreground">Quando ativo, apenas países na whitelist podem acessar</p></div>
             <Switch id="geo-enabled" checked={settings?.enabled ?? false} onCheckedChange={(checked) => updateSettings.mutate({ enabled: checked })} />
           </div>
           <div className="flex items-center justify-between gap-4">
@@ -59,11 +59,11 @@ export default function GeoBlocking() {
             </Select>
           </div>
           <div className="flex items-center justify-between">
-            <div className="space-y-0.5"><Label htmlFor="log-blocked">Registrar Tentativas Bloqueadas</Label><p className="text-sm text-muted-foreground">Mantém log de todas as tentativas de acesso bloqueadas</p></div>
+            <div className="space-y-0.5"><Label>Registrar Tentativas Bloqueadas</Label><p className="text-sm text-muted-foreground">Mantém log de todas as tentativas de acesso bloqueadas</p></div>
             <Switch id="log-blocked" checked={settings?.log_blocked_attempts ?? true} onCheckedChange={(checked) => updateSettings.mutate({ log_blocked_attempts: checked })} />
           </div>
           <div className="flex items-center justify-between">
-            <div className="space-y-0.5"><Label htmlFor="notify-block">Notificar ao Bloquear</Label><p className="text-sm text-muted-foreground">Envia alerta quando um acesso é bloqueado</p></div>
+            <div className="space-y-0.5"><Label>Notificar ao Bloquear</Label><p className="text-sm text-muted-foreground">Envia alerta quando um acesso é bloqueado</p></div>
             <Switch id="notify-block" checked={settings?.notify_on_block ?? false} onCheckedChange={(checked) => updateSettings.mutate({ notify_on_block: checked })} />
           </div>
           {settings?.enabled && (

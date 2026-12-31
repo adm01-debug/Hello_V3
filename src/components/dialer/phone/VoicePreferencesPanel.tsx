@@ -68,6 +68,7 @@ export function VoicePreferencesPanel() {
             )}
             Resposta falada
           </Label>
+          <Switch
             id="voice-tts-enabled"
             checked={ttsEnabled}
             disabled={!supported}

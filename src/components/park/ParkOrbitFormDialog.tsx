@@ -205,12 +205,12 @@ export function ParkOrbitFormDialog({
 
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
             <div>
-              <Label htmlFor="orbit-announce">Anunciar número da vaga</Label>
+              <Label>Anunciar número da vaga</Label>
               <p className="text-xs text-muted-foreground">
                 O agente ouve a vaga usada logo após estacionar.
               </p>
             </div>
-              aria-label="park-orbit-form-dialog"
+            <Switch
               id="orbit-announce"
               checked={draft.announce_slot}
               onCheckedChange={(checked) => setDraft({ ...draft, announce_slot: checked })}
@@ -219,12 +219,12 @@ export function ParkOrbitFormDialog({
 
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
             <div>
-              <Label htmlFor="orbit-active">Órbita ativa</Label>
+              <Label>Órbita ativa</Label>
               <p className="text-xs text-muted-foreground">
                 Órbitas inativas não aceitam novos estacionamentos.
               </p>
             </div>
-              aria-label="park-orbit-form-dialog"
+            <Switch
               id="orbit-active"
               checked={draft.is_active}
               onCheckedChange={(checked) => setDraft({ ...draft, is_active: checked })}
