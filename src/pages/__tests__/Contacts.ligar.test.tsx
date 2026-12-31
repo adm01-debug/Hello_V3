@@ -44,6 +44,8 @@ vi.mock('@/components/contacts/useContatosSync', () => ({
   useContatosSync: () => ({ sincronizarComRede: vi.fn(), isSyncing: false, carregandoRede: false }),
 }));
 vi.mock('@/components/contacts/ContactFilters', () => ({ ContactFilters: () => null }));
+// Sem este mock a barra consulta `saved_filters` e a resposta pode chegar depois do fim do teste.
+vi.mock('@/components/contacts/SavedFiltersBar', () => ({ SavedFiltersBar: () => null }));
 vi.mock('@/components/contacts/ContactDetailSheet', () => ({ ContactDetailSheet: () => null }));
 vi.mock('@/components/contacts/CreateContactDialog', () => ({ CreateContactDialog: () => null }));
 vi.mock('@/components/contacts/ContactGrid', () => ({
