@@ -4984,6 +4984,7 @@
     "contexts",
     "hooks/auth",
     "lib",
+    "lib/recordings",
     "lib/validation",
     "pages",
     "pages/admin",
@@ -5096,7 +5097,9 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
-    "hooks"
+    "hooks",
+    "lib/recordings",
+    "pages"
    ],
    "depende_de_modulos": [
     "hooks",
@@ -6216,18 +6219,29 @@
   },
   {
    "modulo": "lib/recordings",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 101,
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 181,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useAuditLog",
+    "useAuthState",
+    "useRecordings"
+   ],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
-   "rpcs": [],
+   "edges": [
+    "analyze-sentiment",
+    "transcribe-recording"
+   ],
+   "tabelas": [
+    "gravacoes_lista"
+   ],
+   "rpcs": [
+    "log_audit_event"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -6243,9 +6257,12 @@
    },
    "importado_por_outros_modulos": [
     "components/call-history",
-    "hooks"
+    "hooks",
+    "pages"
    ],
    "depende_de_modulos": [
+    "hooks",
+    "hooks/auth",
     "integrations/supabase",
     "lib"
    ],
@@ -6373,7 +6390,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19359,
+   "linhas": 19364,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7218,10 +7235,12 @@
     "components/whatsapp",
     "contexts",
     "hooks",
+    "hooks/auth",
     "integrations/lovable",
     "integrations/supabase",
     "lib",
     "lib/audio",
+    "lib/recordings",
     "lib/webauthn",
     "pages/call-analytics",
     "pages/marketing",

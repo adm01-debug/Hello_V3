@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f86b7d933847632dda683bcd316532d71292fd80",
+  "sha": "441e2bfe6e7ca98bded059ff1596792ed2e16aaa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 02:22 UTC",
-  "files_total": 2584,
-  "code_files": 2323,
-  "code_lines": 290359
+  "generated_at": "2026-12-31 03:47 UTC",
+  "files_total": 2586,
+  "code_files": 2325,
+  "code_lines": 290510
  },
  "version": "1.3.2",
- "facts_hash": "d83659b2f7b4f11a",
+ "facts_hash": "c88fe65278095a17",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,7 +219,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 913,
+   ".ts": 915,
    ".tsx": 780,
    ".sql": 566,
    ".mjs": 53,
@@ -43307,7 +43307,7 @@
      "minha_equipe",
      "transcricao_antiga"
     ],
-    "deps_count": 31
+    "deps_count": 33
    },
    {
     "path": "",
@@ -48387,8 +48387,8 @@
   },
   {
    "module": "src/lib",
-   "files": 189,
-   "lines": 21706,
+   "files": 191,
+   "lines": 21849,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48558,7 +48558,7 @@
   {
    "module": "src/pages",
    "files": 179,
-   "lines": 27743,
+   "lines": 27751,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -55649,6 +55649,11 @@
     "values": "info | warning | critical"
    },
    {
+    "file": "src/lib/recordings/escuta.ts",
+    "name": "EscopoEscuta",
+    "values": "proprias | equipe | todas | nenhuma"
+   },
+   {
     "file": "src/lib/recordings/ouvirGravacao.ts",
     "name": "ErroEscutaCodigo",
     "values": "UNAUTHORIZED | SEM_PERMISSAO | NAO_ENCONTRADA | SEM_AUDIO | OUTRO"
@@ -59023,6 +59028,14 @@
    {
     "file": "src/lib/metrics/queue.ts",
     "text": "* Espera media em segundos, apenas sobre chamadas com espera mensuravel. */"
+   },
+   {
+    "file": "src/lib/recordings/escuta.ts",
+    "text": "O time também ouve as próprias chamadas (a regra do atendente continua valendo)."
+   },
+   {
+    "file": "src/lib/recordings/escuta.ts",
+    "text": "* Regra pronta para a lista da tela: o papel e o nome vêm do login, o atendente"
    },
    {
     "file": "src/lib/recordings/ouvirGravacao.ts",
@@ -72606,6 +72619,24 @@
     "kind": "compara"
    },
    {
+    "file": "src/lib/recordings/escuta.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/recordings/escuta.ts",
+    "field": "role",
+    "value": "supervisor",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/recordings/escuta.ts",
+    "field": "role",
+    "value": "agent",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/webauthn/webauthn-utils.ts",
     "field": "type",
     "value": "public-key",
@@ -75474,6 +75505,18 @@
     "name": "generateSecurePassword",
     "params": "length = 16",
     "body": "const charset = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*\"; const array = new Uint8Array(length); crypto.getRandomValues(array); return Array.from(array, (b) => charset[b % charset.length]).join(\"\");"
+   },
+   {
+    "file": "src/lib/recordings/escuta.ts",
+    "name": "podeEscutar",
+    "params": "identidade: IdentidadeEscuta, gravacao: AtendenteGravacao,",
+    "body": "const escopo = escopoDeEscuta(identidade.role); if (escopo === 'todas') return true; if (escopo === 'nenhuma') return false; const nome = normalizar(identidade.fullName); const ehPropria = nome !== '' && normalizar(gravacao.agentName) === nome; if (escopo === 'proprias') return ehPropria; const departamento = normalizar(identidade.department); const mesmaEquipe = departamento !== '' && normalizar(gravacao.department) === departamento; return ehPropria || mesmaEquipe;"
+   },
+   {
+    "file": "src/lib/recordings/escuta.ts",
+    "name": "podeEscutarGravacao",
+    "params": "identidade: IdentidadeEscuta, gravacao: Pick<Recording, 'atendente_nome'>,",
+    "body": "return podeEscutar(identidade, { agentName: gravacao.atendente_nome });"
    },
    {
     "file": "src/lib/webauthn/webauthn-utils.ts",
@@ -91012,6 +91055,42 @@
    {
     "file": "src/lib/notifications/__tests__/index.coverage.test.ts",
     "name": "flags invalid category and severity"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "escuta de gravações por papel"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "mapeia papel para escopo de escuta"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "atendente ouve só as próprias"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "atendente sem nome no perfil não ouve nada (não dá para provar que é dele)"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "gestor ouve a equipe e não ouve outra equipe"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "gestor ouve também as próprias chamadas"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "gestor sem departamento não enxerga equipe nenhuma e cai nas próprias"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "diretoria e administração ouvem todas, inclusive gravação antiga sem atendente"
+   },
+   {
+    "file": "src/lib/recordings/__tests__/escuta.test.ts",
+    "name": "perfil de leitura (viewer) não ouve nenhuma"
    },
    {
     "file": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
@@ -114210,6 +114289,7 @@
       "compara:src/components/layout/AppLayout.tsx",
       "compara:src/components/layout/AppSidebar.tsx",
       "compara:src/hooks/useUnreadConflicts.ts",
+      "compara:src/lib/recordings/escuta.ts",
       "compara:src/pages/Knowledge.tsx",
       "compara:src/pages/Permissions.tsx",
       "compara:src/pages/SecurityMonitoring.tsx",
@@ -114223,6 +114303,7 @@
      "supervisor": [
       "compara:src/components/layout/AppLayout.tsx",
       "compara:src/hooks/useUnreadConflicts.ts",
+      "compara:src/lib/recordings/escuta.ts",
       "compara:src/pages/Knowledge.tsx",
       "compara:src/pages/roles/RoleStatsCards.tsx"
      ],
@@ -114230,6 +114311,7 @@
       "escreve:src/lib/a11y-clickable.ts"
      ],
      "agent": [
+      "compara:src/lib/recordings/escuta.ts",
       "compara:src/lib/talkRatio.ts",
       "compara:src/pages/roles/RoleStatsCards.tsx",
       "compara:supabase/functions/analyze-talk-ratio/index.ts",
@@ -151286,6 +151368,57 @@
     }
    ]
   },
+  "src/lib/recordings/escuta.ts": {
+   "path": "src/lib/recordings/escuta.ts",
+   "lines": 80,
+   "exports": [
+    "type EscopoEscuta",
+    "interface IdentidadeEscuta",
+    "interface AtendenteGravacao",
+    "function escopoDeEscuta",
+    "function podeEscutar",
+    "function podeEscutarGravacao"
+   ],
+   "enums": [
+    {
+     "name": "EscopoEscuta",
+     "values": "proprias | equipe | todas | nenhuma"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "supervisor",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "agent",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "O time também ouve as próprias chamadas (a regra do atendente continua valendo).",
+    "* Regra pronta para a lista da tela: o papel e o nome vêm do login, o atendente"
+   ],
+   "calc_fns": [
+    {
+     "name": "podeEscutar",
+     "params": "identidade: IdentidadeEscuta, gravacao: AtendenteGravacao,",
+     "body": "const escopo = escopoDeEscuta(identidade.role); if (escopo === 'todas') return true; if (escopo === 'nenhuma') return false; const nome = normalizar(identidade.fullName); const ehPropria = nome !== '' && normalizar(gravacao.agentName) === nome; if (escopo === 'proprias') return ehPropria; const departamento = normalizar(identidade.department); const mesmaEquipe = departamento !== '' && normalizar(gravacao.department) === departamento; return ehPropria || mesmaEquipe;"
+    },
+    {
+     "name": "podeEscutarGravacao",
+     "params": "identidade: IdentidadeEscuta, gravacao: Pick<Recording, 'atendente_nome'>,",
+     "body": "return podeEscutar(identidade, { agentName: gravacao.atendente_nome });"
+    }
+   ]
+  },
   "src/lib/recordings/ouvirGravacao.ts": {
    "path": "src/lib/recordings/ouvirGravacao.ts",
    "lines": 101,
@@ -151317,6 +151450,22 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/lib/recordings/__tests__/escuta.test.ts": {
+   "path": "src/lib/recordings/__tests__/escuta.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "tests": [
+    "escuta de gravações por papel",
+    "mapeia papel para escopo de escuta",
+    "atendente ouve só as próprias",
+    "atendente sem nome no perfil não ouve nada (não dá para provar que é dele)",
+    "gestor ouve a equipe e não ouve outra equipe",
+    "gestor ouve também as próprias chamadas",
+    "gestor sem departamento não enxerga equipe nenhuma e cai nas próprias",
+    "diretoria e administração ouvem todas, inclusive gravação antiga sem atendente",
+    "perfil de leitura (viewer) não ouve nenhuma"
    ]
   },
   "src/lib/recordings/__tests__/ouvirGravacao.test.ts": {
@@ -153106,7 +153255,7 @@
   },
   "src/pages/Recordings.tsx": {
    "path": "src/pages/Recordings.tsx",
-   "lines": 209,
+   "lines": 214,
    "exports": [
     "function Recordings"
    ],
@@ -154246,7 +154395,7 @@
   },
   "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx": {
    "path": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
-   "lines": 130,
+   "lines": 133,
    "is_test": true,
    "errors": [
     ")).toBeNull();\n  });\n\n  it(",
@@ -171306,10 +171455,22 @@
   }
  },
  "git": {
-  "sha": "f86b7d933847632dda683bcd316532d71292fd80",
+  "sha": "441e2bfe6e7ca98bded059ff1596792ed2e16aaa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "441e2bf",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(gravacoes): escuta por papel resgatada da PR fechada #943 (#1027)",
+    "files": [
+     "src/lib/recordings/__tests__/escuta.test.ts",
+     "src/lib/recordings/escuta.ts",
+     "src/pages/Recordings.tsx",
+     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx"
+    ]
+   },
    {
     "sha": "f86b7d9",
     "date": "2026-12-30",
@@ -171654,16 +171815,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "6da20e0",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(deps): lucide-react 0.577 para 1.96 (#1007)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -171672,16 +171823,16 @@
     5
    ],
    [
-    "package.json",
-    4
-   ],
-   [
     "docs/garimpo/INVENTARIO.md",
     3
    ],
    [
-    "bun.lock",
+    "package.json",
     3
+   ],
+   [
+    "src/pages/Recordings.tsx",
+    2
    ],
    [
     "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
@@ -171692,8 +171843,24 @@
     2
    ],
    [
+    "bun.lock",
+    2
+   ],
+   [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/lib/recordings/__tests__/escuta.test.ts",
+    1
+   ],
+   [
+    "src/lib/recordings/escuta.ts",
+    1
+   ],
+   [
+    "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    1
    ],
    [
     "src/pages/QRProvisioning.tsx",
@@ -171729,22 +171896,6 @@
    ],
    [
     "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
-    1
-   ],
-   [
-    "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
-    1
-   ],
-   [
-    "supabase/voltas/20261227_vinculos.sql",
-    1
-   ],
-   [
-    "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
-    1
-   ],
-   [
-    "src/components/recordings/TextoAntigo.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f86b7d933847632dda683bcd316532d71292fd80",
+  "commit": "441e2bfe6e7ca98bded059ff1596792ed2e16aaa",
   "branch": "main",
-  "data_commit": "2026-12-30T23:16:44-03:00",
+  "data_commit": "2026-12-31T00:47:21-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "441e2bf",
+    "data": "2026-12-31",
+    "assunto": "feat(gravacoes): escuta por papel resgatada da PR fechada #943 (#1027)"
+   },
    {
     "sha": "f86b7d9",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "1c233e5",
     "data": "2026-12-30",
     "assunto": "chore(deps-dev): bump @types/react-dom from 18.3.7 to 19.3.0 (#939)"
-   },
-   {
-    "sha": "6685024",
-    "data": "2026-12-30",
-    "assunto": "infra(ci): avisa quando o deploy de edge functions fica preso (#1000)"
    }
   ],
-  "arquivos_mudados_7d": 601,
+  "arquivos_mudados_7d": 603,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 102
+    "mudancas": 101
    },
    {
     "pasta": "src/lib/__tests__",
@@ -156,12 +156,12 @@
     "mudancas": 75
    },
    {
-    "pasta": "docs/edge-functions/README.md",
-    "mudancas": 61
+    "pasta": "src/pages/__tests__",
+    "mudancas": 62
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 61
+    "pasta": "docs/edge-functions/README.md",
+    "mudancas": 60
    },
    {
     "pasta": "src/components/calls",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 102
+    "mudancas": 101
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 61
+    "mudancas": 60
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -246,15 +246,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/Recordings.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".env.example",
     "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/Recordings.tsx",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2534,
-  "arquivos_codigo": 1756,
-  "linhas_codigo": 233793,
+  "arquivos_total": 2536,
+  "arquivos_codigo": 1758,
+  "linhas_codigo": 233944,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 410,
   "cron_jobs": 36,
-  "testes": 761,
+  "testes": 762,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 162
@@ -439,8 +439,8 @@
    "linhas": 8926
   },
   "src/lib": {
-   "arquivos": 189,
-   "linhas": 21706
+   "arquivos": 191,
+   "linhas": 21849
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27743
+   "linhas": 27751
   },
   "src/routes": {
    "arquivos": 5,

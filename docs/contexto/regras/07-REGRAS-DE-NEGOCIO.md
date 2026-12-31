@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f86b7d9338` · branch `main` · 2026-12-31 02:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `441e2bfe6e` · branch `main` · 2026-12-31 03:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1223,13 +1223,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `recording` | compara | `src/components/calls/live-transcription/useLiveTranscription.ts`<br>`src/hooks/useVoiceCommand.ts` |
 | `state` | `succeeded` | compara | `src/hooks/useCallMediaInfo.ts` |
 | `state` | `suspended` | compara | `src/hooks/useCriticalAlertNotifications.ts`<br>`src/hooks/useHoldSoundAlert.ts`<br>`src/lib/call-audio.ts`<br>`src/lib/incoming-call-alert.ts` |
-| `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/Permissions.tsx`<br>… +7 |
-| `role` | `agent` | compara, escreve | `src/lib/talkRatio.ts`<br>`src/pages/roles/RoleStatsCards.tsx`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
+| `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/lib/recordings/escuta.ts`<br>`src/pages/Knowledge.tsx`<br>… +8 |
+| `role` | `agent` | compara, escreve | `src/lib/recordings/escuta.ts`<br>`src/lib/talkRatio.ts`<br>`src/pages/roles/RoleStatsCards.tsx`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `button` | escreve | `src/lib/a11y-clickable.ts` |
 | `role` | `customer` | compara | `src/lib/talkRatio.ts`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `owner` | escreve | `supabase/functions/_shared/auth.ts` |
 | `role` | `string` | compara | `src/pages/roles/RoleAuditTrail.tsx`<br>`supabase/functions/_shared/auth.ts` |
-| `role` | `supervisor` | compara | `src/components/layout/AppLayout.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/roles/RoleStatsCards.tsx` |
+| `role` | `supervisor` | compara | `src/components/layout/AppLayout.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/lib/recordings/escuta.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/roles/RoleStatsCards.tsx` |
 | `role` | `system` | escreve | `supabase/functions/analyze-call/handler.ts`<br>`supabase/functions/analyze-live-utterance/handler.ts`<br>`supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>… +12 |
 | `role` | `user` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`supabase/functions/_shared/ai-chat_test.ts`<br>`supabase/functions/analyze-call/handler.ts`<br>`supabase/functions/analyze-contact-profile/handler.ts`<br>… +19 |
 | `role` | `viewer` | compara | `src/pages/roles/RoleStatsCards.tsx` |
@@ -1350,6 +1350,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `src/lib/metrics/mos.ts` |
 | NotificationCategory | system \| call \| security \| coaching \| gamification | `src/lib/notifications/index.ts` |
 | NotificationSeverity | info \| warning \| critical | `src/lib/notifications/index.ts` |
+| EscopoEscuta | proprias \| equipe \| todas \| nenhuma | `src/lib/recordings/escuta.ts` |
 | ErroEscutaCodigo | UNAUTHORIZED \| SEM_PERMISSAO \| NAO_ENCONTRADA \| SEM_AUDIO \| OUTRO | `src/lib/recordings/ouvirGravacao.ts` |
 | ROLES_ATRIBUIVEIS | 'admin', 'supervisor', 'agent' | `src/pages/roles/types.ts` |
 | ContractVersionFonte | query \| header \| default | `supabase/functions/_shared/contract.ts` |
@@ -2125,6 +2126,14 @@ _nenhum item encontrado_
 - **generateSecurePassword(length = 16)** — `src/lib/password/index.ts`
   ```
   const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*"; const array = new Uint8Array(length); crypto.getRandomValues(array); return Array.from(array, (b) => charset[b % charset.length]).join("");
+  ```
+- **podeEscutar(identidade: IdentidadeEscuta, gravacao: AtendenteGravacao,)** — `src/lib/recordings/escuta.ts`
+  ```
+  const escopo = escopoDeEscuta(identidade.role); if (escopo === 'todas') return true; if (escopo === 'nenhuma') return false; const nome = normalizar(identidade.fullName); const ehPropria = nome !== '' && normalizar(gravacao.agentName) === nome; if (escopo === 'proprias') return ehPropria; const departamento = normalizar(identidade.department); const mesmaEquipe = departamento !== '' && normalizar(gravacao.department) === departamento; return ehPropria || mesmaEquipe;
+  ```
+- **podeEscutarGravacao(identidade: IdentidadeEscuta, gravacao: Pick<Recording, 'atendente_nome'>,)** — `src/lib/recordings/escuta.ts`
+  ```
+  return podeEscutar(identidade, { agentName: gravacao.atendente_nome });
   ```
 - **generateChallenge()** — `src/lib/webauthn/webauthn-utils.ts`
   ```
@@ -3245,7 +3254,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5469 testes em 635 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5478 testes em 636 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3475,6 +3484,7 @@ _nenhum item encontrado_
 | `src/hooks/auth/__tests__/useAuthActions.coverage.test.tsx` | 9 | useAuthActions · signIn success returns data and loads profile · signIn catch branch when request throws · signIn catch branch with non-Error rejection … |
 | `src/lib/__tests__/device-identity.test.ts` | 9 | device-identity · sanitize sempre respeita o CHECK do banco (trim + limite) · sanitize é idempotente · sanitize rejeita não-strings … |
 | `src/lib/__tests__/errorReporter.test.ts` | 9 | errorReporter · nao monta linha sem usuario autenticado · grava so o pathname da rota (query e hash ficam de fora) · trunca mensagem e stack nos limites da tabela … |
+| `src/lib/recordings/__tests__/escuta.test.ts` | 9 | escuta de gravações por papel · mapeia papel para escopo de escuta · atendente ouve só as próprias · atendente sem nome no perfil não ouve nada (não dá para provar que é dele) … |
 | `src/pages/__tests__/SlaViolations.test.tsx` | 9 | SlaViolations · mostra os indicadores do periodo · lista contato, motivo e atraso de cada violacao · mostra vazio quando nao ha violacao … |
 | `supabase/functions/__tests__/geo-decision.test.ts` | 9 | allowlist: pais listado e permitido · allowlist: pais fora da lista e bloqueado · blocklist: pais listado e bloqueado · blocklist: pais fora da lista e permitido … |
 | `supabase/functions/_shared/__tests__/auth_test.ts` | 9 | auth: requireUser sem header Authorization devolve 401 · auth: requireUser com header que nao e Bearer devolve 401 · auth: header Bearer vazio devolve 401 · auth: erro de credencial devolve o envelope com CORS da origem do chamador … |
@@ -3548,8 +3558,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
 | `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
-| `src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx` | 7 | useRealtimeHoldAlerts · initializes and fetches unread count · toggles notifications on and off · requests browser notification permission … |
-| … +335 linhas — lista completa em `context.json` | | |
+| … +336 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3895,6 +3904,8 @@ _nenhum item encontrado_
 | * Lotes para o `.in()` do PostgREST, que tem limite de tamanho de URL. */ | `src/lib/dnc/reconcile.ts` |
 | * Classifica um MOS. O antigo limite de 3,6 para "mediano" foi dobrado em | `src/lib/metrics/mos.ts` |
 | * Espera media em segundos, apenas sobre chamadas com espera mensuravel. */ | `src/lib/metrics/queue.ts` |
+| O time também ouve as próprias chamadas (a regra do atendente continua valendo). | `src/lib/recordings/escuta.ts` |
+| * Regra pronta para a lista da tela: o papel e o nome vêm do login, o atendente | `src/lib/recordings/escuta.ts` |
 | no meio; o endereço devolvido não expira. Quem chama libera ao trocar de gravação ou fechar. | `src/lib/recordings/ouvirGravacao.ts` |
 | * Zod schemas for runtime validation of API responses and form inputs. | `src/lib/validation/schemas.ts` |
 | Extraído do componente para a camada central de validação. | `src/lib/validation/voip-trunk.ts` |
@@ -4036,6 +4047,4 @@ _nenhum item encontrado_
 | Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
 | que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
 | 1. limite de pedidos por endereco; | `supabase/functions/login-attempt/index.ts` |
-| por conta e por endereco (login_reservar): pedidos ao mesmo tempo nao passam do limite; | `supabase/functions/login-attempt/index.ts` |
-| O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts | `supabase/functions/login-attempt/schema.ts` |
-| … +79 linhas — lista completa em `context.json` | |
+| … +81 linhas — lista completa em `context.json` | |

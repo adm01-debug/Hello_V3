@@ -607,13 +607,15 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/hooks/auth/index.ts",
     "src/hooks/auth/useAuthActions.ts",
     "src/hooks/auth/useAuthProfile.ts",
     "src/hooks/auth/useAuthSession.ts",
-    "src/hooks/useAuth.ts"
+    "src/hooks/useAuth.ts",
+    "src/lib/recordings/escuta.ts",
+    "src/pages/Recordings.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -4035,10 +4037,11 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/recordings/TextoAntigo.tsx",
     "src/components/recordings/TranscriptionDialog.tsx",
+    "src/lib/recordings/escuta.ts",
     "src/pages/Recordings.tsx"
    ],
    "coberto_por_testes": 3

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 761,
+ "total": 762,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 624
+  "unit": 625
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 606
+   "arquivos": 607
   },
   {
    "padrao": "tests/",
@@ -3720,6 +3720,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/lib/recordings/__tests__/escuta.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/lib/recordings/escuta.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/lib/recordings/__tests__/ouvirGravacao.test.ts",
    "tipo": "unit",
    "linhas": 113,
@@ -3942,7 +3951,7 @@
   {
    "arquivo": "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
    "tipo": "unit",
-   "linhas": 130,
+   "linhas": 133,
    "testa": [
     "src/pages/Recordings.tsx"
    ],
@@ -6584,6 +6593,7 @@
   "src/lib/pendingCallWrites.ts": 1,
   "src/lib/phone-normalization.ts": 1,
   "src/lib/queue-audio.ts": 1,
+  "src/lib/recordings/escuta.ts": 1,
   "src/lib/recordings/ouvirGravacao.ts": 1,
   "src/lib/ring-group.ts": 1,
   "src/lib/ringtone-presets.ts": 1,

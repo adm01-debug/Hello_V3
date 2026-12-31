@@ -3336,6 +3336,10 @@
   "src/lib/pendingCallWrites.ts": [
    "src/lib/logger.ts"
   ],
+  "src/lib/recordings/escuta.ts": [
+   "src/hooks/auth/useAuthState.ts",
+   "src/hooks/useRecordings.ts"
+  ],
   "src/lib/recordings/ouvirGravacao.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/edgeError.ts",
@@ -4299,9 +4303,11 @@
    "src/components/ui/search-input.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/table.tsx",
+   "src/hooks/auth/useAuthState.ts",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useRecordings.ts",
    "src/hooks/useSituacaoDaTranscricao.ts",
+   "src/lib/recordings/escuta.ts",
    "src/lib/safe-date.ts",
    "src/lib/utils.ts"
   ],

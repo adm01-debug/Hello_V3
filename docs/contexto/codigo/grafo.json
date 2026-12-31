@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1109,
- "arestas": 4296,
+ "nos": 1110,
+ "arestas": 4300,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -215,17 +215,17 @@
   {
    "modulo": "hooks",
    "depende_de": 17,
-   "importado_por": 46
+   "importado_por": 47
+  },
+  {
+   "modulo": "pages",
+   "depende_de": 59,
+   "importado_por": 2
   },
   {
    "modulo": "lib",
    "depende_de": 5,
    "importado_por": 54
-  },
-  {
-   "modulo": "pages",
-   "depende_de": 57,
-   "importado_por": 2
   },
   {
    "modulo": "components/ui",
@@ -293,6 +293,11 @@
    "importado_por": 2
   },
   {
+   "modulo": "lib/recordings",
+   "depende_de": 4,
+   "importado_por": 3
+  },
+  {
    "modulo": "components/ai",
    "depende_de": 4,
    "importado_por": 2
@@ -306,11 +311,6 @@
    "modulo": "components/dashboard",
    "depende_de": 4,
    "importado_por": 2
-  },
-  {
-   "modulo": "components/settings",
-   "depende_de": 5,
-   "importado_por": 1
   }
  ],
  "arestas_em": "docs/contexto/codigo/grafo-arestas.json"

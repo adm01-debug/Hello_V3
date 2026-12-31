@@ -6859,9 +6859,10 @@
     "Recordings"
    ],
    "export_default": "Recordings",
-   "linhas": 209,
+   "linhas": 214,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuthState",
     "useLigacoesComTexto",
     "usePageTitle",
     "useRecordings",
