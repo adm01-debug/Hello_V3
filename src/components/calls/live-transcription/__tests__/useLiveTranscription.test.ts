@@ -2,6 +2,9 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { useLiveTranscription } from '../useLiveTranscription';
 
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { auth: { getSession: async () => ({ data: { session: { access_token: 'token-do-usuario' } } }) } },
+}));
 vi.mock('@/lib/logger', () => ({
   logger: { error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn(), create: () => ({ error: vi.fn(), info: vi.fn(), warn: vi.fn(), debug: vi.fn() }) },
 }));
@@ -140,6 +143,28 @@ describe('useLiveTranscription', () => {
     });
 
     await waitFor(() => expect(result.current.error).toBe('falha'));
+  });
+
+  it('sem sessao nao chama a edge function e pede login', async () => {
+    const { supabase } = await import('@/integrations/supabase/client');
+    const original = supabase.auth.getSession;
+    (supabase.auth as { getSession: unknown }).getSession = async () => ({ data: { session: null } });
+    const fetchMock = globalThis.fetch as unknown as ReturnType<typeof vi.fn>;
+    fetchMock.mockClear();
+
+    try {
+      const { result } = renderHook(() => useLiveTranscription({}));
+      await act(async () => { await result.current.startRecording(); });
+      act(() => {
+        MockMediaRecorder.latest!.emitData(new Blob([new Uint8Array(2000)], { type: 'audio/webm' }));
+        MockMediaRecorder.latest!.stop();
+      });
+
+      await waitFor(() => expect(result.current.error).toContain('Sessao expirada'));
+      expect(fetchMock).not.toHaveBeenCalled();
+    } finally {
+      (supabase.auth as { getSession: unknown }).getSession = original;
+    }
   });
 
   it('stopRecording é idempotente quando nada foi iniciado', () => {

@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { cabecalhoDoUsuario } from '@/lib/cabecalhoDoUsuario';
 import { useScheduledCallbacks } from '@/hooks/useScheduledCallbacks';
 import { useCallTriage, hashTranscricao } from '@/hooks/useCallTriage';
 import {
@@ -96,7 +97,7 @@ export function AICallAnalysis() {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
+            ...(await cabecalhoDoUsuario()),
           },
           body: JSON.stringify({ 
             transcript,
