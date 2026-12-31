@@ -173,39 +173,55 @@ create policy ligacoes_leitura_por_papel on public.call_sessions
   for select to authenticated using (true);
 
 comment on policy ligacoes_leitura_por_papel on public.call_sessions is
-  'E039: porta de leitura do historico. O filtro fica nas restrictivas ligacoes_historico_por_equipe e historico_por_equipe.';
+  'E039: porta de leitura do historico. O filtro fica nas restrictivas historico_por_equipe e ligacoes_historico_por_equipe.';
 
 -- A regra da 20261227040000 (restritiva `historico_por_equipe`) so olhava `atendente_ref` e
 -- `criada_por`. A ligacao antiga gravada so com o nome do atendente (`atendente_ref` nulo) era
 -- escondida de todos, inclusive do proprio dono. Aqui a mesma restritiva passa a aceitar tambem a
--- ligacao antiga sem id, pelo nome que a pessoa enxerga (os mesmos `ligacao_nomes_visiveis`).
+-- ligacao antiga sem id, pelo nome que a pessoa enxerga (os mesmos `ligacao_nomes_visiveis`), e a
+-- mesma regra de equipe da leitura vale na hora de registrar (`with check`).
+--
+-- A tabela tem agora DUAS regras de leitura restritivas e o Postgres exige as duas:
+--   * `historico_por_equipe` (dono e quem criou, agora com a equipe) vale para toda operacao. No
+--     `with check` nao se repete a regra de leitura: quem registra a ligacao e a tela do atendente,
+--     e quem fica em `criada_por` e o login que registrou (trigger `preenche_criada_por`). Sem isso,
+--     a gestora sem vinculo no DP nao conseguia registrar;
+--   * `ligacoes_historico_por_equipe` (equipe do DP) e so de SELECT. Uma restritiva de SELECT nao
+--     aceita `with check` (erro "only USING expression allowed for SELECT, DELETE") e, quando ele
+--     fica nulo, o Postgres usa o USING tambem como WITH CHECK do INSERT. Manter o filtro de equipe
+--     aqui, separado, e o que impede a pessoa de continuar vendo a ligacao de quem o DP desligou: a
+--     regra de dono e a de equipe tem de ser verdadeiras as duas.
 drop policy if exists historico_por_equipe on public.call_sessions;
 create policy historico_por_equipe on public.call_sessions
   as restrictive for all to authenticated
   using (
-    (select public.gravacao_ve_todas())
-    or atendente_ref in (select public.gravacao_atendentes_visiveis())
+    (select public.ligacao_ve_tudo())
     or criada_por in (select public.logins_visiveis())
+    or atendente_ref = (select public.ligacao_minha_ref())
+    or (
+      atendente_ref is not null
+      and atendente_ref in (select public.ligacao_meus_vinculos())
+    )
     or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
   )
   with check (true);
 
 drop policy if exists ligacoes_historico_por_equipe on public.call_sessions;
-
 create policy ligacoes_historico_por_equipe on public.call_sessions
   as restrictive for select to authenticated
   using (
     (select public.ligacao_ve_tudo())
-    or atendente_ref = (select public.ligacao_minha_ref())
-    or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
+    or criada_por in (select public.logins_visiveis())
     or (
       atendente_ref is not null
       and atendente_ref in (select public.ligacao_meus_vinculos())
     )
+    or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
   );
 
-comment on policy ligacoes_historico_por_equipe on public.call_sessions is
-  'E039: administrador tudo; gestor a propria equipe; atendente o que e seu. Mesma equipe das gravacoes.';
+-- A restrictiva anterior desta entrega (so SELECT, com o mesmo filtro) sai daqui. Producao nao a
+-- tem; o banco de ensaio tem, e as duas juntas continuariam valendo.
+drop policy if exists ligacoes_historico_por_equipe on public.call_sessions;
 
 
 -- ---------------------------------------------------------------------------
