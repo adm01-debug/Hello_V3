@@ -4,6 +4,7 @@ import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
@@ -122,9 +123,28 @@ export default function VoiceSecurity() {
                         </p>
                       )}
                     </div>
-                    <Button aria-label="Excluir esta frase-chave" size="icon" variant="ghost" onClick={() => remove(vp.id)} title="Remover">
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
+                    {/* Achado 37: frase-chave apagada nao volta; confirma antes. */}
+                    <AlertDialog>
+                      <AlertDialogTrigger asChild>
+                        <Button aria-label="Excluir esta frase-chave" size="icon" variant="ghost" title="Remover">
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Excluir esta frase-chave?</AlertDialogTitle>
+                          <AlertDialogDescription>
+                            A frase sai da lista de seguranca de voz e o perfil de referencia deixa de exigir o reconhecimento dela.
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                          <AlertDialogAction onClick={() => remove(vp.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                            Excluir
+                          </AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                   </div>
                 ))}
               </div>
