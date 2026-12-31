@@ -73,7 +73,10 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| z_sessao_apagada_no_gotrue | AFTER | DELETE | ROW | enabled | public.encerrar_sessoes_do_token |
+| z_sessao_encerrada_no_gotrue | AFTER | UPDATE | ROW | enabled | public.encerrar_sessoes_do_token |
 
 
 ## Grants

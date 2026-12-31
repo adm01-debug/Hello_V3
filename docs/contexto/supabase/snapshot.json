@@ -40582,6 +40582,44 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.active_sessions.z_sessao_apagada_no_gotrue",
+            "public.active_sessions.z_sessao_encerrada_no_gotrue"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a7176d38ff7785a9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "encerrar_sessoes_do_token",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
               "file": "supabase/migrations/20260418125824_ffc6f214-6d47-4a13-b234-cfa8c460ec61.sql",
               "hits": 2
             },
@@ -66841,26 +66879,26 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Equipe ve o espelho de colaboradores",
+        "name": "Gestao ve o espelho de colaboradores",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "rh_colaboradores_espelho",
-        "using": "true",
+        "using": "(get_user_role() = ANY (ARRAY['supervisor'::text, 'admin'::text]))",
         "with_check": null
       },
       {
         "cmd": "SELECT",
-        "name": "Equipe ve o estado do espelho de colaboradores",
+        "name": "Gestao ve o estado do espelho de colaboradores",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "rh_colaboradores_espelho_estado",
-        "using": "true",
+        "using": "(get_user_role() = ANY (ARRAY['supervisor'::text, 'admin'::text]))",
         "with_check": null
       },
       {
@@ -72123,6 +72161,28 @@
         "status": "enabled",
         "table": "accounts",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER z_sessao_apagada_no_gotrue AFTER DELETE ON active_sessions FOR EACH ROW EXECUTE FUNCTION encerrar_sessoes_do_token()",
+        "events": "DELETE",
+        "function": "public.encerrar_sessoes_do_token",
+        "level": "ROW",
+        "name": "z_sessao_apagada_no_gotrue",
+        "schema": "public",
+        "status": "enabled",
+        "table": "active_sessions",
+        "timing": "AFTER"
+      },
+      {
+        "definition": "CREATE TRIGGER z_sessao_encerrada_no_gotrue AFTER UPDATE OF is_active ON active_sessions FOR EACH ROW WHEN (old.is_active AND NOT new.is_active) EXECUTE FUNCTION encerrar_sessoes_do_token()",
+        "events": "UPDATE",
+        "function": "public.encerrar_sessoes_do_token",
+        "level": "ROW",
+        "name": "z_sessao_encerrada_no_gotrue",
+        "schema": "public",
+        "status": "enabled",
+        "table": "active_sessions",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER medalha_calcula_pontos BEFORE INSERT ON agent_badges FOR EACH ROW EXECUTE FUNCTION medalha_pontos()",

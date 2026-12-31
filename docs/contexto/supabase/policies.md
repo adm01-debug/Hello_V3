@@ -403,8 +403,8 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.renewals | CSM can view their renewals | SELECT | PERMISSIVE | authenticated | `((owner_agent_name = get_user_agent_name()) OR (EXISTS ( SELECT 1    FROM accounts a   WHERE ((a.id = renewals.account_id) AND (a.csm_agent_name = get_user_agent_name())))))` |  |
 | public.renewals | historico_por_equipe | ALL | RESTRICTIVE | authenticated | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (account_id IN ( SELECT a.id    FROM accounts a)) OR (atendente_ref IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)) OR (criada_por IN ( SELECT logins_visiveis() AS logins_visiveis)))` | `true` |
 | public.retencao_execucoes | Admin le execucoes de retencao | SELECT | PERMISSIVE | authenticated | `(EXISTS ( SELECT 1    FROM user_roles ur   WHERE ((ur.user_id = ( SELECT auth.uid() AS uid)) AND (ur.role = 'admin'::app_role))))` |  |
-| public.rh_colaboradores_espelho | Equipe ve o espelho de colaboradores | SELECT | PERMISSIVE | authenticated | `true` |  |
-| public.rh_colaboradores_espelho_estado | Equipe ve o estado do espelho de colaboradores | SELECT | PERMISSIVE | authenticated | `true` |  |
+| public.rh_colaboradores_espelho | Gestao ve o espelho de colaboradores | SELECT | PERMISSIVE | authenticated | `(get_user_role() = ANY (ARRAY['supervisor'::text, 'admin'::text]))` |  |
+| public.rh_colaboradores_espelho_estado | Gestao ve o estado do espelho de colaboradores | SELECT | PERMISSIVE | authenticated | `(get_user_role() = ANY (ARRAY['supervisor'::text, 'admin'::text]))` |  |
 | public.ring_group_members | ring_group_members_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |
 | public.ring_group_members | ring_group_members_write_staff | ALL | PERMISSIVE | authenticated | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | public.ring_groups | ring_groups_select_authenticated | SELECT | PERMISSIVE | authenticated | `true` |  |

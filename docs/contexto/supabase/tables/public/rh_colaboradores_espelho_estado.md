@@ -43,14 +43,14 @@
 
 ## Policies (RLS)
 
-### `Equipe ve o estado do espelho de colaboradores`
+### `Gestao ve o estado do espelho de colaboradores`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `true` |
+| USING | `(get_user_role() = ANY (ARRAY['supervisor'::text, 'admin'::text]))` |
 | WITH CHECK |  |
 
 

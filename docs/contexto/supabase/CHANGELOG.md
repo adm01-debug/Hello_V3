@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 11:12 UTC
+
+- **functions** adicionado (1): `public.encerrar_sessoes_do_token()`
+- **policies (RLS)** adicionado (2): `public.rh_colaboradores_espelho.Gestao ve o espelho de colaboradores`, `public.rh_colaboradores_espelho_estado.Gestao ve o estado do espelho de colaboradores`
+- **policies (RLS)** removido (2): `public.rh_colaboradores_espelho.Equipe ve o espelho de colaboradores`, `public.rh_colaboradores_espelho_estado.Equipe ve o estado do espelho de colaboradores`
+- **triggers** adicionado (2): `public.active_sessions.z_sessao_apagada_no_gotrue`, `public.active_sessions.z_sessao_encerrada_no_gotrue`
+
 ## 2026-12-31 02:17 UTC
 
 - **functions** alterado (5): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.is_admin()`, `public.ligacoes_com_texto(p_ligacoes uuid[])`, `public.log_audit_event(p_action text, p_resource_type text, p_resource_id text, p_details jsonb)`, `public.transcricao_antiga(p_ligacao uuid)`
