@@ -1582,13 +1582,13 @@
   },
   {
    "modulo": "components/gamification",
-   "arquivos": 7,
-   "testes": 3,
-   "linhas": 812,
+   "arquivos": 8,
+   "testes": 4,
+   "linhas": 907,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 7,
+   "componentes": 8,
    "hooks_locais": [
     "useAchievementNotifications",
     "useAgentStatus",
@@ -2578,8 +2578,8 @@
   {
    "modulo": "components/notifications",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 307,
+   "testes": 1,
+   "linhas": 329,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2641,7 +2641,8 @@
    "pacotes_externos": [
     "date-fns",
     "lucide-react",
-    "react-router-dom"
+    "react-router-dom",
+    "sonner"
    ]
   },
   {
@@ -3949,7 +3950,7 @@
    "modulo": "hooks",
    "arquivos": 194,
    "testes": 0,
-   "linhas": 25602,
+   "linhas": 25653,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6420,7 +6421,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19591,
+   "linhas": 19466,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7295,7 +7296,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 38,
+   "testes": 39,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

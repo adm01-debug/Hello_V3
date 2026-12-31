@@ -2585,7 +2585,7 @@
     "alert",
     "img"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 29
   },
   {
    "protegida": false,
@@ -4151,44 +4151,19 @@
    "arquivo": "src/pages/Register.tsx",
    "definida_em": "src/routes/publicRoutes.tsx",
    "hooks": [
-    "useAuth",
-    "useAuthActions",
-    "useAuthContext",
-    "useAuthProfile",
-    "useAuthSession",
-    "useAuthState",
-    "useCallback",
-    "useContext",
     "useEffect",
-    "useMemo",
-    "useNavigate",
-    "usePageTitle",
-    "usePasswordStrength",
-    "useRef",
-    "useState"
+    "usePageTitle"
    ],
    "hooks_locais": [
-    "useAuth",
-    "useAuthActions",
-    "useAuthContext",
-    "useAuthProfile",
-    "useAuthSession",
-    "useAuthState",
-    "usePageTitle",
-    "usePasswordStrength"
+    "usePageTitle"
    ],
-   "tabelas": [
-    "user_profiles",
-    "user_roles"
-   ],
+   "tabelas": [],
    "rpcs": [],
-   "edges": [
-    "login-attempt"
-   ],
+   "edges": [],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 4
   },
   {
    "protegida": false,

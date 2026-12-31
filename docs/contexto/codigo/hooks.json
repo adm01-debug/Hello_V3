@@ -75,9 +75,8 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/pages/Register.tsx",
     "src/pages/ResetPassword.tsx"
    ],
    "coberto_por_testes": 0
@@ -340,7 +339,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 39,
+   "usado_por": 38,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -2789,7 +2788,7 @@
    "hooks_exportados": [
     "useGamification"
    ],
-   "linhas": 265,
+   "linhas": 296,
    "dominio": "hooks",
    "tabelas": [
     "agent_badges",
@@ -2804,16 +2803,17 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/gamification/AchievementCelebration.tsx",
     "src/components/gamification/BadgeCard.tsx",
     "src/components/gamification/BadgesShowcase.tsx",
     "src/components/gamification/GamificationDashboard.tsx",
+    "src/components/gamification/GerenciarMedalhas.tsx",
     "src/hooks/useAchievementNotifications.ts",
     "src/pages/AgentRanking.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useGeoBlocking.ts",
@@ -3520,7 +3520,7 @@
    "hooks_exportados": [
     "useNotifications"
    ],
-   "linhas": 227,
+   "linhas": 238,
    "dominio": "hooks",
    "tabelas": [
     "notification_preferences",
@@ -4641,7 +4641,7 @@
    "hooks_exportados": [
     "useSupervisorPanel"
    ],
-   "linhas": 338,
+   "linhas": 347,
    "dominio": "hooks",
    "tabelas": [
     "barge_in_sessions",

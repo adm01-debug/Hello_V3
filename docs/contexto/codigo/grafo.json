@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1115,
- "arestas": 4351,
+ "nos": 1116,
+ "arestas": 4354,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 258
+   "importado_por": 259
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 246
+   "importado_por": 247
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 108
+   "importado_por": 107
   },
   {
    "arquivo": "src/lib/safe-date.ts",
@@ -89,11 +89,11 @@
    "importado_por": 46
   },
   {
-   "arquivo": "src/contexts/AuthContext.tsx",
-   "importado_por": 40
+   "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 39
   },
   {
-   "arquivo": "src/components/ui/empty-state.tsx",
+   "arquivo": "src/contexts/AuthContext.tsx",
    "importado_por": 39
   },
   {
@@ -109,11 +109,11 @@
    "importado_por": 34
   },
   {
-   "arquivo": "src/components/ui/progress.tsx",
-   "importado_por": 31
+   "arquivo": "src/components/ui/switch.tsx",
+   "importado_por": 32
   },
   {
-   "arquivo": "src/components/ui/switch.tsx",
+   "arquivo": "src/components/ui/progress.tsx",
    "importado_por": 31
   },
   {
@@ -153,12 +153,12 @@
    "importado_por": 23
   },
   {
-   "arquivo": "supabase/functions/_shared/ai-chat.ts",
+   "arquivo": "src/components/ui/alert-dialog.tsx",
    "importado_por": 21
   },
   {
-   "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 20
+   "arquivo": "supabase/functions/_shared/ai-chat.ts",
+   "importado_por": 21
   },
   {
    "arquivo": "src/hooks/useAuth.ts",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1713)",
+   "TypeScript (1717)",
    "SQL (566)",
    "Markdown (190)",
    "JavaScript (55)",
@@ -532,7 +532,7 @@
   {
    "arquivo": "docs/auditoria-branches-261231.md",
    "titulo": "Auditoria de branches remotas: 31/12/2026",
-   "linhas": 98
+   "linhas": 106
   },
   {
    "arquivo": "docs/bitrix-mapeamento-champions-singu.md",

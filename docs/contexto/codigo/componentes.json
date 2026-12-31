@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 466,
+ "total": 467,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -698,7 +698,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -2748,12 +2748,26 @@
     "GamificationDashboard"
    ],
    "export_default": null,
-   "linhas": 98,
+   "linhas": 111,
    "dominio": "components/gamification",
    "hooks_locais": [
     "useAgentStatus",
     "useGamification"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/gamification/GerenciarMedalhas.tsx",
+   "exports": [
+    "GerenciarMedalhas"
+   ],
+   "export_default": null,
+   "linhas": 82,
+   "dominio": "components/gamification",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3312,7 +3326,7 @@
     "UnifiedNotificationDropdown"
    ],
    "export_default": null,
-   "linhas": 307,
+   "linhas": 329,
    "dominio": "components/notifications",
    "hooks_locais": [
     "useAlertasDoPainel",
@@ -4383,7 +4397,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -4460,7 +4474,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 257,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -4495,7 +4509,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 246,
+   "usado_por": 247,
    "orfao": false
   },
   {
@@ -4641,7 +4655,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 108,
+   "usado_por": 107,
    "orfao": false
   },
   {
@@ -4930,7 +4944,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "orfao": false
   },
   {
@@ -5210,7 +5224,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -6908,12 +6922,10 @@
     "Register"
    ],
    "export_default": "Register",
-   "linhas": 216,
+   "linhas": 74,
    "dominio": "pages",
    "hooks_locais": [
-    "useAuthContext",
-    "usePageTitle",
-    "usePasswordStrength"
+    "usePageTitle"
    ],
    "tabelas": [],
    "edges": [],
@@ -7170,7 +7182,7 @@
     "SecurityReport"
    ],
    "export_default": "SecurityReport",
-   "linhas": 151,
+   "linhas": 168,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

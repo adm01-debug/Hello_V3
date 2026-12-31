@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0990304c31` · branch `main` · 2026-12-31 17:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9b87373b7` · branch `main` · 2026-12-31 17:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1928,7 +1928,6 @@ _nenhum item encontrado_
 | `email` | type=email | `src/pages/ForgotPassword.tsx` |
 | `email` | type=email | `src/pages/Login.tsx` |
 | `qrprovisioning-senha` | type=password | `src/pages/QRProvisioning.tsx` |
-| `email` | type=email | `src/pages/Register.tsx` |
 | `pages-slapolicies-203` | type=number | `src/pages/SLAPolicies.tsx` |
 | `pages-slapolicies-211` | type=number | `src/pages/SLAPolicies.tsx` |
 | `scheduling-data` | type=date | `src/pages/Scheduling.tsx` |
@@ -3205,6 +3204,7 @@ _nenhum item encontrado_
 | Não foi possível salvar a nova ordem | `src/hooks/useDialerFavorites.ts` |
 | Sessão expirada | `src/hooks/useDialerFavorites.ts` |
 | Falha ao atualizar status | `src/hooks/useExtensionsAdmin.ts` |
+| Não foi possível tirar a medalha | `src/hooks/useGamification.ts` |
 | Configurações não atualizadas | `src/hooks/useGeoBlocking.ts` |
 | Erro ao remover país | `src/hooks/useGeoBlocking.ts` |
 | Erro ao validar IP | `src/hooks/useGeoBlocking.ts` |
@@ -3247,8 +3247,7 @@ _nenhum item encontrado_
 | Not authenticated | `src/hooks/useNotificationPreferences.ts` |
 | Contato ${queueItem.name \|\| queueItem.phone} pulado | `src/hooks/usePredictiveDialer.ts` |
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
-| … +309 linhas — lista completa em `context.json` | |
+| … +306 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3304,7 +3303,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5538 testes em 649 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5553 testes em 652 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3338,12 +3337,12 @@ _nenhum item encontrado_
 | `src/lib/__tests__/queue-metrics.test.ts` | 22 | serviceLevel · devolve null para lista vazia · conta atendida dentro do limiar como 100% · limiar e inclusivo … |
 | `src/lib/__tests__/ring-group.test.ts` | 22 | sanitizeExtension · sempre produz null ou uma string aceita pelo CHECK do banco · descarta caracteres inválidos preservando os válidos · clampInt … |
 | `supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts` | 22 | whatsapp-inbound: payload V1 valido responde 200 e grava a mensagem · whatsapp-inbound: payload V2 valido responde 200 e grava message_id · whatsapp-inbound: V1 sem from nem message devolve 422 apontando os dois · whatsapp-inbound: V2 sem message_id e timestamp devolve 422 apontando os dois … |
+| `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 21 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `src/lib/__tests__/blf.test.ts` | 21 | blf: helpers puros · safeText normaliza tipos inesperados · agentKey ignora acentos, caixa e espaços múltiplos · maskPhone preserva no máximo os 4 últimos dígitos … |
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
 | `supabase/functions/ldap-sync/__tests__/contrato.test.ts` | 21 | ldap-sync: payload valido passa no schema · ldap-sync (handler): action get-config responde 200 com a configuracao · ldap-sync (handler): action save-config com config aninhada responde 200 · ldap-sync: chave extra dentro de config segue aceita (passthrough, A-129) … |
 | `supabase/functions/transcribe-recording/__tests__/transcricao.test.ts` | 21 | com permissao: registra o pedido, usa o arquivo do banco e guarda o texto · gravacao sem ligacao tambem fica guardada · sem permissao: 403, e o audio nao e baixado nem enviado · publicada antes da migration: 500, sem ler, enviar nem guardar nada … |
 | `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 20 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
-| `src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx` | 20 | useSupervisorPanel (coverage) · loads active calls and queue metrics on mount · selecting a call fetches whisper history · sendWhisper errors when no call/message selected … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
 | `src/hooks/__tests__/useVoiceBiometrics.coverage.test.tsx` | 19 | useVoicePrints · loads voice prints list · enrolls successfully · enroll error path triggers toast.error … |
 | `src/lib/__tests__/dialer-favorites-and-alert.test.ts` | 19 | dialer-favorites-order — simulação de centenas de cenários · preserva o conjunto de itens em qualquer movimento (PBT) · sempre gera posições densas 0..n-1 (PBT) · é imutável: nunca altera o array original … |
@@ -3453,6 +3452,8 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 11 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
 | `src/hooks/__tests__/useDNCCompliance.coverage.test.tsx` | 11 | useDNCCompliance · loads queries and getSettingValue parses values · checkDNC success and error branches · checkCallingHours success and error branches … |
+| `src/hooks/__tests__/useGamification.coverage.test.tsx` | 11 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
+| `src/hooks/__tests__/useNotifications.coverage.test.tsx` | 11 | useNotifications · loads notifications and unread count · marks single and all as read · archives a notification … |
 | `src/hooks/__tests__/usePersistedTagFilter.test.tsx` | 11 | usePersistedTagFilter · comeca em  · sem login mantem o valor do escopo anonimo · hidrata do escopo do usuario quando logado … |
 | `src/hooks/__tests__/usePredictivePacing.test.tsx` | 11 | useCampaignPacing · nao consulta o banco sem campanha selecionada · passa o id da campanha para a funcao do banco · propaga erro do banco em vez de devolver dado vazio … |
 | `src/hooks/__tests__/useScorecards.coverage.test.tsx` | 11 | useScorecards · loads templates and criteria without callSessionId · exposes the template read error instead of an empty model list · clears the template error on the next successful read … |
@@ -3485,7 +3486,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useIPWhitelist.coverage.test.tsx` | 10 | useIPWhitelist · does not fetch when not admin · fetches data when admin · publishes the read error instead of an empty list … |
 | `src/hooks/__tests__/useLiveTranslation.coverage.test.tsx` | 10 | useLiveTranslation · returns initial state · does nothing without callSessionId or empty text · queues short utterances below minWords without invoking … |
 | `src/hooks/__tests__/useMeetingSummary.coverage.test.tsx` | 10 | useMeetingSummary · loads summary and runs generate/update/share · disabled when no callSessionId · generate handles skipped response … |
-| `src/hooks/__tests__/useNotifications.coverage.test.tsx` | 10 | useNotifications · loads notifications and unread count · marks single and all as read · archives a notification … |
 | `src/hooks/__tests__/useReauth.grant.test.tsx` | 10 | Reauth grant persistido (HMAC) · grava grant assinado no sessionStorage apos verificar · rehidrata lastVerified em nova montagem (nao exige reauth) · descarta grant com assinatura invalida … |
 | `src/hooks/__tests__/useSessionManager.coverage.test.tsx` | 10 | useSessionManager · loads sessions and creates current session · revokes a non-current session · revokes the current session and signs out … |
 | `src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx` | 10 | useVoipQualityMonitor · returns unknown state when no peer connection · collects stats and computes MOS for a good connection · uses candidate-pair RTT fallback and tolerates packet loss … |
@@ -3523,7 +3523,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDebouncedSearchParam.test.tsx` | 9 | useDebouncedSearchParam · hidrata a partir da URL · debounce: uma rajada de setValue commita apenas uma vez · string vazia aplica imediatamente (bypass debounce) … |
 | `src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx` | 9 | useExecutiveDashboard helpers · getPeriodLabel covers all periods and fallback · formatDuration formats minutes and seconds · useExecutiveDashboardData … |
 | `src/hooks/__tests__/useExtensionsOverview.scenarios.test.ts` | 9 | useExtensionsOverview — 50+ cenários de agregação · lista vazia retorna array vazio · 1 agente sem chamadas: call_count_7d=0 · 1 agente com 3 chamadas: count=3, média correta … |
-| `src/hooks/__tests__/useGamification.coverage.test.tsx` | 9 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useKbArticleHistory.test.tsx` | 9 | useKbArticleHistory · nao consulta o banco sem artigo selecionado · filtra por artigo, ordena do mais recente e limita o resultado · propaga erro de leitura para a tela … |
 | `src/hooks/__tests__/useMFA.coverage.test.tsx` | 9 | useMFA · loads factors and settings · enrollTOTP success and error · enrollPhone success and error … |
 | `src/hooks/__tests__/useQualityTrendAnalyzer.coverage.test.tsx` | 9 | useQualityTrendAnalyzer · não faz nada quando desabilitado · ignora MOS null ou não finito · detecta degradação progressiva e persiste alerta … |
@@ -3608,7 +3607,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| … +349 linhas — lista completa em `context.json` | | |
+| … +352 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3839,6 +3838,7 @@ _nenhum item encontrado_
 | * - Digitar rapidamente atualiza `inputValue` imediatamente e enfileira apenas | `src/hooks/useDebouncedSearchParam.ts` |
 | * Aceita apenas os sistemas conhecidos; qualquer outro valor vira null. */ | `src/hooks/useDeepLinkTelefone.ts` |
 | salva, ele não pode afirmar que foi (etapa 207). | `src/hooks/useDialerFavorites.ts` |
+| Sem permissao o banco nao devolve erro: so nao apaga nenhuma linha. | `src/hooks/useGamification.ts` |
 | ').limit(1).maybeSingle(); | `src/hooks/useGeoBlocking.ts` |
 | ').order('created_at', { ascending: false }).limit(50); | `src/hooks/useGeoBlocking.ts` |
 | de existir: nao se liga sem lista. A constraint do banco repete a regra. | `src/hooks/useGeoBlocking.ts` |
@@ -3850,6 +3850,7 @@ _nenhum item encontrado_
 | nao a regra. Sem agente configurado, vale o teto. | `src/hooks/useMultiChannelCall.ts` |
 | Etapa 118: limite do agente logado, recarregado quando ele troca. | `src/hooks/useMultiChannelCall.ts` |
 | A lista entregue ao contexto troca somente quando um campo que nao seja o | `src/hooks/useMultiChannelCall.ts` |
+| Ref: quem chama passa uma funcao nova a cada render, e o canal nao pode reabrir por isso. | `src/hooks/useNotifications.ts` |
 | Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio. | `src/hooks/useNotifications.ts` |
 | Troca de usuario no mesmo navegador nao pode herdar o progresso do anterior. | `src/hooks/useOnboardingProgress.ts` |
 | Devolve `null` quando a discagem foi bloqueada (compliance, limite de | `src/hooks/usePredictiveDialer.ts` |
@@ -3877,6 +3878,7 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(20); | `src/hooks/useSecurityMonitoringData.ts` |
 | (no maximo 1 hora), nao no instante do clique. | `src/hooks/useSessionManager.ts` |
 | * Número/ramal do chamador (somente dígitos quando disponível). */ | `src/hooks/useSipCall.ts` |
+| ').eq('supervisor_name', supervisorNameRef.current).eq('status', 'active').order('started_at', { ascending: false }).limit(1).maybeSingle(); | `src/hooks/useSupervisorPanel.ts` |
 | ').eq('call_session_id', callId).order('created_at', { ascending: false }).limit(20); | `src/hooks/useSupervisorPanel.ts` |
 | ").order("created_at", { ascending: false }).limit(500); | `src/hooks/useTrackers.ts` |
 | Apenas admin/supervisor têm acesso (gated por RLS de optimistic_lock_conflicts). | `src/hooks/useUnreadConflicts.ts` |
@@ -4094,7 +4096,4 @@ _nenhum item encontrado_
 | (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta). | `supabase/functions/enforce-sla/index.ts` |
 | e as falhas de validacao passaram a sair no formato unico de `_shared/contract.ts` | `supabase/functions/enroll-voice/handler.ts` |
 | chama tem papel de gestao. A conferencia vem antes de gastar rate limit. | `supabase/functions/enroll-voice/handler.ts` |
-| Contrato de corpo da edge. Cada regra abaixo veio, uma a uma, do validador | `supabase/functions/extract-crm-fields/schema.ts` |
-| Alvos permitidos: apenas Edge Functions deste projeto. Um `target` arbitrário | `supabase/functions/fuzz-test-runner/index.ts` |
-| Somente supervisor/admin podem disparar geracao em massa. | `supabase/functions/generate-coaching-track/index.ts` |
-| … +85 linhas — lista completa em `context.json` | |
+| … +88 linhas — lista completa em `context.json` | |

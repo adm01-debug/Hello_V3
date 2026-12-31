@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 775,
+ "total": 778,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 638
+  "unit": 641
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 620
+   "arquivos": 623
   },
   {
    "padrao": "tests/",
@@ -734,6 +734,16 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/gamification/__tests__/GerenciarMedalhas.test.tsx",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/components/gamification/GerenciarMedalhas.tsx",
+    "src/hooks/useGamification.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
    "tipo": "unit",
    "linhas": 61,
@@ -827,6 +837,15 @@
     "src/components/notification-center/useNotificationCenter.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/components/notifications/__tests__/UnifiedNotificationDropdown.avisos.test.tsx",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/components/notifications/UnifiedNotificationDropdown.tsx"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
@@ -1783,11 +1802,11 @@
   {
    "arquivo": "src/hooks/__tests__/useGamification.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 203,
+   "linhas": 227,
    "testa": [
     "src/hooks/useGamification.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useGeoBlocking.coverage.test.tsx",
@@ -2069,11 +2088,11 @@
   {
    "arquivo": "src/hooks/__tests__/useNotifications.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 163,
    "testa": [
     "src/hooks/useNotifications.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx",
@@ -2366,7 +2385,7 @@
   {
    "arquivo": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
    "tipo": "unit",
-   "linhas": 271,
+   "linhas": 272,
    "testa": [
     "src/hooks/useSecurityAlertNotifications.ts"
    ],
@@ -2501,11 +2520,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 342,
+   "linhas": 356,
    "testa": [
     "src/hooks/useSupervisorPanel.ts"
    ],
-   "casos": 19
+   "casos": 20
   },
   {
    "arquivo": "src/hooks/__tests__/useSurveys.coverage.test.tsx",
@@ -4074,6 +4093,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/Register.cadastroFechado.test.tsx",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "src/pages/Register.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/__tests__/Renewals.test.tsx",
    "tipo": "unit",
    "linhas": 89,
@@ -4125,12 +4153,12 @@
   {
    "arquivo": "src/pages/__tests__/SecurityReport.test.tsx",
    "tipo": "unit",
-   "linhas": 51,
+   "linhas": 61,
    "testa": [
     "src/lib/security-report-data.ts",
     "src/pages/SecurityReport.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/Settings.duploClique.test.tsx",
@@ -6450,6 +6478,7 @@
   "src/components/executive/OmnichannelCard.tsx": 1,
   "src/components/gamification/AgentGoalsProgress.tsx": 1,
   "src/components/gamification/BadgeCard.tsx": 1,
+  "src/components/gamification/GerenciarMedalhas.tsx": 1,
   "src/components/gamification/WeeklyRanking.tsx": 1,
   "src/components/knowledge/ArticleHistoryCard.tsx": 1,
   "src/components/layout/AppSidebar.tsx": 1,
@@ -6460,6 +6489,7 @@
   "src/components/network/QualityForecastCard.tsx": 1,
   "src/components/network/VoipRecommendationsPanel.tsx": 1,
   "src/components/notification-center/useNotificationCenter.ts": 1,
+  "src/components/notifications/UnifiedNotificationDropdown.tsx": 1,
   "src/components/queues/QueueAudioLibrary.tsx": 1,
   "src/components/queues/QueueSkillRequirements.tsx": 1,
   "src/components/recordings/MarcaDaTranscricao.tsx": 1,
@@ -6565,7 +6595,7 @@
   "src/hooks/useExtensionsOverview.ts": 1,
   "src/hooks/useFinancialImpact.ts": 1,
   "src/hooks/useForecastVolume.ts": 1,
-  "src/hooks/useGamification.ts": 1,
+  "src/hooks/useGamification.ts": 2,
   "src/hooks/useGeoBlocking.ts": 1,
   "src/hooks/useGoalViolations.ts": 1,
   "src/hooks/useHealthCheck.ts": 1,
@@ -6776,6 +6806,7 @@
   "src/pages/QueueMetricsDashboard.tsx": 1,
   "src/pages/RateLimitDashboard.tsx": 1,
   "src/pages/Recordings.tsx": 2,
+  "src/pages/Register.tsx": 1,
   "src/pages/Renewals.tsx": 1,
   "src/pages/SLAPolicies.tsx": 1,
   "src/pages/Scheduling.tsx": 2,
@@ -7010,7 +7041,6 @@
    "src/pages/Permissions.tsx",
    "src/pages/QRProvisioning.tsx",
    "src/pages/QueueMetricsAlertSettings.tsx",
-   "src/pages/Register.tsx",
    "src/pages/Reports.tsx",
    "src/pages/ResetPassword.tsx",
    "src/pages/RingGroups.tsx",

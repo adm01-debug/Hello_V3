@@ -7,7 +7,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (326)",
+   "src/components (327)",
    "src/pages (132)",
    "src/contexts (6)"
   ],
@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (620)",
+   "co-localizado (__tests__) (623)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 18,
  "extensao_componentes": [
-  ".tsx (466)"
+  ".tsx (467)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(ia): liga a reserva e o teto do dia nas 16 funcoes que ficaram de fora (#1064)",
-   "fix(realtime): canal nomeado por instancia para o hook nao colidir quando monta duas vezes (E527 2, 3 e 4) (#1070)",
-   "fix(layout): botões do topo de Contatos cabem na tela do celular (#1071)",
-   "fix(seo): landing na raiz e o teste E2E mede a sessao em tela interna (achado 39) (#1061)",
-   "fix(paineis): metas, espera, webhook e limite voltam a mostrar o que perderam (#1076)"
+   "fix(supervisor): sair da chamada, busca por origem e som das notificacoes (#1089)",
+   "feat(gamificacao): gestor direto e administrador dao e tiram medalha na tela (#1088)",
+   "fix(cadastro): criar conta vira pedido de acesso ao administrador (#1086)",
+   "docs(auditoria): corrige para que servia o webhook de seguranca (#1084)",
+   "fix(seguranca): lista de decisoes volta ao relatorio (#1085)"
   ]
  },
  "pr_template": null,

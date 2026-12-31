@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0990304c313ef7799a58bbb907ba6e9e10cb856b",
+  "sha": "c9b87373b70678d20d6d56d602df0cc87a6034f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 17:37 UTC",
-  "files_total": 2633,
-  "code_files": 2343,
-  "code_lines": 292472
+  "generated_at": "2026-12-31 17:48 UTC",
+  "files_total": 2637,
+  "code_files": 2347,
+  "code_lines": 292696
  },
  "version": "1.3.2",
- "facts_hash": "5fda74b5f51e2e53",
+ "facts_hash": "4b2247a999964cc5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,7 +220,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 921,
-   ".tsx": 792,
+   ".tsx": 796,
    ".sql": 566,
    ".mjs": 53,
    ".py": 9,
@@ -42749,7 +42749,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 29
    },
    {
     "path": "",
@@ -43269,16 +43269,10 @@
     "path": "",
     "file": "src/pages/Register.tsx",
     "component": "Register",
-    "tables_transitive": [
-     "user_profiles",
-     "user_roles"
-    ],
-    "invokes_transitive": [
-     "charge",
-     "login-attempt"
-    ],
+    "tables_transitive": [],
+    "invokes_transitive": [],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 4
    },
    {
     "path": "",
@@ -46417,7 +46411,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 435,
+  "components_count": 438,
   "hooks": [
    {
     "name": "useContacts",
@@ -47745,8 +47739,8 @@
   },
   {
    "module": "src/components",
-   "files": 435,
-   "lines": 51450,
+   "files": 438,
+   "lines": 51650,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48015,7 +48009,7 @@
   {
    "module": "src/hooks",
    "files": 416,
-   "lines": 54678,
+   "lines": 54784,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48513,8 +48507,8 @@
   },
   {
    "module": "src/pages",
-   "files": 180,
-   "lines": 28147,
+   "files": 181,
+   "lines": 28065,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -49337,6 +49331,9 @@
      "src/hooks/useGamification.ts"
     ],
     "insert": [
+     "src/hooks/useGamification.ts"
+    ],
+    "delete": [
      "src/hooks/useGamification.ts"
     ]
    },
@@ -55192,11 +55189,6 @@
     "rules": "type=password"
    },
    {
-    "file": "src/pages/Register.tsx",
-    "field": "email",
-    "rules": "type=email"
-   },
-   {
     "file": "src/pages/SLAPolicies.tsx",
     "field": "pages-slapolicies-203",
     "rules": "type=number"
@@ -56944,6 +56936,10 @@
     "msg": "Falha ao atualizar status"
    },
    {
+    "file": "src/hooks/useGamification.ts",
+    "msg": "Não foi possível tirar a medalha"
+   },
+   {
     "file": "src/hooks/useGeoBlocking.ts",
     "msg": "Configurações não atualizadas"
    },
@@ -57992,22 +57988,6 @@
     "msg": ">\n              <EmptyState\n                variant="
    },
    {
-    "file": "src/pages/Register.tsx",
-    "msg": "A senha não atende aos requisitos mínimos de segurança"
-   },
-   {
-    "file": "src/pages/Register.tsx",
-    "msg": "As senhas não coincidem"
-   },
-   {
-    "file": "src/pages/Register.tsx",
-    "msg": "Erro ao criar conta"
-   },
-   {
-    "file": "src/pages/Register.tsx",
-    "msg": "Erro inesperado"
-   },
-   {
     "file": "src/pages/ResetPassword.tsx",
     "msg": ";\nimport { toast } from "
    },
@@ -58720,6 +58700,10 @@
     "text": "salva, ele não pode afirmar que foi (etapa 207)."
    },
    {
+    "file": "src/hooks/useGamification.ts",
+    "text": "Sem permissao o banco nao devolve erro: so nao apaga nenhuma linha."
+   },
+   {
     "file": "src/hooks/useGeoBlocking.ts",
     "text": "').limit(1).maybeSingle();"
    },
@@ -58762,6 +58746,10 @@
    {
     "file": "src/hooks/useMultiChannelCall.ts",
     "text": "A lista entregue ao contexto troca somente quando um campo que nao seja o"
+   },
+   {
+    "file": "src/hooks/useNotifications.ts",
+    "text": "Ref: quem chama passa uma funcao nova a cada render, e o canal nao pode reabrir por isso."
    },
    {
     "file": "src/hooks/useNotifications.ts",
@@ -58870,6 +58858,10 @@
    {
     "file": "src/hooks/useSipCall.ts",
     "text": "* Número/ramal do chamador (somente dígitos quando disponível). */"
+   },
+   {
+    "file": "src/hooks/useSupervisorPanel.ts",
+    "text": "').eq('supervisor_name', supervisorNameRef.current).eq('status', 'active').order('started_at', { ascending: false }).limit(1).maybeSingle();"
    },
    {
     "file": "src/hooks/useSupervisorPanel.ts",
@@ -78506,6 +78498,18 @@
     "name": "desenha o icone em vez de escrever o nome dele"
    },
    {
+    "file": "src/components/gamification/__tests__/GerenciarMedalhas.test.tsx",
+    "name": "GerenciarMedalhas"
+   },
+   {
+    "file": "src/components/gamification/__tests__/GerenciarMedalhas.test.tsx",
+    "name": "da a medalha que a pessoa ainda nao tem"
+   },
+   {
+    "file": "src/components/gamification/__tests__/GerenciarMedalhas.test.tsx",
+    "name": "so tira depois de confirmar"
+   },
+   {
     "file": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
     "name": "WeeklyRanking"
    },
@@ -78696,6 +78700,22 @@
    {
     "file": "src/components/notification-center/__tests__/useNotificationCenter.cache.test.tsx",
     "name": "nao mostra as preferencias que ficaram no cache do usuario anterior"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationDropdown.avisos.test.tsx",
+    "name": "sino: controles de aviso"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationDropdown.avisos.test.tsx",
+    "name": "liga e desliga os alertas de espera"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationDropdown.avisos.test.tsx",
+    "name": "pede a permissao do navegador"
+   },
+   {
+    "file": "src/components/notifications/__tests__/UnifiedNotificationDropdown.avisos.test.tsx",
+    "name": "some com o botao quando a permissao ja existe"
    },
    {
     "file": "src/components/observability/__tests__/LoadTestTab.contrato.test.tsx",
@@ -81995,6 +82015,14 @@
    },
    {
     "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
+    "name": "avisa quem nao e gestor direto, ao dar e ao tirar"
+   },
+   {
+    "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
+    "name": "tira a medalha"
+   },
+   {
+    "file": "src/hooks/__tests__/useGamification.coverage.test.tsx",
     "name": "awardBadge returns early without agentId"
    },
    {
@@ -83020,6 +83048,10 @@
    {
     "file": "src/hooks/__tests__/useNotifications.coverage.test.tsx",
     "name": "handles realtime insert event"
+   },
+   {
+    "file": "src/hooks/__tests__/useNotifications.coverage.test.tsx",
+    "name": "notificacao nova toca e avisa quem chamou, uma vez"
    },
    {
     "file": "src/hooks/__tests__/useNotifications.coverage.test.tsx",
@@ -84768,6 +84800,10 @@
    {
     "file": "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx",
     "name": "startBargeIn errors without selection then succeeds"
+   },
+   {
+    "file": "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx",
+    "name": "ao entrar na chamada a tela mostra a conferencia e deixa sair"
    },
    {
     "file": "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx",
@@ -92170,6 +92206,18 @@
     "name": "esconde o botao quando nao ha mais paginas"
    },
    {
+    "file": "src/pages/__tests__/Register.cadastroFechado.test.tsx",
+    "name": "Register - cadastro fechado"
+   },
+   {
+    "file": "src/pages/__tests__/Register.cadastroFechado.test.tsx",
+    "name": "diz para pe?a acesso ao administrador e nao tem campo de senha"
+   },
+   {
+    "file": "src/pages/__tests__/Register.cadastroFechado.test.tsx",
+    "name": "leva ao login e de volta para o site"
+   },
+   {
     "file": "src/pages/__tests__/Renewals.test.tsx",
     "name": "Renewals"
    },
@@ -92276,6 +92324,10 @@
    {
     "file": "src/pages/__tests__/SecurityReport.test.tsx",
     "name": "declara a origem de cada controle listado"
+   },
+   {
+    "file": "src/pages/__tests__/SecurityReport.test.tsx",
+    "name": "lista cada decisao contada no topo, com a justificativa"
    },
    {
     "file": "src/pages/__tests__/SecurityReport.test.tsx",
@@ -132390,9 +132442,16 @@
   },
   "src/components/gamification/GamificationDashboard.tsx": {
    "path": "src/components/gamification/GamificationDashboard.tsx",
-   "lines": 98,
+   "lines": 111,
    "exports": [
     "function GamificationDashboard"
+   ]
+  },
+  "src/components/gamification/GerenciarMedalhas.tsx": {
+   "path": "src/components/gamification/GerenciarMedalhas.tsx",
+   "lines": 82,
+   "exports": [
+    "function GerenciarMedalhas"
    ]
   },
   "src/components/gamification/WeeklyRanking.tsx": {
@@ -132436,6 +132495,16 @@
    "tests": [
     "BadgeCard",
     "desenha o icone em vez de escrever o nome dele"
+   ]
+  },
+  "src/components/gamification/__tests__/GerenciarMedalhas.test.tsx": {
+   "path": "src/components/gamification/__tests__/GerenciarMedalhas.test.tsx",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "GerenciarMedalhas",
+    "da a medalha que a pessoa ainda nao tem",
+    "so tira depois de confirmar"
    ]
   },
   "src/components/gamification/__tests__/WeeklyRanking.test.tsx": {
@@ -133176,10 +133245,21 @@
   },
   "src/components/notifications/UnifiedNotificationDropdown.tsx": {
    "path": "src/components/notifications/UnifiedNotificationDropdown.tsx",
-   "lines": 307,
+   "lines": 329,
    "navigates": [
     "/contacts",
     "/notifications"
+   ]
+  },
+  "src/components/notifications/__tests__/UnifiedNotificationDropdown.avisos.test.tsx": {
+   "path": "src/components/notifications/__tests__/UnifiedNotificationDropdown.avisos.test.tsx",
+   "lines": 45,
+   "is_test": true,
+   "tests": [
+    "sino: controles de aviso",
+    "liga e desliga os alertas de espera",
+    "pede a permissao do navegador",
+    "some com o botao quando a permissao ja existe"
    ]
   },
   "src/components/observability/ErrorsTab.tsx": {
@@ -138862,7 +138942,7 @@
   },
   "src/hooks/useGamification.ts": {
    "path": "src/hooks/useGamification.ts",
-   "lines": 265,
+   "lines": 296,
    "exports": [
     "interface Badge",
     "interface AgentBadge",
@@ -138894,11 +138974,17 @@
     {
      "table": "agent_badges",
      "op": "insert,select"
+    },
+    {
+     "table": "agent_badges",
+     "op": "delete,select"
     }
    ],
    "table_cols": {
     "agent_badges": [
-     "agent_id"
+     "agent_id",
+     "badge_id",
+     "id"
     ],
     "agent_weekly_stats": [
      "agent_id",
@@ -138910,6 +138996,12 @@
      "name"
     ]
    },
+   "errors": [
+    "Não foi possível tirar a medalha"
+   ],
+   "rule_comments": [
+    "Sem permissao o banco nao devolve erro: so nao apaga nenhuma linha."
+   ],
    "hooks": [
     "useGamification"
    ],
@@ -140370,7 +140462,7 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 227,
+   "lines": 238,
    "exports": [
     "interface Notification",
     "interface NotificationPreferences",
@@ -140393,6 +140485,7 @@
     "granted"
    ],
    "rule_comments": [
+    "Ref: quem chama passa uma funcao nova a cada render, e o canal nao pode reabrir por isso.",
     "Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio."
    ],
    "hooks": [
@@ -142479,7 +142572,7 @@
   },
   "src/hooks/useSupervisorPanel.ts": {
    "path": "src/hooks/useSupervisorPanel.ts",
-   "lines": 338,
+   "lines": 347,
    "exports": [
     "interface ActiveCall",
     "interface WhisperMessage",
@@ -142522,7 +142615,7 @@
     },
     {
      "table": "barge_in_sessions",
-     "op": "insert"
+     "op": "insert,select"
     },
     {
      "table": "barge_in_sessions",
@@ -142626,6 +142719,7 @@
     }
    ],
    "rule_comments": [
+    "').eq('supervisor_name', supervisorNameRef.current).eq('status', 'active').order('started_at', { ascending: false }).limit(1).maybeSingle();",
     "').eq('call_session_id', callId).order('created_at', { ascending: false }).limit(20);"
    ],
    "hooks": [
@@ -145584,7 +145678,7 @@
   },
   "src/hooks/__tests__/useGamification.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useGamification.coverage.test.tsx",
-   "lines": 203,
+   "lines": 227,
    "is_test": true,
    "tests": [
     "useGamification",
@@ -145593,6 +145687,8 @@
     "handles fetch errors on all tables",
     "da a medalha sem mandar pontos: quem soma e o banco",
     "awardBadge handles duplicate (23505) and generic errors",
+    "avisa quem nao e gestor direto, ao dar e ao tirar",
+    "tira a medalha",
     "awardBadge returns early without agentId",
     "checkAndAwardBadges evaluates all requirement types",
     "exposes refetch"
@@ -146094,7 +146190,7 @@
   },
   "src/hooks/__tests__/useNotifications.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useNotifications.coverage.test.tsx",
-   "lines": 147,
+   "lines": 163,
    "is_test": true,
    "tests": [
     "useNotifications",
@@ -146104,6 +146200,7 @@
     "deletes a notification",
     "updates preferences",
     "handles realtime insert event",
+    "notificacao nova toca e avisa quem chamou, uma vez",
     "refetch works",
     "uses defaults when prefs null",
     "registra releitura das notificações por intervalo (A-393/A-394)"
@@ -146669,7 +146766,7 @@
   },
   "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx": {
    "path": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
-   "lines": 271,
+   "lines": 272,
    "is_test": true,
    "tests": [
     "useSecurityAlertNotifications",
@@ -146922,7 +147019,7 @@
   },
   "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx",
-   "lines": 342,
+   "lines": 356,
    "is_test": true,
    "tests": [
     "useSupervisorPanel (coverage)",
@@ -146932,6 +147029,7 @@
     "sendWhisper succeeds with selection and message",
     "sendWhisper handles insert error",
     "startBargeIn errors without selection then succeeds",
+    "ao entrar na chamada a tela mostra a conferencia e deixa sair",
     "startBargeIn handles insert error",
     "endBargeIn no-ops without active barge-in",
     "endBargeIn ends an active barge-in session",
@@ -154376,24 +154474,9 @@
   },
   "src/pages/Register.tsx": {
    "path": "src/pages/Register.tsx",
-   "lines": 216,
+   "lines": 74,
    "exports": [
     "function Register"
-   ],
-   "navigates": [
-    "/login"
-   ],
-   "errors": [
-    "A senha não atende aos requisitos mínimos de segurança",
-    "As senhas não coincidem",
-    "Erro ao criar conta",
-    "Erro inesperado"
-   ],
-   "html_constraints": [
-    {
-     "field": "email",
-     "rules": "type=email"
-    }
    ]
   },
   "src/pages/Renewals.tsx": {
@@ -154645,7 +154728,7 @@
   },
   "src/pages/SecurityReport.tsx": {
    "path": "src/pages/SecurityReport.tsx",
-   "lines": 151,
+   "lines": 168,
    "exports": [
     "default SecurityReport"
    ],
@@ -155536,6 +155619,19 @@
     "esconde o botao quando nao ha mais paginas"
    ]
   },
+  "src/pages/__tests__/Register.cadastroFechado.test.tsx": {
+   "path": "src/pages/__tests__/Register.cadastroFechado.test.tsx",
+   "lines": 33,
+   "is_test": true,
+   "rule_comments": [
+    "\"Signups not allowed\"). A tela nao pode oferecer formulario de criacao."
+   ],
+   "tests": [
+    "Register - cadastro fechado",
+    "diz para pe?a acesso ao administrador e nao tem campo de senha",
+    "leva ao login e de volta para o site"
+   ]
+  },
   "src/pages/__tests__/Renewals.test.tsx": {
    "path": "src/pages/__tests__/Renewals.test.tsx",
    "lines": 89,
@@ -155610,12 +155706,13 @@
   },
   "src/pages/__tests__/SecurityReport.test.tsx": {
    "path": "src/pages/__tests__/SecurityReport.test.tsx",
-   "lines": 51,
+   "lines": 61,
    "is_test": true,
    "tests": [
     "SecurityReport — catalogo com origem declarada (E172)",
     "nao exibe mais o KPI de features como indicador",
     "declara a origem de cada controle listado",
+    "lista cada decisao contada no topo, com a justificativa",
     "a cobertura de RLS continua sendo medida pela RPC"
    ]
   },
@@ -172569,10 +172666,81 @@
   }
  },
  "git": {
-  "sha": "0990304c313ef7799a58bbb907ba6e9e10cb856b",
+  "sha": "c9b87373b70678d20d6d56d602df0cc87a6034f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c9b8737",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(supervisor): sair da chamada, busca por origem e som das notificacoes (#1089)",
+    "files": [
+     "src/components/notifications/UnifiedNotificationDropdown.tsx",
+     "src/hooks/__tests__/useNotifications.coverage.test.tsx",
+     "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+     "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx",
+     "src/hooks/useNotifications.ts",
+     "src/hooks/useSecurityAlertNotifications.ts",
+     "src/hooks/useSupervisorPanel.ts"
+    ]
+   },
+   {
+    "sha": "3dd2f1e",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(gamificacao): gestor direto e administrador dao e tiram medalha na tela (#1088)",
+    "files": [
+     "src/components/gamification/GamificationDashboard.tsx",
+     "src/components/gamification/GerenciarMedalhas.tsx",
+     "src/components/gamification/__tests__/GerenciarMedalhas.test.tsx",
+     "src/hooks/__tests__/useGamification.coverage.test.tsx",
+     "src/hooks/useGamification.ts"
+    ]
+   },
+   {
+    "sha": "f1bf19d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(cadastro): criar conta vira pedido de acesso ao administrador (#1086)",
+    "files": [
+     "src/pages/Login.tsx",
+     "src/pages/Register.tsx",
+     "src/pages/VerifyEmail.tsx",
+     "src/pages/__tests__/Register.cadastroFechado.test.tsx",
+     "src/pages/marketing/Landing.tsx",
+     "src/pages/marketing/Pricing.tsx"
+    ]
+   },
+   {
+    "sha": "e9c6014",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): corrige para que servia o webhook de seguranca (#1084)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
+   {
+    "sha": "54d86f3",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): lista de decisoes volta ao relatorio (#1085)",
+    "files": [
+     "src/pages/SecurityReport.tsx",
+     "src/pages/__tests__/SecurityReport.test.tsx"
+    ]
+   },
+   {
+    "sha": "a2a3df8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(notificacoes): sino volta a ligar avisos do navegador e alertas de espera (#1087)",
+    "files": [
+     "src/components/notifications/UnifiedNotificationDropdown.tsx",
+     "src/components/notifications/__tests__/UnifiedNotificationDropdown.avisos.test.tsx"
+    ]
+   },
    {
     "sha": "0990304",
     "date": "2026-12-31",
@@ -172910,84 +173078,40 @@
      "src/pages/PredictiveDialer.tsx",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "5e4038d",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)",
-    "files": [
-     "src/components/ai/LiveCallAnalysis.tsx",
-     "src/components/compliance/ComplianceRulesPanel.tsx"
-    ]
-   },
-   {
-    "sha": "f3fdd5f",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)",
-    "files": [
-     "src/lib/__tests__/security-alerts-webhook.test.ts",
-     "src/lib/security-alerts-webhook.ts"
-    ]
-   },
-   {
-    "sha": "6c2e9b1",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)",
-    "files": [
-     "src/components/ai/AICallAnalysis.tsx",
-     "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
-     "src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts",
-     "src/components/calls/live-transcription/useLiveTranscription.ts",
-     "src/lib/cabecalhoDoUsuario.ts"
-    ]
-   },
-   {
-    "sha": "6654f8d",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)",
-    "files": [
-     "src/lib/__tests__/dashboard-integration.test.ts",
-     "src/pages/Index.tsx"
-    ]
-   },
-   {
-    "sha": "70e21e2",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)",
-    "files": [
-     "src/components/notifications/UnifiedNotificationDropdown.tsx",
-     "src/hooks/useAlerts.ts"
-    ]
-   },
-   {
-    "sha": "720a6a0",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): auto-discar sai da URL e vira estado da navegacao (E527 52) (#1052)",
-    "files": [
-     "src/components/callbacks/ScheduledCallbacksList.tsx",
-     "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
-     "src/lib/dialerLink.ts",
-     "src/pages/Contacts.tsx",
-     "src/pages/PhoneDialer.tsx",
-     "src/pages/__tests__/Contacts.ligar.test.tsx",
-     "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/Index.tsx",
-    3
+    "docs/auditoria-branches-261231.md",
+    4
    ],
    [
-    "docs/auditoria-branches-261231.md",
-    3
+    "src/components/notifications/UnifiedNotificationDropdown.tsx",
+    2
+   ],
+   [
+    "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useNotifications.ts",
+    2
+   ],
+   [
+    "src/hooks/useSecurityAlertNotifications.ts",
+    2
+   ],
+   [
+    "src/hooks/useSupervisorPanel.ts",
+    2
+   ],
+   [
+    "src/components/gamification/GamificationDashboard.tsx",
+    2
+   ],
+   [
+    "src/pages/VerifyEmail.tsx",
+    2
    ],
    [
     "src/hooks/useCoaching.ts",
@@ -172998,15 +173122,11 @@
     2
    ],
    [
-    "src/hooks/useAlerts.ts",
-    2
-   ],
-   [
-    "src/pages/Contacts.tsx",
-    2
-   ],
-   [
     "src/components/layout/MobileBottomNav.tsx",
+    2
+   ],
+   [
+    "src/pages/Index.tsx",
     2
    ],
    [
@@ -173022,43 +173142,23 @@
     2
    ],
    [
-    "docs/edge-functions/README.md",
+    "src/hooks/__tests__/useNotifications.coverage.test.tsx",
     1
    ],
    [
-    "src/components/calls/ActiveCallBar.tsx",
+    "src/hooks/__tests__/useSupervisorPanel.coverage.test.tsx",
     1
    ],
    [
-    "src/components/contacts/ContactDetailSheet.tsx",
+    "src/components/gamification/GerenciarMedalhas.tsx",
     1
    ],
    [
-    "src/components/network/ExecutiveSummaryDialog.tsx",
+    "src/components/gamification/__tests__/GerenciarMedalhas.test.tsx",
     1
    ],
    [
-    "src/components/network/VoipVoiceQAPanel.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useLiveAssist.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useScorecards.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useChatbot.ts",
-    1
-   ],
-   [
-    "src/hooks/useMeetingSummary.ts",
-    1
-   ],
-   [
-    "src/hooks/useRecordings.ts",
+    "src/hooks/__tests__/useGamification.coverage.test.tsx",
     1
    ]
   ]
