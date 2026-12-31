@@ -93,7 +93,7 @@ registro do que não se deve repetir.
 plataforma. Os demais precisam existir como secret e **não estão em `.env.example`**:
 
 `LOVABLE_API_KEY`, `ELEVENLABS_API_KEY`, `ELEVENLABS_AGENT_ID`, `RESEND_API_KEY`, `FROM_EMAIL`,
-`BITRIX_WEBHOOK_URL`, `ADMIN_EMAIL`, `SIP_SERVER`,
+`ADMIN_EMAIL`, `SIP_SERVER`,
 `SIP_USERNAME`, `SIP_PASSWORD`, `SUPABASE_DB_URL`. (O Teams usa `MS_TENANT_ID`, `MS_CLIENT_ID` e
 `MS_CLIENT_SECRET`, que já estão em `.env.example:103-105`. `WAVOIP_TOKEN` saiu da lista: a edge não usa
 mais secret nenhum.)
