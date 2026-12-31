@@ -36,7 +36,8 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4",
+        // Achado 36: sem altura maxima o rodape de 54 dialogos sai da tela no celular.
+        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg max-h-[90dvh] overflow-y-auto translate-x-[-50%] translate-y-[-50%] gap-4",
         "border border-border/50 bg-card/95 backdrop-blur-xl p-6",
         "shadow-[0_0_40px_-5px_hsl(var(--primary)/0.15),0_25px_50px_-12px_rgb(0_0_0/0.25)]",
         "duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out",
