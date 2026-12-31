@@ -46,7 +46,12 @@ import { ScheduledCallbacksList } from '../ScheduledCallbacksList';
 
 const LocationProbe = () => {
   const location = useLocation();
-  return <div data-testid="rota">{location.pathname + location.search}</div>;
+  return (
+    <div data-testid="rota">
+      {location.pathname + location.search}
+      <span data-testid="estado">{JSON.stringify(location.state ?? null)}</span>
+    </div>
+  );
 };
 
 const renderList = () =>
@@ -58,7 +63,10 @@ const renderList = () =>
   );
 
 const rotaAtual = () => screen.getByTestId('rota').textContent ?? '';
-const params = () => new URLSearchParams(rotaAtual().split('?')[1] ?? '');
+const params = () => {
+  const caminho = screen.getByTestId('rota').firstChild?.textContent ?? '';
+  return new URLSearchParams((caminho.split('?')[1] ?? '').split(String.fromCharCode(123))[0]);
+};
 
 describe('ScheduledCallbacksList - Ligar agora', () => {
   beforeEach(() => vi.clearAllMocks());
@@ -69,7 +77,9 @@ describe('ScheduledCallbacksList - Ligar agora', () => {
 
     await waitFor(() => expect(params().get('number')).toBe('+5511999990001'));
     expect(params().get('nome')).toBe("Maria D'Ávila");
-    expect(params().get('auto')).toBe('1');
+    // Achado 52: a discagem automatica vai no state, nunca na URL.
+    expect(params().get('auto')).toBeNull();
     expect(rotaAtual().startsWith('/?')).toBe(true);
+    expect(screen.getByTestId('estado').textContent).toBe('{"autoDial":true}');
   });
 });

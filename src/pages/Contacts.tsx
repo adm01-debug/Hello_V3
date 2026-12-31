@@ -37,7 +37,7 @@ import { type PageSize } from '@/components/contacts/pagination';
 import { useContatosSync } from '@/components/contacts/useContatosSync';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
-import { dialerUrl } from '@/lib/dialerLink';
+import { dialerTarget } from '@/lib/dialerLink';
 
 const DEFAULT_PAGE_SIZE: PageSize = 24;
 
@@ -180,7 +180,8 @@ const Contacts = () => {
     // O audio sai do SIP do discador (unica instancia que registra o ramal),
     // entao "Ligar" leva o numero para la em vez de criar um estado de chamada
     // sem audio nenhum.
-    navigate(dialerUrl(contact.phone, contact.name, { autoDial: true }));
+    const destino = dialerTarget(contact.phone, contact.name, { autoDial: true });
+    navigate(destino.to, { state: destino.state });
   };
 
   const handleContactClick = (contact: Contact) => {
