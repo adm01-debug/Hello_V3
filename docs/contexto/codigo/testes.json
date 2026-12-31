@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 757,
+ "total": 758,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 621
+  "unit": 622
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 603
+   "arquivos": 604
   },
   {
    "padrao": "tests/",
@@ -705,12 +705,12 @@
   {
    "arquivo": "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 117,
    "testa": [
     "src/components/network/ExecutiveSummaryDialog.tsx",
     "src/hooks/useVoipExecutiveNarrative.ts"
    ],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "src/components/network/__tests__/QualityForecastCard.test.tsx",
@@ -773,6 +773,16 @@
    "testa": [
     "src/components/recordings/MarcaDaTranscricao.tsx",
     "src/hooks/useSituacaoDaTranscricao.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/components/recordings/TextoAntigo.tsx",
+    "src/hooks/useRecordings.ts"
    ],
    "casos": 4
   },
@@ -6294,6 +6304,7 @@
   "src/components/queues/QueueAudioLibrary.tsx": 1,
   "src/components/queues/QueueSkillRequirements.tsx": 1,
   "src/components/recordings/MarcaDaTranscricao.tsx": 1,
+  "src/components/recordings/TextoAntigo.tsx": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
   "src/components/renewals/RenewalDialog.tsx": 1,
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
@@ -6438,7 +6449,7 @@
   "src/hooks/useRateLimitData.ts": 2,
   "src/hooks/useRealtimeHoldAlerts.ts": 2,
   "src/hooks/useReauth.ts": 2,
-  "src/hooks/useRecordings.ts": 2,
+  "src/hooks/useRecordings.ts": 3,
   "src/hooks/useRedactionLog.ts": 2,
   "src/hooks/useRenewals.ts": 3,
   "src/hooks/useRingGroups.ts": 1,

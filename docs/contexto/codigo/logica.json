@@ -419,7 +419,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 265,
+   "usado_por": 266,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -438,6 +438,7 @@
     "components/network",
     "components/notification-center",
     "components/queue-alerts",
+    "components/recordings",
     "components/settings",
     "contexts",
     "hooks",
@@ -1735,7 +1736,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 208,
+   "usado_por": 209,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -1754,6 +1755,7 @@
     "components/layout",
     "components/network",
     "components/queue-alerts",
+    "components/recordings",
     "components/settings",
     "contexts",
     "hooks",
@@ -2240,7 +2242,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 102,
+   "usado_por": 101,
    "usado_por_modulos": [
     "components/accounts",
     "components/admin",

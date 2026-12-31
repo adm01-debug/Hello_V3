@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "34dcc67f99f208830769cce847e2cd58faad65a9",
+  "commit": "a04f763a5f0d239ba0fd73e93640253f923878fe",
   "branch": "main",
-  "data_commit": "2026-12-30T22:35:05-03:00",
+  "data_commit": "2026-12-30T22:39:00-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a04f763",
+    "data": "2026-12-30",
+    "assunto": "fix: lead captado mantem a protecao da 120000 (a 153000 desfazia a #1014) (#1018)"
+   },
+   {
+    "sha": "c016d36",
+    "data": "2026-12-30",
+    "assunto": "feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)"
+   },
+   {
+    "sha": "42cbf4c",
+    "data": "2026-12-30",
+    "assunto": "fix: tela nao baixa arquivo (E163) em tres telas (#1021)"
+   },
    {
     "sha": "34dcc67",
     "data": "2026-12-30",
@@ -116,28 +131,13 @@
     "sha": "7bd3267",
     "data": "2026-12-30",
     "assunto": "fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)"
-   },
-   {
-    "sha": "476ee87",
-    "data": "2026-12-30",
-    "assunto": "chore(deps): framer-motion 12 para 15 (#1006)"
-   },
-   {
-    "sha": "6da20e0",
-    "data": "2026-12-30",
-    "assunto": "chore(deps): lucide-react 0.577 para 1.96 (#1007)"
-   },
-   {
-    "sha": "85cecfb",
-    "data": "2026-12-30",
-    "assunto": "chore(deps): typescript-eslint 8.76 para 8.77 (#1005)"
    }
   ],
-  "arquivos_mudados_7d": 587,
+  "arquivos_mudados_7d": 594,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 281
+    "mudancas": 279
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 108
+    "mudancas": 105
    },
    {
     "pasta": "src/lib/__tests__",
@@ -156,16 +156,16 @@
     "mudancas": 75
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 62
-   },
-   {
     "pasta": "docs/edge-functions/README.md",
     "mudancas": 61
    },
    {
+    "pasta": "src/pages/__tests__",
+    "mudancas": 60
+   },
+   {
     "pasta": "src/components/calls",
-    "mudancas": 54
+    "mudancas": 52
    },
    {
     "pasta": "src/components/admin",
@@ -185,11 +185,11 @@
    },
    {
     "pasta": "src/components/network",
-    "mudancas": 29
+    "mudancas": 31
    },
    {
     "pasta": "src/components/dialer",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "pasta": "src/components/compliance",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 108
+    "mudancas": 105
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -254,6 +254,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/Recordings.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "inventario/estado/banco.json",
     "mudancas": 7
    },
@@ -266,14 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/hooks/useSipCall.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/Recordings.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 6
    },
@@ -282,11 +278,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "arquivo": "src/hooks/useSipCall.ts",
     "mudancas": 6
    },
    {
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/analyze-sentiment/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2524,
-  "arquivos_codigo": 1750,
-  "linhas_codigo": 233227,
+  "arquivos_total": 2527,
+  "arquivos_codigo": 1752,
+  "linhas_codigo": 233261,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 88,
-  "componentes": 463,
-  "hooks": 218,
+  "componentes": 464,
+  "hooks": 219,
   "edge_functions": 100,
   "tabelas": 191,
   "migrations": 409,
   "cron_jobs": 36,
-  "testes": 757,
+  "testes": 758,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 162
@@ -419,8 +419,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 420,
-   "linhas": 49575
+   "arquivos": 422,
+   "linhas": 49622
   },
   "src/contexts": {
    "arquivos": 7,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 178,
-   "linhas": 27741
+   "linhas": 27728
   },
   "src/routes": {
    "arquivos": 5,

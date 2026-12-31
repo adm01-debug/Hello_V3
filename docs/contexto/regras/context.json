@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "34dcc67f99f208830769cce847e2cd58faad65a9",
+  "sha": "a04f763a5f0d239ba0fd73e93640253f923878fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 01:43 UTC",
-  "files_total": 2574,
-  "code_files": 2313,
-  "code_lines": 289343
+  "generated_at": "2026-12-31 01:50 UTC",
+  "files_total": 2577,
+  "code_files": 2316,
+  "code_lines": 289578
  },
  "version": "1.3.2",
- "facts_hash": "e2795261d8a78c19",
+ "facts_hash": "2098ded398eeacb7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,8 +220,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 912,
-   ".tsx": 775,
-   ".sql": 562,
+   ".tsx": 777,
+   ".sql": 563,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -26014,6 +26014,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/voltas/20261229_atendente_por_codigo.sql"
+   },
+   {
+    "name": "z_lead_captado_publica",
+    "when": "AFTER INSERT OR UPDATE OF CONTACT_ID",
+    "table": "call_sessions",
+    "function": "publica_lead_captado",
+    "condition": "new.direction = 'inbound' and new.contact_id is null",
+    "each": "row",
+    "src": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
    }
   ],
   "functions": {
@@ -30564,6 +30573,17 @@
      "v_current_date",
      "v_is_holiday"
     ]
+   },
+   "publica_lead_captado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_telefone text := regexp_replace(coalesce(new.caller_phone, ''), '\\D', '', 'g'); v_ids jsonb; begin if new.direction is distinct from 'inbound' or new.contact_id is not null or length(v_telefone) < 10 then return new; end if; v_ids := jsonb_build_object( 'lead_captado_id', new.id::text, 'hello_call_session_id', new.id::text ); perform public.eventos_publicar( 'lead.captado', 'hello', jsonb_build_object( 'captado_em', to_char(new.started_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"'), 'origem_sistema', 'hello', 'canal', 'telefone', 'telefone', v_telefone, 'campanha', 'ligacao-recebida', 'nome', nullif(btrim(coalesce(new.caller_name, '')), '') ), v_ids, 'lead:' || new.id::text | …",
+    "raises": [],
+    "tables": []
    },
    "graphql": {
     "args": "",
@@ -35507,6 +35527,7 @@
    "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
    "supabase/voltas/20261230_lead_captado_do_hello.sql",
    "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
+   "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
    "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "src/integrations/supabase/types.ts"
@@ -39404,6 +39425,14 @@
     "src": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "publica_ligacao_registrada",
@@ -41114,6 +41143,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
    }
   ],
   "raises": [
@@ -42610,7 +42647,7 @@
     "rpc_transitive": [
      "get_agent_financial_leaderboard"
     ],
-    "deps_count": 16
+    "deps_count": 15
    },
    {
     "path": "",
@@ -43158,10 +43195,12 @@
      "transcribe-recording"
     ],
     "rpc_transitive": [
+     "ligacoes_com_texto",
      "log_audit_event",
-     "minha_equipe"
+     "minha_equipe",
+     "transcricao_antiga"
     ],
-    "deps_count": 30
+    "deps_count": 31
    },
    {
     "path": "",
@@ -46323,7 +46362,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 420,
+  "components_count": 422,
   "hooks": [
    {
     "name": "useContacts",
@@ -46356,6 +46395,10 @@
    {
     "name": "useQueueMetricsSettings",
     "file": "src/components/queue-alerts/useQueueMetricsSettings.ts"
+   },
+   {
+    "name": "useLigacoesComTexto",
+    "file": "src/components/recordings/TextoAntigo.tsx"
    },
    {
     "name": "useKeyboardNavigation",
@@ -47631,8 +47674,8 @@
   },
   {
    "module": "src/components",
-   "files": 420,
-   "lines": 49575,
+   "files": 422,
+   "lines": 49622,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48400,7 +48443,7 @@
   {
    "module": "src/pages",
    "files": 178,
-   "lines": 27741,
+   "lines": 27728,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -48871,7 +48914,7 @@
   {
    "module": "supabase/migrations",
    "files": 409,
-   "lines": 33343,
+   "lines": 33373,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48993,7 +49036,7 @@
   {
    "module": "supabase/tests",
    "files": 113,
-   "lines": 14277,
+   "lines": 14318,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49084,8 +49127,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 27,
-   "lines": 1277,
+   "files": 28,
+   "lines": 1407,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49117,6 +49160,7 @@
     "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
     "supabase/voltas/20261230_lead_captado_do_hello.sql",
     "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
+    "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
     "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
    ]
@@ -52923,6 +52967,9 @@
    "ligacoes_arquivadas": [
     "src/hooks/useArquivarLigacao.ts"
    ],
+   "ligacoes_com_texto": [
+    "src/components/recordings/TextoAntigo.tsx"
+   ],
    "log_audit_event": [
     "src/components/settings/SystemMaintenancePanel.tsx",
     "src/hooks/__tests__/useSecurityHooks.test.ts",
@@ -52985,6 +53032,9 @@
    ],
    "tools_rpc": [
     "scripts/ai-context/gerar.unit.mjs"
+   ],
+   "transcricao_antiga": [
+    "src/components/recordings/TextoAntigo.tsx"
    ],
    "transcricao_concluir": [
     "supabase/functions/transcribe-recording/transcrever.ts"
@@ -56070,10 +56120,6 @@
    },
    {
     "file": "src/components/network/ExecutiveSummaryDialog.tsx",
-    "msg": "Falha ao gerar PDF"
-   },
-   {
-    "file": "src/components/network/ExecutiveSummaryDialog.tsx",
     "msg": "Não foi possível copiar"
    },
    {
@@ -58309,6 +58355,10 @@
     "text": "Uma faixa desativada depois de salva não pode permanecer selecionada."
    },
    {
+    "file": "src/components/recordings/TranscriptionDialog.tsx",
+    "text": "* Omitido quando a leitura nao pode gerar analise paga: o botao nao aparece. */"
+   },
+   {
     "file": "src/contexts/SipContext.tsx",
     "text": "painel nao pode mostrar a chamada como transferida."
    },
@@ -59722,6 +59772,10 @@
    },
    {
     "file": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+    "text": "chave de negocio `lead:<id da sessao>:captado`: a mesma ligacao reenviada"
+   },
+   {
+    "file": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
     "text": "chave de negocio `lead:<id da sessao>:captado`: a mesma ligacao reenviada"
    }
   ],
@@ -68334,6 +68388,11 @@
     "value": "'__none__'"
    },
    {
+    "file": "src/components/recordings/TextoAntigo.tsx",
+    "name": "POR_PEDIDO",
+    "value": "200"
+   },
+   {
     "file": "src/components/ui/sidebar.tsx",
     "name": "SIDEBAR_COOKIE_MAX_AGE",
     "value": "60"
@@ -75501,10 +75560,6 @@
     "line": ".lte('scheduled_at', new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString())"
    },
    {
-    "file": "src/components/financial/AgentFinancialLeaderboard.tsx",
-    "line": "setTimeout(() => URL.revokeObjectURL(url), 1000);"
-   },
-   {
     "file": "src/components/gamification/AchievementCelebration.tsx",
     "line": "const timer = setTimeout(() => { handleClose(); }, 5000);"
    },
@@ -75851,10 +75906,6 @@
    {
     "file": "src/lib/webauthn/webauthn-utils.ts",
     "line": "timeout: 60000,"
-   },
-   {
-    "file": "src/pages/FinancialImpact.tsx",
-    "line": "setTimeout(() => URL.revokeObjectURL(url), 1000);"
    },
    {
     "file": "src/pages/HoldAlerts.tsx",
@@ -77934,7 +77985,7 @@
    },
    {
     "file": "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
-    "name": "ExecutiveSummaryDialog - seletor de formato e PDF (etapa 307)"
+    "name": "ExecutiveSummaryDialog - seletor de formato (etapa 307) e E163 sem download"
    },
    {
     "file": "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
@@ -77946,11 +77997,7 @@
    },
    {
     "file": "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
-    "name": "o PDF achata a marcacao quando o formato e markdown"
-   },
-   {
-    "file": "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
-    "name": "o PDF em texto puro usa o summary como veio da edge"
+    "name": "nao oferece download: sem botao de PDF, sem jsPDF, so ler e copiar"
    },
    {
     "file": "src/components/network/__tests__/QualityForecastCard.test.tsx",
@@ -78071,6 +78118,30 @@
    {
     "file": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
     "name": "banco sem a tabela liberada: a lista segue sem marca"
+   },
+   {
+    "file": "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+    "name": "TextoAntigo"
+   },
+   {
+    "file": "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+    "name": "abre as falas, sem oferecer a análise paga"
+   },
+   {
+    "file": "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+    "name": "recusa %s: diz por quê"
+   },
+   {
+    "file": "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+    "name": "useLigacoesComTexto"
+   },
+   {
+    "file": "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+    "name": "pergunta só pelas antigas"
+   },
+   {
+    "file": "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+    "name": "banco sem a função: a lista segue sem o botão"
    },
    {
     "file": "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx",
@@ -106299,6 +106370,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/voltas/20261229_atendente_por_codigo.sql"
+   },
+   {
+    "name": "z_lead_captado_publica",
+    "when": "AFTER INSERT OR UPDATE OF CONTACT_ID",
+    "table": "call_sessions",
+    "function": "publica_lead_captado",
+    "condition": "new.direction = 'inbound' and new.contact_id is null",
+    "each": "row",
+    "src": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
    }
   ],
   "db_functions": {
@@ -110849,6 +110929,17 @@
      "v_current_date",
      "v_is_holiday"
     ]
+   },
+   "publica_lead_captado": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_telefone text := regexp_replace(coalesce(new.caller_phone, ''), '\\D', '', 'g'); v_ids jsonb; begin if new.direction is distinct from 'inbound' or new.contact_id is not null or length(v_telefone) < 10 then return new; end if; v_ids := jsonb_build_object( 'lead_captado_id', new.id::text, 'hello_call_session_id', new.id::text ); perform public.eventos_publicar( 'lead.captado', 'hello', jsonb_build_object( 'captado_em', to_char(new.started_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"'), 'origem_sistema', 'hello', 'canal', 'telefone', 'telefone', v_telefone, 'campanha', 'ligacao-recebida', 'nome', nullif(btrim(coalesce(new.caller_name, '')), '') ), v_ids, 'lead:' || new.id::text | …",
+    "raises": [],
+    "tables": []
    },
    "graphql": {
     "args": "",
@@ -117532,6 +117623,7 @@
    "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
    "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
    "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
+   "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
    "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -117710,6 +117802,7 @@
    "process_audit_log",
    "promo_tarefas_agenda_saude",
    "publica_contato_registrado",
+   "publica_lead_captado",
    "publica_ligacao_registrada",
    "purgar_cron_job_run_details",
    "purgar_logs_por_classe",
@@ -121517,6 +121610,14 @@
     "src": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "publica_ligacao_registrada",
@@ -123227,6 +123328,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_lead_captado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
    }
   ],
   "guards": [
@@ -125143,6 +125252,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `ligacoes_com_texto` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/components/recordings/TextoAntigo.tsx"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `nome` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/supabase_snapshot/snapshot.py"
@@ -125167,6 +125283,13 @@
     "msg": "RPC `tools_rpc` chamada mas não definida nas migrations/types",
     "where": [
      "scripts/ai-context/gerar.unit.mjs"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `transcricao_antiga` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/components/recordings/TextoAntigo.tsx"
     ]
    },
    {
@@ -130927,12 +131050,9 @@
   },
   "src/components/financial/AgentFinancialLeaderboard.tsx": {
    "path": "src/components/financial/AgentFinancialLeaderboard.tsx",
-   "lines": 117,
+   "lines": 92,
    "exports": [
     "function AgentFinancialLeaderboard"
-   ],
-   "temporal": [
-    "setTimeout(() => URL.revokeObjectURL(url), 1000);"
    ]
   },
   "src/components/gamification/AchievementCelebration.tsx": {
@@ -131360,12 +131480,11 @@
   },
   "src/components/network/ExecutiveSummaryDialog.tsx": {
    "path": "src/components/network/ExecutiveSummaryDialog.tsx",
-   "lines": 166,
+   "lines": 132,
    "exports": [
     "const ExecutiveSummaryDialog"
    ],
    "errors": [
-    "Falha ao gerar PDF",
     "Não foi possível copiar"
    ]
   },
@@ -131641,14 +131760,17 @@
   },
   "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx": {
    "path": "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
-   "lines": 136,
+   "lines": 117,
    "is_test": true,
+   "rule_comments": [
+    "E163 (regra do dono): tela nao baixa arquivo. O botao de PDF saiu; o que fica e",
+    "ler na tela e copiar. Este teste guarda a regra para ela nao voltar sem ordem."
+   ],
    "tests": [
-    "ExecutiveSummaryDialog - seletor de formato e PDF (etapa 307)",
+    "ExecutiveSummaryDialog - seletor de formato (etapa 307) e E163 sem download",
     "renderiza markdown como formatacao, nao como asteriscos",
     "o seletor Texto puro pede o formato plain a edge e mostra o texto cru",
-    "o PDF achata a marcacao quando o formato e markdown",
-    "o PDF em texto puro usa o summary como veio da edge"
+    "nao oferece download: sem botao de PDF, sem jsPDF, so ler e copiar"
    ]
   },
   "src/components/network/__tests__/QualityForecastCard.test.tsx": {
@@ -132349,9 +132471,33 @@
     "function MarcaDaTranscricao"
    ]
   },
+  "src/components/recordings/TextoAntigo.tsx": {
+   "path": "src/components/recordings/TextoAntigo.tsx",
+   "lines": 70,
+   "exports": [
+    "function useLigacoesComTexto",
+    "function TextoAntigo"
+   ],
+   "rpc": [
+    "ligacoes_com_texto",
+    "transcricao_antiga"
+   ],
+   "params": [
+    {
+     "name": "POR_PEDIDO",
+     "value": "200"
+    }
+   ],
+   "hooks": [
+    "useLigacoesComTexto"
+   ]
+  },
   "src/components/recordings/TranscriptionDialog.tsx": {
    "path": "src/components/recordings/TranscriptionDialog.tsx",
-   "lines": 222
+   "lines": 223,
+   "rule_comments": [
+    "* Omitido quando a leitura nao pode gerar analise paga: o botao nao aparece. */"
+   ]
   },
   "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx": {
    "path": "src/components/recordings/__tests__/MarcaDaTranscricao.test.tsx",
@@ -132365,6 +132511,23 @@
     "useSituacaoDaTranscricao",
     "junta os pedidos de 100 em 100",
     "banco sem a tabela liberada: a lista segue sem marca"
+   ]
+  },
+  "src/components/recordings/__tests__/TextoAntigo.test.tsx": {
+   "path": "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "rule_comments": [
+    "* O texto da ligação antiga abre pela porta do banco, e quem não pode ler recebe o motivo. */"
+   ],
+   "doc": "O texto da ligação antiga abre pela porta do banco, e quem não pode ler recebe o motivo.",
+   "tests": [
+    "TextoAntigo",
+    "abre as falas, sem oferecer a análise paga",
+    "recusa %s: diz por quê",
+    "useLigacoesComTexto",
+    "pergunta só pelas antigas",
+    "banco sem a função: a lista segue sem o botão"
    ]
   },
   "src/components/recordings/__tests__/TranscriptionDialog.a11y.test.tsx": {
@@ -151727,12 +151890,9 @@
   },
   "src/pages/FinancialImpact.tsx": {
    "path": "src/pages/FinancialImpact.tsx",
-   "lines": 153,
+   "lines": 131,
    "exports": [
     "function FinancialImpact"
-   ],
-   "temporal": [
-    "setTimeout(() => URL.revokeObjectURL(url), 1000);"
    ]
   },
   "src/pages/ForgotPassword.tsx": {
@@ -152516,7 +152676,7 @@
   },
   "src/pages/Recordings.tsx": {
    "path": "src/pages/Recordings.tsx",
-   "lines": 200,
+   "lines": 209,
    "exports": [
     "function Recordings"
    ],
@@ -169410,10 +169570,11 @@
   },
   "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql": {
    "path": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
-   "lines": 108,
+   "lines": 138,
    "rule_comments": [
     "chave de negocio `lead:<id da sessao>:captado`: a mesma ligacao reenviada"
-   ]
+   ],
+   "uses_service_role": true
   },
   "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql": {
    "path": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
@@ -169930,7 +170091,7 @@
   },
   "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql": {
    "path": "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
-   "lines": 141,
+   "lines": 182,
    "is_test": true,
    "temporal": [
     "'Sonda', 'completed', 'inbound', now() - interval '8 min');",
@@ -169938,6 +170099,7 @@
     "'inbound', now() - interval '4 min'",
     "'inbound', now() - interval '6 min');",
     "'inbound', now() - interval '7 min');",
+    "'inbound', now() - interval '9 min');",
     "'outbound', now() - interval '5 min');"
    ]
   },
@@ -170370,6 +170532,13 @@
    "path": "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "lines": 17
   },
+  "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql": {
+   "path": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
+   "lines": 130,
+   "rule_comments": [
+    "chave de negocio `lead:<id da sessao>:captado`: a mesma ligacao reenviada"
+   ]
+  },
   "supabase/voltas/20261230_sessao_revogada_de_verdade.sql": {
    "path": "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
    "lines": 7
@@ -170682,10 +170851,45 @@
   }
  },
  "git": {
-  "sha": "34dcc67f99f208830769cce847e2cd58faad65a9",
+  "sha": "a04f763a5f0d239ba0fd73e93640253f923878fe",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a04f763",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix: lead captado mantem a protecao da 120000 (a 153000 desfazia a #1014) (#1018)",
+    "files": [
+     "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+     "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
+     "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
+    ]
+   },
+   {
+    "sha": "c016d36",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)",
+    "files": [
+     "src/components/recordings/TextoAntigo.tsx",
+     "src/components/recordings/TranscriptionDialog.tsx",
+     "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+     "src/pages/Recordings.tsx"
+    ]
+   },
+   {
+    "sha": "42cbf4c",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix: tela nao baixa arquivo (E163) em tres telas (#1021)",
+    "files": [
+     "src/components/financial/AgentFinancialLeaderboard.tsx",
+     "src/components/network/ExecutiveSummaryDialog.tsx",
+     "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
+     "src/pages/FinancialImpact.tsx"
+    ]
+   },
    {
     "sha": "34dcc67",
     "date": "2026-12-30",
@@ -171038,100 +171242,6 @@
      "supabase/functions/_shared/testing/backend-falso.ts",
      "supabase/functions/verify-voice/__tests__/papel.test.ts"
     ]
-   },
-   {
-    "sha": "271c8a5",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "test: tipos do teste de papel em verify-voice (E196) (#997)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "supabase/functions/_shared/auth.ts",
-     "supabase/functions/_shared/testing/backend-falso.ts",
-     "supabase/functions/approve-password-reset/__tests__/contrato.test.ts",
-     "supabase/functions/approve-password-reset/index.ts",
-     "supabase/functions/check-goals/__tests__/papel.test.ts",
-     "supabase/functions/check-goals/handler.ts",
-     "supabase/functions/check-goals/index.ts",
-     "supabase/functions/compute-deal-health/__tests__/contrato.test.ts",
-     "supabase/functions/compute-deal-health/__tests__/papel.test.ts",
-     "supabase/functions/compute-deal-health/handler.ts",
-     "supabase/functions/compute-deal-health/index.ts",
-     "supabase/functions/database-backup/__tests__/papel.test.ts",
-     "supabase/functions/database-backup/handler.ts",
-     "supabase/functions/database-backup/index.ts",
-     "supabase/functions/database-cleanup/__tests__/papel.test.ts",
-     "supabase/functions/database-cleanup/__tests__/registros.test.ts",
-     "supabase/functions/database-cleanup/handler.ts",
-     "supabase/functions/database-cleanup/index.ts",
-     "supabase/functions/enforce-sla/__tests__/index.test.ts",
-     "supabase/functions/enforce-sla/handler.ts",
-     "supabase/functions/enforce-sla/index.ts",
-     "supabase/functions/enroll-voice/__tests__/contrato.test.ts",
-     "supabase/functions/enroll-voice/__tests__/papel.test.ts",
-     "supabase/functions/enroll-voice/handler.ts",
-     "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-     "supabase/functions/export-data-lake/handler.ts",
-     "supabase/functions/ldap-sync/__tests__/contrato.test.ts",
-     "supabase/functions/ldap-sync/handler.ts",
-     "supabase/functions/record-consent/__tests__/contrato.test.ts",
-     "supabase/functions/record-consent/__tests__/index.test.ts",
-     "supabase/functions/record-consent/__tests__/papel.test.ts",
-     "supabase/functions/record-consent/handler.ts",
-     "supabase/functions/record-consent/index.ts",
-     "supabase/functions/send-survey/__tests__/contrato.test.ts",
-     "supabase/functions/send-survey/handler.ts",
-     "supabase/functions/send-survey/index.ts",
-     "supabase/functions/sip-config/handler.ts",
-     "supabase/functions/translate-summary/__tests__/papel.test.ts",
-     "supabase/functions/translate-summary/handler.ts",
-     "supabase/functions/translate-summary/index.ts",
-     "supabase/functions/validate-ip/__tests__/papel.test.ts",
-     "supabase/functions/validate-ip/handler.ts",
-     "supabase/functions/validate-ip/index.ts",
-     "supabase/functions/verify-voice/__tests__/contrato.test.ts",
-     "supabase/functions/verify-voice/__tests__/papel.test.ts",
-     "supabase/functions/verify-voice/handler.ts",
-     "supabase/functions/voice-command/__tests__/papel.test.ts",
-     "supabase/functions/voice-command/handler.ts",
-     "supabase/functions/voice-command/index.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
-     "supabase/functions/voip-executive-narrative/__tests__/index.test.ts",
-     "supabase/functions/voip-quality-alerts-summary/__tests__/index.test.ts",
-     "supabase/functions/voip-sla-report/__tests__/index.test.ts",
-     "supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts",
-     "supabase/functions/voip-trunks-healthcheck/index.test.ts",
-     "supabase/functions/voip-trunks-healthcheck/index.ts",
-     "supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts",
-     "supabase/functions/voip-trunks-manage/handler.ts"
-    ]
-   },
-   {
-    "sha": "4885b2f",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(discador): mostra falha de leitura em vez de tela vazia (E162) (#991)",
-    "files": [
-     "src/components/dialer/DialerControlPanel.tsx",
-     "src/components/dialer/PredictiveDialerPanel.tsx",
-     "src/components/dialer/__tests__/DialerControlPanel.audio.test.tsx",
-     "src/components/dialer/__tests__/PredictiveDialerPanel.erroLeitura.test.tsx",
-     "src/hooks/usePredictiveDialer.ts",
-     "src/pages/PredictiveDialer.tsx",
-     "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx"
-    ]
-   },
-   {
-    "sha": "6d70f02",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat: prova no ar que a resposta do ramal nao traz a senha (#988)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/prova-ramal.yml",
-     "scripts/ci/__tests__/prova-ramal.test.mjs",
-     "scripts/ci/prova-ramal.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -171148,44 +171258,60 @@
     4
    ],
    [
-    "docs/edge-functions/README.md",
-    3
+    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+    2
    ],
    [
-    ".github/workflows/ci.yml",
-    3
+    "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
+    2
    ],
    [
     "docs/garimpo/INVENTARIO.md",
     2
    ],
    [
-    "supabase/functions/translate-summary/handler.ts",
+    "docs/edge-functions/README.md",
     2
    ],
    [
-    "supabase/functions/voice-command/handler.ts",
+    ".github/workflows/ci.yml",
     2
    ],
    [
-    "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-    2
+    "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
+    1
    ],
    [
-    "supabase/functions/export-data-lake/handler.ts",
-    2
+    "src/components/recordings/TextoAntigo.tsx",
+    1
    ],
    [
-    "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
-    2
+    "src/components/recordings/TranscriptionDialog.tsx",
+    1
    ],
    [
-    "supabase/functions/_shared/testing/backend-falso.ts",
-    2
+    "src/components/recordings/__tests__/TextoAntigo.test.tsx",
+    1
    ],
    [
-    "supabase/functions/verify-voice/__tests__/papel.test.ts",
-    2
+    "src/pages/Recordings.tsx",
+    1
+   ],
+   [
+    "src/components/financial/AgentFinancialLeaderboard.tsx",
+    1
+   ],
+   [
+    "src/components/network/ExecutiveSummaryDialog.tsx",
+    1
+   ],
+   [
+    "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
+    1
+   ],
+   [
+    "src/pages/FinancialImpact.tsx",
+    1
    ],
    [
     "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
@@ -171197,22 +171323,6 @@
    ],
    [
     "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
-    1
-   ],
-   [
-    "supabase/tests/cron_watchdog_rls_test.sql",
-    1
-   ],
-   [
-    "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
     1
    ]
   ]

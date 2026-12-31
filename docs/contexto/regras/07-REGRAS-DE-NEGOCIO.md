@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34dcc67f99` · branch `main` · 2026-12-31 01:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a04f763a5f` · branch `main` · 2026-12-31 01:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -778,6 +778,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | z_ligacao_registrada_publica | AFTER INSERT OR UPDATE OF STATUS | `call_sessions` | `publica_ligacao_registrada` | `new.status in ('completed', 'missed', 'abandoned') and new.origem_sistema is distinct from 'bitrix'` |
 | registro_guarda_anterior | AFTER UPDATE | `login_attempts` | `audit_table_change` | `old.* is distinct from new.*` |
 | ligacao_atendente_fixo | BEFORE UPDATE OF ATENDENTE_REF | `call_sessions` | `ligacao_define_atendente` |  |
+| z_lead_captado_publica | AFTER INSERT OR UPDATE OF CONTACT_ID | `call_sessions` | `publica_lead_captado` | `new.direction = 'inbound' and new.contact_id is null` |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
@@ -2315,6 +2316,7 @@ _nenhum item encontrado_
 | `NONE` | `'__none__'` | `src/components/queues/QueueAudioSlotSelect.tsx` |
 | `NO_OVERFLOW` | `'__none__'` | `src/components/queues/QueueFormDialog.tsx` |
 | `NO_SKILL` | `'__none__'` | `src/components/queues/QueueSkillRequirements.tsx` |
+| `POR_PEDIDO` | `200` | `src/components/recordings/TextoAntigo.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
@@ -2548,7 +2550,6 @@ _nenhum item encontrado_
 | `const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/components/executive/MultilingualDashboardCard.tsx` |
 | `const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/components/executive/OutboundComplianceCard.tsx` |
 | `.lte('scheduled_at', new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString())` | `src/components/executive/PendingFollowupsCard.tsx` |
-| `setTimeout(() => URL.revokeObjectURL(url), 1000);` | `src/components/financial/AgentFinancialLeaderboard.tsx` |
 | `const timer = setTimeout(() => { handleClose(); }, 5000);` | `src/components/gamification/AchievementCelebration.tsx` |
 | `const timer = setTimeout(() => setOpen(true), 2000);` | `src/components/layout/OnboardingWizard.tsx` |
 | `window.setTimeout(() => finish(0), 5000);` | `src/components/queues/QueueAudioLibrary.tsx` |
@@ -2636,7 +2637,6 @@ _nenhum item encontrado_
 | `const d = new Date(Date.now() - i * 24 * 60 * 60 * 1000);` | `src/lib/webhook-health-utils.ts` |
 | `return 30 * 60 * 1000; // 30 minutes default` | `src/lib/session/index.ts` |
 | `timeout: 60000,` | `src/lib/webauthn/webauthn-utils.ts` |
-| `setTimeout(() => URL.revokeObjectURL(url), 1000);` | `src/pages/FinancialImpact.tsx` |
 | `from: subDays(new Date(), 7),` | `src/pages/HoldAlerts.tsx` |
 | `const timeout = setTimeout(resolve, 5000);` | `src/pages/NetworkDiagnostics.tsx` |
 | `setTimeout(() => setCopied(false), 2000);` | `src/pages/QRProvisioning.tsx` |
@@ -2987,7 +2987,6 @@ _nenhum item encontrado_
 |  className= | `src/components/gamification/AgentGoalsProgress.tsx` |
 | Não foi possível encerrar a sessão | `src/components/layout/CommandPalette.tsx` |
 | Falha ao carregar ranking de agentes | `src/components/network/AgentQualityRanking.tsx` |
-| Falha ao gerar PDF | `src/components/network/ExecutiveSummaryDialog.tsx` |
 | Não foi possível copiar | `src/components/network/ExecutiveSummaryDialog.tsx` |
 | Falha ao marcar alertas como lidos | `src/components/network/QualityAlertsCard.tsx` |
 | Não foi possível carregar alertas de qualidade | `src/components/network/QualityAlertsCard.tsx` |
@@ -3180,7 +3179,8 @@ _nenhum item encontrado_
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
-| … +298 linhas — lista completa em `context.json` | |
+| Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
+| … +297 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3233,7 +3233,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5452 testes em 632 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5457 testes em 633 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3537,7 +3537,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
 | `src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx` | 7 | useRealtimeHoldAlerts · initializes and fetches unread count · toggles notifications on and off · requests browser notification permission … |
 | `src/hooks/__tests__/useRoutingRules.coverage.test.tsx` | 7 | useRoutingRules (coverage) · loads rules · rules fetch error · upsert success … |
-| … +332 linhas — lista completa em `context.json` | | |
+| … +333 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3748,6 +3748,7 @@ _nenhum item encontrado_
 | antigo não existe mais no servidor. Este limite dá uma segunda chance (rede | `src/components/navigation/RouteSuspenseFallback.tsx` |
 | Lógica de auto-apply: apenas critical + function (categoria infra implícita) | `src/components/network/VoipRecommendationsPanel.tsx` |
 | Uma faixa desativada depois de salva não pode permanecer selecionada. | `src/components/queues/QueueAudioSlotSelect.tsx` |
+| * Omitido quando a leitura nao pode gerar analise paga: o botao nao aparece. */ | `src/components/recordings/TranscriptionDialog.tsx` |
 | painel nao pode mostrar a chamada como transferida. | `src/contexts/SipContext.tsx` |
 | Teto explicito: sem .limit() o PostgREST devolve no maximo 1000 linhas e o painel | `src/hooks/useActiveCallsRealtime.ts` |
 | ').eq('status', 'active').order('started_at', { ascending: false }).limit(ACTIVE_ROWS_LIMIT); | `src/hooks/useActiveCallsRealtime.ts` |
@@ -4025,5 +4026,4 @@ _nenhum item encontrado_
 | por conta e por endereco (login_reservar): pedidos ao mesmo tempo nao passam do limite; | `supabase/functions/login-attempt/index.ts` |
 | O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts | `supabase/functions/login-attempt/schema.ts` |
 | // O criterio de "@" e proposital: NAO use `.email()` aqui. A regra do Zod recusa | `supabase/functions/login-attempt/schema.ts` |
-| 422 { code: "VALIDATION_ERROR", message: "Validation failed", fields } de | `supabase/functions/notify-blocked-ip/index.ts` |
-| … +76 linhas — lista completa em `context.json` | |
+| … +78 linhas — lista completa em `context.json` | |

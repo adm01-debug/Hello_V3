@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 463,
+ "total": 464,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -2612,7 +2612,7 @@
     "AgentFinancialLeaderboard"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 92,
    "dominio": "components/financial",
    "hooks_locais": [
     "useAgentFinancialLeaderboard"
@@ -3025,7 +3025,7 @@
     "ExecutiveSummaryDialog"
    ],
    "export_default": null,
-   "linhas": 166,
+   "linhas": 132,
    "dominio": "components/network",
    "hooks_locais": [
     "useVoipExecutiveNarrative"
@@ -3747,17 +3747,33 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/recordings/TextoAntigo.tsx",
+   "exports": [
+    "TextoAntigo"
+   ],
+   "export_default": null,
+   "linhas": 70,
+   "dominio": "components/recordings",
+   "hooks_locais": [
+    "useLigacoesComTexto"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/recordings/TranscriptionDialog.tsx",
    "exports": [
     "TranscriptionDialog"
    ],
    "export_default": null,
-   "linhas": 222,
+   "linhas": 223,
    "dominio": "components/recordings",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -4397,7 +4413,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 255,
+   "usado_por": 254,
    "orfao": false
   },
   {
@@ -6146,7 +6162,7 @@
     "FinancialImpact"
    ],
    "export_default": "FinancialImpact",
-   "linhas": 153,
+   "linhas": 131,
    "dominio": "pages",
    "hooks_locais": [
     "useFinancialImpact",
@@ -6824,9 +6840,10 @@
     "Recordings"
    ],
    "export_default": "Recordings",
-   "linhas": 200,
+   "linhas": 209,
    "dominio": "pages",
    "hooks_locais": [
+    "useLigacoesComTexto",
     "usePageTitle",
     "useRecordings",
     "useSituacaoDaTranscricao"

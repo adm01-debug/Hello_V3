@@ -2451,7 +2451,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 15
   },
   {
    "protegida": false,
@@ -4038,6 +4038,7 @@
     "useAuditLog",
     "useCallback",
     "useEffect",
+    "useLigacoesComTexto",
     "useMemo",
     "useMinhaEquipe",
     "usePageTitle",
@@ -4050,6 +4051,7 @@
    ],
    "hooks_locais": [
     "useAuditLog",
+    "useLigacoesComTexto",
     "useMinhaEquipe",
     "usePageTitle",
     "useRecordings",
@@ -4060,8 +4062,10 @@
     "gravacoes_lista"
    ],
    "rpcs": [
+    "ligacoes_com_texto",
     "log_audit_event",
-    "minha_equipe"
+    "minha_equipe",
+    "transcricao_antiga"
    ],
    "edges": [
     "analyze-sentiment",
@@ -4076,7 +4080,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,

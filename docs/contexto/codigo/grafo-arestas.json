@@ -1318,7 +1318,6 @@
    "src/hooks/useForecastVolume.ts"
   ],
   "src/components/financial/AgentFinancialLeaderboard.tsx": [
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAgentFinancialLeaderboard.ts"
@@ -1508,8 +1507,7 @@
    "src/components/ui/skeleton.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useVoipExecutiveNarrative.ts",
-   "src/lib/logger.ts",
-   "src/lib/safe-date.ts"
+   "src/lib/logger.ts"
   ],
   "src/components/network/NetworkStatusIndicator.tsx": [
    "src/components/ui/badge.tsx",
@@ -1883,6 +1881,13 @@
   ],
   "src/components/recordings/MarcaDaTranscricao.tsx": [
    "src/components/ui/badge.tsx"
+  ],
+  "src/components/recordings/TextoAntigo.tsx": [
+   "src/components/recordings/TranscriptionDialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/hooks/useRecordings.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/logger.ts"
   ],
   "src/components/recordings/TranscriptionDialog.tsx": [
    "src/components/ui/badge.tsx",
@@ -3808,7 +3813,6 @@
    "src/components/financial/AgentFinancialLeaderboard.tsx",
    "src/components/layout/NeonPageHeader.tsx",
    "src/components/layout/NeonPageLayout.tsx",
-   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -4268,6 +4272,7 @@
    "src/components/calls/AvisoDeEquipe.tsx",
    "src/components/layout/NeonPageHeader.tsx",
    "src/components/recordings/MarcaDaTranscricao.tsx",
+   "src/components/recordings/TextoAntigo.tsx",
    "src/components/recordings/TranscriptionDialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

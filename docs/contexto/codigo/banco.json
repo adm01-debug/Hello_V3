@@ -24393,6 +24393,11 @@
    "usada_em": 1
   },
   {
+   "nome": "ligacoes_com_texto",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "log_audit_event",
    "definida": true,
    "usada_em": 6
@@ -24454,6 +24459,11 @@
   },
   {
    "nome": "token_cron_valido",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "transcricao_antiga",
    "definida": true,
    "usada_em": 1
   },

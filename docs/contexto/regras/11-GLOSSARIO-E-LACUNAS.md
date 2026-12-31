@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34dcc67f99` · branch `main` · 2026-12-31 01:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a04f763a5f` · branch `main` · 2026-12-31 01:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -428,10 +428,12 @@
 | rpc | RPC `gravacao_arquivo` chamada mas não definida nas migrations/types | `supabase/functions/_shared/gravacao.ts` |
 | rpc | RPC `gravacao_registrar_escuta` chamada mas não definida nas migrations/types | `supabase/functions/ouvir-gravacao/index.ts`<br>`supabase/functions/transcribe-recording/index.ts` |
 | rpc | RPC `ia_reservar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/ai-chat.ts` |
+| rpc | RPC `ligacoes_com_texto` chamada mas não definida nas migrations/types | `src/components/recordings/TextoAntigo.tsx` |
 | rpc | RPC `nome` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/snapshot.py` |
 | rpc | RPC `r1` chamada mas não definida nas migrations/types | `scripts/ai-context/cenarios.mjs` |
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
+| rpc | RPC `transcricao_antiga` chamada mas não definida nas migrations/types | `src/components/recordings/TextoAntigo.tsx` |
 | rpc | RPC `x` chamada mas não definida nas migrations/types | `scripts/inventario/gerar-rotas.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |

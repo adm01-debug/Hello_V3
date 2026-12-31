@@ -1526,7 +1526,7 @@
    "modulo": "components/financial",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 117,
+   "linhas": 92,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1561,8 +1561,7 @@
     "hooks"
    ],
    "pacotes_externos": [
-    "lucide-react",
-    "sonner"
+    "lucide-react"
    ]
   },
   {
@@ -1841,6 +1840,7 @@
     "useLDAPSync",
     "useLearning",
     "useLigacoesArquivadas",
+    "useLigacoesComTexto",
     "useLiveAssist",
     "useLiveInsights",
     "useLiveSentiment",
@@ -2248,13 +2248,15 @@
     "get_webhook_flush_daily",
     "hold_events_orfaos",
     "ligacoes_arquivadas",
+    "ligacoes_com_texto",
     "log_audit_event",
     "log_index_drop_copy",
     "match_kb_articles",
     "minha_equipe",
     "record_trunk_usage",
     "reorder_dialer_favorites",
-    "security_alert_sources"
+    "security_alert_sources",
+    "transcricao_antiga"
    ],
    "buckets": [
     "call-recordings"
@@ -2404,7 +2406,7 @@
    "modulo": "components/network",
    "arquivos": 17,
    "testes": 4,
-   "linhas": 3056,
+   "linhas": 3022,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2488,7 +2490,6 @@
     "lib/metrics"
    ],
    "pacotes_externos": [
-    "jspdf",
     "lucide-react",
     "react-markdown",
     "react-router-dom",
@@ -2942,18 +2943,21 @@
   },
   {
    "modulo": "components/recordings",
-   "arquivos": 2,
-   "testes": 2,
-   "linhas": 236,
+   "arquivos": 3,
+   "testes": 3,
+   "linhas": 307,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAuditLog",
+    "useLigacoesComTexto",
     "useRecordings"
    ],
-   "hooks_definidos": [],
+   "hooks_definidos": [
+    "useLigacoesComTexto"
+   ],
    "edges": [
     "analyze-sentiment",
     "transcribe-recording"
@@ -2962,7 +2966,9 @@
     "gravacoes_lista"
    ],
    "rpcs": [
-    "log_audit_event"
+    "ligacoes_com_texto",
+    "log_audit_event",
+    "transcricao_antiga"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2975,7 +2981,10 @@
    "diretos": {
     "edges": [],
     "tabelas": [],
-    "rpcs": []
+    "rpcs": [
+     "ligacoes_com_texto",
+     "transcricao_antiga"
+    ]
    },
    "importado_por_outros_modulos": [
     "pages"
@@ -2983,10 +2992,12 @@
    "depende_de_modulos": [
     "components/ui",
     "hooks",
+    "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -5266,6 +5277,7 @@
     "components/network",
     "components/notification-center",
     "components/queue-alerts",
+    "components/recordings",
     "components/settings",
     "contexts",
     "hooks",
@@ -5379,6 +5391,7 @@
     "useKbCategories",
     "useKeyMoments",
     "useLigacoesArquivadas",
+    "useLigacoesComTexto",
     "useLiveAssist",
     "useLiveInsights",
     "useLiveSentiment",
@@ -5588,11 +5601,13 @@
     "get_queue_stats",
     "get_sla_compliance",
     "ligacoes_arquivadas",
+    "ligacoes_com_texto",
     "log_audit_event",
     "match_kb_articles",
     "minha_equipe",
     "record_trunk_usage",
-    "reorder_dialer_favorites"
+    "reorder_dialer_favorites",
+    "transcricao_antiga"
    ],
    "buckets": [
     "call-recordings"
@@ -6345,7 +6360,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19399,
+   "linhas": 19386,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -6650,6 +6665,7 @@
     "useLDAPSync",
     "useLearning",
     "useLigacoesArquivadas",
+    "useLigacoesComTexto",
     "useLiveAssist",
     "useLiveInsights",
     "useLiveSentiment",
@@ -7019,13 +7035,15 @@
     "get_sla_compliance",
     "hold_events_orfaos",
     "ligacoes_arquivadas",
+    "ligacoes_com_texto",
     "log_audit_event",
     "match_kb_articles",
     "minha_equipe",
     "record_trunk_usage",
     "reorder_dialer_favorites",
     "status_trunk_daily",
-    "status_webhook_daily"
+    "status_webhook_daily",
+    "transcricao_antiga"
    ],
    "buckets": [
     "call-recordings"
@@ -7731,6 +7749,7 @@
     "useLDAPSync",
     "useLearning",
     "useLigacoesArquivadas",
+    "useLigacoesComTexto",
     "useLiveAssist",
     "useLiveInsights",
     "useLiveSentiment",
@@ -8131,6 +8150,7 @@
     "get_webhook_flush_daily",
     "hold_events_orfaos",
     "ligacoes_arquivadas",
+    "ligacoes_com_texto",
     "log_audit_event",
     "log_index_drop_copy",
     "match_kb_articles",
@@ -8139,7 +8159,8 @@
     "reorder_dialer_favorites",
     "security_alert_sources",
     "status_trunk_daily",
-    "status_webhook_daily"
+    "status_webhook_daily",
+    "transcricao_antiga"
    ],
    "buckets": [
     "call-recordings"

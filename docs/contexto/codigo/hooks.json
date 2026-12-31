@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 218,
+ "total": 219,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -204,6 +204,30 @@
     "src/pages/QueueMetricsAlertSettings.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/recordings/TextoAntigo.tsx",
+   "hooks_exportados": [
+    "useLigacoesComTexto"
+   ],
+   "linhas": 70,
+   "dominio": "components/recordings",
+   "tabelas": [],
+   "rpcs": [
+    "ligacoes_com_texto",
+    "transcricao_antiga"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/Recordings.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/ui/form.tsx",
@@ -4009,12 +4033,13 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/recordings/TextoAntigo.tsx",
     "src/components/recordings/TranscriptionDialog.tsx",
     "src/pages/Recordings.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useRedactionLog.ts",
