@@ -189,6 +189,15 @@ const PhoneDialer = () => {
     [call, sip, preDialCheck],
   );
 
+  // Sem isto a chamada SIP de saida daqui nunca virava 'active': o fluxo so
+  // marcava 'ringing' e nenhuma sessao entrava no historico nem no cronometro.
+  useEffect(() => {
+    if (current?.channel !== 'sip') return;
+    if (sip.status !== 'active') return;
+    if (current.status === 'active') return;
+    call.updateCallStatus('active', current.id);
+  }, [sip.status, current?.id, current?.status, current?.channel, call]);
+
   // Discagem pedida por outra tela (contato, retorno de ligacao): /?number=...&nome=...&auto=1
   const prefillConsumidoRef = useRef(false);
   useEffect(() => {
