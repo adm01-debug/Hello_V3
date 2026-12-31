@@ -20,6 +20,8 @@
   "login-attempt",
   "request-password-reset",
   "sync-crm-queue",
+  "transcribe-recording",
+  "voip-failover-notifier",
   "webauthn-authenticate",
   "webauthn-challenge",
   "webhook-handler",
@@ -58,6 +60,9 @@
   "supabase/functions/_shared/business-hours_test.ts",
   "supabase/functions/_shared/call-patterns.ts",
   "supabase/functions/_shared/call-patterns_test.ts",
+  "supabase/functions/_shared/chamadas_internas_test.ts",
+  "supabase/functions/_shared/chaves.ts",
+  "supabase/functions/_shared/chaves_test.ts",
   "supabase/functions/_shared/client-ip.ts",
   "supabase/functions/_shared/client-ip_test.ts",
   "supabase/functions/_shared/constant-time.ts",
@@ -138,7 +143,7 @@
    "nome": "analyze-call",
    "entrada": "supabase/functions/analyze-call/index.ts",
    "arquivos": 4,
-   "linhas": 214,
+   "linhas": 215,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -146,7 +151,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -154,6 +158,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "cors.ts",
     "hmac.ts",
     "observability.ts",
@@ -172,7 +177,7 @@
    "nome": "analyze-contact-profile",
    "entrada": "supabase/functions/analyze-contact-profile/index.ts",
    "arquivos": 3,
-   "linhas": 137,
+   "linhas": 138,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -183,8 +188,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -192,6 +195,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "rate-limit.ts"
@@ -208,7 +212,7 @@
    "nome": "analyze-live-utterance",
    "entrada": "supabase/functions/analyze-live-utterance/index.ts",
    "arquivos": 3,
-   "linhas": 284,
+   "linhas": 285,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -222,8 +226,6 @@
     "check_rate_limit"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -231,6 +233,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -248,7 +251,7 @@
    "nome": "analyze-sentiment",
    "entrada": "supabase/functions/analyze-sentiment/index.ts",
    "arquivos": 3,
-   "linhas": 138,
+   "linhas": 139,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -260,8 +263,6 @@
     "ligacao_ouvivel"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -269,6 +270,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "rate-limit.ts"
@@ -315,7 +317,7 @@
    "nome": "approve-password-reset",
    "entrada": "supabase/functions/approve-password-reset/index.ts",
    "arquivos": 2,
-   "linhas": 180,
+   "linhas": 181,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -327,7 +329,6 @@
    "rpcs": [],
    "env": [
     "APP_SITE_URL",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -337,6 +338,7 @@
    ],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -354,7 +356,7 @@
    "nome": "auto-scorecard",
    "entrada": "supabase/functions/auto-scorecard/index.ts",
    "arquivos": 2,
-   "linhas": 282,
+   "linhas": 283,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -368,7 +370,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -377,6 +378,7 @@
    "usa_shared": [
     "ai-chat.ts",
     "auth.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -394,7 +396,7 @@
    "nome": "chat-widget-session",
    "entrada": "supabase/functions/chat-widget-session/index.ts",
    "arquivos": 3,
-   "linhas": 280,
+   "linhas": 281,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -408,13 +410,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -433,7 +435,7 @@
    "nome": "chatbot-respond",
    "entrada": "supabase/functions/chatbot-respond/index.ts",
    "arquivos": 3,
-   "linhas": 314,
+   "linhas": 315,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -448,7 +450,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -457,6 +458,7 @@
    "usa_shared": [
     "ai-chat.ts",
     "auth.ts",
+    "chaves.ts",
     "constant-time.ts",
     "contract.ts",
     "cors.ts",
@@ -476,7 +478,7 @@
    "nome": "check-alerts",
    "entrada": "supabase/functions/check-alerts/index.ts",
    "arquivos": 2,
-   "linhas": 121,
+   "linhas": 122,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -486,7 +488,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -494,6 +495,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
@@ -511,7 +513,7 @@
    "nome": "check-calling-hours",
    "entrada": "supabase/functions/check-calling-hours/index.ts",
    "arquivos": 1,
-   "linhas": 51,
+   "linhas": 52,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -521,13 +523,13 @@
     "check_calling_hours"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -545,7 +547,7 @@
    "nome": "check-contact-alerts",
    "entrada": "supabase/functions/check-contact-alerts/index.ts",
    "arquivos": 1,
-   "linhas": 100,
+   "linhas": 101,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -556,14 +558,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [
@@ -579,7 +580,7 @@
    "nome": "check-dnc",
    "entrada": "supabase/functions/check-dnc/index.ts",
    "arquivos": 1,
-   "linhas": 49,
+   "linhas": 50,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -589,13 +590,13 @@
     "check_dnc"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -613,7 +614,7 @@
    "nome": "check-goals",
    "entrada": "supabase/functions/check-goals/index.ts",
    "arquivos": 2,
-   "linhas": 287,
+   "linhas": 288,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -627,7 +628,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -635,6 +635,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "queue-metrics.ts"
@@ -651,7 +652,7 @@
    "nome": "check-hold-alerts",
    "entrada": "supabase/functions/check-hold-alerts/index.ts",
    "arquivos": 2,
-   "linhas": 162,
+   "linhas": 163,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -663,7 +664,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -671,6 +671,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts"
    ],
@@ -686,7 +687,7 @@
    "nome": "check-queue-metrics",
    "entrada": "supabase/functions/check-queue-metrics/index.ts",
    "arquivos": 1,
-   "linhas": 260,
+   "linhas": 261,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -698,14 +699,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "cron-db-token.ts",
     "errors.ts",
@@ -773,7 +773,7 @@
    "nome": "compute-account-health",
    "entrada": "supabase/functions/compute-account-health/index.ts",
    "arquivos": 1,
-   "linhas": 176,
+   "linhas": 177,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -787,14 +787,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -812,7 +811,7 @@
    "nome": "compute-adherence",
    "entrada": "supabase/functions/compute-adherence/index.ts",
    "arquivos": 1,
-   "linhas": 101,
+   "linhas": 102,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -823,7 +822,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -831,6 +829,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "adherence.ts",
+    "chaves.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"
@@ -847,7 +846,7 @@
    "nome": "compute-best-time",
    "entrada": "supabase/functions/compute-best-time/index.ts",
    "arquivos": 3,
-   "linhas": 172,
+   "linhas": 173,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -860,7 +859,6 @@
     "call_patterns_by_contact"
    ],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -869,6 +867,7 @@
    "usa_shared": [
     "business-hours.ts",
     "call-patterns.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -886,7 +885,7 @@
    "nome": "compute-deal-health",
    "entrada": "supabase/functions/compute-deal-health/index.ts",
    "arquivos": 2,
-   "linhas": 112,
+   "linhas": 113,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -899,7 +898,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -907,6 +905,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"
@@ -923,7 +922,7 @@
    "nome": "data-lake-flush",
    "entrada": "supabase/functions/data-lake-flush/index.ts",
    "arquivos": 1,
-   "linhas": 190,
+   "linhas": 191,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -934,14 +933,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "cron-db-token.ts",
     "errors.ts",
@@ -959,7 +957,7 @@
    "nome": "database-backup",
    "entrada": "supabase/functions/database-backup/index.ts",
    "arquivos": 2,
-   "linhas": 76,
+   "linhas": 77,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -969,7 +967,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -977,6 +974,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [
@@ -991,7 +989,7 @@
    "nome": "database-cleanup",
    "entrada": "supabase/functions/database-cleanup/index.ts",
    "arquivos": 2,
-   "linhas": 60,
+   "linhas": 61,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1004,7 +1002,6 @@
     "cleanup_old_logs"
    ],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1012,6 +1009,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [],
@@ -1024,7 +1022,7 @@
    "nome": "detect-churn-risk",
    "entrada": "supabase/functions/detect-churn-risk/index.ts",
    "arquivos": 1,
-   "linhas": 194,
+   "linhas": 195,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1038,14 +1036,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -1063,7 +1060,7 @@
    "nome": "detect-key-moments",
    "entrada": "supabase/functions/detect-key-moments/index.ts",
    "arquivos": 2,
-   "linhas": 201,
+   "linhas": 202,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1073,8 +1070,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1082,6 +1077,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -1100,7 +1096,7 @@
    "nome": "dialer-pacing-tick",
    "entrada": "supabase/functions/dialer-pacing-tick/index.ts",
    "arquivos": 1,
-   "linhas": 74,
+   "linhas": 75,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1111,14 +1107,13 @@
     "is_admin_user"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "cron-db-token.ts",
     "errors.ts"
@@ -1135,7 +1130,7 @@
    "nome": "elevenlabs-conversation-token",
    "entrada": "supabase/functions/elevenlabs-conversation-token/index.ts",
    "arquivos": 2,
-   "linhas": 101,
+   "linhas": 102,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1145,7 +1140,6 @@
    "env": [
     "ELEVENLABS_AGENT_ID",
     "ELEVENLABS_API_KEY",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1154,6 +1148,7 @@
     "api.elevenlabs.io"
    ],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "resilience.ts",
@@ -1171,7 +1166,7 @@
    "nome": "embed-kb-article",
    "entrada": "supabase/functions/embed-kb-article/index.ts",
    "arquivos": 2,
-   "linhas": 179,
+   "linhas": 180,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1182,7 +1177,6 @@
    "rpcs": [],
    "env": [
     "OPENROUTER_API_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1192,6 +1186,7 @@
    ],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -1211,7 +1206,7 @@
    "nome": "enforce-sla",
    "entrada": "supabase/functions/enforce-sla/index.ts",
    "arquivos": 2,
-   "linhas": 233,
+   "linhas": 234,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1225,7 +1220,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1234,6 +1228,7 @@
    "usa_shared": [
     "auth.ts",
     "business-hours.ts",
+    "chaves.ts",
     "cors.ts",
     "cron-db-token.ts",
     "errors.ts"
@@ -1250,7 +1245,7 @@
    "nome": "enroll-voice",
    "entrada": "supabase/functions/enroll-voice/index.ts",
    "arquivos": 3,
-   "linhas": 170,
+   "linhas": 171,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1260,7 +1255,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1268,6 +1262,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -1286,7 +1281,7 @@
    "nome": "eventos-despachante",
    "entrada": "supabase/functions/eventos-despachante/index.ts",
    "arquivos": 1,
-   "linhas": 42,
+   "linhas": 43,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [],
@@ -1296,13 +1291,13 @@
    ],
    "env": [
     "PROMO_EVENTOS_CRON_SECRET",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "eventos.ts"
    ],
    "chamada_pelo_front": [],
@@ -1341,7 +1336,7 @@
    "nome": "extract-crm-fields",
    "entrada": "supabase/functions/extract-crm-fields/index.ts",
    "arquivos": 3,
-   "linhas": 205,
+   "linhas": 206,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1352,8 +1347,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1361,6 +1354,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -1379,7 +1373,7 @@
    "nome": "forecast-call-volume",
    "entrada": "supabase/functions/forecast-call-volume/index.ts",
    "arquivos": 1,
-   "linhas": 86,
+   "linhas": 87,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1389,13 +1383,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts"
    ],
@@ -1411,7 +1405,7 @@
    "nome": "forecast-deals",
    "entrada": "supabase/functions/forecast-deals/index.ts",
    "arquivos": 1,
-   "linhas": 89,
+   "linhas": 90,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1421,13 +1415,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "validator.ts"
@@ -1444,7 +1438,7 @@
    "nome": "fuzz-test-runner",
    "entrada": "supabase/functions/fuzz-test-runner/index.ts",
    "arquivos": 1,
-   "linhas": 142,
+   "linhas": 146,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1456,14 +1450,13 @@
     "is_admin_user"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts"
@@ -1480,7 +1473,7 @@
    "nome": "generate-coaching",
    "entrada": "supabase/functions/generate-coaching/index.ts",
    "arquivos": 2,
-   "linhas": 284,
+   "linhas": 285,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1498,8 +1491,6 @@
     "is_admin_user"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1508,6 +1499,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "ai-chat.ts",
+    "chaves.ts",
     "cors.ts",
     "rate-limit.ts",
     "validator.ts"
@@ -1524,7 +1516,7 @@
    "nome": "generate-coaching-plan",
    "entrada": "supabase/functions/generate-coaching-plan/index.ts",
    "arquivos": 1,
-   "linhas": 115,
+   "linhas": 116,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1534,7 +1526,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1543,6 +1534,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "ai-chat.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -1560,7 +1552,7 @@
    "nome": "generate-coaching-track",
    "entrada": "supabase/functions/generate-coaching-track/index.ts",
    "arquivos": 3,
-   "linhas": 399,
+   "linhas": 400,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1576,14 +1568,13 @@
     "is_admin_user"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "cron-db-token.ts",
     "errors.ts"
@@ -1600,7 +1591,7 @@
    "nome": "generate-meeting-summary",
    "entrada": "supabase/functions/generate-meeting-summary/index.ts",
    "arquivos": 1,
-   "linhas": 278,
+   "linhas": 279,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1614,8 +1605,6 @@
     "ligacao_ouvivel"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1624,6 +1613,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "ai-chat.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -1642,7 +1632,7 @@
    "nome": "generate-summary",
    "entrada": "supabase/functions/generate-summary/index.ts",
    "arquivos": 2,
-   "linhas": 100,
+   "linhas": 101,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1650,7 +1640,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1659,6 +1648,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "ai-chat.ts",
+    "chaves.ts",
     "cors.ts",
     "rate-limit.ts",
     "validator.ts"
@@ -1675,7 +1665,7 @@
    "nome": "global-load-test",
    "entrada": "supabase/functions/global-load-test/index.ts",
    "arquivos": 1,
-   "linhas": 154,
+   "linhas": 155,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1686,14 +1676,13 @@
    ],
    "env": [
     "ALLOW_LOAD_TEST",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts"
    ],
@@ -1709,7 +1698,7 @@
    "nome": "health-check",
    "entrada": "supabase/functions/health-check/index.ts",
    "arquivos": 4,
-   "linhas": 497,
+   "linhas": 498,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1723,13 +1712,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "observability.ts"
@@ -1748,7 +1737,7 @@
    "nome": "ldap-sync",
    "entrada": "supabase/functions/ldap-sync/index.ts",
    "arquivos": 2,
-   "linhas": 380,
+   "linhas": 381,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1764,7 +1753,6 @@
    ],
    "env": [
     "LDAP_ALLOW_SELF_SIGNED",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1772,6 +1760,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -1789,7 +1778,7 @@
    "nome": "login-attempt",
    "entrada": "supabase/functions/login-attempt/index.ts",
    "arquivos": 2,
-   "linhas": 154,
+   "linhas": 155,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1797,14 +1786,13 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "client-ip.ts",
     "contract.ts",
     "cors.ts",
@@ -1901,7 +1889,7 @@
    "nome": "ocr-virtual-fax",
    "entrada": "supabase/functions/ocr-virtual-fax/index.ts",
    "arquivos": 2,
-   "linhas": 134,
+   "linhas": 135,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1912,8 +1900,6 @@
    "rpcs": [],
    "env": [
     "OPENROUTER_API_KEY",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [
@@ -1925,6 +1911,7 @@
    ],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -1943,7 +1930,7 @@
    "nome": "ouvir-gravacao",
    "entrada": "supabase/functions/ouvir-gravacao/index.ts",
    "arquivos": 1,
-   "linhas": 98,
+   "linhas": 99,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1954,7 +1941,6 @@
     "gravacao_registrar_escuta"
    ],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1962,6 +1948,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "gravacao.ts",
@@ -1979,7 +1966,7 @@
    "nome": "process-digest",
    "entrada": "supabase/functions/process-digest/index.ts",
    "arquivos": 1,
-   "linhas": 93,
+   "linhas": 94,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1990,7 +1977,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -1998,6 +1984,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "digest.ts"
    ],
@@ -2013,7 +2000,7 @@
    "nome": "realtime-analysis",
    "entrada": "supabase/functions/realtime-analysis/index.ts",
    "arquivos": 3,
-   "linhas": 135,
+   "linhas": 136,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2021,7 +2008,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2029,6 +2015,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "rate-limit.ts"
@@ -2045,7 +2032,7 @@
    "nome": "record-consent",
    "entrada": "supabase/functions/record-consent/index.ts",
    "arquivos": 3,
-   "linhas": 161,
+   "linhas": 162,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2058,7 +2045,6 @@
     "log_audit_event"
    ],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2066,6 +2052,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "client-ip.ts",
     "contract.ts",
     "cors.ts",
@@ -2083,7 +2070,7 @@
    "nome": "redact-sensitive-audio",
    "entrada": "supabase/functions/redact-sensitive-audio/index.ts",
    "arquivos": 3,
-   "linhas": 164,
+   "linhas": 165,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2094,14 +2081,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -2120,7 +2106,7 @@
    "nome": "request-password-reset",
    "entrada": "supabase/functions/request-password-reset/index.ts",
    "arquivos": 3,
-   "linhas": 194,
+   "linhas": 195,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2131,13 +2117,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "client-ip.ts",
     "contract.ts",
     "cors.ts",
@@ -2156,7 +2142,7 @@
    "nome": "rls-audit",
    "entrada": "supabase/functions/rls-audit/index.ts",
    "arquivos": 2,
-   "linhas": 116,
+   "linhas": 117,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2169,8 +2155,6 @@
     "check_rls_enabled"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2178,6 +2162,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts"
    ],
@@ -2193,7 +2178,7 @@
    "nome": "score-call",
    "entrada": "supabase/functions/score-call/index.ts",
    "arquivos": 1,
-   "linhas": 150,
+   "linhas": 151,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2208,8 +2193,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2218,6 +2201,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "ai-chat.ts",
+    "chaves.ts",
     "cors.ts",
     "rate-limit.ts",
     "scorecard.ts",
@@ -2235,7 +2219,7 @@
    "nome": "score-call-attempt",
    "entrada": "supabase/functions/score-call-attempt/index.ts",
    "arquivos": 2,
-   "linhas": 165,
+   "linhas": 166,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2248,13 +2232,13 @@
     "check_dnc"
    ],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts"
@@ -2271,7 +2255,7 @@
    "nome": "search-calls",
    "entrada": "supabase/functions/search-calls/index.ts",
    "arquivos": 2,
-   "linhas": 223,
+   "linhas": 224,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2282,13 +2266,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts"
@@ -2305,7 +2289,7 @@
    "nome": "send-notification",
    "entrada": "supabase/functions/send-notification/index.ts",
    "arquivos": 2,
-   "linhas": 258,
+   "linhas": 259,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2316,8 +2300,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2325,6 +2307,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts"
    ],
@@ -2340,7 +2323,7 @@
    "nome": "send-survey",
    "entrada": "supabase/functions/send-survey/index.ts",
    "arquivos": 2,
-   "linhas": 85,
+   "linhas": 86,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2351,7 +2334,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2360,6 +2342,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -2376,7 +2359,7 @@
    "nome": "sip-config",
    "entrada": "supabase/functions/sip-config/index.ts",
    "arquivos": 2,
-   "linhas": 166,
+   "linhas": 167,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2390,7 +2373,6 @@
     "SIP_PASSWORD",
     "SIP_SERVER",
     "SIP_USERNAME",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2398,6 +2380,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -2416,7 +2399,7 @@
    "nome": "suggest-shift-swaps",
    "entrada": "supabase/functions/suggest-shift-swaps/index.ts",
    "arquivos": 1,
-   "linhas": 111,
+   "linhas": 112,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2429,14 +2412,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts"
    ],
@@ -2452,7 +2434,7 @@
    "nome": "sync-crm-queue",
    "entrada": "supabase/functions/sync-crm-queue/index.ts",
    "arquivos": 1,
-   "linhas": 136,
+   "linhas": 137,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -2462,14 +2444,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "cron-db-token.ts",
     "errors.ts"
@@ -2486,7 +2467,7 @@
    "nome": "teams-fetch-recordings",
    "entrada": "supabase/functions/teams-fetch-recordings/index.ts",
    "arquivos": 2,
-   "linhas": 207,
+   "linhas": 208,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2497,7 +2478,6 @@
     "MS_CLIENT_ID",
     "MS_CLIENT_SECRET",
     "MS_TENANT_ID",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2507,6 +2487,7 @@
     "login.microsoftonline.com"
    ],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -2524,8 +2505,8 @@
    "nome": "transcribe-recording",
    "entrada": "supabase/functions/transcribe-recording/index.ts",
    "arquivos": 3,
-   "linhas": 408,
-   "verify_jwt": true,
+   "linhas": 409,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -2543,8 +2524,6 @@
    ],
    "env": [
     "ELEVENLABS_API_KEY",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2554,6 +2533,7 @@
    ],
    "usa_shared": [
     "ai-body-schemas.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "cron-db-token.ts",
@@ -2574,7 +2554,7 @@
    "nome": "translate-summary",
    "entrada": "supabase/functions/translate-summary/index.ts",
    "arquivos": 2,
-   "linhas": 97,
+   "linhas": 98,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2584,7 +2564,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2594,6 +2573,7 @@
     "ai-body-schemas.ts",
     "ai-chat.ts",
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -2611,7 +2591,7 @@
    "nome": "translate-utterance",
    "entrada": "supabase/functions/translate-utterance/index.ts",
    "arquivos": 1,
-   "linhas": 88,
+   "linhas": 89,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2621,8 +2601,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2631,6 +2609,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "ai-chat.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -2680,7 +2659,7 @@
    "nome": "validate-geo",
    "entrada": "supabase/functions/validate-geo/index.ts",
    "arquivos": 2,
-   "linhas": 343,
+   "linhas": 344,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2694,8 +2673,6 @@
    "rpcs": [],
    "env": [
     "IP_API_KEY",
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2704,6 +2681,7 @@
     "pro.ip-api.com"
    ],
    "usa_shared": [
+    "chaves.ts",
     "client-ip.ts",
     "cors.ts",
     "errors.ts",
@@ -2723,7 +2701,7 @@
    "nome": "validate-ip",
    "entrada": "supabase/functions/validate-ip/index.ts",
    "arquivos": 2,
-   "linhas": 108,
+   "linhas": 109,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2736,8 +2714,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2745,6 +2721,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "client-ip.ts",
     "cors.ts",
     "errors.ts",
@@ -2762,7 +2739,7 @@
    "nome": "verify-voice",
    "entrada": "supabase/functions/verify-voice/index.ts",
    "arquivos": 2,
-   "linhas": 100,
+   "linhas": 101,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2774,7 +2751,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2783,6 +2759,7 @@
    "usa_shared": [
     "ai-body-schemas.ts",
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
@@ -2801,7 +2778,7 @@
    "nome": "voice-command",
    "entrada": "supabase/functions/voice-command/index.ts",
    "arquivos": 2,
-   "linhas": 90,
+   "linhas": 91,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2809,7 +2786,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2819,6 +2795,7 @@
     "ai-body-schemas.ts",
     "ai-chat.ts",
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "rate-limit.ts",
     "validator.ts"
@@ -2835,7 +2812,7 @@
    "nome": "voice-transcribe",
    "entrada": "supabase/functions/voice-transcribe/index.ts",
    "arquivos": 1,
-   "linhas": 134,
+   "linhas": 135,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2844,7 +2821,6 @@
    "rpcs": [],
    "env": [
     "ELEVENLABS_API_KEY",
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2853,6 +2829,7 @@
     "api.elevenlabs.io"
    ],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "resilience.ts"
    ],
@@ -2869,7 +2846,7 @@
    "nome": "voip-anomaly-detector",
    "entrada": "supabase/functions/voip-anomaly-detector/index.ts",
    "arquivos": 1,
-   "linhas": 191,
+   "linhas": 192,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2879,13 +2856,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -2902,7 +2879,7 @@
    "nome": "voip-anomaly-remediation",
    "entrada": "supabase/functions/voip-anomaly-remediation/index.ts",
    "arquivos": 2,
-   "linhas": 293,
+   "linhas": 294,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2913,13 +2890,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts"
@@ -2936,7 +2913,7 @@
    "nome": "voip-capacity-forecast",
    "entrada": "supabase/functions/voip-capacity-forecast/index.ts",
    "arquivos": 1,
-   "linhas": 179,
+   "linhas": 180,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2946,14 +2923,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "operation-capacity.ts",
@@ -2971,7 +2947,7 @@
    "nome": "voip-capacity-recommendations",
    "entrada": "supabase/functions/voip-capacity-recommendations/index.ts",
    "arquivos": 1,
-   "linhas": 213,
+   "linhas": 218,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2981,7 +2957,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -2990,6 +2965,7 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "resilience.ts"
@@ -3006,7 +2982,7 @@
    "nome": "voip-diagnostic-voice-qa",
    "entrada": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
    "arquivos": 2,
-   "linhas": 223,
+   "linhas": 224,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3019,7 +2995,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3027,6 +3002,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -3044,7 +3020,7 @@
    "nome": "voip-executive-narrative",
    "entrada": "supabase/functions/voip-executive-narrative/index.ts",
    "arquivos": 2,
-   "linhas": 210,
+   "linhas": 211,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3057,7 +3033,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3065,6 +3040,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -3082,7 +3058,7 @@
    "nome": "voip-executive-summary",
    "entrada": "supabase/functions/voip-executive-summary/index.ts",
    "arquivos": 1,
-   "linhas": 250,
+   "linhas": 251,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3094,14 +3070,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "operation-capacity.ts",
@@ -3119,8 +3094,8 @@
    "nome": "voip-failover-notifier",
    "entrada": "supabase/functions/voip-failover-notifier/index.ts",
    "arquivos": 2,
-   "linhas": 82,
-   "verify_jwt": true,
+   "linhas": 83,
+   "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
@@ -3131,7 +3106,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3139,6 +3113,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "constant-time.ts",
     "cors.ts",
     "errors.ts",
@@ -3157,7 +3132,7 @@
    "nome": "voip-load-test",
    "entrada": "supabase/functions/voip-load-test/index.ts",
    "arquivos": 1,
-   "linhas": 129,
+   "linhas": 130,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3169,14 +3144,13 @@
     "is_admin_user"
    ],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts"
    ],
@@ -3190,7 +3164,7 @@
    "nome": "voip-quality-alerts-summary",
    "entrada": "supabase/functions/voip-quality-alerts-summary/index.ts",
    "arquivos": 1,
-   "linhas": 108,
+   "linhas": 109,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3200,13 +3174,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -3223,7 +3197,7 @@
    "nome": "voip-quality-forecast",
    "entrada": "supabase/functions/voip-quality-forecast/index.ts",
    "arquivos": 1,
-   "linhas": 245,
+   "linhas": 246,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3233,13 +3207,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -3258,7 +3232,7 @@
    "nome": "voip-quality-heatmap",
    "entrada": "supabase/functions/voip-quality-heatmap/index.ts",
    "arquivos": 1,
-   "linhas": 116,
+   "linhas": 117,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3268,13 +3242,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -3291,7 +3265,7 @@
    "nome": "voip-recommendation-history",
    "entrada": "supabase/functions/voip-recommendation-history/index.ts",
    "arquivos": 1,
-   "linhas": 125,
+   "linhas": 126,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3301,13 +3275,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -3324,7 +3298,7 @@
    "nome": "voip-recommendation-insights",
    "entrada": "supabase/functions/voip-recommendation-insights/index.ts",
    "arquivos": 1,
-   "linhas": 252,
+   "linhas": 253,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3335,13 +3309,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -3358,7 +3332,7 @@
    "nome": "voip-recommendation-simulate",
    "entrada": "supabase/functions/voip-recommendation-simulate/index.ts",
    "arquivos": 2,
-   "linhas": 281,
+   "linhas": 282,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3370,13 +3344,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -3394,7 +3368,7 @@
    "nome": "voip-recommendations",
    "entrada": "supabase/functions/voip-recommendations/index.ts",
    "arquivos": 1,
-   "linhas": 299,
+   "linhas": 300,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3406,14 +3380,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "operation-capacity.ts",
@@ -3431,7 +3404,7 @@
    "nome": "voip-sla-report",
    "entrada": "supabase/functions/voip-sla-report/index.ts",
    "arquivos": 1,
-   "linhas": 120,
+   "linhas": 121,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3441,13 +3414,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "validator.ts"
@@ -3464,7 +3437,7 @@
    "nome": "voip-trunks-healthcheck",
    "entrada": "supabase/functions/voip-trunks-healthcheck/index.ts",
    "arquivos": 3,
-   "linhas": 663,
+   "linhas": 670,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3477,7 +3450,6 @@
    "rpcs": [],
    "env": [
     "FAILOVER_NOTIFY_TOKEN",
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3488,6 +3460,7 @@
    "usa_shared": [
     "allowed-hosts.ts",
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "cron-db-token.ts",
     "errors.ts",
@@ -3505,7 +3478,7 @@
    "nome": "voip-trunks-manage",
    "entrada": "supabase/functions/voip-trunks-manage/index.ts",
    "arquivos": 2,
-   "linhas": 204,
+   "linhas": 205,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3517,7 +3490,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3525,6 +3497,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "auth.ts",
+    "chaves.ts",
     "cors.ts",
     "errors.ts",
     "numeric-body-schemas.ts",
@@ -3543,7 +3516,7 @@
    "nome": "wavoip-call",
    "entrada": "supabase/functions/wavoip-call/index.ts",
    "arquivos": 1,
-   "linhas": 65,
+   "linhas": 66,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3551,13 +3524,13 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts"
    ],
    "chamada_pelo_front": [
@@ -3572,7 +3545,7 @@
    "nome": "webauthn-authenticate",
    "entrada": "supabase/functions/webauthn-authenticate/index.ts",
    "arquivos": 2,
-   "linhas": 405,
+   "linhas": 406,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3584,7 +3557,6 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL",
     "WEBAUTHN_ALLOWED_ORIGINS"
    ],
@@ -3595,6 +3567,7 @@
     "lalamove.app"
    ],
    "usa_shared": [
+    "chaves.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "rate-limit.ts",
@@ -3612,7 +3585,7 @@
    "nome": "webauthn-challenge",
    "entrada": "supabase/functions/webauthn-challenge/index.ts",
    "arquivos": 2,
-   "linhas": 137,
+   "linhas": 138,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3624,13 +3597,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -3648,7 +3621,7 @@
    "nome": "webhook-handler",
    "entrada": "supabase/functions/webhook-handler/index.ts",
    "arquivos": 3,
-   "linhas": 238,
+   "linhas": 239,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3660,13 +3633,13 @@
     "webhook_inbox_receive"
    ],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "external-payload-schemas.ts",
@@ -3683,7 +3656,7 @@
    "nome": "whatsapp-inbound",
    "entrada": "supabase/functions/whatsapp-inbound/index.ts",
    "arquivos": 6,
-   "linhas": 601,
+   "linhas": 602,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -3698,13 +3671,13 @@
    ],
    "rpcs": [],
    "env": [
-    "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
@@ -3722,7 +3695,7 @@
    "nome": "whatsapp-rewrite",
    "entrada": "supabase/functions/whatsapp-rewrite/index.ts",
    "arquivos": 3,
-   "linhas": 169,
+   "linhas": 170,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3730,7 +3703,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
@@ -3738,6 +3710,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-chat.ts",
+    "chaves.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",

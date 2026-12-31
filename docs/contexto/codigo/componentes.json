@@ -4618,7 +4618,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 39,
+   "usado_por": 40,
    "orfao": false
   },
   {
@@ -5681,7 +5681,7 @@
     "AlertHistory"
    ],
    "export_default": "AlertHistory",
-   "linhas": 137,
+   "linhas": 144,
    "dominio": "pages",
    "hooks_locais": [
     "useAlertHistory",

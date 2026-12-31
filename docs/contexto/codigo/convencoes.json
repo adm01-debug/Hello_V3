@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e527): dashboard executivo filtra resumos no banco e historico de alertas mostra erro de leitura (#1092)",
+   "usar as chaves novas do Supabase (#1083)",
    "fix(supervisor): sair da chamada, busca por origem e som das notificacoes (#1089)",
    "feat(gamificacao): gestor direto e administrador dao e tiram medalha na tela (#1088)",
-   "fix(cadastro): criar conta vira pedido de acesso ao administrador (#1086)",
-   "docs(auditoria): corrige para que servia o webhook de seguranca (#1084)",
-   "fix(seguranca): lista de decisoes volta ao relatorio (#1085)"
+   "fix(cadastro): criar conta vira pedido de acesso ao administrador (#1086)"
   ]
  },
  "pr_template": null,

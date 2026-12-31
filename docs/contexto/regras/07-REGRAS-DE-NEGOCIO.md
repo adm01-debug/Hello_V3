@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9b87373b7` · branch `main` · 2026-12-31 17:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26f3432907` · branch `main` · 2026-12-31 19:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2232,7 +2232,7 @@ _nenhum item encontrado_
   ```
 - **logValidationError(req: Request, endpoint: string, fields: ValidationError[], userId?: string)** — `supabase/functions/_shared/validator.ts`
   ```
-  try { const supabaseUrl = Deno.env.get('SUPABASE_URL')!; const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!; const supabase = createClient(supabaseUrl, supabaseServiceKey); const forwarded = req.headers.get('x-forwarded-for'); const ip = forwarded ? forwarded.split(',')[0].trim() : '0.0.0.0'; await supabase.from('audit_logs').insert({ action: 'VALIDATION_ERROR', resource_type: 'api_endpoint', resource_id: endpoint, user_id: userId, ip_address: ip, details: { fields, url: req.u …
+  try { const supabaseUrl = Deno.env.get('SUPABASE_URL')!; const supabaseServiceKey = chaveServico(); const supabase = createClient(supabaseUrl, supabaseServiceKey); const forwarded = req.headers.get('x-forwarded-for'); const ip = forwarded ? forwarded.split(',')[0].trim() : '0.0.0.0'; await supabase.from('audit_logs').insert({ action: 'VALIDATION_ERROR', resource_type: 'api_endpoint', resource_id: endpoint, user_id: userId, ip_address: ip, details: { fields, url: req.url, method: req.method, user …
   ```
 - **iguaisEmTempoConstante(a: string, b: string)** — `supabase/functions/_shared/promo-tarefas/assinatura.ts`
   ```
@@ -3247,7 +3247,7 @@ _nenhum item encontrado_
 | Not authenticated | `src/hooks/useNotificationPreferences.ts` |
 | Contato ${queueItem.name \|\| queueItem.phone} pulado | `src/hooks/usePredictiveDialer.ts` |
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
-| … +306 linhas — lista completa em `context.json` | |
+| … +307 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3303,7 +3303,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5553 testes em 652 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5555 testes em 652 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3452,6 +3452,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 11 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
 | `src/hooks/__tests__/useDNCCompliance.coverage.test.tsx` | 11 | useDNCCompliance · loads queries and getSettingValue parses values · checkDNC success and error branches · checkCallingHours success and error branches … |
+| `src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx` | 11 | useExecutiveDashboard helpers · getPeriodLabel covers all periods and fallback · formatDuration formats minutes and seconds · useExecutiveDashboardData … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 11 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useNotifications.coverage.test.tsx` | 11 | useNotifications · loads notifications and unread count · marks single and all as read · archives a notification … |
 | `src/hooks/__tests__/usePersistedTagFilter.test.tsx` | 11 | usePersistedTagFilter · comeca em  · sem login mantem o valor do escopo anonimo · hidrata do escopo do usuario quando logado … |
@@ -3521,7 +3522,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCriticalAlertNotifications.coverage.test.tsx` | 9 | useCriticalAlertNotifications · initAudioContext returns and memoizes an AudioContext · requestNotificationPermission returns true when granted · playAlertSound exercises all patterns (warning + critical) … |
 | `src/hooks/__tests__/useDealPipelineTrend.test.tsx` | 9 | useDealPipelineTrend · le a tabela de retratos filtrando pelo inicio do periodo e em ordem cronologica · usa periodo de 7 dias por escolha da tela · propaga erro de leitura para a tela … |
 | `src/hooks/__tests__/useDebouncedSearchParam.test.tsx` | 9 | useDebouncedSearchParam · hidrata a partir da URL · debounce: uma rajada de setValue commita apenas uma vez · string vazia aplica imediatamente (bypass debounce) … |
-| `src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx` | 9 | useExecutiveDashboard helpers · getPeriodLabel covers all periods and fallback · formatDuration formats minutes and seconds · useExecutiveDashboardData … |
 | `src/hooks/__tests__/useExtensionsOverview.scenarios.test.ts` | 9 | useExtensionsOverview — 50+ cenários de agregação · lista vazia retorna array vazio · 1 agente sem chamadas: call_count_7d=0 · 1 agente com 3 chamadas: count=3, média correta … |
 | `src/hooks/__tests__/useKbArticleHistory.test.tsx` | 9 | useKbArticleHistory · nao consulta o banco sem artigo selecionado · filtra por artigo, ordena do mais recente e limita o resultado · propaga erro de leitura para a tela … |
 | `src/hooks/__tests__/useMFA.coverage.test.tsx` | 9 | useMFA · loads factors and settings · enrollTOTP success and error · enrollPhone success and error … |
@@ -3985,6 +3985,7 @@ _nenhum item encontrado_
 | forma tambem nao pode virar papel nenhum por acidente. | `supabase/functions/_shared/auth.ts` |
 | * Cálculo de prazo em minutos úteis, respeitando o horário comercial da | `supabase/functions/_shared/business-hours.ts` |
 | Agenda sem nenhuma janela utilizável não pode travar o job: cai no prazo | `supabase/functions/_shared/business-hours.ts` |
+| a declaracao de `verify_jwt` e a regra de autenticacao do proprio destino. | `supabase/functions/_shared/chamadas_internas_test.ts` |
 | * Retorna o IP do cliente apenas quando ele e um literal valido; senao null. */ | `supabase/functions/_shared/client-ip.ts` |
 | * Contrato unico de validacao das edges: um so formato de erro 422 e um so | `supabase/functions/_shared/contract.ts` |
 | formas com um codigo so. Daqui para frente toda falha de validacao de corpo | `supabase/functions/_shared/contract.ts` |
@@ -4095,5 +4096,4 @@ _nenhum item encontrado_
 | protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento. | `supabase/functions/enforce-sla/handler.ts` |
 | (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta). | `supabase/functions/enforce-sla/index.ts` |
 | e as falhas de validacao passaram a sair no formato unico de `_shared/contract.ts` | `supabase/functions/enroll-voice/handler.ts` |
-| chama tem papel de gestao. A conferencia vem antes de gastar rate limit. | `supabase/functions/enroll-voice/handler.ts` |
-| … +88 linhas — lista completa em `context.json` | |
+| … +89 linhas — lista completa em `context.json` | |

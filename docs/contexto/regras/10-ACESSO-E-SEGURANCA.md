@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c9b87373b7` · branch `main` · 2026-12-31 17:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26f3432907` · branch `main` · 2026-12-31 19:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -248,7 +248,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 313 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 264 arquivo(s)
 
 - `docs/banco/aplicadas-sem-arquivo/20261127140000_create_geo_tables_retroativo.sql`
 - `docs/banco/aplicadas-sem-arquivo/20261205090000_hold_events_orfaos.sql`
@@ -273,119 +273,82 @@
 - `src/pages/ObservabilityDashboard.tsx`
 - `supabase/functions/_shared/__tests__/banco-por-acesso.ts`
 - `supabase/functions/_shared/__tests__/rate-limit.test.ts`
-- `supabase/functions/_shared/ai-chat.ts`
+- `supabase/functions/_shared/chamadas_internas_test.ts`
+- `supabase/functions/_shared/chaves.ts`
+- `supabase/functions/_shared/chaves_test.ts`
 - `supabase/functions/_shared/cron-db-token.ts`
-- `supabase/functions/_shared/hmac.ts`
 - `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts`
 - `supabase/functions/_shared/promo-tarefas/eventos.ts`
-- `supabase/functions/_shared/rate-limit.ts`
 - `supabase/functions/_shared/sip-secret.ts`
-- `supabase/functions/_shared/validator.ts`
 - `supabase/functions/analyze-call/__tests__/contrato.test.ts`
 - `supabase/functions/analyze-call/__tests__/upstream-falha.test.ts`
 - `supabase/functions/analyze-contact-profile/__tests__/contrato.test.ts`
-- `supabase/functions/analyze-contact-profile/handler.ts`
 - `supabase/functions/analyze-live-utterance/__tests__/contrato.test.ts`
-- `supabase/functions/analyze-live-utterance/handler.ts`
 - `supabase/functions/analyze-sentiment/__tests__/contrato.test.ts`
-- `supabase/functions/analyze-sentiment/handler.ts`
 - `supabase/functions/approve-password-reset/__tests__/contrato.test.ts`
-- `supabase/functions/approve-password-reset/index.ts`
 - `supabase/functions/auto-scorecard/__tests__/contrato.test.ts`
 - `supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts`
 - `supabase/functions/auto-scorecard/index.ts`
 - `supabase/functions/chat-widget-session/__tests__/contrato.test.ts`
-- `supabase/functions/chat-widget-session/index.ts`
 - `supabase/functions/chatbot-respond/__tests__/confianca-ausente.test.ts`
 - `supabase/functions/chatbot-respond/__tests__/contrato.test.ts`
 - `supabase/functions/chatbot-respond/__tests__/index.test.ts`
 - `supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts`
-- `supabase/functions/chatbot-respond/index.ts`
 - `supabase/functions/check-alerts/__tests__/contrato.test.ts`
 - `supabase/functions/check-alerts/handler.ts`
-- `supabase/functions/check-contact-alerts/index.ts`
 - `supabase/functions/check-goals/__tests__/papel.test.ts`
-- `supabase/functions/check-goals/handler.ts`
 - `supabase/functions/check-hold-alerts/index.ts`
 - `supabase/functions/check-hold-alerts/severity.ts`
-- `supabase/functions/check-queue-metrics/index.ts`
 - `supabase/functions/compute-account-health/__tests__/contrato.test.ts`
 - `supabase/functions/compute-account-health/index.ts`
 - `supabase/functions/compute-best-time/__tests__/contrato.test.ts`
-- `supabase/functions/compute-best-time/index.ts`
 - `supabase/functions/compute-deal-health/__tests__/contrato.test.ts`
 - `supabase/functions/compute-deal-health/__tests__/papel.test.ts`
-- `supabase/functions/compute-deal-health/handler.ts`
 - `supabase/functions/data-lake-flush/__tests__/contrato.test.ts`
 - `supabase/functions/data-lake-flush/index.ts`
 - `supabase/functions/database-backup/__tests__/papel.test.ts`
-- `supabase/functions/database-backup/handler.ts`
 - `supabase/functions/database-cleanup/__tests__/papel.test.ts`
 - `supabase/functions/database-cleanup/__tests__/registros.test.ts`
-- `supabase/functions/database-cleanup/handler.ts`
 - `supabase/functions/detect-churn-risk/__tests__/contrato.test.ts`
 - `supabase/functions/detect-churn-risk/index.ts`
 - `supabase/functions/detect-key-moments/__tests__/contrato.test.ts`
 - `supabase/functions/detect-key-moments/index.ts`
-- `supabase/functions/dialer-pacing-tick/index.ts`
 - `supabase/functions/embed-kb-article/__tests__/contrato.test.ts`
-- `supabase/functions/embed-kb-article/index.ts`
-- `supabase/functions/enforce-sla/handler.ts`
 - `supabase/functions/enroll-voice/__tests__/contrato.test.ts`
 - `supabase/functions/enroll-voice/__tests__/papel.test.ts`
-- `supabase/functions/enroll-voice/handler.ts`
-- `supabase/functions/eventos-despachante/index.ts`
 - `supabase/functions/export-data-lake/__tests__/contrato.test.ts`
 - `supabase/functions/extract-crm-fields/__tests__/contrato.test.ts`
-- `supabase/functions/extract-crm-fields/handler.ts`
 - `supabase/functions/forecast-deals/__tests__/contrato.test.ts`
 - `supabase/functions/forecast-deals/index.ts`
-- `supabase/functions/fuzz-test-runner/index.ts`
 - `supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts`
-- `supabase/functions/generate-coaching-track/index.ts`
 - `supabase/functions/generate-coaching/__tests__/contrato.test.ts`
-- `supabase/functions/generate-coaching/handler.ts`
 - `supabase/functions/generate-meeting-summary/__tests__/contrato.test.ts`
-- `supabase/functions/generate-meeting-summary/index.ts`
 - `supabase/functions/generate-summary/__tests__/contrato.test.ts`
 - `supabase/functions/global-load-test/index.ts`
 - `supabase/functions/health-check/__tests__/index.test.ts`
 - `supabase/functions/health-check/__tests__/slo-targets_test.ts`
-- `supabase/functions/health-check/index.ts`
 - `supabase/functions/ldap-sync/__tests__/contrato.test.ts`
 - `supabase/functions/ldap-sync/handler.ts`
 - `supabase/functions/login-attempt/__tests__/contrato.test.ts`
 - `supabase/functions/login-attempt/__tests__/login.test.ts`
-- `supabase/functions/login-attempt/index.ts`
 - `supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts`
 - `supabase/functions/notify-blocked-ip/__tests__/sem-remetente.test.ts`
 - `supabase/functions/notify-new-device/__tests__/contrato.test.ts`
 - `supabase/functions/notify-new-device/__tests__/sem-remetente.test.ts`
 - `supabase/functions/notify-new-device/__tests__/upstream-falha.test.ts`
 - `supabase/functions/ocr-virtual-fax/__tests__/contrato.test.ts`
-- `supabase/functions/ocr-virtual-fax/handler.ts`
-- `supabase/functions/ouvir-gravacao/index.ts`
-- `supabase/functions/process-digest/index.ts`
 - `supabase/functions/realtime-analysis/__tests__/contrato.test.ts`
 - `supabase/functions/record-consent/__tests__/contrato.test.ts`
 - `supabase/functions/record-consent/__tests__/papel.test.ts`
-- `supabase/functions/record-consent/handler.ts`
 - `supabase/functions/redact-sensitive-audio/__tests__/contrato.test.ts`
-- `supabase/functions/redact-sensitive-audio/handler.ts`
 - `supabase/functions/request-password-reset/__tests__/contrato.test.ts`
-- `supabase/functions/request-password-reset/index.ts`
 - `supabase/functions/rls-audit/index.ts`
 - `supabase/functions/score-call-attempt/__tests__/contrato.test.ts`
-- `supabase/functions/score-call-attempt/index.ts`
 - `supabase/functions/score-call/__tests__/contrato.test.ts`
 - `supabase/functions/score-call/index.ts`
 - `supabase/functions/send-notification/__tests__/contrato.test.ts`
-- `supabase/functions/send-notification/index.ts`
 - `supabase/functions/send-survey/__tests__/contrato.test.ts`
-- `supabase/functions/send-survey/handler.ts`
 - `supabase/functions/sip-config/__tests__/contrato.test.ts`
-- `supabase/functions/sip-config/handler.ts`
-- `supabase/functions/suggest-shift-swaps/index.ts`
 - `supabase/functions/sync-crm-queue/index.ts`
 - `supabase/functions/teams-fetch-recordings/index.ts`
 - `supabase/functions/transcribe-recording/__tests__/contrato.test.ts`
@@ -393,14 +356,51 @@
 - `supabase/functions/transcribe-recording/index.ts`
 - `supabase/functions/translate-summary/__tests__/contrato.test.ts`
 - `supabase/functions/translate-summary/__tests__/papel.test.ts`
-- `supabase/functions/translate-summary/handler.ts`
 - `supabase/functions/translate-utterance/__tests__/contrato.test.ts`
-- `supabase/functions/translate-utterance/index.ts`
-- `supabase/functions/validate-geo/index.ts`
 - `supabase/functions/validate-ip/__tests__/papel.test.ts`
-- `supabase/functions/validate-ip/handler.ts`
 - `supabase/functions/verify-voice/__tests__/contrato.test.ts`
-- … +163 (lista completa em `context.json`)
+- `supabase/functions/verify-voice/__tests__/papel.test.ts`
+- `supabase/functions/voice-command/__tests__/contrato.test.ts`
+- `supabase/functions/voice-command/__tests__/papel.test.ts`
+- `supabase/functions/voip-capacity-forecast/index.ts`
+- `supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts`
+- `supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts`
+- `supabase/functions/voip-executive-summary/index.ts`
+- `supabase/functions/voip-failover-notifier/__tests__/auth_constant_time_test.ts`
+- `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts`
+- `supabase/functions/voip-failover-notifier/handler.ts`
+- `supabase/functions/voip-recommendations/index.ts`
+- `supabase/functions/voip-trunks-healthcheck/__tests__/papel.test.ts`
+- `supabase/functions/voip-trunks-healthcheck/index.test.ts`
+- `supabase/functions/voip-trunks-healthcheck/index.ts`
+- `supabase/functions/voip-trunks-manage/__tests__/contrato.test.ts`
+- `supabase/functions/webauthn-authenticate/__tests__/contador.test.ts`
+- `supabase/functions/webauthn-authenticate/__tests__/contrato.test.ts`
+- `supabase/functions/webauthn-authenticate/__tests__/index.test.ts`
+- `supabase/functions/webauthn-challenge/__tests__/contrato.test.ts`
+- `supabase/functions/webauthn-challenge/__tests__/index.test.ts`
+- `supabase/functions/webhook-handler/__tests__/descontinuacao.test.ts`
+- `supabase/functions/webhook-handler/__tests__/handler.test.ts`
+- `supabase/functions/whatsapp-inbound/__tests__/contrato.test.ts`
+- `supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts`
+- `supabase/functions/whatsapp-inbound/hmac_test.ts`
+- `supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts`
+- `supabase/migrations/20250101000000_versioning.sql`
+- `supabase/migrations/20260315143858_create_geo_tables_retroativo.sql`
+- `supabase/migrations/20260417001429_4d360a46-05bd-40b3-a5db-9ad5586337f2.sql`
+- `supabase/migrations/20260418123340_d3452a78-2e4f-4f47-9bd6-c59dabad34d6.sql`
+- `supabase/migrations/20260418123436_9d9ee1c4-c236-426f-8034-7ca5df2e6d70.sql`
+- `supabase/migrations/20260507194207_0b6ba7a2-4a8f-44f5-8d5f-f822e2ed9a3d.sql`
+- `supabase/migrations/20260515173713_956eede7-264d-4ead-8440-33022635c0d9.sql`
+- `supabase/migrations/20260522202120_9602a6a5-b48f-402b-a194-f1c009763fbc.sql`
+- `supabase/migrations/20260522202145_242ac03f-8895-4f38-a4c3-0fd49b927174.sql`
+- `supabase/migrations/20260711153050_e3d3822b-d711-42cf-8514-1f348c336641.sql`
+- `supabase/migrations/20260712115343_8332dd3d-29a2-4017-954c-edc625f7029b.sql`
+- `supabase/migrations/20260712195727_e87753b7-3685-42d0-b3c6-5fee033d22cf.sql`
+- `supabase/migrations/20260712220353_071b40cb-ca2f-4b91-9f14-1f1baf77d987.sql`
+- `supabase/migrations/20260713105943_b2f9b04c-7571-47f3-8b80-5a4fc5e40844.sql`
+- `supabase/migrations/20260715185447_78833799-0540-48b7-9640-44ce0237af8d.sql`
+- … +114 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -662,6 +662,8 @@
 - `login-attempt`
 - `request-password-reset`
 - `sync-crm-queue`
+- `transcribe-recording`
+- `voip-failover-notifier`
 - `voip-trunks-healthcheck`
 - `webauthn-authenticate`
 - `webauthn-challenge`

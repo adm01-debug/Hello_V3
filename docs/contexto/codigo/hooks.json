@@ -933,7 +933,7 @@
    "hooks_exportados": [
     "useAlertHistory"
    ],
-   "linhas": 100,
+   "linhas": 105,
    "dominio": "hooks",
    "tabelas": [
     "call_alerts"
@@ -2606,7 +2606,7 @@
    "hooks_exportados": [
     "useExecutiveDashboardData"
    ],
-   "linhas": 287,
+   "linhas": 300,
    "dominio": "hooks",
    "tabelas": [
     "agent_goals",

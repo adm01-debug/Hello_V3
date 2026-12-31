@@ -1728,11 +1728,11 @@
   {
    "arquivo": "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 176,
+   "linhas": 239,
    "testa": [
     "src/hooks/useExecutiveDashboard.ts"
    ],
-   "casos": 7
+   "casos": 9
   },
   {
    "arquivo": "src/hooks/__tests__/useExtensionAudit.scenarios.test.ts",

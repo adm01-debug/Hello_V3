@@ -43,7 +43,7 @@
   {
    "arquivo": "scripts/audit-edge-functions.ts",
    "descricao": "* Auditoria estática das Edge Functions.",
-   "linhas": 359,
+   "linhas": 361,
    "env": [
     "SUPABASE_URL",
     "X"
@@ -510,7 +510,7 @@
   {
    "arquivo": "scripts/guard-edge-servico.mjs",
    "descricao": "* Guard (E196): toda edge com service_role precisa dizer QUEM a chama.",
-   "linhas": 91,
+   "linhas": 94,
    "env": [],
    "npm_scripts": [],
    "workflows": [
