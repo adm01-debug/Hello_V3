@@ -17,7 +17,7 @@ import {
 import { logger } from '@/lib/logger';
 
 const allRoutes = [
-  { title: 'Discador', url: '/', icon: LayoutDashboard, group: 'Principal' },
+  { title: 'Discador', url: '/discador', icon: LayoutDashboard, group: 'Principal' },
   { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard, group: 'Principal' },
   { title: 'Dashboard Executivo', url: '/executive', icon: Gauge, group: 'Principal' },
   { title: 'Métricas de Fila', url: '/queue-dashboard', icon: Activity, group: 'Principal' },

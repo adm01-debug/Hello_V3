@@ -17,7 +17,7 @@ export function BackButton() {
     if (window.history.length > 2) {
       navigate(-1);
     } else {
-      navigate('/');
+      navigate('/discador');
     }
   };
 

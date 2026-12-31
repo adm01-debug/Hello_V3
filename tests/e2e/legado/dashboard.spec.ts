@@ -5,14 +5,17 @@ import { shouldSkipNoSession } from '../helpers/skipGuard';
 // Etapa 285: spec resgatado de e2e/ (nunca rodava).
 test.describe('Dashboard', () => {
   test('sem sessao redireciona para /login', async ({ page }) => {
-    await page.goto('/');
+    // Achado 39: a raiz agora serve a landing publica (publicRoutes), nao mais
+    // o /* protegido. A regra de sessao se mede numa tela interna.
+    await page.goto('/dashboard');
     await expect(page).toHaveURL(/\/(login|auth)/);
   });
 
   test.describe('com sessao', () => {
     test.beforeEach(async ({ page, context }) => {
       const seeded = await seedAdminSession(context, page);
-      await page.goto('/');
+      // Achado 39: a raiz e a landing publica; com sessao, a home do app e /dashboard.
+      await page.goto('/dashboard');
       if (await shouldSkipNoSession(page, seeded)) {
         test.skip(true, 'configure E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD para rodar logado');
       }

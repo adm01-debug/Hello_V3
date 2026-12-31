@@ -207,7 +207,7 @@ export default function Onboarding() {
               </p>
             </div>
             <Button asChild>
-              <Link to="/">Ir ao dashboard</Link>
+              <Link to="/discador">Ir ao discador</Link>
             </Button>
           </CardContent>
         </Card>

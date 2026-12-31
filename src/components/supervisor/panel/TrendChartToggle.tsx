@@ -6,13 +6,8 @@ import { QueueTrendChart } from '../QueueTrendChart';
 import type { SupervisorPanelState } from './types';
 
 export function TrendChartToggle({ s }: { s: SupervisorPanelState }) {
-  // Monta o gráfico a partir do primeiro clique e nunca mais desmonta, para o
-  // histórico de 20 pontos sobreviver a cada toggle. Antes o CollapsibleContent
-  // desmontava o filho ao fechar e a série recomeçava do zero, levando ~100s
-  // (20 x polling de 5s) para reaparecer. Só monta depois que o usuário abre:
-  // o hook do gráfico abre canal realtime e faz polling de 5s enquanto estiver
-  // montado, então montar desde o início cobraria esse custo de quem nunca
-  // abriu a tendência.
+  // Monta o gráfico só a partir do primeiro clique (ele consulta o banco a cada
+  // minuto enquanto montado) e não desmonta mais, para reabrir sem recarregar.
   const [everOpened, setEverOpened] = useState(s.showTrendChart);
 
   return (

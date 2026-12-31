@@ -25,6 +25,9 @@ import { useAuthContext } from '@/contexts/AuthContext';
 const SipProvider = lazy(() =>
   import('@/contexts/SipContext').then((m) => ({ default: m.SipProvider })),
 );
+const CallbackNotificationBadge = lazy(() =>
+  import('@/components/callbacks/CallbackNotificationBadge').then((m) => ({ default: m.CallbackNotificationBadge })),
+);
 
 interface AppLayoutProps {
   children: ReactNode;
@@ -91,6 +94,9 @@ interface AppLayoutProps {
                   <NetworkStatusIndicator />
                 </TooltipProvider>
                 <ThemeToggle />
+                <Suspense fallback={null}>
+                  <CallbackNotificationBadge />
+                </Suspense>
                 <UnifiedNotificationDropdown />
                 {canSeeContactAlerts && <ContactAlertsDropdown />}
               </div>

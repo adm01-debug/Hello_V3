@@ -335,7 +335,7 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | 2 | F5 | fechada (1a varredura) |
 | 2 | F6 | fechada (1a varredura) |
 
-Segunda varredura: pendente. Os 81 itens com veredito C da F1 sao o trabalho de recuperacao.
+Segunda varredura: feita em 31/12/2026, resultado em `docs/auditoria-branches-261231.md` ("Segunda passada"). Os 81 itens com veredito C da F1 sao o trabalho de recuperacao.
 
 ## Vereditos medidos — onda 2 (31/12/2026)
 

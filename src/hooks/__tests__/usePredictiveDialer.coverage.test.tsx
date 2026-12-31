@@ -605,6 +605,36 @@ describe('usePredictiveDialer', () => {
     expect(mockToast.warning).not.toHaveBeenCalled();
   });
 
+  it.each([
+    ['desfecho registrado: contato nao volta para a fila', false],
+    ['pausa no meio: contato volta para a fila', true],
+  ])('%s', async (_titulo, pausa) => {
+    const gravados: unknown[] = [];
+    mockSupabase.from.mockImplementation(((tabela: string) => {
+      const b = makeFrom();
+      const update = b.update as (p: { next_attempt_at?: string }) => unknown;
+      b.update = (payload: { next_attempt_at?: string }) => {
+        if (tabela === 'dialer_queue') gravados.push(payload);
+        return update(payload);
+      };
+      return b;
+    }) as never);
+    const { result } = renderDialer();
+    await waitFor(() => expect(result.current.campaigns.length).toBeGreaterThan(0));
+    selectResult = { data: [sampleQueueItem], error: null };
+    await act(async () => { await result.current.fetchQueue('c1'); });
+    await act(async () => { await result.current.dialContact(sampleQueueItem as never); });
+    expect(result.current.currentCall).not.toBeNull();
+
+    await act(async () => {
+      if (pausa) result.current.endActiveCall(true);
+      else await result.current.completeCall(sampleQueueItem.id, 'answered');
+    });
+    expect(gravados).toHaveLength(1);
+    expect(gravados[0]).toMatchObject({ status: pausa ? 'pending' : 'completed' });
+    expect(result.current.currentCall).toBeNull();
+  });
+
   it('devolve o contato para a fila quando a telefonia recusa a chamada (etapa 078)', async () => {
     const updates: Array<Record<string, unknown>> = [];
     mockSupabase.from.mockImplementation(() => {

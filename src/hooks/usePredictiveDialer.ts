@@ -292,9 +292,9 @@ export const usePredictiveDialer = (preDialCheck?: PreDialCheck, dialCall?: Dial
   // Encerra a chamada de telefonia do contato em curso (etapa 078). Sem isto o
   // operador registrava o desfecho e a linha seguia ocupada, contando no limite
   // de simultaneas e travando a proxima discagem.
-  // `finalizar` devolve o contato para a fila (pausa no meio); ao registrar o
+  // `devolver` poe o contato de volta na fila (pausa no meio); ao registrar o
   // desfecho (`completeCall`) o contato ja tem destino, so a linha e liberada.
-  const endActiveCall = useCallback((finalizar = false) => {
+  const endActiveCall = useCallback((devolver = false) => {
     if (activeCallId) {
       sip.endCall();
       call.endCall(activeCallId);
@@ -303,7 +303,7 @@ export const usePredictiveDialer = (preDialCheck?: PreDialCheck, dialCall?: Dial
     setActiveCallId(null);
     // A fila tem o contato reservado como `dialing`: parar a campanha sem
     // devolve-lo deixaria a linha presa e o contato fora de qualquer lista.
-    const contato = finalizar ? null : currentCall;
+    const contato = devolver ? currentCall : null;
     if (contato) {
       void apiUpdateQueueItem(contato.id, { status: 'pending' }).catch((err) =>
         log.error('Falha ao devolver o contato para a fila:', err),

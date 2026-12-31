@@ -63,3 +63,35 @@ Resíduo: `supabase/migrations/20261123030000_hold_time_from_events.sql` (47 lin
 **Correção sobre a branch excluída acima:** em 27/12 o coordenador pediu na #921 "em rascunho, ramo intacto. Não entra antes do meu aviso", e a auditoria não citou isso. O descarte continua certo, porque o plano de 31/12 manda fechar a PR sem merge e o SQL está em `docs/banco/aplicadas-sem-arquivo/`. O comando de restauração está na seção dela.
 
 **Funções que sumiram da `main` desde 20/12:** só remoções decididas e documentadas (#908, #923, #983, #989, #1013).
+
+### Segunda passada: funções que saíram da tela
+
+**Medido em:** 31/12/2026, 16:15 UTC, contra a `main` em `bd5fc17f`. A primeira passada procurou **linhas** ausentes da `main`. Esta procurou **funções** que o usuário tinha e deixou de ter, mesmo com o arquivo ainda no lugar.
+
+**Método:** comparação de cada tela e hook com a versão mais completa do histórico (`git log --follow`, `git show bf2ce90df:<arquivo>`); 239 arquivos apagados conferidos (`git log --diff-filter=D --name-only -- src supabase/functions`); módulos e edge functions sem nenhum chamador; tabelas e RPCs usadas no código contra o retrato do banco de produção (branch `contexto`, 31/12, 15:23 UTC).
+
+**Causas:** a limpeza automática de 05–06/03/2026 trocou telas inteiras por versões mínimas (`e455457f6`, `c0b80c56b`, `ac1a38f66`), e correções recentes tiveram efeito colateral.
+
+| O que se perdeu | Desde | Resgate |
+|---|---|---|
+| Transferir a ligação escolhendo o colega pelo nome | 03/2026 | #1073 |
+| Discador: contato já atendido voltava para a fila | `59c9ef554` | #1074 |
+| Tempo de cada chamada ativa (ficava 0:00); histórico filtrado não chegava às antigas | `bcf1a0cc1` | #1075 |
+| Metas no Dashboard Executivo; três números de espera; webhook abria vazio e salvar apagava a configuração; data de resolução no Rate Limit | `8ee73f5f1`, `ac1a38f66`, `31aaa2c1d`, `ab176b663` | #1076 |
+| Gamificação: conquistas por agente, desenho da medalha, metas só da semana, ranking vazio no domingo | `c0b80c56b` | #1077 |
+| Jornada do cliente: alertas, criação do contato, resumo, assuntos, duração | `e455457f6` | #1078 |
+| Supervisor: tendência do dia por hora, tom e toque dos alertas, perfis de som próprios | 03/2026 | #1079 |
+| Aviso de retorno no cabeçalho, feito e nunca ligado | início do projeto | #1080 |
+| Comando de voz na ligação: ouvia e transcrevia, mas não executava nada | início do projeto | #1082 |
+
+**Achado e ainda não corrigido**, porque os arquivos estão na #1070, de outro agente:
+
+- `src/hooks/useSupervisorPanel.ts`: ao entrar numa chamada, a tela não mostra "Em Conferência" nem o botão de sair (`startBargeIn` não chama `setActiveBargeIn`).
+- `src/hooks/useSecurityAlertNotifications.ts:61`: a busca não encontra pela origem do alerta.
+- `src/hooks/useNotifications.ts`: a notificação nova não abre aviso com "Ver", e o som está vazio.
+
+**Sem conserto, por falta de decisão:** o webhook de alertas de segurança só dispara pelo botão "Testar"; nada o aciona quando um alerta real nasce.
+
+**Não são perda:** exportação de arquivos, limpeza de logs, Bitrix24, download e exclusão de gravação. Foram retirados por decisão registrada (#908, #923, #944, #946, #965, #975, #983, #989, #1013, #1021, #1025).
+
+**Não verificado:** nenhuma dessas telas foi aberta com dados de produção. Jornada, supervisor e gamificação foram abertas no navegador com dados de exemplo.

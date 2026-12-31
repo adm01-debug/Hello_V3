@@ -6,7 +6,7 @@ import { routeRoles } from '@/routes/protectedRoutes';
 import { useAuthContext } from '@/contexts/AuthContext';
 
 const mobileNavItems = [
-  { title: 'Dashboard', url: '/', icon: LayoutDashboard },
+  { title: 'Discador', url: '/discador', icon: LayoutDashboard },
   { title: 'Chamadas', url: '/calls', icon: Phone },
   { title: 'Contatos', url: '/contacts', icon: Users },
   { title: 'Histórico', url: '/history', icon: Clock },

@@ -85,6 +85,21 @@ export function CallSessionsList({ sessions, isLoading, error, activeFiltersCoun
     </div>
   );
 
+  const carregarMais = hasMore && (
+    <div className="flex justify-center pt-2">
+      <Button 
+        variant="outline" 
+        size="sm" 
+        onClick={onLoadMore} 
+        disabled={isLoading}
+        className="w-full max-w-xs"
+      >
+        {isLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
+        Carregar mais chamadas
+      </Button>
+    </div>
+  );
+
   return (
     <Card>
       <CardHeader>
@@ -105,12 +120,18 @@ export function CallSessionsList({ sessions, isLoading, error, activeFiltersCoun
           />
         ) : sessions.length === 0 ? (
           activeFiltersCount > 0 ? (
-            <EmptyState
-              iconType="calls"
-              title="Nenhuma chamada com esses filtros"
-              description="Não há atendimento no período e nos filtros selecionados. O histórico completo continua disponível."
-              action={{ label: "Limpar filtros", onClick: onClearFilters, variant: "outline" }}
-            />
+            <div className="space-y-2">
+              <EmptyState
+                iconType="calls"
+                title="Nenhuma chamada com esses filtros"
+                description={hasMore
+                  ? "Nenhuma das chamadas já carregadas bate com os filtros. Carregue mais para procurar nas mais antigas."
+                  : "Não há atendimento no período e nos filtros selecionados. O histórico completo continua disponível."}
+                action={{ label: "Limpar filtros", onClick: onClearFilters, variant: "outline" }}
+              />
+              {/* Periodo, duracao e topico filtram so o que ja foi carregado: sem este botao as mais antigas ficavam fora de alcance. */}
+              {carregarMais}
+            </div>
           ) : (
             <EmptyState
               iconType="calls"
@@ -129,20 +150,7 @@ export function CallSessionsList({ sessions, isLoading, error, activeFiltersCoun
               className="pr-4"
               keyExtractor={(session) => session.id}
             />
-            {hasMore && (
-              <div className="flex justify-center pt-2">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={onLoadMore} 
-                  disabled={isLoading}
-                  className="w-full max-w-xs"
-                >
-                  {isLoading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
-                  Carregar mais chamadas
-                </Button>
-              </div>
-            )}
+            {carregarMais}
           </div>
         )}
       </CardContent>

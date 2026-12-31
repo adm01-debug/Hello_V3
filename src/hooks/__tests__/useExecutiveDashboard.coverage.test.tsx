@@ -4,6 +4,7 @@ import { renderHook, waitFor } from '@testing-library/react';
 interface QueryResult { data: unknown; error: unknown; }
 
 const tableResults: Record<string, QueryResult> = {};
+const filtradasPorPeriodo = new Set<string>();
 
 function makeBuilder(table: string) {
   const result = () => Promise.resolve(tableResults[table] ?? { data: [], error: null });
@@ -11,7 +12,7 @@ function makeBuilder(table: string) {
   const chain = (): typeof builder => builder;
   builder.select = vi.fn(chain);
   builder.eq = vi.fn(chain);
-  builder.gte = vi.fn(chain);
+  builder.gte = vi.fn(() => { filtradasPorPeriodo.add(table); return builder; });
   builder.lte = vi.fn(chain);
   builder.order = vi.fn(chain);
   builder.then = (cb: (r: QueryResult) => unknown) => result().then(cb);
@@ -122,6 +123,14 @@ describe('useExecutiveDashboardData', () => {
     expect(result.current.sentimentData.length).toBe(3);
     expect(result.current.callsByDay.length).toBeGreaterThan(0);
     expect(result.current.satisfactionTrend.length).toBeGreaterThan(0);
+  });
+
+  it('metas valem em qualquer periodo; so os eventos sao filtrados pela data', async () => {
+    filtradasPorPeriodo.clear();
+    const { result } = renderHook(() => useExecutiveDashboardData('week'));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(filtradasPorPeriodo.has('call_sessions')).toBe(true);
+    expect(filtradasPorPeriodo.has('agent_goals')).toBe(false);
   });
 
   it('handles "all" period (no date filter) and empty hold/goals', async () => {
