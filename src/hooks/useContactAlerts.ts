@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
@@ -18,7 +18,12 @@ export interface ContactAlert {
   created_at: string;
 }
 
+// Nome fixo de canal derruba a rota quando dois componentes montam o mesmo
+// hook ("tried to subscribe multiple times"). O sufixo torna o nome unico.
+const CHANNEL_CONTACT_ALERTS_CHANGES = 'contact-alerts-changes';
+
 export const useContactAlerts = () => {
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const [alerts, setAlerts] = useState<ContactAlert[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
@@ -169,7 +174,7 @@ export const useContactAlerts = () => {
     const poll = setInterval(() => { void fetchAlerts(); }, 30_000);
 
     const channel = supabase
-      .channel('contact-alerts-changes')
+      .channel(`${CHANNEL_CONTACT_ALERTS_CHANGES}-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {

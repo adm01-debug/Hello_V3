@@ -71,7 +71,12 @@ export type DialCall = (
   options?: InitiateCallOptions,
 ) => Promise<{ id: string } | null>;
 
+// Nome fixo de canal derruba a rota quando dois componentes montam o mesmo
+// hook ("tried to subscribe multiple times"). O sufixo torna o nome unico.
+const CHANNEL_DIALER_CHANGES = 'dialer-changes';
+
 export const usePredictiveDialer = (preDialCheck?: PreDialCheck, dialCall?: DialCall) => {
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const [campaigns, setCampaigns] = useState<DialerCampaign[]>([]);
   const [queue, setQueue] = useState<DialerQueueItem[]>([]);
   const [activeCampaign, setActiveCampaign] = useState<DialerCampaign | null>(null);
@@ -456,7 +461,7 @@ export const usePredictiveDialer = (preDialCheck?: PreDialCheck, dialCall?: Dial
     const refCampanhas = realtimeDebounceCampanhasRef;
     const refFila = realtimeDebounceFilaRef;
     const channel = supabase
-      .channel('dialer-changes')
+      .channel(`${CHANNEL_DIALER_CHANGES}-${idInstancia.current}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'dialer_campaigns' },
