@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
  import { cn, formatDuration } from '@/lib/utils';
 import { CallSession, CallChannel, ConferenceCall, TransferTarget, TransferType } from '@/hooks/useMultiChannelCall';
+import { useDuracaoDaChamada } from '@/hooks/useDuracaoDaChamada';
 import { useHoldReminder } from '@/hooks/useHoldReminder';
 import { TransferCallDialog } from './TransferCallDialog';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
@@ -30,6 +31,11 @@ interface ActiveCallsIndicatorProps {
 }
 
 const channelLabels: Record<CallChannel, string> = { webrtc: 'WebRTC', wavoip: 'WhatsApp', sip: 'SIP' };
+
+// A lista chega sem `duration` (o relogio saiu do estado global); cada linha conta o proprio tempo.
+function DuracaoDaChamada({ inicio }: { inicio: CallSession['startedAt'] }) {
+  return <span className="font-mono">{formatDuration(useDuracaoDaChamada(inicio))}</span>;
+}
 
 export function ActiveCallsIndicator({
   activeCalls, activeCallId, conference, onSwitchCall, onEndCall, onToggleHold,
@@ -143,7 +149,7 @@ export function ActiveCallsIndicator({
                   <p className="text-sm font-medium">{call.contactName || call.phoneNumber || 'Chamada'}</p>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span>{channelLabels[call.channel]}</span><span>•</span>
-                    <span className="font-mono">{formatDuration(call.duration)}</span>
+                    <DuracaoDaChamada inicio={call.startedAt} />
                     {call.totalHoldTime > 0 && (
                       <Tooltip>
                         <TooltipTrigger asChild><span className="flex items-center gap-0.5 text-warning-text cursor-help"><Clock className="h-3 w-3" /><span className="font-mono">{formatDuration(call.totalHoldTime)}</span></span></TooltipTrigger>
