@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c0a3787fe2b2b078650faf7bef40e2947d28fddd",
+  "sha": "f86b7d933847632dda683bcd316532d71292fd80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 02:17 UTC",
-  "files_total": 2583,
-  "code_files": 2322,
-  "code_lines": 290361
+  "generated_at": "2026-12-31 02:22 UTC",
+  "files_total": 2584,
+  "code_files": 2323,
+  "code_lines": 290359
  },
  "version": "1.3.2",
- "facts_hash": "c9f425c52ec66add",
+ "facts_hash": "d83659b2f7b4f11a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,7 +220,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 913,
-   ".tsx": 779,
+   ".tsx": 780,
    ".sql": 566,
    ".mjs": 53,
    ".py": 9,
@@ -48557,8 +48557,8 @@
   },
   {
    "module": "src/pages",
-   "files": 178,
-   "lines": 27745,
+   "files": 179,
+   "lines": 27743,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -48635,6 +48635,7 @@
    ],
    "docs": [
     "Colaboradores.tsx: Colaboradores da Promo Brindes — leitura do espelho do Departamento Pessoal V3. Nada nesta tela e editavel: o DP e o dono. Mostrar aqui com um selo de origem evita que alguem recadastre a mesma pessoa em dois lugares.",
+    "QRProvisioning.sem-download.test.tsx: E163 - o QR do provisionamento carrega a senha do ramal: fica na tela, nao sai em arquivo.",
     "ClientErrors.test.tsx: Etapa 230 (A-097): a tela de erros do cliente lista, filtra e resolve.",
     "CronHealthCard.test.tsx: Etapa 231 - card de saude dos crons agendados na pagina de saude do banco.",
     "SloDashboard.meta.test.tsx: Etapa 170 - o painel admin nao declara meta propria: exibe a que a edge devolve.",
@@ -48649,6 +48650,8 @@
     "date-fns",
     "framer-motion",
     "lucide-react",
+    "node:fs",
+    "node:path",
     "qrcode.react",
     "react",
     "react-router-dom",
@@ -91497,6 +91500,22 @@
    {
     "file": "src/pages/__tests__/PredictiveDialer.erroLeitura.test.tsx",
     "name": "sem falha e sem campanha continua dizendo que nao ha campanha"
+   },
+   {
+    "file": "src/pages/__tests__/QRProvisioning.sem-download.test.tsx",
+    "name": "QRProvisioning sem saida de arquivo"
+   },
+   {
+    "file": "src/pages/__tests__/QRProvisioning.sem-download.test.tsx",
+    "name": "nao tem botao de baixar"
+   },
+   {
+    "file": "src/pages/__tests__/QRProvisioning.sem-download.test.tsx",
+    "name": "nao cria arquivo nem link de download"
+   },
+   {
+    "file": "src/pages/__tests__/QRProvisioning.sem-download.test.tsx",
+    "name": "continua mostrando o QR e copiando os dados na tela"
    },
    {
     "file": "src/pages/__tests__/QueueMetricsDashboard.test.tsx",
@@ -153001,7 +153020,7 @@
   },
   "src/pages/QRProvisioning.tsx": {
    "path": "src/pages/QRProvisioning.tsx",
-   "lines": 349,
+   "lines": 322,
    "exports": [
     "function QRProvisioning"
    ],
@@ -154191,6 +154210,18 @@
     "avisa a falha em vez de dizer que nao ha campanha",
     "tentar de novo le a campanha outra vez",
     "sem falha e sem campanha continua dizendo que nao ha campanha"
+   ]
+  },
+  "src/pages/__tests__/QRProvisioning.sem-download.test.tsx": {
+   "path": "src/pages/__tests__/QRProvisioning.sem-download.test.tsx",
+   "lines": 25,
+   "is_test": true,
+   "doc": "E163 - o QR do provisionamento carrega a senha do ramal: fica na tela, nao sai em arquivo.",
+   "tests": [
+    "QRProvisioning sem saida de arquivo",
+    "nao tem botao de baixar",
+    "nao cria arquivo nem link de download",
+    "continua mostrando o QR e copiando os dados na tela"
    ]
   },
   "src/pages/__tests__/QueueMetricsDashboard.test.tsx": {
@@ -171275,10 +171306,20 @@
   }
  },
  "git": {
-  "sha": "c0a3787fe2b2b078650faf7bef40e2947d28fddd",
+  "sha": "f86b7d933847632dda683bcd316532d71292fd80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "f86b7d9",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(provisionamento): QR do ramal fica na tela, sem sair em arquivo (#1025)",
+    "files": [
+     "src/pages/QRProvisioning.tsx",
+     "src/pages/__tests__/QRProvisioning.sem-download.test.tsx"
+    ]
+   },
    {
     "sha": "c0a3787",
     "date": "2026-12-30",
@@ -171623,33 +171664,23 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "85cecfb",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(deps): typescript-eslint 8.76 para 8.77 (#1005)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "package.json",
-    5
-   ],
    [
     "supabase/migrations/manifest.json",
     5
    ],
    [
-    "bun.lock",
+    "package.json",
     4
    ],
    [
     "docs/garimpo/INVENTARIO.md",
+    3
+   ],
+   [
+    "bun.lock",
     3
    ],
    [
@@ -171663,6 +171694,14 @@
    [
     ".github/workflows/ci.yml",
     2
+   ],
+   [
+    "src/pages/QRProvisioning.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/QRProvisioning.sem-download.test.tsx",
+    1
    ],
    [
     "docs/agentes/telefonia-voip.md",
@@ -171706,14 +171745,6 @@
    ],
    [
     "src/components/recordings/TextoAntigo.tsx",
-    1
-   ],
-   [
-    "src/components/recordings/TranscriptionDialog.tsx",
-    1
-   ],
-   [
-    "src/components/recordings/__tests__/TextoAntigo.test.tsx",
     1
    ]
   ]

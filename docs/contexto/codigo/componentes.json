@@ -6792,7 +6792,7 @@
     "QRProvisioning"
    ],
    "export_default": "QRProvisioning",
-   "linhas": 349,
+   "linhas": 322,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"

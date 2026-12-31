@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 760,
+ "total": 761,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 623
+  "unit": 624
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 605
+   "arquivos": 606
   },
   {
    "padrao": "tests/",
@@ -3912,6 +3912,13 @@
    "testa": [
     "src/pages/PredictiveDialer.tsx"
    ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/QRProvisioning.sem-download.test.tsx",
+   "tipo": "unit",
+   "linhas": 25,
+   "testa": [],
    "casos": 3
   },
   {

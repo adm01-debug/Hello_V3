@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c0a3787fe2b2b078650faf7bef40e2947d28fddd",
+  "commit": "f86b7d933847632dda683bcd316532d71292fd80",
   "branch": "main",
-  "data_commit": "2026-12-30T23:00:14-03:00",
+  "data_commit": "2026-12-30T23:16:44-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f86b7d9",
+    "data": "2026-12-30",
+    "assunto": "fix(provisionamento): QR do ramal fica na tela, sem sair em arquivo (#1025)"
+   },
    {
     "sha": "c0a3787",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "6685024",
     "data": "2026-12-30",
     "assunto": "infra(ci): avisa quando o deploy de edge functions fica preso (#1000)"
-   },
-   {
-    "sha": "9727f25",
-    "data": "2026-12-30",
-    "assunto": "infra(ci): migrations.yml recusa aplicar fora da main (#1001)"
    }
   ],
-  "arquivos_mudados_7d": 600,
+  "arquivos_mudados_7d": 601,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 103
+    "mudancas": 102
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 103
+    "mudancas": 102
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2533,
-  "arquivos_codigo": 1755,
-  "linhas_codigo": 233795,
+  "arquivos_total": 2534,
+  "arquivos_codigo": 1756,
+  "linhas_codigo": 233793,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 410,
   "cron_jobs": 36,
-  "testes": 760,
+  "testes": 761,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 162
@@ -447,8 +447,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 178,
-   "linhas": 27745
+   "arquivos": 179,
+   "linhas": 27743
   },
   "src/routes": {
    "arquivos": 5,

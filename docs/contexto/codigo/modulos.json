@@ -6373,7 +6373,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19386,
+   "linhas": 19359,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7245,7 +7245,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 36,
+   "testes": 37,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
