@@ -6913,7 +6913,7 @@
     "trunk_id->voip_trunks"
    ],
    "criada_em": "20251222153717_0868819c-c2a1-4f51-abcd-34ae49b599ed.sql",
-   "usada_no_front": 19,
+   "usada_no_front": 20,
    "usada_em_edges": [
     "auto-scorecard",
     "check-goals",
@@ -9116,7 +9116,7 @@
     "contact_id->contacts"
    ],
    "criada_em": "20251223014743_829d5071-0f42-4ea3-bd3d-eb8bd994a318.sql",
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "check-contact-alerts"
    ],
@@ -17162,7 +17162,7 @@
    "indices": [],
    "fks": [],
    "criada_em": "20251224134826_e7324447-c07d-4e94-b603-52bf4efa2773.sql",
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "check-goals",
     "check-queue-metrics"
@@ -18897,7 +18897,7 @@
     "contact_id->contacts"
    ],
    "criada_em": "20251224022711_bcf91fc6-4c52-42e8-b02c-c63b4f495a64.sql",
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "update_scheduled_callbacks_updated_at"

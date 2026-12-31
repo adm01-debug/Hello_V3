@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c3765f659d3866e4f88beef22a2aed11a294cae1",
+  "sha": "40a0de23cca1eb7f08e460c152edf01c65e6bc21",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 16:41 UTC",
-  "files_total": 2622,
-  "code_files": 2332,
-  "code_lines": 291454
+  "generated_at": "2026-12-31 17:03 UTC",
+  "files_total": 2632,
+  "code_files": 2342,
+  "code_lines": 292548
  },
  "version": "1.3.2",
- "facts_hash": "6ed78558510c3b2f",
+ "facts_hash": "b2ce45f11814f448",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,8 +219,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 917,
-   ".tsx": 785,
+   ".ts": 920,
+   ".tsx": 792,
    ".sql": 566,
    ".mjs": 53,
    ".py": 9,
@@ -42485,7 +42485,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 85
+    "deps_count": 86
    },
    {
     "path": "",
@@ -42749,7 +42749,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 21
+    "deps_count": 27
    },
    {
     "path": "",
@@ -46425,7 +46425,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 428,
+  "components_count": 435,
   "hooks": [
    {
     "name": "useContacts",
@@ -47753,8 +47753,8 @@
   },
   {
    "module": "src/components",
-   "files": 428,
-   "lines": 50489,
+   "files": 435,
+   "lines": 51437,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47955,12 +47955,12 @@
     "src/components/call-library/CallPlaylistsPanel.tsx",
     "src/components/call-library/SurveysPanel.tsx",
     "src/components/call-library/__tests__/SurveysPanel.test.tsx",
+    "src/components/callbacks/CallbackNotificationBadge.tsx",
     "src/components/callbacks/ScheduleCallbackDialog.tsx",
     "src/components/callbacks/ScheduledCallbacksList.tsx",
+    "src/components/callbacks/__tests__/CallbackNotificationBadge.test.tsx",
     "src/components/callbacks/__tests__/ScheduleCallbackDialog.autor.test.tsx",
-    "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx",
-    "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
-    "src/components/calls/ActiveCallBar.tsx"
+    "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx"
    ]
   },
   {
@@ -48023,7 +48023,7 @@
   {
    "module": "src/hooks",
    "files": 416,
-   "lines": 54556,
+   "lines": 54605,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48351,8 +48351,8 @@
   },
   {
    "module": "src/lib",
-   "files": 192,
-   "lines": 21929,
+   "files": 195,
+   "lines": 22009,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48486,6 +48486,7 @@
     "src/lib/security-alerts-webhook-validation.ts",
     "src/lib/security-alerts-webhook.ts",
     "src/lib/security-report-data.ts",
+    "src/lib/semana.ts",
     "src/lib/session-expiry.ts",
     "src/lib/sync-history.ts",
     "src/lib/talkRatio.ts",
@@ -48515,14 +48516,13 @@
     "src/lib/__tests__/csv-export.property.test.ts",
     "src/lib/__tests__/dashboard-integration.test.ts",
     "src/lib/__tests__/device-identity.test.ts",
-    "src/lib/__tests__/dialer-favorites-and-alert.test.ts",
-    "src/lib/__tests__/dialer-filter-storage.test.ts"
+    "src/lib/__tests__/dialer-favorites-and-alert.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 180,
-   "lines": 28070,
+   "lines": 28087,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -49780,6 +49780,7 @@
      "src/components/dashboard/HoldTrendChart.tsx",
      "src/components/executive/ConversationIntelligenceCard.tsx",
      "src/components/gamification/AgentGoalsProgress.tsx",
+     "src/components/supervisor/QueueTrendChart.tsx",
      "src/hooks/useActiveCallsRealtime.ts",
      "src/hooks/useAgentRanking.ts",
      "src/hooks/useAlerts.ts",
@@ -50016,6 +50017,7 @@
    "contact_alerts": {
     "select": [
      "src/components/alerts/AlertsTrendChart.tsx",
+     "src/components/contacts/CustomerJourneyTimeline.tsx",
      "src/hooks/useAlerts.ts",
      "src/hooks/useContactAlerts.ts",
      "supabase/functions/check-contact-alerts/index.ts"
@@ -50629,6 +50631,7 @@
    "queue_metrics_settings": {
     "select": [
      "src/components/queue-alerts/useQueueMetricsSettings.ts",
+     "src/components/supervisor/QueueTrendChart.tsx",
      "src/hooks/useQueueMetrics.ts",
      "src/hooks/useSupervisorPanel.ts",
      "supabase/functions/check-goals/handler.ts",
@@ -50792,13 +50795,15 @@
    },
    "scheduled_callbacks": {
     "select": [
+     "src/components/callbacks/CallbackNotificationBadge.tsx",
      "src/components/executive/PendingFollowupsCard.tsx",
      "src/hooks/useScheduledCallbacks.ts"
     ],
-    "insert": [
+    "update": [
+     "src/components/callbacks/CallbackNotificationBadge.tsx",
      "src/hooks/useScheduledCallbacks.ts"
     ],
-    "update": [
+    "insert": [
      "src/hooks/useScheduledCallbacks.ts"
     ],
     "delete": [
@@ -51630,7 +51635,9 @@
     "created_at",
     "id",
     "is_read",
-    "severity"
+    "message",
+    "severity",
+    "title"
    ],
    "contact_engagement_patterns": [
     "answer_rate",
@@ -56174,6 +56181,14 @@
     "msg": "Informe o nome da pesquisa"
    },
    {
+    "file": "src/components/callbacks/CallbackNotificationBadge.tsx",
+    "msg": "Nenhuma linha atualizada"
+   },
+   {
+    "file": "src/components/callbacks/CallbackNotificationBadge.tsx",
+    "msg": "Não foi possível concluir o retorno"
+   },
+   {
     "file": "src/components/callbacks/ScheduledCallbacksList.tsx",
     "msg": " className="
    },
@@ -56300,6 +56315,10 @@
    {
     "file": "src/components/contacts/ContactDetailSheet.tsx",
     "msg": "Erro ao analisar perfil"
+   },
+   {
+    "file": "src/components/contacts/CustomerJourneyTimeline.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/contacts/SavedFiltersBar.tsx",
@@ -56500,6 +56519,18 @@
    {
     "file": "src/components/settings/SystemMaintenancePanel.tsx",
     "msg": "Erro ao executar ${fnName}"
+   },
+   {
+    "file": "src/components/supervisor/QueueTrendChart.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/supervisor/SoundProfileManager.tsx",
+    "msg": "Digite um nome para o perfil"
+   },
+   {
+    "file": "src/components/supervisor/SoundProfileManager.tsx",
+    "msg": "Não foi possível guardar o perfil neste navegador"
    },
    {
     "file": "src/components/supervisor/SupervisorPanel.tsx",
@@ -58592,6 +58623,10 @@
    {
     "file": "src/components/dialer/phone/FavoriteTagFilter.tsx",
     "text": "Renderiza nada quando há apenas a opção \"Todos\" (nenhuma etiqueta em uso),"
+   },
+   {
+    "file": "src/components/gamification/AgentGoalsProgress.tsx",
+    "text": "Lido em paginas: o banco devolve no maximo 1000 linhas por consulta, e a semana passa disso."
    },
    {
     "file": "src/components/layout/AppLayout.tsx",
@@ -68624,6 +68659,16 @@
     "value": "'nenhum'"
    },
    {
+    "file": "src/components/callbacks/CallbackNotificationBadge.tsx",
+    "name": "AVISAR_ANTES_MIN",
+    "value": "30"
+   },
+   {
+    "file": "src/components/callbacks/CallbackNotificationBadge.tsx",
+    "name": "NA_LISTA",
+    "value": "10"
+   },
+   {
     "file": "src/components/calls/MeetingSummaryCard.tsx",
     "name": "IDIOMA_VAZIO",
     "value": "'__nenhum__'"
@@ -68632,6 +68677,21 @@
     "file": "src/components/chat-widget/ChatConversation.tsx",
     "name": "POLL_MS",
     "value": "6000"
+   },
+   {
+    "file": "src/components/contacts/CustomerJourneyTimeline.tsx",
+    "name": "LIMITE_DE_ALERTAS",
+    "value": "100"
+   },
+   {
+    "file": "src/components/contacts/CustomerJourneyTimeline.tsx",
+    "name": "COR_NEUTRA",
+    "value": "'bg-primary/10 text-primary-text'"
+   },
+   {
+    "file": "src/components/contacts/CustomerJourneyTimeline.tsx",
+    "name": "COR_RUIM",
+    "value": "'bg-destructive/10 text-destructive'"
    },
    {
     "file": "src/components/dialer/phone/VoicePreferencesPanel.tsx",
@@ -68687,6 +68747,16 @@
     "file": "src/components/recordings/TextoAntigo.tsx",
     "name": "POR_PEDIDO",
     "value": "200"
+   },
+   {
+    "file": "src/components/supervisor/QueueTrendChart.tsx",
+    "name": "UM_MINUTO",
+    "value": "60"
+   },
+   {
+    "file": "src/components/supervisor/SoundProfileManager.tsx",
+    "name": "CHAVE_DOS_PERFIS",
+    "value": "'supervisor-sound-profiles'"
    },
    {
     "file": "src/components/ui/sidebar.tsx",
@@ -69897,6 +69967,18 @@
     "field": "status",
     "value": "completed",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/callbacks/CallbackNotificationBadge.tsx",
+    "field": "status",
+    "value": "completed",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/callbacks/CallbackNotificationBadge.tsx",
+    "field": "status",
+    "value": "pending",
+    "kind": "filtra"
    },
    {
     "file": "src/components/callbacks/ScheduleCallbackDialog.tsx",
@@ -75454,7 +75536,7 @@
     "file": "src/components/gamification/WeeklyRanking.tsx",
     "name": "fetchRanking",
     "params": "",
-    "body": "try { const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - weekStart.getDay()); weekStart.setHours(0, 0, 0, 0); const { data: stats, error: statsError } = await supabase .from(\"agent_weekly_stats\") .select(\"*, agents(name)\") .gte(\"week_start\", weekStart.toISOString().split(\"T\")[0]) .order(\"points_earned\", { ascending: false }); if (statsError) { // Ranking vazio por falha de consulta parece desempenho (\"ninguém // produziu nada\"), não cegueira (A-009, etapa 201). setError(statsE …"
+    "body": "try { const { data: stats, error: statsError } = await supabase .from(\"agent_weekly_stats\") .select(\"*, agents(name)\") .gte(\"week_start\", format(inicioDaSemana(), \"yyyy-MM-dd\")) .order(\"points_earned\", { ascending: false }); if (statsError) { // Ranking vazio por falha de consulta parece desempenho (\"ninguém // produziu nada\"), não cegueira (A-009, etapa 201). setError(statsError.message); return; } if (stats) { setRanking( stats.map((s) => ({ agent_id: s.agent_id, agent_name: s.agents?.name || …"
    },
    {
     "file": "src/components/network/VoipHealthScoreCard.tsx",
@@ -75707,6 +75789,12 @@
     "name": "calculatePredictivePace",
     "params": "input: PacingInputs",
     "body": "const { freeAgents, abandonRate, connectRate, minPace, maxPace, currentPace, targetAbandonRate, } = input; let suggested: number; let reason: PacingResult['reason']; if (freeAgents === 0) { suggested = minPace; reason = 'no_free_agents'; } else if (abandonRate * 100 > targetAbandonRate) { suggested = Math.max(minPace, currentPace - 1); reason = 'abandon_over_target'; } else if (abandonRate * 100 < targetAbandonRate / 2 && connectRate > 0.2) { suggested = Math.min( maxPace, Math.ceil(freeAgents / …"
+   },
+   {
+    "file": "src/lib/metrics/queue-por-hora.ts",
+    "name": "arredondar",
+    "params": "valor: number | null",
+    "body": "(valor === null ? null : Math.round(valor));"
    },
    {
     "file": "src/lib/mfa/index.ts",
@@ -77609,6 +77697,10 @@
     "name": "com filtros aplicados, diz que o filtro esconde resultados e oferece limpar"
    },
    {
+    "file": "src/components/call-history/__tests__/CallSessionsList.test.tsx",
+    "name": "filtro sem resultado nas chamadas carregadas ainda deixa buscar as mais antigas"
+   },
+   {
     "file": "src/components/call-library/__tests__/SurveysPanel.test.tsx",
     "name": "SurveysPanel"
    },
@@ -77631,6 +77723,22 @@
    {
     "file": "src/components/call-library/__tests__/SurveysPanel.test.tsx",
     "name": "desativa a pesquisa escolhida"
+   },
+   {
+    "file": "src/components/callbacks/__tests__/CallbackNotificationBadge.test.tsx",
+    "name": "CallbackNotificationBadge"
+   },
+   {
+    "file": "src/components/callbacks/__tests__/CallbackNotificationBadge.test.tsx",
+    "name": "avisa dos atrasados e dos proximos 30 minutos, e liga pelo discador"
+   },
+   {
+    "file": "src/components/callbacks/__tests__/CallbackNotificationBadge.test.tsx",
+    "name": "concluir grava no banco e some da lista"
+   },
+   {
+    "file": "src/components/callbacks/__tests__/CallbackNotificationBadge.test.tsx",
+    "name": "nao ocupa o cabecalho quando nao ha retorno na hora"
    },
    {
     "file": "src/components/callbacks/__tests__/ScheduleCallbackDialog.autor.test.tsx",
@@ -77707,6 +77815,14 @@
    {
     "file": "src/components/calls/__tests__/ActiveCallBar.verificacaoVoz.test.tsx",
     "name": "nao deixa verificar sem sessao de banco gravada"
+   },
+   {
+    "file": "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx",
+    "name": "ActiveCallsIndicator"
+   },
+   {
+    "file": "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx",
+    "name": "mostra o tempo de cada chamada e continua contando"
    },
    {
     "file": "src/components/calls/__tests__/AudioOutputSelector.test.tsx",
@@ -77905,6 +78021,18 @@
     "name": "stopRecording é idempotente quando nada foi iniciado"
    },
    {
+    "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.comandoDeVoz.test.tsx",
+    "name": "comando de voz na ligacao"
+   },
+   {
+    "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.comandoDeVoz.test.tsx",
+    "name": "silencia uma vez so"
+   },
+   {
+    "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.comandoDeVoz.test.tsx",
+    "name": "nao inverte quando ja esta como pedido"
+   },
+   {
     "file": "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx",
     "name": "ActiveCallDisplay - dados de rede"
    },
@@ -78087,6 +78215,22 @@
    {
     "file": "src/components/contacts/__tests__/ContactCard.test.tsx",
     "name": "inverte o rótulo e o aria-pressed quando já é favorito"
+   },
+   {
+    "file": "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx",
+    "name": "CustomerJourneyTimeline"
+   },
+   {
+    "file": "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx",
+    "name": "junta interacoes, alertas e a criacao do contato, do mais novo para o mais antigo"
+   },
+   {
+    "file": "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx",
+    "name": "resume quantidade, tempo medio e sentimento"
+   },
+   {
+    "file": "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx",
+    "name": "avisa quando os alertas nao carregam, sem esconder as interacoes"
    },
    {
     "file": "src/components/contacts/__tests__/SavedFiltersBar.test.tsx",
@@ -78358,11 +78502,27 @@
    },
    {
     "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    "name": "conta so a semana corrente, a partir de segunda-feira"
+   },
+   {
+    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+    "name": "conta alem das 1000 linhas que o banco devolve por consulta"
+   },
+   {
+    "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
     "name": "mostra as notas medias quando existe resumo da chamada"
    },
    {
     "file": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
     "name": "avisa quando a leitura das metas falha em vez de dizer que nao ha meta"
+   },
+   {
+    "file": "src/components/gamification/__tests__/BadgeCard.test.tsx",
+    "name": "BadgeCard"
+   },
+   {
+    "file": "src/components/gamification/__tests__/BadgeCard.test.tsx",
+    "name": "desenha o icone em vez de escrever o nome dele"
    },
    {
     "file": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
@@ -78375,6 +78535,10 @@
    {
     "file": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
     "name": "mostra o estado vazio quando a leitura funciona"
+   },
+   {
+    "file": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
+    "name": "no domingo ainda mostra a semana que comecou na segunda"
    },
    {
     "file": "src/components/knowledge/__tests__/ArticleHistoryCard.test.tsx",
@@ -78699,6 +78863,22 @@
    {
     "file": "src/components/renewals/__tests__/RenewalDialog.test.tsx",
     "name": "mantem o dialogo aberto quando a gravacao falha"
+   },
+   {
+    "file": "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
+    "name": "sons do supervisor"
+   },
+   {
+    "file": "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
+    "name": "cria, aplica e exclui um perfil proprio, que fica guardado"
+   },
+   {
+    "file": "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
+    "name": "perfil guardado incompleto nao derruba a tela"
+   },
+   {
+    "file": "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
+    "name": "mostra tom e toque de cada gravidade e toca o teste"
    },
    {
     "file": "src/components/supervisor/panel/__tests__/TrendChartToggle.test.tsx",
@@ -81586,6 +81766,10 @@
    },
    {
     "file": "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx",
+    "name": "metas valem em qualquer periodo; so os eventos sao filtrados pela data"
+   },
+   {
+    "file": "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx",
     "name": "handles "
    },
    {
@@ -83415,6 +83599,10 @@
    {
     "file": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
     "name": "pede a contagem ao banco ao desbloquear"
+   },
+   {
+    "file": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
+    "name": "resolver um alerta grava tambem quando ele foi resolvido"
    },
    {
     "file": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
@@ -91271,6 +91459,18 @@
    {
     "file": "src/lib/metrics/__tests__/mos.test.ts",
     "name": "usa a mesma constante que classifyMos"
+   },
+   {
+    "file": "src/lib/metrics/__tests__/queue-por-hora.test.ts",
+    "name": "filaPorHora"
+   },
+   {
+    "file": "src/lib/metrics/__tests__/queue-por-hora.test.ts",
+    "name": "calcula espera, abandono e nivel de servico de cada hora ate a atual"
+   },
+   {
+    "file": "src/lib/metrics/__tests__/queue-por-hora.test.ts",
+    "name": "dia sem chamadas nao inventa horas"
    },
    {
     "file": "src/lib/mfa/__tests__/index.coverage.test.ts",
@@ -112510,6 +112710,10 @@
     "limit": "10"
    },
    {
+    "file": "src/components/supervisor/QueueTrendChart.tsx",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useAchievementNotifications.ts",
     "limit": "20"
    },
@@ -113763,6 +113967,7 @@
       "compara:src/pages/SuccessPlans.tsx",
       "compara:supabase/functions/generate-coaching/handler.ts",
       "compara:supabase/functions/generate-meeting-summary/index.ts",
+      "escreve:src/components/callbacks/CallbackNotificationBadge.tsx",
       "escreve:src/data/mockData.ts",
       "escreve:src/hooks/useAlerts.ts",
       "escreve:src/hooks/useCoachingAssignments.ts",
@@ -113781,23 +113986,6 @@
       "filtra:supabase/functions/data-lake-flush/index.ts",
       "filtra:supabase/functions/generate-coaching-plan/index.ts",
       "filtra:supabase/functions/generate-coaching-track/index.ts"
-     ],
-     "overdue": [
-      "compara:src/components/callbacks/ScheduledCallbacksList.tsx",
-      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
-     ],
-     "soon": [
-      "compara:src/components/callbacks/ScheduledCallbacksList.tsx",
-      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
-     ],
-     "today": [
-      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
-     ],
-     "tomorrow": [
-      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
-     ],
-     "future": [
-      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
      ],
      "pending": [
       "compara:src/components/callbacks/ScheduledCallbacksList.tsx",
@@ -113826,10 +114014,28 @@
       "escreve:supabase/functions/extract-crm-fields/handler.ts",
       "escreve:supabase/functions/generate-coaching/handler.ts",
       "escreve:supabase/functions/request-password-reset/index.ts",
+      "filtra:src/components/callbacks/CallbackNotificationBadge.tsx",
       "filtra:src/components/executive/PendingFollowupsCard.tsx",
       "filtra:src/hooks/useScheduledCallbacks.ts",
       "filtra:supabase/functions/request-password-reset/index.ts",
       "filtra:supabase/functions/sync-crm-queue/index.ts"
+     ],
+     "overdue": [
+      "compara:src/components/callbacks/ScheduledCallbacksList.tsx",
+      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
+     ],
+     "soon": [
+      "compara:src/components/callbacks/ScheduledCallbacksList.tsx",
+      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
+     ],
+     "today": [
+      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
+     ],
+     "tomorrow": [
+      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
+     ],
+     "future": [
+      "escreve:src/components/callbacks/ScheduledCallbacksList.tsx"
      ],
      "ringing": [
       "compara:src/components/calls/ActiveCallBar.tsx",
@@ -129120,7 +129326,7 @@
   },
   "src/components/call-history/CallSessionsList.tsx": {
    "path": "src/components/call-history/CallSessionsList.tsx",
-   "lines": 152,
+   "lines": 160,
    "exports": [
     "function CallSessionsList"
    ],
@@ -129184,13 +129390,14 @@
   },
   "src/components/call-history/__tests__/CallSessionsList.test.tsx": {
    "path": "src/components/call-history/__tests__/CallSessionsList.test.tsx",
-   "lines": 40,
+   "lines": 49,
    "is_test": true,
    "tests": [
     "CallSessionsList",
     "avisa que a leitura falhou em vez de dizer que nao ha chamada",
     "explica o vazio quando a leitura funcionou",
-    "com filtros aplicados, diz que o filtro esconde resultados e oferece limpar"
+    "com filtros aplicados, diz que o filtro esconde resultados e oferece limpar",
+    "filtro sem resultado nas chamadas carregadas ainda deixa buscar as mais antigas"
    ]
   },
   "src/components/call-library/CallPlaylistsPanel.tsx": {
@@ -129222,6 +129429,58 @@
     "cria pesquisa com o nome informado",
     "nao cria pesquisa sem nome",
     "desativa a pesquisa escolhida"
+   ]
+  },
+  "src/components/callbacks/CallbackNotificationBadge.tsx": {
+   "path": "src/components/callbacks/CallbackNotificationBadge.tsx",
+   "lines": 122,
+   "exports": [
+    "function CallbackNotificationBadge"
+   ],
+   "tables": [
+    {
+     "table": "scheduled_callbacks",
+     "op": "select"
+    },
+    {
+     "table": "scheduled_callbacks",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "scheduled_callbacks": [
+     "caller_name",
+     "caller_phone",
+     "id",
+     "scheduled_at",
+     "status"
+    ]
+   },
+   "errors": [
+    "Nenhuma linha atualizada",
+    "Não foi possível concluir o retorno"
+   ],
+   "params": [
+    {
+     "name": "AVISAR_ANTES_MIN",
+     "value": "30"
+    },
+    {
+     "name": "NA_LISTA",
+     "value": "10"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "completed",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "filtra"
+    }
    ]
   },
   "src/components/callbacks/ScheduleCallbackDialog.tsx": {
@@ -129352,6 +129611,17 @@
     "notify"
    ]
   },
+  "src/components/callbacks/__tests__/CallbackNotificationBadge.test.tsx": {
+   "path": "src/components/callbacks/__tests__/CallbackNotificationBadge.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "tests": [
+    "CallbackNotificationBadge",
+    "avisa dos atrasados e dos proximos 30 minutos, e liga pelo discador",
+    "concluir grava no banco e some da lista",
+    "nao ocupa o cabecalho quando nao ha retorno na hora"
+   ]
+  },
   "src/components/callbacks/__tests__/ScheduleCallbackDialog.autor.test.tsx": {
    "path": "src/components/callbacks/__tests__/ScheduleCallbackDialog.autor.test.tsx",
    "lines": 45,
@@ -129458,7 +129728,7 @@
   },
   "src/components/calls/ActiveCallsIndicator.tsx": {
    "path": "src/components/calls/ActiveCallsIndicator.tsx",
-   "lines": 181,
+   "lines": 187,
    "exports": [
     "function ActiveCallsIndicator"
    ]
@@ -129827,6 +130097,15 @@
     "nao deixa verificar sem sessao de banco gravada"
    ]
   },
+  "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx": {
+   "path": "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "ActiveCallsIndicator",
+    "mostra o tempo de cada chamada e continua contando"
+   ]
+  },
   "src/components/calls/__tests__/AudioOutputSelector.test.tsx": {
    "path": "src/components/calls/__tests__/AudioOutputSelector.test.tsx",
    "lines": 70,
@@ -130002,7 +130281,7 @@
   },
   "src/components/calls/softphone/ActiveCallDisplay.tsx": {
    "path": "src/components/calls/softphone/ActiveCallDisplay.tsx",
-   "lines": 320,
+   "lines": 345,
    "exports": [
     "function ActiveCallDisplay"
    ],
@@ -130121,6 +130400,19 @@
     "const channelColors",
     "function formatCallDuration",
     "function getInitials"
+   ]
+  },
+  "src/components/calls/softphone/__tests__/ActiveCallDisplay.comandoDeVoz.test.tsx": {
+   "path": "src/components/calls/softphone/__tests__/ActiveCallDisplay.comandoDeVoz.test.tsx",
+   "lines": 72,
+   "is_test": true,
+   "rule_comments": [
+    "O cronometro re-renderiza a tela a cada segundo: o comando nao pode repetir."
+   ],
+   "tests": [
+    "comando de voz na ligacao",
+    "silencia uma vez so",
+    "nao inverte quando ja esta como pedido"
    ]
   },
   "src/components/calls/softphone/__tests__/ActiveCallDisplay.metricasRede.test.tsx": {
@@ -130723,9 +131015,42 @@
   },
   "src/components/contacts/CustomerJourneyTimeline.tsx": {
    "path": "src/components/contacts/CustomerJourneyTimeline.tsx",
-   "lines": 92,
+   "lines": 234,
    "exports": [
     "function CustomerJourneyTimeline"
+   ],
+   "tables": [
+    {
+     "table": "contact_alerts",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "contact_alerts": [
+     "contact_id",
+     "created_at",
+     "id",
+     "message",
+     "severity",
+     "title"
+    ]
+   },
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "LIMITE_DE_ALERTAS",
+     "value": "100"
+    },
+    {
+     "name": "COR_NEUTRA",
+     "value": "'bg-primary/10 text-primary-text'"
+    },
+    {
+     "name": "COR_RUIM",
+     "value": "'bg-destructive/10 text-destructive'"
+    }
    ]
   },
   "src/components/contacts/SavedFiltersBar.tsx": {
@@ -130797,6 +131122,27 @@
     "ContactCard - favoritar com nome acessível (A-123)",
     "anuncia a ação e o estado do botão de favoritos",
     "inverte o rótulo e o aria-pressed quando já é favorito"
+   ]
+  },
+  "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx": {
+   "path": "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "errors": [
+    ")).toBeInTheDocument();\n    expect(screen.getByText("
+   ],
+   "calc_fns": [
+    {
+     "name": "valor",
+     "params": "rotulo: string",
+     "body": "screen.getByText(rotulo).nextElementSibling?.textContent;"
+    }
+   ],
+   "tests": [
+    "CustomerJourneyTimeline",
+    "junta interacoes, alertas e a criacao do contato, do mais novo para o mais antigo",
+    "resume quantidade, tempo medio e sentimento",
+    "avisa quando os alertas nao carregam, sem esconder as interacoes"
    ]
   },
   "src/components/contacts/__tests__/SavedFiltersBar.test.tsx": {
@@ -131978,7 +132324,7 @@
   },
   "src/components/gamification/AgentGoalsProgress.tsx": {
    "path": "src/components/gamification/AgentGoalsProgress.tsx",
-   "lines": 171,
+   "lines": 181,
    "exports": [
     "function AgentGoalsProgress"
    ],
@@ -131999,16 +132345,21 @@
    "table_cols": {
     "call_sessions": [
      "agent_name",
-     "id"
+     "id",
+     "started_at"
     ],
     "call_summaries": [
      "agent_performance_score",
      "call_session_id",
+     "created_at",
      "customer_satisfaction"
     ]
    },
    "errors": [
     " className="
+   ],
+   "rule_comments": [
+    "Lido em paginas: o banco devolve no maximo 1000 linhas por consulta, e a semana passa disso."
    ],
    "percents": [
     "// `current_calls: 0` fixo, entao toda meta aparecia sempre em 0%."
@@ -132016,7 +132367,7 @@
   },
   "src/components/gamification/BadgeCard.tsx": {
    "path": "src/components/gamification/BadgeCard.tsx",
-   "lines": 50,
+   "lines": 66,
    "exports": [
     "function BadgeCard"
    ]
@@ -132030,14 +132381,14 @@
   },
   "src/components/gamification/GamificationDashboard.tsx": {
    "path": "src/components/gamification/GamificationDashboard.tsx",
-   "lines": 64,
+   "lines": 98,
    "exports": [
     "function GamificationDashboard"
    ]
   },
   "src/components/gamification/WeeklyRanking.tsx": {
    "path": "src/components/gamification/WeeklyRanking.tsx",
-   "lines": 106,
+   "lines": 124,
    "exports": [
     "function WeeklyRanking"
    ],
@@ -132047,34 +132398,40 @@
      "op": "select"
     }
    ],
-   "table_cols": {
-    "agent_weekly_stats": [
-     "week_start"
-    ]
-   },
    "calc_fns": [
     {
      "name": "fetchRanking",
      "params": "",
-     "body": "try { const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - weekStart.getDay()); weekStart.setHours(0, 0, 0, 0); const { data: stats, error: statsError } = await supabase .from(\"agent_weekly_stats\") .select(\"*, agents(name)\") .gte(\"week_start\", weekStart.toISOString().split(\"T\")[0]) .order(\"points_earned\", { ascending: false }); if (statsError) { // Ranking vazio por falha de consulta parece desempenho (\"ninguém // produziu nada\"), não cegueira (A-009, etapa 201). setError(statsE …"
+     "body": "try { const { data: stats, error: statsError } = await supabase .from(\"agent_weekly_stats\") .select(\"*, agents(name)\") .gte(\"week_start\", format(inicioDaSemana(), \"yyyy-MM-dd\")) .order(\"points_earned\", { ascending: false }); if (statsError) { // Ranking vazio por falha de consulta parece desempenho (\"ninguém // produziu nada\"), não cegueira (A-009, etapa 201). setError(statsError.message); return; } if (stats) { setRanking( stats.map((s) => ({ agent_id: s.agent_id, agent_name: s.agents?.name || …"
     }
    ]
   },
   "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx": {
    "path": "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
-   "lines": 111,
+   "lines": 138,
    "is_test": true,
    "tests": [
     "AgentGoalsProgress",
     "deixa as ligações antigas fora da contagem das metas",
     "conta as chamadas do agente no periodo em vez de mostrar zero fixo",
+    "conta so a semana corrente, a partir de segunda-feira",
+    "conta alem das 1000 linhas que o banco devolve por consulta",
     "mostra as notas medias quando existe resumo da chamada",
     "avisa quando a leitura das metas falha em vez de dizer que nao ha meta"
    ]
   },
+  "src/components/gamification/__tests__/BadgeCard.test.tsx": {
+   "path": "src/components/gamification/__tests__/BadgeCard.test.tsx",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "BadgeCard",
+    "desenha o icone em vez de escrever o nome dele"
+   ]
+  },
   "src/components/gamification/__tests__/WeeklyRanking.test.tsx": {
    "path": "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
-   "lines": 40,
+   "lines": 61,
    "is_test": true,
    "rule_comments": [
     "A-009 / etapa 201: ranking vazio por erro de consulta nao pode ser lido"
@@ -132082,7 +132439,8 @@
    "tests": [
     "WeeklyRanking",
     "avisa que a leitura falhou em vez de dizer que nao ha dados",
-    "mostra o estado vazio quando a leitura funciona"
+    "mostra o estado vazio quando a leitura funciona",
+    "no domingo ainda mostra a semana que comecou na segunda"
    ]
   },
   "src/components/hold-alerts/HoldAlertStatsCards.tsx": {
@@ -132139,7 +132497,7 @@
   },
   "src/components/layout/AppLayout.tsx": {
    "path": "src/components/layout/AppLayout.tsx",
-   "lines": 120,
+   "lines": 126,
    "status_values": [
     {
      "field": "role",
@@ -133894,23 +134252,66 @@
   },
   "src/components/supervisor/AlertSoundSettings.tsx": {
    "path": "src/components/supervisor/AlertSoundSettings.tsx",
-   "lines": 59,
+   "lines": 98,
    "exports": [
     "function AlertSoundSettings"
    ]
   },
   "src/components/supervisor/QueueTrendChart.tsx": {
    "path": "src/components/supervisor/QueueTrendChart.tsx",
-   "lines": 49,
+   "lines": 91,
    "exports": [
     "function QueueTrendChart"
+   ],
+   "tables": [
+    {
+     "table": "call_sessions",
+     "op": "select"
+    },
+    {
+     "table": "queue_metrics_settings",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "call_sessions": [
+     "created_at",
+     "hold_time_seconds",
+     "id",
+     "status"
+    ],
+    "queue_metrics_settings": [
+     "service_level_threshold_seconds"
+    ]
+   },
+   "errors": [
+    " className="
+   ],
+   "params": [
+    {
+     "name": "UM_MINUTO",
+     "value": "60"
+    }
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/components/supervisor/SoundProfileManager.tsx": {
    "path": "src/components/supervisor/SoundProfileManager.tsx",
-   "lines": 49,
+   "lines": 149,
    "exports": [
     "function SoundProfileManager"
+   ],
+   "errors": [
+    "Digite um nome para o perfil",
+    "Não foi possível guardar o perfil neste navegador"
+   ],
+   "params": [
+    {
+     "name": "CHAVE_DOS_PERFIS",
+     "value": "'supervisor-sound-profiles'"
+    }
    ]
   },
   "src/components/supervisor/SupervisorPanel.tsx": {
@@ -133921,6 +134322,17 @@
    ],
    "errors": [
     "\n            className="
+   ]
+  },
+  "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx": {
+   "path": "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "sons do supervisor",
+    "cria, aplica e exclui um perfil proprio, que fica guardado",
+    "perfil guardado incompleto nao derruba a tela",
+    "mostra tom e toque de cada gravidade e toca o teste"
    ]
   },
   "src/components/supervisor/panel/ActiveCallsList.tsx": {
@@ -133960,7 +134372,7 @@
   },
   "src/components/supervisor/panel/TrendChartToggle.tsx": {
    "path": "src/components/supervisor/panel/TrendChartToggle.tsx",
-   "lines": 40,
+   "lines": 35,
    "exports": [
     "function TrendChartToggle"
    ]
@@ -138117,7 +138529,7 @@
   },
   "src/hooks/useExecutiveDashboard.ts": {
    "path": "src/hooks/useExecutiveDashboard.ts",
-   "lines": 286,
+   "lines": 287,
    "exports": [
     "interface DashboardMetrics",
     "interface CallsByDay",
@@ -145032,7 +145444,7 @@
   },
   "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx",
-   "lines": 167,
+   "lines": 176,
    "is_test": true,
    "temporal": [
     "return new Date(Date.now() - daysAgo * 24 * 60 * 60 * 1000).toISOString();"
@@ -145043,6 +145455,7 @@
     "formatDuration formats minutes and seconds",
     "useExecutiveDashboardData",
     "computes metrics with full datasets (week period)",
+    "metas valem em qualquer periodo; so os eventos sao filtrados pela data",
     "handles ",
     "handles ",
     "handles "
@@ -145780,7 +146193,7 @@
   },
   "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx": {
    "path": "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-   "lines": 718,
+   "lines": 748,
    "is_test": true,
    "rule_comments": [
     "Falha do update nao pode deixar a tela mostrando prioridade que o banco recusou.",
@@ -145960,11 +146373,12 @@
   },
   "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx": {
    "path": "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
-   "lines": 88,
+   "lines": 97,
    "is_test": true,
    "tests": [
     "useRateLimitData — resultado real das escritas",
     "pede a contagem ao banco ao desbloquear",
+    "resolver um alerta grava tambem quando ele foi resolvido",
     "unblockIP nao anuncia sucesso quando 0 linhas foram alteradas",
     "unblockIP anuncia sucesso quando a linha foi alterada",
     "a tela nao oferece apagar o contador"
@@ -148882,6 +149296,13 @@
     }
    ]
   },
+  "src/lib/semana.ts": {
+   "path": "src/lib/semana.ts",
+   "lines": 10,
+   "exports": [
+    "function inicioDaSemana"
+   ]
+  },
   "src/lib/session-expiry.ts": {
    "path": "src/lib/session-expiry.ts",
    "lines": 30,
@@ -151754,6 +152175,22 @@
    ],
    "doc": "Fonte única dos limiares de MOS (escala 1–5, E-Model). Antes havia 3,5 em quatro arquivos e 3,6 em dois: a mesma chamada de 3,55 era \"degradada\" no mapa, \"aceitável\" no detector de tendência e \"recuperada\" na simulação. Agora tudo passa por aqui."
   },
+  "src/lib/metrics/queue-por-hora.ts": {
+   "path": "src/lib/metrics/queue-por-hora.ts",
+   "lines": 42,
+   "exports": [
+    "interface ChamadaDoDia",
+    "interface HoraDaFila",
+    "function filaPorHora"
+   ],
+   "calc_fns": [
+    {
+     "name": "arredondar",
+     "params": "valor: number | null",
+     "body": "(valor === null ? null : Math.round(valor));"
+    }
+   ]
+  },
   "src/lib/metrics/queue.ts": {
    "path": "src/lib/metrics/queue.ts",
    "lines": 81,
@@ -151789,6 +152226,16 @@
     "isPoorMos",
     "só considera ruim abaixo de 3.5",
     "usa a mesma constante que classifyMos"
+   ]
+  },
+  "src/lib/metrics/__tests__/queue-por-hora.test.ts": {
+   "path": "src/lib/metrics/__tests__/queue-por-hora.test.ts",
+   "lines": 28,
+   "is_test": true,
+   "tests": [
+    "filaPorHora",
+    "calcula espera, abandono e nivel de servico de cada hora ate a atual",
+    "dia sem chamadas nao inventa horas"
    ]
   },
   "src/lib/mfa/index.ts": {
@@ -153170,7 +153617,7 @@
   },
   "src/pages/HoldMetrics.tsx": {
    "path": "src/pages/HoldMetrics.tsx",
-   "lines": 197,
+   "lines": 213,
    "exports": [
     "function HoldMetrics"
    ],
@@ -155332,7 +155779,7 @@
   },
   "src/pages/admin/SecurityAlerts.tsx": {
    "path": "src/pages/admin/SecurityAlerts.tsx",
-   "lines": 230,
+   "lines": 231,
    "exports": [
     "function SecurityAlerts"
    ],
@@ -172111,10 +172558,121 @@
   }
  },
  "git": {
-  "sha": "c3765f659d3866e4f88beef22a2aed11a294cae1",
+  "sha": "40a0de23cca1eb7f08e460c152edf01c65e6bc21",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "40a0de2",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(paineis): metas, espera, webhook e limite voltam a mostrar o que perderam (#1076)",
+    "files": [
+     "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx",
+     "src/hooks/__tests__/useRateLimitData.writeResult.test.tsx",
+     "src/hooks/useExecutiveDashboard.ts",
+     "src/hooks/useHoldMetrics.ts",
+     "src/hooks/useRateLimitData.ts",
+     "src/pages/HoldMetrics.tsx",
+     "src/pages/SecurityMonitoring.tsx",
+     "src/pages/admin/SecurityAlerts.tsx"
+    ]
+   },
+   {
+    "sha": "29cdcd4",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(ligacao): comando de voz silencia, reativa e encerra (#1082)",
+    "files": [
+     "src/components/calls/softphone/ActiveCallDisplay.tsx",
+     "src/components/calls/softphone/__tests__/ActiveCallDisplay.comandoDeVoz.test.tsx"
+    ]
+   },
+   {
+    "sha": "1c810a6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): segunda passada dos descartes (#1081)",
+    "files": [
+     "docs/auditoria-branches-261231.md",
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
+   {
+    "sha": "f30a668",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(supervisor): tendencia do dia por hora e escolha dos sons de alerta (#1079)",
+    "files": [
+     "src/components/supervisor/AlertSoundSettings.tsx",
+     "src/components/supervisor/QueueTrendChart.tsx",
+     "src/components/supervisor/SoundProfileManager.tsx",
+     "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
+     "src/components/supervisor/panel/QueueMetricsGrid.tsx",
+     "src/components/supervisor/panel/TrendChartToggle.tsx",
+     "src/lib/metrics/__tests__/queue-por-hora.test.ts",
+     "src/lib/metrics/queue-por-hora.ts"
+    ]
+   },
+   {
+    "sha": "906b6b4",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(retornos): aviso no cabecalho quando chega a hora de ligar de volta (#1080)",
+    "files": [
+     "src/components/callbacks/CallbackNotificationBadge.tsx",
+     "src/components/callbacks/__tests__/CallbackNotificationBadge.test.tsx",
+     "src/components/layout/AppLayout.tsx"
+    ]
+   },
+   {
+    "sha": "b5c64be",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(gamificacao): conquistas por agente, metas da semana e ranking no domingo (#1077)",
+    "files": [
+     "src/components/gamification/AgentGoalsProgress.tsx",
+     "src/components/gamification/BadgeCard.tsx",
+     "src/components/gamification/GamificationDashboard.tsx",
+     "src/components/gamification/WeeklyRanking.tsx",
+     "src/components/gamification/__tests__/AgentGoalsProgress.test.tsx",
+     "src/components/gamification/__tests__/BadgeCard.test.tsx",
+     "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
+     "src/lib/semana.ts"
+    ]
+   },
+   {
+    "sha": "07c64b6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(contatos): jornada do cliente volta a mostrar alertas, resumo e assuntos (#1078)",
+    "files": [
+     "src/components/contacts/CustomerJourneyTimeline.tsx",
+     "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx"
+    ]
+   },
+   {
+    "sha": "e6172aa",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(chamadas): tempo na lista de chamadas e historico filtrado ate as mais antigas (#1075)",
+    "files": [
+     "src/components/call-history/CallSessionsList.tsx",
+     "src/components/call-history/__tests__/CallSessionsList.test.tsx",
+     "src/components/calls/ActiveCallsIndicator.tsx",
+     "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx"
+    ]
+   },
+   {
+    "sha": "753a436",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(discador): contato ja atendido nao volta para a fila (#1074)",
+    "files": [
+     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
+     "src/hooks/usePredictiveDialer.ts"
+    ]
+   },
    {
     "sha": "c3765f6",
     "date": "2026-12-31",
@@ -172609,160 +173167,76 @@
      "src/pages/two-factor/SmsCard.tsx",
      "tailwind.config.ts"
     ]
-   },
-   {
-    "sha": "a457f42",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(desempenho): quatro consultas do painel em paralelo e assistente de voz sob demanda (E527 48/49) (#1046)",
-    "files": [
-     "src/hooks/useIPWhitelist.ts",
-     "src/hooks/useQueueMetrics.ts",
-     "src/hooks/useSecurityDashboard.ts",
-     "src/pages/PhoneDialer.tsx"
-    ]
-   },
-   {
-    "sha": "120138e",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(auth): grant de reautenticacao sem assinatura real deixa de ser aceito (E527 51) (#1047)",
-    "files": [
-     "src/contexts/ReauthContext.tsx"
-    ]
-   },
-   {
-    "sha": "c11b1e9",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)",
-    "files": [
-     "src/components/network/RecommendationInsightsCard.tsx"
-    ]
-   },
-   {
-    "sha": "c73a95e",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)",
-    "files": [
-     "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
-     "src/index.css"
-    ]
-   },
-   {
-    "sha": "c778c02",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(marca-toque): aba do navegador e menu dizem CallCenter Pro e acoes de chamada comecam a caber no dedo (E527 40/41) (#1043)",
-    "files": [
-     "src/components/calls/ActiveCallsIndicator.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/OnboardingWizard.tsx",
-     "src/hooks/__tests__/usePageTitle.coverage.test.tsx",
-     "src/hooks/usePageTitle.ts"
-    ]
-   },
-   {
-    "sha": "dd10b04",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(pwa-seo): icone proprio no app instalado e 404 em portugues (E527 56/55) (#1042)",
-    "files": [
-     "index.html",
-     "public/apple-touch-icon.png",
-     "public/icon-192.png",
-     "public/icon-512.png",
-     "public/manifest.json",
-     "src/pages/NotFound.tsx"
-    ]
-   },
-   {
-    "sha": "95c9c1f",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(ux): Encerrar cabe no celular e remover IP pede confirmacao (E527 33/34) (#1041)",
-    "files": [
-     "src/components/calls/ActiveCallBar.tsx",
-     "src/pages/IPWhitelist.tsx"
-    ]
-   },
-   {
-    "sha": "b319ea8",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(ci): gate de acessibilidade passa a enxergar Label/Input/Switch (E527 achado 12) (#1040)",
-    "files": [
-     "eslint.config.js",
-     "src/components/admin/ldap/LDAPConfigTab.tsx",
-     "src/components/admin/voip/TrunkAssignmentsTab.tsx",
-     "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
-     "src/components/compliance/ComplianceSettings.tsx",
-     "src/components/compliance/HolidaysManager.tsx",
-     "src/components/compliance/calling-hours/RegionFormDialog.tsx",
-     "src/components/dashboard/DashboardGoalsSettings.tsx",
-     "src/components/notification-center/PreferencesPanel.tsx",
-     "src/components/queue-alerts/StatusToggleCard.tsx",
-     "src/index.css",
-     "src/pages/CallFlowDesigner.tsx",
-     "src/pages/HoldAlertSettings.tsx",
-     "src/pages/IPWhitelist.tsx",
-     "src/pages/MultiDeviceRing.tsx",
-     "src/pages/QRProvisioning.tsx",
-     "src/pages/SLAPolicies.tsx",
-     "src/pages/Settings.tsx",
-     "src/pages/Trackers.tsx"
-    ]
-   },
-   {
-    "sha": "e1799ad",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(a11y-e-espera): teclado nos cartoes clicaveis, foco visivel no menu, conquista fechavel e alerta de espera que nunca disparava (#1038)",
-    "files": [
-     "src/components/gamification/AchievementCelebration.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/__tests__/useHoldReminder.coverage.test.tsx",
-     "src/hooks/useHoldReminder.ts",
-     "src/pages/CallFlowDesigner.tsx",
-     "src/pages/Knowledge.tsx",
-     "src/pages/QRProvisioning.tsx",
-     "src/pages/Voicemail.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/HoldMetrics.tsx",
+    3
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    3
+   ],
    [
     "src/pages/Index.tsx",
     3
    ],
    [
-    "src/pages/NotFound.tsx",
-    3
+    "src/hooks/useExecutiveDashboard.ts",
+    2
    ],
    [
-    "src/pages/PhoneDialer.tsx",
-    3
+    "src/hooks/useHoldMetrics.ts",
+    2
    ],
    [
-    "src/components/calls/ActiveCallBar.tsx",
-    3
+    "src/pages/SecurityMonitoring.tsx",
+    2
    ],
    [
-    "src/components/layout/AppSidebar.tsx",
-    3
+    "src/components/calls/softphone/ActiveCallDisplay.tsx",
+    2
    ],
    [
-    "src/index.css",
-    3
+    "docs/garimpo/INVENTARIO.md",
+    2
    ],
    [
-    "src/pages/CallFlowDesigner.tsx",
-    3
+    "src/components/supervisor/panel/QueueMetricsGrid.tsx",
+    2
    ],
    [
-    "src/pages/QRProvisioning.tsx",
-    3
+    "src/components/layout/AppLayout.tsx",
+    2
+   ],
+   [
+    "src/components/gamification/AgentGoalsProgress.tsx",
+    2
+   ],
+   [
+    "src/components/gamification/BadgeCard.tsx",
+    2
+   ],
+   [
+    "src/components/gamification/GamificationDashboard.tsx",
+    2
+   ],
+   [
+    "src/components/gamification/WeeklyRanking.tsx",
+    2
+   ],
+   [
+    "src/components/contacts/CustomerJourneyTimeline.tsx",
+    2
+   ],
+   [
+    "src/components/call-history/CallSessionsList.tsx",
+    2
+   ],
+   [
+    "src/components/calls/ActiveCallsIndicator.tsx",
+    2
    ],
    [
     "src/components/layout/MobileBottomNav.tsx",
@@ -172774,42 +173248,6 @@
    ],
    [
     "src/pages/AlertHistory.tsx",
-    2
-   ],
-   [
-    "docs/auditoria-branches-261231.md",
-    2
-   ],
-   [
-    "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
-    2
-   ],
-   [
-    "src/components/admin/extensions/ExtensionsTable.tsx",
-    2
-   ],
-   [
-    "src/pages/admin/ExtensionsAdmin.tsx",
-    2
-   ],
-   [
-    "src/pages/PredictiveDialer.tsx",
-    2
-   ],
-   [
-    "tailwind.config.ts",
-    2
-   ],
-   [
-    "src/components/ai/LiveCallAnalysis.tsx",
-    2
-   ],
-   [
-    "src/components/compliance/ComplianceRulesPanel.tsx",
-    2
-   ],
-   [
-    "src/components/ai/AICallAnalysis.tsx",
     2
    ]
   ]

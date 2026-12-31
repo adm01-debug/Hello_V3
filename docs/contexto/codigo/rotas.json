@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
-  "lazy": 121
+  "lazy": 122
  },
  "urls": [
   {
@@ -1629,7 +1629,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 92
   },
   {
    "protegida": false,
@@ -1911,6 +1911,7 @@
     "usePageTitle"
    ],
    "tabelas": [
+    "contact_alerts",
     "contact_interactions",
     "contacts",
     "saved_filters"
@@ -1999,7 +2000,6 @@
     "useCallback",
     "useContext",
     "useCriticalAlertNotifications",
-    "useDashboardGoals",
     "useDashboardLayout",
     "useDashboardStats",
     "useEffect",
@@ -2012,7 +2012,6 @@
     "usePageVisibility",
     "useQuery",
     "useQueryClient",
-    "useQueueMetrics",
     "useQueueStatsData",
     "useRecentCallsData",
     "useRef",
@@ -2037,7 +2036,6 @@
     "useAuthState",
     "useCallVolumeData",
     "useCriticalAlertNotifications",
-    "useDashboardGoals",
     "useDashboardLayout",
     "useDashboardStats",
     "useHoldSoundAlert",
@@ -2045,7 +2043,6 @@
     "useMinhaEquipe",
     "usePageTitle",
     "usePageVisibility",
-    "useQueueMetrics",
     "useQueueStatsData",
     "useRecentCallsData",
     "useReportStats",
@@ -2053,11 +2050,9 @@
     "useSupervisorPanel"
    ],
    "tabelas": [
-    "agents",
     "barge_in_sessions",
     "call_control_audit_logs",
     "call_sessions",
-    "dashboard_goals",
     "hold_alert_settings",
     "hold_events",
     "queue_metrics_settings",
@@ -2075,7 +2070,6 @@
     "minha_equipe"
    ],
    "edges": [
-    "check-goals",
     "login-attempt"
    ],
    "canais_realtime": [
@@ -2086,7 +2080,6 @@
     "critical-alerts-notifications",
     "hold-sound-settings",
     "hold-trend-realtime",
-    "queue-metrics",
     "supervisor-panel-updates",
     "whisper-history-${selectedCall.id}"
    ],
@@ -2100,7 +2093,7 @@
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 87
+   "arquivos_puxados": 84
   },
   {
    "protegida": false,
@@ -2534,12 +2527,15 @@
    "arquivo": "src/pages/Gamification.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAgentStatus",
+    "useCallback",
     "useEffect",
     "useGamification",
     "usePageTitle",
     "useState"
    ],
    "hooks_locais": [
+    "useAgentStatus",
     "useGamification",
     "usePageTitle"
    ],
@@ -2554,12 +2550,15 @@
    ],
    "rpcs": [],
    "edges": [],
-   "canais_realtime": [],
+   "canais_realtime": [
+    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}"
+   ],
    "flags": [],
    "papeis": [
-    "alert"
+    "alert",
+    "img"
    ],
-   "arquivos_puxados": 21
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -4007,6 +4006,7 @@
    ],
    "flags": [],
    "papeis": [
+    "img",
     "status"
    ],
    "arquivos_puxados": 36
@@ -6719,6 +6719,7 @@
   "CallPark": "src/pages/CallPark.tsx",
   "CallQueues": "src/pages/CallQueues.tsx",
   "CallVolumeChart": "src/components/dashboard/CallVolumeChart.tsx",
+  "CallbackNotificationBadge": "src/components/callbacks/CallbackNotificationBadge.tsx",
   "Callbacks": "src/pages/Callbacks.tsx",
   "Calls": "src/pages/Calls.tsx",
   "ChatWidget": "src/pages/ChatWidget.tsx",

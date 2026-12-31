@@ -441,7 +441,7 @@
    "modulo": "components/call-history",
    "arquivos": 4,
    "testes": 3,
-   "linhas": 596,
+   "linhas": 604,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -572,13 +572,13 @@
   },
   {
    "modulo": "components/callbacks",
-   "arquivos": 2,
-   "testes": 3,
-   "linhas": 734,
+   "arquivos": 3,
+   "testes": 4,
+   "linhas": 856,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAuth",
     "useAuthActions",
@@ -614,19 +614,24 @@
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "scheduled_callbacks"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/layout",
     "pages"
    ],
    "depende_de_modulos": [
     "components/ui",
     "contexts",
     "hooks",
+    "integrations/supabase",
     "lib"
    ],
    "pacotes_externos": [
+    "@tanstack/react-query",
     "date-fns",
     "lucide-react",
     "react-router-dom",
@@ -636,8 +641,8 @@
   {
    "modulo": "components/calls",
    "arquivos": 26,
-   "testes": 15,
-   "linhas": 3744,
+   "testes": 17,
+   "linhas": 3775,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -801,6 +806,7 @@
     "components/ai",
     "components/conversation-intelligence",
     "components/ui",
+    "components/voice",
     "contexts",
     "hooks",
     "integrations/supabase",
@@ -1008,8 +1014,8 @@
   {
    "modulo": "components/contacts",
    "arquivos": 14,
-   "testes": 2,
-   "linhas": 1736,
+   "testes": 3,
+   "linhas": 1878,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1056,7 +1062,9 @@
     "edges": [
      "analyze-contact-profile"
     ],
-    "tabelas": [],
+    "tabelas": [
+     "contact_alerts"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -1575,8 +1583,8 @@
   {
    "modulo": "components/gamification",
    "arquivos": 7,
-   "testes": 2,
-   "linhas": 734,
+   "testes": 3,
+   "linhas": 812,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1611,7 +1619,8 @@
    "flags": [],
    "papeis": [
     "alert",
-    "dialog"
+    "dialog",
+    "img"
    ],
    "diretos": {
     "edges": [],
@@ -1633,6 +1642,7 @@
     "lib"
    ],
    "pacotes_externos": [
+    "date-fns",
     "lucide-react"
    ]
   },
@@ -1719,7 +1729,7 @@
    "modulo": "components/layout",
    "arquivos": 9,
    "testes": 2,
-   "linhas": 1078,
+   "linhas": 1084,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2355,6 +2365,7 @@
     "pages/admin"
    ],
    "depende_de_modulos": [
+    "components/callbacks",
     "components/calls",
     "components/contacts",
     "components/navigation",
@@ -3374,30 +3385,23 @@
   {
    "modulo": "components/supervisor",
    "arquivos": 11,
-   "testes": 1,
-   "linhas": 596,
+   "testes": 2,
+   "linhas": 772,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 10,
    "hooks_locais": [
     "useCriticalAlertNotifications",
-    "useDashboardGoals",
     "useMinhaEquipe",
-    "usePageVisibility",
-    "useQueueMetrics",
     "useSupervisorPanel"
    ],
    "hooks_definidos": [],
-   "edges": [
-    "check-goals"
-   ],
+   "edges": [],
    "tabelas": [
-    "agents",
     "barge_in_sessions",
     "call_control_audit_logs",
     "call_sessions",
-    "dashboard_goals",
     "queue_metrics_settings",
     "user_profiles",
     "whisper_messages"
@@ -3408,7 +3412,6 @@
    "buckets": [],
    "canais_realtime": [
     "critical-alerts-notifications",
-    "queue-metrics",
     "supervisor-panel-updates",
     "whisper-history-${selectedCall.id}"
    ],
@@ -3425,7 +3428,10 @@
    ],
    "diretos": {
     "edges": [],
-    "tabelas": [],
+    "tabelas": [
+     "call_sessions",
+     "queue_metrics_settings"
+    ],
     "rpcs": []
    },
    "importado_por_outros_modulos": [
@@ -3435,10 +3441,16 @@
     "components/calls",
     "components/ui",
     "hooks",
-    "lib"
+    "integrations/supabase",
+    "lib",
+    "lib/metrics"
    ],
    "pacotes_externos": [
-    "lucide-react"
+    "@tanstack/react-query",
+    "date-fns",
+    "lucide-react",
+    "recharts",
+    "sonner"
    ]
   },
   {
@@ -3670,6 +3682,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/calls",
     "pages"
    ],
    "depende_de_modulos": [
@@ -3936,7 +3949,7 @@
    "modulo": "hooks",
    "arquivos": 194,
    "testes": 0,
-   "linhas": 25555,
+   "linhas": 25556,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5293,6 +5306,7 @@
     "components/ai",
     "components/alerts",
     "components/call-history",
+    "components/callbacks",
     "components/calls",
     "components/coaching",
     "components/compliance",
@@ -5307,6 +5321,7 @@
     "components/queue-alerts",
     "components/recordings",
     "components/settings",
+    "components/supervisor",
     "contexts",
     "hooks",
     "hooks/auth",
@@ -5333,9 +5348,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 64,
+   "arquivos": 65,
    "testes": 0,
-   "linhas": 7366,
+   "linhas": 7376,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6100,9 +6115,9 @@
   },
   {
    "modulo": "lib/metrics",
-   "arquivos": 2,
-   "testes": 1,
-   "linhas": 116,
+   "arquivos": 3,
+   "testes": 2,
+   "linhas": 158,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6124,6 +6139,7 @@
    },
    "importado_por_outros_modulos": [
     "components/network",
+    "components/supervisor",
     "hooks"
    ],
    "depende_de_modulos": [],
@@ -6404,7 +6420,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19576,
+   "linhas": 19592,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7309,7 +7325,7 @@
    "modulo": "pages/admin",
    "arquivos": 18,
    "testes": 3,
-   "linhas": 2676,
+   "linhas": 2677,
    "itens_menu": [
     "Alertas de Segurança",
     "Auditoria de Segurança",

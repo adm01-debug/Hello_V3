@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 465,
+ "total": 466,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -825,7 +825,7 @@
     "CallSessionsList"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 160,
    "dominio": "components/call-history",
    "hooks_locais": [],
    "tabelas": [],
@@ -900,6 +900,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/callbacks/CallbackNotificationBadge.tsx",
+   "exports": [
+    "CallbackNotificationBadge"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "dominio": "components/callbacks",
+   "hooks_locais": [],
+   "tabelas": [
+    "scheduled_callbacks"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/callbacks/ScheduleCallbackDialog.tsx",
    "exports": [
     "ScheduleCallbackDialog"
@@ -962,9 +978,10 @@
     "ActiveCallsIndicator"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 187,
    "dominio": "components/calls",
    "hooks_locais": [
+    "useDuracaoDaChamada",
     "useHoldReminder"
    ],
    "tabelas": [],
@@ -1195,7 +1212,7 @@
     "ActiveCallDisplay"
    ],
    "export_default": null,
-   "linhas": 320,
+   "linhas": 345,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAudioOutputDevices",
@@ -1756,10 +1773,12 @@
     "CustomerJourneyTimeline"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 234,
    "dominio": "components/contacts",
    "hooks_locais": [],
-   "tabelas": [],
+   "tabelas": [
+    "contact_alerts"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -2683,7 +2702,7 @@
     "AgentGoalsProgress"
    ],
    "export_default": null,
-   "linhas": 171,
+   "linhas": 181,
    "dominio": "components/gamification",
    "hooks_locais": [],
    "tabelas": [
@@ -2701,7 +2720,7 @@
     "BadgeCard"
    ],
    "export_default": null,
-   "linhas": 50,
+   "linhas": 66,
    "dominio": "components/gamification",
    "hooks_locais": [],
    "tabelas": [],
@@ -2729,9 +2748,10 @@
     "GamificationDashboard"
    ],
    "export_default": null,
-   "linhas": 64,
+   "linhas": 98,
    "dominio": "components/gamification",
    "hooks_locais": [
+    "useAgentStatus",
     "useGamification"
    ],
    "tabelas": [],
@@ -2745,7 +2765,7 @@
     "WeeklyRanking"
    ],
    "export_default": null,
-   "linhas": 106,
+   "linhas": 124,
    "dominio": "components/gamification",
    "hooks_locais": [],
    "tabelas": [
@@ -2822,7 +2842,7 @@
     "AppLayout"
    ],
    "export_default": null,
-   "linhas": 120,
+   "linhas": 126,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuthContext",
@@ -4169,7 +4189,7 @@
     "AlertSoundSettings"
    ],
    "export_default": null,
-   "linhas": 59,
+   "linhas": 98,
    "dominio": "components/supervisor",
    "hooks_locais": [],
    "tabelas": [],
@@ -4253,7 +4273,7 @@
     "TrendChartToggle"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 35,
    "dominio": "components/supervisor",
    "hooks_locais": [],
    "tabelas": [],
@@ -4267,12 +4287,13 @@
     "QueueTrendChart"
    ],
    "export_default": null,
-   "linhas": 49,
+   "linhas": 91,
    "dominio": "components/supervisor",
-   "hooks_locais": [
-    "useQueueMetrics"
+   "hooks_locais": [],
+   "tabelas": [
+    "call_sessions",
+    "queue_metrics_settings"
    ],
-   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -4283,7 +4304,7 @@
     "SoundProfileManager"
    ],
    "export_default": null,
-   "linhas": 49,
+   "linhas": 149,
    "dominio": "components/supervisor",
    "hooks_locais": [],
    "tabelas": [],
@@ -4409,7 +4430,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 213,
+   "usado_por": 214,
    "orfao": false
   },
   {
@@ -4439,7 +4460,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 255,
+   "usado_por": 257,
    "orfao": false
   },
   {
@@ -4620,7 +4641,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 107,
+   "usado_por": 108,
    "orfao": false
   },
   {
@@ -4669,7 +4690,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "orfao": false
   },
   {
@@ -4683,7 +4704,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "orfao": false
   },
   {
@@ -4751,7 +4772,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 83,
    "orfao": false
   },
   {
@@ -5475,7 +5496,7 @@
     "SecurityAlerts"
    ],
    "export_default": "SecurityAlerts",
-   "linhas": 230,
+   "linhas": 231,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAlertPresets",
@@ -6293,7 +6314,7 @@
     "HoldMetrics"
    ],
    "export_default": "HoldMetrics",
-   "linhas": 197,
+   "linhas": 213,
    "dominio": "pages",
    "hooks_locais": [
     "useHoldMetrics",

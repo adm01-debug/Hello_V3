@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3765f659d` · branch `main` · 2026-12-31 16:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40a0de23cc` · branch `main` · 2026-12-31 17:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1045,7 +1045,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `calling` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `cancelled` | escreve | `src/hooks/useScheduledCallbacks.ts` |
 | `status` | `checking` | compara, escreve | `src/components/network/NetworkStatusIndicator.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/hooks/useHealthCheck.ts`<br>`src/hooks/useNetworkMonitor.ts` |
-| `status` | `completed` | compara, escreve, filtra | `src/components/call-history/CallSessionsList.tsx`<br>`src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingAssignmentsPanel.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dashboard/RecentCalls.tsx`<br>… +32 |
+| `status` | `completed` | compara, escreve, filtra | `src/components/call-history/CallSessionsList.tsx`<br>`src/components/callbacks/CallbackNotificationBadge.tsx`<br>`src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingAssignmentsPanel.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>… +33 |
 | `status` | `conference` | compara, escreve | `src/hooks/useMultiChannelCall.ts` |
 | `status` | `connected` | escreve | `src/data/mockData.ts`<br>`src/hooks/useWavoipCall.ts` |
 | `status` | `connecting` | compara, escreve | `src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>… +1 |
@@ -1093,7 +1093,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `parked` | compara, escreve, filtra | `src/components/park/ParkOrbitCard.tsx`<br>`src/hooks/useBlfBoard.ts`<br>`src/hooks/useCallPark.ts`<br>`src/lib/call-park.ts` |
 | `status` | `partial` | compara | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/pages/SecurityReport.tsx` |
 | `status` | `paused` | compara, escreve | `src/components/dialer/PredictiveDialerPanel.tsx`<br>`src/hooks/predictive-dialer/api.ts`<br>`src/pages/Cadences.tsx` |
-| `status` | `pending` | compara, escreve, filtra | `src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dialer/PredictiveDialerPanel.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>`src/components/executive/PendingFollowupsCard.tsx`<br>… +20 |
+| `status` | `pending` | compara, escreve, filtra | `src/components/callbacks/CallbackNotificationBadge.tsx`<br>`src/components/callbacks/ScheduledCallbacksList.tsx`<br>`src/components/coaching/CoachingPanel.tsx`<br>`src/components/dialer/PredictiveDialerPanel.tsx`<br>`src/components/executive/OmnichannelCard.tsx`<br>… +21 |
 | `status` | `processing` | compara, escreve | `src/components/settings/FilaCrmStatus.tsx`<br>`supabase/functions/data-lake-flush/index.ts`<br>`supabase/functions/sync-crm-queue/index.ts` |
 | `status` | `published` | compara, filtra | `src/hooks/useKnowledgeBase.ts`<br>`src/pages/Knowledge.tsx`<br>`supabase/functions/chatbot-respond/index.ts` |
 | `status` | `ready` | escreve | `supabase/functions/wavoip-call/index.ts` |
@@ -1977,7 +1977,7 @@ _nenhum item encontrado_
   ```
 - **fetchRanking()** — `src/components/gamification/WeeklyRanking.tsx`
   ```
-  try { const weekStart = new Date(); weekStart.setDate(weekStart.getDate() - weekStart.getDay()); weekStart.setHours(0, 0, 0, 0); const { data: stats, error: statsError } = await supabase .from("agent_weekly_stats") .select("*, agents(name)") .gte("week_start", weekStart.toISOString().split("T")[0]) .order("points_earned", { ascending: false }); if (statsError) { // Ranking vazio por falha de consulta parece desempenho ("ninguém // produziu nada"), não cegueira (A-009, etapa 201). setError(statsE …
+  try { const { data: stats, error: statsError } = await supabase .from("agent_weekly_stats") .select("*, agents(name)") .gte("week_start", format(inicioDaSemana(), "yyyy-MM-dd")) .order("points_earned", { ascending: false }); if (statsError) { // Ranking vazio por falha de consulta parece desempenho ("ninguém // produziu nada"), não cegueira (A-009, etapa 201). setError(statsError.message); return; } if (stats) { setRanking( stats.map((s) => ({ agent_id: s.agent_id, agent_name: s.agents?.name || …
   ```
 - **scoreColor(score: number | null)** — `src/components/network/VoipHealthScoreCard.tsx`
   ```
@@ -2146,6 +2146,10 @@ _nenhum item encontrado_
 - **calculatePredictivePace(input: PacingInputs)** — `src/lib/dialer/predictive-pace.ts`
   ```
   const { freeAgents, abandonRate, connectRate, minPace, maxPace, currentPace, targetAbandonRate, } = input; let suggested: number; let reason: PacingResult['reason']; if (freeAgents === 0) { suggested = minPace; reason = 'no_free_agents'; } else if (abandonRate * 100 > targetAbandonRate) { suggested = Math.max(minPace, currentPace - 1); reason = 'abandon_over_target'; } else if (abandonRate * 100 < targetAbandonRate / 2 && connectRate > 0.2) { suggested = Math.min( maxPace, Math.ceil(freeAgents / …
+  ```
+- **arredondar(valor: number | null)** — `src/lib/metrics/queue-por-hora.ts`
+  ```
+  (valor === null ? null : Math.round(valor));
   ```
 - **generateBackupCodes(count = 10)** — `src/lib/mfa/index.ts`
   ```
@@ -2358,8 +2362,13 @@ _nenhum item encontrado_
 | `PORTA_FICTICIA` | `54399` | `playwright.config.ts` |
 | `SEM_VINCULO` | `'sem-vinculo'` | `src/components/admin/extensions/SeletorColaborador.tsx` |
 | `NENHUM` | `'nenhum'` | `src/components/admin/extensions/VinculosPessoas.tsx` |
+| `AVISAR_ANTES_MIN` | `30` | `src/components/callbacks/CallbackNotificationBadge.tsx` |
+| `NA_LISTA` | `10` | `src/components/callbacks/CallbackNotificationBadge.tsx` |
 | `IDIOMA_VAZIO` | `'__nenhum__'` | `src/components/calls/MeetingSummaryCard.tsx` |
 | `POLL_MS` | `6000` | `src/components/chat-widget/ChatConversation.tsx` |
+| `LIMITE_DE_ALERTAS` | `100` | `src/components/contacts/CustomerJourneyTimeline.tsx` |
+| `COR_NEUTRA` | `'bg-primary/10 text-primary-text'` | `src/components/contacts/CustomerJourneyTimeline.tsx` |
+| `COR_RUIM` | `'bg-destructive/10 text-destructive'` | `src/components/contacts/CustomerJourneyTimeline.tsx` |
 | `PREVIEW_TEXT` | `'Assistente de voz pronto para discar.'` | `src/components/dialer/phone/VoicePreferencesPanel.tsx` |
 | `SEVEN_DAYS_MS` | `7` | `src/components/executive/AgentAssistDashboardCard.tsx` |
 | `DATE_MASK` | `"dd/MM/yyyy '` | `src/components/knowledge/ArticleHistoryCard.tsx` |
@@ -2371,6 +2380,8 @@ _nenhum item encontrado_
 | `NO_OVERFLOW` | `'__none__'` | `src/components/queues/QueueFormDialog.tsx` |
 | `NO_SKILL` | `'__none__'` | `src/components/queues/QueueSkillRequirements.tsx` |
 | `POR_PEDIDO` | `200` | `src/components/recordings/TextoAntigo.tsx` |
+| `UM_MINUTO` | `60` | `src/components/supervisor/QueueTrendChart.tsx` |
+| `CHAVE_DOS_PERFIS` | `'supervisor-sound-profiles'` | `src/components/supervisor/SoundProfileManager.tsx` |
 | `SIDEBAR_COOKIE_MAX_AGE` | `60` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH` | `"16rem"` | `src/components/ui/sidebar.tsx` |
 | `SIDEBAR_WIDTH_MOBILE` | `"18rem"` | `src/components/ui/sidebar.tsx` |
@@ -2821,6 +2832,7 @@ _nenhum item encontrado_
 | 1 | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
 | 30 | `src/components/settings/FilaCrmStatus.tsx` |
 | 10 | `src/components/settings/SystemLogs.tsx` |
+| 1 | `src/components/supervisor/QueueTrendChart.tsx` |
 | 20 | `src/hooks/useAchievementNotifications.ts` |
 | 1 | `src/hooks/useAlerts.ts` |
 | 200 | `src/hooks/useAnomalyRemediationHistory.ts` |
@@ -2996,6 +3008,8 @@ _nenhum item encontrado_
 | Senha comprometida detectada | `src/components/auth/PasswordStrength.tsx` |
 | Cadastre e selecione uma pesquisa antes de enviar | `src/components/call-library/SurveysPanel.tsx` |
 | Informe o nome da pesquisa | `src/components/call-library/SurveysPanel.tsx` |
+| Nenhuma linha atualizada | `src/components/callbacks/CallbackNotificationBadge.tsx` |
+| Não foi possível concluir o retorno | `src/components/callbacks/CallbackNotificationBadge.tsx` |
 |  className= | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | Callback em ${minutesUntil} minutos! | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | A chamada foi encerrada, mas não foi possível salvar o histórico | `src/components/calls/ActiveCallBar.tsx` |
@@ -3028,6 +3042,7 @@ _nenhum item encontrado_
 | Você não tem permissão para criar regiões | `src/components/compliance/calling-hours/useCallingHoursManager.ts` |
 |  className= | `src/components/compliance/dnc/ReconcileDNCDialog.tsx` |
 | Erro ao analisar perfil | `src/components/contacts/ContactDetailSheet.tsx` |
+|  className= | `src/components/contacts/CustomerJourneyTimeline.tsx` |
 |  className= | `src/components/contacts/SavedFiltersBar.tsx` |
 | Erro ao sincronizar com o CRM | `src/components/contacts/useContatosSync.ts` |
 | Não foi possível registrar uso | `src/components/conversation-intelligence/BattleCardAlert.tsx` |
@@ -3078,6 +3093,9 @@ _nenhum item encontrado_
 | Nao foi possivel salvar a configuracao de log | `src/components/settings/IntegracoesCrm.tsx` |
 | ${fnName} executado, mas a auditoria não registrou a ação | `src/components/settings/SystemMaintenancePanel.tsx` |
 | Erro ao executar ${fnName} | `src/components/settings/SystemMaintenancePanel.tsx` |
+|  className= | `src/components/supervisor/QueueTrendChart.tsx` |
+| Digite um nome para o perfil | `src/components/supervisor/SoundProfileManager.tsx` |
+| Não foi possível guardar o perfil neste navegador | `src/components/supervisor/SoundProfileManager.tsx` |
 |              className= | `src/components/supervisor/SupervisorPanel.tsx` |
 | ; import { useLiveTranslation } from  | `src/components/translation/LiveTranslationPanel.tsx` |
 |  className={cn(alertVariants({ variant }), className)} {...props} /> )); Alert.displayName =  | `src/components/ui/alert.tsx` |
@@ -3230,13 +3248,7 @@ _nenhum item encontrado_
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao iniciar campanha | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao pausar campanha | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao remover campanha | `src/hooks/usePredictiveDialer.ts` |
-| Não foi possível reservar o contato na fila. Campanha pausada. | `src/hooks/usePredictiveDialer.ts` |
-| Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
-| Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
-| … +301 linhas — lista completa em `context.json` | |
+| … +307 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3292,7 +3304,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5503 testes em 641 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5531 testes em 648 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3509,6 +3521,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCriticalAlertNotifications.coverage.test.tsx` | 9 | useCriticalAlertNotifications · initAudioContext returns and memoizes an AudioContext · requestNotificationPermission returns true when granted · playAlertSound exercises all patterns (warning + critical) … |
 | `src/hooks/__tests__/useDealPipelineTrend.test.tsx` | 9 | useDealPipelineTrend · le a tabela de retratos filtrando pelo inicio do periodo e em ordem cronologica · usa periodo de 7 dias por escolha da tela · propaga erro de leitura para a tela … |
 | `src/hooks/__tests__/useDebouncedSearchParam.test.tsx` | 9 | useDebouncedSearchParam · hidrata a partir da URL · debounce: uma rajada de setValue commita apenas uma vez · string vazia aplica imediatamente (bypass debounce) … |
+| `src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx` | 9 | useExecutiveDashboard helpers · getPeriodLabel covers all periods and fallback · formatDuration formats minutes and seconds · useExecutiveDashboardData … |
 | `src/hooks/__tests__/useExtensionsOverview.scenarios.test.ts` | 9 | useExtensionsOverview — 50+ cenários de agregação · lista vazia retorna array vazio · 1 agente sem chamadas: call_count_7d=0 · 1 agente com 3 chamadas: count=3, média correta … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 9 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useKbArticleHistory.test.tsx` | 9 | useKbArticleHistory · nao consulta o banco sem artigo selecionado · filtra por artigo, ordena do mais recente e limita o resultado · propaga erro de leitura para a tela … |
@@ -3545,7 +3558,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useCallQueuesOverview.test.tsx` | 8 | parseCallQueuesOverview · deriva os membros desativados a partir de total menos ativos · nunca devolve desativados negativo quando o total vem menor que os ativos · devolve lista vazia para payload que nao e array … |
 | `src/hooks/__tests__/useCallRecording.coverage.test.tsx` | 8 | useCallRecording · starts recording successfully · handles start recording failure · stopAndSaveRecording returns null when no recorder … |
 | `src/hooks/__tests__/useCoachingTrack.test.tsx` | 8 | useCoachingTrack · sucesso sem trilhas explica que nada foi analisado no periodo · sucesso com trilhas informa a quantidade criada · sucesso sem trilhas mas com agentes pulados mostra os motivos … |
-| `src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx` | 8 | useExecutiveDashboard helpers · getPeriodLabel covers all periods and fallback · formatDuration formats minutes and seconds · useExecutiveDashboardData … |
 | `src/hooks/__tests__/useHoldReminder.coverage.test.tsx` | 8 | useHoldReminder (coverage) · exposes settings and toggles · triggers warning then critical alerts as hold time crosses thresholds · mantem o mesmo intervalo de 1 s quando as chamadas em espera mudam de estado … |
 | `src/hooks/__tests__/useSavedFilters.coverage.test.tsx` | 8 | useSavedFilters · carrega os filtros salvos da entidade · expõe mensagem e lista vazia quando a leitura falha · salva o filtro com o usuário autenticado … |
 | `src/hooks/__tests__/useSecurityMonitoringData.coverage.test.tsx` | 8 | useSecurityMonitoringData · fetches logs, alerts and computes stats · erro de leitura vira alarme, nao tranquilidade · limpa o erro na leitura seguinte bem-sucedida … |
@@ -3577,6 +3589,7 @@ _nenhum item encontrado_
 | `src/components/calls/__tests__/ActiveCallBar.espera.test.tsx` | 7 | ActiveCallBar: botao de espera · pede a espera ao contexto da chamada, que e quem grava o hold_event · mostra o estado de espera vindo do contexto, nao de um estado local · ActiveCallBar: botao de microfone … |
 | `src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx` | 7 | UnifiedSoftphone — estados de falha (etapa 233) · mostra o estado do registro SIP da propria linha no cabecalho · mostra o motivo da falha e tenta de novo quando o operador clica em Tentar agora · repete o registro automaticamente com espera crescente … |
 | `src/components/contacts/__tests__/ContactCard.test.tsx` | 7 | ContactCard - menu  · expõe o acionador  · o botão de e-mail aponta para mailto e não seleciona o cartão · clicar no cartão continua selecionando o contato … |
+| `src/components/gamification/__tests__/AgentGoalsProgress.test.tsx` | 7 | AgentGoalsProgress · deixa as ligações antigas fora da contagem das metas · conta as chamadas do agente no periodo em vez de mostrar zero fixo · conta so a semana corrente, a partir de segunda-feira … |
 | `src/components/queues/__tests__/QueueSkillRequirements.test.tsx` | 7 | QueueSkillRequirements · mostra o nome da habilidade e o vazio quando nao ha requisito · lista requisito com proficiencia e peso e remove pelo botao · nao deixa adicionar sem escolher habilidade … |
 | `src/components/renewals/__tests__/RenewalDialog.test.tsx` | 7 | RenewalDialog · edita a partir da renovacao e envia o payload normalizado · status terminal preenche closed_at, porque o campo existia e nada o gravava · reabrir uma renovacao ja fechada limpa closed_at … |
 | `src/hooks/__tests__/use-toast.coverage.test.tsx` | 7 | use-toast (coverage) · adds a toast and exposes state via useToast · dismisses a toast and removes it after delay · updates a toast in place … |
@@ -3595,8 +3608,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| … +341 linhas — lista completa em `context.json` | | |
+| … +348 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3799,6 +3811,7 @@ _nenhum item encontrado_
 | Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor. | `src/components/coaching/CoachingPanel.tsx` |
 | LGPD Consent Required */} | `src/components/compliance/ComplianceSettings.tsx` |
 | Renderiza nada quando há apenas a opção "Todos" (nenhuma etiqueta em uso), | `src/components/dialer/phone/FavoriteTagFilter.tsx` |
+| Lido em paginas: o banco devolve no maximo 1000 linhas por consulta, e a semana passa disso. | `src/components/gamification/AgentGoalsProgress.tsx` |
 | o index.js ja opera no limite e o motor cresce com cada hook de VoIP. | `src/components/layout/AppLayout.tsx` |
 | não carrega (profile === null), mantém apenas os itens sem `roles`, | `src/components/layout/AppSidebar.tsx` |
 | não carrega, cada grupo mantém apenas os itens sem `roles` (menu mínimo). | `src/components/layout/AppSidebar.tsx` |
@@ -4084,5 +4097,4 @@ _nenhum item encontrado_
 | Alvos permitidos: apenas Edge Functions deste projeto. Um `target` arbitrário | `supabase/functions/fuzz-test-runner/index.ts` |
 | Somente supervisor/admin podem disparar geracao em massa. | `supabase/functions/generate-coaching-track/index.ts` |
 | Rate-limit: uma trilha aberta por agente (evita duplicar). | `supabase/functions/generate-coaching-track/index.ts` |
-| Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
-| … +83 linhas — lista completa em `context.json` | |
+| … +84 linhas — lista completa em `context.json` | |

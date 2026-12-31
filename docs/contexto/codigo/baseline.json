@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c3765f659d3866e4f88beef22a2aed11a294cae1",
+  "commit": "40a0de23cca1eb7f08e460c152edf01c65e6bc21",
   "branch": "main",
-  "data_commit": "2026-12-31T13:12:12-03:00",
+  "data_commit": "2026-12-31T13:46:45-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "40a0de2",
+    "data": "2026-12-31",
+    "assunto": "fix(paineis): metas, espera, webhook e limite voltam a mostrar o que perderam (#1076)"
+   },
+   {
+    "sha": "29cdcd4",
+    "data": "2026-12-31",
+    "assunto": "feat(ligacao): comando de voz silencia, reativa e encerra (#1082)"
+   },
+   {
+    "sha": "1c810a6",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): segunda passada dos descartes (#1081)"
+   },
+   {
+    "sha": "f30a668",
+    "data": "2026-12-31",
+    "assunto": "fix(supervisor): tendencia do dia por hora e escolha dos sons de alerta (#1079)"
+   },
+   {
+    "sha": "906b6b4",
+    "data": "2026-12-31",
+    "assunto": "feat(retornos): aviso no cabecalho quando chega a hora de ligar de volta (#1080)"
+   },
+   {
+    "sha": "b5c64be",
+    "data": "2026-12-31",
+    "assunto": "fix(gamificacao): conquistas por agente, metas da semana e ranking no domingo (#1077)"
+   },
+   {
+    "sha": "07c64b6",
+    "data": "2026-12-31",
+    "assunto": "fix(contatos): jornada do cliente volta a mostrar alertas, resumo e assuntos (#1078)"
+   },
+   {
+    "sha": "e6172aa",
+    "data": "2026-12-31",
+    "assunto": "fix(chamadas): tempo na lista de chamadas e historico filtrado ate as mais antigas (#1075)"
+   },
+   {
+    "sha": "753a436",
+    "data": "2026-12-31",
+    "assunto": "fix(discador): contato ja atendido nao volta para a fila (#1074)"
+   },
    {
     "sha": "c3765f6",
     "data": "2026-12-31",
@@ -86,58 +131,13 @@
     "sha": "70e21e2",
     "data": "2026-12-31",
     "assunto": "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)"
-   },
-   {
-    "sha": "720a6a0",
-    "data": "2026-12-31",
-    "assunto": "fix(seguranca): auto-discar sai da URL e vira estado da navegacao (E527 52) (#1052)"
-   },
-   {
-    "sha": "7cb02ae",
-    "data": "2026-12-31",
-    "assunto": "perf(hooks): bloqueios e espera derivam em useMemo (E527 46 e 47) (#1051)"
-   },
-   {
-    "sha": "bcf1a0c",
-    "data": "2026-12-31",
-    "assunto": "fix(chamada): relogio da duracao sai do estado global (E527 50) (#1050)"
-   },
-   {
-    "sha": "36057a8",
-    "data": "2026-12-31",
-    "assunto": "fix(videoconferencia): so abre link de reuniao http(s) (E527 53) (#1048)"
-   },
-   {
-    "sha": "d162079",
-    "data": "2026-12-31",
-    "assunto": "fix(a11y): nome acessivel nos 42 switches e texto secundario legivel no tema escuro (#1039)"
-   },
-   {
-    "sha": "a457f42",
-    "data": "2026-12-31",
-    "assunto": "fix(desempenho): quatro consultas do painel em paralelo e assistente de voz sob demanda (E527 48/49) (#1046)"
-   },
-   {
-    "sha": "120138e",
-    "data": "2026-12-31",
-    "assunto": "fix(auth): grant de reautenticacao sem assinatura real deixa de ser aceito (E527 51) (#1047)"
-   },
-   {
-    "sha": "c11b1e9",
-    "data": "2026-12-31",
-    "assunto": "fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)"
-   },
-   {
-    "sha": "c73a95e",
-    "data": "2026-12-31",
-    "assunto": "fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)"
    }
   ],
-  "arquivos_mudados_7d": 902,
+  "arquivos_mudados_7d": 920,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 271
+    "mudancas": 274
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -148,16 +148,16 @@
     "mudancas": 96
    },
    {
+    "pasta": "src/components/calls",
+    "mudancas": 81
+   },
+   {
     "pasta": "src/components/ui",
     "mudancas": 80
    },
    {
-    "pasta": "src/components/calls",
-    "mudancas": 77
-   },
-   {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 64
    },
    {
     "pasta": "src/components/admin",
@@ -168,11 +168,11 @@
     "mudancas": 63
    },
    {
-    "pasta": "docs/edge-functions/README.md",
+    "pasta": "src/pages/admin",
     "mudancas": 47
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "docs/edge-functions/README.md",
     "mudancas": 46
    },
    {
@@ -188,30 +188,30 @@
     "mudancas": 37
    },
    {
-    "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 37
+    "pasta": "src/components/dialer",
+    "mudancas": 34
    },
    {
-    "pasta": "src/components/dialer",
+    "pasta": "supabase/migrations/manifest.json",
     "mudancas": 34
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 68
+    "mudancas": 64
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 47
+    "mudancas": 46
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 37
+    "mudancas": 34
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 22
+    "mudancas": 20
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "docs/agentes/edge-functions.md",
@@ -266,6 +266,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/HoldMetrics.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/QRProvisioning.tsx",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/pages/Cadences.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/CallFlowDesigner.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2575,
-  "arquivos_codigo": 1765,
-  "linhas_codigo": 235051,
+  "arquivos_total": 2585,
+  "arquivos_codigo": 1775,
+  "linhas_codigo": 236145,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 88,
-  "componentes": 465,
+  "componentes": 466,
   "hooks": 221,
   "edge_functions": 100,
   "tabelas": 191,
   "migrations": 410,
   "cron_jobs": 36,
-  "testes": 767,
+  "testes": 774,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -419,8 +419,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 428,
-   "linhas": 50489
+   "arquivos": 435,
+   "linhas": 51437
   },
   "src/contexts": {
    "arquivos": 7,
@@ -432,15 +432,15 @@
   },
   "src/hooks": {
    "arquivos": 416,
-   "linhas": 54556
+   "linhas": 54605
   },
   "src/integrations": {
    "arquivos": 4,
    "linhas": 8926
   },
   "src/lib": {
-   "arquivos": 192,
-   "linhas": 21929
+   "arquivos": 195,
+   "linhas": 22009
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 180,
-   "linhas": 28070
+   "linhas": 28087
   },
   "src/routes": {
    "arquivos": 5,

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1702)",
+   "TypeScript (1712)",
    "SQL (566)",
    "Markdown (190)",
    "JavaScript (55)",
@@ -532,7 +532,7 @@
   {
    "arquivo": "docs/auditoria-branches-261231.md",
    "titulo": "Auditoria de branches remotas: 31/12/2026",
-   "linhas": 66
+   "linhas": 98
   },
   {
    "arquivo": "docs/bitrix-mapeamento-champions-singu.md",
@@ -1088,7 +1088,7 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 24
+    "ocorrencias": 26
    },
    {
     "papel": "user",
@@ -1119,11 +1119,11 @@
     "ocorrencias": 6
    },
    {
-    "papel": "dialog",
-    "ocorrencias": 5
+    "papel": "img",
+    "ocorrencias": 6
    },
    {
-    "papel": "img",
+    "papel": "dialog",
     "ocorrencias": 5
    },
    {

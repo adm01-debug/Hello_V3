@@ -7,7 +7,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (325)",
+   "src/components (326)",
    "src/pages (132)",
    "src/contexts (6)"
   ],
@@ -17,12 +17,12 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (92)",
+   "src/lib (94)",
    "src/integrations (3)",
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (612)",
+   "co-localizado (__tests__) (619)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 18,
  "extensao_componentes": [
-  ".tsx (465)"
+  ".tsx (466)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(chamadas): transferir volta a listar os colegas e seus ramais (#1073)",
-   "docs(banco): marca a medicao de 30/12 como historica e registra a fila zerada (#1072)",
-   "fix(menu): barra inferior do celular respeita o papel do usuario (E527 29) (#1068)",
-   "fix(escala): confirma a remocao de turno e de frase-chave (E527 37) (#1069)",
-   "perf(dashboard): supervisao por papel, executivo em uma rodada, historico virtualizado (E527 27, 28, 30) (#1055)"
+   "fix(paineis): metas, espera, webhook e limite voltam a mostrar o que perderam (#1076)",
+   "feat(ligacao): comando de voz silencia, reativa e encerra (#1082)",
+   "docs(auditoria): segunda passada dos descartes (#1081)",
+   "fix(supervisor): tendencia do dia por hora e escolha dos sons de alerta (#1079)",
+   "feat(retornos): aviso no cabecalho quando chega a hora de ligar de volta (#1080)"
   ]
  },
  "pr_template": null,

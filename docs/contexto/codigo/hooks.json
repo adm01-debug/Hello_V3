@@ -916,11 +916,12 @@
    "canais_realtime": [
     "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}"
    ],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/calls/UnifiedSoftphone.tsx",
     "src/components/coaching/CoachingPanel.tsx",
     "src/components/gamification/AchievementNotificationProvider.tsx",
+    "src/components/gamification/GamificationDashboard.tsx",
     "src/pages/AgentRanking.tsx",
     "src/pages/Cadences.tsx"
    ],
@@ -2188,7 +2189,7 @@
     "src/components/supervisor/SoundProfileManager.tsx",
     "src/hooks/useSupervisorPanel.ts"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useCrmFieldSuggestions.ts",
@@ -2586,9 +2587,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/calls/ActiveCallBar.tsx",
+    "src/components/calls/ActiveCallsIndicator.tsx",
     "src/components/calls/ConferenceSection.tsx",
     "src/pages/PhoneDialer.tsx"
    ],
@@ -2599,7 +2601,7 @@
    "hooks_exportados": [
     "useExecutiveDashboardData"
    ],
-   "linhas": 286,
+   "linhas": 287,
    "dominio": "hooks",
    "tabelas": [
     "agent_goals",
@@ -3426,7 +3428,7 @@
     "src/hooks/usePredictiveDialer.ts",
     "src/pages/PhoneDialer.tsx"
    ],
-   "coberto_por_testes": 12
+   "coberto_por_testes": 14
   },
   {
    "arquivo": "src/hooks/useMultiDeviceRing.ts",
@@ -3932,12 +3934,11 @@
    "canais_realtime": [
     "queue-metrics"
    ],
-   "usado_por": 5,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/queue/QueueGoalsTab.tsx",
     "src/components/queue/QueueMetricsCards.tsx",
     "src/components/queue/QueueRealtimeCharts.tsx",
-    "src/components/supervisor/QueueTrendChart.tsx",
     "src/pages/QueueMetricsDashboard.tsx"
    ],
    "coberto_por_testes": 1

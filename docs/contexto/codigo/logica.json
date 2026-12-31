@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 102,
+ "total": 104,
  "por_camada": {
   "data": 1,
   "integrations": 3,
-  "lib": 92,
+  "lib": 94,
   "python": 6
  },
  "arquivos": [
@@ -419,13 +419,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 269,
+   "usado_por": 272,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
     "components/ai",
     "components/alerts",
     "components/call-history",
+    "components/callbacks",
     "components/calls",
     "components/coaching",
     "components/compliance",
@@ -440,6 +441,7 @@
     "components/queue-alerts",
     "components/recordings",
     "components/settings",
+    "components/supervisor",
     "contexts",
     "hooks",
     "hooks/auth",
@@ -1206,7 +1208,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
     "components/callbacks",
     "pages"
@@ -1509,10 +1511,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/gamification",
+    "components/supervisor"
+   ],
    "coberto_por_testes": 1,
-   "orfao": true
+   "orfao": false
   },
   {
    "arquivo": "src/lib/favorite-sync-labels.ts",
@@ -1764,13 +1769,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 210,
+   "usado_por": 212,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
     "components/ai",
     "components/auth",
     "components/call-history",
+    "components/callbacks",
     "components/calls",
     "components/coaching",
     "components/compliance",
@@ -1853,6 +1859,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/metrics/queue-por-hora.ts",
+   "camada": "lib",
+   "exports": [
+    "ChamadaDoDia",
+    "HoraDaFila",
+    "filaPorHora"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/supervisor"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/metrics/queue.ts",
    "camada": "lib",
    "exports": [
@@ -1872,9 +1903,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_modulos": [
-    "hooks"
+    "components/supervisor",
+    "hooks",
+    "lib/metrics"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2298,7 +2331,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 103,
+   "usado_por": 104,
    "usado_por_modulos": [
     "components/accounts",
     "components/admin",
@@ -2358,7 +2391,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_modulos": [
     "components/admin",
     "components/alerts",
@@ -2368,6 +2401,7 @@
     "components/queue-alerts",
     "components/ranking",
     "components/security-alerts",
+    "components/supervisor",
     "components/voice",
     "hooks",
     "lib",
@@ -2653,6 +2687,31 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/semana.ts",
+   "camada": "lib",
+   "exports": [
+    "inicioDaSemana"
+   ],
+   "export_default": null,
+   "linhas": 10,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "date-fns"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/gamification"
+   ],
+   "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
    "arquivo": "src/lib/session-expiry.ts",
    "camada": "lib",
    "exports": [
@@ -2827,7 +2886,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 135,
+   "usado_por": 136,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",
