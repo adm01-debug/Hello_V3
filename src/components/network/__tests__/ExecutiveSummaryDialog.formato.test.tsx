@@ -7,7 +7,6 @@ type Kids = { children?: React.ReactNode };
 type Trig = Kids & { value?: string; onClick?: () => void; title?: string };
 
 const hookCalls: Array<{ period: NarrativePeriod; format: NarrativeFormat; enabled: boolean }> = [];
-const textMock = vi.fn();
 
 const summaryMarkdown = '# Resumo\n\n**Aumento de 12%** nas chamadas atendidas.\n- Fila estavel';
 const summaryPlain = 'Resumo\n\nAumento de 12% nas chamadas atendidas.\nFila estavel';
@@ -32,16 +31,6 @@ vi.mock('@/hooks/useVoipExecutiveNarrative', () => ({
       isFetching: false,
       refetch: vi.fn(),
     };
-  },
-}));
-
-vi.mock('jspdf', () => ({
-  jsPDF: class {
-    setFontSize() {}
-    setTextColor() {}
-    text(...args: unknown[]) { textMock(...args); }
-    splitTextToSize(t: string) { return [t]; }
-    save() {}
   },
 }));
 
@@ -87,11 +76,8 @@ vi.mock('@/components/ui/tabs', async () => {
 
 vi.mock('@/components/ui/skeleton', () => ({ Skeleton: () => null }));
 
-describe('ExecutiveSummaryDialog - seletor de formato e PDF (etapa 307)', () => {
-  beforeEach(() => { cleanup(); hookCalls.length = 0; textMock.mockClear(); });
-
-  const extrairTextoDoPdf = () =>
-    (textMock.mock.calls.map(c => c[0]).flat() as unknown[]).filter(a => typeof a === 'string').join('\n');
+describe('ExecutiveSummaryDialog - seletor de formato (etapa 307) e E163 sem download', () => {
+  beforeEach(() => { cleanup(); hookCalls.length = 0; });
 
   const abrir = () => {
     render(<ExecutiveSummaryDialog />);
@@ -116,20 +102,15 @@ describe('ExecutiveSummaryDialog - seletor de formato e PDF (etapa 307)', () => 
     expect(bloco?.textContent).not.toContain('#');
   });
 
-  it('o PDF achata a marcacao quando o formato e markdown', () => {
+  // E163 (regra do dono): tela nao baixa arquivo. O botao de PDF saiu; o que fica e
+  // ler na tela e copiar. Este teste guarda a regra para ela nao voltar sem ordem.
+  it('nao oferece download: sem botao de PDF, sem jsPDF, so ler e copiar', async () => {
+    const jspdf = await import('jspdf');
+    jspdf.jsPDF.prototype.save = vi.fn();
     abrir();
-    fireEvent.click(screen.getByText('PDF'));
-    const passado = extrairTextoDoPdf();
-    expect(passado).toContain('Aumento de 12%');
-    expect(passado).not.toContain('**');
-    expect(passado).not.toContain('# Resumo');
-  });
-
-  it('o PDF em texto puro usa o summary como veio da edge', () => {
-    abrir();
-    fireEvent.click(screen.getByTitle(/sem simbolos/));
-    fireEvent.click(screen.getByText('PDF'));
-    const passado = extrairTextoDoPdf();
-    expect(passado).toContain(summaryPlain);
+    expect(screen.queryByText('PDF')).toBeNull();
+    expect(screen.queryByText('CSV')).toBeNull();
+    expect(screen.getByText('Copiar')).toBeTruthy();
+    expect(jspdf.jsPDF.prototype.save).not.toHaveBeenCalled();
   });
 });

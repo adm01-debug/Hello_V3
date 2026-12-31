@@ -1,12 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Button } from '@/components/ui/button';
-import { Download, Trophy } from 'lucide-react';
-import { toast } from 'sonner';
-import {
-  useAgentFinancialLeaderboard,
-  agentLeaderboardToCSV,
-} from '@/hooks/useAgentFinancialLeaderboard';
+import { Trophy } from 'lucide-react';
+import { useAgentFinancialLeaderboard } from '@/hooks/useAgentFinancialLeaderboard';
 
 const brl = (cents: number) =>
   new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(cents / 100);
@@ -19,33 +14,13 @@ export function AgentFinancialLeaderboard({ days }: Props) {
   const { data, isLoading } = useAgentFinancialLeaderboard(days);
   const rows = data ?? [];
 
-  const handleExport = () => {
-    if (!rows.length) {
-      toast.info('Sem dados no período para exportar');
-      return;
-    }
-    const csv = agentLeaderboardToCSV(rows);
-    const blob = new Blob([`\ufeff${csv}`], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `agent-financial-leaderboard-${days}d-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast.success('CSV exportado');
-  };
 
   return (
     <Card className="bg-card/50 backdrop-blur border-primary/20 mt-6">
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Trophy className="h-5 w-5 text-primary" /> Ranking por agente
         </CardTitle>
-        <Button variant="outline" size="sm" onClick={handleExport} disabled={isLoading}>
-          <Download className="h-4 w-4 mr-2" /> CSV
-        </Button>
       </CardHeader>
       <CardContent>
         {isLoading ? (

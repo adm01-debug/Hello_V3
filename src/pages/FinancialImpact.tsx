@@ -1,16 +1,14 @@
-import { DollarSign, TrendingUp, TrendingDown, Phone, Trophy, Download, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { DollarSign, TrendingUp, TrendingDown, Phone, Trophy, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { NeonPageLayout } from '@/components/layout/NeonPageLayout';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Button } from '@/components/ui/button';
 import { usePageTitle } from '@/hooks/usePageTitle';
-import { useFinancialImpact, financialImpactToCSV } from '@/hooks/useFinancialImpact';
+import { useFinancialImpact } from '@/hooks/useFinancialImpact';
 import { AgentFinancialLeaderboard } from '@/components/financial/AgentFinancialLeaderboard';
 import { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts';
-import { toast } from 'sonner';
 
 import { safeToLocaleDateString } from "@/lib/safe-date";
 const brl = (cents: number) =>
@@ -53,23 +51,6 @@ export default function FinancialImpact() {
     Lucro: d.profit_cents / 100,
   }));
 
-  const handleExportCSV = () => {
-    if (!data?.series?.length) {
-      toast.info('Sem dados no período para exportar');
-      return;
-    }
-    const csv = financialImpactToCSV(data.series);
-    const blob = new Blob([`\ufeff${csv}`], { type: 'text/csv;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `financial-impact-${days}d-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    toast.success('CSV exportado');
-  };
 
   return (
     <NeonPageLayout>
@@ -87,9 +68,6 @@ export default function FinancialImpact() {
                 <SelectItem value="90">90 dias</SelectItem>
               </SelectContent>
             </Select>
-            <Button variant="outline" size="sm" onClick={handleExportCSV} disabled={isLoading}>
-              <Download className="h-4 w-4 mr-2" /> CSV
-            </Button>
           </div>
         }
       />

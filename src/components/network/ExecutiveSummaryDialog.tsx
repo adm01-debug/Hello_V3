@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { jsPDF } from 'jspdf';
-import { FileText, Copy, Download, Loader2, Sparkles } from 'lucide-react';
+import { FileText, Copy, Loader2, Sparkles } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -11,7 +10,6 @@ import { toast } from 'sonner';
 import { useVoipExecutiveNarrative, type NarrativePeriod, type NarrativeFormat } from '@/hooks/useVoipExecutiveNarrative';
 import { logger } from '@/lib/logger';
 
-import { safeToLocaleString } from "@/lib/safe-date";
 const log = logger.create('ExecutiveSummaryDialog');
 
 export const ExecutiveSummaryDialog = () => {
@@ -31,35 +29,6 @@ export const ExecutiveSummaryDialog = () => {
     }
   };
 
-  const onExportPdf = () => {
-    if (!data) return;
-    try {
-      const doc = new jsPDF({ unit: 'pt', format: 'a4' });
-      const margin = 40;
-      let y = margin;
-      doc.setFontSize(16);
-      doc.text('Resumo Executivo VoIP', margin, y);
-      y += 22;
-      doc.setFontSize(10);
-      doc.setTextColor(120);
-      doc.text(`Período: ${period === 'week' ? 'Última semana' : 'Último mês'} • Gerado em ${safeToLocaleString(data.generatedAt, 'pt-BR')}`, margin, y);
-      y += 24;
-      doc.setTextColor(0);
-      doc.setFontSize(11);
-      const kpisLine = `MOS médio: ${data.kpis.mosAvg ?? '—'}  •  Chamadas: ${data.kpis.totalCalls}  •  Alertas: ${data.kpis.totalAlerts} (${data.kpis.criticalAlerts} críticos)  •  Ações: ${data.kpis.appliedActions}`;
-      doc.text(kpisLine, margin, y, { maxWidth: 515 });
-      y += 28;
-      doc.setFontSize(11);
-      const texto = data.format === 'plain' ? data.summary : data.summary.replace(/^#{1,6}\s*/gm, '').replace(/\*\*(.+?)\*\*/g, '$1');
-      const lines = doc.splitTextToSize(texto, 515);
-      doc.text(lines, margin, y);
-      doc.save(`resumo-executivo-voip-${period}-${Date.now()}.pdf`);
-      toast.success('PDF exportado');
-    } catch (e) {
-      log.error('Falha PDF', e);
-      toast.error('Falha ao gerar PDF');
-    }
-  };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -100,9 +69,6 @@ export const ExecutiveSummaryDialog = () => {
             </Button>
             <Button size="sm" variant="outline" onClick={onCopy} disabled={!data}>
               <Copy className="mr-2 h-3 w-3" /> Copiar
-            </Button>
-            <Button size="sm" onClick={onExportPdf} disabled={!data}>
-              <Download className="mr-2 h-3 w-3" /> PDF
             </Button>
           </div>
         </div>
