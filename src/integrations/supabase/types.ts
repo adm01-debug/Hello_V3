@@ -7307,6 +7307,7 @@ export type Database = {
       user_profiles: {
         Row: {
           agent_id: string | null
+          colaborador_origem_id: string | null
           created_at: string
           dialer_filter_updated_at: string | null
           dialer_filter_updated_by_device: string | null
@@ -7330,6 +7331,7 @@ export type Database = {
         }
         Insert: {
           agent_id?: string | null
+          colaborador_origem_id?: string | null
           created_at?: string
           dialer_filter_updated_at?: string | null
           dialer_filter_updated_by_device?: string | null
@@ -7353,6 +7355,7 @@ export type Database = {
         }
         Update: {
           agent_id?: string | null
+          colaborador_origem_id?: string | null
           created_at?: string
           dialer_filter_updated_at?: string | null
           dialer_filter_updated_by_device?: string | null
@@ -8630,6 +8633,15 @@ export type Database = {
       show_trgm: { Args: { "": string }; Returns: string[] }
       snapshot_deals_daily: { Args: never; Returns: Json }
       validate_audit_insert: { Args: never; Returns: boolean }
+      vincular_login_ramal_pessoa: {
+        Args: {
+          p_confirmar?: boolean
+          p_login: string
+          p_pessoa: string
+          p_ramal: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "admin" | "supervisor" | "agent" | "viewer"
