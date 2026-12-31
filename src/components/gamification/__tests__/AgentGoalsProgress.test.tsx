@@ -15,6 +15,8 @@ const COLUNAS_DE_CALL_SESSIONS = vi.hoisted(() => new Set([
 // Filtro de origem aplicado na leitura de call_sessions, para provar que as antigas ficam fora.
 const orFilters = vi.hoisted(() => [] as Array<{ table: string; expr: string }>);
 
+const cortes = vi.hoisted(() => [] as Array<{ table: string; coluna: string; valor: string }>);
+
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (table: string) => ({
@@ -34,6 +36,10 @@ vi.mock('@/integrations/supabase/client', () => ({
         const chain = {
           or: (expr: string) => {
             orFilters.push({ table, expr });
+            return chain;
+          },
+          gte: (coluna: string, valor: string) => {
+            cortes.push({ table, coluna, valor });
             return chain;
           },
           order: () => Promise.resolve(result),
@@ -61,6 +67,7 @@ beforeEach(() => {
   state.summaries = [];
   state.goalsError = null;
   orFilters.length = 0;
+  cortes.length = 0;
 });
 
 describe('AgentGoalsProgress', () => {
@@ -86,6 +93,15 @@ describe('AgentGoalsProgress', () => {
 
     expect(await screen.findByText('2/10')).toBeInTheDocument();
     expect(screen.queryByText('3/10')).not.toBeInTheDocument();
+  });
+
+  it('conta so a semana corrente, a partir de segunda-feira', async () => {
+    state.goals = [goal];
+    render(<AgentGoalsProgress />);
+
+    expect(await screen.findByText('0/10')).toBeInTheDocument();
+    expect(cortes.map((c) => c.table).sort()).toEqual(['call_sessions', 'call_summaries']);
+    expect(cortes.every((c) => new Date(c.valor).getDay() === 1)).toBe(true);
   });
 
   it('mostra as notas medias quando existe resumo da chamada', async () => {
