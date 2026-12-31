@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c11b1e9b23` · branch `main` · 2026-12-31 09:47 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `120138e7cf` · branch `main` · 2026-12-31 09:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2374,7 +2374,6 @@ _nenhum item encontrado_
 | `CONNECTION_DIST` | `120` | `src/components/voice/overlay/FloatingParticles.tsx` |
 | `SIZE` | `220` | `src/components/voice/overlay/VoiceOrb.tsx` |
 | `REAUTH_TIMEOUT_MS` | `5` | `src/contexts/ReauthContext.tsx` |
-| `UNSIGNED` | `"unsigned"` | `src/contexts/ReauthContext.tsx` |
 | `MOBILE_BREAKPOINT` | `768` | `src/hooks/use-mobile.tsx` |
 | `TOAST_LIMIT` | `1` | `src/hooks/use-toast.ts` |
 | `TOAST_REMOVE_DELAY` | `1000000` | `src/hooks/use-toast.ts` |

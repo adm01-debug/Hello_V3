@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c11b1e9b2367d8e546e28aa20f1a141bb82e6d2d",
+  "commit": "120138e7cfb6d76c8f2935166618dc1d4fe4647b",
   "branch": "main",
-  "data_commit": "2026-12-31T06:41:51-03:00",
+  "data_commit": "2026-12-31T06:53:54-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "120138e",
+    "data": "2026-12-31",
+    "assunto": "fix(auth): grant de reautenticacao sem assinatura real deixa de ser aceito (E527 51) (#1047)"
+   },
    {
     "sha": "c11b1e9",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "42cbf4c",
     "data": "2026-12-30",
     "assunto": "fix: tela nao baixa arquivo (E163) em tres telas (#1021)"
-   },
-   {
-    "sha": "34dcc67",
-    "data": "2026-12-30",
-    "assunto": "fix: barramento fora do ar nao derruba ligacao nem contato (#1020)"
    }
   ],
-  "arquivos_mudados_7d": 681,
+  "arquivos_mudados_7d": 682,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 141
+    "mudancas": 140
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 86
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "pasta": "src/components/admin",
@@ -180,12 +180,12 @@
     "mudancas": 35
    },
    {
-    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "pasta": "src/components/compliance",
     "mudancas": 33
    },
    {
-    "pasta": "src/components/compliance",
-    "mudancas": 33
+    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 32
    },
    {
     "pasta": "src/components/network",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 86
+    "mudancas": 85
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 51
+    "mudancas": 50
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2567,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234270,
+  "linhas_codigo": 234272,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -424,7 +424,7 @@
   },
   "src/contexts": {
    "arquivos": 7,
-   "linhas": 758
+   "linhas": 760
   },
   "src/data": {
    "arquivos": 1,
