@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { QrCode, Download, Copy, Smartphone, Monitor, Phone, Shield, Check } from 'lucide-react';
+import { QrCode, Copy, Smartphone, Monitor, Phone, Shield, Check } from 'lucide-react';
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -77,29 +77,6 @@ export default function QRProvisioning() {
     setCopied(true);
     toast.success('Dados copiados!');
     setTimeout(() => setCopied(false), 2000);
-  };
-
-  const handleDownloadQR = () => {
-    const svg = document.querySelector('#qr-code-svg svg') as SVGElement;
-    if (!svg) return;
-    const svgData = new XMLSerializer().serializeToString(svg);
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    img.onload = () => {
-      canvas.width = 512;
-      canvas.height = 512;
-      ctx?.fillRect(0, 0, 512, 512);
-      ctx!.fillStyle = '#FFFFFF';
-      ctx?.fillRect(0, 0, 512, 512);
-      ctx?.drawImage(img, 0, 0, 512, 512);
-      const link = document.createElement('a');
-      link.download = `qr-provisioning-${config.username}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-    };
-    img.src = 'data:image/svg+xml;base64,' + btoa(svgData);
-    toast.success('QR Code baixado!');
   };
 
   const presets = [
@@ -285,10 +262,6 @@ export default function QRProvisioning() {
                       </p>
                     </div>
                     <div className="flex gap-3">
-                      <Button variant="outline" size="sm" onClick={handleDownloadQR} className="gap-2">
-                        <Download className="h-4 w-4" />
-                        Baixar PNG
-                      </Button>
                       <Button variant="outline" size="sm" onClick={handleCopy} className="gap-2">
                         {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                         {copied ? 'Copiado!' : 'Copiar Dados'}
