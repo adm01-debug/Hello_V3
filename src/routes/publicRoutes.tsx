@@ -23,6 +23,9 @@ export const publicRoutes = [
   { path: "/reset-password", element: ResetPassword },
   { path: "/verify-email", element: VerifyEmail },
   { path: "/unauthorized", element: Unauthorized },
+  // Achado 39: a raiz e a URL canonica do site (index.html). Sem esta rota,
+  // quem chega pelo Google caia no login em vez da pagina de vendas.
+  { path: "/", element: Landing },
   { path: "/landing", element: Landing },
   { path: "/pricing", element: Pricing },
   { path: "/vs/3cplus", element: VsThreeCPlus },
