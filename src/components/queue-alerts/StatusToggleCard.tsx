@@ -36,7 +36,6 @@ export const StatusToggleCard = ({ settings, updateSetting }: Props) => (
               : 'Alertas estão desativados'}
           </span>
         </div>
-        <Switch
           checked={settings.enabled}
           onCheckedChange={(checked) => updateSetting('enabled', checked)}
         />

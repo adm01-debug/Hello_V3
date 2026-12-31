@@ -288,7 +288,6 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
                     </Button>
                     {canManage && (
                       <>
-                        <Switch
                           checked={prompt.is_active}
                           aria-label={`Ativar ${prompt.name}`}
                           onCheckedChange={(checked) =>

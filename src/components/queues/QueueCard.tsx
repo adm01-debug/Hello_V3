@@ -49,7 +49,6 @@ export function QueueCard({
             {queue.is_active ? 'Ativa' : 'Inativa'}
           </Badge>
           {canManage && (
-            <Switch
               checked={queue.is_active}
               aria-label={`Ativar ou desativar a fila ${queue.name}`}
               onCheckedChange={(checked) => onToggleActive(queue, checked)}

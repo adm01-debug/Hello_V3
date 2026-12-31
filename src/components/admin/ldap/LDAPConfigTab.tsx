@@ -86,7 +86,6 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
               <Shield className="h-4 w-4 text-primary" />
               <Label>Usar TLS/SSL (LDAPS)</Label>
             </div>
-            <Switch
               aria-label="ldapconfig-tab"
               checked={config.useTLS}
               disabled={loading}

@@ -137,7 +137,6 @@ export const AnomalyDetectionCard = () => {
                 <Label htmlFor="auto-remediate" className="text-xs cursor-pointer">
                   Auto-remediação (outage)
                 </Label>
-                <Switch
                   id="auto-remediate"
                   checked={autoEnabled}
                   onCheckedChange={setAutoEnabled}

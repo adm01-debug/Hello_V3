@@ -97,7 +97,6 @@ export const RegionsTable = ({
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  <Switch
                     checked={r.is_active}
                     onCheckedChange={() => onToggleActive(r)}
                     aria-label={`Ativar/desativar ${r.region_name}`}

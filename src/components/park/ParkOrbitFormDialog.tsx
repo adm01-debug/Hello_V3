@@ -210,7 +210,6 @@ export function ParkOrbitFormDialog({
                 O agente ouve a vaga usada logo após estacionar.
               </p>
             </div>
-            <Switch
               aria-label="park-orbit-form-dialog"
               id="orbit-announce"
               checked={draft.announce_slot}
@@ -225,7 +224,6 @@ export function ParkOrbitFormDialog({
                 Órbitas inativas não aceitam novos estacionamentos.
               </p>
             </div>
-            <Switch
               aria-label="park-orbit-form-dialog"
               id="orbit-active"
               checked={draft.is_active}

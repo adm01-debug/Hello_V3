@@ -267,7 +267,6 @@ export function RingGroupFormDialog({
                 Não toca em quem já está em chamada ou pausado.
               </p>
             </div>
-            <Switch
               id="ring-group-skip-busy"
               checked={draft.skip_busy_agents}
               onCheckedChange={(checked) => patch({ skip_busy_agents: checked })}
@@ -276,7 +275,6 @@ export function RingGroupFormDialog({
 
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
             <Label htmlFor="ring-group-active">Grupo ativo</Label>
-            <Switch
               id="ring-group-active"
               checked={draft.is_active}
               onCheckedChange={(checked) => patch({ is_active: checked })}

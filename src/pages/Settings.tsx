@@ -281,8 +281,7 @@ const Settings = () => {
                         Notificar quando receber uma nova chamada
                       </p>
                     </div>
-                    <Switch
-                      aria-label="settings"
+                      aria-label="Chamadas recebidas"
                       checked={notifications.incomingCalls}
                       onCheckedChange={(checked) =>
                         setNotifications((prev) => ({ ...prev, incomingCalls: checked }))
@@ -297,8 +296,7 @@ const Settings = () => {
                         Alerta para chamadas não atendidas
                       </p>
                     </div>
-                    <Switch
-                      aria-label="settings"
+                      aria-label="Chamadas perdidas"
                       checked={notifications.missedCalls}
                       onCheckedChange={(checked) =>
                         setNotifications((prev) => ({ ...prev, missedCalls: checked }))
@@ -313,8 +311,7 @@ const Settings = () => {
                         Notificar novas mensagens na caixa postal
                       </p>
                     </div>
-                    <Switch
-                      aria-label="settings"
+                      aria-label="Mensagens de voz"
                       checked={notifications.voicemail}
                       onCheckedChange={(checked) =>
                         setNotifications((prev) => ({ ...prev, voicemail: checked }))
@@ -329,8 +326,7 @@ const Settings = () => {
                         Reproduzir som ao receber notificações
                       </p>
                     </div>
-                    <Switch
-                      aria-label="settings"
+                      aria-label="Som de notificacao"
                       checked={notifications.sound}
                       onCheckedChange={(checked) =>
                         setNotifications((prev) => ({ ...prev, sound: checked }))
@@ -406,8 +402,7 @@ const Settings = () => {
                       <Label className="text-base">Cancelamento de eco</Label>
                       <p className="text-sm text-muted-foreground">Reduz eco durante chamadas</p>
                     </div>
-                    <Switch
-                      aria-label="settings"
+                      aria-label="Cancelamento de eco"
                       checked={audio.echoCancellation}
                       onCheckedChange={(checked) =>
                         setAudio((prev) => ({ ...prev, echoCancellation: checked }))
@@ -420,8 +415,7 @@ const Settings = () => {
                       <Label className="text-base">Supressão de ruído</Label>
                       <p className="text-sm text-muted-foreground">Remove ruídos de fundo</p>
                     </div>
-                    <Switch
-                      aria-label="settings"
+                      aria-label="Supressao de ruido"
                       checked={audio.noiseSuppression}
                       onCheckedChange={(checked) =>
                         setAudio((prev) => ({ ...prev, noiseSuppression: checked }))
@@ -434,8 +428,7 @@ const Settings = () => {
                       <Label className="text-base">Ganho automático</Label>
                       <p className="text-sm text-muted-foreground">Ajusta volume automaticamente</p>
                     </div>
-                    <Switch
-                      aria-label="settings"
+                      aria-label="Ganho automatico"
                       checked={audio.autoGainControl}
                       onCheckedChange={(checked) =>
                         setAudio((prev) => ({ ...prev, autoGainControl: checked }))

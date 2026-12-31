@@ -135,8 +135,7 @@ interface HoldAlertSettings {
                   Gerar alertas quando o tempo de espera exceder os limites
                 </p>
               </div>
-              <Switch
-                aria-label="hold-alert-settings"
+                aria-label="Alertas de tempo de espera"
                 checked={settings.enabled}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, enabled: checked })
@@ -151,8 +150,7 @@ interface HoldAlertSettings {
                   Enviar notificação para alertas de aviso
                 </p>
               </div>
-              <Switch
-                aria-label="hold-alert-settings"
+                aria-label="Notificar em aviso"
                 checked={settings.notify_on_warning}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, notify_on_warning: checked })
@@ -167,8 +165,7 @@ interface HoldAlertSettings {
                   Enviar notificação para alertas críticos
                 </p>
               </div>
-              <Switch
-                aria-label="hold-alert-settings"
+                aria-label="Notificar em critico"
                 checked={settings.notify_on_critical}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, notify_on_critical: checked })

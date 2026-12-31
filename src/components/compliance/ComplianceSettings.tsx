@@ -66,7 +66,6 @@ export function ComplianceSettings() {
                 Verificar lista DNC antes de cada discagem
               </p>
             </div>
-            <Switch
               aria-label="compliance-settings"
               checked={getSettingValue('dnc_enabled', true)}
               onCheckedChange={() => handleToggleSetting('dnc_enabled')}
@@ -84,7 +83,6 @@ export function ComplianceSettings() {
                 Respeitar horários permitidos por região
               </p>
             </div>
-            <Switch
               aria-label="compliance-settings"
               checked={getSettingValue('calling_hours_enabled', true)}
               onCheckedChange={() => handleToggleSetting('calling_hours_enabled')}
@@ -103,7 +101,6 @@ export function ComplianceSettings() {
                 Exigir consentimento para campanhas de marketing
               </p>
             </div>
-            <Switch
               aria-label="compliance-settings"
               checked={getSettingValue('lgpd_consent_required', true)}
               onCheckedChange={() => handleToggleSetting('lgpd_consent_required')}
@@ -121,7 +118,6 @@ export function ComplianceSettings() {
                 Adicionar automaticamente à lista DNC quando houver reclamação
               </p>
             </div>
-            <Switch
               aria-label="compliance-settings"
               checked={getSettingValue('auto_add_complaint_to_dnc', true)}
               onCheckedChange={() => handleToggleSetting('auto_add_complaint_to_dnc')}

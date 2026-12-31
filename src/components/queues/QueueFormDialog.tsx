@@ -248,7 +248,6 @@ export function QueueFormDialog({
               <Label htmlFor="queue-moh" className="cursor-pointer">
                 Música em espera
               </Label>
-              <Switch
                 id="queue-moh"
                 checked={draft.moh_enabled}
                 onCheckedChange={(checked) => set('moh_enabled', checked)}
@@ -289,7 +288,6 @@ export function QueueFormDialog({
                 <Label htmlFor="queue-greeting-enabled" className="cursor-pointer">
                   Tocar saudação ao entrar na fila
                 </Label>
-                <Switch
                   id="queue-greeting-enabled"
                   checked={draft.greeting_enabled}
                   onCheckedChange={(checked) => set('greeting_enabled', checked)}
@@ -316,7 +314,6 @@ export function QueueFormDialog({
               <Label htmlFor="queue-announce" className="cursor-pointer">
                 Anunciar posição na fila
               </Label>
-              <Switch
                 id="queue-announce"
                 checked={draft.announce_position}
                 onCheckedChange={(checked) => set('announce_position', checked)}
@@ -327,7 +324,6 @@ export function QueueFormDialog({
               <Label htmlFor="queue-announce-hold" className="cursor-pointer">
                 Anunciar tempo estimado de espera
               </Label>
-              <Switch
                 id="queue-announce-hold"
                 checked={draft.announce_hold_time}
                 onCheckedChange={(checked) => set('announce_hold_time', checked)}
@@ -355,7 +351,6 @@ export function QueueFormDialog({
             <Label htmlFor="queue-active" className="cursor-pointer">
               Fila ativa
             </Label>
-            <Switch
               id="queue-active"
               checked={draft.is_active}
               onCheckedChange={(checked) => set('is_active', checked)}
