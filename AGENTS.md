@@ -92,12 +92,12 @@ Detalhe em `docs/agentes/<tema>.md`; divergiu da realidade → corrija no mesmo 
 - Commit PT-BR, 1 atômico, `<tipo>(<escopo>): <assunto ≥10 chars, sem ponto>`. **Não há hook `commit-msg`
   nem husky** — o padrão é cobrado por revisão, não por máquina.
 - PR sempre: título = o que muda; corpo = causa + o que foi verificado, com evidência.
-- `main` **não tem branch protection** nem required check: nada no servidor impede merge com CI vermelho, e
-  `delete_branch_on_merge` é `false` (apague a branch à mão). A disciplina é sua. **Consequência medida em
-  29/11/2026 (A-043):** `gh api repos/.../branches/main/protection` responde `Branch not protected` (404),
-  então o guard `check-claude-md-integrity.mjs` — que é inócuo em push direto para `main` (A-044) — não tem
-  uma segunda barreira atrás dele. Nunca commite em `main`; a branch é a única proteção que existe.
-- Mergeie sem aprovação (squash, apague a branch) PR sua pronta: CI verde ou vermelho só por erro herdado,
+- `main` **é protegida por ruleset** (medido em 31/12/2026: `gh api repos/adm01-debug/Hello_V3/rules/branches/main`):
+  só entra por PR, sem force-push nem exclusão, com `Lint • Type-check • Test • Build`, `Security audit` e
+  `Liberacao de banco` verdes; aprovação não é exigida. `delete_branch_on_merge` é `true`: a branch some sozinha
+  no merge. **Papel de administrador fura o ruleset `protecao-main`** (`bypass_mode: always`), e a conta dos agentes
+  tem esse papel: não use para passar por cima de CI vermelho nem commitar em `main`. A trava `Liberacao de banco` ninguém fura.
+- Mergeie sem aprovação (squash) PR sua pronta: CI verde ou vermelho só por erro herdado,
   sem conflito, escopo comum (front, edge, docs, config). **Deixe aberta e chame o dono**: DDL/migration em
   produção; `.github/workflows/`, segredos, `.env*`; deleção de dado, arquitetura ou custo; conflito com PR
   de outro agente.
