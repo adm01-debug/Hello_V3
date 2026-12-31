@@ -76,17 +76,20 @@ Objetivo: confirmar o ponto de partida. Leia antes as regras globais (seção 4)
 - **Objetivo de negócio:** Toda etapa futura passa a confirmar sozinha se a mudança entrou no ar.
 - **Tipo:** verificação · **Risco:** R0 · **Esforço:** P · **Aprovação humana:** não
 - **Decisão pendente:** nenhuma
-- **Contexto mínimo (da auditoria):** docs/agentes/trilha-de-producao.md diz que falta conectar a conta do time promo-brindes-2027 às sessões. docs/agentes/lovable-deploy.md registra 404 e 403 em novembro e bloqueio por autor de commit. O estado atual do acesso não está medido no repositório.
+- **Contexto mínimo (da auditoria):** O acesso existe desde 31/12: o conector lê o projeto. O que ele mostra é o problema: a última publicação `READY` do site é de 27/12 às 18h48 (`c5475a47`, #970). Todo merge depois dela aparece `BLOCKED`, até `903401b0`: são 55 commits na `main` entre as duas, 21 deles com mudança de tela ou de configuração do site. Gifts, Estoki e Champions, no mesmo time, publicam normalmente. A API não diz o motivo do bloqueio (⚠ confirmar no painel). docs/agentes/lovable-deploy.md:33-49 registra um bloqueio parecido em novembro, por autor de commit.
 - **Escopo, fazer:**
-  1. Com o conector da Vercel, consultar o projeto prj_i2sRUaJ5ORrWDPyhzdyZZkiRkDC8: último deploy de produção, nomes das variáveis e domínios.
-  2. Se responder: registrar data, commit no ar e como repetir a consulta.
-  3. Se recusar: registrar o erro exato e o passo que só o dono faz (autorizar o time na conexão).
-- **Escopo, NÃO fazer:** Só leitura: não mudar variável, domínio, proteção nem fazer rollback; não anotar valor de variável.
+  1. Abrir no painel da Vercel o último deploy `BLOCKED` do projeto prj_i2sRUaJ5ORrWDPyhzdyZZkiRkDC8 e transcrever o motivo.
+  2. Comparar com um projeto do mesmo time que publica: conexão com o GitHub, autor do commit e proteção de deploy.
+  3. Levar ao dono a causa e o conserto. Com o sim dele, destravar e publicar a `main`.
+  4. Registrar em trilha-de-producao.md a data, o commit no ar e como repetir a consulta.
+- **Escopo, NÃO fazer:** Não trocar o autor do commit para passar pelo bloqueio; não mudar variável, domínio nem proteção sem o sim do dono; não anotar valor de variável.
 - **Arquivos/objetos esperados:** `docs/agentes/trilha-de-producao.md`
 - **Checklist de conclusão:**
   - [ ] 🔄 Lacuna reconfirmada na `main` do dia (regra 10)
-  - [ ] consulta ao último deploy de produção → estado READY e SHA igual ao de `git rev-parse origin/main`, ou erro transcrito
+  - [ ] Motivo do bloqueio transcrito, com o id do deploy
+  - [ ] Último deploy de produção `READY`, com SHA igual ao de `git rev-parse origin/main`
   - [ ] trilha-de-producao.md → seção "Acesso do agente" com data, comando e resultado
+  - [ ] Enquanto isto não fechar, nenhuma etapa que pede deploy `READY` pode ser marcada como concluída
   - [ ] Resultado registrado no plano e decisão de fluxo escrita (seguir para outra etapa ou fechar o item)
   - [ ] Inventário atualizado: FP-182 → resolvido (E004)
 - **Evidência a anexar no fechamento:** link da PR, saída dos comandos do checklist.
