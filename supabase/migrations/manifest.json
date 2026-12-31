@@ -1467,6 +1467,123 @@
         }
       ],
       "observacao": "E296: ligacao recebida de numero desconhecido publica lead.captado para o Singu (contrato lead.captado@1, cujo dono inclui Hello_V3). Tambem inclui lead.captado na lista de tipos do destino singu. Volta: supabase/voltas/20261230_lead_captado_numero_desconhecido.sql."
+    },
+    {
+      "arquivo": "20261226220000_barramento_kit_eventos_0230.sql",
+      "objetos": [
+        {
+          "tipo": "tabela",
+          "nome": "contratos_produzidos"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_destinos"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_inbox"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_inbox_erros"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_publicacao_falha"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "outbox"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "outbox_entregas"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "evento_inbox_ao_receber"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "evento_inbox_processar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_cron_valido"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_destino_ativar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_destino_salvar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_finalizar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_publicar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_receber"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_reenfileirar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_reenviar_janela"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_reprocessar_entrada"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_reprocessar_sem_tratador"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_republicar_sem_destino"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_reservar_lote"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_rota_testar"
+        },
+        {
+          "tipo": "funcao",
+          "nome": "eventos_segredo_destino"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_fila_motivos"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_fila_saude"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_inbox_sem_tratador"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_rota_entrada"
+        },
+        {
+          "tipo": "tabela",
+          "nome": "evento_rota_saude"
+        }
+      ]
     }
   ],
   "medicao20261209": {
