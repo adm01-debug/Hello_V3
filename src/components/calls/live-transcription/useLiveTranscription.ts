@@ -1,5 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { logger } from '@/lib/logger';
+import { cabecalhoDoUsuario } from '@/lib/cabecalhoDoUsuario';
 import type { TranscriptEntry, TranscriptSegment, SpeakerStats } from './types';
 import { getUserMediaWithPreferredMicrophone } from '@/lib/audio/preferredDevices';
 
@@ -55,7 +56,7 @@ export function useLiveTranscription({ onTranscript, onNewText }: Options) {
         `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/voice-transcribe`,
         {
           method: 'POST',
-          headers: { Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}` },
+          headers: await cabecalhoDoUsuario(),
           body: formData,
         },
       );
