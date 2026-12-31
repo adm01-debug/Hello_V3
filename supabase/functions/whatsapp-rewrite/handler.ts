@@ -13,6 +13,7 @@ import { WhatsappRewriteBodySchema } from "./schema.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 type Tone = "profissional" | "amigavel" | "conciso" | "empatico";
 
@@ -38,7 +39,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      chavePublica(),
       { global: { headers: { Authorization: authHeader } } },
     );
 

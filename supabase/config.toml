@@ -251,8 +251,11 @@ verify_jwt = false
 [functions.teams-fetch-recordings]
 verify_jwt = true
 
+# O job transcrever-novas (pg_cron) manda o token opaco do Vault em
+# `transcricao_cron_token`; o gateway o recusa como JWT. A funcao confere esse
+# token e o login da pessoa por conta propria.
 [functions.transcribe-recording]
-verify_jwt = true
+verify_jwt = false
 
 [functions.translate-summary]
 verify_jwt = true
@@ -297,8 +300,10 @@ verify_jwt = true
 [functions.voip-executive-summary]
 verify_jwt = true
 
+# Chamado por voip-trunks-healthcheck com o token opaco FAILOVER_NOTIFY_TOKEN: o
+# gateway recusaria o token como JWT. A funcao compara o token em tempo constante.
 [functions.voip-failover-notifier]
-verify_jwt = true
+verify_jwt = false
 
 [functions.voip-load-test]
 verify_jwt = true

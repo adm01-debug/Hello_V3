@@ -15,6 +15,7 @@ import {
 import { WebauthnChallengeBodySchema } from "./schema.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 function base64Url(bytes: Uint8Array): string {
   let bin = "";
@@ -67,7 +68,7 @@ Deno.serve(async (req) => {
     }
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
+      chaveServico() ?? "",
       { auth: { autoRefreshToken: false, persistSession: false } },
     );
     const { data: profile } = await supabase

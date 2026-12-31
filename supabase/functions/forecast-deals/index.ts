@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { ForecastDealsBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 interface Body { period?: "week" | "month" | "quarter" }
 
@@ -20,7 +21,7 @@ function json(b: unknown, status = 200) {
     if (!authHeader) return json({ error: "Missing auth" }, 401);
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const serviceKey = chaveServico()!;
 
     // Valida o JWT de fato. Checar so a presenca do header permitia que
     // qualquer string passasse e a funcao operasse com service_role,

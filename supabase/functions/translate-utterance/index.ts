@@ -5,6 +5,7 @@ import { validateBody } from '../_shared/validator.ts';
 import { TranslateUtteranceBodySchema } from '../_shared/ai-body-schemas.ts';
 import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 const SUPPORTED = ['pt','en','es','fr','it','de','ja','zh'];
 
@@ -21,7 +22,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      chavePublica()!,
       { global: { headers: { Authorization: authHeader } } },
     );
     const { data: userData } = await supabase.auth.getUser();
@@ -62,7 +63,7 @@ Deno.serve(async (req) => {
     const translated: string = (json.choices?.[0]?.message?.content ?? '').trim();
     const latency = Date.now() - startedAt;
 
-    const service = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const service = createClient(Deno.env.get('SUPABASE_URL')!, chaveServico()!);
     const { error: insertErr } = await service.from('call_translations').insert({
       call_session_id: body.callSessionId,
       segment_id: body.segmentId ?? null,

@@ -6,6 +6,7 @@ import { assertSafeOutboundUrl, SsrfBlockedError } from "../_shared/allowed-host
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { tokenCronValido } from "../_shared/cron-db-token.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 import { classificarSaude, codigoRespostaSip, montarOptionsSip, parseSipServer, type DestinoSip, type SaudeTronco } from "./sip-health.ts";
 
@@ -246,10 +247,10 @@ export async function checkTrunk(server: string, transport: string): Promise<Res
     // 083/151. A service_role continua aceita porque e o que roda hoje.
     const bearer = authHeader.replace(/^Bearer\s+/i, "").trim();
     const isServiceRole = bearer.length > 0 &&
-      bearer === (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "___");
+      bearer === (chaveServico() ?? "___");
 
      const supabaseUrl = Deno.env.get("SUPABASE_URL");
-     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+     const supabaseKey = chaveServico();
  
      if (!supabaseUrl || !supabaseKey) {
        throw new Error("Missing environment variables");
@@ -322,11 +323,16 @@ export async function checkTrunk(server: string, transport: string): Promise<Res
                
                // Dispara a notificação para os agentes. O bearer é o token dedicado
                // (etapa 023); sem ele o notifier aceita só a service_role, uso legado.
-               const tokenFailover = Deno.env.get('FAILOVER_NOTIFY_TOKEN');
+                              const tokenFailover = Deno.env.get('FAILOVER_NOTIFY_TOKEN');
+               // A chave do projeto nao serve mais no Bearer: o gateway a recusa. O aviso e
+               // opcional para o failover, entao sem token dedicado ele nao sai.
+               if (!tokenFailover) {
+                 console.warn('voip-trunks-healthcheck: FAILOVER_NOTIFY_TOKEN ausente, aviso nao enviado');
+               } else {
                const aviso = fetchComPrazo(`${supabaseUrl}/functions/v1/voip-failover-notifier`, {
                  method: 'POST',
                  headers: {
-                   'Authorization': `Bearer ${tokenFailover ?? supabaseKey}`,
+                   'Authorization': `Bearer ${tokenFailover}`,
                    'Content-Type': 'application/json'
                  },
                  body: JSON.stringify({
@@ -338,6 +344,7 @@ export async function checkTrunk(server: string, transport: string): Promise<Res
                // `await`: a função não pode encerrar antes do aviso sair (o runtime
                // cancelaria o fetch em voo e os agentes ficariam sem notificação).
                await aviso.catch(err => console.error("Error triggering notification:", err));
+               }
             } else {
               console.error(`Failover failed during DB update:`, swapError);
             }

@@ -5,6 +5,7 @@ import { mesmaString } from '../_shared/constant-time.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 import { ChatbotRespondSchema } from './schema.ts';
 import { uuid } from '../_shared/validator.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 interface ChatbotPayload {
   conversation_id: string;
@@ -55,7 +56,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+      chaveServico()!
     );
 
     // A-014: quem chega pelo widget prova a posse da conversa com o visitor_token da sessao

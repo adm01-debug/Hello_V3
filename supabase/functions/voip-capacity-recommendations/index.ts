@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { internalErrorResponse } from "../_shared/errors.ts";
+import { chavePublica } from "../_shared/chaves.ts";
 
 export interface CapacityRecommendation {
   id: string;
@@ -139,7 +140,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      chavePublica()!,
       { global: { headers: { Authorization: auth } } },
     );
 
@@ -159,7 +160,11 @@ Deno.serve(async (req) => {
     const forecastUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/voip-quality-forecast?horizon=${horizon}`;
     let fcResp: Response;
     try {
-      fcResp = await fetchComPrazo(forecastUrl, { headers: { Authorization: auth } }, 10_000);
+      fcResp = await fetchComPrazo(forecastUrl, {
+        // `auth` e o token da sessao de quem pediu; a previsao le a pessoa,
+        // nao o papel, e o gateway recusa chave daqui para frente.
+        headers: { Authorization: auth },
+      }, 10_000);
     } catch (err) {
       console.error('[voip-capacity-recommendations] previsao sem resposta no prazo:', err);
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Servico de previsao indisponivel', request_id: requestId }), {

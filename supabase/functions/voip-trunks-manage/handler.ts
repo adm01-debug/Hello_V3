@@ -9,6 +9,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { VoipTrunksManageBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 // Etapa 020: a senha do tronco vai para o Vault (ver _shared/sip-secret.ts). Etapa 022:
 // o XOR saiu de vez — sem Vault nao ha gravacao, porque uma cifra com chave conhecida
@@ -44,7 +45,7 @@ export async function handler(req: Request): Promise<Response> {
       return json({ trunks: data }, cors);
     }
 
-    const admin = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const admin = createClient(supabaseUrl, chaveServico()!);
     const guardarSenha = async (trunkId: string, senha: string): Promise<Record<string, unknown>> => {
       try {
         await gravarNoVault(admin, trunkId, senha);

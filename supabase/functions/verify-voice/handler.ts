@@ -11,6 +11,7 @@ import { cosineSimilarity, verifyVerdict } from "../_shared/voice-utils.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { VerifyVoiceBodySchema } from "../_shared/ai-body-schemas.ts";
 import { requireOwnerOrRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -48,7 +49,7 @@ export async function handler(req: Request): Promise<Response> {
     const callSessionId: string | null = typeof body.callSessionId === 'string' ? body.callSessionId : null;
     const label: string = typeof body.label === 'string' ? body.label : 'primary';
 
-    const adminClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const adminClient = createClient(supabaseUrl, chaveServico()!);
 
     const { data: vp } = await adminClient.from('voice_prints')
       .select('id, embedding, confidence_baseline, sample_count')

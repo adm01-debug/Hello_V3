@@ -11,6 +11,7 @@ import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { trackMetric, withRequestLog, logError } from "../_shared/observability.ts";
 import { verifyWebhookSignature } from "../_shared/hmac.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
+import { chavePublica } from "../_shared/chaves.ts";
 
 interface AnalysisResult {
   summary: string;
@@ -48,7 +49,7 @@ export const handler = withRequestLog('analyze-call', async (req: Request) => {
       if (!authHeader) return createErrorResponse('Não autorizado', 'UNAUTHORIZED', undefined, 401, cors);
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-      const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      const supabase = createClient(supabaseUrl, chavePublica(), {
         global: { headers: { Authorization: authHeader } }
       });
 

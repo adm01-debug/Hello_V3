@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: buildCorsHeaders(req) });
@@ -13,8 +14,8 @@ serve(async (req) => {
     }
 
     const url = Deno.env.get('SUPABASE_URL')!;
-    const anon = Deno.env.get('SUPABASE_ANON_KEY')!;
-    const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const anon = chavePublica()!;
+    const service = chaveServico()!;
     const supabase = createClient(url, anon, { global: { headers: { Authorization: authHeader } } });
     const admin = createClient(url, service);
 

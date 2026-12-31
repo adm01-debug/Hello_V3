@@ -2,6 +2,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { lerNotificacoesEmLote, montarMensagem, type LeitorNotificacoes } from "../_shared/digest.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { requireRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -15,7 +16,7 @@ Deno.serve(async (req) => {
     if (acesso instanceof Response) return acesso;
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabaseServiceKey = chaveServico()!;
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 

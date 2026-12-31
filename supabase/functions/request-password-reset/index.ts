@@ -6,6 +6,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
 import { RESPOSTA_GENERICA } from './email.ts';
 import { RequestPasswordResetBodySchema } from './schema.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -14,7 +15,7 @@ Deno.serve(async (req) => {
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Endpoint publico (usuario deslogado precisa resetar). Sem rate limit, o

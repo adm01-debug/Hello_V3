@@ -7,6 +7,7 @@ import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { campo, invalidJsonResponse, parseContract } from '../_shared/contract.ts';
 import { EmbedKbArticleBodySchema, MAX_TEXT } from "./schema.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -29,7 +30,7 @@ export async function handler(req: Request): Promise<Response> {
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
+    chaveServico()!
   );
 
   try {

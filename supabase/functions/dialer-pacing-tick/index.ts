@@ -3,6 +3,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { tokenCronValido, tokenDoBearer } from "../_shared/cron-db-token.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 Deno.serve(async (req) => {
   const CORS = buildCorsHeaders(req);
@@ -11,7 +12,7 @@ Deno.serve(async (req) => {
   }
 
   const url = Deno.env.get("SUPABASE_URL")!;
-  const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const service = chaveServico()!;
 
   const negado = await exigirPermissao(req, url, service, CORS);
   if (negado) return negado;
@@ -59,7 +60,7 @@ async function exigirPermissao(
 
   const comoUsuario = createClient(
     supabaseUrl,
-    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    chavePublica() ?? "",
     { global: { headers: { Authorization: authHeader } } },
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();

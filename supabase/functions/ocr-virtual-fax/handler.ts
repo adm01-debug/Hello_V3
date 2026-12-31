@@ -10,6 +10,7 @@ import { validateBody } from "../_shared/validator.ts";
 import { OcrVirtualFaxBodySchema } from "../_shared/ai-body-schemas.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: buildCorsHeaders(req) });
@@ -21,8 +22,8 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const url = Deno.env.get('SUPABASE_URL')!;
-    const anon = Deno.env.get('SUPABASE_ANON_KEY')!;
-    const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const anon = chavePublica()!;
+    const service = chaveServico()!;
     const openRouterKey = Deno.env.get('OPENROUTER_API_KEY');
     if (!openRouterKey) {
       return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'OPENROUTER_API_KEY não configurada' }), { status: 500, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });

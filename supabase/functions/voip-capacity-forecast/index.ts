@@ -3,6 +3,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validate, number } from "../_shared/validator.ts";
 import { internalErrorResponse } from "../_shared/errors.ts";
 import { DEFAULT_OPERATION_CAP, loadOperationCap } from "../_shared/operation-capacity.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 export interface ForecastDay {
   date: string;
@@ -130,7 +131,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      chavePublica()!,
       { global: { headers: { Authorization: auth } } }
     );
 
@@ -156,7 +157,7 @@ Deno.serve(async (req) => {
 
     // `voip_trunks` so e legivel por admin (RLS): a identidade ja foi conferida
     // acima, entao a capacidade vem de uma leitura de canais com service role.
-    const serviceRoleKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    const serviceRoleKey = chaveServico();
     const capacityCap = serviceRoleKey
       ? await loadOperationCap(createClient(Deno.env.get("SUPABASE_URL")!, serviceRoleKey))
       : await loadOperationCap(supabase);

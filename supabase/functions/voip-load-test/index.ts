@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 serve(async (req) => {
   const corsHeaders = buildCorsHeaders(req);
@@ -12,7 +13,7 @@ serve(async (req) => {
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+    const serviceKey = chaveServico() ?? "";
 
     // Exige admin: sem isso qualquer requisicao anonima inseria 10 registros
     // em call_quality_metrics a cada chamada, falsificando as metricas de qualidade.
@@ -111,7 +112,7 @@ async function exigirAdmin(
 
   const comoUsuario = createClient(
     supabaseUrl,
-    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    chavePublica() ?? "",
     {
       global: { headers: { Authorization: authHeader } },
     },

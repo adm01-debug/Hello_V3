@@ -9,6 +9,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
+import { chaveServico, chavePublica } from "../_shared/chaves.ts";
 import { AnalyzeContactProfileBodySchema } from "./schema.ts";
 
 export async function handler(req: Request): Promise<Response> {
@@ -22,7 +23,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    const supabase = createClient(supabaseUrl, chavePublica(), {
       global: { headers: { Authorization: authHeader } }
     });
 
@@ -50,7 +51,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const contactId = parsed.data.contactId as string;
 
-    const supabaseAdmin = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const supabaseAdmin = createClient(supabaseUrl, chaveServico());
 
     const { data: contact, error: contactError } = await supabaseAdmin
       .from('contacts').select('id, name, company, position, notes').eq('id', contactId).single();

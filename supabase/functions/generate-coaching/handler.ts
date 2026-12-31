@@ -10,6 +10,7 @@ import { validateBody } from '../_shared/validator.ts';
 import { GenerateCoachingBodySchema } from '../_shared/ai-body-schemas.ts';
 import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 
 export async function handler(req: Request): Promise<Response> {
@@ -28,7 +29,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabaseAnonKey = chavePublica()!;
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } }
     });
@@ -42,7 +43,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     // Check if user is supervisor or admin
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
     const { data: isAdmin } = await supabaseAdmin
