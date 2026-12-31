@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 02:17 UTC
+
+- **functions** alterado (5): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.is_admin()`, `public.ligacoes_com_texto(p_ligacoes uuid[])`, `public.log_audit_event(p_action text, p_resource_type text, p_resource_id text, p_details jsonb)`, `public.transcricao_antiga(p_ligacao uuid)`
+
 ## 2026-12-30 23:11 UTC
 
 - **functions** alterado (3): `public.check_cron_health()`, `public.cron_health_rows()`, `public.registro_recusa_apagar()`

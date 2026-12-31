@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ab35e753d4d65a3a3e384789bbd1a134e7b7789a",
+  "commit": "c0a3787fe2b2b078650faf7bef40e2947d28fddd",
   "branch": "main",
-  "data_commit": "2026-12-30T22:54:25-03:00",
+  "data_commit": "2026-12-30T23:00:14-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c0a3787",
+    "data": "2026-12-30",
+    "assunto": "docs(garimpo): registra os vereditos medidos da onda 2 (#1024)"
+   },
    {
     "sha": "ab35e75",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "9727f25",
     "data": "2026-12-30",
     "assunto": "infra(ci): migrations.yml recusa aplicar fora da main (#1001)"
-   },
-   {
-    "sha": "e98658e",
-    "data": "2026-12-30",
-    "assunto": "feat(seguranca): guarda que exige dizer quem chama cada edge com chave de servico (E196) (#1002)"
    }
   ],
   "arquivos_mudados_7d": 600,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 104
+    "mudancas": 103
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 104
+    "mudancas": 103
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -658,9 +658,7 @@
    "Skeleton",
    "Toaster"
   ],
-  "scripts_orfaos": [
-   "scripts/recuperacao/auditoria_da_copia.py"
-  ],
+  "scripts_orfaos": [],
   "env_usadas_nao_declaradas": [
    "DEV"
   ],

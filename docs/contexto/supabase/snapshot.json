@@ -40791,9 +40791,13 @@
             {
               "file": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.eventos_republicar_sem_destino",
@@ -43599,6 +43603,10 @@
               "hits": 4
             },
             {
+              "file": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
               "hits": 2
             },
@@ -43619,7 +43627,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 21,
+          "code_total_files": 22,
           "cron": [],
           "db": [
             "public.get_cron_health",
@@ -44441,11 +44449,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/recordings/TextoAntigo.tsx",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.transcricao_antiga"
@@ -44522,6 +44534,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
               "hits": 1
             },
@@ -44530,7 +44546,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.ligacao_arquivo_auditado",
@@ -46808,11 +46824,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/components/recordings/TextoAntigo.tsx",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],

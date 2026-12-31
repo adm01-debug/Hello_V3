@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ab35e753d4d65a3a3e384789bbd1a134e7b7789a` (2026-12-30T22:54:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c0a3787fe2b2b078650faf7bef40e2947d28fddd` (2026-12-30T23:00:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -396,19 +396,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rpcs_sem_definicao: 3 — ex.: tarefas_api_atualizar, tarefas_api_listar, tarefas_processar_evento
 - componentes_orfaos: 0
 - componentes_com_nome_duplicado: 3 — ex.: KpiCards, Skeleton, Toaster
-- scripts_orfaos: 1 — ex.: scripts/recuperacao/auditoria_da_copia.py
+- scripts_orfaos: 0
 - env_usadas_nao_declaradas: 1 — ex.: DEV
 - ciclos_de_import: 2
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14778 nós · 36757 arestas · 1279 comunidades · grafo do commit `ab35e753`
-- comunidades maiores: comBackendFalso (357), lucide-react (339), vitest (327), supabase/client.ts (281), buildCorsHeaders (272), react (220), traceHeaders (191), usePageTitle (191), protectedRoutes.tsx (180), cn (175), @tanstack/react-query (159), ref_https (123)
+- 14779 nós · 36761 arestas · 1262 comunidades · grafo do commit `c0a3787f`
+- comunidades maiores: comBackendFalso (348), vitest (335), lucide-react (332), react (273), supabase/client.ts (262), cn (229), usePageTitle (222), cors.ts (188), buildCorsHeaders (171), @tanstack/react-query (168), useAuthContext (165), badge.tsx (157)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (104)
+- docs/qa/05-PROGRESSO.md (103)
 - docs/edge-functions/README.md (61)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (37)
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `c0a3787` docs(garimpo): registra os vereditos medidos da onda 2 (#1024)
 - 2026-12-30 `ab35e75` feat(vinculos): termina a tela que liga login, ramal e pessoa do DP (#1023)
 - 2026-12-30 `a04f763` fix: lead captado mantem a protecao da 120000 (a 153000 desfazia a #1014) (#1018)
 - 2026-12-30 `c016d36` feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `50a0925` docs(garimpo): inventario das 6 fontes do Hello_V3 — 288 itens com veredito (#1010)
 - 2026-12-30 `112b07c` test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)
 - 2026-12-30 `8bb0c69` test(banco): recupera o teste da formula unica de abandono (etapa 104/114) (#1011)
-- 2026-12-30 `d812354` feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

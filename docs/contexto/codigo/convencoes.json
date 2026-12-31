@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(garimpo): registra os vereditos medidos da onda 2 (#1024)",
    "feat(vinculos): termina a tela que liga login, ramal e pessoa do DP (#1023)",
    "fix: lead captado mantem a protecao da 120000 (a 153000 desfazia a #1014) (#1018)",
    "feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)",
-   "fix: tela nao baixa arquivo (E163) em tres telas (#1021)",
-   "fix: barramento fora do ar nao derruba ligacao nem contato (#1020)"
+   "fix: tela nao baixa arquivo (E163) em tres telas (#1021)"
   ]
  },
  "pr_template": null,

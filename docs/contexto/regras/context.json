@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "ab35e753d4d65a3a3e384789bbd1a134e7b7789a",
+  "sha": "c0a3787fe2b2b078650faf7bef40e2947d28fddd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 01:56 UTC",
+  "generated_at": "2026-12-31 02:17 UTC",
   "files_total": 2583,
   "code_files": 2322,
   "code_lines": 290361
@@ -171275,10 +171275,19 @@
   }
  },
  "git": {
-  "sha": "ab35e753d4d65a3a3e384789bbd1a134e7b7789a",
+  "sha": "c0a3787fe2b2b078650faf7bef40e2947d28fddd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c0a3787",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "docs(garimpo): registra os vereditos medidos da onda 2 (#1024)",
+    "files": [
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "ab35e75",
     "date": "2026-12-30",
@@ -171624,55 +171633,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "31aaa2c",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "inventario/estado/edges.json",
-     "src/components/admin/extensions/BulkActionsBar.tsx",
-     "src/components/admin/webhook-health/EndpointsToolbar.tsx",
-     "src/components/compliance/DNCListManager.tsx",
-     "src/components/dialer/phone/SyncHistoryPanel.tsx",
-     "src/components/network/ExecutiveReportExport.tsx",
-     "src/components/network/RecommendationHistoryDrawer.tsx",
-     "src/components/network/SlaReportCards.tsx",
-     "src/components/security-alerts/AlertsHeader.tsx",
-     "src/components/security-alerts/WebhookConfigDialog.tsx",
-     "src/hooks/__tests__/useAlertsExport.test.ts",
-     "src/hooks/__tests__/useDataLakeExports.test.tsx",
-     "src/hooks/__tests__/useExtensionsAdmin.test.tsx",
-     "src/hooks/__tests__/useWebhookHistory.test.tsx",
-     "src/hooks/useAlertsExport.ts",
-     "src/hooks/useDataLakeExports.ts",
-     "src/hooks/useExtensionsAdmin.ts",
-     "src/hooks/useWebhookHistory.ts",
-     "src/lib/__tests__/csv-export.property.test.ts",
-     "src/lib/__tests__/security-alerts-webhook-history.property.test.ts",
-     "src/lib/__tests__/webhook-health-and-export.simulation.test.ts",
-     "src/lib/export/__tests__/index.coverage.test.ts",
-     "src/lib/export/callHistoryCsv.ts",
-     "src/lib/export/index.ts",
-     "src/lib/export/reportCsv.ts",
-     "src/lib/security-alerts-export.ts",
-     "src/lib/security-alerts-webhook-history.ts",
-     "src/pages/CallHistory.tsx",
-     "src/pages/Marketplace.tsx",
-     "src/pages/ObservabilityDashboard.tsx",
-     "src/pages/Reports.tsx",
-     "src/pages/SecurityReport.tsx",
-     "src/pages/admin/ExtensionsAdmin.tsx",
-     "src/pages/admin/SecurityAlerts.tsx",
-     "src/pages/roles/RoleAuditTrail.tsx",
-     "supabase/functions/export-data-lake/__tests__/contrato.test.ts",
-     "supabase/functions/export-data-lake/handler.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/__tests__/index.test.ts",
-     "tests/e2e/webhook-audit-ndjson.spec.ts",
-     "vite.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -171689,8 +171649,8 @@
     4
    ],
    [
-    "src/pages/admin/ExtensionsAdmin.tsx",
-    2
+    "docs/garimpo/INVENTARIO.md",
+    3
    ],
    [
     "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
@@ -171698,14 +171658,6 @@
    ],
    [
     "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
-    2
-   ],
-   [
-    "docs/garimpo/INVENTARIO.md",
-    2
-   ],
-   [
-    "docs/edge-functions/README.md",
     2
    ],
    [
@@ -171733,6 +171685,10 @@
     1
    ],
    [
+    "src/pages/admin/ExtensionsAdmin.tsx",
+    1
+   ],
+   [
     "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
     1
    ],
@@ -171754,6 +171710,10 @@
    ],
    [
     "src/components/recordings/TranscriptionDialog.tsx",
+    1
+   ],
+   [
+    "src/components/recordings/__tests__/TextoAntigo.test.tsx",
     1
    ]
   ]
