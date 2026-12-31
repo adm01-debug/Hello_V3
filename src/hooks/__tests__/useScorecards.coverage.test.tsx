@@ -111,6 +111,15 @@ describe('useScorecards', () => {
     expect(toast.success).toHaveBeenCalledWith('Avaliação gerada pela IA');
   });
 
+  it('generateAIScorecard mostra o motivo quando a IA esta no limite', async () => {
+    state.invokeError = { context: new Response(JSON.stringify({ error: 'limite do dia' }), { status: 503 }) };
+    const { result } = renderHook(() => useScorecards('call1'));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    await act(async () => { await result.current.generateAIScorecard('t1'); });
+    const { toast } = await import('sonner');
+    expect(toast.error).toHaveBeenCalledWith('Erro ao gerar avaliação', { description: 'limite do dia' });
+  });
+
   it('generateAIScorecard error', async () => {
     state.invokeError = new Error('invoke fail');
     const { result } = renderHook(() => useScorecards('call1'));

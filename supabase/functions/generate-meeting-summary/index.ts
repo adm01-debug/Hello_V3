@@ -1,12 +1,11 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from "../_shared/validator.ts";
 import { GenerateMeetingSummaryBodySchema } from "../_shared/ai-body-schemas.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
-import { chavePublica, chaveServico } from "../_shared/chaves.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
+import { chaveServico, chavePublica } from "../_shared/chaves.ts";
 
 const SYSTEM_PROMPT = `Você é um assistente especializado em gerar notas executivas de reuniões e chamadas de atendimento em português brasileiro.
 Analise a transcrição fornecida e extraia, de forma estruturada e objetiva:
@@ -91,18 +90,10 @@ Deno.serve(async (req) => {
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const serviceKey = chaveServico()!;
-    const deepseekKey = Deno.env.get("DEEPSEEK_API_KEY");
-
-    if (!deepseekKey) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "DEEPSEEK_API_KEY não configurada" }), {
-        status: 500,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
+    const serviceKey = chaveServico();
 
     // Auth do usuário (extrai do JWT)
-    const userClient = createClient(supabaseUrl, chavePublica()!, {
+    const userClient = createClient(supabaseUrl, chavePublica(), {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
@@ -209,44 +200,23 @@ ${transcriptText}
 Gere o resumo estruturado chamando a função save_meeting_summary.`;
 
     let aiResp: Response;
-    try { aiResp = await fetchComPrazo(AI_CHAT_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${deepseekKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    let modelo: string;
+    try {
+      ({ resposta: aiResp, modelo } = await conversarComIa('generate-meeting-summary', {
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
           { role: "user", content: userPrompt },
         ],
         tools: [TOOL_SCHEMA],
         tool_choice: { type: "function", function: { name: "save_meeting_summary" } },
-      }),
-    }); } catch (err) {
-      console.error("[generate-meeting-summary] IA sem resposta no prazo:", err);
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
       await admin
         .from("meeting_summaries")
-        .update({ status: "failed", error_message: "Timeout IA" })
+        .update({ status: "failed", error_message: err.message })
         .eq("call_session_id", callSessionId);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }), {
-        status: 503,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    }
-
-    if (!aiResp.ok) {
-      const t = await aiResp.text();
-      console.error("[generate-meeting-summary] AI gateway error", aiResp.status, t);
-      await admin
-        .from("meeting_summaries")
-        .update({ status: "failed", error_message: `AI ${aiResp.status}` })
-        .eq("call_session_id", callSessionId);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }), {
-        status: 503,
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     const aiJson = await aiResp.json();
@@ -278,7 +248,7 @@ Gere o resumo estruturado chamando a função save_meeting_summary.`;
           topics_discussed: args.topics_discussed ?? [],
           follow_up_required: args.follow_up_required ?? false,
           follow_up_reason: args.follow_up_reason ?? null,
-          ai_model: AI_CHAT_MODEL,
+          ai_model: modelo,
           ai_confidence: args.confidence ?? null,
           generated_by: userId,
           generated_at: new Date().toISOString(),

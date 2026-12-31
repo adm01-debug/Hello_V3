@@ -2,8 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { RealtimeAnalysisBodySchema } from "./schema.ts";
 import { chavePublica } from "../_shared/chaves.ts";
 
@@ -33,11 +32,6 @@ export async function handler(req: Request): Promise<Response> {
     const rl = await checkRateLimitDB(getClientIp(req), 'realtime-analysis', user.id, { onError: 'deny' });
     if (!rl.allowed) {
       return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), { status: 429, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!DEEPSEEK_API_KEY) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     // Corpo que nem e JSON tem resposta propria no contrato unico (400
@@ -72,24 +66,16 @@ Responda APENAS com um JSON válido:
 }`;
 
     let response: Response;
-    try { response = await fetchComPrazo(AI_CHAT_URL, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    try {
+      ({ resposta: response } = await conversarComIa('realtime-analysis', {
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: `Contexto:\n${conversationContext.slice(0, 2000)}\n\nÚltima mensagem (${speakerRole}):\n"${latestMessage.slice(0, 1000)}"` }
         ],
-      }),
-    }); } catch (err) {
-      console.error('[realtime-analysis] IA sem resposta no prazo:', err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
-    if (!response.ok) {
-      console.error('[realtime-analysis] AI gateway error', response.status);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const aiResponse = await response.json();

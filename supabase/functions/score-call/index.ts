@@ -4,7 +4,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { ScoreCallBodySchema } from "../_shared/ai-body-schemas.ts";
 import { computeScore } from "../_shared/scorecard.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
@@ -68,15 +68,9 @@ function json(b: unknown, status = 200) {
       `- id="${c.id}" "${c.label}" (max ${c.max_score}): ${c.description ?? ""}`
     ).join("\n");
 
-    const { resilientFetch } = await import('../_shared/resilience.ts');
-    const aiResp = await resilientFetch('ai-gateway-score', AI_CHAT_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${Deno.env.get("DEEPSEEK_API_KEY")}`,
-      },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    let aiResp: Response;
+    try {
+      ({ resposta: aiResp } = await conversarComIa('score-call', {
         messages: [
           { role: "system", content: "Você é um avaliador imparcial de chamadas de vendas. Devolva APENAS JSON válido." },
           { role: "user", content:
@@ -88,13 +82,12 @@ ${ctx}
 
 Responda em JSON: {"responses":[{"criterion_id":"<id>","score":<num>,"comment":"<texto curto pt-BR>"}],"feedback":"<resumo geral pt-BR>"}` },
         ],
-      }),
-    }, { retry: { retries: 2, baseDelayMs: 400 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } });
-
-    if (!aiResp.ok) {
-      const txt = await aiResp.text();
-      return json({ error: "AI failed", details: txt }, 502);
+      }, { insistir: true }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return json({ error: err.message }, 503);
     }
+
     const aiData = await aiResp.json();
     const content = aiData.choices?.[0]?.message?.content ?? "{}";
     const parsed = JSON.parse(content.replace(/```json|```/g, "").trim());

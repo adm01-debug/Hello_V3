@@ -2,6 +2,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { motivoDaEdge } from '@/lib/edgeError';
 import { traceHeaders, withTrace } from '@/lib/tracing';
 
 const log = logger.create('MeetingSummary');
@@ -104,9 +105,10 @@ export function useMeetingSummary(callSessionId?: string) {
       queryClient.invalidateQueries({ queryKey: ['meeting-summary', callSessionId] });
       queryClient.invalidateQueries({ queryKey: ['meeting-summaries-list'] });
     },
-    onError: (err: unknown) => {
+    onError: async (err: unknown) => {
       log.error('generate failed', err);
-      toast.error((err instanceof Error ? err.message : '') || 'Falha ao gerar resumo');
+      const [motivo] = await motivoDaEdge(err);
+      toast.error(motivo?.description || (err instanceof Error ? err.message : '') || 'Falha ao gerar resumo');
     },
   });
 

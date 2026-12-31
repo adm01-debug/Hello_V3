@@ -11,9 +11,8 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { WhatsappRewriteBodySchema } from "./schema.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { chavePublica } from "../_shared/chaves.ts";
 
 type Tone = "profissional" | "amigavel" | "conciso" | "empatico";
@@ -40,7 +39,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      chavePublica()!,
+      chavePublica(),
       { global: { headers: { Authorization: authHeader } } },
     );
 
@@ -78,48 +77,22 @@ export async function handler(req: Request): Promise<Response> {
     const tone: Tone = (requestedTone in TONE_INSTRUCTIONS ? requestedTone : "profissional") as Tone;
     const context = parsed.data.context ?? "";
 
-    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
-    if (!DEEPSEEK_API_KEY) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço indisponível" }), {
-        status: 503,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
-
     const systemPrompt = `Você reescreve mensagens de WhatsApp para atendimento de call center. ${TONE_INSTRUCTIONS[tone]} Nunca invente informações. Responda APENAS com a mensagem reescrita, sem prefixos ou explicações.`;
     const userPrompt = context
       ? `Contexto do atendimento: ${context}\n\nMensagem original:\n${message}`
       : `Mensagem original:\n${message}`;
 
     let response: Response;
-    try { response = await fetchComPrazo(AI_CHAT_URL, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    try {
+      ({ resposta: response } = await conversarComIa('whatsapp-rewrite', {
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
         ],
-      }),
-    }); } catch (err) {
-      console.error("[whatsapp-rewrite] IA sem resposta no prazo:", err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }), {
-        status: 503,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
-    }
-
-    if (!response.ok) {
-      const errText = await response.text();
-      console.error("[whatsapp-rewrite] AI gateway error", response.status, errText.slice(0, 300));
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: "Serviço de IA indisponível" }), {
-        status: 503,
-        headers: { ...cors, "Content-Type": "application/json" },
-      });
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, "Content-Type": "application/json" } });
     }
 
     const data = await response.json();

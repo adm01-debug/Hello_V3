@@ -43,6 +43,9 @@ vi.mock('@/lib/logger', () => ({
   },
 }));
 
+const toastMock = vi.hoisted(() => ({ warning: vi.fn() }));
+vi.mock('sonner', () => ({ toast: toastMock }));
+
 import { useLiveAssist, useAgentAssistHistory } from '@/hooks/useLiveAssist';
 
 function wrapper({ children }: { children: React.ReactNode }) {
@@ -96,6 +99,20 @@ describe('useLiveAssist', () => {
     // Second call immediately with fewer words -> elapsed < throttle and newWords negative
     await act(async () => { await result.current.analyze({ latestUtterance: 'short text' }); });
     expect(invokeMock).not.toHaveBeenCalled();
+  });
+
+  it('sem IA avisa uma vez so, e nao a cada fala', async () => {
+    results.live_assist_signals = { data: [], error: null };
+    invokeMock.mockResolvedValue({ data: { signals: [], aviso: 'limite do dia' }, error: null });
+    const { result } = renderHook(() => useLiveAssist('cs1'), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    for (const n of [35, 80]) {
+      const latestUtterance = Array.from({ length: n }, (_, i) => `w${i}`).join(' ');
+      await act(async () => { await result.current.analyze({ latestUtterance }); });
+    }
+    expect(invokeMock).toHaveBeenCalledTimes(2);
+    expect(toastMock.warning).toHaveBeenCalledTimes(1);
+    expect(toastMock.warning).toHaveBeenCalledWith(expect.any(String), { description: 'limite do dia' });
   });
 
   it('analyze swallows edge function errors', async () => {

@@ -14,6 +14,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 import { securityFeatures, securityDecisions } from '@/lib/security-report-data';
 
+const RISCO = { low: 'Risco baixo', medium: 'Risco médio', high: 'Risco alto' } as const;
+
 const getStatusIcon = (status: string) => {
   switch (status) {
     case "implemented": return <CheckCircle2 className="h-5 w-5 text-success-text" />;
@@ -130,6 +132,21 @@ const SecurityReport = () => {
               ))}
             </div>
           </ScrollArea>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader><CardTitle className="flex items-center gap-2"><FileText className="h-5 w-5" />Decisões de Design de Segurança</CardTitle><CardDescription>Justificativas para comportamentos intencionais do sistema. Catálogo curado, não é medição.</CardDescription></CardHeader>
+        <CardContent>
+          <ul className="space-y-3">
+            {securityDecisions.map((item) => (
+              <li key={item.category} className="border rounded-lg p-4">
+                <div className="flex flex-wrap items-center gap-2"><Badge variant="secondary">{item.category}</Badge><Badge variant="outline">{RISCO[item.riskLevel]}</Badge></div>
+                <h4 className="font-medium mt-2">{item.decision}</h4>
+                <p className="text-sm text-muted-foreground mt-1">{item.justification}</p>
+              </li>
+            ))}
+          </ul>
         </CardContent>
       </Card>
 

@@ -8,7 +8,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { GenerateCoachingBodySchema } from '../_shared/ai-body-schemas.ts';
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
@@ -131,13 +131,6 @@ export async function handler(req: Request): Promise<Response> {
     };
 
     // Use Lovable AI for analysis
-    const deepseekApiKey = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!deepseekApiKey) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
-        status: 503,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
-    }
     
     // Optional: pull most recent transcript to enable timestamped feedback.
     const recentSessionId = sessions?.[0]?.id;
@@ -196,26 +189,15 @@ Gere recomendações de coaching no formato JSON:
 }
 Gere 3 recomendações e até 6 feedbacks com timestamp (apenas se houver transcrição). Caso não haja transcrição, retorne timestamped_feedback como [].`;
 
-    const { resilientFetch } = await import('../_shared/resilience.ts');
-    const aiResponse = await resilientFetch('ai-gateway-coaching', AI_CHAT_URL, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${deepseekApiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    let aiResponse: Response;
+    try {
+      ({ resposta: aiResponse } = await conversarComIa('generate-coaching', {
         messages: [{ role: 'user', content: prompt }],
         response_format: { type: 'json_object' }
-      }),
-    }, { retry: { retries: 2, baseDelayMs: 400 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } });
-
-    if (!aiResponse.ok) {
-      console.error('AI API error:', aiResponse.status);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
-        status: 503,
-        headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' },
-      });
+      }, { insistir: true }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } });
     }
 
     const aiData = await aiResponse.json();

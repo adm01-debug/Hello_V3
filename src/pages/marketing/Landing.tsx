@@ -366,8 +366,8 @@ export default function Landing() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild size="lg" className="shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
-              <Link to="/register">
-                Criar conta e testar
+              <Link to="/login">
+                Entrar no sistema
                 <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>

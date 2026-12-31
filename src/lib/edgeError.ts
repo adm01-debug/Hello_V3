@@ -168,6 +168,16 @@ export async function parseEdgeErrorFromContext(
 }
 
 /**
+ * Detalhe do aviso quando a edge esta fora do ar ou no limite de uso: `toast.error('Titulo', ...(await motivoDaEdge(e)))`.
+ * Outra falha nao acrescenta nada, para nao mostrar texto tecnico.
+ */
+export async function motivoDaEdge(error: unknown): Promise<[{ description: string }] | []> {
+  if (!((error as { context?: unknown } | null)?.context instanceof Response)) return [];
+  const { kind, message } = await parseEdgeErrorFromContext(error);
+  return kind === 'unavailable' || kind === 'rate_limit' ? [{ description: message }] : [];
+}
+
+/**
  * Atalho para o caso mais comum no front: o erro de uma invocacao que ja falhou.
  */
 export function parseEdgeError(error: unknown, status = 500): ParsedEdgeError {

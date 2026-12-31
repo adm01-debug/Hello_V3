@@ -52,6 +52,8 @@ const notificationsTable = () => supabase.from('notifications');
 const preferencesTable = () => supabase.from('notification_preferences');
 
 export function useNotifications() {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const { user } = useAuth();
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -178,7 +180,7 @@ export function useNotifications() {
     const poll = setInterval(() => { void fetchNotifications(); }, 30_000);
 
     const channel = supabase
-      .channel(`notifications-${user.id}`)
+      .channel(`notifications-${user.id}-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {

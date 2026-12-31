@@ -249,7 +249,7 @@ describe('useSecurityAlertNotifications', () => {
 
   it('realtime escuta apenas a categoria security e invalida a lista', async () => {
     mount();
-    await waitFor(() => expect(mocks.channel).toHaveBeenCalledWith('admin-security-alerts'));
+    await waitFor(() => expect(mocks.channel).toHaveBeenCalledWith(expect.stringMatching(/^admin-security-alerts-/)));
     const ch = mocks.channel.mock.results[0].value;
     const cfg = ch.on.mock.calls[0][1];
     expect(cfg).toMatchObject({ table: 'notifications', filter: 'category=eq.security' });

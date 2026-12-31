@@ -10,8 +10,7 @@ import { AnalyzeCallSchema } from "./schema.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { trackMetric, withRequestLog, logError } from "../_shared/observability.ts";
 import { verifyWebhookSignature } from "../_shared/hmac.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { chavePublica } from "../_shared/chaves.ts";
 
 interface AnalysisResult {
@@ -50,7 +49,7 @@ export const handler = withRequestLog('analyze-call', async (req: Request) => {
       if (!authHeader) return createErrorResponse('Não autorizado', 'UNAUTHORIZED', undefined, 401, cors);
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-      const supabase = createClient(supabaseUrl, chavePublica()!, {
+      const supabase = createClient(supabaseUrl, chavePublica(), {
         global: { headers: { Authorization: authHeader } }
       });
 
@@ -81,10 +80,7 @@ export const handler = withRequestLog('analyze-call', async (req: Request) => {
     }
     const { transcript, callInfo } = validation.data!;
 
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!DEEPSEEK_API_KEY) return createErrorResponse('Serviço indisponível', 'SERVICE_UNAVAILABLE', undefined, 503, cors);
-
-    // A versao muda so o prompt: v1 e v2 usam o mesmo modelo (AI_CHAT_MODEL).
+    // A versao muda so o prompt: v1 e v2 usam o mesmo modelo.
     const systemPrompt = `Você é um especialista em análise de chamadas de call center.
 Analise a transcrição da chamada e forneça insights detalhados.
 ${version === 'v2' ? 'Inclua uma análise mais profunda do tom de voz e sugestões proativas.' : ''}
@@ -110,21 +106,14 @@ Transcrição:
 ${transcript.slice(0, 10000)}`;
 
     let response: Response;
-    try { response = await fetchComPrazo(AI_CHAT_URL, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    try {
+      ({ resposta: response } = await conversarComIa('analyze-call', {
         messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: userPrompt }],
-      }),
-    }); } catch (err) {
-      console.error('[analyze-call] IA sem resposta no prazo:', err);
-      return createErrorResponse('Serviço de IA indisponível', 'AI_UNAVAILABLE', undefined, 503, cors);
-    }
-
-    if (!response.ok) {
-      await trackMetric('ai_service_error', 1, { status: String(response.status) });
-      return createErrorResponse('Serviço indisponível', 'AI_SERVICE_UNAVAILABLE', undefined, 503, cors);
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      await trackMetric('ai_service_error', 1, { status: err.motivo });
+      return createErrorResponse(err.message, 'AI_UNAVAILABLE', undefined, 503, cors);
     }
 
     const aiResponse = await response.json();

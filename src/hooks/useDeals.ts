@@ -41,6 +41,8 @@ export const DEAL_STAGES = [
 const DEALS_PAGE_SIZE = 50;
 
 export function useDeals() {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const [deals, setDeals] = useState<Deal[]>([]);
   const [loading, setLoading] = useState(true);
   const [totalCount, setTotalCount] = useState<number | null>(null);
@@ -95,7 +97,7 @@ export function useDeals() {
   useEffect(() => {
     // Canal inerte pela publicação vazia (A-393/A-394): relê a carteira a cada 30 s.
     const poll = setInterval(() => { void fetchDeals(); }, 30_000);
-    const ch = supabase.channel("deals-rt")
+    const ch = supabase.channel(`deals-rt-${idInstancia.current}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "deals" }, () => fetchDeals())
       .subscribe();
     return () => { clearInterval(poll); supabase.removeChannel(ch); };

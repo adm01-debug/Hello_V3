@@ -187,7 +187,7 @@ export default function Login() {
 
           {isWebAuthnSupported() && <PasskeyLogin onSuccess={() => navigate(from, { replace: true })}  />}
 
-          <p className="text-center text-sm text-muted-foreground">Não tem uma conta?{' '}<Link to="/register" className="text-primary-text hover:text-primary-hover font-semibold transition-colors">Registre-se</Link></p>
+          <p className="text-center text-sm text-muted-foreground">Ainda não tem acesso?{' '}<Link to="/register" className="text-primary-text hover:text-primary-hover font-semibold transition-colors">Fale com o administrador</Link></p>
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground/50 pt-2"><Shield className="h-3 w-3" /><span>Conexão segura · Dados criptografados</span></div>
         </motion.div>
       </div>

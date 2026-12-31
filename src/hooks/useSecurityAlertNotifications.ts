@@ -31,6 +31,8 @@ export function useSecurityAlertNotifications({
   sourceFilter,
   searchTerm,
 }: UseSecurityAlertNotificationsOptions) {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const qc = useQueryClient();
 
   const sinceIso = useMemo(
@@ -82,7 +84,7 @@ export function useSecurityAlertNotifications({
 
   useEffect(() => {
     const channel = supabase
-      .channel("admin-security-alerts")
+      .channel(`admin-security-alerts-${idInstancia.current}`)
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "notifications", filter: "category=eq.security" },

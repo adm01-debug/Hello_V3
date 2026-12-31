@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { traceHeaders, withTrace } from '@/lib/tracing';
 import { toast } from 'sonner';
+import { motivoDaEdge } from '@/lib/edgeError';
 
 export interface ChatbotResponse {
   response: string;
@@ -30,9 +31,9 @@ export function useChatbot() {
       if (error) throw error;
       return data as ChatbotResponse;
     },
-    onError: (err) => {
+    onError: async (err) => {
       logger.error('useChatbot.error', { err });
-      toast.error('Falha ao consultar IA');
+      toast.error('Falha ao consultar IA', ...(await motivoDaEdge(err)));
     },
   });
 }

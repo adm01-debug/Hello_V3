@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { logger } from '@/lib/logger';
+import { toast } from 'sonner';
 
 const log = logger.create('LiveAssist');
 
@@ -35,9 +36,12 @@ interface AnalyzeArgs {
 
 /** Hook do agente: analisa em tempo real e expõe sinais ao vivo. */
 export function useLiveAssist(callSessionId?: string) {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const queryClient = useQueryClient();
   const lastAnalysisAt = useRef<number>(0);
   const lastWordCount = useRef<number>(0);
+  const avisoMostrado = useRef<string | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   const query = useQuery({
@@ -63,7 +67,7 @@ export function useLiveAssist(callSessionId?: string) {
   useEffect(() => {
     if (!callSessionId) return;
     const channel = supabase
-      .channel(`live-assist-${callSessionId}`)
+      .channel(`live-assist-${callSessionId}-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {
@@ -99,10 +103,16 @@ export function useLiveAssist(callSessionId?: string) {
       lastWordCount.current = args.latestUtterance.trim().split(/\s+/).length;
       setIsAnalyzing(true);
       try {
-        const { error } = await supabase.functions.invoke('analyze-live-utterance', {
+        const { data, error } = await supabase.functions.invoke('analyze-live-utterance', {
           body: { callSessionId, ...args },
         });
         if (error) log.error('analyze failed', error);
+        // Sem IA a edge ainda devolve os sinais da biblioteca. Avisa uma vez, nao a cada fala.
+        const aviso = (data as { aviso?: string } | null)?.aviso;
+        if (aviso && avisoMostrado.current !== aviso) {
+          avisoMostrado.current = aviso;
+          toast.warning('Assistência ao vivo sem inteligência artificial', { description: aviso });
+        }
       } catch (e) {
         log.error('analyze failed', e);
       } finally {

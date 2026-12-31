@@ -3,6 +3,8 @@ import { safeFormatDistanceToNow } from "@/lib/safe-date";
  import { Bell, BellRing, Settings2, Users, Phone, Check, RefreshCw, ExternalLink, Inbox, type LucideIcon } from 'lucide-react';
  import { Button } from '@/components/ui/button';
  import { Badge } from '@/components/ui/badge';
+ import { Label } from '@/components/ui/label';
+ import { Switch } from '@/components/ui/switch';
  import { ScrollArea } from '@/components/ui/scroll-area';
  import {
    Popover,
@@ -141,6 +143,16 @@ import { activateOnKey } from "../../lib/a11y-clickable";
              </TabsContent>
 
              <TabsContent value="system" className="m-0 p-2 space-y-2">
+               <div className="flex items-center justify-between rounded-lg border border-border/40 p-2">
+                 <Label htmlFor="alertas-espera" className="text-xs">Alertas de tempo em espera</Label>
+                 <Switch id="alertas-espera" aria-label="Alertas de tempo em espera" checked={systemAlerts.isEnabled} onCheckedChange={systemAlerts.toggleNotifications} />
+               </div>
+               {'Notification' in window && !systemAlerts.browserNotificationsGranted && (
+                 <Button variant="outline" size="sm" className="w-full gap-2 text-xs" onClick={() => void systemAlerts.requestBrowserNotifications()}>
+                   <Bell className="h-3.5 w-3.5" />
+                   Ativar notificações do navegador
+                 </Button>
+               )}
                {systemAlerts.recentAlerts.length === 0 ? (
                  <EmptyState icon={Settings2} message="Nenhum alerta de sistema" />
                ) : (

@@ -1,7 +1,8 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { motivoDaEdge } from '@/lib/edgeError';
 
 export interface CoachingRecommendation {
   id: string;
@@ -24,6 +25,8 @@ export interface CoachingRecommendation {
 }
 
 export function useCoaching(agentId?: string) {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const [recommendations, setRecommendations] = useState<CoachingRecommendation[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -65,7 +68,7 @@ export function useCoaching(agentId?: string) {
       await fetchRecommendations();
     } catch (error: unknown) {
       logger.error('Error generating recommendations:', error);
-      toast.error('Erro', { description: 'Não foi possível gerar as recomendações.' });
+      toast.error('Não foi possível gerar as recomendações.', ...(await motivoDaEdge(error)));
     } finally {
       setIsGenerating(false);
     }
@@ -124,7 +127,7 @@ export function useCoaching(agentId?: string) {
     const poll = setInterval(() => { void fetchRecommendations(); }, 60_000);
 
     const channel = supabase
-      .channel('coaching-updates')
+      .channel(`coaching-updates-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {
