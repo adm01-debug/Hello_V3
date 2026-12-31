@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Brain, TrendingUp, AlertTriangle, RefreshCw, ArrowRight, Radar } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Switch } from '@/components/ui/switch';
@@ -30,7 +31,7 @@ interface Props {
 }
 
 export function RecommendationInsightsCard({ period = 'week' }: Props) {
-  const { data, isLoading, error } = useVoipRecommendationInsights(period);
+  const { data, isLoading, error, refetch } = useVoipRecommendationInsights(period);
   const [proactive, setProactive] = useState<boolean>(() => isProactiveEnabled());
 
   const handleToggleProactive = (checked: boolean) => {
@@ -83,6 +84,14 @@ export function RecommendationInsightsCard({ period = 'week' }: Props) {
           </CardTitle>
           <CardDescription>Falha ao calcular insights de efetividade.</CardDescription>
         </CardHeader>
+        {/* Achado 45: o painel vizinho some junto quando esta consulta falha,
+            e o botao "Ver historico" do card de recomendacoes so avisava do
+            erro. Aqui o caminho de volta (tentar de novo) fica visivel. */}
+        <CardContent>
+          <Button variant="outline" size="sm" className="gap-1.5" onClick={() => { void refetch(); }}>
+            <RefreshCw className="h-3.5 w-3.5" /> Tentar de novo
+          </Button>
+        </CardContent>
       </Card>
     );
   }
