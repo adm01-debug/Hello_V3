@@ -20,3 +20,27 @@ describe("MarketingLayout - menu mobile", () => {
     expect(within(sheet).getByRole("link", { name: "FAQ" })).toBeTruthy();
   });
 });
+
+describe("MarketingLayout - SEO da pagina de marketing", () => {
+  it("troca canonical e previa do link compartilhado conforme a pagina", () => {
+    window.history.pushState({}, "", "/pricing");
+    render(
+      <MemoryRouter initialEntries={["/pricing"]}>
+        <MarketingLayout title="Planos | CallCenter Pro" description="Planos do CallCenter Pro">
+          conteudo
+        </MarketingLayout>
+      </MemoryRouter>,
+    );
+
+    expect(document.title).toBe("Planos | CallCenter Pro");
+    expect(document.head.querySelector('meta[property="og:title"]')?.getAttribute("content"))
+      .toBe("Planos | CallCenter Pro");
+    expect(document.head.querySelector('meta[property="og:description"]')?.getAttribute("content"))
+      .toBe("Planos do CallCenter Pro");
+    expect(document.head.querySelector('meta[property="og:url"]')?.getAttribute("content"))
+      .toBe("https://callcenterpro.app/pricing");
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href"))
+      .toBe("https://callcenterpro.app/pricing");
+    window.history.pushState({}, "", "/");
+  });
+});
