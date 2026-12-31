@@ -12,6 +12,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Shield, ShieldCheck, ShieldAlert, ShieldX, Lock, Unlock, Key, Smartphone, Monitor, Globe, MapPin, Clock, AlertTriangle, CheckCircle2, XCircle, ChevronRight, FileText, Settings, RefreshCw, Loader2 } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { EmptyErrorState } from '@/components/ui/empty-state';
+import { clickableRowProps } from '@/lib/a11y-clickable';
 
 export default function SecurityDashboard() {
   usePageTitle('Central de Segurança');
@@ -93,16 +94,16 @@ export default function SecurityDashboard() {
 
       {/* Quick Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => navigate('/sessions')}>
+        <Card className="cursor-pointer hover:bg-muted/50 transition-colors" {...clickableRowProps(() => navigate('/sessions'))} aria-label="Ver sess?es ativas">
           <CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Sessões Ativas</p><p className="text-3xl font-bold">{sessions.length}</p></div><Monitor className="h-10 w-10 text-primary-text opacity-50" /></div></CardContent>
         </Card>
-        <Card className="cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => navigate('/two-factor-auth')}>
+        <Card className="cursor-pointer hover:bg-muted/50 transition-colors" {...clickableRowProps(() => navigate('/two-factor-auth'))} aria-label="Configurar verifica??o em duas etapas">
           <CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">MFA</p><p className="text-3xl font-bold flex items-center gap-2">{mfaSettings?.mfa_enabled ? <><CheckCircle2 className="h-6 w-6 text-success-text" /><span className="text-success-text">Ativo</span></> : <><XCircle className="h-6 w-6 text-destructive" /><span className="text-destructive">Inativo</span></>}</p></div><Smartphone className="h-10 w-10 text-primary-text opacity-50" /></div></CardContent>
         </Card>
-        <Card className="cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => navigate('/security')}>
+        <Card className="cursor-pointer hover:bg-muted/50 transition-colors" {...clickableRowProps(() => navigate('/security'))} aria-label="Configurar restri??o de IP">
           <CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Restrição de IP</p><p className="text-3xl font-bold flex items-center gap-2">{ipRestrictionEnabled ? <><Lock className="h-6 w-6 text-success-text" /><span className="text-success-text">Ativo</span></> : <><Unlock className="h-6 w-6 text-warning-text" /><span className="text-warning-text">Inativo</span></>}</p></div><Globe className="h-10 w-10 text-primary-text opacity-50" /></div></CardContent>
         </Card>
-        <Card className="cursor-pointer hover:bg-muted/50 transition-colors" onClick={() => navigate('/audit-logs')}>
+        <Card className="cursor-pointer hover:bg-muted/50 transition-colors" {...clickableRowProps(() => navigate('/audit-logs'))} aria-label="Ver acessos bloqueados">
           <CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Acessos Bloqueados</p><p className="text-3xl font-bold">{error ? '—' : blockedAccess}</p></div><ShieldAlert className="h-10 w-10 text-destructive opacity-50" /></div></CardContent>
         </Card>
       </div>
