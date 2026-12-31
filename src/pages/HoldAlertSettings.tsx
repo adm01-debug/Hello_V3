@@ -150,7 +150,7 @@ interface HoldAlertSettings {
                   Enviar notificação para alertas de aviso
                 </p>
               </div>
-              <Switch aria-label="Notificar em Warning"
+              <Switch aria-label="Notificar em aviso"
                 checked={settings.notify_on_warning}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, notify_on_warning: checked })
@@ -165,7 +165,7 @@ interface HoldAlertSettings {
                   Enviar notificação para alertas críticos
                 </p>
               </div>
-              <Switch aria-label="Notificar em Critical"
+              <Switch aria-label="Notificar em critico"
                 checked={settings.notify_on_critical}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, notify_on_critical: checked })

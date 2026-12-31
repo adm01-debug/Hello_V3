@@ -242,7 +242,7 @@ export const RegionFormDialog = ({
                 Autoriza discagem em feriados nacionais e regionais
               </p>
             </div>
-            <Switch aria-label="Permitir feriados"
+            <Switch aria-label="Permitir em feriados"
               checked={draft.holidays_allowed}
               onCheckedChange={(v) => patch('holidays_allowed', v)}
             />

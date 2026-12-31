@@ -50,8 +50,8 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
                     <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-critico" className="text-destructive">Crítico</Label><Input id="dashboardgoalssettings-critico" type="number" value={formData.critical_threshold} onChange={(e) => setFormData({ ...formData, critical_threshold: e.target.value })} placeholder="60" /></div>
                   </div>
                   <div className="space-y-3 pt-4 border-t">
-                    <div className="flex items-center justify-between"><Label htmlFor="dashboard-goals-settings-2">Meta Ativa</Label><Switch aria-label="Crítico" checked={formData.is_active} onCheckedChange={(c) => setFormData({ ...formData, is_active: c })} /></div>
-                    <div className="flex items-center justify-between"><Label htmlFor="dashboard-goals-settings-3">Notificar em Aviso</Label><Switch aria-label="Meta Ativa" checked={formData.notify_on_warning} onCheckedChange={(c) => setFormData({ ...formData, notify_on_warning: c })} /></div>
+                    <div className="flex items-center justify-between"><Label htmlFor="goal-meta-ativa">Meta Ativa</Label><Switch aria-label="Crítico" checked={formData.is_active} onCheckedChange={(c) => setFormData({ ...formData, is_active: c })} /></div>
+                    <div className="flex items-center justify-between"><Label htmlFor="goal-notificar-aviso">Notificar em Aviso</Label><Switch id="goal-notificar-aviso" aria-label="Notificar em aviso" checked={formData.notify_on_warning} onCheckedChange={(c) => setFormData({ ...formData, notify_on_warning: c })} /></div>
                     <div className="flex items-center justify-between"><Label>Notificar em Crítico</Label><Switch aria-label="Notificar em Aviso" checked={formData.notify_on_critical} onCheckedChange={(c) => setFormData({ ...formData, notify_on_critical: c })} /></div>
                   </div>
                 </div>

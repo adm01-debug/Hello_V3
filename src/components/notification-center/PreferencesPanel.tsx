@@ -48,7 +48,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
             <Label className="flex items-center gap-2">
               <Mail className="h-4 w-4" /> E-mail
             </Label>
-            <Switch aria-label="Opcao"
+            <Switch aria-label="E-mail"
               checked={emailEnabled}
               onCheckedChange={(v) => onUpdate({ email_enabled: v })}
             />
@@ -57,7 +57,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
             <Label className="flex items-center gap-2">
               <Bell className="h-4 w-4" /> Push (Navegador)
             </Label>
-            <Switch aria-label="Opcao"
+            <Switch aria-label="Push (navegador)"
               checked={pushEnabled}
               onCheckedChange={(v) => onUpdate({ push_enabled: v })}
             />
@@ -66,7 +66,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
             <Label className="flex items-center gap-2">
               <Volume2 className="h-4 w-4" /> Som
             </Label>
-            <Switch aria-label="Opcao"
+            <Switch aria-label="Som"
               checked={soundEnabled}
               onCheckedChange={(v) => onUpdate({ sound_enabled: v })}
             />
@@ -163,7 +163,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
                 <Label className="flex items-center gap-2">
                   <CatIcon className="h-4 w-4" /> {label}
                 </Label>
-                <Switch aria-label="Opcao"
+                <Switch aria-label={`Receber notificacoes de ${label}`}
                   checked={categories[key] !== false}
                   onCheckedChange={(v) =>
                     onUpdate({ categories: { ...categories, [key]: v } })

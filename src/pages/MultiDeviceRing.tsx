@@ -75,7 +75,7 @@ const MultiDeviceRing = () => {
               </Select>
             </div>
             <Separator />
-            <div className="flex items-center justify-between"><div className="space-y-0.5"><Label>Não Perturbe (DND)</Label><p className="text-xs text-muted-foreground">Silenciar todas as chamadas</p></div><Switch aria-label="Opcao" checked={ringSettings?.dnd_enabled || false} onCheckedChange={(v) => updateSettings.mutate({ dnd_enabled: v })} /></div>
+            <div className="flex items-center justify-between"><div className="space-y-0.5"><Label>Não Perturbe (DND)</Label><p className="text-xs text-muted-foreground">Silenciar todas as chamadas</p></div><Switch aria-label="Habilitar este dispositivo" checked={ringSettings?.dnd_enabled || false} onCheckedChange={(v) => updateSettings.mutate({ dnd_enabled: v })} /></div>
             {ringSettings?.dnd_enabled && (<div className="rounded-lg bg-destructive/10 p-3 flex items-center gap-2"><BellOff className="h-4 w-4 text-destructive" /><span className="text-sm text-destructive font-medium">DND ativado — nenhum dispositivo tocará</span></div>)}
           </CardContent>
         </Card>

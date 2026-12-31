@@ -72,7 +72,7 @@ function FlowNodeCard({ node, onDelete, onConnect }: {
         <p className="text-xs opacity-60">{nodeType.label}</p>
       </div>
       <div className="flex items-center gap-1">
-        <Button aria-label="Conectar este bloco" variant="ghost" size="icon" className="h-7 w-7" onClick={() => onConnect(node.id)}>
+        <Button aria-label={`Ativar ou desativar o fluxo {activeFlow.name}`} variant="ghost" size="icon" className="h-7 w-7" onClick={() => onConnect(node.id)}>
           <MoveRight className="h-3.5 w-3.5" />
         </Button>
         <Button aria-label="Excluir este bloco" variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => onDelete(node.id)}>
