@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9f813e7b54` · branch `main` · 2026-12-31 01:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `34dcc67f99` · branch `main` · 2026-12-31 01:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -920,6 +920,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_robo_acao` | ação de robô desconhecida: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_regras_semear` | sistema_sem_regra_na_semente: % | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `tarefas_regras_ligar` | chaves_obrigatorias | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
+| `t_recusa` | barramento fora (teste) | `supabase/tests/barramento_nao_derruba_gravacao_test.sql` |
 | `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/transcricao_automatica_rls_test.sql` |
 | `call_scorecards_valida_transicao` | Somente supervisor ou admin altera uma avaliacao ja enviada | `supabase/voltas/20261227_avaliacao_nasce_rascunho.sql` |
 | `get_agent_financial_leaderboard` | authentication_required | `supabase/voltas/20261227_gravacoes.sql` |

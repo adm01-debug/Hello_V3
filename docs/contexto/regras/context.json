@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9f813e7b540143afc0a5c2e53ef340d61b07e177",
+  "sha": "34dcc67f99f208830769cce847e2cd58faad65a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 01:14 UTC",
-  "files_total": 2571,
-  "code_files": 2310,
-  "code_lines": 289037
+  "generated_at": "2026-12-31 01:43 UTC",
+  "files_total": 2574,
+  "code_files": 2313,
+  "code_lines": 289343
  },
  "version": "1.3.2",
- "facts_hash": "88fcd04c41e6dade",
+ "facts_hash": "e2795261d8a78c19",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 912,
    ".tsx": 775,
-   ".sql": 559,
+   ".sql": 562,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -28249,7 +28249,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_telefone text := regexp_replace(coalesce(new.caller_phone, ''), '\\D', '', 'g'); v_origem text := case when new.origem_sistema in ('singu','champions','supply','finance','dp', 'loggi','lalamove','estoki','zapp','gifts') then new.origem_sistema else 'hello' end; v_ids jsonb; begin if new.status not in ('completed','missed','abandoned') or length(v_telefone) < 8 or v_telefone = '5511999999999' then return new; end if; v_ids := jsonb_build_object('hello_call_session_id', new.id::text); if v_origem <> 'hello' and new.origem_ref is not null and btrim(new.origem_ref) <> '' then v_ids := v_ids || jsonb_build_object('origem_registro_id', new.origem_ref); end if; if new.contact_id is not nul …",
@@ -28288,7 +28288,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_telefone text := regexp_replace(coalesce(nullif(btrim(new.phone), ''), ''), '\\D', '', 'g'); begin if length(v_telefone) < 8 then return new; end if; perform public.eventos_publicar( 'contato.criado', 'hello', jsonb_strip_nulls(jsonb_build_object( 'telefone', v_telefone, 'nome', nullif(btrim(coalesce(new.name, '')), ''), 'email', nullif(btrim(coalesce(new.email, '')), ''), 'empresa', nullif(btrim(coalesce(new.company, '')), ''), 'cargo', nullif(btrim(coalesce(new.position, '')), ''), 'origem', 'hello', 'criado_em', to_char(new.created_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') )), jsonb_build_object('hello_contact_id', new.id::text), 'contato:' || new.id::text, 1 ); return …",
@@ -35361,6 +35361,7 @@
    "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
    "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+   "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -35374,6 +35375,7 @@
    "supabase/tests/auditoria_recuperada_rls_test.sql",
    "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
    "supabase/tests/barramento_eventos_rls_test.sql",
+   "supabase/tests/barramento_nao_derruba_gravacao_test.sql",
    "supabase/tests/cadence_tick_rls_test.sql",
    "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
    "supabase/tests/call_scorecards_status_rls_test.sql",
@@ -35502,6 +35504,7 @@
    "supabase/voltas/20261229_numeros_e_segredos.sql",
    "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
    "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
+   "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
    "supabase/voltas/20261230_lead_captado_do_hello.sql",
    "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
@@ -39403,6 +39406,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "publica_ligacao_registrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_ligacao_registrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -41047,6 +41082,38 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_ligacao_registrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_ligacao_registrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
    }
   ],
   "raises": [
@@ -41734,6 +41801,11 @@
     "function": "tarefas_regras_ligar",
     "msg": "chaves_obrigatorias",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "function": "t_recusa",
+    "msg": "barramento fora (teste)",
+    "src": "supabase/tests/barramento_nao_derruba_gravacao_test.sql"
    },
    {
     "function": "cobrar",
@@ -48798,8 +48870,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 408,
-   "lines": 33199,
+   "files": 409,
+   "lines": 33343,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48920,8 +48992,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 112,
-   "lines": 14229,
+   "files": 113,
+   "lines": 14277,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48934,6 +49006,7 @@
     "supabase/tests/auditoria_recuperada_rls_test.sql",
     "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
     "supabase/tests/barramento_eventos_rls_test.sql",
+    "supabase/tests/barramento_nao_derruba_gravacao_test.sql",
     "supabase/tests/cadence_tick_rls_test.sql",
     "supabase/tests/call_quality_metrics_canal_dominio_rls_test.sql",
     "supabase/tests/call_scorecards_status_rls_test.sql",
@@ -49006,14 +49079,13 @@
     "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
     "supabase/tests/probe_065_101_rls_test.sql",
     "supabase/tests/probe_083_crm_queue_rls_test.sql",
-    "supabase/tests/probe_083b_cron_tick_rls_test.sql",
-    "supabase/tests/probe_085_cadence_motor_rls_test.sql"
+    "supabase/tests/probe_083b_cron_tick_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 26,
-   "lines": 1163,
+   "files": 27,
+   "lines": 1277,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49042,6 +49114,7 @@
     "supabase/voltas/20261229_numeros_e_segredos.sql",
     "supabase/voltas/20261229_pontos_medalhas_e_metas.sql",
     "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
+    "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
     "supabase/voltas/20261230_lead_captado_do_hello.sql",
     "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
     "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
@@ -108461,7 +108534,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261221201000_toda_ligacao_no_barramento.sql",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_telefone text := regexp_replace(coalesce(new.caller_phone, ''), '\\D', '', 'g'); v_origem text := case when new.origem_sistema in ('singu','champions','supply','finance','dp', 'loggi','lalamove','estoki','zapp','gifts') then new.origem_sistema else 'hello' end; v_ids jsonb; begin if new.status not in ('completed','missed','abandoned') or length(v_telefone) < 8 or v_telefone = '5511999999999' then return new; end if; v_ids := jsonb_build_object('hello_call_session_id', new.id::text); if v_origem <> 'hello' and new.origem_ref is not null and btrim(new.origem_ref) <> '' then v_ids := v_ids || jsonb_build_object('origem_registro_id', new.origem_ref); end if; if new.contact_id is not nul …",
@@ -108500,7 +108573,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_telefone text := regexp_replace(coalesce(nullif(btrim(new.phone), ''), ''), '\\D', '', 'g'); begin if length(v_telefone) < 8 then return new; end if; perform public.eventos_publicar( 'contato.criado', 'hello', jsonb_strip_nulls(jsonb_build_object( 'telefone', v_telefone, 'nome', nullif(btrim(coalesce(new.name, '')), ''), 'email', nullif(btrim(coalesce(new.email, '')), ''), 'empresa', nullif(btrim(coalesce(new.company, '')), ''), 'cargo', nullif(btrim(coalesce(new.position, '')), ''), 'origem', 'hello', 'criado_em', to_char(new.created_at at time zone 'UTC', 'YYYY-MM-DD\"T\"HH24:MI:SS\"Z\"') )), jsonb_build_object('hello_contact_id', new.id::text), 'contato:' || new.id::text, 1 ); return …",
@@ -111486,6 +111559,11 @@
     "function": "tarefas_regras_ligar",
     "msg": "chaves_obrigatorias",
     "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
+   },
+   {
+    "function": "t_recusa",
+    "msg": "barramento fora (teste)",
+    "src": "supabase/tests/barramento_nao_derruba_gravacao_test.sql"
    },
    {
     "function": "cobrar",
@@ -117454,6 +117532,7 @@
    "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
    "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
    "supabase/migrations/20261230130000_sessao_revogada_de_verdade.sql",
+   "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -117488,7 +117567,8 @@
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_retencao_parada.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
-   "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+   "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
+   "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -121439,6 +121519,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "publica_ligacao_registrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_ligacao_registrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -123083,6 +123195,38 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/voltas/20261229_pontos_medalhas_e_metas.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_ligacao_registrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_ligacao_registrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "publica_contato_registrado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
    }
   ],
   "guards": [
@@ -169271,6 +169415,11 @@
     "chave de negocio `lead:<id da sessao>:captado`: a mesma ligacao reenviada"
    ]
   },
+  "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql": {
+   "path": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
+   "lines": 144,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql": {
    "path": "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "lines": 31,
@@ -169359,6 +169508,15 @@
    "temporal": [
     "now() - interval '1 min', 'supply', 'OS-4412');",
     "now() - interval '2 min', 'singu', 'contato-sonda-1');"
+   ]
+  },
+  "supabase/tests/barramento_nao_derruba_gravacao_test.sql": {
+   "path": "supabase/tests/barramento_nao_derruba_gravacao_test.sql",
+   "lines": 48,
+   "is_test": true,
+   "temporal": [
+    "values ('b1111111-0000-4000-8000-000000000001', '(11) 93333-2222', 'completed', 'inbound', now() - interval '3 min');",
+    "values ('b3333333-0000-4000-8000-000000000003', '(11) 97777-6666', 'Ana', 'completed', 'inbound', now() - interval '2 min');"
    ]
   },
   "supabase/tests/cadence_tick_rls_test.sql": {
@@ -170199,6 +170357,11 @@
    "path": "supabase/voltas/20261229_porta_indicadores_360_hello.sql",
    "lines": 6
   },
+  "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql": {
+   "path": "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
+   "lines": 114,
+   "uses_service_role": true
+  },
   "supabase/voltas/20261230_lead_captado_do_hello.sql": {
    "path": "supabase/voltas/20261230_lead_captado_do_hello.sql",
    "lines": 7
@@ -170519,10 +170682,21 @@
   }
  },
  "git": {
-  "sha": "9f813e7b540143afc0a5c2e53ef340d61b07e177",
+  "sha": "34dcc67f99f208830769cce847e2cd58faad65a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "34dcc67",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix: barramento fora do ar nao derruba ligacao nem contato (#1020)",
+    "files": [
+     "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
+     "supabase/tests/barramento_nao_derruba_gravacao_test.sql",
+     "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+    ]
+   },
    {
     "sha": "9f813e7",
     "date": "2026-12-30",
@@ -170958,19 +171132,6 @@
      "scripts/ci/__tests__/prova-ramal.test.mjs",
      "scripts/ci/prova-ramal.mjs"
     ]
-   },
-   {
-    "sha": "b7f93d6",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(sip): a senha do tronco nao sai mais para o navegador (#987)",
-    "files": [
-     "docs/edge-functions/README.md",
-     "src/hooks/__tests__/useSipCall.coverage.test.tsx",
-     "src/hooks/useSipCall.ts",
-     "supabase/functions/sip-config/__tests__/contrato.test.ts",
-     "supabase/functions/sip-config/handler.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -170988,7 +171149,7 @@
    ],
    [
     "docs/edge-functions/README.md",
-    4
+    3
    ],
    [
     ".github/workflows/ci.yml",
@@ -171027,8 +171188,16 @@
     2
    ],
    [
-    "supabase/functions/sip-config/handler.ts",
-    2
+    "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
+    1
+   ],
+   [
+    "supabase/tests/barramento_nao_derruba_gravacao_test.sql",
+    1
+   ],
+   [
+    "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
+    1
    ],
    [
     "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
@@ -171044,14 +171213,6 @@
    ],
    [
     "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
-    1
-   ],
-   [
-    "docs/BANCO-FORA-DO-AR.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
     1
    ]
   ]

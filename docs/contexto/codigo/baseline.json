@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f813e7b540143afc0a5c2e53ef340d61b07e177",
+  "commit": "34dcc67f99f208830769cce847e2cd58faad65a9",
   "branch": "main",
-  "data_commit": "2026-12-30T22:11:40-03:00",
+  "data_commit": "2026-12-30T22:35:05-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "34dcc67",
+    "data": "2026-12-30",
+    "assunto": "fix: barramento fora do ar nao derruba ligacao nem contato (#1020)"
+   },
    {
     "sha": "9f813e7",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "85cecfb",
     "data": "2026-12-30",
     "assunto": "chore(deps): typescript-eslint 8.76 para 8.77 (#1005)"
-   },
-   {
-    "sha": "31aaa2c",
-    "data": "2026-12-30",
-    "assunto": "feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)"
    }
   ],
-  "arquivos_mudados_7d": 584,
+  "arquivos_mudados_7d": 587,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 109
+    "mudancas": 108
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 109
+    "mudancas": 108
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2521,
+  "arquivos_total": 2524,
   "arquivos_codigo": 1750,
   "linhas_codigo": 233227,
   "rotas": 109,
@@ -326,9 +326,9 @@
   "hooks": 218,
   "edge_functions": 100,
   "tabelas": 191,
-  "migrations": 408,
+  "migrations": 409,
   "cron_jobs": 36,
-  "testes": 756,
+  "testes": 757,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 162
