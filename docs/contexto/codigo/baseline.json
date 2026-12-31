@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2bcad5854eb776e0cdfafa4dafe3cb92b0116752",
+  "commit": "9f813e7b540143afc0a5c2e53ef340d61b07e177",
   "branch": "main",
-  "data_commit": "2026-12-30T19:59:51-03:00",
+  "data_commit": "2026-12-30T22:11:40-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "9f813e7",
+    "data": "2026-12-30",
+    "assunto": "fix(ci): ws sem vulnerabilidade e teste de 30 dias no fuso local (#1022)"
+   },
    {
     "sha": "2bcad58",
     "data": "2026-12-30",
@@ -126,18 +131,13 @@
     "sha": "31aaa2c",
     "data": "2026-12-30",
     "assunto": "feat(exportacoes): retira os botoes de exportar e desliga export-data-lake (#989)"
-   },
-   {
-    "sha": "9afaa1d",
-    "data": "2026-12-30",
-    "assunto": "fix(teste): guarda de test.invalid e tipos do backend falso (#992)"
    }
   ],
-  "arquivos_mudados_7d": 583,
+  "arquivos_mudados_7d": 584,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 280
+    "mudancas": 281
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 110
+    "mudancas": 109
    },
    {
     "pasta": "src/lib/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 110
+    "mudancas": 109
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -226,12 +226,16 @@
     "mudancas": 12
    },
    {
+    "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
+    "arquivo": "bun.lock",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "bun.lock",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2521,
   "arquivos_codigo": 1750,
-  "linhas_codigo": 233225,
+  "linhas_codigo": 233227,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 414,
-   "linhas": 54234
+   "linhas": 54236
   },
   "src/integrations": {
    "arquivos": 4,

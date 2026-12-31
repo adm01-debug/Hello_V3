@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2bcad5854eb776e0cdfafa4dafe3cb92b0116752` (2026-12-30T19:59:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9f813e7b540143afc0a5c2e53ef340d61b07e177` (2026-12-30T22:11:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2521 |
 | arquivos_codigo | 1750 |
-| linhas_codigo | 233225 |
+| linhas_codigo | 233227 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,26 +402,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14725 nós · 36596 arestas · 1271 comunidades · grafo do commit `2bcad585`
+- 14725 nós · 36597 arestas · 1271 comunidades · grafo do commit `9f813e7b`
 - comunidades maiores: supabase/client.ts (369), vitest (356), lucide-react (352), comBackendFalso (327), 5. Em uso por rota (281), buildCorsHeaders (280), react (274), cn (220), safe-date.ts (218), useSipCall (175), @tanstack/react-query (172), ref_https (156)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (110)
+- docs/qa/05-PROGRESSO.md (109)
 - docs/edge-functions/README.md (61)
 - docs/audits/auditoria-pendencias-2026-12-05.md (39)
 - supabase/migrations/manifest.json (37)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (12)
+- package.json (12)
 - src/integrations/supabase/types.ts (12)
-- package.json (11)
+- bun.lock (9)
 - docs/agentes/banco.md (9)
 - docs/agentes/edge-functions.md (9)
 - .env.example (8)
 - .github/workflows/deploy-edge.yml (8)
-- bun.lock (8)
 - inventario/estado/banco.json (7)
 
 ## Workflows
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `9f813e7` fix(ci): ws sem vulnerabilidade e teste de 30 dias no fuso local (#1022)
 - 2026-12-30 `2bcad58` feat(banco): historico antigo do agendador vai para arquivo em vez de ser apagado (#1017)
 - 2026-12-30 `27d16f9` docs(garimpo): vereditos medidos de 7 itens C (#1016)
 - 2026-12-30 `70aabe6` feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `83f4323` chore(auditoria): registra auditoria técnica de 25/12 com nota 5,3 e plano de ação (#930)
 - 2026-12-30 `ee73f9c` feat(leads): ligação de número desconhecido vira lead captado para o Singu (E296) (#1008)
 - 2026-12-30 `c7e8107` fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)
-- 2026-12-30 `b6e0bfe` chore(banco): pausa a copia diaria em arquivo (E163) (#1009)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

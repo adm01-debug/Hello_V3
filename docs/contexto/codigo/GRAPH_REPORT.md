@@ -1,17 +1,17 @@
-# Graph Report - Hello_V3  (2026-12-30)
+# Graph Report - Hello_V3  (2026-12-31)
 
 ## Corpus Check
-- 2547 files · ~1,828,205 words
+- 2547 files · ~1,828,251 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 4, .lock 4, .example 1)
 
 ## Summary
-- 14725 nodes · 36596 edges · 1271 communities (661 shown, 610 thin omitted)
+- 14725 nodes · 36597 edges · 1271 communities (661 shown, 610 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 2657 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `2bcad585`
+- Built from commit: `9f813e7b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

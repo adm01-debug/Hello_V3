@@ -2247,7 +2247,7 @@
   {
    "arquivo": "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
    "tipo": "unit",
-   "linhas": 269,
+   "linhas": 271,
    "testa": [
     "src/hooks/useSecurityAlertNotifications.ts"
    ],
