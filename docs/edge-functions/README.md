@@ -31,15 +31,15 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 
 | Função | Descrição (do código) | Auth | service_role | Zod | rate | Chamadores | Segredos | Linhas |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `analyze-call` | — | autenticado | — | sim | sim | src 3 / mig 0 / edge 1 / e2e 1 | `DEEPSEEK_API_KEY` | 173 |
-| `analyze-contact-profile` | — | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 146 |
-| `analyze-live-utterance` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 289 |
-| `analyze-sentiment` | `Deno.serve`, e nao o `serve` do std: o teste de acesso pega o handler por `capturarHandler`. | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 147 |
+| `analyze-call` | — | autenticado | — | sim | sim | src 3 / mig 0 / edge 1 / e2e 1 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 162 |
+| `analyze-contact-profile` | — | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 137 |
+| `analyze-live-utterance` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 284 |
+| `analyze-sentiment` | `Deno.serve`, e nao o `serve` do std: o teste de acesso pega o handler por `capturarHandler`. | autenticado | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 138 |
 | `analyze-talk-ratio` | — | publico | — | sim | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 181 |
 | `approve-password-reset` | — | publico | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `APP_SITE_URL` | 137 |
-| `auto-scorecard` | Auto-Scorecard — Gera scorecard automático via IA para chamadas com resumo | publico | sim | sim | sim | src 0 / mig 2 / edge 3 / e2e 0 | `DEEPSEEK_API_KEY` | 298 |
+| `auto-scorecard` | Auto-Scorecard — Gera scorecard automático via IA para chamadas com resumo | publico | sim | sim | sim | src 0 / mig 2 / edge 3 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 282 |
 | `chat-widget-session` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 2 / e2e 0 | — | 252 |
-| `chatbot-respond` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | `DEEPSEEK_API_KEY` | 309 |
+| `chatbot-respond` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 288 |
 | `check-alerts` | — | publico | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 121 |
 | `check-calling-hours` | Edge function ausente: existiam apenas os testes. Sem ela o discador nao tinha | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 51 |
 | `check-contact-alerts` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 100 |
@@ -57,7 +57,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `database-backup` | Transporte: so registra o corpo. Ver `handler.ts`. | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 76 |
 | `database-cleanup` | Transporte: so registra o corpo. Ver `handler.ts`. | publico | sim | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 60 |
 | `detect-churn-risk` | Detect churn risk signals deterministically + persist + bump churn score | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 194 |
-| `detect-key-moments` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 234 |
+| `detect-key-moments` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 201 |
 | `dialer-pacing-tick` | Tick do discador preditivo — invocado por pg_cron a cada minuto ou manualmente. | autenticado | sim | — | — | src 2 / mig 1 / edge 0 / e2e 0 | — | 74 |
 | `elevenlabs-conversation-token` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_AGENT_ID`, `ELEVENLABS_API_KEY` | 101 |
 | `embed-kb-article` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | `OPENROUTER_API_KEY` | 179 |
@@ -65,15 +65,15 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `enroll-voice` | — | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 170 |
 | `eventos-despachante` | Edge `eventos-despachante`: entrega a outbox aos destinos, assinada. | publico | sim | — | — | src 0 / mig 0 / edge 1 / e2e 0 | `PROMO_EVENTOS_CRON_SECRET` | 42 |
 | `export-data-lake` | — | publico | — | — | — | src 0 / mig 0 / edge 0 / e2e 0 | — | 38 |
-| `extract-crm-fields` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 225 |
+| `extract-crm-fields` | — | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 205 |
 | `forecast-call-volume` | — | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 86 |
 | `forecast-deals` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 89 |
 | `fuzz-test-runner` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 142 |
-| `generate-coaching` | — | autenticado | sim | sim | sim | src 1 / mig 1 / edge 1 / e2e 0 | `DEEPSEEK_API_KEY` | 302 |
+| `generate-coaching` | — | autenticado | sim | sim | sim | src 1 / mig 1 / edge 1 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 284 |
 | `generate-coaching-plan` | Coaching Copilot — Gera plano semanal de coaching baseado nas últimas chamadas do agente | header-only | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 115 |
 | `generate-coaching-track` | — | header-only | sim | — | — | src 1 / mig 1 / edge 0 / e2e 0 | — | 167 |
-| `generate-meeting-summary` | — | autenticado | sim | sim | sim | src 3 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 308 |
-| `generate-summary` | — | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 110 |
+| `generate-meeting-summary` | — | autenticado | sim | sim | sim | src 3 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 278 |
+| `generate-summary` | — | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 100 |
 | `global-load-test` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `ALLOW_LOAD_TEST` | 154 |
 | `health-check` | Health check consolidado — endpoint publico de status dos componentes (so leitura agregada) | publico | sim | — | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 194 |
 | `ldap-sync` | — | publico | sim | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `LDAP_ALLOW_SELF_SIGNED` | 380 |
@@ -83,12 +83,12 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `ocr-virtual-fax` | `Deno.serve` no lugar do `serve` do std: o harness de teste (`capturarHandler`) so | autenticado | sim | sim | sim | src 2 / mig 0 / edge 2 / e2e 0 | `OPENROUTER_API_KEY` | 134 |
 | `ouvir-gravacao` | Ouvir gravacao: unico caminho ate o audio de uma ligacao. | publico | sim | sim | — | src 2 / mig 0 / edge 1 / e2e 0 | — | 98 |
 | `process-digest` | — | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 93 |
-| `realtime-analysis` | — | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 149 |
+| `realtime-analysis` | — | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 135 |
 | `record-consent` | Transporte da record-consent: o corpo vive em `handler.ts`, que e importavel em teste | publico | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 161 |
 | `redact-sensitive-audio` | `Deno.serve` no lugar do `serve` do std: o teste de acesso que a main trouxe | autenticado | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 164 |
 | `request-password-reset` | — | publico | sim | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | — | 177 |
 | `rls-audit` | RLS Audit — Relatorio de RLS nas tabelas criticas. Restrito a admin/supervisor. | publico | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 97 |
-| `score-call` | — | autenticado | sim | sim | sim | src 1 / mig 0 / edge 5 / e2e 0 | `DEEPSEEK_API_KEY` | 157 |
+| `score-call` | — | autenticado | sim | sim | sim | src 1 / mig 0 / edge 5 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 150 |
 | `score-call-attempt` | — | autenticado | sim | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 165 |
 | `search-calls` | — | autenticado | — | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 223 |
 | `send-notification` | — | admin/supervisor | sim | sim | — | src 2 / mig 0 / edge 1 / e2e 0 | — | 258 |
@@ -110,8 +110,8 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voip-anomaly-remediation` | Edge Function: voip-anomaly-remediation | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 293 |
 | `voip-capacity-forecast` | — | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 179 |
 | `voip-capacity-recommendations` | — | autenticado | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 213 |
-| `voip-diagnostic-voice-qa` | Edge Function: voip-diagnostic-voice-qa (Onda 20) | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 243 |
-| `voip-executive-narrative` | Edge Function: voip-executive-narrative (Onda 20) | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 225 |
+| `voip-diagnostic-voice-qa` | Edge Function: voip-diagnostic-voice-qa (Onda 20) | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 223 |
+| `voip-executive-narrative` | Edge Function: voip-executive-narrative (Onda 20) | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 210 |
 | `voip-executive-summary` | Edge Function: voip-executive-summary | autenticado | sim | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 250 |
 | `voip-failover-notifier` | — | header-only | sim | sim | — | src 0 / mig 0 / edge 1 / e2e 0 | — | 82 |
 | `voip-load-test` | — | autenticado | sim | — | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 129 |
@@ -130,7 +130,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `webauthn-challenge` | Emite o desafio de autenticacao WebAuthn para um login SEM sessao ativa. | publico | sim | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 137 |
 | `webhook-handler` | — | publico | sim | sim | — | src 2 / mig 0 / edge 2 / e2e 0 | — | 238 |
 | `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | sim | sim | — | src 0 / mig 0 / edge 2 / e2e 0 | — | 310 |
-| `whatsapp-rewrite` | — | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY` | 196 |
+| `whatsapp-rewrite` | — | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 169 |
 
 ## Funções sem chamador no repositório
 

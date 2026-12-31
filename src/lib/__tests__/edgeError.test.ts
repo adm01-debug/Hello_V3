@@ -101,4 +101,13 @@ describe('etapa 213 — leitor unico de erro das edges', () => {
     expect(parseEdgeError(new Error('falhou')).message).toBe('falhou');
     expect(parseEdgeError('string solta', 503).kind).toBe('unavailable');
   });
+
+  it('motivoDaEdge: so indisponibilidade e limite viram texto para a pessoa', async () => {
+    const { motivoDaEdge } = await import('../edgeError');
+    const erro = (status: number, error: string) => ({ context: new Response(JSON.stringify({ error }), { status }) });
+    expect(await motivoDaEdge(erro(503, 'O limite de uso da IA de hoje acabou.'))).toEqual([{ description: 'O limite de uso da IA de hoje acabou.' }]);
+    expect(await motivoDaEdge(erro(429, 'Muitas requisições'))).toEqual([{ description: 'Muitas requisições' }]);
+    expect(await motivoDaEdge(erro(500, 'stack trace'))).toEqual([]);
+    expect(await motivoDaEdge(new Error('rede caiu'))).toEqual([]);
+  });
 });

@@ -16,7 +16,7 @@ export const ExecutiveSummaryDialog = () => {
   const [open, setOpen] = useState(false);
   const [period, setPeriod] = useState<NarrativePeriod>('week');
   const [format, setFormat] = useState<NarrativeFormat>('markdown');
-  const { data, isLoading, refetch, isFetching } = useVoipExecutiveNarrative(period, format, open);
+  const { data, error, isLoading, refetch, isFetching } = useVoipExecutiveNarrative(period, format, open);
 
   const onCopy = async () => {
     if (!data) return;
@@ -116,7 +116,7 @@ export const ExecutiveSummaryDialog = () => {
             )}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground py-8 text-center">Falha ao carregar resumo. Tente regenerar.</p>
+          <p className="text-sm text-muted-foreground py-8 text-center">{error?.cause ? error.message : 'Falha ao carregar resumo. Tente regenerar.'}</p>
         )}
       </DialogContent>
     </Dialog>

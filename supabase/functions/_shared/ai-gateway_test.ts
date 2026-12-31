@@ -43,12 +43,12 @@ Deno.test('chat de IA: so embeddings e PDF continuam no OpenRouter', async () =>
   assertEquals(noOpenRouter, FICAM_NO_OPENROUTER);
 });
 
-Deno.test('chat de IA: toda edge usa o ponto unico, sem endereco nem modelo proprio', async () => {
+Deno.test('chat de IA: toda edge usa a reserva e o teto do dia, sem endereco nem modelo proprio', async () => {
   const doChat = (await fontesDasEdges()).filter(({ fonte }) => /ai-(gateway|chat)\.ts|DEEPSEEK_API_KEY|deepseek/.test(fonte));
   assert(doChat.length >= 20, `esperava pelo menos 20 edges de chat, achei ${doChat.length}`);
   const foraDoPadrao = doChat
     .filter(({ fonte }) =>
-      !(fonte.includes('conversarComIa(') || (fonte.includes('AI_CHAT_URL,') && fonte.includes('...AI_CHAT_DEFAULTS,'))) ||
+      !fonte.includes('conversarComIa(') ||
       /api\.deepseek\.com|deepseek-[a-z]|\bmodel:|\bthinking:/.test(fonte)
     )
     .map(({ nome }) => nome);

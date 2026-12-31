@@ -4,6 +4,7 @@ import { logger } from "@/lib/logger";
 import { toast } from "sonner";
 import { mensagemDeErro } from "@/lib/error-message";
 import { canTransitionScorecard } from "@/lib/scorecardTransitions";
+import { motivoDaEdge } from "@/lib/edgeError";
 
 export interface ScorecardTemplate {
   id: string;
@@ -164,7 +165,7 @@ export function useScorecards(callSessionId?: string) {
     const { data, error } = await supabase.functions.invoke("score-call", {
       body: { callSessionId: sessionId, templateId },
     });
-    if (error) { toast.error("Erro ao gerar avaliação"); logger.error(error); return null; }
+    if (error) { toast.error("Erro ao gerar avaliação", ...(await motivoDaEdge(error))); logger.error(error); return null; }
     toast.success("Avaliação gerada pela IA");
     refresh();
     return data;

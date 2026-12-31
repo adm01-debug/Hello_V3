@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { logger } from "@/lib/logger";
+import { motivoDaEdge } from "@/lib/edgeError";
 
 export type RewriteTone = "profissional" | "amigavel" | "conciso" | "empatico";
 
@@ -42,7 +43,7 @@ export function useWhatsappRewrite(): UseWhatsappRewriteResult {
 
         if (error) {
           logger.error("whatsapp-rewrite invoke failed", error);
-          toast.error("Não foi possível melhorar a mensagem");
+          toast.error("Não foi possível melhorar a mensagem", ...(await motivoDaEdge(error)));
           return null;
         }
 
