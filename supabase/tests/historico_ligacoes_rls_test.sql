@@ -1,4 +1,4 @@
--- Gate de 20270102090000 (E039): historico de chamadas por dono e papel.
+-- Gate de 20261231233000 (E039): historico de chamadas por dono e papel.
 -- Regra do dono (26/12/2026): atendente ve so o que e dele, gestor ve a equipe, administrador ve tudo.
 -- Mesma equipe que as gravacoes usam: quem tem o gestor como superior no DP, em qualquer nivel.
 --
@@ -59,7 +59,7 @@ declare
   v_espera bigint;
 begin
   if to_regprocedure('public.ligacao_nomes_visiveis()') is null then
-    raise notice 'PULADO: 20270102090000 ainda nao aplicada neste banco';
+    raise notice 'PULADO: 20261231233000 ainda nao aplicada neste banco';
     return;
   end if;
 
@@ -123,10 +123,10 @@ begin
   -- ---- tabela e tela contam a mesma coisa --------------------------------
   for v_pessoa, v_espera in
     select * from (values
-      ('ana',  1::bigint),   -- a dela
+      ('ana',  2::bigint),   -- a dela + a antiga que so tem o nome dela
       ('caio', 1::bigint),   -- a dele
       ('beto', 1::bigint),   -- a dele
-      ('gil',  2::bigint),   -- ana + caio, que esta abaixo da ana
+      ('gil',  3::bigint),   -- ana + caio (abaixo da ana) + a antiga so com o nome da ana
       ('duda', 6::bigint),   -- todas: 4 com dono, a sem dono e a que so tem o nome
       ('vera', 0::bigint),
       ('nilo', 0::bigint),
@@ -181,7 +181,7 @@ begin
 
   perform pg_temp.cobrar('funcao do historico e do chamador, nao do dono',
     (select prosecdef from pg_proc where proname = 'get_call_history_with_summaries'
-        and pg_get_function_identity_arguments(oid) = 'integer, integer, text, text, text'), false);
+        and pg_get_function_identity_arguments(oid) = 'p_limit integer, p_offset integer, p_search text, p_status text, p_sentiment text'), false);
 
   raise notice 'OK historico_ligacoes: todos os casos';
 end

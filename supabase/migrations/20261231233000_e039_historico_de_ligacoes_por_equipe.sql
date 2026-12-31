@@ -1,4 +1,4 @@
--- E039: o historico de chamadas passa a seguir a mesma regra de equipe das gravacoes.
+-- E039 (20261231233000): o historico de chamadas passa a seguir a mesma regra de equipe das gravacoes.
 --
 -- Decisao do dono (26/12/2026), plano-mestre E039: atendente ve so o que e dele, gestor ve a equipe,
 -- diretoria e administrador veem tudo. Gravacoes, fax e exportacoes ja seguem a regra desde a
@@ -18,9 +18,9 @@
 -- `get_call_history_with_summaries` passa a ser SECURITY INVOKER (era DEFINER, e por isso furava a
 -- RLS) e e reescrita para ler as mesmas colunas de antes, sem mudar o formato da resposta JSON.
 --
--- Producao em 02/01/2027: 0 ligacoes do Hello (as antigas do Bitrix nao entram na tabela, ja
+-- Producao em 31/12/2026: 0 ligacoes do Hello (as antigas do Bitrix nao entram na tabela, ja
 -- fechadas pela 20261227010000). Roda igual com ou sem a migration anterior aplicada.
--- Volta: supabase/voltas/20270102_historico_de_ligacoes_por_equipe.sql.
+-- Volta: supabase/voltas/20261231_e039_historico_de_ligacoes_por_equipe.sql.
 
 -- ---------------------------------------------------------------------------
 -- 1. Quem e quem: a pessoa logada e o nome dela em `agents`
@@ -117,6 +117,21 @@ create policy ligacoes_leitura_por_papel on public.call_sessions
 
 comment on policy ligacoes_leitura_por_papel on public.call_sessions is
   'E039: porta de leitura do historico. O filtro fica nas restrictivas ligacoes_historico_por_equipe e historico_por_equipe.';
+
+-- A regra da 20261227040000 (restritiva `historico_por_equipe`) so olhava `atendente_ref` e
+-- `criada_por`. A ligacao antiga gravada so com o nome do atendente (`atendente_ref` nulo) era
+-- escondida de todos, inclusive do proprio dono. Aqui a mesma restritiva passa a aceitar tambem a
+-- ligacao antiga sem id, pelo nome que a pessoa enxerga (os mesmos `ligacao_nomes_visiveis`).
+drop policy if exists historico_por_equipe on public.call_sessions;
+create policy historico_por_equipe on public.call_sessions
+  as restrictive for all to authenticated
+  using (
+    (select public.gravacao_ve_todas())
+    or atendente_ref in (select public.gravacao_atendentes_visiveis())
+    or criada_por in (select public.logins_visiveis())
+    or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
+  )
+  with check (true);
 
 drop policy if exists ligacoes_historico_por_equipe on public.call_sessions;
 
