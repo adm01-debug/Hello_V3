@@ -5,7 +5,9 @@ import { shouldSkipNoSession } from '../helpers/skipGuard';
 // Etapa 285: spec resgatado de e2e/ (nunca rodava).
 test.describe('Dashboard', () => {
   test('sem sessao redireciona para /login', async ({ page }) => {
-    await page.goto('/');
+    // Achado 39: a raiz agora serve a landing publica (publicRoutes), nao mais
+    // o /* protegido. A regra de sessao se mede numa tela interna.
+    await page.goto('/dashboard');
     await expect(page).toHaveURL(/\/(login|auth)/);
   });
 
