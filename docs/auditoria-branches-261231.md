@@ -92,6 +92,12 @@ Resíduo: `supabase/migrations/20261123030000_hold_time_from_events.sql` (47 lin
 
 **Sobra de função retirada:** o "Configurar webhook" de Alertas de Segurança avisava um sistema externo a cada **exportação** (`src/lib/security-alerts-webhook.ts`, evento `security_alerts.export`). A exportação saiu por decisão (#989), então hoje só o botão "Testar" o usa. Ele nunca avisou sobre alerta novo. Remover ou passar a avisar de alertas é decisão do dono.
 
+**Terceira passada (31/12, histórico inteiro com `git log --full-history`, sem depender de branch):** 278 textos de tela, 184 arquivos, 6 funções de servidor e 2 rotas que já existiram e não existem mais na `main`. Duas perdas reais, ambas de commit automático:
+- `eda022b18`: lista "Decisões de Design de Segurança" saiu do relatório e ficou só a contagem.
+- `6fc380bf5`: o sino novo não levou a chave dos alertas de espera nem o botão que ativa os avisos do navegador.
+
+O resto mudou de nome ou de lugar, foi retirado por decisão registrada, era simulação (o antigo `/voice`) ou nunca foi importado por tela nenhuma (o lote de `src/lib` de 05/03).
+
 **Não são perda:** exportação de arquivos, limpeza de logs, Bitrix24, download e exclusão de gravação. Foram retirados por decisão registrada (#908, #923, #944, #946, #965, #975, #983, #989, #1013, #1021, #1025).
 
 **Não verificado:** nenhuma dessas telas foi aberta com dados de produção. Jornada, supervisor e gamificação foram abertas no navegador com dados de exemplo.
