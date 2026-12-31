@@ -187,12 +187,17 @@ export default function Knowledge() {
                   ))}
                 </div>
               )}
+              {/* Achado 15: editar so existia no clique do cartao; para quem usa teclado
+                  (ou leitor de tela) nada chegava aqui. O botao leva ao mesmo destino do cartao. */}
               <Button
                 variant="ghost"
                 size="sm"
                 className="mt-2 w-full justify-start gap-1 text-xs"
                 aria-label={`Ler artigo ${a.title}`}
-                onClick={(e) => { e.stopPropagation(); setViewingId(a.id); }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setViewingId(a.id);
+                }}
               >
                 <Eye className="h-3 w-3" /> Ler artigo
               </Button>
