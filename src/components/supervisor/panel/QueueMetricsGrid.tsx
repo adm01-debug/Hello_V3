@@ -44,27 +44,27 @@ export function QueueMetricsGrid({ metrics }: { metrics: SupervisorQueueMetrics 
         label="Espera Média"
         value={formatDuration(metrics.avgWaitTime)}
         icon={<Timer className="h-3.5 w-3.5" />}
-        tooltip="Tempo médio de espera das chamadas hoje"
+        tooltip="Tempo médio de espera das chamadas atendidas na última hora"
       />
       <Metric
         label="Abandono"
         value={`${metrics.abandonmentRate}%`}
         icon={<TrendingDown className="h-3.5 w-3.5" />}
-        tooltip={`${metrics.totalAbandoned} chamadas abandonadas de ${metrics.totalCompleted + metrics.totalAbandoned} total`}
+        tooltip={`${metrics.totalAbandoned} chamadas abandonadas de ${metrics.totalCompleted + metrics.totalAbandoned} na última hora`}
         tone={metrics.abandonmentRate > 10 ? 'destructive' : 'default'}
       />
       <Metric
         label="Nível Serviço"
         value={`${metrics.serviceLevelPercent}%`}
         icon={<Activity className="h-3.5 w-3.5" />}
-        tooltip="Chamadas atendidas em até 30 segundos"
+        tooltip="Chamadas da última hora atendidas dentro do limite definido em Alertas de Fila"
         tone={metrics.serviceLevelPercent < 80 ? 'warning' : 'default'}
       />
       <Metric
         label="Maior Espera"
         value={formatDuration(metrics.longestWait)}
         icon={<AlertTriangle className="h-3.5 w-3.5" />}
-        tooltip="Maior tempo de espera registrado hoje"
+        tooltip="Maior espera entre as chamadas atendidas na última hora"
         tone={metrics.longestWait > 120 ? 'destructive' : 'default'}
       />
     </div>
