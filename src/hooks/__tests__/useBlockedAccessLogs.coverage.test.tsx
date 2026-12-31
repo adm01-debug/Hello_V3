@@ -9,6 +9,7 @@ const makeChain = (result: Result) => {
     select: vi.fn(() => chain),
     gte: vi.fn(() => chain),
     lte: vi.fn(() => chain),
+    limit: vi.fn(() => chain),
     order: vi.fn().mockResolvedValue(result),
   };
   return chain;
@@ -58,6 +59,9 @@ describe('useBlockedAccessLogs', () => {
     expect(result.current.totalBlocks).toBe(2);
     expect(result.current.uniqueIPs).toBe(2);
     expect(result.current.uniqueCountries).toBe(1);
+    // Achado 46: a leitura nao pode trazer o periodo inteiro de uma vez.
+    const cadeia = vi.mocked(supabase.from).mock.results[0].value as { limit: ReturnType<typeof vi.fn> };
+    expect(cadeia.limit).toHaveBeenCalledWith(500);
     expect(result.current.dailyStats.length).toBeGreaterThan(0);
     expect(result.current.reasonStats.length).toBeGreaterThan(0);
     expect(result.current.countryStats.length).toBeGreaterThan(0);

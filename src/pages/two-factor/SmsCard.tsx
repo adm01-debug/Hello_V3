@@ -46,9 +46,10 @@ export function SmsCard({
               Um código foi enviado para {phoneNumber}
             </p>
             <div className="space-y-2">
-              <Label>Código de Verificação</Label>
+              <Label htmlFor="smscard-codigo">Código de Verificação</Label>
               <div className="flex gap-2">
                 <Input
+                  id="smscard-codigo"
                   type="text"
                   placeholder="000000"
                   maxLength={6}
