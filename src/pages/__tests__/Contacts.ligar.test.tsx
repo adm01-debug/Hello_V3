@@ -63,11 +63,17 @@ const LocationProbe = () => {
   return <div data-testid="rota">{location.pathname + location.search}</div>;
 };
 
+const EstadoProbe = () => {
+  const location = useLocation();
+  return <div data-testid="estado">{JSON.stringify(location.state ?? null)}</div>;
+};
+
 const renderPage = () =>
   render(
     <MemoryRouter initialEntries={['/contatos']}>
       <Contacts />
       <LocationProbe />
+      <EstadoProbe />
     </MemoryRouter>,
   );
 
@@ -82,8 +88,10 @@ describe('Contacts - Ligar', () => {
 
     await waitFor(() => expect(rotaAtual()).toContain('number=+5511988887777'));
     expect(rotaAtual()).toContain('nome=Ana');
-    expect(rotaAtual()).toContain('auto=1');
+    // Achado 52: o pedido de discagem vai no state da navegacao, nunca na URL.
+    expect(rotaAtual()).not.toContain('auto=1');
     expect(rotaAtual().startsWith('/?')).toBe(true);
+    expect(screen.getByTestId('estado').textContent).toBe('{"autoDial":true}');
   });
 
   it('avisa quando o contato nao tem telefone em vez de abrir o discador', async () => {

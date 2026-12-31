@@ -46,7 +46,12 @@ import { ScheduledCallbacksList } from '../ScheduledCallbacksList';
 
 const LocationProbe = () => {
   const location = useLocation();
-  return <div data-testid="rota">{location.pathname + location.search}</div>;
+  return (
+    <div data-testid="rota">
+      {location.pathname + location.search}
+      <span data-testid="estado">{JSON.stringify(location.state ?? null)}</span>
+    </div>
+  );
 };
 
 const renderList = () =>
@@ -69,7 +74,9 @@ describe('ScheduledCallbacksList - Ligar agora', () => {
 
     await waitFor(() => expect(params().get('number')).toBe('+5511999990001'));
     expect(params().get('nome')).toBe("Maria D'Ávila");
-    expect(params().get('auto')).toBe('1');
+    // Achado 52: a discagem automatica vai no state, nunca na URL.
+    expect(params().get('auto')).toBeNull();
     expect(rotaAtual().startsWith('/?')).toBe(true);
+    expect(screen.getByTestId('estado').textContent).toBe('{"autoDial":true}');
   });
 });
