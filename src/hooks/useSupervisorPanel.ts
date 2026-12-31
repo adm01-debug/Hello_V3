@@ -1,4 +1,4 @@
- import { useEffect, useState } from 'react';
+ import { useEffect, useState, useRef } from 'react';
  import { formatDuration } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -79,6 +79,8 @@ export function useSupervisorPanel() {
   // Achado 201: as tres leituras deste painel engoliam o erro e a tela dizia
   // "sem chamadas ativas" com o banco fora do ar ? indistinguivel de um dia calmo.
   const [erroLeitura, setErroLeitura] = useState<string | null>(null);
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const [showTrendChart, setShowTrendChart] = useState(false);
   const DEFAULT_SOUND_CONFIG: AlertSoundConfig = {
     warningFrequency: 520, warningPattern: 'single', warningVolume: 0.2,
@@ -193,7 +195,7 @@ export function useSupervisorPanel() {
 
   useEffect(() => {
     fetchActiveCalls(); fetchActiveBargeIn(); fetchQueueMetrics();
-    const channel = supabase.channel('supervisor-panel-updates')
+    const channel = supabase.channel(`supervisor-panel-updates-${idInstancia.current}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'call_sessions' }, () => { fetchActiveCalls(); fetchQueueMetrics(); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'barge_in_sessions' }, () => fetchActiveBargeIn())
       .subscribe();

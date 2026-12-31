@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useHoldSoundAlert } from '@/hooks/useHoldSoundAlert';
 import { logger } from '@/lib/logger';
@@ -37,6 +37,8 @@ export function useActiveCallsRealtime() {
   const [, setTick] = useState(0);
 
   const { soundEnabled, toggleSound, settings } = useHoldSoundAlert(activeHolds);
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
 
   // A-218: engolir o erro fazia banco fora do ar virar "nenhuma chamada ativa"
   // na tela. O painel precisa saber que a leitura falhou para nao mentir.
@@ -63,7 +65,7 @@ export function useActiveCallsRealtime() {
   useEffect(() => {
     const loadData = async () => { setLoading(true); await Promise.all([fetchActiveCalls(), fetchActiveHolds()]); setLoading(false); };
     loadData();
-    const channel = supabase.channel('active-calls-realtime')
+    const channel = supabase.channel(`active-calls-realtime-${idInstancia.current}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'call_sessions' }, () => fetchActiveCalls())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'hold_events' }, () => fetchActiveHolds())
       .subscribe();

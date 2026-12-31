@@ -51,6 +51,8 @@ export function useDeals() {
   // Paginas de 50 + desempate por id: o kanban nao pode receber o corte de 1000
   // linhas do PostgREST como se fosse o funil completo.
   const fetchPage = useCallback(async (pageToFetch: number) => {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
     const from = pageToFetch * DEALS_PAGE_SIZE;
     const { data, error, count } = await supabase
       .from("deals")
@@ -95,7 +97,7 @@ export function useDeals() {
   useEffect(() => {
     // Canal inerte pela publicação vazia (A-393/A-394): relê a carteira a cada 30 s.
     const poll = setInterval(() => { void fetchDeals(); }, 30_000);
-    const ch = supabase.channel("deals-rt")
+    const ch = supabase.channel(`deals-rt-${idInstancia.current}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "deals" }, () => fetchDeals())
       .subscribe();
     return () => { clearInterval(poll); supabase.removeChannel(ch); };

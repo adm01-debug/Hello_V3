@@ -1,5 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import { toast } from 'sonner';
@@ -64,6 +64,8 @@ export interface ConversationFilters {
 
 export function useConversations(filters: ConversationFilters = {}) {
   const queryClient = useQueryClient();
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
 
   const query = useQuery({
     queryKey: ['conversations', filters],
@@ -93,7 +95,7 @@ export function useConversations(filters: ConversationFilters = {}) {
 
   useEffect(() => {
     const channel = supabase
-      .channel('conversations-realtime')
+      .channel(`conversations-realtime-${idInstancia.current}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'conversations' },

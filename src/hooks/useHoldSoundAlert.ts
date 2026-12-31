@@ -57,6 +57,8 @@ const createCriticalSound = (audioContext: AudioContext) => {
 export function useHoldSoundAlert(activeHolds: Array<{ id: string; call_session_id: string | null; started_at: string }>) {
   const [settings, setSettings] = useState<HoldAlertSettings>(DEFAULT_SETTINGS);
   const [soundEnabled, setSoundEnabled] = useState(() => {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
     const saved = localStorage.getItem('holdSoundAlert_enabled');
     return saved !== null ? saved === 'true' : true;
   });
@@ -79,7 +81,7 @@ export function useHoldSoundAlert(activeHolds: Array<{ id: string; call_session_
     fetchSettings();
 
     const channel = supabase
-      .channel('hold-sound-settings')
+      .channel(`hold-sound-settings-${idInstancia.current}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'hold_alert_settings' }, () => { fetchSettings(); })
       .subscribe();
     return () => { supabase.removeChannel(channel); };

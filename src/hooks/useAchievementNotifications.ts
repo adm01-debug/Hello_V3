@@ -1,5 +1,5 @@
 import { logger } from '@/lib/logger';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { Badge } from '@/hooks/useGamification';
@@ -17,6 +17,8 @@ export function useAchievementNotifications(agentId?: string) {
   
 
   const showAchievementToast = useCallback((badge: Badge, agentName: string) => {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
     toast.success('🏆 Nova Conquista!', { description: `${agentName} ganhou a badge "${badge.name}"! (+${badge.points} pts)`, duration: 5000 });
   }, []);
 
@@ -94,7 +96,7 @@ export function useAchievementNotifications(agentId?: string) {
     }, 30_000);
 
     const channel = supabase
-      .channel('badge-achievements')
+      .channel(`badge-achievements-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {
@@ -118,7 +120,7 @@ export function useAchievementNotifications(agentId?: string) {
   // Subscribe to goal achievements via call_alerts
   useEffect(() => {
     const channel = supabase
-      .channel('goal-achievements')
+      .channel(`goal-achievements-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {
