@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
   FolderSync, Headphones, Heart, LayoutDashboard, Loader2, Network,
-  PowerOff, QrCode, Smartphone, Users2,
+  PowerOff, QrCode, Smartphone, UserCog, Users2,
 } from 'lucide-react';
 import { EmptyState } from '@/components/ui/empty-state';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -17,6 +17,10 @@ import { StatCard } from '@/components/admin/extensions/StatCard';
 import { ExtensionsFilters } from '@/components/admin/extensions/ExtensionsFilters';
 import { ExtensionsTable } from '@/components/admin/extensions/ExtensionsTable';
 import { BulkActionsBar } from '@/components/admin/extensions/BulkActionsBar';
+
+const VinculosPessoas = lazy(() =>
+  import('@/components/admin/extensions/VinculosPessoas').then(m => ({ default: m.VinculosPessoas })),
+);
 
 export default function ExtensionsAdmin() {
   usePageTitle('Gestão de Ramais');
@@ -83,11 +87,12 @@ export default function ExtensionsAdmin() {
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
-          <TabsList className="grid grid-cols-2 md:grid-cols-4 w-full md:w-auto">
+          <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full md:w-auto">
             <TabsTrigger value="extensions" className="gap-2"><Users2 className="h-4 w-4" /> Ramais</TabsTrigger>
             <TabsTrigger value="trunks" className="gap-2"><Network className="h-4 w-4" /> Trunks</TabsTrigger>
             <TabsTrigger value="provisioning" className="gap-2"><QrCode className="h-4 w-4" /> Provisionamento</TabsTrigger>
             <TabsTrigger value="devices" className="gap-2"><Smartphone className="h-4 w-4" /> Dispositivos</TabsTrigger>
+            <TabsTrigger value="pessoas" className="gap-2"><UserCog className="h-4 w-4" /> Pessoas</TabsTrigger>
           </TabsList>
 
           <TabsContent value="extensions" className="space-y-4">
@@ -185,6 +190,18 @@ export default function ExtensionsAdmin() {
               <h3 className="text-lg font-semibold mb-2">Redirecionando para Dispositivos...</h3>
               <Button onClick={() => navigate('/multi-device-ring')}>Ir agora</Button>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="pessoas">
+            <Suspense
+              fallback={
+                <div className="flex items-center justify-center p-12">
+                  <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+                </div>
+              }
+            >
+              <VinculosPessoas />
+            </Suspense>
           </TabsContent>
         </Tabs>
       </div>
