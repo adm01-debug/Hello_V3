@@ -115,9 +115,20 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
     [onIntent, onOpenChange, recordCommand, respond],
   );
 
+  // Comando de voz e consumido uma vez. handleIntent troca de identidade a cada
+  // render (o contexto de chamada re-renderiza 1x/s com o cronometro), entao
+  // deixa-lo nas deps reexecutava o comando inteiro a cada segundo: alternava o
+  // mudo sozinho, abria chamadas repetidas e regravava o historico (auditoria 933, achado 6).
+  const intentRef = useRef(handleIntent);
+  intentRef.current = handleIntent;
+  const comandoConsumidoRef = useRef<unknown>(null);
+
   useEffect(() => {
-    if (lastCommand?.command) handleIntent(lastCommand.command);
-  }, [lastCommand, handleIntent]);
+    if (!lastCommand?.command) return;
+    if (comandoConsumidoRef.current === lastCommand) return;
+    comandoConsumidoRef.current = lastCommand;
+    intentRef.current(lastCommand.command);
+  }, [lastCommand]);
 
   // Transição de fechamento
   useEffect(() => {
