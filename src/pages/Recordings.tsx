@@ -9,6 +9,8 @@ import { Slider } from '@/components/ui/slider';
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
  import { formatDuration } from '@/lib/utils';
 import { useRecordings, podeOuvir, type Recording } from '@/hooks/useRecordings';
+import { useAuthState } from '@/hooks/auth/useAuthState';
+import { podeEscutarGravacao } from '@/lib/recordings/escuta';
 import { TranscriptionDialog } from '@/components/recordings/TranscriptionDialog';
 import { MarcaDaTranscricao } from '@/components/recordings/MarcaDaTranscricao';
 import { useSituacaoDaTranscricao } from '@/hooks/useSituacaoDaTranscricao';
@@ -40,6 +42,9 @@ export default function Recordings() {
     transcribing, analyzingSentiment, transcriptionDialog, setTranscriptionDialog, currentTranscription,
     currentRecording, handlePlay, handleSeek, handleSkip, handleTranscribe, handleAnalyzeSentiment,
   } = useRecordings();
+  const { authState } = useAuthState();
+  const identidadeEscuta = { role: authState.profile?.role, fullName: authState.profile?.full_name };
+  const ouviveis = recordings.filter((r) => podeEscutarGravacao(identidadeEscuta, r));
   const situacoes = useSituacaoDaTranscricao(recordings.flatMap((r) => r.gravacao_id ?? []), transcribing);
   const comTexto = useLigacoesComTexto(recordings);
 
@@ -140,7 +145,7 @@ export default function Recordings() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {recordings.map((recording) => {
+                {ouviveis.map((recording) => {
                   const quando = quandoDa(recording);
                   const ouvindo = playingId === recording.id && isPlaying;
                   const temTexto = !!recording.ligacao_id && comTexto.has(recording.ligacao_id);

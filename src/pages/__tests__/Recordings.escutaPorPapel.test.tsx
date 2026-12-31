@@ -14,6 +14,9 @@ vi.mock('@/hooks/useRecordings', () => ({
   podeOuvir: (r: { tem_audio: boolean; gravacao_id: string | null }) => r.tem_audio && !!r.gravacao_id,
 }));
 vi.mock('@/components/recordings/TranscriptionDialog', () => ({ TranscriptionDialog: () => <div /> }));
+vi.mock('@/hooks/auth/useAuthState', () => ({
+  useAuthState: () => ({ authState: { profile: { role: 'admin', full_name: 'Ana Souza' } } }),
+}));
 
 import Recordings from '../Recordings';
 
