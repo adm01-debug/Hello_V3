@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
@@ -59,14 +59,18 @@ export function useAlertasDoPainel(somenteContadores: boolean) {
   // Falha de leitura nao pode virar "nenhum alerta": a tela diria zero quando na verdade nao conseguiu ler.
   const [readError, setReadError] = useState<string | null>(null);
 
+  // Achado 2: canal com nome fixo colide com qualquer outra instancia do hook
+  // (o Supabase recusa a segunda inscricao no mesmo topico) e estoura o ErrorBoundary.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
+
   useEffect(() => {
     fetchAllAlerts();
     const callChannel = supabase
-      .channel('alerts_page_calls')
+      .channel(`alerts_page_calls-${idInstancia.current}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'call_alerts' }, () => { void atualizar(); })
       .subscribe();
     const contactChannel = supabase
-      .channel('alerts_page_contacts')
+      .channel(`alerts_page_contacts-${idInstancia.current}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'contact_alerts' }, () => { void atualizar(); })
       .subscribe();
     // Motivo: `supabase_realtime` ficou sem tabelas (migrations 20260403173838..20260418123303 as removem todas),

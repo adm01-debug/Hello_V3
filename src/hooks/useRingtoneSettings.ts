@@ -29,6 +29,8 @@ const log = logger.create('useRingtoneSettings');
  *    rede nunca bloqueia a UI nem descarta a escolha do usuário).
  */
 export function useRingtoneSettings() {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const [presetId, setPresetId] = useState<string>(DEFAULT_RINGTONE_ID);
   const [volume, setVolume] = useState<number>(DEFAULT_VOLUME);
   const [isSyncing, setIsSyncing] = useState(false);
@@ -197,7 +199,7 @@ export function useRingtoneSettings() {
     const poll = setInterval(pull, 30_000);
 
     const channel = supabase
-      .channel(`ringtone-profile-${userId}`)
+      .channel(`ringtone-profile-${userId}-${idInstancia.current}`)
       .on(
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'user_profiles', filter: `id=eq.${userId}` },

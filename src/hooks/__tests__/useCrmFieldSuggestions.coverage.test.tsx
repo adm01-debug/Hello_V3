@@ -140,7 +140,7 @@ describe('useCrmFieldSuggestions', () => {
     expect(result.current.pending[0].id).toBe('s1');
 
     // realtime wiring
-    expect(channelSpy).toHaveBeenCalledWith('crm-suggestions-cs1');
+    expect(channelSpy).toHaveBeenCalledWith(expect.stringMatching(/^crm-suggestions-cs1-/));
     const channelObj = channelSpy.mock.results[0].value as {
       on: ReturnType<typeof vi.fn>;
       subscribe: ReturnType<typeof vi.fn>;

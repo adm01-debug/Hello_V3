@@ -20,7 +20,8 @@ vi.mock('@/integrations/supabase/client', () => {
   const channel = vi.fn((name: string): ChannelStub => {
     const stub: ChannelStub = {
       on: vi.fn((_event: string, _config: Record<string, unknown>, handler: PgHandler) => {
-        handlers[name] = handler;
+        // O canal agora leva sufixo da instancia; o teste indexa pelo prefixo.
+        handlers[name.replace(/-[a-z0-9]+$/, '')] = handler;
         return stub;
       }),
       subscribe: vi.fn(() => stub),

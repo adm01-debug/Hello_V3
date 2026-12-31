@@ -138,7 +138,7 @@ describe('useRingtoneSettings', () => {
   it('assinatura escuta apenas o proprio perfil', async () => {
     renderHook(() => useRingtoneSettings());
     await ready();
-    expect(mocks.channel).toHaveBeenCalledWith('ringtone-profile-u1');
+    expect(mocks.channel).toHaveBeenCalledWith(expect.stringMatching(/^ringtone-profile-u1-/));
     expect(mocks.on).toHaveBeenCalledWith(
       'postgres_changes',
       expect.objectContaining({ table: 'user_profiles', filter: 'id=eq.u1', event: 'UPDATE' }),

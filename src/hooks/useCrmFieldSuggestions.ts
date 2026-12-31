@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -24,6 +24,8 @@ export interface CrmFieldSuggestion {
 }
 
 export function useCrmFieldSuggestions(callSessionId?: string) {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const queryClient = useQueryClient();
 
   const query = useQuery({
@@ -46,7 +48,7 @@ export function useCrmFieldSuggestions(callSessionId?: string) {
   useEffect(() => {
     if (!callSessionId) return;
     const channel = supabase
-      .channel(`crm-suggestions-${callSessionId}`)
+      .channel(`crm-suggestions-${callSessionId}-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {

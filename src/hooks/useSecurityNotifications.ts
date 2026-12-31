@@ -1,5 +1,5 @@
 
-import { useEffect, useCallback, useState } from 'react';
+import { useEffect, useCallback, useState, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuthContext } from '@/contexts/AuthContext';
 import { toast } from 'sonner';
@@ -18,6 +18,8 @@ interface SecurityAlert {
 }
 
 export function useSecurityNotifications() {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const { user } = useAuthContext();
   const [permission, setPermission] = useState<NotificationPermission>('default');
   const [isSupported, setIsSupported] = useState(false);
@@ -77,7 +79,7 @@ export function useSecurityNotifications() {
     if (!user || permission !== 'granted') return;
     log.debug('Setting up real-time subscription');
     const channel = supabase
-      .channel('security-alerts-notifications')
+      .channel(`security-alerts-notifications-${idInstancia.current}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'security_alerts' }, (payload) => {
         log.info('New alert received', { id: (payload.new as SecurityAlert).id });
         const alert = payload.new as SecurityAlert;
@@ -92,7 +94,7 @@ export function useSecurityNotifications() {
 
   useEffect(() => {
     if (!user || permission !== 'granted') return;
-    const channel = supabase.channel('blocked-access-notifications')
+    const channel = supabase.channel(`blocked-access-notifications-${idInstancia.current}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'blocked_access_logs' }, (payload) => {
         log.info('Blocked access detected', { ip: (payload.new as { ip_address: string }).ip_address });
         const logEntry = payload.new as { id: string; ip_address: string; user_email?: string; city?: string; country?: string; reason: string };
@@ -105,7 +107,7 @@ export function useSecurityNotifications() {
 
   useEffect(() => {
     if (!user || permission !== 'granted') return;
-    const channel = supabase.channel('rate-limit-notifications')
+    const channel = supabase.channel(`rate-limit-notifications-${idInstancia.current}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'rate_limit_alerts' }, (payload) => {
         log.info('Rate limit alert', { ip: (payload.new as { ip_address: string }).ip_address });
         const alert = payload.new as { id: string; ip_address: string; endpoint: string; request_count: number; severity: string };
