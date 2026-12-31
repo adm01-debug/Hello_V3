@@ -354,7 +354,7 @@
     "VoipMonitoringSettingsDialog"
    ],
    "export_default": null,
-   "linhas": 71,
+   "linhas": 67,
    "dominio": "components/admin",
    "hooks_locais": [
     "useVoipMonitoringSettings"

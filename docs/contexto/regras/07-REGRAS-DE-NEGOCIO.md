@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d4384a84e1` · branch `main` · 2026-12-31 06:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `85194c6e84` · branch `main` · 2026-12-31 06:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1838,6 +1838,14 @@ _nenhum item encontrado_
 
 | Campo | Restrições | Arquivo |
 |---|---|---|
+| `ldapconfigtab-servidor-ldap` | disabled=loading | `src/components/admin/ldap/LDAPConfigTab.tsx` |
+| `ldapconfigtab-porta` | disabled=loading | `src/components/admin/ldap/LDAPConfigTab.tsx` |
+| `ldapconfigtab-base-dn` | disabled=loading | `src/components/admin/ldap/LDAPConfigTab.tsx` |
+| `ldapconfigtab-bind-dn` | disabled=loading | `src/components/admin/ldap/LDAPConfigTab.tsx` |
+| `ldapconfigtab-bind-password` | type=password, disabled=loading | `src/components/admin/ldap/LDAPConfigTab.tsx` |
+| `ldapconfigtab-filtro-de-busca-ldap` | disabled=loading | `src/components/admin/ldap/LDAPConfigTab.tsx` |
+| `voipmonitoringsettingsdialog-alerta-de-ocupacao` | type=number | `src/components/admin/voip/VoipMonitoringSettingsDialog.tsx` |
+| `voipmonitoringsettingsdialog-alerta-de-latencia-ms` | type=number | `src/components/admin/voip/VoipMonitoringSettingsDialog.tsx` |
 | `sip_password` | type=password | `src/components/admin/voip/VoipTrunkFormDrawer.tsx` |
 | `max_channels` | max, type=number, max | `src/components/admin/voip/VoipTrunkFormDrawer.tsx` |
 | `priority` | type=number | `src/components/admin/voip/VoipTrunkFormDrawer.tsx` |
@@ -1850,6 +1858,11 @@ _nenhum item encontrado_
 | `session-expired-email` | type=email | `src/components/auth/SessionExpiredDialog.tsx` |
 | `session-expired-password` | type=password | `src/components/auth/SessionExpiredDialog.tsx` |
 | `scheduled_date` | type=date | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
+| `compliancerulespanel-padrao` | pattern | `src/components/compliance/ComplianceRulesPanel.tsx` |
+| `holidaysmanager-data` | type=date | `src/components/compliance/HolidaysManager.tsx` |
+| `dashboardgoalssettings-meta-getmetricunit-formdata-` | type=number | `src/components/dashboard/DashboardGoalsSettings.tsx` |
+| `dashboardgoalssettings-aviso` | type=number | `src/components/dashboard/DashboardGoalsSettings.tsx` |
+| `dashboardgoalssettings-critico` | type=number | `src/components/dashboard/DashboardGoalsSettings.tsx` |
 | `max_concurrent_calls` | max, type=number, min=1, max=10, max | `src/components/dialer/CreateCampaignDialog.tsx` |
 | `call_timeout_seconds` | type=number, min=10, max=120 | `src/components/dialer/CreateCampaignDialog.tsx` |
 | `retry_attempts` | type=number, min=0, max=5 | `src/components/dialer/CreateCampaignDialog.tsx` |
@@ -1897,15 +1910,31 @@ _nenhum item encontrado_
 | `role` | disabled | `src/components/settings/ProfileSettings.tsx` |
 | `milestone-due` | type=date | `src/components/success/NewMilestoneDialog.tsx` |
 | `plan-target` | type=date | `src/components/success/NewSuccessPlanDialog.tsx` |
+| `cadences-dias` | type=number, step | `src/pages/Cadences.tsx` |
+| `cadences-horas` | type=number, step | `src/pages/Cadences.tsx` |
+| `cadences-assunto` | step | `src/pages/Cadences.tsx` |
+| `cadences-conteudo` | step | `src/pages/Cadences.tsx` |
+| `cadences-dias-2` | type=number, step | `src/pages/Cadences.tsx` |
+| `cadences-horas-2` | type=number, step | `src/pages/Cadences.tsx` |
+| `cadences-assunto-2` | step | `src/pages/Cadences.tsx` |
+| `cadences-conteudo-2` | step | `src/pages/Cadences.tsx` |
 | `pages-calllibrary-89` | type=date | `src/pages/CallLibrary.tsx` |
 | `pages-calllibrary-96` | type=number, min=0, min | `src/pages/CallLibrary.tsx` |
+| `deals-valor-r` | type=number | `src/pages/Deals.tsx` |
+| `deals-probabilidade` | type=number, min=0, max=100 | `src/pages/Deals.tsx` |
 | `email` | type=email | `src/pages/ForgotPassword.tsx` |
 | `email` | type=email | `src/pages/Login.tsx` |
+| `qrprovisioning-senha` | type=password | `src/pages/QRProvisioning.tsx` |
 | `email` | type=email | `src/pages/Register.tsx` |
 | `pages-slapolicies-203` | type=number | `src/pages/SLAPolicies.tsx` |
 | `pages-slapolicies-211` | type=number | `src/pages/SLAPolicies.tsx` |
+| `scheduling-data` | type=date | `src/pages/Scheduling.tsx` |
+| `scheduling-intervalo-min` | min, type=number | `src/pages/Scheduling.tsx` |
+| `scheduling-inicio-2` | type=date | `src/pages/Scheduling.tsx` |
+| `scheduling-fim-2` | type=date | `src/pages/Scheduling.tsx` |
 | `email` | type=email | `src/pages/roles/AddRoleDialog.tsx` |
 | `confirm-login-code` | max | `src/pages/two-factor/ConfirmLoginCard.tsx` |
+| `smscard-numero-de-telefone` | type=tel | `src/pages/two-factor/SmsCard.tsx` |
 
 ## G. Fórmulas e derivações (como valores são calculados)
 

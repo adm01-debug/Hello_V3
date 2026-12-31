@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d4384a84e13bc2d39667f11bd8de92d88a8c137f",
+  "sha": "85194c6e840549ce36ae7f60948b9860dcb41633",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 06:51 UTC",
+  "generated_at": "2026-12-31 06:59 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290426
+  "code_lines": 290422
  },
  "version": "1.3.2",
- "facts_hash": "4998675bd3c1a97d",
+ "facts_hash": "243683d64dcda794",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47754,7 +47754,7 @@
   {
    "module": "src/components",
    "files": 424,
-   "lines": 50024,
+   "lines": 50020,
    "tables": [
     "accounts",
     "agent_goals",
@@ -54776,6 +54776,46 @@
   "rhf": [],
   "html_constraints": [
    {
+    "file": "src/components/admin/ldap/LDAPConfigTab.tsx",
+    "field": "ldapconfigtab-servidor-ldap",
+    "rules": "disabled=loading"
+   },
+   {
+    "file": "src/components/admin/ldap/LDAPConfigTab.tsx",
+    "field": "ldapconfigtab-porta",
+    "rules": "disabled=loading"
+   },
+   {
+    "file": "src/components/admin/ldap/LDAPConfigTab.tsx",
+    "field": "ldapconfigtab-base-dn",
+    "rules": "disabled=loading"
+   },
+   {
+    "file": "src/components/admin/ldap/LDAPConfigTab.tsx",
+    "field": "ldapconfigtab-bind-dn",
+    "rules": "disabled=loading"
+   },
+   {
+    "file": "src/components/admin/ldap/LDAPConfigTab.tsx",
+    "field": "ldapconfigtab-bind-password",
+    "rules": "type=password, disabled=loading"
+   },
+   {
+    "file": "src/components/admin/ldap/LDAPConfigTab.tsx",
+    "field": "ldapconfigtab-filtro-de-busca-ldap",
+    "rules": "disabled=loading"
+   },
+   {
+    "file": "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx",
+    "field": "voipmonitoringsettingsdialog-alerta-de-ocupacao",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx",
+    "field": "voipmonitoringsettingsdialog-alerta-de-latencia-ms",
+    "rules": "type=number"
+   },
+   {
     "file": "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
     "field": "sip_password",
     "rules": "type=password"
@@ -54834,6 +54874,31 @@
     "file": "src/components/callbacks/ScheduleCallbackDialog.tsx",
     "field": "scheduled_date",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/compliance/ComplianceRulesPanel.tsx",
+    "field": "compliancerulespanel-padrao",
+    "rules": "pattern"
+   },
+   {
+    "file": "src/components/compliance/HolidaysManager.tsx",
+    "field": "holidaysmanager-data",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/dashboard/DashboardGoalsSettings.tsx",
+    "field": "dashboardgoalssettings-meta-getmetricunit-formdata-",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/dashboard/DashboardGoalsSettings.tsx",
+    "field": "dashboardgoalssettings-aviso",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/dashboard/DashboardGoalsSettings.tsx",
+    "field": "dashboardgoalssettings-critico",
+    "rules": "type=number"
    },
    {
     "file": "src/components/dialer/CreateCampaignDialog.tsx",
@@ -55071,6 +55136,46 @@
     "rules": "type=date"
    },
    {
+    "file": "src/pages/Cadences.tsx",
+    "field": "cadences-dias",
+    "rules": "type=number, step"
+   },
+   {
+    "file": "src/pages/Cadences.tsx",
+    "field": "cadences-horas",
+    "rules": "type=number, step"
+   },
+   {
+    "file": "src/pages/Cadences.tsx",
+    "field": "cadences-assunto",
+    "rules": "step"
+   },
+   {
+    "file": "src/pages/Cadences.tsx",
+    "field": "cadences-conteudo",
+    "rules": "step"
+   },
+   {
+    "file": "src/pages/Cadences.tsx",
+    "field": "cadences-dias-2",
+    "rules": "type=number, step"
+   },
+   {
+    "file": "src/pages/Cadences.tsx",
+    "field": "cadences-horas-2",
+    "rules": "type=number, step"
+   },
+   {
+    "file": "src/pages/Cadences.tsx",
+    "field": "cadences-assunto-2",
+    "rules": "step"
+   },
+   {
+    "file": "src/pages/Cadences.tsx",
+    "field": "cadences-conteudo-2",
+    "rules": "step"
+   },
+   {
     "file": "src/pages/CallLibrary.tsx",
     "field": "pages-calllibrary-89",
     "rules": "type=date"
@@ -55081,6 +55186,16 @@
     "rules": "type=number, min=0, min"
    },
    {
+    "file": "src/pages/Deals.tsx",
+    "field": "deals-valor-r",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/pages/Deals.tsx",
+    "field": "deals-probabilidade",
+    "rules": "type=number, min=0, max=100"
+   },
+   {
     "file": "src/pages/ForgotPassword.tsx",
     "field": "email",
     "rules": "type=email"
@@ -55089,6 +55204,11 @@
     "file": "src/pages/Login.tsx",
     "field": "email",
     "rules": "type=email"
+   },
+   {
+    "file": "src/pages/QRProvisioning.tsx",
+    "field": "qrprovisioning-senha",
+    "rules": "type=password"
    },
    {
     "file": "src/pages/Register.tsx",
@@ -55106,6 +55226,26 @@
     "rules": "type=number"
    },
    {
+    "file": "src/pages/Scheduling.tsx",
+    "field": "scheduling-data",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/Scheduling.tsx",
+    "field": "scheduling-intervalo-min",
+    "rules": "min, type=number"
+   },
+   {
+    "file": "src/pages/Scheduling.tsx",
+    "field": "scheduling-inicio-2",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/Scheduling.tsx",
+    "field": "scheduling-fim-2",
+    "rules": "type=date"
+   },
+   {
     "file": "src/pages/roles/AddRoleDialog.tsx",
     "field": "email",
     "rules": "type=email"
@@ -55114,6 +55254,11 @@
     "file": "src/pages/two-factor/ConfirmLoginCard.tsx",
     "field": "confirm-login-code",
     "rules": "max"
+   },
+   {
+    "file": "src/pages/two-factor/SmsCard.tsx",
+    "field": "smscard-numero-de-telefone",
+    "rules": "type=tel"
    }
   ],
   "enums": [
@@ -128034,6 +128179,32 @@
    "lines": 172,
    "exports": [
     "function LDAPConfigTab"
+   ],
+   "html_constraints": [
+    {
+     "field": "ldapconfigtab-servidor-ldap",
+     "rules": "disabled=loading"
+    },
+    {
+     "field": "ldapconfigtab-porta",
+     "rules": "disabled=loading"
+    },
+    {
+     "field": "ldapconfigtab-base-dn",
+     "rules": "disabled=loading"
+    },
+    {
+     "field": "ldapconfigtab-bind-dn",
+     "rules": "disabled=loading"
+    },
+    {
+     "field": "ldapconfigtab-bind-password",
+     "rules": "type=password, disabled=loading"
+    },
+    {
+     "field": "ldapconfigtab-filtro-de-busca-ldap",
+     "rules": "disabled=loading"
+    }
    ]
   },
   "src/components/admin/ldap/LDAPLogsTab.tsx": {
@@ -128119,9 +128290,19 @@
   },
   "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx": {
    "path": "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx",
-   "lines": 71,
+   "lines": 67,
    "exports": [
     "function VoipMonitoringSettingsDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "voipmonitoringsettingsdialog-alerta-de-ocupacao",
+     "rules": "type=number"
+    },
+    {
+     "field": "voipmonitoringsettingsdialog-alerta-de-latencia-ms",
+     "rules": "type=number"
+    }
    ]
   },
   "src/components/admin/voip/VoipTrunkFormDrawer.tsx": {
@@ -129811,6 +129992,12 @@
    "lines": 104,
    "exports": [
     "function ComplianceRulesPanel"
+   ],
+   "html_constraints": [
+    {
+     "field": "compliancerulespanel-padrao",
+     "rules": "pattern"
+    }
    ]
   },
   "src/components/compliance/ComplianceSettings.tsx": {
@@ -129889,6 +130076,12 @@
    },
    "errors": [
     "Erro ao adicionar feriado"
+   ],
+   "html_constraints": [
+    {
+     "field": "holidaysmanager-data",
+     "rules": "type=date"
+    }
    ]
   },
   "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx": {
@@ -130504,6 +130697,20 @@
    "lines": 97,
    "exports": [
     "const DashboardGoalsSettings"
+   ],
+   "html_constraints": [
+    {
+     "field": "dashboardgoalssettings-meta-getmetricunit-formdata-",
+     "rules": "type=number"
+    },
+    {
+     "field": "dashboardgoalssettings-aviso",
+     "rules": "type=number"
+    },
+    {
+     "field": "dashboardgoalssettings-critico",
+     "rules": "type=number"
+    }
    ],
    "side_effects": [
     "notify_on_critical",
@@ -152057,6 +152264,40 @@
    "exports": [
     "function Cadences"
    ],
+   "html_constraints": [
+    {
+     "field": "cadences-dias",
+     "rules": "type=number, step"
+    },
+    {
+     "field": "cadences-horas",
+     "rules": "type=number, step"
+    },
+    {
+     "field": "cadences-assunto",
+     "rules": "step"
+    },
+    {
+     "field": "cadences-conteudo",
+     "rules": "step"
+    },
+    {
+     "field": "cadences-dias-2",
+     "rules": "type=number, step"
+    },
+    {
+     "field": "cadences-horas-2",
+     "rules": "type=number, step"
+    },
+    {
+     "field": "cadences-assunto-2",
+     "rules": "step"
+    },
+    {
+     "field": "cadences-conteudo-2",
+     "rules": "step"
+    }
+   ],
    "status_values": [
     {
      "field": "status",
@@ -152400,6 +152641,16 @@
    "lines": 182,
    "exports": [
     "function Deals"
+   ],
+   "html_constraints": [
+    {
+     "field": "deals-valor-r",
+     "rules": "type=number"
+    },
+    {
+     "field": "deals-probabilidade",
+     "rules": "type=number, min=0, max=100"
+    }
    ],
    "status_values": [
     {
@@ -153175,6 +153426,12 @@
    "errors": [
     "Preencha todos os campos obrigatórios"
    ],
+   "html_constraints": [
+    {
+     "field": "qrprovisioning-senha",
+     "rules": "type=password"
+    }
+   ],
    "calc_fns": [
     {
      "name": "generateProvisioningURL",
@@ -153390,6 +153647,24 @@
    "lines": 280,
    "exports": [
     "function Scheduling"
+   ],
+   "html_constraints": [
+    {
+     "field": "scheduling-data",
+     "rules": "type=date"
+    },
+    {
+     "field": "scheduling-intervalo-min",
+     "rules": "min, type=number"
+    },
+    {
+     "field": "scheduling-inicio-2",
+     "rules": "type=date"
+    },
+    {
+     "field": "scheduling-fim-2",
+     "rules": "type=date"
+    }
    ],
    "status_values": [
     {
@@ -155319,6 +155594,12 @@
    "lines": 102,
    "exports": [
     "function SmsCard"
+   ],
+   "html_constraints": [
+    {
+     "field": "smscard-numero-de-telefone",
+     "rules": "type=tel"
+    }
    ]
   },
   "src/pages/two-factor/TotpCard.tsx": {
@@ -171453,10 +171734,42 @@
   }
  },
  "git": {
-  "sha": "d4384a84e13bc2d39667f11bd8de92d88a8c137f",
+  "sha": "85194c6e840549ce36ae7f60948b9860dcb41633",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "85194c6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)",
+    "files": [
+     "src/components/admin/ldap/LDAPConfigTab.tsx",
+     "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx",
+     "src/components/calls/TransferCallDialog.tsx",
+     "src/components/compliance/ComplianceRulesPanel.tsx",
+     "src/components/compliance/HolidaysManager.tsx",
+     "src/components/compliance/calling-hours/RegionFormDialog.tsx",
+     "src/components/compliance/dnc/ImportDNCDialog.tsx",
+     "src/components/compliance/dnc/ReconcileDNCDialog.tsx",
+     "src/components/dashboard/DashboardGoalsSettings.tsx",
+     "src/components/notification-center/PreferencesPanel.tsx",
+     "src/pages/Cadences.tsx",
+     "src/pages/CallFlowDesigner.tsx",
+     "src/pages/Deals.tsx",
+     "src/pages/GeoBlocking.tsx",
+     "src/pages/IPWhitelist.tsx",
+     "src/pages/MultiDeviceRing.tsx",
+     "src/pages/NumberPorting.tsx",
+     "src/pages/QRProvisioning.tsx",
+     "src/pages/Scheduling.tsx",
+     "src/pages/Skills.tsx",
+     "src/pages/Trackers.tsx",
+     "src/pages/VideoConference.tsx",
+     "src/pages/VirtualFax.tsx",
+     "src/pages/two-factor/SmsCard.tsx"
+    ]
+   },
    {
     "sha": "d4384a8",
     "date": "2026-12-31",
@@ -171831,28 +172144,20 @@
      "docs/audit/2026-12-25/D-banco.md",
      "docs/audit/scorecard-final.md"
     ]
-   },
-   {
-    "sha": "ee73f9c",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(leads): ligação de número desconhecido vira lead captado para o Singu (E296) (#1008)",
-    "files": [
-     "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
-     "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/manifest.json",
-    5
+    4
    ],
    [
     "docs/garimpo/INVENTARIO.md",
     3
+   ],
+   [
+    "src/pages/QRProvisioning.tsx",
+    2
    ],
    [
     "src/pages/FinancialImpact.tsx",
@@ -171875,55 +172180,51 @@
     2
    ],
    [
-    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
-    2
-   ],
-   [
-    "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
-    2
-   ],
-   [
-    "src/components/voice/VoiceAssistantDialog.tsx",
+    "src/components/admin/ldap/LDAPConfigTab.tsx",
     1
    ],
    [
-    "src/hooks/useBlockedAccessLogs.ts",
+    "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx",
     1
    ],
    [
-    "src/pages/BlockedAccessLogs.tsx",
+    "src/components/calls/TransferCallDialog.tsx",
     1
    ],
    [
-    "src/components/calls/UnifiedSoftphone.tsx",
+    "src/components/compliance/ComplianceRulesPanel.tsx",
     1
    ],
    [
-    "src/pages/PhoneDialer.tsx",
+    "src/components/compliance/HolidaysManager.tsx",
     1
    ],
    [
-    "src/hooks/useContactAlerts.ts",
+    "src/components/compliance/calling-hours/RegionFormDialog.tsx",
     1
    ],
    [
-    "src/hooks/usePredictiveDialer.ts",
+    "src/components/compliance/dnc/ImportDNCDialog.tsx",
     1
    ],
    [
-    ".env.example",
+    "src/components/compliance/dnc/ReconcileDNCDialog.tsx",
     1
    ],
    [
-    "docs/agentes/edge-functions.md",
+    "src/components/dashboard/DashboardGoalsSettings.tsx",
     1
    ],
    [
-    "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+    "src/components/notification-center/PreferencesPanel.tsx",
     1
    ],
    [
-    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-a.md",
+    "src/pages/Cadences.tsx",
+    1
+   ],
+   [
+    "src/pages/CallFlowDesigner.tsx",
     1
    ]
   ]

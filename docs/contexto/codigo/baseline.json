@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d4384a84e13bc2d39667f11bd8de92d88a8c137f",
+  "commit": "85194c6e840549ce36ae7f60948b9860dcb41633",
   "branch": "main",
-  "data_commit": "2026-12-31T03:50:04-03:00",
+  "data_commit": "2026-12-31T03:58:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "85194c6",
+    "data": "2026-12-31",
+    "assunto": "fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)"
+   },
    {
     "sha": "d4384a8",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "112b07c",
     "data": "2026-12-30",
     "assunto": "test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)"
-   },
-   {
-    "sha": "8bb0c69",
-    "data": "2026-12-30",
-    "assunto": "test(banco): recupera o teste da formula unica de abandono (etapa 104/114) (#1011)"
    }
   ],
-  "arquivos_mudados_7d": 636,
+  "arquivos_mudados_7d": 650,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 95
+    "mudancas": 94
    },
    {
     "pasta": "src/lib/__tests__",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 43
+    "mudancas": 45
    },
    {
     "pasta": "src/pages/admin",
@@ -184,22 +184,22 @@
     "mudancas": 35
    },
    {
+    "pasta": "src/components/compliance",
+    "mudancas": 30
+   },
+   {
     "pasta": "src/components/network",
     "mudancas": 30
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
     "mudancas": 26
-   },
-   {
-    "pasta": "src/components/dialer",
-    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 95
+    "mudancas": 94
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2564,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234023,
+  "linhas_codigo": 234019,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50024
+   "linhas": 50020
   },
   "src/contexts": {
    "arquivos": 7,
