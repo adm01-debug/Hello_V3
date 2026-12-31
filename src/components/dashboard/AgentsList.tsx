@@ -1,5 +1,5 @@
  import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
- import { EmptyState } from '@/components/ui/empty-state';
+ import { EmptyErrorState, EmptyState } from '@/components/ui/empty-state';
  import { useAgentsListData } from '@/hooks/useDashboardData';
  import { Skeleton } from '@/components/ui/skeleton';
  import { cn, formatDuration } from '@/lib/utils';
@@ -90,7 +90,8 @@ interface Agent {
  }
  
  export function AgentsList() {
-  const { data: agents, isLoading } = useAgentsListData();
+  const { data: agents, isLoading, error, refetch } = useAgentsListData();
+  const erro = error ? (error instanceof Error ? error.message : String(error)) : null;
 
   if (isLoading) {
     return (
@@ -111,7 +112,16 @@ interface Agent {
         <CardTitle className="text-lg font-semibold">Agentes</CardTitle>
       </CardHeader>
       <CardContent>
-        {!agents || agents.length === 0 ? (
+        {erro ? (
+          // "Nenhum agente cadastrado" era afirmacao falsa quando a leitura falhava
+          // (auditoria 933, achado 21).
+          <EmptyErrorState
+            title="Nao foi possivel carregar a lista de agentes"
+            description={erro}
+            hint={"Lista vazia nao significa 'nenhum agente cadastrado': a leitura falhou."}
+            onRetry={() => { void refetch(); }}
+          />
+        ) : !agents || agents.length === 0 ? (
           <EmptyState 
             iconType="contacts"
             title="Nenhum agente disponível"
