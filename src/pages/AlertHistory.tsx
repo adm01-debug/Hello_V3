@@ -12,6 +12,7 @@ import { ptBR } from 'date-fns/locale';
 import { AlertTriangle, AlertCircle, Info, Calendar as CalendarIcon, Search, Filter, TrendingUp, Clock, CheckCircle, BarChart3, RefreshCw } from 'lucide-react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { VirtualList } from '@/components/ui/VirtualList';
 import { useAlertHistory } from '@/hooks/useAlertHistory';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 
@@ -107,12 +108,16 @@ const AlertHistory = () => {
       <Card className="glass">
         <CardHeader><CardTitle className="flex items-center justify-between"><span className="flex items-center gap-2"><Filter className="h-5 w-5" />Lista de Alertas ({filteredAlerts.length})</span></CardTitle></CardHeader>
         <CardContent>
-          <ScrollArea className="h-[400px]">
+          <div className="h-[400px]">
             {loading ? (<div className="flex items-center justify-center h-32"><RefreshCw className="h-6 w-6 animate-spin text-muted-foreground" /></div>)
             : filteredAlerts.length === 0 ? (<div className="flex flex-col items-center justify-center h-32 text-muted-foreground"><Info className="h-8 w-8 mb-2" /><p>Nenhum alerta encontrado</p></div>)
-            : (<div className="space-y-3">
-                {filteredAlerts.map(alert => (
-                  <div key={alert.id} className={`flex items-start gap-4 p-4 rounded-lg border transition-colors ${alert.is_read ? 'bg-muted/30' : 'bg-card'}`}>
+            : (<VirtualList
+                items={filteredAlerts}
+                estimateSize={96}
+                height="100%"
+                keyExtractor={(alert) => alert.id}
+                renderItem={(alert) => (
+                  <div className={`mb-3 flex items-start gap-4 rounded-lg border p-4 transition-colors ${alert.is_read ? 'bg-muted/30' : 'bg-card'}`}>
                     <div className="mt-1">{getSeverityIcon(alert.severity)}</div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1"><span className="font-medium truncate">{alert.title}</span>{getSeverityBadge(alert.severity)}<Badge variant="outline" className="text-xs">{alert.alert_type}</Badge>{alert.is_read && <CheckCircle className="h-4 w-4 text-success-text" />}</div>
@@ -120,9 +125,9 @@ const AlertHistory = () => {
                       <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground"><Clock className="h-3 w-3" />{safeFormatDatePtBR(alert.created_at, "dd/MM/yyyy 'às' HH:mm")}</div>
                     </div>
                   </div>
-                ))}
-              </div>)}
-          </ScrollArea>
+                )}
+              />)}
+          </div>
         </CardContent>
       </Card>
     </div>
