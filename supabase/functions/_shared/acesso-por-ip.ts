@@ -28,9 +28,13 @@ export function decidirAcessoPorIp(
 ): ResultadoIp {
   if (!restricaoLigada) return { permitido: true };
   if (!ip) return { permitido: false, motivo: 'IP not in whitelist' };
-  const naGlobal = (global ?? []).length > 0 && casa(ip, global);
-  const noUsuario = !naGlobal && casa(ip, doUsuario);
-  if (naGlobal || noUsuario) return { permitido: true };
+  // Lista global com itens e o allowlist do ambiente: quem nao esta nela e
+  // recusado, e a lista do usuario nao fura isso (regra do validate-ip).
+  if ((global ?? []).length > 0) {
+    if (casa(ip, global)) return { permitido: true };
+    return { permitido: false, motivo: 'IP not in whitelist' };
+  }
+  if (casa(ip, doUsuario)) return { permitido: true };
   return { permitido: false, motivo: 'IP not in whitelist' };
 }
 

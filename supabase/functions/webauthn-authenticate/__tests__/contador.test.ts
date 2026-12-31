@@ -136,6 +136,21 @@ function subirStub(opts: {
       if (url.pathname === "/rest/v1/audit_logs" || url.pathname === "/rest/v1/rate_limit_logs") {
         return json(null, 201);
       }
+      // Travas de IP/pais do login (achado 9 da E527): sem configuracao, libera.
+      if (
+        url.pathname === "/rest/v1/user_ip_restrictions" ||
+        url.pathname === "/rest/v1/ip_whitelist" ||
+        url.pathname === "/rest/v1/user_allowed_ips" ||
+        url.pathname === "/rest/v1/geo_restrictions" ||
+        url.pathname === "/rest/v1/blocked_access_logs" ||
+        url.pathname === "/rest/v1/geo_access_logs" ||
+        url.pathname === "/rest/v1/security_alerts"
+      ) {
+        return json([], 200);
+      }
+      if (url.pathname === "/rest/v1/geo_settings") {
+        return json([{ enabled: false, mode: "allowlist", log_blocked_attempts: false, notify_on_block: false }], 200);
+      }
       return json({ message: "not found", code: "PGRST404" }, 404);
     },
   );

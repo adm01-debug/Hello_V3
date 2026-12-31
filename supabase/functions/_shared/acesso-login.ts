@@ -22,6 +22,15 @@ import { fetchComPrazo } from "./resilience.ts";
 // deno-lint-ignore no-explicit-any
 type Admin = SupabaseClient<any, "public", any>;
 
+/**
+ * Cliente minimo de leitura/escrita nas tabelas usadas aqui. O
+ * webauthn-authenticate nao roda com chave de servico no caminho da
+ * verificacao (a chave pode nao estar configurada nesse ambiente) e o teste
+ * do contador ja fala REST com a chave anonima: as tabelas abaixo tem grant
+ * para anon/authenticated no banco, entao o proprio cliente publico serve.
+ */
+export type ClienteLogin = Pick<Admin, "from">;
+
 export type MotivoRecusaLogin = "GEO_BLOCKED" | "IP_BLOCKED" | "ACCESS_CHECK_UNAVAILABLE";
 
 export interface LeituraLogin {
@@ -81,7 +90,7 @@ export async function paisPorProvedor(ip: string | null, chave: string | undefin
 
 /** Regra de pais: as mesmas tabelas e a mesma funcao pura do `validate-geo`. */
 export async function decidirPaisNoLogin(
-  servidor: Admin,
+  servidor: ClienteLogin,
   pais: string | null,
 ): Promise<DecisaoLogin> {
   const { data: settings, error: erroSettings } = await servidor
@@ -128,7 +137,7 @@ export async function decidirPaisNoLogin(
 
 /** Regra de IP: as mesmas tabelas e o mesmo casamento do `validate-ip`. */
 export async function decidirIpNoLogin(
-  servidor: Admin,
+  servidor: ClienteLogin,
   userId: string | null,
   ip: string | null,
 ): Promise<{ permitido: boolean; motivo: "IP_BLOCKED" | "ACCESS_CHECK_UNAVAILABLE" | null }> {
@@ -164,7 +173,7 @@ export async function decidirIpNoLogin(
 }
 
 /** Junta as duas travas, na ordem em que o `Login.tsx` as aplicava: IP e depois pais. */
-export async function decidirAcessoDoLogin(servidor: Admin, userId: string | null, leitura: LeituraLogin): Promise<DecisaoLogin> {
+export async function decidirAcessoDoLogin(servidor: ClienteLogin, userId: string | null, leitura: LeituraLogin): Promise<DecisaoLogin> {
   const ip = await decidirIpNoLogin(servidor, userId, leitura.ip || null);
   if (!ip.permitido) return { ...PERMITIDO, pais: leitura.pais, permitido: false, motivo: ip.motivo };
   const geo = await decidirPaisNoLogin(servidor, leitura.pais);
@@ -173,7 +182,7 @@ export async function decidirAcessoDoLogin(servidor: Admin, userId: string | nul
 
 /** Grava os logs das tentativas (mesmas tabelas do validate-ip e validate-geo). */
 export async function registrarAcessoDoLogin(
-  servidor: Admin,
+  servidor: ClienteLogin,
   decisao: DecisaoLogin,
   quem: { userId: string | null; email: string | null },
   leitura: LeituraLogin,

@@ -6,7 +6,7 @@ import { WebauthnAuthBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { chaveServico } from "../_shared/chaves.ts";
 import { isIpLiteral } from "../_shared/client-ip.ts";
-import { decidirAcessoDoLogin, mensagemRecusaLogin, paisDaBorda, paisPorProvedor, registrarAcessoDoLogin, type LeituraLogin } from "../_shared/acesso-login.ts";
+import { decidirAcessoDoLogin, mensagemRecusaLogin, paisDaBorda, paisPorProvedor, registrarAcessoDoLogin, type ClienteLogin, type LeituraLogin } from "../_shared/acesso-login.ts";
 
 
 Deno.serve(async (req) => {
@@ -119,22 +119,23 @@ Deno.serve(async (req) => {
     // Trava de IP e de pais ANTES de emitir o token (achado 9 da E527): esta
     // edge e outro caminho de entrada e tambem precisa das mesmas regras do
     // login por senha (`validate-ip` e `validate-geo`). Pais vem da borda ou do
-    // provedor (IP_API_KEY), quando houver.
+    // provedor (IP_API_KEY), quando houver. Mesmas tabelas, mesma decisao pura
+    // e mesmos logs do login-attempt (`_shared/acesso-login.ts`).
     {
       const ua = req.headers.get('user-agent');
-      const visto = req.headers.get('cf-connecting-ip')?.trim() ?? '';
-      const ip = isIpLiteral(visto) ? visto : '0.0.0.0';
-      const semIp = ip === '0.0.0.0';
-      let leitura: LeituraLogin = { ip: semIp ? null : ip, pais: paisDaBorda(req.headers), paisNome: '', regiao: '', cidade: '', userAgent: ua };
-      let decisao = await decidirAcessoDoLogin(supabaseAdmin, userId, leitura);
-      if (decisao.permitido && !leitura.pais && !semIp) {
+      const visto = (req.headers.get('cf-connecting-ip') ?? '').trim();
+      const ip = isIpLiteral(visto) ? visto : null;
+      const clienteTravas: ClienteLogin = supabaseAdmin;
+      let leitura: LeituraLogin = { ip, pais: paisDaBorda(req.headers), paisNome: '', regiao: '', cidade: '', userAgent: ua };
+      let decisao = await decidirAcessoDoLogin(clienteTravas, userId, leitura);
+      if (decisao.permitido && !leitura.pais && ip) {
         const provedor = await paisPorProvedor(ip, Deno.env.get('IP_API_KEY'));
         if (provedor) {
           leitura = { ...leitura, pais: provedor.pais, paisNome: provedor.nome, regiao: provedor.regiao, cidade: provedor.cidade };
-          decisao = await decidirAcessoDoLogin(supabaseAdmin, userId, leitura);
+          decisao = await decidirAcessoDoLogin(clienteTravas, userId, leitura);
         }
       }
-      await registrarAcessoDoLogin(supabaseAdmin, decisao, { userId, email: null }, leitura).catch((erro) =>
+      await registrarAcessoDoLogin(clienteTravas, decisao, { userId, email: null }, leitura).catch((erro) =>
         console.error('webauthn-authenticate: falha ao registrar log de acesso', erro));
       if (!decisao.permitido) {
         const status = decisao.motivo === 'ACCESS_CHECK_UNAVAILABLE' ? 503 : 403;
