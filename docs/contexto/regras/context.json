@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "70e21e2931700698030ebb5216fbe6718c85f7c1",
+  "sha": "6654f8da89a297353ea2f504c1e58b47df4e3dbb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 11:26 UTC",
+  "generated_at": "2026-12-31 11:36 UTC",
   "files_total": 2615,
   "code_files": 2326,
-  "code_lines": 290927
+  "code_lines": 290936
  },
  "version": "1.3.2",
- "facts_hash": "95fc488bc280a147",
+ "facts_hash": "aad69172b18a737d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42886,7 +42886,7 @@
      "get_queue_stats",
      "minha_equipe"
     ],
-    "deps_count": 82
+    "deps_count": 80
    },
    {
     "path": "",
@@ -48358,7 +48358,7 @@
   {
    "module": "src/lib",
    "files": 191,
-   "lines": 21869,
+   "lines": 21870,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48528,7 +48528,7 @@
   {
    "module": "src/pages",
    "files": 179,
-   "lines": 27969,
+   "lines": 27977,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -86725,7 +86725,7 @@
    },
    {
     "file": "src/lib/__tests__/dashboard-integration.test.ts",
-    "name": "imports memoized CallVolumeChart"
+    "name": "loads memoized CallVolumeChart on demand"
    },
    {
     "file": "src/lib/__tests__/dashboard-integration.test.ts",
@@ -149310,12 +149310,12 @@
   },
   "src/lib/__tests__/dashboard-integration.test.ts": {
    "path": "src/lib/__tests__/dashboard-integration.test.ts",
-   "lines": 186,
+   "lines": 187,
    "is_test": true,
    "tests": [
     "Dashboard Integration: All improvements present in Index.tsx",
     "imports memoized StatsCard",
-    "imports memoized CallVolumeChart",
+    "loads memoized CallVolumeChart on demand",
     "imports SectionBoundary",
     "every section is wrapped in SectionBoundary",
     "uses semantic <main> element",
@@ -152967,7 +152967,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 192,
+   "lines": 200,
    "exports": [
     "default Index"
    ],
@@ -171809,10 +171809,20 @@
   }
  },
  "git": {
-  "sha": "70e21e2931700698030ebb5216fbe6718c85f7c1",
+  "sha": "6654f8da89a297353ea2f504c1e58b47df4e3dbb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6654f8d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)",
+    "files": [
+     "src/lib/__tests__/dashboard-integration.test.ts",
+     "src/pages/Index.tsx"
+    ]
+   },
    {
     "sha": "70e21e2",
     "date": "2026-12-31",
@@ -172471,17 +172481,6 @@
      "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
      "supabase/voltas/20261227_vinculos.sql"
     ]
-   },
-   {
-    "sha": "a04f763",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix: lead captado mantem a protecao da 120000 (a 153000 desfazia a #1014) (#1018)",
-    "files": [
-     "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
-     "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
-     "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -172542,6 +172541,10 @@
     3
    ],
    [
+    "src/pages/Index.tsx",
+    2
+   ],
+   [
     "src/components/notifications/UnifiedNotificationDropdown.tsx",
     2
    ],
@@ -172559,10 +172562,6 @@
    ],
    [
     "src/hooks/useHoldMetrics.ts",
-    2
-   ],
-   [
-    "src/components/accounts/ChurnSignalsPanel.tsx",
     2
    ]
   ]

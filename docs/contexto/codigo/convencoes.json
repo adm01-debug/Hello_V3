@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)",
    "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)",
    "fix(seguranca): auto-discar sai da URL e vira estado da navegacao (E527 52) (#1052)",
    "perf(hooks): bloqueios e espera derivam em useMemo (E527 46 e 47) (#1051)",
-   "fix(chamada): relogio da duracao sai do estado global (E527 50) (#1050)",
-   "fix(videoconferencia): so abre link de reuniao http(s) (E527 53) (#1048)"
+   "fix(chamada): relogio da duracao sai do estado global (E527 50) (#1050)"
   ]
  },
  "pr_template": null,

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "70e21e2931700698030ebb5216fbe6718c85f7c1",
+  "commit": "6654f8da89a297353ea2f504c1e58b47df4e3dbb",
   "branch": "main",
-  "data_commit": "2026-12-31T08:20:15-03:00",
+  "data_commit": "2026-12-31T11:34:22Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6654f8d",
+    "data": "2026-12-31",
+    "assunto": "perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)"
+   },
    {
     "sha": "70e21e2",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "158681f",
     "data": "2026-12-31",
     "assunto": "chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)"
-   },
-   {
-    "sha": "903401b",
-    "data": "2026-12-31",
-    "assunto": "docs: plano de 200 etapas do que foi planejado e não executado (#1029)"
    }
   ],
-  "arquivos_mudados_7d": 884,
+  "arquivos_mudados_7d": 885,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 94
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 78
+    "mudancas": 95
    },
    {
     "pasta": "src/components/ui",
     "mudancas": 78
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 77
    },
    {
     "pasta": "src/components/calls",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2568,
   "arquivos_codigo": 1759,
-  "linhas_codigo": 234524,
+  "linhas_codigo": 234533,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "src/lib": {
    "arquivos": 191,
-   "linhas": 21869
+   "linhas": 21870
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27969
+   "linhas": 27977
   },
   "src/routes": {
    "arquivos": 5,

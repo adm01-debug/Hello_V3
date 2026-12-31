@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
-  "lazy": 118
+  "lazy": 120
  },
  "urls": [
   {
@@ -6715,6 +6715,7 @@
   "CallLibrary": "src/pages/CallLibrary.tsx",
   "CallPark": "src/pages/CallPark.tsx",
   "CallQueues": "src/pages/CallQueues.tsx",
+  "CallVolumeChart": "src/components/dashboard/CallVolumeChart.tsx",
   "Callbacks": "src/pages/Callbacks.tsx",
   "Calls": "src/pages/Calls.tsx",
   "ChatWidget": "src/pages/ChatWidget.tsx",
@@ -6741,6 +6742,7 @@
   "HoldAlertSettings": "src/pages/HoldAlertSettings.tsx",
   "HoldAlerts": "src/pages/HoldAlerts.tsx",
   "HoldMetrics": "src/pages/HoldMetrics.tsx",
+  "HoldTrendChart": "src/components/dashboard/HoldTrendChart.tsx",
   "HotDesking": "src/pages/HotDesking.tsx",
   "IPWhitelist": "src/pages/IPWhitelist.tsx",
   "Inbox": "src/pages/Inbox.tsx",

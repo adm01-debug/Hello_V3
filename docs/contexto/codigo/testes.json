@@ -2957,9 +2957,8 @@
   {
    "arquivo": "src/lib/__tests__/dashboard-integration.test.ts",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 187,
    "testa": [
-    "src/components/dashboard/CallVolumeChart.tsx",
     "src/components/dashboard/StatsCard.tsx"
    ],
    "casos": 22
@@ -6307,7 +6306,6 @@
   "src/components/contacts/SavedFiltersBar.tsx": 1,
   "src/components/conversation-intelligence/BattleCardAlert.tsx": 1,
   "src/components/dashboard/ActiveCallsRealtime.tsx": 1,
-  "src/components/dashboard/CallVolumeChart.tsx": 1,
   "src/components/dashboard/HoldTrendChart.tsx": 1,
   "src/components/dashboard/RecentCalls.tsx": 1,
   "src/components/dashboard/StatsCard.tsx": 1,
