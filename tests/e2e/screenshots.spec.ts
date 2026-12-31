@@ -62,7 +62,8 @@ interface Captura {
 }
 
 const TELAS = [
-  { nome: 'discador', rota: '/' },
+  // Achado 39: a raiz virou a landing publica; o discador mora em /dashboard.
+  { nome: 'discador', rota: '/dashboard' },
   { nome: 'central-chamadas', rota: '/calls' },
   { nome: 'historico', rota: '/history' },
   { nome: 'fila', rota: '/queue-dashboard' },
