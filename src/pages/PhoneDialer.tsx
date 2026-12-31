@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Sparkles, Radio, Headphones, MessageCircle, Keyboard } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -52,6 +52,7 @@ const STATUS_LABEL: Record<string, string> = {
 const PhoneDialer = () => {
   usePageTitle('Discador');
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const call = useCallContext();
   // Achado 50: o relogio do mostrador vive aqui, nao no estado global de chamadas.
@@ -206,7 +207,10 @@ const PhoneDialer = () => {
     call.updateCallStatus('active', current.id);
   }, [sip.status, current?.id, current?.status, current?.channel, call]);
 
-  // Discagem pedida por outra tela (contato, retorno de ligacao): /?number=...&nome=...&auto=1
+  // Discagem pedida por outra tela (contato, retorno de ligacao): a URL leva so
+  // numero e nome; quem manda discar de verdade e `state.autoDial`, que so a
+  // navegacao do proprio app consegue criar (achado 52 - link externo nao disca).
+  const autoDialPedido = Boolean((location.state as { autoDial?: boolean } | null)?.autoDial);
   const prefillConsumidoRef = useRef(false);
   useEffect(() => {
     if (prefillConsumidoRef.current) return;
@@ -215,10 +219,10 @@ const PhoneDialer = () => {
     prefillConsumidoRef.current = true;
     const nome = searchParams.get('nome') ?? undefined;
     setInput(sanitizeDialInput(number));
-    if (searchParams.get('auto') === '1') void startCall(number, nome);
+    if (autoDialPedido) void startCall(number, nome);
     // Tira os parametros da URL: F5 ou re-render nao rediscam.
     setSearchParams({}, { replace: true });
-  }, [searchParams, setSearchParams, startCall]);
+  }, [searchParams, setSearchParams, startCall, autoDialPedido]);
 
   const handleVoiceIntent = useCallback(
     (intent: VoiceIntent) => {
