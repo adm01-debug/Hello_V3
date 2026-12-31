@@ -47,10 +47,13 @@ export function RecommendationInsightsCard({ period = 'week' }: Props) {
   }, [data]);
 
   const heatmapByDow = useMemo(() => {
+    // Sempre 24 colunas por dia: celulas ausentes no payload viram 0 na hora certa,
+    // senao a linha encolhe e os quadrados ficam embaixo do horario errado.
     const grid: Record<number, Array<{ hour: number; count: number }>> = {};
-    for (let d = 0; d < 7; d++) grid[d] = [];
-    (data?.heatmap ?? []).forEach(c => grid[c.dow]?.push({ hour: c.hour, count: c.count }));
-    Object.values(grid).forEach(row => row.sort((a, b) => a.hour - b.hour));
+    for (let d = 0; d < 7; d++) grid[d] = Array.from({ length: 24 }, (_, hour) => ({ hour, count: 0 }));
+    (data?.heatmap ?? []).forEach(c => {
+      if (grid[c.dow] && c.hour >= 0 && c.hour < 24) grid[c.dow][c.hour] = { hour: c.hour, count: c.count };
+    });
     return grid;
   }, [data]);
 
@@ -93,7 +96,13 @@ export function RecommendationInsightsCard({ period = 'week' }: Props) {
 
   const openHistory = () => {
     const trigger = document.querySelector<HTMLButtonElement>('[data-rec-history-trigger]');
-    trigger?.click();
+    if (!trigger) {
+      // O gatilho vive dentro do painel de recomendacoes, que some quando a
+      // consulta dele falha: sem aviso o botao parecia travado.
+      toast.error('Historico indisponivel: o painel de recomendacoes nao carregou.');
+      return;
+    }
+    trigger.click();
   };
 
   return (
