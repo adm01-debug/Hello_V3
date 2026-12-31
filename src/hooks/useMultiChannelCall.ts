@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef, useEffect, useMemo } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
@@ -436,14 +436,30 @@ export function useMultiChannelCall(preDialCheck?: PreDialCheck) {
     return () => { stopAllTimers(); if (conferenceDurationRef.current) clearInterval(conferenceDurationRef.current); };
   }, [stopAllTimers]);
 
-  return {
-    activeChannel, currentCall, activeCalls, activeCallId, callHistory, channels, conference,
+  // Achado 50: o relogio de 1 s reescrevia `activeCalls` inteiro e o objeto do
+  // contexto era literal novo a cada render, entao todo consumidor (barra de
+  // chamada, discador, softphone, SIP, preditivo) redesenhava 1x por segundo
+  // so para trocar o mostrador de segundos durante a chamada inteira.
+  // A lista entregue ao contexto troca somente quando um campo que nao seja o
+  // contador muda; quem mostra a duracao usa `useDuracaoDaChamada`.
+  const chamadasSemRelogio = useMemo(
+    () => activeCalls.map(({ duration: _duration, ...resto }) => resto as CallSession),
+    [activeCalls],
+  );
+  const conferenciaSemRelogio = useMemo(
+    () => (conference ? { ...conference, duration: 0 } : null),
+    [conference],
+  );
+
+  return useMemo(() => ({
+    activeChannel, currentCall, activeCalls: chamadasSemRelogio, activeCallId, callHistory, channels,
+    conference: conferenciaSemRelogio,
     isInCall: activeCalls.length > 0, canAddCall: activeCalls.length < limiteDeChamadas, maxCalls: limiteDeChamadas,
     setActiveChannel, initiateCall, switchToCall, updateCallStatus, endCall, endAllCalls,
     toggleMute, toggleHold, toggleRecording, addTranscript, configureChannel, getCallById,
     startConference, addToConference, removeFromConference, endConference, getCallsAvailableForConference, toggleConferenceRecording,
     transferCall, completeTransfer, cancelTransfer, setCallDbSession,
-    // Passthrough de useCallSession para consumo via CallContext (evita múltiplas instâncias)
+    // Passthrough de useCallSession para consumo via CallContext (evita multiplas instancias)
     currentSession, endDbSession: endSession, addCallAnalysis, addDbTranscript,
-  };
+  }), [activeChannel, currentCall, chamadasSemRelogio, activeCallId, callHistory, channels, conferenciaSemRelogio, activeCalls, limiteDeChamadas, setActiveChannel, initiateCall, switchToCall, updateCallStatus, endCall, endAllCalls, toggleMute, toggleHold, toggleRecording, addTranscript, configureChannel, getCallById, startConference, addToConference, removeFromConference, endConference, getCallsAvailableForConference, toggleConferenceRecording, transferCall, completeTransfer, cancelTransfer, setCallDbSession, currentSession, endSession, addCallAnalysis, addDbTranscript]);
 }

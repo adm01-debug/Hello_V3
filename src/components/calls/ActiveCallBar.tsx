@@ -18,6 +18,7 @@ import { LiveTranscription } from '@/components/calls/LiveTranscription';
 import { NextBestActionPanel } from '@/components/calls/NextBestActionPanel';
 import { CrmSuggestionsCard } from '@/components/calls/CrmSuggestionsCard';
 import { useCallContext } from '@/contexts/CallContext';
+import { useDuracaoDaChamada } from '@/hooks/useDuracaoDaChamada';
 import { useLiveAssist } from '@/hooks/useLiveAssist';
 import { useLiveVoiceVerification } from '@/hooks/useVoiceBiometrics';
 import { useContacts } from '@/hooks/useContacts';
@@ -58,7 +59,8 @@ export function ActiveCallBar() {
   const { activeCalls, activeCallId, endCall, toggleHold, toggleMute, currentSession, endDbSession, addCallAnalysis, addDbTranscript } = useCallContext();
   // call é derivado do contexto compartilhado — sem estado local
   const rawCall = activeCalls.find(c => c.id === activeCallId) ?? null;
-  const duration = rawCall?.duration ?? 0;
+  // Achado 50: o relogio vive aqui, nao no contexto compartilhado.
+  const duration = useDuracaoDaChamada(rawCall?.startedAt);
   const { findOrCreateContact, addContactInteraction } = useContacts();
   const { analyze: analyzeLive } = useLiveAssist(currentSession?.id);
   // E155: verificação de voz ao vivo — o veredito vale só para a sessão atual
