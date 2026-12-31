@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Calendar, CalendarDays, Plus, CheckCircle2, XCircle, Clock3, Pencil } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { toast } from 'sonner';
@@ -185,7 +186,26 @@ export default function Scheduling() {
                               <Button variant="ghost" size="sm" className="h-6 flex-1" onClick={() => handleEdit(s)}>
                                 <Pencil className="h-3 w-3 mr-1" />Editar
                               </Button>
-                              <Button variant="ghost" size="sm" className="h-6 flex-1 text-destructive" onClick={() => deleteShift(s.id)}>Remover</Button>
+                              {/* Achado 37: turno apagado nao volta; confirma antes e sobe o alvo de toque. */}
+                              <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                  <Button variant="ghost" size="sm" className="h-9 flex-1 text-destructive">Remover</Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle>Remover este turno?</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                      O turno de {s.agent_name} sai da escala da semana e nao pode ser desfeito.
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter>
+                                    <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                    <AlertDialogAction onClick={() => deleteShift(s.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                                      Remover
+                                    </AlertDialogAction>
+                                  </AlertDialogFooter>
+                                </AlertDialogContent>
+                              </AlertDialog>
                             </div>
                           </div>
                         ))}
