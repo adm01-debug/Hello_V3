@@ -51,8 +51,8 @@ begin
 
   -- ---- 1. a configuracao que vai ao ar ------------------------------------------
   perform pg_temp.cobrar('padrao 20', (public.ia_reservar('ia-teste-padrao') ->> 'teto')::int, 20);
-  perform pg_temp.cobrar('ao vivo 100', (select string_agg(public.ia_reservar(f) ->> 'teto', ',')
-    from unnest(array['analyze-live-utterance','realtime-analysis','translate-utterance']) f), '100,100,100');
+  perform pg_temp.cobrar('ao vivo, chatbot e WhatsApp 100', (select string_agg(public.ia_reservar(f) ->> 'teto', ',')
+    from unnest(array['analyze-live-utterance','realtime-analysis','translate-utterance','chatbot-respond','whatsapp-rewrite']) f), '100,100,100,100,100');
 
   -- ---- 2. conta, barra no teto e avisa uma vez ------------------------------------
   update public.system_settings set value = '{"padrao": 3, "funcoes": {"ia-teste-zero": 0}}' where key = 'ia_teto_diario';
