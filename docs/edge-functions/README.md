@@ -77,7 +77,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `global-load-test` | — | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `ALLOW_LOAD_TEST` | 155 |
 | `health-check` | Health check consolidado — endpoint publico de status dos componentes (so leitura agregada) | publico | — | — | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 195 |
 | `ldap-sync` | — | publico | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `LDAP_ALLOW_SELF_SIGNED` | 381 |
-| `login-attempt` | — | publico | — | sim | sim | src 5 / mig 0 / edge 1 / e2e 1 | — | 155 |
+| `login-attempt` | — | publico | — | sim | sim | src 5 / mig 0 / edge 2 / e2e 1 | `IP_API_KEY` | 217 |
 | `notify-blocked-ip` | — | publico | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `ADMIN_EMAIL`, `FROM_EMAIL`, `RESEND_API_KEY` | 228 |
 | `notify-new-device` | — | publico | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `FROM_EMAIL`, `RESEND_API_KEY` | 261 |
 | `ocr-virtual-fax` | `Deno.serve` no lugar do `serve` do std: o harness de teste (`capturarHandler`) so | autenticado | — | sim | sim | src 2 / mig 0 / edge 2 / e2e 0 | `OPENROUTER_API_KEY` | 135 |
@@ -101,8 +101,8 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `translate-summary` | — | publico | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 98 |
 | `translate-utterance` | — | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 89 |
 | `turn-credentials` | TURN credentials — credencial efemera para o relay do softphone (etapa 024). | publico | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `TURN_SHARED_SECRET`, `TURN_URL` | 64 |
-| `validate-geo` | — | autenticado | — | — | sim | src 2 / mig 0 / edge 0 / e2e 0 | `IP_API_KEY` | 223 |
-| `validate-ip` | — | publico | — | — | — | src 3 / mig 0 / edge 0 / e2e 1 | — | 109 |
+| `validate-geo` | — | autenticado | — | — | sim | src 2 / mig 0 / edge 3 / e2e 0 | `IP_API_KEY` | 223 |
+| `validate-ip` | — | publico | — | — | — | src 3 / mig 0 / edge 4 / e2e 1 | — | 109 |
 | `verify-voice` | — | publico | — | sim | sim | src 3 / mig 0 / edge 0 / e2e 0 | — | 101 |
 | `voice-command` | — | publico | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 91 |
 | `voice-transcribe` | — | autenticado | — | — | — | src 2 / mig 0 / edge 0 / e2e 0 | `ELEVENLABS_API_KEY` | 135 |
@@ -126,7 +126,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voip-trunks-healthcheck` | — | header-only | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `FAILOVER_NOTIFY_TOKEN` | 393 |
 | `voip-trunks-manage` | — | publico | — | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 205 |
 | `wavoip-call` | edge-stub-ok: NÃO implementa a API Wavoip — e não finge que implementa. | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 66 |
-| `webauthn-authenticate` | — | publico | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `WEBAUTHN_ALLOWED_ORIGINS` | 233 |
+| `webauthn-authenticate` | — | publico | — | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | `IP_API_KEY`, `WEBAUTHN_ALLOWED_ORIGINS` | 265 |
 | `webauthn-challenge` | Emite o desafio de autenticacao WebAuthn para um login SEM sessao ativa. | publico | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 138 |
 | `webhook-handler` | — | publico | — | sim | — | src 2 / mig 0 / edge 2 / e2e 0 | — | 239 |
 | `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | — | sim | — | src 0 / mig 0 / edge 3 / e2e 0 | — | 311 |
