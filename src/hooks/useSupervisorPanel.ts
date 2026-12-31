@@ -1,4 +1,4 @@
- import { useEffect, useState } from 'react';
+ import { useEffect, useState, useRef } from 'react';
  import { formatDuration } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
@@ -68,6 +68,8 @@ export interface SupervisorQueueMetrics {
 }
 
 export function useSupervisorPanel() {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const [activeCalls, setActiveCalls] = useState<ActiveCall[]>([]);
   const [selectedCall, setSelectedCall] = useState<ActiveCall | null>(null);
   const [whisperMessage, setWhisperMessage] = useState('');
@@ -193,7 +195,7 @@ export function useSupervisorPanel() {
 
   useEffect(() => {
     fetchActiveCalls(); fetchActiveBargeIn(); fetchQueueMetrics();
-    const channel = supabase.channel('supervisor-panel-updates')
+    const channel = supabase.channel(`supervisor-panel-updates-${idInstancia.current}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'call_sessions' }, () => { fetchActiveCalls(); fetchQueueMetrics(); })
       .on('postgres_changes', { event: '*', schema: 'public', table: 'barge_in_sessions' }, () => fetchActiveBargeIn())
       .subscribe();

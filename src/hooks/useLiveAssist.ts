@@ -35,6 +35,8 @@ interface AnalyzeArgs {
 
 /** Hook do agente: analisa em tempo real e expõe sinais ao vivo. */
 export function useLiveAssist(callSessionId?: string) {
+  // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const queryClient = useQueryClient();
   const lastAnalysisAt = useRef<number>(0);
   const lastWordCount = useRef<number>(0);
@@ -63,7 +65,7 @@ export function useLiveAssist(callSessionId?: string) {
   useEffect(() => {
     if (!callSessionId) return;
     const channel = supabase
-      .channel(`live-assist-${callSessionId}`)
+      .channel(`live-assist-${callSessionId}-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {
