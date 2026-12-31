@@ -15,7 +15,7 @@
  
  const steps = [
    {
-     title: 'Bem-vindo ao VoIP Panel 10/10',
+     title: 'Bem-vindo ao CallCenter Pro 10/10',
      description: 'Sua plataforma definitiva para gestão de atendimento. Vamos fazer um tour rápido?',
      icon: Bot,
      color: 'text-primary-text'

@@ -768,5 +768,7 @@
     .card-shine::before { display: none; }
     .stagger-section > * { animation: none; }
     .page-enter, .step-pop, .nav-progress-fade, .nav-progress-grow { animation: none; }
+    /* Utilitarias nativas do Tailwind: sem isso o alerta continua piscando e o fundo do assistente de voz pulsa em tela cheia. */
+    .animate-pulse, .animate-bounce, .animate-ping { animation: none; }
   }
 }
