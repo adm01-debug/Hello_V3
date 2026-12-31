@@ -8,7 +8,9 @@ export default {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      // Achado 54: 2rem fixos comiam 64 px dos 360 px do celular. O respiro
+      // agora cresce com a tela.
+      padding: { DEFAULT: "1rem", sm: "1.5rem", lg: "2rem" },
       screens: {
         "2xl": "1400px",
       },

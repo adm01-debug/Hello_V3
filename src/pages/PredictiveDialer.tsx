@@ -73,9 +73,10 @@ export default function PredictiveDialer() {
             Meta Anatel: abandono &lt; 3%.
           </p>
         </div>
-        <div className="flex gap-2 items-center">
+        {/* Achado 54: seletor de 260 px + botao nao cabiam ao lado em 360 px. */}
+        <div className="flex flex-wrap gap-2 items-center">
           <Select value={selectedId ?? ''} onValueChange={setSelectedId}>
-            <SelectTrigger className="w-[260px]">
+            <SelectTrigger className="w-full sm:w-[260px]">
               <SelectValue placeholder="Selecione a campanha" />
             </SelectTrigger>
             <SelectContent>
