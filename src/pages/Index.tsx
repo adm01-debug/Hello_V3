@@ -100,7 +100,9 @@ const Index = () => {
         }
         actions={
           <div className="flex items-center gap-2">
-            <div className="hidden lg:flex items-center gap-2 mr-2 border-r border-border/30 pr-2">
+            {/* E527 39: xl (nao lg) ? a partir de 768px a biblioteca + Customizar + Sincronizar
+                passavam da borda; abaixo disso as acoes ficam no menu da Biblioteca. */}
+            <div className="hidden xl:flex items-center gap-2 mr-2 border-r border-border/30 pr-2">
               <WidgetLibrary layout={layout} toggleWidget={toggleWidget} />
             </div>
             <Button variant={isEditing ? 'premium' : 'glass'} size="sm" onClick={() => setIsEditing(!isEditing)} className="gap-2 shadow-neon-glow">

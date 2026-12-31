@@ -32,7 +32,9 @@
        ref={setNodeRef}
        style={style}
        className={cn(
-         "relative transition-all duration-200",
+         // E527 39: min-w-0 impede que o grafico (largura minima do recharts) dilate a
+        // coluna do grid e jogue a tela inteira para fora no celular.
+        "relative min-w-0 transition-all duration-200",
          isDragging && "z-50 opacity-50 scale-[1.02]",
          isEditing && "ring-2 ring-primary/20 rounded-xl p-1",
          className
