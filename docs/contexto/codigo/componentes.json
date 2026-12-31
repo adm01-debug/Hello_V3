@@ -2647,7 +2647,7 @@
     "AchievementCelebration"
    ],
    "export_default": null,
-   "linhas": 179,
+   "linhas": 203,
    "dominio": "components/gamification",
    "hooks_locais": [],
    "tabelas": [],
@@ -2834,7 +2834,7 @@
     "AppSidebar"
    ],
    "export_default": null,
-   "linhas": 397,
+   "linhas": 403,
    "dominio": "components/layout",
    "hooks_locais": [
     "useAuthContext",
@@ -5882,7 +5882,7 @@
     "CallFlowDesigner"
    ],
    "export_default": "CallFlowDesigner",
-   "linhas": 372,
+   "linhas": 378,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -6380,7 +6380,7 @@
     "Knowledge"
    ],
    "export_default": "Knowledge",
-   "linhas": 371,
+   "linhas": 375,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -6792,7 +6792,7 @@
     "QRProvisioning"
    ],
    "export_default": "QRProvisioning",
-   "linhas": 322,
+   "linhas": 327,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -7536,7 +7536,7 @@
     "VoicemailPage"
    ],
    "export_default": "VoicemailPage",
-   "linhas": 214,
+   "linhas": 239,
    "dominio": "pages",
    "hooks_locais": [
     "useDebouncedSearchParam",

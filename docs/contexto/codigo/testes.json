@@ -1739,12 +1739,12 @@
   {
    "arquivo": "src/hooks/__tests__/useHoldReminder.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 160,
    "testa": [
     "src/hooks/useHoldReminder.ts",
     "src/hooks/useMultiChannelCall.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/hooks/__tests__/useHoldSoundAlert.coverage.test.tsx",

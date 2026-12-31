@@ -516,7 +516,7 @@
    "papeis": [
     "button"
    ],
-   "usado_por": 8,
+   "usado_por": 12,
    "usado_por_modulos": [
     "components/agent",
     "components/call-history",
@@ -525,7 +525,8 @@
     "components/conversation-intelligence",
     "components/dialer",
     "components/notifications",
-    "components/supervisor"
+    "components/supervisor",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false

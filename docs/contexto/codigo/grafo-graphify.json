@@ -4,11 +4,11 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "9b0db30c1e0df35cd47dbe4a0d7561b71d859ecf",
+ "commit_do_grafo": "e1799ad9b6ffd7e6260f463214df2933cdc8c2e0",
  "grafo_atual": true,
  "nos": 15051,
- "arestas": 37079,
- "comunidades_total": 1352,
+ "arestas": 37087,
+ "comunidades_total": 1351,
  "relacoes": {
   "calls": 3581,
   "cites": 17,
@@ -16,8 +16,8 @@
   "defines": 24,
   "dynamic_import": 248,
   "implements": 1,
-  "imports": 9180,
-  "imports_from": 8156,
+  "imports": 9184,
+  "imports_from": 8160,
   "indexes": 514,
   "indirect_call": 253,
   "inherits": 15,
@@ -29,7 +29,7 @@
   "triggers": 168
  },
  "origem": {
-  "EXTRACTED": 34379,
+  "EXTRACTED": 34387,
   "INFERRED": 2700
  },
  "comunidades": [
@@ -376,6 +376,23 @@
   },
   {
    "id": 21,
+   "nome": "ResetPassword.tsx",
+   "nos": 81,
+   "callables": 37,
+   "arquivos": 22,
+   "exemplos_arquivos": [
+    "docs/audit/2026-12-25/A-frontend.md",
+    "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
+    "src/components/auth/PasswordStrength.tsx",
+    "src/components/compliance/CallingHoursConfig.tsx",
+    "src/components/compliance/calling-hours/RegionFormDialog.tsx",
+    "src/components/compliance/calling-hours/RegionsTable.tsx",
+    "src/components/compliance/calling-hours/StatusCheckCard.tsx",
+    "src/components/compliance/calling-hours/types.ts"
+   ]
+  },
+  {
+   "id": 22,
    "nome": "safeFormatDistanceToNow",
    "nos": 81,
    "callables": 38,
@@ -392,7 +409,7 @@
    ]
   },
   {
-   "id": 22,
+   "id": 23,
    "nome": "gerar.mjs",
    "nos": 80,
    "callables": 14,
@@ -402,7 +419,7 @@
    ]
   },
   {
-   "id": 23,
+   "id": 24,
    "nome": "useQueueMetrics.ts",
    "nos": 77,
    "callables": 30,
@@ -419,7 +436,7 @@
    ]
   },
   {
-   "id": 24,
+   "id": 25,
    "nome": "useSLA.ts",
    "nos": 76,
    "callables": 43,
@@ -436,7 +453,7 @@
    ]
   },
   {
-   "id": 25,
+   "id": 26,
    "nome": "whatsapp-inbound/index.ts",
    "nos": 73,
    "callables": 42,
@@ -453,7 +470,7 @@
    ]
   },
   {
-   "id": 26,
+   "id": 27,
    "nome": "health-check/index.ts",
    "nos": 72,
    "callables": 41,
@@ -470,7 +487,7 @@
    ]
   },
   {
-   "id": 27,
+   "id": 28,
    "nome": "generate.py",
    "nos": 71,
    "callables": 63,
@@ -480,7 +497,7 @@
    ]
   },
   {
-   "id": 28,
+   "id": 29,
    "nome": "VinculosPessoas.tsx",
    "nos": 71,
    "callables": 32,
@@ -497,7 +514,7 @@
    ]
   },
   {
-   "id": 29,
+   "id": 30,
    "nome": "useDNCCompliance.ts",
    "nos": 69,
    "callables": 42,
@@ -514,7 +531,7 @@
    ]
   },
   {
-   "id": 30,
+   "id": 31,
    "nome": "useContacts",
    "nos": 68,
    "callables": 19,
@@ -531,7 +548,7 @@
    ]
   },
   {
-   "id": 31,
+   "id": 32,
    "nome": "numeric-body-schemas.ts",
    "nos": 63,
    "callables": 27,
@@ -548,7 +565,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 33,
    "nome": "package.json",
    "nos": 62,
    "callables": 0,
@@ -560,7 +577,7 @@
    ]
   },
   {
-   "id": 33,
+   "id": 34,
    "nome": "useRecordings.ts",
    "nos": 62,
    "callables": 41,
@@ -577,30 +594,13 @@
    ]
   },
   {
-   "id": 34,
+   "id": 35,
    "nome": "dependencies",
    "nos": 60,
    "callables": 0,
    "arquivos": 1,
    "exemplos_arquivos": [
     "package.json"
-   ]
-  },
-  {
-   "id": 35,
-   "nome": "ResetPassword.tsx",
-   "nos": 59,
-   "callables": 21,
-   "arquivos": 17,
-   "exemplos_arquivos": [
-    "docs/audit/2026-12-25/A-frontend.md",
-    "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
-    "src/components/auth/PasswordStrength.tsx",
-    "src/components/ui/card.tsx",
-    "src/lib/schema.ts",
-    "src/lib/validation/contact-schema.ts",
-    "src/pages/ForgotPassword.tsx",
-    "src/pages/Marketplace.tsx"
    ]
   },
   {
@@ -2557,7 +2557,7 @@
   "src/components/coaching/CoachingCopilotCard.tsx": "lucide-react",
   "src/components/coaching/CoachingPanel.tsx": "usePageTitle",
   "src/components/coaching/__tests__/CoachingAssignmentsPanel.rules.test.tsx": "useAdherence",
-  "src/components/compliance/CallingHoursConfig.tsx": "CallingHoursConfig.tsx",
+  "src/components/compliance/CallingHoursConfig.tsx": "ResetPassword.tsx",
   "src/components/compliance/ComplianceRulesPanel.tsx": "useAdherence",
   "src/components/compliance/ComplianceSettings.tsx": "useDNCCompliance.ts",
   "src/components/compliance/ConsentHistoryViewer.tsx": "usePageTitle",
@@ -2565,10 +2565,10 @@
   "src/components/compliance/DNCListManager.tsx": "usePageTitle",
   "src/components/compliance/HolidaysManager.tsx": "usePageTitle",
   "src/components/compliance/__tests__/HolidaysManager.confirm.test.tsx": "vitest",
-  "src/components/compliance/calling-hours/RegionFormDialog.tsx": "CallingHoursConfig.tsx",
-  "src/components/compliance/calling-hours/RegionsTable.tsx": "CallingHoursConfig.tsx",
-  "src/components/compliance/calling-hours/StatusCheckCard.tsx": "CallingHoursConfig.tsx",
-  "src/components/compliance/calling-hours/types.ts": "CallingHoursConfig.tsx",
+  "src/components/compliance/calling-hours/RegionFormDialog.tsx": "ResetPassword.tsx",
+  "src/components/compliance/calling-hours/RegionsTable.tsx": "ResetPassword.tsx",
+  "src/components/compliance/calling-hours/StatusCheckCard.tsx": "ResetPassword.tsx",
+  "src/components/compliance/calling-hours/types.ts": "ResetPassword.tsx",
   "src/components/compliance/calling-hours/useCallingHoursManager.ts": "supabase/client.ts",
   "src/components/compliance/dnc/AddDNCDialog.tsx": "react",
   "src/components/compliance/dnc/DNCStats.tsx": "lucide-react",

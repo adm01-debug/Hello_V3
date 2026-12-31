@@ -1125,8 +1125,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 16
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
@@ -3024,10 +3026,11 @@
    "flags": [],
    "papeis": [
     "admin",
+    "button",
     "status",
     "supervisor"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,
@@ -3861,8 +3864,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 11
+   "papeis": [
+    "button"
+   ],
+   "arquivos_puxados": 12
   },
   {
    "protegida": false,
@@ -5540,10 +5545,11 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "button",
     "searchbox",
     "status"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,

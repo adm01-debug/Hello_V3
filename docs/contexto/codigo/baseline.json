@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9b0db30c1e0df35cd47dbe4a0d7561b71d859ecf",
+  "commit": "e1799ad9b6ffd7e6260f463214df2933cdc8c2e0",
   "branch": "main",
-  "data_commit": "2026-12-31T04:21:16-03:00",
+  "data_commit": "2026-12-31T04:53:39-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "e1799ad",
+    "data": "2026-12-31",
+    "assunto": "fix(a11y-e-espera): teclado nos cartoes clicaveis, foco visivel no menu, conquista fechavel e alerta de espera que nunca"
+   },
    {
     "sha": "9b0db30",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "c82523f",
     "data": "2026-12-30",
     "assunto": "fix(ia): teto de requisicoes nas 11 edges que pagavam IA sem limite (G140) (#1013)"
-   },
-   {
-    "sha": "50a0925",
-    "data": "2026-12-30",
-    "assunto": "docs(garimpo): inventario das 6 fontes do Hello_V3 — 288 itens com veredito (#1010)"
    }
   ],
-  "arquivos_mudados_7d": 656,
+  "arquivos_mudados_7d": 660,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 93
+    "mudancas": 92
    },
    {
     "pasta": "src/components/ui",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 93
+    "mudancas": 92
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -282,7 +282,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
+    "arquivo": "src/pages/Knowledge.tsx",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2564,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234102,
+  "linhas_codigo": 234204,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50079
+   "linhas": 50109
   },
   "src/contexts": {
    "arquivos": 7,
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 54385
+   "linhas": 54417
   },
   "src/integrations": {
    "arquivos": 4,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27808
+   "linhas": 27848
   },
   "src/routes": {
    "arquivos": 5,
@@ -565,6 +565,10 @@
    "linhas": 410
   },
   {
+   "arquivo": "src/components/layout/AppSidebar.tsx",
+   "linhas": 403
+  },
+  {
    "arquivo": "scripts/ci/check-contratos-edge.mjs",
    "linhas": 400
   },
@@ -575,10 +579,6 @@
   {
    "arquivo": "src/components/calls/ActiveCallBar.tsx",
    "linhas": 398
-  },
-  {
-   "arquivo": "src/components/layout/AppSidebar.tsx",
-   "linhas": 397
   }
  ],
  "qualidade": {

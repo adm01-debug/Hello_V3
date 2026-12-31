@@ -1090,12 +1090,12 @@
     "ocorrencias": 23
    },
    {
-    "papel": "system",
-    "ocorrencias": 17
+    "papel": "button",
+    "ocorrencias": 18
    },
    {
-    "papel": "button",
-    "ocorrencias": 14
+    "papel": "system",
+    "ocorrencias": 17
    },
    {
     "papel": "supervisor",
@@ -1114,12 +1114,12 @@
     "ocorrencias": 6
    },
    {
-    "papel": "img",
+    "papel": "dialog",
     "ocorrencias": 5
    },
    {
-    "papel": "dialog",
-    "ocorrencias": 4
+    "papel": "img",
+    "ocorrencias": 5
    },
    {
     "papel": "article",
