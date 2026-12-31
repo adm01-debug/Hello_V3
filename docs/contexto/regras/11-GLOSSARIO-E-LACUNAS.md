@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a04f763a5f` · branch `main` · 2026-12-31 01:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab35e753d4` · branch `main` · 2026-12-31 01:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -287,6 +287,7 @@
 | `SlaBreachKind` (TS) | first_response \| resolution \| unknown |  | `src/hooks/useSLA.ts` |
 | `SipStatus` (TS) | disconnected \| connecting \| registered \| calling \| ringing \| active \| error |  | `src/hooks/useSipCall.ts` |
 | `TIME_OFF_TYPES` (TS) | { value: 'vacation', label: 'Férias' }, { value: 'day_off', label: 'Folga' }, { value: 'sick_leave', label: 'Atestado médico' }, { value: 'personal', label: 'Pessoal' }, |  | `src/hooks/useTimeOff.ts` |
+| `SituacaoVinculo` (TS) | completo \| falta_ramal \| falta_pessoa \| sem_vinculo \| desligado \| fora_do_dp |  | `src/hooks/useVinculosPessoas.ts` |
 | `AnomalyKind` (TS) | spike \| drift \| outage |  | `src/hooks/useVoipAnomalies.ts` |
 | `AnomalyMetric` (TS) | mos \| jitter \| volume |  | `src/hooks/useVoipAnomalies.ts` |
 | `QAPeriod` (TS) | day \| week \| month |  | `src/hooks/useVoipDiagnosticVoiceQA.ts` |
@@ -306,8 +307,7 @@
 | `VoipProvider` (TS) | nvoip \| directcall \| totalvoice \| generic \| wavoip |  | `src/hooks/useVoipTrunks.ts` |
 | `WavoipStatus` (TS) | disconnected \| connecting \| connected \| calling \| active \| error |  | `src/hooks/useWavoipCall.ts` |
 | `WEBHOOK_SECRETS_QUERY_KEY` (TS) | 'webhook-secrets' |  | `src/hooks/useWebhookSecrets.ts` |
-| `RewriteTone` (TS) | profissional \| amigavel \| conciso \| empatico |  | `src/hooks/useWhatsappRewrite.ts` |
-| … +61 linhas — lista completa em `context.json` | | | |
+| … +62 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -324,7 +324,6 @@
 
 | Tipo | Problema | Onde |
 |---|---|---|
-| status | valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/extensions/SeletorColaborador.tsx`<br>`compara:src/pages/Colaboradores.tsx` |
 | status | valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/extensions/SeletorColaborador.tsx`<br>`compara:src/pages/Colaboradores.tsx`<br>`escreve:src/hooks/useColaboradores.ts` |
 | status | valor `partial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/ldap/LDAPLogsTab.tsx`<br>`compara:src/pages/SecurityReport.tsx` |
 | status | valor `verified` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auth/ReauthDialog.tsx`<br>`compara:src/hooks/useMFA.ts`<br>`compara:src/pages/TwoFactorAuth.tsx`<br>`compara:src/pages/two-factor/DevicesCard.tsx` |
@@ -357,15 +356,15 @@
 | status | valor `created` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/auto-scorecard/index.ts` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/health-check/index.ts` |
 | status | valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/wavoip-call/index.ts` |
+| status | valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRecordings.ts`<br>`compara:src/pages/Recordings.tsx` |
+| status | valor `recusada` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/index.ts`<br>`escreve:supabase/functions/transcribe-recording/transcrever.ts` |
+| status | valor `configuracao_invalida` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/transcrever.ts` |
+| status | valor `reservada` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/transcrever.ts` |
 | status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/layout/AppSidebar.tsx`<br>`compara:src/components/ui/sidebar.tsx` |
 | status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
 | status | valor `succeeded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCallMediaInfo.ts` |
 | status | valor `suspended` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useCriticalAlertNotifications.ts`<br>`compara:src/hooks/useHoldSoundAlert.ts`<br>`compara:src/lib/call-audio.ts`<br>`compara:src/lib/incoming-call-alert.ts` |
 | status | valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useContactInsights.ts` |
-| status | valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRecordings.ts`<br>`compara:src/pages/Recordings.tsx` |
-| status | valor `recusada` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/index.ts`<br>`escreve:supabase/functions/transcribe-recording/transcrever.ts` |
-| status | valor `configuracao_invalida` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/transcrever.ts` |
-| status | valor `reservada` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/transcrever.ts` |
 | coluna | coluna `adherence_percent` usada no código não existe no schema de `agent_weekly_stats` |  |
 | coluna | coluna `avg_call_score` usada no código não existe no schema de `agent_weekly_stats` |  |
 | coluna | coluna `agent_id` usada no código não existe no schema de `agent_shifts` |  |
@@ -434,6 +433,7 @@
 | rpc | RPC `runtime_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `tools_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `transcricao_antiga` chamada mas não definida nas migrations/types | `src/components/recordings/TextoAntigo.tsx` |
+| rpc | RPC `vincular_login_ramal_pessoa` chamada mas não definida nas migrations/types | `src/hooks/useVinculosPessoas.ts` |
 | rpc | RPC `x` chamada mas não definida nas migrations/types | `scripts/inventario/gerar-rotas.mjs` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/inventario/gerar-banco.mjs` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `scripts/regras_negocio/generate.py` |

@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
-  "lazy": 116
+  "lazy": 117
  },
  "urls": [
   {
@@ -339,7 +339,9 @@
     "useQueryClient",
     "useRef",
     "useState",
-    "useVincularColaborador"
+    "useVincularColaborador",
+    "useVincularLogin",
+    "useVinculosPessoas"
    ],
    "hooks_locais": [
     "useAuth",
@@ -358,7 +360,9 @@
     "usePageTitle",
     "usePageVisibility",
     "usePermissions",
-    "useVincularColaborador"
+    "useVincularColaborador",
+    "useVincularLogin",
+    "useVinculosPessoas"
    ],
    "tabelas": [
     "agent_devices",
@@ -374,7 +378,8 @@
     "voip_trunks"
    ],
    "rpcs": [
-    "log_audit_event"
+    "log_audit_event",
+    "vincular_login_ramal_pessoa"
    ],
    "edges": [
     "login-attempt"
@@ -386,7 +391,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 50
+   "arquivos_puxados": 54
   },
   {
    "protegida": false,
@@ -6781,6 +6786,7 @@
   "Unauthorized": "src/pages/Unauthorized.tsx",
   "VerifyEmail": "src/pages/VerifyEmail.tsx",
   "VideoConference": "src/pages/VideoConference.tsx",
+  "VinculosPessoas": "src/components/admin/extensions/VinculosPessoas.tsx",
   "VirtualFax": "src/pages/VirtualFax.tsx",
   "VoiceQuality": "src/pages/admin/VoiceQuality.tsx",
   "VoiceSecurity": "src/pages/VoiceSecurity.tsx",

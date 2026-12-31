@@ -110,6 +110,20 @@
   "src/components/admin/extensions/StatCard.tsx": [
    "src/components/ui/card.tsx"
   ],
+  "src/components/admin/extensions/VinculosPessoas.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/hooks/useColaboradores.ts",
+   "src/hooks/useVinculosPessoas.ts",
+   "src/lib/safe-date.ts"
+  ],
   "src/components/admin/ldap/LDAPConfigTab.tsx": [
    "src/components/admin/ldap/types.ts",
    "src/components/ui/button.tsx",
@@ -3112,6 +3126,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useVinculosPessoas.ts": [
+   "src/hooks/useColaboradores.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useVirtualFaxOcr.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -4716,6 +4734,7 @@
    "src/components/admin/extensions/ExtensionsFilters.tsx",
    "src/components/admin/extensions/ExtensionsTable.tsx",
    "src/components/admin/extensions/StatCard.tsx",
+   "src/components/admin/extensions/VinculosPessoas.tsx",
    "src/components/auth/PermissionGate.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

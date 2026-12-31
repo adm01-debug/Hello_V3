@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 409,
+ "migrations": 410,
  "seeds": [],
  "avisos": [
   "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -273,6 +273,7 @@
   "validate_phone",
   "validate_queue_audio_slots",
   "validate_ring_group",
+  "vincular_login_ramal_pessoa",
   "voip_trunk_secret_delete",
   "voip_trunk_secret_read",
   "voip_trunk_secret_upsert",
@@ -3266,7 +3267,7 @@
    "indices": [],
    "fks": [],
    "criada_em": "20250102000000_hello_production.sql",
-   "usada_no_front": 15,
+   "usada_no_front": 16,
    "usada_em_edges": [
     "chat-widget-session",
     "generate-coaching",
@@ -22106,7 +22107,7 @@
     "id->auth"
    ],
    "criada_em": "20251224124237_40fde4e2-d0ab-4b62-8898-4171393988c4.sql",
-   "usada_no_front": 11,
+   "usada_no_front": 12,
    "usada_em_edges": [
     "data-lake-flush",
     "generate-coaching-track",
@@ -24484,6 +24485,11 @@
   },
   {
    "nome": "transcricao_reservar",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "vincular_login_ramal_pessoa",
    "definida": true,
    "usada_em": 1
   },

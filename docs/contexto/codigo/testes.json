@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 758,
+ "total": 760,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 622
+  "unit": 623
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 604
+   "arquivos": 605
   },
   {
    "padrao": "tests/",
@@ -181,6 +181,16 @@
     "src/hooks/useColaboradores.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+   "tipo": "unit",
+   "linhas": 151,
+   "testa": [
+    "src/components/admin/extensions/VinculosPessoas.tsx",
+    "src/hooks/useVinculosPessoas.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx",
@@ -6226,6 +6236,7 @@
   "supabase/tests/user_preferences_rls_test.sql",
   "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
   "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
+  "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
   "supabase/tests/voip_remediacao_trilha_rls_test.sql",
   "supabase/tests/webhook_secrets_rls_test.sql"
  ],
@@ -6242,6 +6253,7 @@
   "src/components/admin/extensions/ExtensionsTable.tsx": 1,
   "src/components/admin/extensions/HealthScoreBadge.tsx": 1,
   "src/components/admin/extensions/SeletorColaborador.tsx": 1,
+  "src/components/admin/extensions/VinculosPessoas.tsx": 1,
   "src/components/admin/webhook-health/WebhookSecretsCard.tsx": 1,
   "src/components/ai/AICallAnalysis.tsx": 1,
   "src/components/alerts/CallAlertsList.tsx": 2,
@@ -6484,6 +6496,7 @@
   "src/hooks/useTrunkRealtimeMetrics.ts": 1,
   "src/hooks/useTrunkUsageReporter.ts": 1,
   "src/hooks/useUnreadConflicts.ts": 1,
+  "src/hooks/useVinculosPessoas.ts": 1,
   "src/hooks/useVirtualFaxOcr.ts": 1,
   "src/hooks/useVoiceBiometrics.ts": 1,
   "src/hooks/useVoiceCommand.ts": 1,

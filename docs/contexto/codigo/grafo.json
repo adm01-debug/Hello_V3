@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1107,
- "arestas": 4281,
+ "nos": 1109,
+ "arestas": 4296,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 302
+   "importado_por": 303
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 255
+   "importado_por": 256
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 245
+   "importado_por": 246
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 211
+   "importado_por": 212
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -30,11 +30,11 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 106
+   "importado_por": 107
   },
   {
    "arquivo": "src/lib/safe-date.ts",
-   "importado_por": 104
+   "importado_por": 105
   },
   {
    "arquivo": "supabase/functions/_shared/cors.ts",
@@ -53,12 +53,12 @@
    "importado_por": 81
   },
   {
-   "arquivo": "supabase/functions/_shared/testing/backend-falso.ts",
+   "arquivo": "src/components/ui/select.tsx",
    "importado_por": 81
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 80
+   "arquivo": "supabase/functions/_shared/testing/backend-falso.ts",
+   "importado_por": 81
   },
   {
    "arquivo": "supabase/functions/_shared/errors.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 68
+   "importado_por": 69
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -94,6 +94,10 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
+   "importado_por": 35
+  },
+  {
+   "arquivo": "src/components/ui/table.tsx",
    "importado_por": 34
   },
   {
@@ -103,10 +107,6 @@
   {
    "arquivo": "supabase/functions/_shared/rate-limit.ts",
    "importado_por": 34
-  },
-  {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 33
   },
   {
    "arquivo": "src/components/ui/switch.tsx",

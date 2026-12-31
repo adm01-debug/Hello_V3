@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 464,
+ "total": 465,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -229,6 +229,25 @@
    "linhas": 39,
    "dominio": "components/admin",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/admin/extensions/VinculosPessoas.tsx",
+   "exports": [
+    "VinculosPessoas"
+   ],
+   "export_default": null,
+   "linhas": 235,
+   "dominio": "components/admin",
+   "hooks_locais": [
+    "useColaboradores",
+    "useEstadoEspelhoColaboradores",
+    "useVincularLogin",
+    "useVinculosPessoas"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4336,7 +4355,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -4383,7 +4402,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 211,
+   "usado_por": 212,
    "orfao": false
   },
   {
@@ -4413,7 +4432,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 254,
+   "usado_por": 255,
    "orfao": false
   },
   {
@@ -4448,7 +4467,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 245,
+   "usado_por": 246,
    "orfao": false
   },
   {
@@ -4557,7 +4576,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -4594,7 +4613,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 106,
+   "usado_por": 107,
    "orfao": false
   },
   {
@@ -4725,7 +4744,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 81,
    "orfao": false
   },
   {
@@ -4841,7 +4860,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -4904,7 +4923,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -5432,7 +5451,7 @@
     "ExtensionsAdmin"
    ],
    "export_default": "ExtensionsAdmin",
-   "linhas": 215,
+   "linhas": 232,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useExtensionsAdmin",

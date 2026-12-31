@@ -56,13 +56,13 @@
   },
   {
    "modulo": "components/admin",
-   "arquivos": 25,
-   "testes": 4,
-   "linhas": 2620,
+   "arquivos": 26,
+   "testes": 5,
+   "linhas": 2855,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 24,
+   "componentes": 25,
    "hooks_locais": [
     "useColaborador",
     "useColaboradores",
@@ -81,6 +81,8 @@
     "useTrunkHealthHistory",
     "useTrunkMetrics",
     "useVincularColaborador",
+    "useVincularLogin",
+    "useVinculosPessoas",
     "useVoipMonitoringSettings",
     "useVoipTrunks",
     "useWebhookSecrets"
@@ -106,7 +108,8 @@
     "webhook_secrets"
    ],
    "rpcs": [
-    "log_audit_event"
+    "log_audit_event",
+    "vincular_login_ramal_pessoa"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -120,7 +123,8 @@
    "papeis": [
     "alert",
     "group",
-    "img"
+    "img",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -1947,6 +1951,8 @@
     "useUpsertRoutingRule",
     "useUpsertSlaPolicy",
     "useVincularColaborador",
+    "useVincularLogin",
+    "useVinculosPessoas",
     "useVirtualFaxOcr",
     "useVoiceCommand",
     "useVoicePreferences",
@@ -2256,7 +2262,8 @@
     "record_trunk_usage",
     "reorder_dialer_favorites",
     "security_alert_sources",
-    "transcricao_antiga"
+    "transcricao_antiga",
+    "vincular_login_ramal_pessoa"
    ],
    "buckets": [
     "call-recordings"
@@ -3919,9 +3926,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 192,
+   "arquivos": 193,
    "testes": 0,
-   "linhas": 25256,
+   "linhas": 25375,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4141,6 +4148,8 @@
     "useUpsertRoutingRule",
     "useUpsertSlaPolicy",
     "useVincularColaborador",
+    "useVincularLogin",
+    "useVinculosPessoas",
     "useVirtualFaxOcr",
     "useVoiceCommand",
     "useVoicePreferences",
@@ -4373,6 +4382,8 @@
     "useTrunkRealtimeMetrics",
     "useTrunkUsageReporter",
     "useUnreadConflicts",
+    "useVincularLogin",
+    "useVinculosPessoas",
     "useVirtualFaxOcr",
     "useFraudSignals",
     "useLiveVoiceVerification",
@@ -4642,7 +4653,8 @@
     "minha_equipe",
     "record_trunk_usage",
     "reorder_dialer_favorites",
-    "security_alert_sources"
+    "security_alert_sources",
+    "vincular_login_ramal_pessoa"
    ],
    "buckets": [
     "call-recordings"
@@ -4926,7 +4938,8 @@
      "minha_equipe",
      "record_trunk_usage",
      "reorder_dialer_favorites",
-     "security_alert_sources"
+     "security_alert_sources",
+     "vincular_login_ramal_pessoa"
     ]
    },
    "importado_por_outros_modulos": [
@@ -5236,7 +5249,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 8812,
+   "linhas": 8824,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7261,7 +7274,7 @@
    "modulo": "pages/admin",
    "arquivos": 18,
    "testes": 3,
-   "linhas": 2659,
+   "linhas": 2676,
    "itens_menu": [
     "Alertas de Segurança",
     "Auditoria de Segurança",
@@ -7322,6 +7335,8 @@
     "useTrunkMetrics",
     "useTrunkRealtimeMetrics",
     "useVincularColaborador",
+    "useVincularLogin",
+    "useVinculosPessoas",
     "useVoipMonitoringSettings",
     "useVoipTrunks",
     "useWebhookConfig",
@@ -7371,7 +7386,8 @@
     "get_webhook_flush_daily",
     "log_audit_event",
     "log_index_drop_copy",
-    "security_alert_sources"
+    "security_alert_sources",
+    "vincular_login_ramal_pessoa"
    ],
    "buckets": [],
    "canais_realtime": [
@@ -7849,6 +7865,8 @@
     "useUpsertRoutingRule",
     "useUpsertSlaPolicy",
     "useVincularColaborador",
+    "useVincularLogin",
+    "useVinculosPessoas",
     "useVirtualFaxOcr",
     "useVoiceCommand",
     "useVoicePreferences",
@@ -8160,7 +8178,8 @@
     "security_alert_sources",
     "status_trunk_daily",
     "status_webhook_daily",
-    "transcricao_antiga"
+    "transcricao_antiga",
+    "vincular_login_ramal_pessoa"
    ],
    "buckets": [
     "call-recordings"

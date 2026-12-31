@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a04f763a5f0d239ba0fd73e93640253f923878fe",
+  "sha": "ab35e753d4d65a3a3e384789bbd1a134e7b7789a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 01:50 UTC",
-  "files_total": 2577,
-  "code_files": 2316,
-  "code_lines": 289578
+  "generated_at": "2026-12-31 01:56 UTC",
+  "files_total": 2583,
+  "code_files": 2322,
+  "code_lines": 290361
  },
  "version": "1.3.2",
- "facts_hash": "2098ded398eeacb7",
+ "facts_hash": "c9f425c52ec66add",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,9 +219,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 912,
-   ".tsx": 777,
-   ".sql": 563,
+   ".ts": 913,
+   ".tsx": 779,
+   ".sql": 566,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -18374,18 +18374,18 @@
       "type": "text primary key",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/transcricao_automatica_rls_test.sql"
+      "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql"
      },
      {
       "name": "id",
       "type": "uuid not null default gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/transcricao_automatica_rls_test.sql"
+      "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -30243,7 +30243,7 @@
     "args": "p_nome text, p_obtido anyelement, p_esperado anyelement",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin if p_obtido is distinct from p_esperado then raise exception 'FALHA %: esperado %, obtido %', p_nome, p_esperado, p_obtido; end if; raise notice 'OK %: %', p_nome, p_obtido; end",
@@ -30297,7 +30297,7 @@
     "args": "p text",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "select id from pg_temp.t_ids where chave = p",
@@ -30310,7 +30310,7 @@
     "args": "p text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/texto_segue_o_audio_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); end",
@@ -30460,16 +30460,17 @@
     ]
    },
    "estado": {
-    "args": "p text",
+    "args": "login text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "select situacao from public.gravacao_transcricoes where gravacao_id = pg_temp.id(p)",
+    "body": "select coalesce((select chave from pg_temp.t_ids where id = p.agent_id), '-') || ' ' || coalesce((select chave from pg_temp.t_ids where id = p.colaborador_origem_id), '-') from public.user_profiles p where p.id = pg_temp.id(login)",
     "raises": [],
     "tables": [
-     "gravacao_transcricoes"
+     "pg_temp",
+     "user_profiles"
     ]
    },
    "gasto": {
@@ -30509,6 +30510,45 @@
     "body": "select '[{\"speaker\":\"a\",\"text\":\"fala ficticia\",\"start_time\":0,\"end_time\":1}]'::jsonb",
     "raises": [],
     "tables": []
+   },
+   "vincular": {
+    "args": "quem text, login text, ramal text, pessoa text, confirmar boolean default false",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin perform pg_temp.entrar(quem); begin perform public.vincular_login_ramal_pessoa(pg_temp.id(login), pg_temp.id(ramal), pg_temp.id(pessoa), confirmar); exception when others then perform set_config('role', 'none', true); return sqlstate; end; perform set_config('role', 'none', true); return 'ok'; end",
+    "raises": [],
+    "tables": []
+   },
+   "dono": {
+    "args": "ramal text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select coalesce((select chave from pg_temp.t_ids where id = a.colaborador_origem_id), '-') from public.agents a where a.id = pg_temp.id(ramal)",
+    "raises": [],
+    "tables": [
+     "agents",
+     "pg_temp"
+    ]
+   },
+   "ouve": {
+    "args": "quem text",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare n bigint; begin perform pg_temp.entrar(quem); select count(*) into n from public.call_recordings where file_path like 'recordings/vinctest-%'; perform set_config('role', 'none', true); return n; end",
+    "raises": [],
+    "tables": [
+     "call_recordings",
+     "n"
+    ]
    },
    "transcricao_reservar": {
     "args": "p_gravacao uuid, p_usuario uuid",
@@ -35358,6 +35398,7 @@
    "supabase/migrations/20261222180000_contato_registrado_no_barramento.sql",
    "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql",
    "supabase/migrations/20261227011000_carga_ligacoes_antigas.sql",
+   "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
    "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "supabase/migrations/20261227030000_texto_segue_o_audio.sql",
    "supabase/migrations/20261227040000_historico_por_equipe.sql",
@@ -35500,6 +35541,7 @@
    "supabase/tests/user_preferences_rls_test.sql",
    "supabase/tests/user_profiles_agent_id_guard_rls_test.sql",
    "supabase/tests/user_roles_ultimo_admin_rls_test.sql",
+   "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
    "supabase/tests/voip_remediacao_trilha_rls_test.sql",
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_auditoria_recuperada.sql",
@@ -35516,6 +35558,7 @@
    "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
    "supabase/voltas/20261227_texto_segue_o_audio.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
+   "supabase/voltas/20261227_vinculos.sql",
    "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
    "supabase/voltas/20261229_atendente_por_codigo.sql",
    "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
@@ -38875,6 +38918,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "vincular_login_ramal_pessoa",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "vincular_login_ramal_pessoa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "pessoa_visivel",
     "objkind": "function",
     "roles": "public, anon",
@@ -41026,6 +41085,14 @@
    },
    {
     "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "cleanup_old_logs",
     "objkind": "function",
@@ -41500,6 +41567,46 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Somente administrador vincula login, ramal e pessoa",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Login nao encontrado",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Pessoa nao encontrada no espelho do Departamento Pessoal",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Pessoa desligada no Departamento Pessoal nao recebe vinculo",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Esta pessoa ja esta ligada a outro login",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Ramal nao encontrado",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Este ramal ja esta ligado a outro login",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Este ramal ja tem % gravacao(oes)",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
     "function": "transcricao_antiga",
     "msg": "Seu acesso nao inclui esta ligacao",
     "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
@@ -41847,7 +41954,7 @@
    {
     "function": "cobrar",
     "msg": "FALHA %: esperado %, obtido %",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql"
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql"
    },
    {
     "function": "call_scorecards_valida_transicao",
@@ -46362,7 +46469,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 422,
+  "components_count": 424,
   "hooks": [
    {
     "name": "useContacts",
@@ -47229,6 +47336,14 @@
     "file": "src/hooks/useUnreadConflicts.ts"
    },
    {
+    "name": "useVinculosPessoas",
+    "file": "src/hooks/useVinculosPessoas.ts"
+   },
+   {
+    "name": "useVincularLogin",
+    "file": "src/hooks/useVinculosPessoas.ts"
+   },
+   {
     "name": "useVirtualFaxOcr",
     "file": "src/hooks/useVirtualFaxOcr.ts"
    },
@@ -47674,8 +47789,8 @@
   },
   {
    "module": "src/components",
-   "files": 422,
-   "lines": 49622,
+   "files": 424,
+   "lines": 50008,
    "tables": [
     "accounts",
     "agent_goals",
@@ -47730,6 +47845,7 @@
     "HealthScoreBadge.tsx: HealthScoreBadge",
     "SeletorColaborador.tsx: SeletorColaborador",
     "StatCard.tsx: StatCardProps, StatCard",
+    "VinculosPessoas.tsx: VinculosPessoas",
     "LDAPConfigTab.tsx: LDAPConfigTab",
     "LDAPLogsTab.tsx: LDAPLogsTab",
     "LDAPMappingTab.tsx: LDAPMappingTab",
@@ -47755,16 +47871,15 @@
     "useLiveInsights.ts: useLiveInsights",
     "AlertStatsCards.tsx: AlertStatsCards",
     "AlertsTrendChart.tsx: AlertsTrendChart",
-    "CallAlertsList.tsx: CallAlertsList",
-    "ContactAlertsList.tsx: ContactAlertsList"
+    "CallAlertsList.tsx: CallAlertsList"
    ],
    "docs": [
     "SeletorColaborador.badge.test.tsx: Badge de cargo/departamento no seletor de colaborador do DP. `useColaborador` existia desde 2026-04 documentado \"para usar em badges\" e nenhum componente o importava (auditoria de órfãos, `docs/audits/orfaos-src-2026-12-17.md`). Aqui o hook roda de verdade: o mock é do cliente Supabase, não do hook, …",
+    "VinculosPessoas.test.tsx: Quem liga login, ramal e pessoa decide quem ouve gravação: a tela manda as três pontas juntas, respeita a recusa do banco e pede confirmação quando o ramal já tem gravações.",
     "CallAlertsList.botaoTestes.test.tsx: O botão \"Criar Testes\" não pode existir em produção. `useAlerts.createTestAlerts` (`src/hooks/useAlerts.ts:241`) insere `call_sessions` e `call_alerts` fictícios na mesma base da produção, sem coluna que separe o fabricado do real depois. Papel de admin/supervisor não resolve isso. O botão gêmeo em …",
     "PasswordStrength.tsx: eslint-disable react-refresh/only-export-components -- file intentionally exports variants/hooks alongside components; HMR-only rule",
     "ArquivarLigacao.test.tsx: Arquivar no lugar de apagar: motivo obrigatório, recusa do banco visível, lista com autor e volta.",
-    "CallDetailDialog.escuta.test.tsx: Abrir o detalhe da chamada não é ouvir: a escuta só é pedida (e registrada) no botão.",
-    "AvisoDeEquipe.test.tsx: O gestor sem equipe precisa saber por que a tela encolheu; ninguém mais vê o aviso."
+    "CallDetailDialog.escuta.test.tsx: Abrir o detalhe da chamada não é ouvir: a escuta só é pedida (e registrada) no botão."
    ],
    "deps": [
     "@dnd-kit/sortable",
@@ -47816,9 +47931,11 @@
     "src/components/admin/extensions/HealthScoreBadge.tsx",
     "src/components/admin/extensions/SeletorColaborador.tsx",
     "src/components/admin/extensions/StatCard.tsx",
+    "src/components/admin/extensions/VinculosPessoas.tsx",
     "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
     "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
     "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
+    "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
     "src/components/admin/ldap/LDAPConfigTab.tsx",
     "src/components/admin/ldap/LDAPLogsTab.tsx",
     "src/components/admin/ldap/LDAPMappingTab.tsx",
@@ -47879,9 +47996,7 @@
     "src/components/callbacks/__tests__/ScheduleCallbackDialog.editar.test.tsx",
     "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
     "src/components/calls/ActiveCallBar.tsx",
-    "src/components/calls/ActiveCallsIndicator.tsx",
-    "src/components/calls/AtalhosChamadaDialog.tsx",
-    "src/components/calls/AudioOutputSelector.tsx"
+    "src/components/calls/ActiveCallsIndicator.tsx"
    ]
   },
   {
@@ -47943,8 +48058,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 414,
-   "lines": 54236,
+   "files": 415,
+   "lines": 54355,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48134,7 +48249,7 @@
     "useMinhaEquipe.ts: Papel de quem está logado, se o login tem pessoa do DP e quantas pessoas há na equipe.",
     "usePageVisibility.ts: usePageVisibility — retorna `true` quando a aba está visível. Fonte: Page Visibility API (document.visibilityState). Uso típico: const isVisible = usePageVisibility(); useEffect(() => { if (!isVisible) return; // subscribe... }, [isVisible]); SSR-safe: assume visível quando `document` não existe.",
     "useSituacaoDaTranscricao.ts: Situação da transcrição de cada gravação da tela: `pronta`, `enviando`, `falhou`, `sem_texto` ou `sem_fala`.",
-    "useVoicePreferences.ts: Preferências do assistente de voz sincronizadas com o perfil do usuário. Estratégia local-first: o estado local responde imediatamente e a persistência remota (`public.user_profiles`) acontece em segundo plano. O histórico de comandos é fundido entre estação local e perfil, para que um agente veja s …"
+    "useVinculosPessoas.ts: Login, ramal e pessoa do Departamento Pessoal: quem é quem no Hello. O DP é o dono da pessoa (`rh_colaboradores_espelho`, somente leitura). Aqui só se guarda a ligação, por `vincular_login_ramal_pessoa`: tudo ou nada, só administrador, com auditoria. Ela decide quem ouve cada gravação."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -48244,7 +48359,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 8914,
+   "lines": 8926,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -48443,7 +48558,7 @@
   {
    "module": "src/pages",
    "files": 178,
-   "lines": 27728,
+   "lines": 27745,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -48913,8 +49028,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 409,
-   "lines": 33373,
+   "files": 410,
+   "lines": 33470,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49035,8 +49150,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 113,
-   "lines": 14318,
+   "files": 114,
+   "lines": 14465,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49127,8 +49242,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 28,
-   "lines": 1407,
+   "files": 29,
+   "lines": 1412,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49149,6 +49264,7 @@
     "supabase/voltas/20261227_texto_das_ligacoes_antigas.sql",
     "supabase/voltas/20261227_texto_segue_o_audio.sql",
     "supabase/voltas/20261227_transcricao_automatica.sql",
+    "supabase/voltas/20261227_vinculos.sql",
     "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
     "supabase/voltas/20261229_atendente_por_codigo.sql",
     "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
@@ -49373,6 +49489,7 @@
      "src/hooks/useRingGroups.ts",
      "src/hooks/useSkills.ts",
      "src/hooks/useTodayCallStats.ts",
+     "src/hooks/useVinculosPessoas.ts",
      "supabase/functions/chat-widget-session/index.ts",
      "supabase/functions/generate-coaching-track/index.ts",
      "supabase/functions/generate-coaching/handler.ts",
@@ -51010,6 +51127,7 @@
      "src/hooks/useProfile.ts",
      "src/hooks/useRingtoneSettings.ts",
      "src/hooks/useSupervisorPanel.ts",
+     "src/hooks/useVinculosPessoas.ts",
      "src/hooks/useVoicePreferences.ts",
      "src/pages/roles/useRoles.ts",
      "supabase/functions/data-lake-flush/index.ts",
@@ -52026,6 +52144,7 @@
    ],
    "user_profiles": [
     "agent_id",
+    "colaborador_origem_id",
     "dialer_filter_updated_at",
     "dialer_filter_updated_by_device",
     "dialer_tag_filter",
@@ -53047,6 +53166,9 @@
    ],
    "transcricao_reservar": [
     "supabase/functions/transcribe-recording/transcrever.ts"
+   ],
+   "vincular_login_ramal_pessoa": [
+    "src/hooks/useVinculosPessoas.ts"
    ],
    "voip_trunk_secret_delete": [
     "supabase/functions/_shared/sip-secret.ts"
@@ -55282,6 +55404,11 @@
     "file": "src/hooks/useTimeOff.ts",
     "name": "TIME_OFF_TYPES",
     "values": "{ value: 'vacation', label: 'Férias' }, { value: 'day_off', label: 'Folga' }, { value: 'sick_leave', label: 'Atestado médico' }, { value: 'personal', label: 'Pessoal' },"
+   },
+   {
+    "file": "src/hooks/useVinculosPessoas.ts",
+    "name": "SituacaoVinculo",
+    "values": "completo | falta_ramal | falta_pessoa | sem_vinculo | desligado | fora_do_dp"
    },
    {
     "file": "src/hooks/useVoipAnomalies.ts",
@@ -58585,6 +58712,10 @@
    {
     "file": "src/hooks/useUnreadConflicts.ts",
     "text": "Apenas admin/supervisor têm acesso (gated por RLS de optimistic_lock_conflicts)."
+   },
+   {
+    "file": "src/hooks/useVinculosPessoas.ts",
+    "text": "* O DP é o dono da pessoa (`rh_colaboradores_espelho`, somente leitura). Aqui só se guarda a ligação, por"
    },
    {
     "file": "src/hooks/useVoicePreferences.ts",
@@ -68328,6 +68459,11 @@
     "value": "'sem-vinculo'"
    },
    {
+    "file": "src/components/admin/extensions/VinculosPessoas.tsx",
+    "name": "NENHUM",
+    "value": "'nenhum'"
+   },
+   {
     "file": "src/components/calls/MeetingSummaryCard.tsx",
     "name": "IDIOMA_VAZIO",
     "value": "'__nenhum__'"
@@ -68701,6 +68837,11 @@
     "file": "src/hooks/useSurveys.ts",
     "name": "SURVEY_COLUMNS",
     "value": "'id, name, survey_type, description, questions, is_active'"
+   },
+   {
+    "file": "src/hooks/useVinculosPessoas.ts",
+    "name": "PEDE_CONFIRMACAO",
+    "value": "'VG001'"
    },
    {
     "file": "src/hooks/useVoipQualityMonitor.ts",
@@ -69501,6 +69642,18 @@
     "file": "src/components/admin/extensions/SeletorColaborador.tsx",
     "field": "status",
     "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/extensions/VinculosPessoas.tsx",
+    "field": "situacao",
+    "value": "completo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/admin/extensions/VinculosPessoas.tsx",
+    "field": "status",
+    "value": "desligado",
     "kind": "compara"
    },
    {
@@ -72117,6 +72270,12 @@
     "file": "src/hooks/useUnreadConflicts.ts",
     "field": "role",
     "value": "supervisor",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useVinculosPessoas.ts",
+    "field": "status",
+    "value": "desligado",
     "kind": "compara"
    },
    {
@@ -76934,6 +77093,38 @@
    {
     "file": "src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx",
     "name": "mostra o erro do espelho em vez dos badges"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "name": "Pessoas: login, ramal e colaborador do DP"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "name": "mostra a situação de cada login e quantas pessoas vieram do DP"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "name": "o ramal traz a pessoa que já tinha, e as três pontas vão juntas ao banco"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "name": "não oferece ramal ou pessoa de outro login, nem quem foi desligado"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "name": "ramal com gravações: só grava depois da confirmação"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "name": "recusa do banco aparece e a escolha não se perde"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "name": "falha de leitura vira erro com nova tentativa, não lista vazia"
+   },
+   {
+    "file": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "name": "situações: pessoa vinda só do ramal conta; desligado e fora do DP aparecem"
    },
    {
     "file": "src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx",
@@ -110599,7 +110790,7 @@
     "args": "p_nome text, p_obtido anyelement, p_esperado anyelement",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin if p_obtido is distinct from p_esperado then raise exception 'FALHA %: esperado %, obtido %', p_nome, p_esperado, p_obtido; end if; raise notice 'OK %: %', p_nome, p_obtido; end",
@@ -110653,7 +110844,7 @@
     "args": "p text",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "select id from pg_temp.t_ids where chave = p",
@@ -110666,7 +110857,7 @@
     "args": "p text",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/texto_segue_o_audio_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "begin perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(p), 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', pg_temp.id(p)::text, true); perform set_config('role', 'authenticated', true); end",
@@ -110816,16 +111007,17 @@
     ]
    },
    "estado": {
-    "args": "p text",
+    "args": "login text",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "select situacao from public.gravacao_transcricoes where gravacao_id = pg_temp.id(p)",
+    "body": "select coalesce((select chave from pg_temp.t_ids where id = p.agent_id), '-') || ' ' || coalesce((select chave from pg_temp.t_ids where id = p.colaborador_origem_id), '-') from public.user_profiles p where p.id = pg_temp.id(login)",
     "raises": [],
     "tables": [
-     "gravacao_transcricoes"
+     "pg_temp",
+     "user_profiles"
     ]
    },
    "gasto": {
@@ -110865,6 +111057,45 @@
     "body": "select '[{\"speaker\":\"a\",\"text\":\"fala ficticia\",\"start_time\":0,\"end_time\":1}]'::jsonb",
     "raises": [],
     "tables": []
+   },
+   "vincular": {
+    "args": "quem text, login text, ramal text, pessoa text, confirmar boolean default false",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "begin perform pg_temp.entrar(quem); begin perform public.vincular_login_ramal_pessoa(pg_temp.id(login), pg_temp.id(ramal), pg_temp.id(pessoa), confirmar); exception when others then perform set_config('role', 'none', true); return sqlstate; end; perform set_config('role', 'none', true); return 'ok'; end",
+    "raises": [],
+    "tables": []
+   },
+   "dono": {
+    "args": "ramal text",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select coalesce((select chave from pg_temp.t_ids where id = a.colaborador_origem_id), '-') from public.agents a where a.id = pg_temp.id(ramal)",
+    "raises": [],
+    "tables": [
+     "agents",
+     "pg_temp"
+    ]
+   },
+   "ouve": {
+    "args": "quem text",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare n bigint; begin perform pg_temp.entrar(quem); select count(*) into n from public.call_recordings where file_path like 'recordings/vinctest-%'; perform set_config('role', 'none', true); return n; end",
+    "raises": [],
+    "tables": [
+     "call_recordings",
+     "n"
+    ]
    },
    "transcricao_reservar": {
     "args": "p_gravacao uuid, p_usuario uuid",
@@ -111312,6 +111543,46 @@
     "src": "supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql"
    },
    {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Somente administrador vincula login, ramal e pessoa",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Login nao encontrado",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Pessoa nao encontrada no espelho do Departamento Pessoal",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Pessoa desligada no Departamento Pessoal nao recebe vinculo",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Esta pessoa ja esta ligada a outro login",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Ramal nao encontrado",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Este ramal ja esta ligado a outro login",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "function": "vincular_login_ramal_pessoa",
+    "msg": "Este ramal ja tem % gravacao(oes)",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
     "function": "transcricao_antiga",
     "msg": "Seu acesso nao inclui esta ligacao",
     "src": "supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql"
@@ -111659,7 +111930,7 @@
    {
     "function": "cobrar",
     "msg": "FALHA %: esperado %, obtido %",
-    "src": "supabase/tests/transcricao_automatica_rls_test.sql"
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql"
    },
    {
     "function": "call_scorecards_valida_transicao",
@@ -112983,6 +113254,8 @@
      ],
      "desligado": [
       "compara:src/components/admin/extensions/SeletorColaborador.tsx",
+      "compara:src/components/admin/extensions/VinculosPessoas.tsx",
+      "compara:src/hooks/useVinculosPessoas.ts",
       "compara:src/pages/Colaboradores.tsx"
      ],
      "ativo": [
@@ -113517,6 +113790,45 @@
       "escreve:supabase/functions/wavoip-call/index.ts"
      ]
     },
+    "situacao": {
+     "completo": [
+      "compara:src/components/admin/extensions/VinculosPessoas.tsx"
+     ],
+     "em_preparo": [
+      "compara:src/hooks/useRecordings.ts",
+      "compara:src/pages/Recordings.tsx"
+     ],
+     "ok": [
+      "compara:src/pages/Recordings.tsx"
+     ],
+     "erro": [
+      "compara:src/pages/Recordings.tsx"
+     ],
+     "certa": [
+      "escreve:supabase/functions/login-attempt/index.ts"
+     ],
+     "recusada": [
+      "compara:supabase/functions/transcribe-recording/index.ts",
+      "escreve:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
+     "pronta": [
+      "compara:supabase/functions/transcribe-recording/index.ts",
+      "compara:supabase/functions/transcribe-recording/transcrever.ts",
+      "escreve:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
+     "sem_texto": [
+      "compara:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
+     "configuracao_invalida": [
+      "compara:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
+     "sem_fala": [
+      "compara:supabase/functions/transcribe-recording/transcrever.ts"
+     ],
+     "reservada": [
+      "compara:supabase/functions/transcribe-recording/transcrever.ts"
+     ]
+    },
     "type": {
      "incoming": [
       "compara:src/components/calls/ActiveCallBar.tsx",
@@ -113964,42 +114276,6 @@
     "relationship_status": {
      "vip": [
       "compara:src/hooks/useContactInsights.ts"
-     ]
-    },
-    "situacao": {
-     "em_preparo": [
-      "compara:src/hooks/useRecordings.ts",
-      "compara:src/pages/Recordings.tsx"
-     ],
-     "ok": [
-      "compara:src/pages/Recordings.tsx"
-     ],
-     "erro": [
-      "compara:src/pages/Recordings.tsx"
-     ],
-     "certa": [
-      "escreve:supabase/functions/login-attempt/index.ts"
-     ],
-     "recusada": [
-      "compara:supabase/functions/transcribe-recording/index.ts",
-      "escreve:supabase/functions/transcribe-recording/transcrever.ts"
-     ],
-     "pronta": [
-      "compara:supabase/functions/transcribe-recording/index.ts",
-      "compara:supabase/functions/transcribe-recording/transcrever.ts",
-      "escreve:supabase/functions/transcribe-recording/transcrever.ts"
-     ],
-     "sem_texto": [
-      "compara:supabase/functions/transcribe-recording/transcrever.ts"
-     ],
-     "configuracao_invalida": [
-      "compara:supabase/functions/transcribe-recording/transcrever.ts"
-     ],
-     "sem_fala": [
-      "compara:supabase/functions/transcribe-recording/transcrever.ts"
-     ],
-     "reservada": [
-      "compara:supabase/functions/transcribe-recording/transcrever.ts"
      ]
     },
     "stage": {
@@ -121060,6 +121336,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "vincular_login_ramal_pessoa",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "vincular_login_ramal_pessoa",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "pessoa_visivel",
     "objkind": "function",
     "roles": "public, anon",
@@ -123211,6 +123503,14 @@
    },
    {
     "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "cleanup_old_logs",
     "objkind": "function",
@@ -124499,14 +124799,6 @@
   "issues": [
    {
     "kind": "status",
-    "msg": "valor `desligado` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/admin/extensions/SeletorColaborador.tsx",
-     "compara:src/pages/Colaboradores.tsx"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/admin/extensions/SeletorColaborador.tsx",
@@ -124750,6 +125042,36 @@
    },
    {
     "kind": "status",
+    "msg": "valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/hooks/useRecordings.ts",
+     "compara:src/pages/Recordings.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `recusada` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/transcribe-recording/index.ts",
+     "escreve:supabase/functions/transcribe-recording/transcrever.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `configuracao_invalida` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/transcribe-recording/transcrever.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `reservada` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/transcribe-recording/transcrever.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/layout/AppSidebar.tsx",
@@ -124785,36 +125107,6 @@
     "msg": "valor `vip` para `relationship_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useContactInsights.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/hooks/useRecordings.ts",
-     "compara:src/pages/Recordings.tsx"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `recusada` para `situacao` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/transcribe-recording/index.ts",
-     "escreve:supabase/functions/transcribe-recording/transcrever.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `configuracao_invalida` para `situacao` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/transcribe-recording/transcrever.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `reservada` para `situacao` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:supabase/functions/transcribe-recording/transcrever.ts"
     ]
    },
    {
@@ -125290,6 +125582,13 @@
     "msg": "RPC `transcricao_antiga` chamada mas não definida nas migrations/types",
     "where": [
      "src/components/recordings/TextoAntigo.tsx"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `vincular_login_ramal_pessoa` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/hooks/useVinculosPessoas.ts"
     ]
    },
    {
@@ -127582,6 +127881,31 @@
     "function StatCard"
    ]
   },
+  "src/components/admin/extensions/VinculosPessoas.tsx": {
+   "path": "src/components/admin/extensions/VinculosPessoas.tsx",
+   "lines": 235,
+   "exports": [
+    "function VinculosPessoas"
+   ],
+   "params": [
+    {
+     "name": "NENHUM",
+     "value": "'nenhum'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "completo",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx": {
    "path": "src/components/admin/extensions/__tests__/ExtensionsTable.colaborador.test.tsx",
    "lines": 102,
@@ -127622,6 +127946,22 @@
     "nao acusa vinculo orfao enquanto o espelho esta carregando",
     "traduz o status pendente em vez de mostrar o valor cru do enum",
     "mostra o erro do espelho em vez dos badges"
+   ]
+  },
+  "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx": {
+   "path": "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+   "lines": 151,
+   "is_test": true,
+   "doc": "Quem liga login, ramal e pessoa decide quem ouve gravação: a tela manda as três pontas juntas, respeita a recusa do banco e pede confirmação quando o ramal já tem gravações.",
+   "tests": [
+    "Pessoas: login, ramal e colaborador do DP",
+    "mostra a situação de cada login e quantas pessoas vieram do DP",
+    "o ramal traz a pessoa que já tinha, e as três pontas vão juntas ao banco",
+    "não oferece ramal ou pessoa de outro login, nem quem foi desligado",
+    "ramal com gravações: só grava depois da confirmação",
+    "recusa do banco aparece e a escolha não se perde",
+    "falha de leitura vira erro com nova tentativa, não lista vazia",
+    "situações: pessoa vinda só do ramal conta; desligado e fora do DP aparecem"
    ]
   },
   "src/components/admin/ldap/LDAPConfigTab.tsx": {
@@ -141701,6 +142041,77 @@
     "staleTime: 2 * 60 * 1000,"
    ]
   },
+  "src/hooks/useVinculosPessoas.ts": {
+   "path": "src/hooks/useVinculosPessoas.ts",
+   "lines": 119,
+   "exports": [
+    "interface LoginVinculo",
+    "interface RamalVinculo",
+    "type SituacaoVinculo",
+    "function pessoaEfetiva",
+    "function situacaoDoVinculo",
+    "function useVinculosPessoas",
+    "const PEDE_CONFIRMACAO",
+    "function mensagemDoErro",
+    "function useVincularLogin"
+   ],
+   "tables": [
+    {
+     "table": "user_profiles",
+     "op": "select"
+    },
+    {
+     "table": "agents",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "user_profiles": [
+     "agent_id",
+     "colaborador_origem_id",
+     "email",
+     "full_name",
+     "id",
+     "role"
+    ],
+    "agents": [
+     "colaborador_origem_id",
+     "extension",
+     "id",
+     "name"
+    ]
+   },
+   "rpc": [
+    "vincular_login_ramal_pessoa"
+   ],
+   "enums": [
+    {
+     "name": "SituacaoVinculo",
+     "values": "completo | falta_ramal | falta_pessoa | sem_vinculo | desligado | fora_do_dp"
+    }
+   ],
+   "params": [
+    {
+     "name": "PEDE_CONFIRMACAO",
+     "value": "'VG001'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* O DP é o dono da pessoa (`rh_colaboradores_espelho`, somente leitura). Aqui só se guarda a ligação, por"
+   ],
+   "doc": "Login, ramal e pessoa do Departamento Pessoal: quem é quem no Hello. O DP é o dono da pessoa (`rh_colaboradores_espelho`, somente leitura). Aqui só se guarda a ligação, por `vincular_login_ramal_pessoa`: tudo ou nada, só administrador, com auditoria. Ela decide quem ouve cada gravação.",
+   "hooks": [
+    "useVinculosPessoas",
+    "useVincularLogin"
+   ]
+  },
   "src/hooks/useVirtualFaxOcr.ts": {
    "path": "src/hooks/useVirtualFaxOcr.ts",
    "lines": 20,
@@ -146435,7 +146846,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 8780,
+   "lines": 8792,
    "exports": [
     "type Json",
     "type Database",
@@ -154075,7 +154486,7 @@
   },
   "src/pages/admin/ExtensionsAdmin.tsx": {
    "path": "src/pages/admin/ExtensionsAdmin.tsx",
-   "lines": 215,
+   "lines": 232,
    "exports": [
     "function ExtensionsAdmin"
    ],
@@ -169432,6 +169843,10 @@
    "lines": 353,
    "uses_service_role": true
   },
+  "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql": {
+   "path": "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
+   "lines": 97
+  },
   "supabase/migrations/20261227020000_registros_nao_se_apagam.sql": {
    "path": "supabase/migrations/20261227020000_registros_nao_se_apagam.sql",
    "lines": 142,
@@ -170398,6 +170813,11 @@
    "lines": 113,
    "is_test": true
   },
+  "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql": {
+   "path": "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+   "lines": 147,
+   "is_test": true
+  },
   "supabase/tests/voip_remediacao_trilha_rls_test.sql": {
    "path": "supabase/tests/voip_remediacao_trilha_rls_test.sql",
    "lines": 137,
@@ -170485,6 +170905,10 @@
     "or (t.situacao = 'enviando' and t.pedida_em < now() - interval '5 minutes')"
    ],
    "uses_service_role": true
+  },
+  "supabase/voltas/20261227_vinculos.sql": {
+   "path": "supabase/voltas/20261227_vinculos.sql",
+   "lines": 5
   },
   "supabase/voltas/20261228_historico_do_agendador_arquivado.sql": {
    "path": "supabase/voltas/20261228_historico_do_agendador_arquivado.sql",
@@ -170851,10 +171275,27 @@
   }
  },
  "git": {
-  "sha": "a04f763a5f0d239ba0fd73e93640253f923878fe",
+  "sha": "ab35e753d4d65a3a3e384789bbd1a134e7b7789a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "ab35e75",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(vinculos): termina a tela que liga login, ramal e pessoa do DP (#1023)",
+    "files": [
+     "docs/agentes/telefonia-voip.md",
+     "src/components/admin/extensions/VinculosPessoas.tsx",
+     "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+     "src/hooks/useVinculosPessoas.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/admin/ExtensionsAdmin.tsx",
+     "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
+     "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+     "supabase/voltas/20261227_vinculos.sql"
+    ]
+   },
    {
     "sha": "a04f763",
     "date": "2026-12-30",
@@ -171232,16 +171673,6 @@
      "tests/e2e/webhook-audit-ndjson.spec.ts",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "9afaa1d",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(teste): guarda de test.invalid e tipos do backend falso (#992)",
-    "files": [
-     "supabase/functions/_shared/testing/backend-falso.ts",
-     "supabase/functions/verify-voice/__tests__/papel.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -171256,6 +171687,10 @@
    [
     "bun.lock",
     4
+   ],
+   [
+    "src/pages/admin/ExtensionsAdmin.tsx",
+    2
    ],
    [
     "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
@@ -171278,6 +171713,38 @@
     2
    ],
    [
+    "docs/agentes/telefonia-voip.md",
+    1
+   ],
+   [
+    "src/components/admin/extensions/VinculosPessoas.tsx",
+    1
+   ],
+   [
+    "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useVinculosPessoas.ts",
+    1
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
+    1
+   ],
+   [
+    "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
+    1
+   ],
+   [
+    "supabase/voltas/20261227_vinculos.sql",
+    1
+   ],
+   [
     "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
     1
    ],
@@ -171287,42 +171754,6 @@
    ],
    [
     "src/components/recordings/TranscriptionDialog.tsx",
-    1
-   ],
-   [
-    "src/components/recordings/__tests__/TextoAntigo.test.tsx",
-    1
-   ],
-   [
-    "src/pages/Recordings.tsx",
-    1
-   ],
-   [
-    "src/components/financial/AgentFinancialLeaderboard.tsx",
-    1
-   ],
-   [
-    "src/components/network/ExecutiveSummaryDialog.tsx",
-    1
-   ],
-   [
-    "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
-    1
-   ],
-   [
-    "src/pages/FinancialImpact.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
-    1
-   ],
-   [
-    "supabase/tests/barramento_nao_derruba_gravacao_test.sql",
-    1
-   ],
-   [
-    "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
     1
    ]
   ]

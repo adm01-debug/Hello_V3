@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a04f763a5f0d239ba0fd73e93640253f923878fe",
+  "commit": "ab35e753d4d65a3a3e384789bbd1a134e7b7789a",
   "branch": "main",
-  "data_commit": "2026-12-30T22:39:00-03:00",
+  "data_commit": "2026-12-30T22:54:25-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "ab35e75",
+    "data": "2026-12-30",
+    "assunto": "feat(vinculos): termina a tela que liga login, ramal e pessoa do DP (#1023)"
+   },
    {
     "sha": "a04f763",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "e98658e",
     "data": "2026-12-30",
     "assunto": "feat(seguranca): guarda que exige dizer quem chama cada edge com chave de servico (E196) (#1002)"
-   },
-   {
-    "sha": "7bd3267",
-    "data": "2026-12-30",
-    "assunto": "fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)"
    }
   ],
-  "arquivos_mudados_7d": 594,
+  "arquivos_mudados_7d": 600,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 105
+    "mudancas": 104
    },
    {
     "pasta": "src/lib/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 41
+    "mudancas": 43
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "supabase/migrations/manifest.json",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 105
+    "mudancas": 104
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -223,14 +223,14 @@
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2527,
-  "arquivos_codigo": 1752,
-  "linhas_codigo": 233261,
+  "arquivos_total": 2533,
+  "arquivos_codigo": 1755,
+  "linhas_codigo": 233795,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 88,
-  "componentes": 464,
-  "hooks": 219,
+  "componentes": 465,
+  "hooks": 220,
   "edge_functions": 100,
   "tabelas": 191,
-  "migrations": 409,
+  "migrations": 410,
   "cron_jobs": 36,
-  "testes": 758,
+  "testes": 760,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 162
@@ -419,8 +419,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 422,
-   "linhas": 49622
+   "arquivos": 424,
+   "linhas": 50008
   },
   "src/contexts": {
    "arquivos": 7,
@@ -431,12 +431,12 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 414,
-   "linhas": 54236
+   "arquivos": 415,
+   "linhas": 54355
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 8914
+   "linhas": 8926
   },
   "src/lib": {
    "arquivos": 189,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 178,
-   "linhas": 27728
+   "linhas": 27745
   },
   "src/routes": {
    "arquivos": 5,
@@ -482,7 +482,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 8780
+   "linhas": 8792
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

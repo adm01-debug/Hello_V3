@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a04f763a5f` · branch `main` · 2026-12-31 01:50 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ab35e753d4` · branch `main` · 2026-12-31 01:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -853,6 +853,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ligacao_mudar_arquivo` | A ligacao ja esta % | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `ligacao_mudar_arquivo` | Ligacao em andamento nao se arquiva | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
 | `gravacao_registrar_escuta` | sessao ausente | `supabase/migrations/20261227010000_gravacoes_acesso_por_papel.sql` |
+| `vincular_login_ramal_pessoa` | Somente administrador vincula login, ramal e pessoa | `supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql` |
+| `vincular_login_ramal_pessoa` | Login nao encontrado | `supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql` |
+| `vincular_login_ramal_pessoa` | Pessoa nao encontrada no espelho do Departamento Pessoal | `supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql` |
+| `vincular_login_ramal_pessoa` | Pessoa desligada no Departamento Pessoal nao recebe vinculo | `supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql` |
+| `vincular_login_ramal_pessoa` | Esta pessoa ja esta ligada a outro login | `supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql` |
+| `vincular_login_ramal_pessoa` | Ramal nao encontrado | `supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql` |
+| `vincular_login_ramal_pessoa` | Este ramal ja esta ligado a outro login | `supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql` |
+| `vincular_login_ramal_pessoa` | Este ramal ja tem % gravacao(oes) | `supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql` |
 | `transcricao_antiga` | Seu acesso nao inclui esta ligacao | `supabase/migrations/20261227080000_texto_das_ligacoes_antigas.sql` |
 | `registro_recusa_apagar` | %.%: % recusado, registro nao se apaga (regra do dono, 27/12/2026) | `supabase/migrations/20261227090000_registro_travado.sql` |
 | `auditoria_recuperar` | auditoria_recuperar: o conteudo nao e o da copia de 01/12/2026 | `supabase/migrations/20261227100000_auditoria_recuperada.sql` |
@@ -922,7 +930,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_regras_semear` | sistema_sem_regra_na_semente: % | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `tarefas_regras_ligar` | chaves_obrigatorias | `supabase/promo-tarefas/promo_tarefas_regras_semente.sql` |
 | `t_recusa` | barramento fora (teste) | `supabase/tests/barramento_nao_derruba_gravacao_test.sql` |
-| `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/transcricao_automatica_rls_test.sql` |
+| `cobrar` | FALHA %: esperado %, obtido % | `supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql` |
 | `call_scorecards_valida_transicao` | Somente supervisor ou admin altera uma avaliacao ja enviada | `supabase/voltas/20261227_avaliacao_nasce_rascunho.sql` |
 | `get_agent_financial_leaderboard` | authentication_required | `supabase/voltas/20261227_gravacoes.sql` |
 | `get_agent_financial_leaderboard` | admin_or_supervisor_only | `supabase/voltas/20261227_gravacoes.sql` |
@@ -1044,7 +1052,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `created` | escreve | `supabase/functions/auto-scorecard/index.ts` |
 | `status` | `critical` | compara | `src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`supabase/functions/check-goals/handler.ts` |
 | `status` | `degraded` | compara, escreve | `src/components/dashboard/SystemIntegrityDashboard.tsx`<br>`src/components/executive/VoipInfrastructureTab.tsx`<br>`src/components/observability/HealthTab.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/health-check/index.ts`<br>… +2 |
-| `status` | `desligado` | compara | `src/components/admin/extensions/SeletorColaborador.tsx`<br>`src/pages/Colaboradores.tsx` |
+| `status` | `desligado` | compara | `src/components/admin/extensions/SeletorColaborador.tsx`<br>`src/components/admin/extensions/VinculosPessoas.tsx`<br>`src/hooks/useVinculosPessoas.ts`<br>`src/pages/Colaboradores.tsx` |
 | `status` | `dialing` | compara | `src/components/dialer/PredictiveDialerPanel.tsx` |
 | `status` | `disconnected` | compara, escreve | `src/components/calls/UnifiedSoftphone.tsx`<br>`src/hooks/useSipCall.ts`<br>`src/hooks/useWavoipCall.ts`<br>`src/lib/elevenlabs-stub.ts` |
 | `status` | `disponivel` | escreve | `src/pages/Marketplace.tsx` |
@@ -1113,6 +1121,17 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `voicemail` | escreve | `src/data/mockData.ts` |
 | `status` | `warning` | compara | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/check-goals/handler.ts` |
 | `status` | `won` | compara | `src/hooks/useRenewals.ts` |
+| `situacao` | `certa` | escreve | `supabase/functions/login-attempt/index.ts` |
+| `situacao` | `completo` | compara | `src/components/admin/extensions/VinculosPessoas.tsx` |
+| `situacao` | `configuracao_invalida` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `em_preparo` | compara | `src/hooks/useRecordings.ts`<br>`src/pages/Recordings.tsx` |
+| `situacao` | `erro` | compara | `src/pages/Recordings.tsx` |
+| `situacao` | `ok` | compara | `src/pages/Recordings.tsx` |
+| `situacao` | `pronta` | compara, escreve | `supabase/functions/transcribe-recording/index.ts`<br>`supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `recusada` | compara, escreve | `supabase/functions/transcribe-recording/index.ts`<br>`supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `reservada` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `sem_fala` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `sem_texto` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
 | `type` | `ADD_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
@@ -1221,16 +1240,6 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `phase` | `processing` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `phase` | `speaking` | compara | `src/components/voice/VoiceAssistantDialog.tsx` |
 | `relationship_status` | `vip` | compara | `src/hooks/useContactInsights.ts` |
-| `situacao` | `certa` | escreve | `supabase/functions/login-attempt/index.ts` |
-| `situacao` | `configuracao_invalida` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
-| `situacao` | `em_preparo` | compara | `src/hooks/useRecordings.ts`<br>`src/pages/Recordings.tsx` |
-| `situacao` | `erro` | compara | `src/pages/Recordings.tsx` |
-| `situacao` | `ok` | compara | `src/pages/Recordings.tsx` |
-| `situacao` | `pronta` | compara, escreve | `supabase/functions/transcribe-recording/index.ts`<br>`supabase/functions/transcribe-recording/transcrever.ts` |
-| `situacao` | `recusada` | compara, escreve | `supabase/functions/transcribe-recording/index.ts`<br>`supabase/functions/transcribe-recording/transcrever.ts` |
-| `situacao` | `reservada` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
-| `situacao` | `sem_fala` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
-| `situacao` | `sem_texto` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
 | `stage` | `proposal` | escreve | `supabase/functions/global-load-test/index.ts` |
 | `stage` | `prospecting` | escreve | `src/pages/Deals.tsx` |
 | `tipo` | `abort` | compara | `supabase/functions/_shared/testing/backend-falso.ts` |
@@ -1293,6 +1302,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | SlaBreachKind | first_response \| resolution \| unknown | `src/hooks/useSLA.ts` |
 | SipStatus | disconnected \| connecting \| registered \| calling \| ringing \| active \| error | `src/hooks/useSipCall.ts` |
 | TIME_OFF_TYPES | { value: 'vacation', label: 'Férias' }, { value: 'day_off', label: 'Folga' }, { value: 'sick_leave', label: 'Atestado médico' }, { value: 'personal', label: 'Pessoal' }, | `src/hooks/useTimeOff.ts` |
+| SituacaoVinculo | completo \| falta_ramal \| falta_pessoa \| sem_vinculo \| desligado \| fora_do_dp | `src/hooks/useVinculosPessoas.ts` |
 | AnomalyKind | spike \| drift \| outage | `src/hooks/useVoipAnomalies.ts` |
 | AnomalyMetric | mos \| jitter \| volume | `src/hooks/useVoipAnomalies.ts` |
 | QAPeriod | day \| week \| month | `src/hooks/useVoipDiagnosticVoiceQA.ts` |
@@ -2304,6 +2314,7 @@ _nenhum item encontrado_
 |---|---|---|
 | `PORTA_FICTICIA` | `54399` | `playwright.config.ts` |
 | `SEM_VINCULO` | `'sem-vinculo'` | `src/components/admin/extensions/SeletorColaborador.tsx` |
+| `NENHUM` | `'nenhum'` | `src/components/admin/extensions/VinculosPessoas.tsx` |
 | `IDIOMA_VAZIO` | `'__nenhum__'` | `src/components/calls/MeetingSummaryCard.tsx` |
 | `POLL_MS` | `6000` | `src/components/chat-widget/ChatConversation.tsx` |
 | `PREVIEW_TEXT` | `'Assistente de voz pronto para discar.'` | `src/components/dialer/phone/VoicePreferencesPanel.tsx` |
@@ -2379,6 +2390,7 @@ _nenhum item encontrado_
 | `REFRESH_THRESHOLD_MINUTES` | `30` | `src/hooks/useSessionManager.ts` |
 | `POR_PEDIDO` | `100` | `src/hooks/useSituacaoDaTranscricao.ts` |
 | `SURVEY_COLUMNS` | `'id, name, survey_type, description, questions, is_active'` | `src/hooks/useSurveys.ts` |
+| `PEDE_CONFIRMACAO` | `'VG001'` | `src/hooks/useVinculosPessoas.ts` |
 | `COLLECT_INTERVAL_MS` | `2000` | `src/hooks/useVoipQualityMonitor.ts` |
 | `WEBHOOK_METRICS_PAGE_SIZE` | `1000` | `src/hooks/useWebhookHealthData.ts` |
 | `WEBHOOK_METRICS_MAX_ROWS` | `20000` | `src/hooks/useWebhookHealthData.ts` |
@@ -3233,7 +3245,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5457 testes em 633 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5465 testes em 634 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3474,6 +3486,7 @@ _nenhum item encontrado_
 | `supabase/functions/webauthn-authenticate/__tests__/verify.test.ts` | 9 | verify: assercao legitima e aceita e devolve signCount · verify: assinatura de OUTRA chave e rejeitada · verify: desafio diferente e rejeitado (replay) · verify: origem estranha e rejeitada (phishing) … |
 | `supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts` | 9 | descontinuacao: payload v1 responde o MESMO 200 de antes, so ganhando os cabecalhos · descontinuacao: a mensagem continua sendo GRAVADA com a v1 descontinuada · descontinuacao: 422 de payload v1 invalido segue no formato unico e leva os cabecalhos · descontinuacao: 400 INVALID_JSON do v1 tambem leva os cabecalhos … |
 | `scripts/ci/__tests__/verificar-schema.test.mjs` | 8 | objeto existe -> presente · constraint so vale se a definicao contem os valores exigidos · migration com objeto ausente vira veredito ausente e lista o objeto · migration sem objeto conferivel nao conta como falha … |
+| `src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx` | 8 | Pessoas: login, ramal e colaborador do DP · mostra a situação de cada login e quantas pessoas vieram do DP · o ramal traz a pessoa que já tinha, e as três pontas vão juntas ao banco · não oferece ramal ou pessoa de outro login, nem quem foi desligado … |
 | `src/components/calls/__tests__/CrmSuggestionsCard.test.tsx` | 8 | CrmSuggestionsCard · explica o vazio em vez de sumir da tela · mostra carregando enquanto a consulta roda · mostra o erro da consulta … |
 | `src/components/executive/__tests__/DealPipelineTrendCard.test.tsx` | 8 | DealPipelineTrendCard · mostra carregamento enquanto a serie nao chega · explica quando ainda nao existe retrato no periodo · mostra erro com opcao de tentar de novo … |
 | `src/components/knowledge/__tests__/ArticleHistoryCard.test.tsx` | 8 | ArticleHistoryCard · mostra carregamento enquanto a leitura nao termina · explica o vazio em vez de deixar a area muda · mostra erro e permite tentar de novo … |
@@ -3536,8 +3549,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
 | `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
 | `src/hooks/__tests__/useRealtimeHoldAlerts.coverage.test.tsx` | 7 | useRealtimeHoldAlerts · initializes and fetches unread count · toggles notifications on and off · requests browser notification permission … |
-| `src/hooks/__tests__/useRoutingRules.coverage.test.tsx` | 7 | useRoutingRules (coverage) · loads rules · rules fetch error · upsert success … |
-| … +333 linhas — lista completa em `context.json` | | |
+| … +334 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3806,6 +3818,7 @@ _nenhum item encontrado_
 | ').eq('call_session_id', callId).order('created_at', { ascending: false }).limit(20); | `src/hooks/useSupervisorPanel.ts` |
 | ").order("created_at", { ascending: false }).limit(500); | `src/hooks/useTrackers.ts` |
 | Apenas admin/supervisor têm acesso (gated por RLS de optimistic_lock_conflicts). | `src/hooks/useUnreadConflicts.ts` |
+| * O DP é o dono da pessoa (`rh_colaboradores_espelho`, somente leitura). Aqui só se guarda a ligação, por | `src/hooks/useVinculosPessoas.ts` |
 | * Registra a mudança no histórico curto de sincronização. Nunca deve | `src/hooks/useVoicePreferences.ts` |
 | * Grava um patch no perfil; falhas são acessórias e apenas logadas. */ | `src/hooks/useVoicePreferences.ts` |
 | iniciada" — a interface nao deve afirmar chamada inexistente. | `src/hooks/useWavoipCall.ts` |
@@ -4025,5 +4038,4 @@ _nenhum item encontrado_
 | 1. limite de pedidos por endereco; | `supabase/functions/login-attempt/index.ts` |
 | por conta e por endereco (login_reservar): pedidos ao mesmo tempo nao passam do limite; | `supabase/functions/login-attempt/index.ts` |
 | O schema mantem o MESMO criterio de aceitacao da regra antiga de index.ts | `supabase/functions/login-attempt/schema.ts` |
-| // O criterio de "@" e proposital: NAO use `.email()` aqui. A regra do Zod recusa | `supabase/functions/login-attempt/schema.ts` |
-| … +78 linhas — lista completa em `context.json` | |
+| … +79 linhas — lista completa em `context.json` | |
