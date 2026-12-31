@@ -18,8 +18,8 @@ const log = logger.create('QualityForecastCard');
 
 const SEV_COLORS: Record<string, string> = {
   critical: 'border-destructive/40 text-destructive bg-destructive/10',
-  warning: 'border-warning/40 text-warning bg-warning/10',
-  info: 'border-primary/40 text-primary bg-primary/10',
+  warning: 'border-warning/40 text-warning-text bg-warning/10',
+  info: 'border-primary/40 text-primary-text bg-primary/10',
 };
 
 function formatTs(iso: string): string {
@@ -83,7 +83,7 @@ export const QualityForecastCard = () => {
         <div className="flex items-start justify-between flex-wrap gap-3">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-primary" />
+              <Sparkles className="h-5 w-5 text-primary-text" />
               Forecast Preditivo de Qualidade
             </CardTitle>
             <CardDescription>
@@ -118,7 +118,7 @@ export const QualityForecastCard = () => {
               </div>
               <div className="rounded border border-border/40 p-2">
                 <div className="text-muted-foreground">Janelas de risco</div>
-                <div className="font-mono font-semibold text-base text-warning">{forecast?.summary.risk_windows ?? 0}</div>
+                <div className="font-mono font-semibold text-base text-warning-text">{forecast?.summary.risk_windows ?? 0}</div>
               </div>
               <div className="rounded border border-border/40 p-2">
                 <div className="text-muted-foreground">P95 volume hist.</div>
@@ -164,7 +164,7 @@ export const QualityForecastCard = () => {
             {capacity && capacity.recommendations.length > 0 && (
               <div className="space-y-2 pt-2 border-t border-border/40">
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-primary" />
+                  <TrendingUp className="h-4 w-4 text-primary-text" />
                   <span className="text-sm font-medium">Recomendações de Capacity</span>
                   <Badge variant="outline" className="text-[10px]">
                     {capacity.confidence}% confiança
@@ -203,14 +203,14 @@ export const QualityForecastCard = () => {
             )}
 
             {forecast && forecast.summary.risk_windows === 0 && (
-              <div className="flex items-center gap-2 text-sm text-success">
+              <div className="flex items-center gap-2 text-sm text-success-text">
                 <CheckCircle2 className="h-4 w-4" />
                 Sem janelas de risco previstas no horizonte selecionado.
               </div>
             )}
 
             {forecast && forecast.summary.risk_windows > 0 && (
-              <div className="flex items-center gap-2 text-xs text-warning">
+              <div className="flex items-center gap-2 text-xs text-warning-text">
                 <AlertTriangle className="h-3 w-3" />
                 {forecast.summary.risk_windows} hora(s) com risco previsto. Revise as recomendações acima.
               </div>

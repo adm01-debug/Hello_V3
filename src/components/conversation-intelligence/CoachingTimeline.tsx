@@ -23,10 +23,10 @@ const ICONS = {
   positive: ThumbsUp, improvement: AlertCircle, warning: AlertTriangle, tip: Lightbulb,
 };
 const COLORS = {
-  positive: 'text-success border-success/40',
-  improvement: 'text-warning border-warning/40',
+  positive: 'text-success-text border-success/40',
+  improvement: 'text-warning-text border-warning/40',
   warning: 'text-destructive border-destructive/40',
-  tip: 'text-primary border-primary/40',
+  tip: 'text-primary-text border-primary/40',
 };
 
 function fmt(s: number) {

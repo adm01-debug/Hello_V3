@@ -50,9 +50,9 @@ export function LatestInsightPanel({ insight }: { insight: RealtimeInsight }) {
       {insight.suggestion && (
         <div className="rounded-lg border border-primary/20 bg-primary/5 p-3">
           <div className="flex items-start gap-2">
-            <Lightbulb className="h-4 w-4 shrink-0 text-primary mt-0.5" />
+            <Lightbulb className="h-4 w-4 shrink-0 text-primary-text mt-0.5" />
             <div>
-              <p className="text-xs font-medium text-primary">Sugestão</p>
+              <p className="text-xs font-medium text-primary-text">Sugestão</p>
               <p className="text-sm text-foreground">{insight.suggestion}</p>
             </div>
           </div>

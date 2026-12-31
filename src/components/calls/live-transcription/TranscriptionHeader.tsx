@@ -15,7 +15,7 @@ export function TranscriptionHeader({ isRecording, isProcessing, speakerStats, o
   return (
     <div className="flex items-center justify-between px-4 py-2 border-b border-border">
       <div className="flex items-center gap-2">
-        <FileText className="h-4 w-4 text-primary" />
+        <FileText className="h-4 w-4 text-primary-text" />
         <span className="text-sm font-medium">Transcrição ao Vivo</span>
         {isRecording && (
           <Badge variant="outline" className="gap-1 text-xs">
@@ -32,11 +32,11 @@ export function TranscriptionHeader({ isRecording, isProcessing, speakerStats, o
       </div>
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-1 text-xs text-muted-foreground">
-          <Headphones className="h-3 w-3 text-primary" />
+          <Headphones className="h-3 w-3 text-primary-text" />
           <span>Agente: {speakerStats.agent}</span>
         </div>
         <div className="flex items-center gap-1 text-xs text-muted-foreground">
-          <User className="h-3 w-3 text-warning" />
+          <User className="h-3 w-3 text-warning-text" />
           <span>Cliente: {speakerStats.customer}</span>
         </div>
         <Button

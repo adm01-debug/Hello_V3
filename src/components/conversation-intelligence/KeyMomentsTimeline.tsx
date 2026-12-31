@@ -36,14 +36,14 @@ const LABELS: Record<string, string> = {
 };
 
 const COLORS: Record<string, string> = {
-  price: 'text-success border-success/40 bg-success/10',
-  competitor: 'text-warning border-warning/40 bg-warning/10',
+  price: 'text-success-text border-success/40 bg-success/10',
+  competitor: 'text-warning-text border-warning/40 bg-warning/10',
   objection: 'text-destructive border-destructive/40 bg-destructive/10',
-  next_step: 'text-primary border-primary/40 bg-primary/10',
-  commitment: 'text-success border-success/40 bg-success/10',
+  next_step: 'text-primary-text border-primary/40 bg-primary/10',
+  commitment: 'text-success-text border-success/40 bg-success/10',
   churn_risk: 'text-destructive border-destructive/40 bg-destructive/10',
   question: 'text-muted-foreground border-border bg-muted/40',
-  positive: 'text-primary border-primary/40 bg-primary/10',
+  positive: 'text-primary-text border-primary/40 bg-primary/10',
 };
 
 function fmt(s: number) {

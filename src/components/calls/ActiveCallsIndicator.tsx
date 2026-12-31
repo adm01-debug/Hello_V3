@@ -74,7 +74,7 @@ export function ActiveCallsIndicator({
               {holdReminder.callsOnHold.length > 0 && (
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Button variant="ghost" size="icon" className={cn("h-9 w-9 md:h-7 md:w-7", holdReminder.isEnabled ? "text-primary" : "text-muted-foreground")}
+                    <Button variant="ghost" size="icon" className={cn("h-9 w-9 md:h-7 md:w-7", holdReminder.isEnabled ? "text-primary-text" : "text-muted-foreground")}
                       aria-label={holdReminder.isEnabled ? 'Desativar lembrete sonoro' : 'Ativar lembrete sonoro'}
                       aria-pressed={holdReminder.isEnabled}
                       onClick={(e) => { e.stopPropagation(); holdReminder.initAudio(); holdReminder.toggleReminder(); }}>
@@ -99,7 +99,7 @@ export function ActiveCallsIndicator({
           {isSelectingForConference && (
             <div className="p-2 bg-primary/5 border border-primary/20 rounded-md space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-primary">Selecione chamadas para mesclar:</span>
+                <span className="text-xs font-medium text-primary-text">Selecione chamadas para mesclar:</span>
                 <Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Fechar a seleção de chamadas" onClick={() => { setSelectedForConference([]); setIsSelectingForConference(false); }}><X className="h-3 w-3" aria-hidden="true" /></Button>
               </div>
               <Button variant="default" size="sm" className="w-full gap-1" disabled={selectedForConference.length < 2} onClick={handleStartConference}>
@@ -146,7 +146,7 @@ export function ActiveCallsIndicator({
                     <span className="font-mono">{formatDuration(call.duration)}</span>
                     {call.totalHoldTime > 0 && (
                       <Tooltip>
-                        <TooltipTrigger asChild><span className="flex items-center gap-0.5 text-warning cursor-help"><Clock className="h-3 w-3" /><span className="font-mono">{formatDuration(call.totalHoldTime)}</span></span></TooltipTrigger>
+                        <TooltipTrigger asChild><span className="flex items-center gap-0.5 text-warning-text cursor-help"><Clock className="h-3 w-3" /><span className="font-mono">{formatDuration(call.totalHoldTime)}</span></span></TooltipTrigger>
                         <TooltipContent><div className="text-xs"><p>Tempo em espera: {formatDuration(call.totalHoldTime)}</p><p className="text-muted-foreground">Em espera {call.holdCount}x</p></div></TooltipContent>
                       </Tooltip>
                     )}
@@ -166,7 +166,7 @@ export function ActiveCallsIndicator({
                   <Badge variant="outline" className="text-xs animate-pulse">
                     {call.transferTarget?.name ? `Transferindo para ${call.transferTarget.name}` : 'Transferindo...'}
                   </Badge>
-                  <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-9 w-9 md:h-7 md:w-7 text-success hover:text-success" aria-label="Confirmar a transferência" onClick={(e) => { e.stopPropagation(); onCompleteTransfer(call.id); }}><Check className="h-3.5 w-3.5" aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>Confirmar transferência</TooltipContent></Tooltip>
+                  <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-9 w-9 md:h-7 md:w-7 text-success-text hover:text-success-text" aria-label="Confirmar a transferência" onClick={(e) => { e.stopPropagation(); onCompleteTransfer(call.id); }}><Check className="h-3.5 w-3.5" aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>Confirmar transferência</TooltipContent></Tooltip>
                   <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-9 w-9 md:h-7 md:w-7" aria-label="Cancelar a transferência" onClick={(e) => { e.stopPropagation(); onCancelTransfer(call.id); }}><X className="h-3.5 w-3.5" aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>Cancelar transferência</TooltipContent></Tooltip>
                 </div>
               )}

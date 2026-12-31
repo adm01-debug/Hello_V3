@@ -35,7 +35,7 @@ export default function ConcurrencyConflicts() {
   return (
     <div className="container mx-auto p-6 space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold font-orbitron text-primary">
+        <h1 className="text-3xl font-bold font-orbitron text-primary-text">
           Conflitos de Concorrência
         </h1>
         <p className="text-muted-foreground">
@@ -80,7 +80,7 @@ export default function ConcurrencyConflicts() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Total no período</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-warning" />
+            <AlertTriangle className="h-4 w-4 text-warning-text" />
           </CardHeader>
           <CardContent>
             {isLoading ? <Skeleton className="h-8 w-20" /> : (
@@ -92,7 +92,7 @@ export default function ConcurrencyConflicts() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Tabelas afetadas</CardTitle>
-            <Database className="h-4 w-4 text-primary" />
+            <Database className="h-4 w-4 text-primary-text" />
           </CardHeader>
           <CardContent>
             {isLoading ? <Skeleton className="h-8 w-20" /> : (
@@ -104,7 +104,7 @@ export default function ConcurrencyConflicts() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Usuários envolvidos</CardTitle>
-            <Users className="h-4 w-4 text-primary" />
+            <Users className="h-4 w-4 text-primary-text" />
           </CardHeader>
           <CardContent>
             {isLoading ? <Skeleton className="h-8 w-20" /> : (
@@ -117,7 +117,7 @@ export default function ConcurrencyConflicts() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-primary" />
+            <TrendingUp className="h-5 w-5 text-primary-text" />
             Timeline de conflitos
           </CardTitle>
         </CardHeader>

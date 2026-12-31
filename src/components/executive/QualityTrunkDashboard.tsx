@@ -47,7 +47,7 @@ export const QualityTrunkDashboard = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">MOS Médio (Qualidade)</CardTitle>
-            <Activity className="h-4 w-4 text-primary" />
+            <Activity className="h-4 w-4 text-primary-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{avgMos.toFixed(2)}</div>
@@ -60,7 +60,7 @@ export const QualityTrunkDashboard = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Jitter Médio</CardTitle>
-            <Zap className="h-4 w-4 text-warning" />
+            <Zap className="h-4 w-4 text-warning-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{avgJitter.toFixed(1)}ms</div>
@@ -70,7 +70,7 @@ export const QualityTrunkDashboard = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-sm font-medium">Troncos Ativos</CardTitle>
-            <PhoneCall className="h-4 w-4 text-success" />
+            <PhoneCall className="h-4 w-4 text-success-text" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{trunkUsage?.length || 0}</div>

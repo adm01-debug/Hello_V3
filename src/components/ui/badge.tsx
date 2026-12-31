@@ -22,20 +22,20 @@ const badgeVariants = cva(
         pending: "border-transparent bg-pending text-pending-foreground hover:bg-pending/80 shadow-[0_0_8px_hsl(var(--pending)/0.2)]",
         
         // Subtle/muted variants — neon glow on hover
-        "subtle": "border-transparent bg-primary/10 text-primary hover:bg-primary/15 hover:shadow-[0_0_8px_hsl(var(--primary)/0.15)]",
+        "subtle": "border-transparent bg-primary/10 text-primary-text hover:bg-primary/15 hover:shadow-[0_0_8px_hsl(var(--primary)/0.15)]",
         "subtle-destructive": "border-transparent bg-destructive/10 text-destructive hover:bg-destructive/15",
-        "subtle-success": "border-transparent bg-success/10 text-success hover:bg-success/15",
-        "subtle-warning": "border-transparent bg-warning/10 text-warning hover:bg-warning/15",
+        "subtle-success": "border-transparent bg-success/10 text-success-text hover:bg-success/15",
+        "subtle-warning": "border-transparent bg-warning/10 text-warning-text hover:bg-warning/15",
         "subtle-info": "border-transparent bg-info/10 text-info hover:bg-info/15",
         
         // Outline colored — neon borders
-        "outline-success": "border-success/40 text-success bg-success/5 hover:shadow-[0_0_8px_hsl(var(--success)/0.15)]",
-        "outline-warning": "border-warning/40 text-warning bg-warning/5 hover:shadow-[0_0_8px_hsl(var(--warning)/0.15)]",
+        "outline-success": "border-success/40 text-success-text bg-success/5 hover:shadow-[0_0_8px_hsl(var(--success)/0.15)]",
+        "outline-warning": "border-warning/40 text-warning-text bg-warning/5 hover:shadow-[0_0_8px_hsl(var(--warning)/0.15)]",
         "outline-destructive": "border-destructive/40 text-destructive bg-destructive/5 hover:shadow-[0_0_8px_hsl(var(--destructive)/0.15)]",
         "outline-info": "border-info/40 text-info bg-info/5 hover:shadow-[0_0_8px_hsl(var(--info)/0.15)]",
         
         // Neon special
-        "neon": "border-primary/30 bg-primary/10 text-primary shadow-[0_0_10px_hsl(var(--primary)/0.2)]",
+        "neon": "border-primary/30 bg-primary/10 text-primary-text shadow-[0_0_10px_hsl(var(--primary)/0.2)]",
         
         // Glass
         "glass": "border-border/20 bg-card/40 backdrop-blur-sm text-foreground",

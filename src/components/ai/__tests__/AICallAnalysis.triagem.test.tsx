@@ -25,7 +25,12 @@ const h = vi.hoisted(() => {
   return { estado, from };
 });
 
-vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: h.from } }));
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    from: h.from,
+    auth: { getSession: async () => ({ data: { session: { access_token: 'token-do-usuario' } } }) },
+  },
+}));
 vi.mock('sonner', () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() }) }));
 vi.mock('@/hooks/useScheduledCallbacks', () => ({
   useScheduledCallbacks: () => ({ createCallback: vi.fn(async () => ({ id: 'cb-1' })) }),

@@ -16,6 +16,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { useLockedWrite } from '@/hooks/useLockedWrite';
 
 import { safeToLocaleString } from "@/lib/safe-date";
+import { isValidHttpUrl } from '@/lib/security-alerts-webhook';
 type VideoConferenceRow = Database['public']['Tables']['video_conferences']['Row'];
 
 export default function VideoConference() {
@@ -30,6 +31,12 @@ export default function VideoConference() {
      if (conf.status === 'ended') return;
      
      if (conf.status === 'active' && conf.meeting_url) {
+       // Achado 53: a coluna e gravavel pelo cliente, entao o link pode ter sido
+       // trocado no banco. So abre http(s); javascript:/data: viram aviso.
+       if (!isValidHttpUrl(conf.meeting_url)) {
+         toast.error('Link da reuniao invalido. Inicie a reuniao novamente para gerar um link novo.');
+         return;
+       }
        window.open(conf.meeting_url, '_blank', 'noopener,noreferrer');
        return;
      }
@@ -121,7 +128,7 @@ export default function VideoConference() {
 
   const statusColors: Record<string, string> = {
     scheduled: 'bg-info/10 text-info',
-    active: 'bg-success/10 text-success',
+    active: 'bg-success/10 text-success-text',
     ended: 'bg-muted text-muted-foreground',
   };
 
@@ -149,11 +156,11 @@ export default function VideoConference() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Video className="h-5 w-5 text-primary" /></div>
+          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Video className="h-5 w-5 text-primary-text" /></div>
           <div><p className="text-2xl font-bold">{conferences.length}</p><p className="text-xs text-muted-foreground">Total</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center"><Play className="h-5 w-5 text-success" /></div>
+          <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center"><Play className="h-5 w-5 text-success-text" /></div>
           <div><p className="text-2xl font-bold">{conferences.filter((c) => c.status === 'active').length}</p><p className="text-xs text-muted-foreground">Ativas</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-4">
@@ -172,7 +179,7 @@ export default function VideoConference() {
           <Card key={conf.id} className="hover:shadow-md transition-all">
             <CardContent className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Video className="h-5 w-5 text-primary" /></div>
+                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Video className="h-5 w-5 text-primary-text" /></div>
                 <div>
                   <p className="font-medium">{conf.title}</p>
                   <p className="text-xs text-muted-foreground flex items-center gap-2">
@@ -192,7 +199,7 @@ export default function VideoConference() {
                     className="h-8 w-8" 
                     onClick={() => copyToClipboard(conf.meeting_url || '', conf.id)}
                   >
-                     {copiedId === conf.id ? <Check className="h-4 w-4 text-success" /> : <Copy className="h-4 w-4" />}
+                     {copiedId === conf.id ? <Check className="h-4 w-4 text-success-text" /> : <Copy className="h-4 w-4" />}
                    </Button>
                  )}
                   <Button 

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Sparkles, Radio, Headphones, MessageCircle, Keyboard } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
@@ -17,7 +17,12 @@ import { PhoneDialpad } from '@/components/dialer/phone/PhoneDialpad';
 import { PhoneCallScreen } from '@/components/dialer/phone/PhoneCallScreen';
 import { PhoneQuickAccess, type QuickAccessEntry } from '@/components/dialer/phone/PhoneQuickAccess';
 import { sanitizeDialInput, isDialable } from '@/components/dialer/phone/phone-utils';
-import { VoiceAssistantDialog } from '@/components/voice/VoiceAssistantDialog';
+// Achado 49: o dialogo de voz (631 linhas, com particulas, orbe e espectro)
+// so aparece sob clique. Carregado de forma estatica, ele entrava no pacote da
+// rota "/" - a mais usada do dia - e atrasava a primeira discagem.
+const VoiceAssistantDialog = lazy(() =>
+  import('@/components/voice/VoiceAssistantDialog').then((m) => ({ default: m.VoiceAssistantDialog })),
+);
 import { VoiceAssistantOrb } from '@/components/voice/VoiceAssistantOrb';
 import type { VoiceIntent } from '@/components/voice/voice-intent';
 import {
@@ -28,6 +33,7 @@ import { formatPhoneDisplay } from '@/components/dialer/phone/phone-utils';
 import { useAtalhosChamada } from '@/hooks/useAtalhosChamada';
 import { AtalhosChamadaDialog } from '@/components/calls/AtalhosChamadaDialog';
 
+import { useDuracaoDaChamada } from '@/hooks/useDuracaoDaChamada';
 const CHANNELS: Array<{ id: CallChannel; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'sip', label: 'SIP', icon: Headphones },
   { id: 'webrtc', label: 'WebRTC', icon: Radio },
@@ -46,8 +52,11 @@ const STATUS_LABEL: Record<string, string> = {
 const PhoneDialer = () => {
   usePageTitle('Discador');
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const call = useCallContext();
+  // Achado 50: o relogio do mostrador vive aqui, nao no estado global de chamadas.
+  const duracaoDaChamada = useDuracaoDaChamada(call.activeCalls.find((c) => c.id === call.activeCallId)?.startedAt);
   const { sessions, isLoading, error: historyError } = useCallHistory();
   const sip = useSipContext();
   const { preDialCheck } = useDNCCompliance();
@@ -198,7 +207,10 @@ const PhoneDialer = () => {
     call.updateCallStatus('active', current.id);
   }, [sip.status, current?.id, current?.status, current?.channel, call]);
 
-  // Discagem pedida por outra tela (contato, retorno de ligacao): /?number=...&nome=...&auto=1
+  // Discagem pedida por outra tela (contato, retorno de ligacao): a URL leva so
+  // numero e nome; quem manda discar de verdade e `state.autoDial`, que so a
+  // navegacao do proprio app consegue criar (achado 52 - link externo nao disca).
+  const autoDialPedido = Boolean((location.state as { autoDial?: boolean } | null)?.autoDial);
   const prefillConsumidoRef = useRef(false);
   useEffect(() => {
     if (prefillConsumidoRef.current) return;
@@ -207,10 +219,10 @@ const PhoneDialer = () => {
     prefillConsumidoRef.current = true;
     const nome = searchParams.get('nome') ?? undefined;
     setInput(sanitizeDialInput(number));
-    if (searchParams.get('auto') === '1') void startCall(number, nome);
+    if (autoDialPedido) void startCall(number, nome);
     // Tira os parametros da URL: F5 ou re-render nao rediscam.
     setSearchParams({}, { replace: true });
-  }, [searchParams, setSearchParams, startCall]);
+  }, [searchParams, setSearchParams, startCall, autoDialPedido]);
 
   const handleVoiceIntent = useCallback(
     (intent: VoiceIntent) => {
@@ -322,7 +334,7 @@ const PhoneDialer = () => {
               phoneNumber={current.phoneNumber ?? ''}
               contactName={current.contactName}
               statusLabel={STATUS_LABEL[current.status] ?? 'Chamada'}
-              duration={current.duration}
+              duration={duracaoDaChamada}
               isMuted={current.isMuted}
               isSpeaker={isSpeaker}
               isIncoming={current.direction === 'inbound' && current.status === 'ringing'}
@@ -398,7 +410,11 @@ const PhoneDialer = () => {
         <VoiceAssistantOrb size={64} active={assistantOpen} />
       </button>
 
-      <VoiceAssistantDialog open={assistantOpen} onOpenChange={setAssistantOpen} onIntent={handleVoiceIntent} />
+      {assistantOpen && (
+        <Suspense fallback={null}>
+          <VoiceAssistantDialog open onOpenChange={setAssistantOpen} onIntent={handleVoiceIntent} />
+        </Suspense>
+      )}
       <AtalhosChamadaDialog open={atalhosOpen} onOpenChange={setAtalhosOpen} disponiveis={['atender', 'desligar', 'mudo']} />
 
       <Badge variant="outline" className="sr-only">

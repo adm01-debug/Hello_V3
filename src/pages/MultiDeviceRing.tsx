@@ -40,14 +40,14 @@ const MultiDeviceRing = () => {
 
       <Card className="border-warning/30 bg-warning/5">
         <CardContent className="flex items-start gap-3 py-4">
-          <AlertTriangle className="h-5 w-5 text-warning mt-0.5 shrink-0" />
+          <AlertTriangle className="h-5 w-5 text-warning-text mt-0.5 shrink-0" />
           <div className="text-sm text-muted-foreground"><strong className="text-foreground">Recurso dependente de operadora:</strong> O toque simultâneo em múltiplos dispositivos requer que sua operadora VoIP suporte <strong>SIP Forking</strong>.</div>
         </CardContent>
       </Card>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-1">
-          <CardHeader><CardTitle className="flex items-center gap-2 text-lg"><Settings2 className="h-5 w-5 text-primary" />Estratégia de Toque</CardTitle><CardDescription>Como os dispositivos devem tocar</CardDescription></CardHeader>
+          <CardHeader><CardTitle className="flex items-center gap-2 text-lg"><Settings2 className="h-5 w-5 text-primary-text" />Estratégia de Toque</CardTitle><CardDescription>Como os dispositivos devem tocar</CardDescription></CardHeader>
           <CardContent className="space-y-6">
             <div className="space-y-2"><Label>Modo de Toque</Label>
               <Select value={ringSettings?.ring_strategy || 'simultaneous'} onValueChange={(v) => updateSettings.mutate({ ring_strategy: v })}>
@@ -82,7 +82,7 @@ const MultiDeviceRing = () => {
 
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-center justify-between">
-            <div><CardTitle className="flex items-center gap-2 text-lg"><BellRing className="h-5 w-5 text-primary" />Meus Dispositivos</CardTitle><CardDescription>Gerencie os dispositivos que recebem chamadas</CardDescription></div>
+            <div><CardTitle className="flex items-center gap-2 text-lg"><BellRing className="h-5 w-5 text-primary-text" />Meus Dispositivos</CardTitle><CardDescription>Gerencie os dispositivos que recebem chamadas</CardDescription></div>
             <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
               <DialogTrigger asChild><Button size="sm" className="gap-1.5"><Plus className="h-4 w-4" />Adicionar</Button></DialogTrigger>
               <DialogContent><DialogHeader><DialogTitle>Adicionar Dispositivo</DialogTitle></DialogHeader>
@@ -117,7 +117,7 @@ const MultiDeviceRing = () => {
                   return (
                     <div key={device.id} className={`flex items-center gap-4 rounded-lg border p-4 transition-colors ${device.is_enabled ? 'border-border bg-card' : 'border-border/50 bg-muted/30 opacity-60'}`}>
                       {ringSettings?.ring_strategy === 'sequential' && (<div className="flex flex-col items-center text-muted-foreground"><GripVertical className="h-4 w-4" /><span className="text-xs font-medium">{index + 1}º</span></div>)}
-                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10"><Icon className="h-5 w-5 text-primary" /></div>
+                      <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10"><Icon className="h-5 w-5 text-primary-text" /></div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2"><span className="font-medium text-foreground truncate">{device.device_name}</span><Badge variant="secondary" className="text-xs shrink-0">{deviceTypeLabels[device.device_type] || device.device_type}</Badge></div>
                         <div className="flex items-center gap-3 text-xs text-muted-foreground mt-0.5">

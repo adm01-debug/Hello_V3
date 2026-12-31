@@ -19,10 +19,10 @@ const OUTCOME_LABEL: Record<HistoryOutcome, string> = {
 };
 
 const OUTCOME_COLOR: Record<HistoryOutcome, string> = {
-  applied: 'bg-primary/10 text-primary border-primary/30',
-  auto_applied: 'bg-success/10 text-success border-success/30',
+  applied: 'bg-primary/10 text-primary-text border-primary/30',
+  auto_applied: 'bg-success/10 text-success-text border-success/30',
   suggested: 'bg-warning/10 text-warning-foreground border-warning/30',
-  snoozed: 'bg-warning/10 text-warning border-warning/30',
+  snoozed: 'bg-warning/10 text-warning-text border-warning/30',
   dismissed: 'bg-muted/40 text-muted-foreground border-border',
 };
 
@@ -60,7 +60,7 @@ export function RecommendationHistoryDrawer() {
       <SheetContent className="w-full sm:max-w-xl overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            <History className="h-5 w-5 text-primary" /> Histórico de Recomendações
+            <History className="h-5 w-5 text-primary-text" /> Histórico de Recomendações
           </SheetTitle>
           <SheetDescription>
             Auditoria de ações tomadas: aplicar, adiar, dispensar e auto-aplicar

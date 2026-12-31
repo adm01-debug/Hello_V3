@@ -51,7 +51,7 @@ export default function LDAPSync() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-4">
-              <RefreshCw className="h-5 w-5 animate-spin text-primary" />
+              <RefreshCw className="h-5 w-5 animate-spin text-primary-text" />
               <div className="flex-1">
                 <p className="text-sm font-medium">Consultando diretório e aplicando contatos...</p>
                 <Progress value={undefined} className="mt-2 h-2" />

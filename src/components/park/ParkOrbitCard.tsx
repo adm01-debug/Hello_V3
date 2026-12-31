@@ -57,7 +57,7 @@ export function ParkOrbitCard({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <CardTitle className="flex items-center gap-2 text-base">
-              <CircleParking className="h-4 w-4 text-primary" aria-hidden="true" />
+              <CircleParking className="h-4 w-4 text-primary-text" aria-hidden="true" />
               <span className="truncate">{orbit.name}</span>
             </CardTitle>
             {orbit.description && (

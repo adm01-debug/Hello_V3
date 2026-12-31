@@ -21,11 +21,11 @@ export interface TranscriptEntry {
 }
 
 export const emotionIcons: Record<string, ReactNode> = {
-  calmo: <Smile className="h-4 w-4 text-success" />,
-  satisfeito: <Smile className="h-4 w-4 text-success" />,
-  frustrado: <Meh className="h-4 w-4 text-warning" />,
+  calmo: <Smile className="h-4 w-4 text-success-text" />,
+  satisfeito: <Smile className="h-4 w-4 text-success-text" />,
+  frustrado: <Meh className="h-4 w-4 text-warning-text" />,
   irritado: <Angry className="h-4 w-4 text-destructive" />,
-  ansioso: <Frown className="h-4 w-4 text-warning" />,
+  ansioso: <Frown className="h-4 w-4 text-warning-text" />,
   confuso: <HelpCircle className="h-4 w-4 text-muted-foreground" />,
   neutro: <Meh className="h-4 w-4 text-muted-foreground" />,
 };
@@ -33,11 +33,11 @@ export const emotionIcons: Record<string, ReactNode> = {
 export function getSentimentColor(sentiment: string): string {
   switch (sentiment) {
     case 'positive':
-      return 'text-success';
+      return 'text-success-text';
     case 'negative':
       return 'text-destructive';
     default:
-      return 'text-warning';
+      return 'text-warning-text';
   }
 }
 

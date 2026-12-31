@@ -18,7 +18,7 @@ export function IdleIndexesCard({ isLoading, indexes, onAudited }: Props) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Trash2 className="w-4 h-4 text-warning" />
+          <Trash2 className="w-4 h-4 text-warning-text" />
           Índices ociosos (idx_scan = 0, &gt; 1MB)
         </CardTitle>
       </CardHeader>

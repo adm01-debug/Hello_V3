@@ -32,8 +32,8 @@ export function TranscriptPreview({ transcripts }: { transcripts: TranscriptEntr
               className={cn(
                 'rounded-lg p-2 text-xs',
                 msg.speaker === 'agent'
-                  ? 'bg-primary/10 text-primary ml-4'
-                  : 'bg-warning/10 text-warning mr-4',
+                  ? 'bg-primary/10 text-primary-text ml-4'
+                  : 'bg-warning/10 text-warning-text mr-4',
               )}
             >
               <span className="font-medium">

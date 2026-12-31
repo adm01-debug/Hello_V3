@@ -23,7 +23,7 @@ import {
 import { safeFormatDatePtBR } from '@/lib/safe-date';
 
 const TONE_CLASS: Record<string, string> = {
-  success: 'bg-success/10 text-success border-success/30',
+  success: 'bg-success/10 text-success-text border-success/30',
   neutral: 'bg-muted text-muted-foreground border-border',
   danger: 'bg-destructive/10 text-destructive border-destructive/30',
 };
@@ -57,7 +57,7 @@ export function RedactionLogCard() {
       <div className="flex items-start justify-between gap-3 mb-3">
         <div>
           <h2 className="font-semibold flex items-center gap-2">
-            <FileSearch className="h-5 w-5 text-primary" /> Historico de redacoes
+            <FileSearch className="h-5 w-5 text-primary-text" /> Historico de redacoes
           </h2>
           <p className="text-sm text-muted-foreground">
             Ultimas {entries.length || 0} execucoes registradas no log de auditoria

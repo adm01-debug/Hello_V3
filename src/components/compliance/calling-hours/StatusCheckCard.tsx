@@ -76,12 +76,12 @@ export const StatusCheckCard = ({ regions, onCheck }: Props) => {
             }`}
           >
             {status.can_call ? (
-              <Check className="h-6 w-6 text-success" />
+              <Check className="h-6 w-6 text-success-text" />
             ) : (
               <X className="h-6 w-6 text-destructive" />
             )}
             <div>
-              <p className={`font-medium ${status.can_call ? 'text-success' : 'text-destructive'}`}>
+              <p className={`font-medium ${status.can_call ? 'text-success-text' : 'text-destructive'}`}>
                 {status.can_call ? 'Permitido discar' : 'Fora do horário'}
               </p>
               <p className="text-sm text-muted-foreground">{status.reason}</p>

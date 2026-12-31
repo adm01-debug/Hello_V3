@@ -104,7 +104,7 @@ export default function VoicemailPage() {
         >
           <CardContent className="p-4 flex items-center gap-4">
             <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-              <Mail className="h-5 w-5 text-primary" />
+              <Mail className="h-5 w-5 text-primary-text" />
             </div>
             <div>
               <p className="text-2xl font-bold">{messages.length}</p>

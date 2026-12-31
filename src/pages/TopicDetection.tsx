@@ -99,13 +99,13 @@ export default function TopicDetection() {
 
   const TrendIcon = ({ dir }: { dir: string }) => {
     if (dir === 'up') return <TrendingUp className="h-4 w-4 text-destructive" />;
-    if (dir === 'down') return <TrendingDown className="h-4 w-4 text-success" />;
+    if (dir === 'down') return <TrendingDown className="h-4 w-4 text-success-text" />;
     return <Minus className="h-4 w-4 text-muted-foreground" />;
   };
 
   const getSentimentColor = (score: number | null) => {
     if (!score) return 'text-muted-foreground';
-    if (score >= 0.6) return 'text-success';
+    if (score >= 0.6) return 'text-success-text';
     if (score >= 0.3) return 'text-amber-500';
     return 'text-destructive';
   };
@@ -114,7 +114,7 @@ export default function TopicDetection() {
     <div className="space-y-6 p-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
-          <Tag className="h-8 w-8 text-primary" />
+          <Tag className="h-8 w-8 text-primary-text" />
           Detecção de Temas & Recuperação do Gerente
         </h1>
         <p className="text-muted-foreground">Análise automática de temas recorrentes e alertas de sentimento negativo</p>
@@ -161,7 +161,7 @@ export default function TopicDetection() {
         <Card>
           <CardContent className="p-4 flex items-center gap-4">
             <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
-              <Tag className="h-5 w-5 text-primary" />
+              <Tag className="h-5 w-5 text-primary-text" />
             </div>
             <div>
               <p className="text-2xl font-bold">{trends.length}</p>
@@ -183,7 +183,7 @@ export default function TopicDetection() {
         <Card>
           <CardContent className="p-4 flex items-center gap-4">
             <div className="h-10 w-10 rounded-lg bg-warning/10 flex items-center justify-center">
-              <AlertTriangle className="h-5 w-5 text-warning" />
+              <AlertTriangle className="h-5 w-5 text-warning-text" />
             </div>
             <div>
               <p className="text-2xl font-bold">{unresolvedAlerts.length}</p>
@@ -194,7 +194,7 @@ export default function TopicDetection() {
         <Card>
           <CardContent className="p-4 flex items-center gap-4">
             <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center">
-              <CheckCircle2 className="h-5 w-5 text-success" />
+              <CheckCircle2 className="h-5 w-5 text-success-text" />
             </div>
             <div>
               <p className="text-2xl font-bold">{alerts.filter(a => a.is_resolved).length}</p>
@@ -342,7 +342,7 @@ export default function TopicDetection() {
                 <div key={alert.id} className={`flex items-center justify-between p-3 rounded-lg border ${alert.is_resolved ? 'opacity-60' : ''}`}>
                   <div className="flex items-center gap-3">
                     {alert.is_resolved ? (
-                      <CheckCircle2 className="h-4 w-4 text-success" />
+                      <CheckCircle2 className="h-4 w-4 text-success-text" />
                     ) : (
                       <AlertTriangle className="h-4 w-4 text-destructive" />
                     )}

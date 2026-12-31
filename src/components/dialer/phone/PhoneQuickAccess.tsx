@@ -166,7 +166,7 @@ function EntryRow({
           aria-label={isFavorite ? `Remover ${entry.name} dos favoritos` : `Adicionar ${entry.name} aos favoritos`}
           onClick={() => onToggleFavorite(entry.phone, entry.name)}
         >
-          <Star className={cn('h-4 w-4', isFavorite ? 'fill-primary text-primary' : 'text-muted-foreground')} />
+          <Star className={cn('h-4 w-4', isFavorite ? 'fill-primary text-primary-text' : 'text-muted-foreground')} />
         </Button>
       ) : null}
     </div>

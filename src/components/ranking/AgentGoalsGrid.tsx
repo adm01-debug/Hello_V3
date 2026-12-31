@@ -18,7 +18,7 @@ export function AgentGoalsGrid({ agents, getGoalsForAgent, onEditGoals }: Props)
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Target className="h-5 w-5 text-primary" /> Metas vs Realizado
+          <Target className="h-5 w-5 text-primary-text" /> Metas vs Realizado
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -45,7 +45,7 @@ export function AgentGoalsGrid({ agents, getGoalsForAgent, onEditGoals }: Props)
                     <h4 className="font-semibold">{agent.name}</h4>
                     <div className="flex items-center gap-1">
                       {allAchieved ? (
-                        <><CheckCircle2 className="h-3 w-3 text-success" /><span className="text-xs text-success">Todas as metas atingidas</span></>
+                        <><CheckCircle2 className="h-3 w-3 text-success-text" /><span className="text-xs text-success-text">Todas as metas atingidas</span></>
                       ) : (
                         <><XCircle className="h-3 w-3 text-muted-foreground" /><span className="text-xs text-muted-foreground">Metas pendentes</span></>
                       )}
@@ -76,13 +76,13 @@ function GoalProgressBar({ label, current, target, progress, achieved, isDecimal
     <div>
       <div className="flex items-center justify-between text-sm mb-1">
         <span className="text-muted-foreground">{label}</span>
-        <span className={achieved ? 'text-success font-medium' : ''}>
+        <span className={achieved ? 'text-success-text font-medium' : ''}>
           {isDecimal ? current.toFixed(1) : current}/{target}
         </span>
       </div>
       <div className="relative">
         <Progress value={progress} className="h-2" />
-        {achieved && <CheckCircle2 className="h-3 w-3 text-success absolute -right-1 -top-0.5" />}
+        {achieved && <CheckCircle2 className="h-3 w-3 text-success-text absolute -right-1 -top-0.5" />}
       </div>
     </div>
   );

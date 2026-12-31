@@ -78,7 +78,7 @@ export function WhatIfSimulatorDialog({ recommendation, onApplyWithSimulation }:
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <FlaskConical className="h-5 w-5 text-primary" /> Simulação What-If
+            <FlaskConical className="h-5 w-5 text-primary-text" /> Simulação What-If
           </DialogTitle>
           <DialogDescription>
             Projete o impacto hipotético de "{recommendation.title}" sobre os últimos 7 dias.
@@ -101,21 +101,21 @@ export function WhatIfSimulatorDialog({ recommendation, onApplyWithSimulation }:
             <div>
               <div className="flex justify-between mb-1.5">
                 <Label className="text-xs">Δ MOS (ganho de qualidade)</Label>
-                <span className="text-xs font-mono text-primary">+{dMos.toFixed(2)}</span>
+                <span className="text-xs font-mono text-primary-text">+{dMos.toFixed(2)}</span>
               </div>
               <Slider value={[dMos]} min={0} max={2} step={0.05} onValueChange={(v) => setDMos(v[0])} />
             </div>
             <div>
               <div className="flex justify-between mb-1.5">
                 <Label className="text-xs">Δ Jitter (redução em ms)</Label>
-                <span className="text-xs font-mono text-primary">{dJitter}ms</span>
+                <span className="text-xs font-mono text-primary-text">{dJitter}ms</span>
               </div>
               <Slider value={[dJitter]} min={-100} max={0} step={1} onValueChange={(v) => setDJitter(v[0])} />
             </div>
             <div>
               <div className="flex justify-between mb-1.5">
                 <Label className="text-xs">Δ Packet Loss (redução em %)</Label>
-                <span className="text-xs font-mono text-primary">{dPl.toFixed(1)}%</span>
+                <span className="text-xs font-mono text-primary-text">{dPl.toFixed(1)}%</span>
               </div>
               <Slider value={[dPl]} min={-10} max={0} step={0.1} onValueChange={(v) => setDPl(v[0])} />
             </div>
@@ -139,13 +139,13 @@ export function WhatIfSimulatorDialog({ recommendation, onApplyWithSimulation }:
             <>
               <div className="grid grid-cols-3 gap-2">
                 <div className="rounded-lg border border-border/40 bg-muted/20 p-3 text-center">
-                  <ShieldCheck className="h-4 w-4 mx-auto text-success mb-1" />
-                  <div className="text-2xl font-mono font-bold text-success">{simulate.data.projected.alertsAvoided}</div>
+                  <ShieldCheck className="h-4 w-4 mx-auto text-success-text mb-1" />
+                  <div className="text-2xl font-mono font-bold text-success-text">{simulate.data.projected.alertsAvoided}</div>
                   <div className="text-[10px] text-muted-foreground">alertas evitados</div>
                 </div>
                 <div className="rounded-lg border border-border/40 bg-muted/20 p-3 text-center">
-                  <TrendingUp className="h-4 w-4 mx-auto text-primary mb-1" />
-                  <div className="text-2xl font-mono font-bold text-primary">
+                  <TrendingUp className="h-4 w-4 mx-auto text-primary-text mb-1" />
+                  <div className="text-2xl font-mono font-bold text-primary-text">
                     {simulate.data.projected.avgMos !== null && simulate.data.baseline.avgMos !== null
                       ? `+${(simulate.data.projected.avgMos - simulate.data.baseline.avgMos).toFixed(2)}`
                       : '—'}
@@ -153,8 +153,8 @@ export function WhatIfSimulatorDialog({ recommendation, onApplyWithSimulation }:
                   <div className="text-[10px] text-muted-foreground">ganho MOS médio</div>
                 </div>
                 <div className="rounded-lg border border-border/40 bg-muted/20 p-3 text-center">
-                  <Users className="h-4 w-4 mx-auto text-warning mb-1" />
-                  <div className="text-2xl font-mono font-bold text-warning">{simulate.data.projected.affectedUsersPct}%</div>
+                  <Users className="h-4 w-4 mx-auto text-warning-text mb-1" />
+                  <div className="text-2xl font-mono font-bold text-warning-text">{simulate.data.projected.affectedUsersPct}%</div>
                   <div className="text-[10px] text-muted-foreground">usuários recuperados</div>
                 </div>
               </div>

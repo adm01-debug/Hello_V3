@@ -15,7 +15,7 @@ export function DropAuditCard({ isLoading, rows }: Props) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <History className="w-4 h-4 text-primary" />
+          <History className="w-4 h-4 text-primary-text" />
           Histórico de manutenção de índices (últimas 20)
         </CardTitle>
       </CardHeader>

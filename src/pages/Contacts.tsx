@@ -37,7 +37,7 @@ import { type PageSize } from '@/components/contacts/pagination';
 import { useContatosSync } from '@/components/contacts/useContatosSync';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useDebouncedSearchParam } from '@/hooks/useDebouncedSearchParam';
-import { dialerUrl } from '@/lib/dialerLink';
+import { dialerTarget } from '@/lib/dialerLink';
 
 const DEFAULT_PAGE_SIZE: PageSize = 24;
 
@@ -180,7 +180,8 @@ const Contacts = () => {
     // O audio sai do SIP do discador (unica instancia que registra o ramal),
     // entao "Ligar" leva o numero para la em vez de criar um estado de chamada
     // sem audio nenhum.
-    navigate(dialerUrl(contact.phone, contact.name, { autoDial: true }));
+    const destino = dialerTarget(contact.phone, contact.name, { autoDial: true });
+    navigate(destino.to, { state: destino.state });
   };
 
   const handleContactClick = (contact: Contact) => {
@@ -285,7 +286,7 @@ const Contacts = () => {
             className="gap-2 data-[state=active]:shadow-[0_0_10px_hsl(var(--primary)/0.15)]"
           >
             Todos
-            <Badge variant="secondary" className="ml-1 bg-primary/10 text-primary text-[10px]">
+            <Badge variant="secondary" className="ml-1 bg-primary/10 text-primary-text text-[10px]">
               {filteredContacts.length}
             </Badge>
           </TabsTrigger>
@@ -295,7 +296,7 @@ const Contacts = () => {
           >
             <Star className="h-4 w-4" />
             Favoritos
-            <Badge variant="secondary" className="ml-1 bg-primary/10 text-primary text-[10px]">
+            <Badge variant="secondary" className="ml-1 bg-primary/10 text-primary-text text-[10px]">
               {favoriteContacts.length}
             </Badge>
           </TabsTrigger>
@@ -304,7 +305,7 @@ const Contacts = () => {
             className="gap-2 data-[state=active]:shadow-[0_0_10px_hsl(var(--primary)/0.15)]"
           >
             Da rede
-            <Badge variant="secondary" className="ml-1 bg-primary/10 text-primary text-[10px]">
+            <Badge variant="secondary" className="ml-1 bg-primary/10 text-primary-text text-[10px]">
               {totalDaRede}
             </Badge>
           </TabsTrigger>
@@ -313,7 +314,7 @@ const Contacts = () => {
         <TabsContent value={tab} className="mt-6 space-y-4">
           {isLoading ? (
             <div className="py-12 text-center">
-              <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
+              <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary-text" />
               <p className="mt-2 text-muted-foreground">Carregando contatos...</p>
             </div>
           ) : total === 0 ? (
@@ -331,7 +332,7 @@ const Contacts = () => {
                   </p>
                   <Button
                     variant="link"
-                    className="mt-2 text-primary"
+                    className="mt-2 text-primary-text"
                     onClick={sincronizarComRede}
                   >
                     Sincronizar agora
@@ -343,7 +344,7 @@ const Contacts = () => {
                   <p className="text-muted-foreground">Nenhum contato encontrado</p>
                   <Button
                     variant="link"
-                    className="mt-2 text-primary"
+                    className="mt-2 text-primary-text"
                     onClick={() => {
                       setSearch('');
                       setFilters(defaultContactFilters);

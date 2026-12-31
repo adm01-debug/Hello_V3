@@ -43,7 +43,7 @@ export function CoachingCopilotCard({ defaultAgent = '' }: { defaultAgent?: stri
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Brain className="h-5 w-5 text-primary" />
+          <Brain className="h-5 w-5 text-primary-text" />
           Coaching Copilot
         </CardTitle>
       </CardHeader>

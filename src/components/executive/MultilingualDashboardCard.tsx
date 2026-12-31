@@ -48,7 +48,7 @@ export function MultilingualDashboardCard() {
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center justify-between text-base">
           <span className="flex items-center gap-2">
-            <Languages className="h-4 w-4 text-primary" />
+            <Languages className="h-4 w-4 text-primary-text" />
             Tradução Multilíngue (7d)
           </span>
           <ArrowRight className="h-4 w-4 text-muted-foreground" />

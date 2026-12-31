@@ -116,9 +116,9 @@ export function KPICardsRow2({ metrics }: KPICardsProps) {
         <CardContent>
           <div className="text-3xl font-bold">
             {metrics.avgSatisfaction >= 8 && metrics.avgPerformance >= 8 ? (
-              <span className="text-success">Atingida</span>
+              <span className="text-success-text">Atingida</span>
             ) : (
-              <span className="text-warning">Em progresso</span>
+              <span className="text-warning-text">Em progresso</span>
             )}
           </div>
           <p className="text-xs text-muted-foreground mt-1">Satisfação &amp; Performance ≥ 8</p>

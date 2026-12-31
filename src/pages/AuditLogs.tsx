@@ -51,11 +51,11 @@ const resourceLabels: Record<string, string> = {
 };
 
 const actionColors: Record<string, string> = {
-  call_start: 'bg-success/10 text-success border-success/20',
+  call_start: 'bg-success/10 text-success-text border-success/20',
   call_end: 'bg-muted-foreground/10 text-muted-foreground border-muted-foreground/20',
-  hold_start: 'bg-warning/10 text-warning border-warning/20',
+  hold_start: 'bg-warning/10 text-warning-text border-warning/20',
   hold_end: 'bg-info/10 text-info border-info/20',
-  agent_status_change: 'bg-primary/10 text-primary border-primary/20',
+  agent_status_change: 'bg-primary/10 text-primary-text border-primary/20',
   trunk_failover: 'bg-destructive/10 text-destructive border-destructive/20',
   table_modification: 'bg-accent/40 text-accent-foreground border-accent'
 };
@@ -152,7 +152,7 @@ export default function AuditLogs() {
         <Card>
           <CardContent className="p-4">
             <div className="flex items-center gap-3">
-              <Calendar className="h-8 w-8 text-success" />
+              <Calendar className="h-8 w-8 text-success-text" />
               <div>
                 <p className="text-2xl font-bold">{stats.today}</p>
                 <p className="text-sm text-muted-foreground">Hoje</p>
@@ -278,7 +278,7 @@ export default function AuditLogs() {
                           <DialogContent className="max-w-2xl">
                             <DialogHeader>
                               <DialogTitle className="flex items-center gap-2">
-                                <Info className="h-5 w-5 text-primary" />
+                                <Info className="h-5 w-5 text-primary-text" />
                                 Detalhes do Evento
                               </DialogTitle>
                             </DialogHeader>

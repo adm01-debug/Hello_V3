@@ -46,7 +46,7 @@ export function DealPipelineTrendCard() {
       <CardHeader>
         <div className="flex items-center justify-between flex-wrap gap-2">
           <CardTitle className="flex items-center gap-2">
-            <Activity className="h-5 w-5 text-primary" />
+            <Activity className="h-5 w-5 text-primary-text" />
             Pipeline ao longo do tempo
           </CardTitle>
           <Tabs value={String(period)} onValueChange={(value) => setPeriod(Number(value) as PipelineTrendPeriod)}>
@@ -79,7 +79,7 @@ export function DealPipelineTrendCard() {
               <div>
                 <p className="text-xs text-muted-foreground">Pipeline aberto hoje</p>
                 <p className="text-xl font-semibold flex items-center gap-1">
-                  <DollarSign className="h-4 w-4 text-primary" />
+                  <DollarSign className="h-4 w-4 text-primary-text" />
                   {formatCurrency(latest.total_value_cents / 100)}
                 </p>
               </div>
@@ -94,7 +94,7 @@ export function DealPipelineTrendCard() {
               <div>
                 <p className="text-xs text-muted-foreground">Oportunidades abertas</p>
                 <p className="text-xl font-semibold flex items-center gap-1">
-                  <Target className="h-4 w-4 text-primary" />
+                  <Target className="h-4 w-4 text-primary-text" />
                   {latest.open_count.toLocaleString("pt-BR")}
                 </p>
               </div>

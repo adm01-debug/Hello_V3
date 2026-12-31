@@ -79,7 +79,7 @@ export default function Pricing() {
       description="Escolha o plano ideal para sua operação. Starter, Growth e Enterprise com discador, omnichannel, IA de conversa e compliance LGPD."
     >
       <section className="container mx-auto px-4 py-16 text-center">
-        <Badge variant="outline" className="mb-4 border-primary/40 bg-primary/5 text-primary">
+        <Badge variant="outline" className="mb-4 border-primary/40 bg-primary/5 text-primary-text">
           <Sparkles className="mr-1 h-3 w-3" /> Sem taxa de setup
         </Badge>
         <h1 className="text-4xl font-bold md:text-5xl">Planos que crescem com sua operação</h1>
@@ -112,7 +112,7 @@ export default function Pricing() {
             <ul className="mt-6 flex-1 space-y-3">
               {p.features.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" />
                   <span>{f}</span>
                 </li>
               ))}
@@ -135,7 +135,7 @@ export default function Pricing() {
               <tr>
                 <th className="px-6 py-4 text-left font-semibold">Recurso</th>
                 <th className="px-6 py-4 text-center font-semibold">Starter</th>
-                <th className="px-6 py-4 text-center font-semibold text-primary">Growth</th>
+                <th className="px-6 py-4 text-center font-semibold text-primary-text">Growth</th>
                 <th className="px-6 py-4 text-center font-semibold">Enterprise</th>
               </tr>
             </thead>
@@ -144,13 +144,13 @@ export default function Pricing() {
                 <tr key={r.feature} className={i % 2 === 0 ? "bg-background" : "bg-muted/10"}>
                   <td className="px-6 py-3">{r.feature}</td>
                   <td className="px-6 py-3 text-center">
-                    {r.starter ? <CheckCircle2 className="mx-auto h-4 w-4 text-primary" /> : <span className="text-muted-foreground">—</span>}
+                    {r.starter ? <CheckCircle2 className="mx-auto h-4 w-4 text-primary-text" /> : <span className="text-muted-foreground">—</span>}
                   </td>
                   <td className="px-6 py-3 text-center">
-                    {r.growth ? <CheckCircle2 className="mx-auto h-4 w-4 text-primary" /> : <span className="text-muted-foreground">—</span>}
+                    {r.growth ? <CheckCircle2 className="mx-auto h-4 w-4 text-primary-text" /> : <span className="text-muted-foreground">—</span>}
                   </td>
                   <td className="px-6 py-3 text-center">
-                    {r.enterprise ? <CheckCircle2 className="mx-auto h-4 w-4 text-primary" /> : <span className="text-muted-foreground">—</span>}
+                    {r.enterprise ? <CheckCircle2 className="mx-auto h-4 w-4 text-primary-text" /> : <span className="text-muted-foreground">—</span>}
                   </td>
                 </tr>
               ))}

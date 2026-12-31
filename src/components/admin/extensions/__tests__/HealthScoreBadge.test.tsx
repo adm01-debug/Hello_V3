@@ -19,7 +19,7 @@ describe('HealthScoreBadge — 100+ cenários', () => {
 
   it('exibe ícone warn (AlertTriangle) quando 50-79', () => {
     const { container } = render(<HealthScoreBadge score={65} issues={['Algo']} />);
-    expect(container.querySelector('.text-warning')).toBeTruthy();
+    expect(container.querySelector('.text-warning-text')).toBeTruthy();
   });
 
   it('exibe ícone bad (Heart) quando < 50', () => {
@@ -29,12 +29,12 @@ describe('HealthScoreBadge — 100+ cenários', () => {
 
   it('boundary 80 vai para good', () => {
     const { container } = render(<HealthScoreBadge score={80} issues={[]} />);
-    expect(container.querySelector('.text-success')).toBeTruthy();
+    expect(container.querySelector('.text-success-text')).toBeTruthy();
   });
 
   it('boundary 50 vai para warn', () => {
     const { container } = render(<HealthScoreBadge score={50} issues={['x']} />);
-    expect(container.querySelector('.text-warning')).toBeTruthy();
+    expect(container.querySelector('.text-warning-text')).toBeTruthy();
   });
 
   it('boundary 49 vai para bad', () => {

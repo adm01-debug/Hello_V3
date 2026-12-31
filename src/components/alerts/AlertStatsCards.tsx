@@ -35,10 +35,10 @@ export function AlertStatsCards({ totalAlerts, totalUnread, totalCritical, conta
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Contatos Pendentes</CardTitle>
-          <Users className="h-4 w-4 text-warning" />
+          <Users className="h-4 w-4 text-warning-text" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-warning">{contactPendingCount}</div>
+          <div className="text-2xl font-bold text-warning-text">{contactPendingCount}</div>
           <p className="text-xs text-muted-foreground">Aguardando ação</p>
         </CardContent>
       </Card>

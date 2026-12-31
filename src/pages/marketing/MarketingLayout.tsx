@@ -39,7 +39,7 @@ export function MarketingLayout({ children, title, description }: MarketingLayou
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Link to="/landing" className="flex items-center gap-2 font-bold">
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 border border-primary/30">
-              <Phone className="h-5 w-5 text-primary" />
+              <Phone className="h-5 w-5 text-primary-text" />
             </div>
             <span className="text-lg tracking-tight">CallCenter Pro</span>
           </Link>
@@ -105,7 +105,7 @@ export function MarketingLayout({ children, title, description }: MarketingLayou
         <div className="container mx-auto grid grid-cols-2 gap-8 px-4 py-12 md:grid-cols-4">
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 font-bold">
-              <Phone className="h-5 w-5 text-primary" />
+              <Phone className="h-5 w-5 text-primary-text" />
               CallCenter Pro
             </div>
             <p className="mt-3 text-sm text-muted-foreground">

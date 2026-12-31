@@ -81,7 +81,7 @@ const CallPark = () => {
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold">
-            <CircleParking className="h-6 w-6 text-primary" aria-hidden="true" />
+            <CircleParking className="h-6 w-6 text-primary-text" aria-hidden="true" />
             Estacionamento de Chamadas
           </h1>
           <p className="text-sm text-muted-foreground">

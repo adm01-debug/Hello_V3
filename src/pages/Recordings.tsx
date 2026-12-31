@@ -162,7 +162,7 @@ export default function Recordings() {
                           {podeOuvir(recording) ? (
                             <>
                               <MarcaDaTranscricao situacao={situacoes[recording.gravacao_id ?? '']} />
-                              <Button aria-label={ouvindo ? `Pausar a gravação de ${quando}` : `Ouvir a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={ouvindo ? 'text-primary' : ''}>
+                              <Button aria-label={ouvindo ? `Pausar a gravação de ${quando}` : `Ouvir a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handlePlay(recording)} className={ouvindo ? 'text-primary-text' : ''}>
                                 {ouvindo ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Headphones className="h-4 w-4" aria-hidden="true" />}
                               </Button>
                               <Button aria-label={`Transcrever a gravação de ${quando}`} variant="ghost" size="icon" onClick={() => handleTranscribe(recording)} disabled={transcribing === recording.id || situacoes[recording.gravacao_id ?? ''] === 'sem_fala'} title={situacoes[recording.gravacao_id ?? ''] === 'pronta' ? 'Ver transcrição' : 'Transcrever gravação'}>

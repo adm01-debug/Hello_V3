@@ -91,7 +91,7 @@ export function TrunkAssignmentsTab() {
               {assignments.map(a => (
                 <div key={a.id} className="flex items-center justify-between p-3 rounded-lg border">
                   <div className="flex items-center gap-3">
-                    {a.is_primary && <Star className="h-4 w-4 text-warning fill-warning" />}
+                    {a.is_primary && <Star className="h-4 w-4 text-warning-text fill-warning" />}
                     <div>
                       <p className="font-medium text-sm">{a.agents?.name ?? a.agent_id.slice(0, 8)}</p>
                       <p className="text-xs text-muted-foreground">

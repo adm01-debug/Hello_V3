@@ -77,7 +77,7 @@ export default function CallLibrary() {
       <div className="grid lg:grid-cols-[280px_1fr] gap-4">
         <Card className="p-4 h-fit lg:sticky lg:top-4">
           <div className="flex items-center gap-2 mb-3">
-            <Filter className="h-4 w-4 text-primary" />
+            <Filter className="h-4 w-4 text-primary-text" />
             <h3 className="font-semibold text-sm">Filtros</h3>
           </div>
           <div className="space-y-3">
@@ -208,7 +208,7 @@ export default function CallLibrary() {
                       >
                         <div className="flex items-center gap-3">
                           <div className="rounded-lg bg-primary/10 p-2 shadow-[0_0_15px_hsl(var(--primary)/0.3)]">
-                            <Icon className="h-5 w-5 text-primary" />
+                            <Icon className="h-5 w-5 text-primary-text" />
                           </div>
                           <div>
                             <p className="font-semibold text-sm">{m.label}</p>

@@ -59,7 +59,7 @@ export default function HotDesking() {
     <div className="space-y-6 p-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
-          <Monitor className="h-8 w-8 text-primary" />
+          <Monitor className="h-8 w-8 text-primary-text" />
           Hot Desking
         </h1>
         <p className="text-muted-foreground">Login temporário em estações de trabalho</p>
@@ -68,15 +68,15 @@ export default function HotDesking() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Monitor className="h-5 w-5 text-primary" /></div>
+          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Monitor className="h-5 w-5 text-primary-text" /></div>
           <div><p className="text-2xl font-bold">{stations.length}</p><p className="text-xs text-muted-foreground">Estações</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center"><CheckCircle2 className="h-5 w-5 text-success" /></div>
+          <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center"><CheckCircle2 className="h-5 w-5 text-success-text" /></div>
           <div><p className="text-2xl font-bold">{available}</p><p className="text-xs text-muted-foreground">Disponíveis</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-warning/10 flex items-center justify-center"><User className="h-5 w-5 text-warning" /></div>
+          <div className="h-10 w-10 rounded-lg bg-warning/10 flex items-center justify-center"><User className="h-5 w-5 text-warning-text" /></div>
           <div><p className="text-2xl font-bold">{stations.length - available}</p><p className="text-xs text-muted-foreground">Em Uso</p></div>
         </CardContent></Card>
       </div>

@@ -190,7 +190,7 @@ export default function SecurityAuditDashboard() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <Card>
           <CardContent className="p-4 flex items-center gap-4">
-            <AlertTriangle className="h-8 w-8 text-warning" />
+            <AlertTriangle className="h-8 w-8 text-warning-text" />
             <div>
               <p className="text-2xl font-bold">{auditLogs.filter(l => l.action === 'VALIDATION_ERROR').length}</p>
               <p className="text-sm text-muted-foreground">Erros de Validação (422)</p>
@@ -219,7 +219,7 @@ export default function SecurityAuditDashboard() {
 
       <Card>
         <CardHeader className="flex flex-row items-center gap-2">
-          <Send className="h-5 w-5 text-primary" />
+          <Send className="h-5 w-5 text-primary-text" />
           <CardTitle>Webhooks — Últimos 14 dias</CardTitle>
         </CardHeader>
         <CardContent>

@@ -124,7 +124,7 @@ export const HoldTrendChart = () => {
       <CardHeader className="pb-2">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-base">
-            <TrendingUp className="h-5 w-5 text-primary" />
+            <TrendingUp className="h-5 w-5 text-primary-text" />
             Evolução de Chamadas em Espera
           </CardTitle>
           <div className="flex items-center gap-2">
@@ -132,14 +132,14 @@ export const HoldTrendChart = () => {
               variant="outline" 
               className={currentOnHold > 0
                 ? 'border-destructive/50 text-destructive'
-                : 'border-success/50 text-success'}
+                : 'border-success/50 text-success-text'}
             >
               {currentOnHold} em espera
             </Badge>
             {trend !== 0 && (
               <Badge 
                 variant="outline" 
-                className={trend > 0 ? 'text-destructive' : 'text-success'}
+                className={trend > 0 ? 'text-destructive' : 'text-success-text'}
               >
                 {trend > 0 ? `+${trend}` : trend}
               </Badge>

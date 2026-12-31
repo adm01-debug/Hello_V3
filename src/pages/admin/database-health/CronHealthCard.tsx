@@ -10,10 +10,10 @@ interface Props {
 }
 
 const STATE_LABEL: Record<string, { label: string; className: string }> = {
-  ok: { label: "ok", className: "bg-success/20 text-success" },
+  ok: { label: "ok", className: "bg-success/20 text-success-text" },
   falhando: { label: "falhando", className: "bg-destructive/20 text-destructive" },
-  parado: { label: "parado", className: "bg-warning/20 text-warning" },
-  nunca_executou: { label: "nunca executou", className: "bg-warning/20 text-warning" },
+  parado: { label: "parado", className: "bg-warning/20 text-warning-text" },
+  nunca_executou: { label: "nunca executou", className: "bg-warning/20 text-warning-text" },
   inativo: { label: "inativo", className: "bg-muted text-muted-foreground" },
 };
 
@@ -27,7 +27,7 @@ export function CronHealthCard({ isLoading, rows }: Props) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <CalendarClock className="w-4 h-4 text-primary" />
+          <CalendarClock className="w-4 h-4 text-primary-text" />
           Crons agendados
         </CardTitle>
       </CardHeader>

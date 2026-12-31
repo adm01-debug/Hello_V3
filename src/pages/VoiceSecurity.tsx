@@ -14,8 +14,8 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 
 const SEVERITY_COLOR: Record<string, string> = {
-  low: 'bg-success/10 text-success border-success/30',
-  medium: 'bg-warning/10 text-warning border-warning/30',
+  low: 'bg-success/10 text-success-text border-success/30',
+  medium: 'bg-warning/10 text-warning-text border-warning/30',
   high: 'bg-destructive/10 text-destructive border-destructive/30',
 };
 
@@ -51,7 +51,7 @@ export default function VoiceSecurity() {
         <TabsContent value="enrollment" className="space-y-4">
           <Card className="p-5 bg-card/60 backdrop-blur border-primary/20">
             <h2 className="font-semibold mb-3 flex items-center gap-2">
-              <Mic className="h-5 w-5 text-primary" /> Cadastrar / Verificar Voz
+              <Mic className="h-5 w-5 text-primary-text" /> Cadastrar / Verificar Voz
             </h2>
             <p className="text-sm text-muted-foreground mb-4">
               O enrolamento captura 3 amostras de 4 segundos para criar seu perfil biométrico.
@@ -71,7 +71,7 @@ export default function VoiceSecurity() {
               <div
                 className={`mt-4 rounded-md border p-3 text-sm space-y-1 ${
                   verifyResult.match
-                    ? 'border-success/30 bg-success/5 text-success'
+                    ? 'border-success/30 bg-success/5 text-success-text'
                     : 'border-destructive/30 bg-destructive/5 text-destructive'
                 }`}
               >
@@ -109,7 +109,7 @@ export default function VoiceSecurity() {
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <Badge variant="outline">{vp.label}</Badge>
-                        {vp.is_active && <Badge className="bg-success/20 text-success border-success/30">ativa</Badge>}
+                        {vp.is_active && <Badge className="bg-success/20 text-success-text border-success/30">ativa</Badge>}
                       </div>
                       <p className="text-xs text-muted-foreground">
                         {vp.sample_count} amostra{vp.sample_count === 1 ? '' : 's'} · baseline{' '}
@@ -135,7 +135,7 @@ export default function VoiceSecurity() {
         <TabsContent value="fraud" className="space-y-4">
           <Card className="p-5 bg-card/60 backdrop-blur border-primary/20">
             <h2 className="font-semibold mb-3 flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-warning" /> Sinais de Fraude (50 mais recentes)
+              <AlertTriangle className="h-5 w-5 text-warning-text" /> Sinais de Fraude (50 mais recentes)
             </h2>
             {loadingFraud ? (
               <div className="space-y-2">
@@ -175,7 +175,7 @@ export default function VoiceSecurity() {
         <TabsContent value="redaction" className="space-y-4">
           <Card className="p-5 bg-card/60 backdrop-blur border-primary/20">
             <h2 className="font-semibold mb-3 flex items-center gap-2">
-              <FileSearch className="h-5 w-5 text-primary" /> Redação de Informações Sensíveis
+              <FileSearch className="h-5 w-5 text-primary-text" /> Redação de Informações Sensíveis
             </h2>
             <p className="text-sm text-muted-foreground mb-3">
               Detecta e marca CPF, cartão, CVV, CNPJ, CEP e telefones em uma transcrição,

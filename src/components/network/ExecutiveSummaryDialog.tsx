@@ -40,7 +40,7 @@ export const ExecutiveSummaryDialog = () => {
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
+            <Sparkles className="h-5 w-5 text-primary-text" />
             Resumo Executivo VoIP
           </DialogTitle>
           <DialogDescription>
@@ -110,7 +110,7 @@ export const ExecutiveSummaryDialog = () => {
 
             {data.pendingHints.length > 0 && (
               <div className="rounded-lg border border-warning/40 bg-warning/5 p-3 text-xs space-y-1">
-                <div className="font-semibold text-warning uppercase text-[10px]">Atenção</div>
+                <div className="font-semibold text-warning-text uppercase text-[10px]">Atenção</div>
                 {data.pendingHints.map((h, i) => <div key={i}>• {h}</div>)}
               </div>
             )}

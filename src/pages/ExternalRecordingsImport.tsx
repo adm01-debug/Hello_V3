@@ -57,7 +57,7 @@ export default function ExternalRecordingsImport() {
         <Card className="p-6">
           <div className="flex items-start gap-3 mb-4">
             <div className="rounded-lg bg-primary/10 p-2">
-              <Cloud className="h-5 w-5 text-primary" />
+              <Cloud className="h-5 w-5 text-primary-text" />
             </div>
             <div>
               <h3 className="font-semibold">Microsoft Teams</h3>
@@ -102,7 +102,7 @@ export default function ExternalRecordingsImport() {
       {resultado && (
         <Card className="p-4 space-y-2">
           <h4 className="font-semibold text-sm flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-primary" />
+            <CheckCircle2 className="h-4 w-4 text-primary-text" />
             Resultado
           </h4>
           <p className="text-sm">

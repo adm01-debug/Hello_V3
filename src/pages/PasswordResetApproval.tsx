@@ -100,9 +100,9 @@ export default function PasswordResetApproval() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
-        return <Badge variant="secondary" className="bg-warning/20 text-warning"><Clock className="h-3 w-3 mr-1" /> Pendente</Badge>;
+        return <Badge variant="secondary" className="bg-warning/20 text-warning-text"><Clock className="h-3 w-3 mr-1" /> Pendente</Badge>;
       case 'approved':
-        return <Badge variant="secondary" className="bg-success/20 text-success"><Check className="h-3 w-3 mr-1" /> Aprovado</Badge>;
+        return <Badge variant="secondary" className="bg-success/20 text-success-text"><Check className="h-3 w-3 mr-1" /> Aprovado</Badge>;
       case 'rejected':
         return <Badge variant="secondary" className="bg-destructive/20 text-destructive"><X className="h-3 w-3 mr-1" /> Rejeitado</Badge>;
       case 'completed':
@@ -130,7 +130,7 @@ export default function PasswordResetApproval() {
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center gap-3">
-        <KeyRound className="h-8 w-8 text-primary" />
+        <KeyRound className="h-8 w-8 text-primary-text" />
         <div>
           <h1 className="text-2xl font-bold">Aprovação de Reset de Senha</h1>
           <p className="text-muted-foreground">

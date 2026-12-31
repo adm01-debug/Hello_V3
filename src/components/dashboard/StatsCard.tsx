@@ -63,9 +63,9 @@ export const StatsCard = memo(function StatsCard({
    };
  
    const iconBgMap = {
-     primary: 'bg-primary/10 text-primary shadow-[0_0_15px_hsl(var(--primary)/0.2)]',
-     success: 'bg-success/10 text-success shadow-[0_0_15px_hsl(var(--success)/0.2)]',
-     warning: 'bg-warning/10 text-warning shadow-[0_0_15px_hsl(var(--warning)/0.2)]',
+     primary: 'bg-primary/10 text-primary-text shadow-[0_0_15px_hsl(var(--primary)/0.2)]',
+     success: 'bg-success/10 text-success-text shadow-[0_0_15px_hsl(var(--success)/0.2)]',
+     warning: 'bg-warning/10 text-warning-text shadow-[0_0_15px_hsl(var(--warning)/0.2)]',
      info: 'bg-info/10 text-info shadow-[0_0_15px_hsl(var(--info)/0.2)]',
      destructive: 'bg-destructive/10 text-destructive shadow-[0_0_15px_hsl(var(--destructive)/0.2)]',
    };
@@ -100,7 +100,7 @@ export const StatsCard = memo(function StatsCard({
                 <span className={cn(
                   'inline-flex items-center gap-0.5 text-xs font-semibold px-2 py-0.5 rounded-full',
                   isPositive 
-                    ? 'text-success bg-success/10' 
+                    ? 'text-success-text bg-success/10' 
                     : 'text-destructive bg-destructive/10'
                 )} aria-label={`${isPositive ? 'Aumento' : 'Redução'} de ${Math.abs(change)}%`}>
                   {isPositive ? (

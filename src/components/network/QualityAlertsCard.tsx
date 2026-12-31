@@ -28,7 +28,7 @@ interface VoipAlert {
 }
 
 const TYPE_STYLES: Record<AlertType, string> = {
-  degrading: 'text-warning border-warning/30 bg-warning/10',
+  degrading: 'text-warning-text border-warning/30 bg-warning/10',
   poor: 'text-destructive border-destructive/30 bg-destructive/10',
   offline: 'text-muted-foreground border-border bg-muted/30',
 };
@@ -86,10 +86,10 @@ export function QualityAlertsCard() {
       <CardHeader className="flex flex-row items-start justify-between gap-3 flex-wrap">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-warning" />
+            <AlertTriangle className="h-5 w-5 text-warning-text" />
             Alertas de Qualidade
             {unackCount > 0 && (
-              <Badge variant="outline" className="text-warning border-warning/40 bg-warning/10 font-mono">
+              <Badge variant="outline" className="text-warning-text border-warning/40 bg-warning/10 font-mono">
                 {unackCount} não lidos
               </Badge>
             )}
@@ -153,7 +153,7 @@ export function QualityAlertsCard() {
                       {a.acknowledged_at ? (
                         <span className="text-xs text-muted-foreground">Lido</span>
                       ) : (
-                        <span className="text-xs text-warning">Pendente</span>
+                        <span className="text-xs text-warning-text">Pendente</span>
                       )}
                     </td>
                   </tr>

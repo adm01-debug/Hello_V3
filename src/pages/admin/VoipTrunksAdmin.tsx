@@ -26,8 +26,8 @@ function HealthBadge({ trunk }: { trunk: TrunkWithHealth }) {
     return <Badge variant="secondary" className="gap-1"><Activity className="h-3 w-3" /> Aguardando</Badge>;
   }
   const map: Record<string, { cls: string; label: string }> = {
-    healthy: { cls: 'bg-success/10 text-success border-success/20', label: 'Saudável' },
-    degraded: { cls: 'bg-warning/10 text-warning border-warning/20', label: 'Lento' },
+    healthy: { cls: 'bg-success/10 text-success-text border-success/20', label: 'Saudável' },
+    degraded: { cls: 'bg-warning/10 text-warning-text border-warning/20', label: 'Lento' },
     offline: { cls: 'bg-destructive/10 text-destructive border-destructive/20', label: 'Offline' },
   };
   const cfg = map[trunk.last_health_status] ?? map.offline;
@@ -108,7 +108,7 @@ export default function VoipTrunksAdmin() {
               </CardHeader>
               <CardContent>
                 {isLoading ? (
-                  <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+                  <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary-text" /></div>
                 ) : trunks.length === 0 ? (
                   <div className="text-center py-12">
                     <Phone className="h-12 w-12 mx-auto text-muted-foreground mb-3" />
@@ -123,14 +123,14 @@ export default function VoipTrunksAdmin() {
                       <div key={t.id} className="flex items-center justify-between p-4 rounded-lg border bg-card hover:bg-accent/30 transition-colors">
                         <div className="flex items-center gap-4 min-w-0">
                           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 shrink-0">
-                            <Phone className="h-5 w-5 text-primary" />
+                            <Phone className="h-5 w-5 text-primary-text" />
                           </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <p className="font-medium truncate">{t.name}</p>
                               <Badge variant="secondary">{PROVIDER_LABELS[t.provider]}</Badge>
                               {t.is_active ? (
-                                <Badge variant="default" className="bg-success/10 text-success border-success/20 gap-1">
+                                <Badge variant="default" className="bg-success/10 text-success-text border-success/20 gap-1">
                                   <CheckCircle2 className="h-3 w-3" /> Ativo
                                 </Badge>
                               ) : (
@@ -159,7 +159,7 @@ export default function VoipTrunksAdmin() {
                                    <p className="text-[9px] text-destructive font-bold animate-pulse">CAPACIDADE CRÍTICA</p>
                                  )}
                                  {(t.last_health_latency_ms || 0) > (settings?.latency_threshold_ms ?? 200) && (
-                                   <p className="text-[9px] text-warning font-bold">LATÊNCIA ALTA: {t.last_health_latency_ms}ms</p>
+                                   <p className="text-[9px] text-warning-text font-bold">LATÊNCIA ALTA: {t.last_health_latency_ms}ms</p>
                                  )}
                                </div>
                              </div>

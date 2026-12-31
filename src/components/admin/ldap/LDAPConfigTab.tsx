@@ -83,7 +83,7 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
 
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
             <div className="flex items-center gap-2">
-              <Shield className="h-4 w-4 text-primary" />
+              <Shield className="h-4 w-4 text-primary-text" />
               <Label htmlFor="l-d-a-p-config-tab-1">Usar TLS/SSL (LDAPS)</Label>
             </div>
             <Switch aria-label="Usar TLS/SSL (LDAPS)"

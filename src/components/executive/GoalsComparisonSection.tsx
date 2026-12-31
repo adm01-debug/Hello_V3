@@ -11,9 +11,9 @@ function getProgressClass(achieved: boolean, critical: boolean): string {
 }
 
 function getTextClass(achieved: boolean, critical: boolean): string {
-  if (achieved) return 'text-success font-medium';
+  if (achieved) return 'text-success-text font-medium';
   if (critical) return 'text-destructive font-medium';
-  return 'text-warning font-medium';
+  return 'text-warning-text font-medium';
 }
 
 export function GoalsComparisonSection({ data }: { data: GoalsComparison[] }) {

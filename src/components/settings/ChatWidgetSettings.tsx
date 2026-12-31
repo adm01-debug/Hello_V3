@@ -33,7 +33,7 @@ export function ChatWidgetSettings() {
       <CardContent className="space-y-6">
         <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 space-y-2">
           <div className="flex items-start gap-3">
-            <MessagesSquare className="h-5 w-5 text-primary mt-0.5" />
+            <MessagesSquare className="h-5 w-5 text-primary-text mt-0.5" />
             <div className="flex-1">
               <p className="font-medium">Cole o código abaixo no site do cliente</p>
               <p className="text-sm text-muted-foreground">

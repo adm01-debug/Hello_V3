@@ -66,13 +66,13 @@ export default function MeetingSummaries() {
           <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
             <AlertCircle className="h-3 w-3" /> Follow-ups pendentes
           </div>
-          <div className="text-3xl font-bold text-warning">{stats.followups}</div>
+          <div className="text-3xl font-bold text-warning-text">{stats.followups}</div>
         </Card>
         <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
           <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
             <ListChecks className="h-3 w-3" /> Itens de ação
           </div>
-          <div className="text-3xl font-bold text-primary">{stats.totalActions}</div>
+          <div className="text-3xl font-bold text-primary-text">{stats.totalActions}</div>
         </Card>
       </div>
 
@@ -126,13 +126,13 @@ export default function MeetingSummaries() {
                     >
                       <div className="flex items-start justify-between gap-2 mb-1">
                         <div className="flex items-center gap-2 min-w-0">
-                          <Phone className="h-3.5 w-3.5 shrink-0 text-primary" />
+                          <Phone className="h-3.5 w-3.5 shrink-0 text-primary-text" />
                           <span className="text-sm font-medium truncate">
                             {s.call_sessions?.caller_name || s.call_sessions?.caller_phone || 'Cliente'}
                           </span>
                         </div>
                         {s.follow_up_required && (
-                          <AlertCircle className="h-3.5 w-3.5 text-warning shrink-0" />
+                          <AlertCircle className="h-3.5 w-3.5 text-warning-text shrink-0" />
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground line-clamp-2 mb-1.5">
@@ -167,7 +167,7 @@ export default function MeetingSummaries() {
             <MeetingSummaryCard callSessionId={selected} />
           ) : (
             <Card className="p-12 bg-card/50 backdrop-blur border-primary/20 flex flex-col items-center text-center gap-3">
-              <Sparkles className="h-12 w-12 text-primary/50" />
+              <Sparkles className="h-12 w-12 text-primary-text/50" />
               <h3 className="font-semibold">Selecione um resumo</h3>
               <p className="text-sm text-muted-foreground">Escolha à esquerda para ver detalhes completos.</p>
             </Card>

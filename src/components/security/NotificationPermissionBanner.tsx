@@ -40,7 +40,7 @@ export function NotificationPermissionBanner() {
 
   return (
     <Alert className="mb-4 border-primary/30 bg-primary/5">
-      <Bell className="h-4 w-4 text-primary" />
+      <Bell className="h-4 w-4 text-primary-text" />
       <AlertTitle className="flex items-center justify-between">
         <span>Ativar Notificações de Segurança</span>
         <Button aria-label="Dispensar o aviso de notificações"

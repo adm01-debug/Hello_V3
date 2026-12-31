@@ -58,7 +58,7 @@ function TrackerMatches({ trackerId, days }: { trackerId: string; days: number }
               </div>
               {m.matched_keyword && <Badge variant="outline" className="text-[10px] my-1">{m.matched_keyword}</Badge>}
               <p className="text-muted-foreground line-clamp-2">{m.quote}</p>
-              <Link to={`/history?session=${m.call_session_id}`} className="text-primary hover:underline">
+              <Link to={`/history?session=${m.call_session_id}`} className="text-primary-text hover:underline">
                 Abrir chamada
               </Link>
             </li>
@@ -155,7 +155,7 @@ export default function Trackers() {
             <Card key={t.id}>
               <CardHeader>
                 <CardTitle className="flex items-center justify-between">
-                  <span className="flex items-center gap-2"><Tag className="h-4 w-4 text-primary" />{t.name}</span>
+                  <span className="flex items-center gap-2"><Tag className="h-4 w-4 text-primary-text" />{t.name}</span>
                   <div className="flex items-center gap-2">
                     <Switch aria-label={`Ativar ou desativar o rastreador {t.name}`} checked={t.is_active} onCheckedChange={(v) => toggleTracker(t.id, v)} />
                     <AlertDialog>

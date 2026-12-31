@@ -46,8 +46,8 @@ function saveJsonMap(key: string, map: SnoozedMap) {
 
 const SEVERITY_STYLES: Record<VoipRecommendation['severity'], string> = {
   critical: 'border-destructive/40 bg-destructive/5 text-destructive',
-  warning: 'border-warning/40 bg-warning/5 text-warning',
-  info: 'border-primary/40 bg-primary/5 text-primary',
+  warning: 'border-warning/40 bg-warning/5 text-warning-text',
+  info: 'border-primary/40 bg-primary/5 text-primary-text',
 };
 
 const CATEGORY_LABEL: Record<VoipRecommendation['category'], string> = {
@@ -227,7 +227,7 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
     return (
       <Card className="glass-card">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2"><Lightbulb className="h-5 w-5 text-primary" /> Recomendações</CardTitle>
+          <CardTitle className="flex items-center gap-2"><Lightbulb className="h-5 w-5 text-primary-text" /> Recomendações</CardTitle>
           <CardDescription>Analisando sinais...</CardDescription>
         </CardHeader>
         <CardContent className="space-y-2">
@@ -256,7 +256,7 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
       <CardHeader className="flex flex-row items-start justify-between gap-4 flex-wrap">
         <div className="flex-1 min-w-0">
           <CardTitle className="flex items-center gap-2">
-            <Lightbulb className="h-5 w-5 text-primary" />
+            <Lightbulb className="h-5 w-5 text-primary-text" />
             Recomendações Acionáveis
           </CardTitle>
           <CardDescription>
@@ -269,12 +269,12 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
           <div className="flex items-center gap-2">
             <Switch id="auto-apply" checked={autoApply} onCheckedChange={handleToggleAutoApply} />
             <Label htmlFor="auto-apply" className="text-xs flex items-center gap-1 cursor-pointer">
-              <ShieldCheck className="h-3.5 w-3.5 text-success" /> Auto-aplicar críticas
+              <ShieldCheck className="h-3.5 w-3.5 text-success-text" /> Auto-aplicar críticas
             </Label>
           </div>
           <RecommendationHistoryDrawer />
           {visible.length === 0 && (
-            <Badge variant="outline" className="bg-success/10 text-success border-success/30 gap-1">
+            <Badge variant="outline" className="bg-success/10 text-success-text border-success/30 gap-1">
               <Sparkles className="h-3 w-3" /> Tudo saudável
             </Badge>
           )}
@@ -287,7 +287,7 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
           return (
             <div className="rounded-lg border-2 border-success/50 bg-success/10 p-3 flex items-center justify-between gap-3 animate-pulse">
               <div className="flex items-center gap-2 text-sm">
-                <ShieldCheck className="h-4 w-4 text-success" />
+                <ShieldCheck className="h-4 w-4 text-success-text" />
                 <span className="font-semibold">Auto-aplicando em {pendingAuto.secondsLeft}s:</span>
                 <span className="text-muted-foreground">{rec.title}</span>
               </div>
@@ -300,7 +300,7 @@ export function VoipRecommendationsPanel({ period = 'week' }: Props) {
 
         {visible.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
-            <Sparkles className="h-10 w-10 mx-auto mb-2 text-success/60" />
+            <Sparkles className="h-10 w-10 mx-auto mb-2 text-success-text/60" />
             <p className="text-sm">Sistema operando dentro dos parâmetros. Continue monitorando.</p>
           </div>
         ) : visible.map(rec => (

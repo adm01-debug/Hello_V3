@@ -33,7 +33,7 @@ export function HoldReminderSettings({ interval, alertThreshold, alertsEnabled, 
   return (
     <div className="px-2 py-2 bg-warning/10 border border-warning/30 rounded-md space-y-3">
       <div className="flex items-center gap-2">
-        <Volume2 className="h-4 w-4 text-warning animate-pulse" />
+        <Volume2 className="h-4 w-4 text-warning-text animate-pulse" />
         <span className="text-xs text-warning-foreground">
           {callsOnHold.length} chamada{callsOnHold.length > 1 ? 's' : ''} em espera
         </span>
@@ -71,7 +71,7 @@ export function HoldReminderSettings({ interval, alertThreshold, alertsEnabled, 
       <div className="flex items-center justify-between pt-2 border-t border-warning/20">
         <span className="text-xs text-muted-foreground">Notificações do navegador:</span>
         {browserNotificationsEnabled ? (
-          <Badge variant="outline" className="text-xs bg-success/10 text-success border-success/30">Ativadas</Badge>
+          <Badge variant="outline" className="text-xs bg-success/10 text-success-text border-success/30">Ativadas</Badge>
         ) : (
           <Button variant="outline" size="sm" className="h-6 text-xs px-2" onClick={(e) => { e.stopPropagation(); requestBrowserNotifications(); }}>Ativar</Button>
         )}

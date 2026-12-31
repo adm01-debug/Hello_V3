@@ -24,7 +24,7 @@ export default function Passkeys() {
             </Button>
           </div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Fingerprint className="h-6 w-6 text-primary" />
+            <Fingerprint className="h-6 w-6 text-primary-text" />
             Passkeys / Login Biométrico
           </h1>
           <p className="text-muted-foreground mt-1">

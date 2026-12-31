@@ -1,16 +1,14 @@
 import { Phone, Clock, CheckCircle, Users, Zap, LayoutDashboard, RefreshCw, Settings2, RotateCcw, Save } from 'lucide-react';
 import { cn, formatDuration } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { StatsCard } from '@/components/dashboard/StatsCard';
-import { CallVolumeChart } from '@/components/dashboard/CallVolumeChart';
 import { RecentCalls } from '@/components/dashboard/RecentCalls';
 import { AgentsList } from '@/components/dashboard/AgentsList';
 import { QueueStatus } from '@/components/dashboard/QueueStatus';
 import { ActiveCallsRealtime } from '@/components/dashboard/ActiveCallsRealtime';
-import { HoldTrendChart } from '@/components/dashboard/HoldTrendChart';
 import { SupervisorPanel } from '@/components/supervisor/SupervisorPanel';
 import { WhisperNotification } from '@/components/agent/WhisperNotification';
 import { BargeInNotification } from '@/components/agent/BargeInNotification';
@@ -28,6 +26,12 @@ import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
+
+// Achado 25: carregar os graficos sob demanda evita baixar recharts quando o widget esta desligado.
+const CallVolumeChart = lazy(() =>
+  import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
+const HoldTrendChart = lazy(() =>
+  import('@/components/dashboard/HoldTrendChart').then((m) => ({ default: m.HoldTrendChart })));
 const Index = () => {
   usePageTitle('Dashboard');
   const queryClient = useQueryClient();
@@ -78,8 +82,8 @@ const Index = () => {
         badge={
           <div className="hidden sm:flex items-center gap-4">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass-neon" aria-label="Status do sistema: ativo">
-              <Zap className="h-3.5 w-3.5 text-primary animate-glow-pulse" aria-hidden="true" />
-              <span className="text-[10px] font-bold text-primary uppercase tracking-wider">Ativo</span>
+              <Zap className="h-3.5 w-3.5 text-primary-text animate-glow-pulse" aria-hidden="true" />
+              <span className="text-[10px] font-bold text-primary-text uppercase tracking-wider">Ativo</span>
             </div>
             {dataUpdatedAt > 0 && (
               <div className="flex items-center gap-2 text-muted-foreground/60">
@@ -138,7 +142,9 @@ const Index = () => {
                   <SectionBoundary section="Chamadas Ativas">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Chamadas ativas e tendência de espera">
                       <ActiveCallsRealtime />
-                      <HoldTrendChart />
+                      <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                        <HoldTrendChart />
+                      </Suspense>
                     </section>
                   </SectionBoundary>
                 )}
@@ -147,7 +153,9 @@ const Index = () => {
                   <SectionBoundary section="Volume e Fila">
                     <section className="relative grid gap-4 lg:grid-cols-3" aria-label="Volume de chamadas e fila de atendimento">
                       <div className="lg:col-span-2">
-                        <CallVolumeChart />
+                        <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                          <CallVolumeChart />
+                        </Suspense>
                       </div>
                       <QueueStatus />
                     </section>

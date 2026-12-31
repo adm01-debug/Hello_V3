@@ -46,7 +46,7 @@ export default function VirtualFax() {
   });
 
   const statusIcon = (status: string) => {
-    if (status === 'sent') return <CheckCircle2 className="h-4 w-4 text-success" />;
+    if (status === 'sent') return <CheckCircle2 className="h-4 w-4 text-success-text" />;
     if (status === 'failed') return <XCircle className="h-4 w-4 text-destructive" />;
     return <Clock className="h-4 w-4 text-amber-500" />;
   };
@@ -77,7 +77,7 @@ export default function VirtualFax() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Send className="h-5 w-5 text-primary" /></div>
+          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Send className="h-5 w-5 text-primary-text" /></div>
           <div><p className="text-2xl font-bold">{faxes.filter((f) => f.direction === 'outbound').length}</p><p className="text-xs text-muted-foreground">Enviados</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-4">
@@ -85,7 +85,7 @@ export default function VirtualFax() {
           <div><p className="text-2xl font-bold">{faxes.filter((f) => f.direction === 'inbound').length}</p><p className="text-xs text-muted-foreground">Recebidos</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-warning/10 flex items-center justify-center"><Clock className="h-5 w-5 text-warning" /></div>
+          <div className="h-10 w-10 rounded-lg bg-warning/10 flex items-center justify-center"><Clock className="h-5 w-5 text-warning-text" /></div>
           <div><p className="text-2xl font-bold">{faxes.filter((f) => f.status === 'pending').length}</p><p className="text-xs text-muted-foreground">Pendentes</p></div>
         </CardContent></Card>
       </div>

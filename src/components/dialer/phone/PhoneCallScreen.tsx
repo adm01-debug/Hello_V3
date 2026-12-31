@@ -61,13 +61,13 @@ export function PhoneCallScreen(props: PhoneCallScreenProps) {
 
   return (
     <div className="flex flex-1 flex-col items-center pt-6">
-      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-success">{statusLabel}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-success-text">{statusLabel}</p>
       <h2 className="mt-3 text-center text-2xl font-bold text-foreground">
         {contactName || 'Chamador desconhecido'}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{formatPhoneDisplay(phoneNumber) || phoneNumber}</p>
       {!isIncoming && (
-        <p className="mt-2 font-mono text-lg text-success" aria-live="polite">
+        <p className="mt-2 font-mono text-lg text-success-text" aria-live="polite">
           {formatDuration(duration)}
         </p>
       )}

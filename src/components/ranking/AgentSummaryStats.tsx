@@ -48,7 +48,7 @@ export function AgentSummaryStats({ agents }: Props) {
        <Card variant="neon">
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Melhor Agente</CardTitle>
-          <Trophy className="h-4 w-4 text-warning" />
+          <Trophy className="h-4 w-4 text-warning-text" />
         </CardHeader>
         <CardContent>
           <div className="text-2xl font-bold truncate">{topAgent?.name || '-'}</div>

@@ -29,7 +29,6 @@ export const REAUTH_GRANT_TTL_MS = REAUTH_TIMEOUT_MS;
 
 const GRANT_PREFIX = "reauth_grant";
 const NONCE_PREFIX = "reauth_nonce";
-const UNSIGNED = "unsigned";
 
 export interface VerificationGrant {
   userId: string;
@@ -77,10 +76,10 @@ function toHex(bytes: Uint8Array): string {
  * Serve como prova de integridade local (detecta edicao manual do grant);
  * a barreira de seguranca real continua sendo signInWithPassword / MFA no servidor.
  */
-async function signPayload(payload: string, keyMaterial: string): Promise<string> {
+async function signPayload(payload: string, keyMaterial: string): Promise<string | null> {
   const subtle = typeof crypto !== "undefined" ? crypto.subtle : undefined;
   if (!subtle || typeof subtle.importKey !== "function" || typeof subtle.sign !== "function") {
-    return UNSIGNED;
+    return null;
   }
   try {
     const key = await subtle.importKey(
@@ -93,7 +92,7 @@ async function signPayload(payload: string, keyMaterial: string): Promise<string
     const signature = await subtle.sign("HMAC", key, new TextEncoder().encode(payload));
     return toHex(new Uint8Array(signature));
   } catch {
-    return UNSIGNED;
+    return null;
   }
 }
 
@@ -129,6 +128,9 @@ async function writeGrant(userId: string, action: ReauthAction | null, verifiedA
   const verifiedAtMs = verifiedAt.getTime();
   const expiresAt = verifiedAtMs + REAUTH_GRANT_TTL_MS;
   const signature = await signPayload(grantPayload(userId, action, verifiedAtMs, expiresAt, nonce), `${userId}:${nonce}`);
+  // Achado 51: sem WebCrypto nao existe assinatura. Gravar o grant sem ela
+  // deixava o portao de reautenticacao aberto a um objeto escrito a mao.
+  if (!signature) return;
   const grant: VerificationGrant = { userId, action, verifiedAt: verifiedAtMs, expiresAt, nonce, signature };
   try {
     storage.setItem(`${GRANT_PREFIX}:${userId}`, JSON.stringify(grant));
@@ -155,16 +157,16 @@ async function readGrant(userId: string): Promise<VerificationGrant | null> {
       storage.removeItem(`${GRANT_PREFIX}:${userId}`);
       return null;
     }
-    if (parsed.signature !== UNSIGNED) {
-      const expected = await signPayload(
-        grantPayload(userId, parsed.action ?? null, parsed.verifiedAt, parsed.expiresAt, parsed.nonce),
-        `${userId}:${parsed.nonce}`,
-      );
-      if (expected !== parsed.signature) {
-        logger.warn("reauth grant com assinatura invalida — descartado");
-        storage.removeItem(`${GRANT_PREFIX}:${userId}`);
-        return null;
-      }
+    // Achado 51: grant sem assinatura real e grant forjado - inclusive o
+    // marcador "unsigned", gravavel por qualquer um via sessionStorage.
+    const expected = await signPayload(
+      grantPayload(userId, parsed.action ?? null, parsed.verifiedAt, parsed.expiresAt, parsed.nonce),
+      `${userId}:${parsed.nonce}`,
+    );
+    if (!expected || parsed.signature !== expected) {
+      logger.warn("reauth grant com assinatura invalida - descartado");
+      storage.removeItem(`${GRANT_PREFIX}:${userId}`);
+      return null;
     }
     return parsed;
   } catch {

@@ -62,7 +62,7 @@ export function KpiStrip({
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className={`text-2xl font-semibold ${webhookPending > 0 ? "text-warning" : ""}`}>
+          <div className={`text-2xl font-semibold ${webhookPending > 0 ? "text-warning-text" : ""}`}>
             {webhookPending}
           </div>
           <div className="text-[11px] text-muted-foreground mt-1">

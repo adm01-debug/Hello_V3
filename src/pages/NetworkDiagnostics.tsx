@@ -45,9 +45,9 @@ interface QualityMetric {
 }
 
 const QUALITY_COLORS: Record<string, string> = {
-  excellent: 'text-success border-success/30 bg-success/10',
-  good: 'text-primary border-primary/30 bg-primary/10',
-  fair: 'text-warning border-warning/30 bg-warning/10',
+  excellent: 'text-success-text border-success/30 bg-success/10',
+  good: 'text-primary-text border-primary/30 bg-primary/10',
+  fair: 'text-warning-text border-warning/30 bg-warning/10',
   poor: 'text-destructive border-destructive/30 bg-destructive/10',
   unknown: 'text-muted-foreground border-border bg-muted/30',
 };
@@ -151,7 +151,7 @@ const NetworkDiagnostics = () => {
   };
 
   const NetIcon = network.status === 'offline' ? WifiOff : Wifi;
-  const netColor = network.status === 'online' ? 'text-success' : network.status === 'unstable' ? 'text-warning' : 'text-destructive';
+  const netColor = network.status === 'online' ? 'text-success-text' : network.status === 'unstable' ? 'text-warning-text' : 'text-destructive';
 
   return (
     <div className="space-y-6 relative">
@@ -217,7 +217,7 @@ const NetworkDiagnostics = () => {
             <CardHeader className="pb-3">
               <CardDescription>MOS médio (últimas 20)</CardDescription>
               <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="h-5 w-5 text-primary" />
+                <TrendingUp className="h-5 w-5 text-primary-text" />
                 <span className="text-3xl font-mono">{avgMos ?? '—'}</span>
                 <span className="text-sm text-muted-foreground">/ 5.0</span>
               </CardTitle>
@@ -231,7 +231,7 @@ const NetworkDiagnostics = () => {
             <CardHeader className="pb-3">
               <CardDescription>Chamadas analisadas</CardDescription>
               <CardTitle className="flex items-center gap-2">
-                <Phone className="h-5 w-5 text-primary" />
+                <Phone className="h-5 w-5 text-primary-text" />
                 <span className="text-3xl font-mono">{metrics.length}</span>
               </CardTitle>
             </CardHeader>

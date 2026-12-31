@@ -39,7 +39,7 @@ export function BadgeCard({ badge, earned, earnedAt, size = 'md' }: BadgeCardPro
         <p className="text-xs text-muted-foreground">{badge.description}</p>
         <p className="text-xs mt-1">+{badge.points} pontos</p>
         {earned && earnedAt && (
-          <p className="text-xs text-primary mt-1">
+          <p className="text-xs text-primary-text mt-1">
             Conquistado em {safeFormatDatePtBR(earnedAt, "dd/MM/yyyy")}
           </p>
         )}

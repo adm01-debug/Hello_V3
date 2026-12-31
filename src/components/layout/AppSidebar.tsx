@@ -248,7 +248,7 @@ function NavItem({ item, collapsed, isFavorite, onToggleFavorite }: { item: NavI
             "absolute right-1 top-1/2 z-10 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-md transition-opacity",
             "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             isFavorite
-              ? "opacity-100 text-warning"
+              ? "opacity-100 text-warning-text"
               : "opacity-0 group-hover/nav:opacity-60 hover:!opacity-100 focus-visible:!opacity-100 focus-visible:opacity-100 text-muted-foreground"
           )}
           aria-label={isFavorite ? `Remover ${item.title} dos favoritos` : `Adicionar ${item.title} aos favoritos`}
@@ -345,7 +345,7 @@ export function AppSidebar() {
         {favoriteItems.length > 0 && (
           <SidebarGroup>
             {!collapsed && (
-              <SidebarGroupLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-warning/70 flex items-center gap-1.5">
+              <SidebarGroupLabel className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-warning-text/70 flex items-center gap-1.5">
                 <Star className="h-3 w-3 fill-current" />
                 Favoritos
               </SidebarGroupLabel>

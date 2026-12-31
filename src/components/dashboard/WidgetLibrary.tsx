@@ -51,7 +51,7 @@
                className="flex items-center justify-between p-3 rounded-lg border border-border/40 hover:bg-muted/30 transition-colors group"
              >
                <div className="flex items-center gap-3">
-                 <div className={`h-8 w-8 rounded-md flex items-center justify-center ${widget.visible ? 'bg-primary/10 text-primary' : 'bg-muted text-muted-foreground'}`}>
+                 <div className={`h-8 w-8 rounded-md flex items-center justify-center ${widget.visible ? 'bg-primary/10 text-primary-text' : 'bg-muted text-muted-foreground'}`}>
                    {widget.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
                  </div>
                  <div>
