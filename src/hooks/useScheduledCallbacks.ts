@@ -1,6 +1,6 @@
 import { logger } from '@/lib/logger';
 const log = logger.create('ScheduledCallbacks');
-import { useState, useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
@@ -38,7 +38,12 @@ const formatScheduledAt = (iso: string): string | null => {
   return Number.isNaN(date.getTime()) ? null : format(date, "dd/MM 'às' HH:mm");
 };
 
+// Nome fixo de canal derruba a rota quando dois componentes montam o mesmo
+// hook ("tried to subscribe multiple times"). O sufixo torna o nome unico.
+const CHANNEL_SCHEDULED_CALLBACKS_CHANGES = 'scheduled-callbacks-changes';
+
 export const useScheduledCallbacks = () => {
+  const idInstancia = useRef(Math.random().toString(36).slice(2));
   const [callbacks, setCallbacks] = useState<ScheduledCallback[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [upcomingCount, setUpcomingCount] = useState(0);
@@ -228,7 +233,7 @@ export const useScheduledCallbacks = () => {
     }, 30_000);
 
     const channel = supabase
-      .channel('scheduled-callbacks-changes')
+      .channel(`${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}`)
       .on(
         'postgres_changes',
         {
