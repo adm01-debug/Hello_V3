@@ -2,6 +2,8 @@ import { memo } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { LayoutDashboard, Phone, Users, Clock, Settings } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { routeRoles } from '@/routes/protectedRoutes';
+import { useAuthContext } from '@/contexts/AuthContext';
 
 const mobileNavItems = [
   { title: 'Dashboard', url: '/', icon: LayoutDashboard },
@@ -13,6 +15,16 @@ const mobileNavItems = [
 
 export const MobileBottomNav = memo(function MobileBottomNav() {
   const location = useLocation();
+  const { profile } = useAuthContext();
+  const role = profile?.role;
+
+  // Mesmo filtro do menu lateral: item cuja rota exige papel ausente sai da barra.
+  const itensVisiveis = mobileNavItems.filter((item) => {
+    const roles = routeRoles[item.url];
+    if (!roles || roles.length === 0) return true;
+    if (!role) return false;
+    return roles.includes(role);
+  });
 
   return (
     <nav
@@ -20,7 +32,7 @@ export const MobileBottomNav = memo(function MobileBottomNav() {
       aria-label="Navegação principal mobile"
       role="navigation"
     >
-      {mobileNavItems.map((item) => {
+      {itensVisiveis.map((item) => {
         const Icon = item.icon;
         const active = location.pathname === item.url;
         return (
