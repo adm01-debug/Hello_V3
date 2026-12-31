@@ -14,6 +14,7 @@ import { safeFormatDistanceToNow } from "@/lib/safe-date";
 import { ptBR } from 'date-fns/locale';
 import { activateOnKey } from "../../lib/a11y-clickable";
  import { useAlertasDoPainel } from '@/hooks/useAlerts';
+ import { toast } from 'sonner';
  import { useNotifications } from '@/hooks/useNotifications';
  import { useNavigate } from 'react-router-dom';
  import { cn } from '@/lib/utils';
@@ -30,7 +31,16 @@ import { activateOnKey } from "../../lib/a11y-clickable";
   const allAlerts = useAlertasDoPainel(true);
  
    // Notificações persistidas da tabela `notifications` (mesma fonte da página /notifications)
-   const userNotifications = useNotifications();
+   const userNotifications = useNotifications({
+     aoChegar: (nova) => {
+       const destino = nova.action_url || '/notifications';
+       toast.info(nova.title, {
+         id: nova.id,
+         description: nova.message,
+         action: { label: nova.action_label || 'Ver', onClick: () => navigate(destino) },
+       });
+     },
+   });
 
    const totalUnread = useMemo(() => {
      return systemAlerts.unreadCount + allAlerts.callUnreadCount + allAlerts.contactUnreadCount + userNotifications.unreadCount;

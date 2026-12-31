@@ -60,7 +60,7 @@ export function useSecurityAlertNotifications({
       const term = searchTerm.trim();
       if (term) {
         const escaped = term.replace(/[%,()]/g, "\\$&");
-        q = q.or(`title.ilike.%${escaped}%,message.ilike.%${escaped}%`);
+        q = q.or(`title.ilike.%${escaped}%,message.ilike.%${escaped}%,source_type.ilike.%${escaped}%`);
       }
       if (pageParam) {
         q = q.or(

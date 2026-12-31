@@ -114,6 +114,9 @@ export function useSupervisorPanel() {
     totalAbandoned: 0, longestWait: 0, serviceLevelPercent: 0,
   });
   const supervisorName = useSupervisorName();
+  // O nome chega depois da montagem; o ref evita que o canal e os intervalos fiquem presos ao inicial.
+  const supervisorNameRef = useRef(supervisorName);
+  supervisorNameRef.current = supervisorName;
 
   const { requestNotificationPermission, initAudioContext, playAlertSound } =
     useCriticalAlertNotifications({
@@ -182,9 +185,9 @@ export function useSupervisorPanel() {
   };
 
   const fetchActiveBargeIn = async () => {
-    const { data, error } = await supabase.from('barge_in_sessions').select('*').eq('supervisor_name', supervisorName).eq('status', 'active').maybeSingle();
+    const { data, error } = await supabase.from('barge_in_sessions').select('*').eq('supervisor_name', supervisorNameRef.current).eq('status', 'active').order('started_at', { ascending: false }).limit(1).maybeSingle();
     if (error) { logger.error('Falha ao ler a sessao de barge-in ativa', error); return; }
-    if (data) setActiveBargeIn(data);
+    setActiveBargeIn(data);
   };
 
   const fetchWhisperHistory = async (callId: string) => {
@@ -219,6 +222,10 @@ export function useSupervisorPanel() {
     }
   }, [selectedCall]);
 
+  useEffect(() => {
+    void fetchActiveBargeIn();
+  }, [supervisorName]);
+
   const sendWhisper = async () => {
     if (!selectedCall || !whisperMessage.trim() || !selectedCall.agent_name) {
       toast.error('Selecione uma chamada e digite uma mensagem'); return;
@@ -235,12 +242,14 @@ export function useSupervisorPanel() {
 
   const startBargeIn = async () => {
     if (!selectedCall || !selectedCall.agent_name) { toast.error('Selecione uma chamada primeiro'); return; }
-    const { error } = await supabase.from('barge_in_sessions').insert({
+    const { data, error } = await supabase.from('barge_in_sessions').insert({
       call_session_id: selectedCall.id, supervisor_name: supervisorName,
       agent_name: selectedCall.agent_name, status: 'active',
-    });
-    if (error) { logger.error('Error starting barge-in:', error); toast.error('Erro ao iniciar barge-in'); }
-    else toast.success(`Você entrou na chamada com ${selectedCall.agent_name}`);
+    }).select('*').maybeSingle();
+    if (error) { logger.error('Error starting barge-in:', error); toast.error('Erro ao iniciar barge-in'); return; }
+    // Sem isto a tela nao mostrava "Em Conferência" nem o botao de sair.
+    if (data) setActiveBargeIn(data);
+    toast.success(`Você entrou na chamada com ${selectedCall.agent_name}`);
   };
 
   const endBargeIn = async () => {

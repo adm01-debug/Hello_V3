@@ -165,8 +165,22 @@ describe('useSupervisorPanel (coverage)', () => {
     expect(toast.success).toHaveBeenCalledWith('Você entrou na chamada com Agent A');
   });
 
+  it('ao entrar na chamada a tela mostra a conferencia e deixa sair', async () => {
+    const { result } = renderHook(() => useSupervisorPanel());
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    act(() => result.current.setSelectedCall(activeCall));
+    setSingle('barge_in_sessions', {
+      id: 'b1', call_session_id: 'call-1', supervisor_name: 'Supervisor',
+      agent_name: 'Agent A', status: 'active', started_at: new Date().toISOString(),
+    });
+    await act(async () => { await result.current.startBargeIn(); });
+    expect(result.current.isCallInBargeIn('call-1')).toBe(true);
+    await act(async () => { await result.current.endBargeIn(); });
+    expect(result.current.activeBargeIn).toBeNull();
+  });
+
   it('startBargeIn handles insert error', async () => {
-    setTable('barge_in_sessions', null, { message: 'fail' });
+    setSingle('barge_in_sessions', null, { message: 'fail' });
     const { result } = renderHook(() => useSupervisorPanel());
     await waitFor(() => expect(result.current.loading).toBe(false));
     act(() => result.current.setSelectedCall(activeCall));
