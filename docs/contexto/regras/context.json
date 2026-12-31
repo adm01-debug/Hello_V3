@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e1799ad9b6ffd7e6260f463214df2933cdc8c2e0",
+  "sha": "b319ea84a38959965342aa2ca767afc92c6b05e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 07:54 UTC",
+  "generated_at": "2026-12-31 09:07 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290607
+  "code_lines": 290626
  },
  "version": "1.3.2",
- "facts_hash": "30271ab4d15897c9",
+ "facts_hash": "57808d95ccd6bfa5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47508,7 +47508,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 539,
+   "lines": 558,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -125968,7 +125968,7 @@
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
-   "lines": 122,
+   "lines": 141,
    "exports": [
     "default tseslint"
    ],
@@ -171753,10 +171753,37 @@
   }
  },
  "git": {
-  "sha": "e1799ad9b6ffd7e6260f463214df2933cdc8c2e0",
+  "sha": "b319ea84a38959965342aa2ca767afc92c6b05e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "b319ea8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ci): gate de acessibilidade passa a enxergar Label/Input/Switch (E527 achado 12) (#1040)",
+    "files": [
+     "eslint.config.js",
+     "src/components/admin/ldap/LDAPConfigTab.tsx",
+     "src/components/admin/voip/TrunkAssignmentsTab.tsx",
+     "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
+     "src/components/compliance/ComplianceSettings.tsx",
+     "src/components/compliance/HolidaysManager.tsx",
+     "src/components/compliance/calling-hours/RegionFormDialog.tsx",
+     "src/components/dashboard/DashboardGoalsSettings.tsx",
+     "src/components/notification-center/PreferencesPanel.tsx",
+     "src/components/queue-alerts/StatusToggleCard.tsx",
+     "src/index.css",
+     "src/pages/CallFlowDesigner.tsx",
+     "src/pages/HoldAlertSettings.tsx",
+     "src/pages/IPWhitelist.tsx",
+     "src/pages/MultiDeviceRing.tsx",
+     "src/pages/QRProvisioning.tsx",
+     "src/pages/SLAPolicies.tsx",
+     "src/pages/Settings.tsx",
+     "src/pages/Trackers.tsx"
+    ]
+   },
    {
     "sha": "e1799ad",
     "date": "2026-12-31",
@@ -172142,42 +172169,15 @@
      "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
      "supabase/voltas/20261229_porta_indicadores_360_hello.sql"
     ]
-   },
-   {
-    "sha": "7f82696",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix: normaliza o 55 na lista de nao-perturbe da discagem (#996)",
-    "files": [
-     "scripts/ci/apply-migrations.sh",
-     "scripts/ci/run-rls-tests.sh",
-     "scripts/ci/testes-em-producao.txt",
-     "src/lib/dialer/dialing-gate.ts",
-     "supabase/migrations/20250101000000_versioning.sql",
-     "supabase/migrations/20260723125329_cfbefc57-81be-44d7-a62b-adf192232b7a.sql",
-     "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/seed/bootstrap-fixture.sql",
-     "supabase/tests/avaliacao_nasce_rascunho_rls_test.sql",
-     "supabase/tests/claim_next_dialer_contact_rls_test.sql",
-     "supabase/tests/discagem_decidida_no_banco_rls_test.sql",
-     "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
-     "supabase/tests/etapa_224_concorrencia_claim_rls_test.sql",
-     "supabase/tests/recurring_holidays_rls_test.sql",
-     "supabase/tests/registro_travado_rls_test.sql",
-     "supabase/tests/texto_segue_o_audio_rls_test.sql",
-     "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
-     "supabase/voltas/20261229_discagem_normalizacao_telefone.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/migrations/manifest.json",
+    "src/pages/QRProvisioning.tsx",
     4
    ],
    [
-    "src/pages/QRProvisioning.tsx",
+    "src/pages/CallFlowDesigner.tsx",
     3
    ],
    [
@@ -172185,7 +172185,39 @@
     3
    ],
    [
-    "src/pages/CallFlowDesigner.tsx",
+    "supabase/migrations/manifest.json",
+    3
+   ],
+   [
+    "src/components/admin/ldap/LDAPConfigTab.tsx",
+    2
+   ],
+   [
+    "src/components/compliance/HolidaysManager.tsx",
+    2
+   ],
+   [
+    "src/components/compliance/calling-hours/RegionFormDialog.tsx",
+    2
+   ],
+   [
+    "src/components/dashboard/DashboardGoalsSettings.tsx",
+    2
+   ],
+   [
+    "src/components/notification-center/PreferencesPanel.tsx",
+    2
+   ],
+   [
+    "src/pages/IPWhitelist.tsx",
+    2
+   ],
+   [
+    "src/pages/MultiDeviceRing.tsx",
+    2
+   ],
+   [
+    "src/pages/Trackers.tsx",
     2
    ],
    [
@@ -172194,10 +172226,6 @@
    ],
    [
     "src/pages/FinancialImpact.tsx",
-    2
-   ],
-   [
-    "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
     2
    ],
    [
@@ -172213,43 +172241,15 @@
     2
    ],
    [
-    "src/components/gamification/AchievementCelebration.tsx",
+    "eslint.config.js",
     1
    ],
    [
-    "src/components/layout/AppSidebar.tsx",
+    "src/components/admin/voip/TrunkAssignmentsTab.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useHoldReminder.coverage.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useHoldReminder.ts",
-    1
-   ],
-   [
-    "src/pages/Knowledge.tsx",
-    1
-   ],
-   [
-    "src/pages/Voicemail.tsx",
-    1
-   ],
-   [
-    "src/components/accounts/ChurnSignalsPanel.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/AgentsList.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/CallVolumeChart.tsx",
-    1
-   ],
-   [
-    "src/components/dashboard/QueueStatus.tsx",
+    "src/components/admin/voip/VoipTrunkFormDrawer.tsx",
     1
    ]
   ]

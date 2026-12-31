@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e1799ad9b6ffd7e6260f463214df2933cdc8c2e0",
+  "commit": "b319ea84a38959965342aa2ca767afc92c6b05e4",
   "branch": "main",
-  "data_commit": "2026-12-31T04:53:39-03:00",
+  "data_commit": "2026-12-31T06:06:51-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b319ea8",
+    "data": "2026-12-31",
+    "assunto": "fix(ci): gate de acessibilidade passa a enxergar Label/Input/Switch (E527 achado 12) (#1040)"
+   },
    {
     "sha": "e1799ad",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "26673d5",
     "data": "2026-12-30",
     "assunto": "fix: retornos mostram falha de leitura em vez de lista vazia (#1015)"
-   },
-   {
-    "sha": "c82523f",
-    "data": "2026-12-30",
-    "assunto": "fix(ia): teto de requisicoes nas 11 edges que pagavam IA sem limite (G140) (#1013)"
    }
   ],
-  "arquivos_mudados_7d": 660,
+  "arquivos_mudados_7d": 668,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 92
+    "mudancas": 91
    },
    {
     "pasta": "src/components/ui",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 45
+    "mudancas": 48
    },
    {
     "pasta": "src/pages/admin",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 30
+    "mudancas": 33
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 92
+    "mudancas": 91
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/QRProvisioning.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/config.toml",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/analyze-sentiment/index.ts",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2564,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234204,
+  "linhas_codigo": 234223,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -336,7 +336,7 @@
  "por_pasta": {
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 122
+   "linhas": 141
   },
   "playwright.config.ts": {
    "arquivos": 1,
