@@ -23,16 +23,19 @@ import { WidgetLibrary } from '@/components/dashboard/WidgetLibrary';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { usePageTitle } from '@/hooks/usePageTitle';
-
 import { safeToLocaleTimeString } from "@/lib/safe-date";
 
-// Achados 25 e 27: graficos e painel do supervisor baixam sob demanda.
-const SupervisorPanel = lazy(() =>
-  import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })));
+// Achado 25: carregar os graficos sob demanda evita baixar recharts quando o widget esta desligado.
 const CallVolumeChart = lazy(() =>
   import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
 const HoldTrendChart = lazy(() =>
   import('@/components/dashboard/HoldTrendChart').then((m) => ({ default: m.HoldTrendChart })));
+// Achado 27: o painel de supervisao so faz sentido para supervisor e admin.
+const SupervisorPanel = lazy(() =>
+  import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })),
+);
+
+const FallbackGrafico = <Skeleton className="h-[300px] rounded-xl" />;
 const Index = () => {
   usePageTitle('Dashboard');
   const queryClient = useQueryClient();
@@ -139,21 +142,23 @@ const Index = () => {
                     </section>
                   </SectionBoundary>
                 )}
+
                 {widget.id === 'active-calls' && (
                   <SectionBoundary section="Chamadas Ativas">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Chamadas ativas e tendência de espera">
                       <ActiveCallsRealtime />
-                      <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                      <Suspense fallback={FallbackGrafico}>
                         <HoldTrendChart />
                       </Suspense>
                     </section>
                   </SectionBoundary>
                 )}
+
                 {widget.id === 'call-volume' && (
                   <SectionBoundary section="Volume e Fila">
                     <section className="relative grid gap-4 lg:grid-cols-3" aria-label="Volume de chamadas e fila de atendimento">
                       <div className="lg:col-span-2">
-                        <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                        <Suspense fallback={FallbackGrafico}>
                           <CallVolumeChart />
                         </Suspense>
                       </div>
@@ -161,18 +166,20 @@ const Index = () => {
                     </section>
                   </SectionBoundary>
                 )}
+
                 {widget.id === 'callbacks' && (
                   <SectionBoundary section="Callbacks e Supervisão">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Callbacks agendados e painel do supervisor">
                       <ScheduledCallbacksList />
                       {podeVerSupervisao && (
-                        <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                        <Suspense fallback={FallbackGrafico}>
                           <SupervisorPanel />
                         </Suspense>
                       )}
                     </section>
                   </SectionBoundary>
                 )}
+
                 {widget.id === 'recent-calls' && (
                   <SectionBoundary section="Chamadas Recentes">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Chamadas recentes e lista de agentes">
@@ -197,4 +204,5 @@ const Index = () => {
     </main>
   );
 };
+
 export default Index;
