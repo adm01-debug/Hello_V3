@@ -47,8 +47,10 @@ export const ActiveCallsRealtime = () => {
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center justify-between">
-          <div className="flex flex-col gap-2">
+        {/* E527 39: quebra em duas linhas no celular (titulo/contadores em cima, filtros embaixo)
+            para os seletores de 140/180px nao imporem largura minima ao card. */}
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex min-w-0 flex-col gap-2">
             <CardTitle className="flex items-center gap-2"><Phone className="h-5 w-5 text-primary-text" />Chamadas Ativas{filteredCalls.length > 0 && <Badge variant="secondary" className="ml-2">{filteredCalls.length}</Badge>}</CardTitle>
             {statusCounts.total > 0 && (
               <div className="flex items-center gap-3 text-sm">
@@ -62,7 +64,7 @@ export const ActiveCallsRealtime = () => {
               </div>
             )}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <TooltipProvider><Tooltip><TooltipTrigger asChild><Button aria-label={soundEnabled ? 'Desligar o som das chamadas' : 'Ligar o som das chamadas'} aria-pressed={soundEnabled} variant="ghost" size="icon" onClick={toggleSound} className={soundEnabled ? 'text-primary-text' : 'text-muted-foreground'}>{soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}</Button></TooltipTrigger><TooltipContent><p>{soundEnabled ? 'Desativar som' : 'Ativar som'}</p></TooltipContent></Tooltip></TooltipProvider>
             <Select value={selectedHoldStatus} onValueChange={setSelectedHoldStatus}><SelectTrigger className="w-[140px]"><Pause className="h-4 w-4 mr-2" /><SelectValue placeholder="Status" /></SelectTrigger><SelectContent><SelectItem value="all">Todos</SelectItem><SelectItem value="on_hold">Em Espera</SelectItem><SelectItem value="in_call">Em Chamada</SelectItem></SelectContent></Select>
             {agents.length > 0 && (<Select value={selectedAgent} onValueChange={setSelectedAgent}><SelectTrigger className="w-[180px]"><Filter className="h-4 w-4 mr-2" /><SelectValue placeholder="Filtrar por agente" /></SelectTrigger><SelectContent><SelectItem value="all">Todos os agentes</SelectItem>{agents.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}</SelectContent></Select>)}
@@ -92,14 +94,16 @@ export const ActiveCallsRealtime = () => {
                    onHold ? "border-destructive/30 bg-destructive/5 animate-pulse" : 
                    "border-border bg-card hover:border-primary/30"
                  )}>
-                   <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className={`p-2 rounded-full ${holdSeverity === 'critical' ? 'bg-destructive/20' : holdSeverity === 'warning' ? 'bg-call-hold/20' : onHold ? 'bg-destructive/10' : 'bg-primary/10'}`}>
+                   {/* E527 39: min-w-0/flex-1/break-words (texto) e flex-wrap/shrink-0 (badge)
+                       impedem que o nome do chamador dilate a coluna do grid no celular. */}
+                   <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <div className={`shrink-0 p-2 rounded-full ${holdSeverity === 'critical' ? 'bg-destructive/20' : holdSeverity === 'warning' ? 'bg-call-hold/20' : onHold ? 'bg-destructive/10' : 'bg-primary/10'}`}>
                         {onHold ? <Pause className={`h-4 w-4 ${holdSeverity === 'critical' ? 'text-destructive' : holdSeverity === 'warning' ? 'text-call-hold' : 'text-destructive'}`} /> : <Phone className="h-4 w-4 text-primary-text" />}
                       </div>
-                      <div><p className="font-medium">{call.caller_name || call.caller_phone || 'Desconhecido'}</p>{call.caller_phone && call.caller_name && <p className="text-sm text-muted-foreground">{call.caller_phone}</p>}</div>
+                      <div className="min-w-0 flex-1"><p className="break-words font-medium">{call.caller_name || call.caller_phone || 'Desconhecido'}</p>{call.caller_phone && call.caller_name && <p className="break-words text-sm text-muted-foreground">{call.caller_phone}</p>}</div>
                     </div>
-                    <div className="flex flex-col items-end gap-1">
+                    <div className="flex shrink-0 flex-col items-end gap-1">
                       {onHold ? <Badge variant="destructive" className={holdSeverity === 'critical' ? 'bg-destructive animate-pulse' : holdSeverity === 'warning' ? 'bg-call-hold hover:bg-call-hold/90' : 'animate-pulse'}><Pause className="h-3 w-3 mr-1" />Em Espera {formatDuration(holdDuration)}</Badge>
                         : <Badge variant="default" className="bg-success hover:bg-success/90"><Phone className="h-3 w-3 mr-1" />Em Chamada</Badge>}
                       <span className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="h-3 w-3" />{formatDuration(callDuration)}</span>
