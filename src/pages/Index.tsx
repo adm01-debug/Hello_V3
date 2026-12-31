@@ -9,7 +9,6 @@ import { RecentCalls } from '@/components/dashboard/RecentCalls';
 import { AgentsList } from '@/components/dashboard/AgentsList';
 import { QueueStatus } from '@/components/dashboard/QueueStatus';
 import { ActiveCallsRealtime } from '@/components/dashboard/ActiveCallsRealtime';
-import { SupervisorPanel } from '@/components/supervisor/SupervisorPanel';
 import { WhisperNotification } from '@/components/agent/WhisperNotification';
 import { BargeInNotification } from '@/components/agent/BargeInNotification';
 import { ScheduledCallbacksList } from '@/components/callbacks/ScheduledCallbacksList';
@@ -24,7 +23,6 @@ import { WidgetLibrary } from '@/components/dashboard/WidgetLibrary';
 import { Skeleton } from '@/components/ui/skeleton';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { usePageTitle } from '@/hooks/usePageTitle';
-
 import { safeToLocaleTimeString } from "@/lib/safe-date";
 
 // Achado 25: carregar os graficos sob demanda evita baixar recharts quando o widget esta desligado.
@@ -32,12 +30,19 @@ const CallVolumeChart = lazy(() =>
   import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
 const HoldTrendChart = lazy(() =>
   import('@/components/dashboard/HoldTrendChart').then((m) => ({ default: m.HoldTrendChart })));
+// Achado 27: o painel de supervisao so faz sentido para supervisor e admin.
+const SupervisorPanel = lazy(() =>
+  import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })),
+);
+
+const FallbackGrafico = <Skeleton className="h-[300px] rounded-xl" />;
 const Index = () => {
   usePageTitle('Dashboard');
   const queryClient = useQueryClient();
   const { data: stats, isLoading, isFetching: isFetchingStats, dataUpdatedAt } = useDashboardStats();
   const { layout, isEditing, setIsEditing, saveLayout, resetLayout, toggleWidget } = useDashboardLayout();
   const { profile } = useAuthContext();
+  const podeVerSupervisao = profile?.role === 'supervisor' || profile?.role === 'admin';
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const sensors = useSensors(
@@ -63,7 +68,7 @@ const Index = () => {
         )
       );
       toast.success('Dashboard atualizado com sucesso');
-    } catch (error) {
+    } catch {
       toast.error('Erro ao atualizar o dashboard');
     } finally {
       setIsRefreshing(false);
@@ -72,9 +77,7 @@ const Index = () => {
 
   return (
     <main className="space-y-6 relative stagger-section" aria-label="Dashboard principal">
-      {/* Ambient neon mesh background */}
       <div className="fixed inset-0 pointer-events-none gradient-mesh-intense opacity-40" aria-hidden="true" />
-
       <NeonPageHeader
         title="Dashboard"
         description="Visão geral do seu centro de atendimento"
@@ -103,10 +106,7 @@ const Index = () => {
               {isEditing ? 'Salvar Layout' : 'Customizar'}
             </Button>
             {isEditing && (
-              <Button variant="ghost" size="sm" onClick={resetLayout} className="gap-2">
-                <RotateCcw className="h-4 w-4" />
-                Resetar
-              </Button>
+              <Button variant="ghost" size="sm" onClick={resetLayout} className="gap-2"><RotateCcw className="h-4 w-4" />Resetar</Button>
             )}
             <Button variant="glass" size="sm" onClick={handleRefresh} disabled={isRefreshing || isFetchingStats} className="gap-2">
               <RefreshCw className={`h-4 w-4 ${isRefreshing || isFetchingStats ? 'animate-spin' : ''}`} />
@@ -142,7 +142,7 @@ const Index = () => {
                   <SectionBoundary section="Chamadas Ativas">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Chamadas ativas e tendência de espera">
                       <ActiveCallsRealtime />
-                      <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                      <Suspense fallback={FallbackGrafico}>
                         <HoldTrendChart />
                       </Suspense>
                     </section>
@@ -153,9 +153,7 @@ const Index = () => {
                   <SectionBoundary section="Volume e Fila">
                     <section className="relative grid gap-4 lg:grid-cols-3" aria-label="Volume de chamadas e fila de atendimento">
                       <div className="lg:col-span-2">
-                        <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
-                          <CallVolumeChart />
-                        </Suspense>
+                        <Suspense fallback={FallbackGrafico}><CallVolumeChart /></Suspense>
                       </div>
                       <QueueStatus />
                     </section>
@@ -166,7 +164,9 @@ const Index = () => {
                   <SectionBoundary section="Callbacks e Supervisão">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Callbacks agendados e painel do supervisor">
                       <ScheduledCallbacksList />
-                      <SupervisorPanel />
+                      {podeVerSupervisao && (
+                        <Suspense fallback={FallbackGrafico}><SupervisorPanel /></Suspense>
+                      )}
                     </section>
                   </SectionBoundary>
                 )}
@@ -185,7 +185,6 @@ const Index = () => {
         </SortableContext>
       </DndContext>
 
-      {/* Agent Notifications */}
       {profile?.full_name && (
         <>
           <WhisperNotification agentName={profile.full_name} />
