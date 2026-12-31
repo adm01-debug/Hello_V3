@@ -126,7 +126,7 @@ const SecurityMonitoring = () => {
                       <div className="flex items-center justify-center w-8 h-8 rounded-full bg-muted">{getActionIcon(log.action)}</div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2"><span className="font-medium truncate">{log.user_email || 'Sistema'}</span><Badge variant="outline" className="text-xs">{log.user_role || 'N/A'}</Badge></div>
-                        <div className="text-sm text-muted-foreground"><span className="capitalize">{log.action}</span> em <span className="font-mono text-xs bg-muted px-1 rounded">{log.resource_type}</span></div>
+                        <div className="text-sm text-muted-foreground"><span className="capitalize">{log.action}</span> em <span className="font-mono text-xs bg-muted px-1 rounded">{log.resource_type}</span>{log.resource_id && <span className="ml-1 font-mono text-xs" title={log.resource_id}>({log.resource_id.slice(0, 8)})</span>}</div>
                       </div>
                       <div className="text-xs text-muted-foreground flex items-center gap-1"><Clock className="h-3 w-3" />{safeFormatDistanceToNow(log.created_at, { addSuffix: true, locale: ptBR })}</div>
                     </div>
