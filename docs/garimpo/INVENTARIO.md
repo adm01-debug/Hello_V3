@@ -336,3 +336,16 @@ Base de medicao: historico COMPLETO do clone principal (4414 commits na main). A
 | 2 | F6 | fechada (1a varredura) |
 
 Segunda varredura: pendente. Os 81 itens com veredito C da F1 sao o trabalho de recuperacao.
+
+## Vereditos medidos — onda 2 (31/12/2026)
+
+Cada linha foi medida: os arquivos da branch foram conferidos um a um contra a
+`main` de hoje (`git cat-file -e`), e o texto foi comparado, nao so o historico.
+
+| branch / PR | veredito | prova |
+|---|---|---|
+| `claude/feat-vinculo-login-ramal-pessoa-261227-0125` (PR #951) | **RESGATADA** na PR #1023 | os 7 arquivos faltavam na main. Resgatado da main de hoje, apenas acrescentando; o resgate antigo nao compilava (faltava `colaborador_origem_id` e o rpc nos types, `lazy()` sem `default`). Provado: tsc/eslint limpos, 7/7 tela, 16/16 sem regressao, 33/33 no banco, `compara-funcoes` diz NOVA + Nada some. |
+| `copilot/fila-192-261226-1652` (PR #943, escuta por papel) | **SUPERADA** | a regra ja esta no banco na main: policy `gravacoes_leitura_por_papel` em `20261227010000_gravacoes_acesso_por_papel.sql:436`, com `gravacao_ve_todas()` e `gravacao_atendentes_visiveis()`. O teste `Recordings.escutaPorPapel.test.tsx` ja esta na main. O `Recordings.tsx` da branch tem 78 commits de atraso e traria de volta a tela velha (derrubaria `TextoAntigo`, `MarcaDaTranscricao`, `AvisoDeEquipe`). |
+| `copilot/feat-lead-singu-301230-1200` | **SUPERADA** | e a propria `20261230120000` na versao ANTIGA, sem a protecao `begin/exception`. A main ja tem a protegida e o teste da publicacao quebrada. Resgatar voltaria a derrubar a gravacao da ligacao. |
+| `claude/fix-auditoria-recuperada-261227-1605` | **SUPERADA** | os 3 arquivos-chave (`auditoria_da_copia.py`, `registro_travado.sql`, `auditoria_recuperada.sql`) ja existem na main. |
+| `claude/ensaio-pilha-*` | **SUPERADA** | verificado arquivo por arquivo contra a main. |
