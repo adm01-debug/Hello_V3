@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0cb2499b3eefe01d47b6987767637b280593e3b0",
+  "commit": "b8d68ec2c11b8e6f64bdc5f1fe9e829db4bccc05",
   "branch": "main",
-  "data_commit": "2026-12-31T11:53:33Z",
+  "data_commit": "2026-12-31T09:02:37-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "b8d68ec",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1059)"
+   },
    {
     "sha": "0cb2499",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "8c64387",
     "data": "2026-12-31",
     "assunto": "fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)"
-   },
-   {
-    "sha": "7c3d638",
-    "data": "2026-12-31",
-    "assunto": "chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)"
    }
   ],
-  "arquivos_mudados_7d": 891,
+  "arquivos_mudados_7d": 892,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 275
+    "mudancas": 274
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 74
+    "mudancas": 73
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2569,
+  "arquivos_total": 2570,
   "arquivos_codigo": 1760,
   "linhas_codigo": 234646,
   "rotas": 109,
@@ -331,7 +331,7 @@
   "testes": 762,
   "workflows": 12,
   "scripts": 56,
-  "docs_md": 189
+  "docs_md": 190
  },
  "por_pasta": {
   "eslint.config.js": {

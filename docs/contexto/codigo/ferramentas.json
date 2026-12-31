@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1697)",
    "SQL (566)",
-   "Markdown (189)",
+   "Markdown (190)",
    "JavaScript (55)",
    "JSON (16)",
    "YAML (13)",
@@ -528,6 +528,11 @@
    "arquivo": "docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md",
    "titulo": "📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise",
    "linhas": 84
+  },
+  {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches remotas: 31/12/2026",
+   "linhas": 47
   },
   {
    "arquivo": "docs/bitrix-mapeamento-champions-singu.md",
