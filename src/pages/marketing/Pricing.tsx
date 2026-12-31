@@ -18,8 +18,8 @@ const plans = [
       "Relatórios operacionais",
       "Suporte por chat em <5 min",
     ],
-    cta: "Começar agora",
-    ctaTo: "/register",
+    cta: "Entrar no sistema",
+    ctaTo: "/login",
     highlighted: false,
   },
   {
