@@ -113,7 +113,7 @@ export function CallSimulation() {
         <CardHeader>
           <CardTitle className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Phone className="h-5 w-5 text-primary" />
+              <Phone className="h-5 w-5 text-primary-text" />
               Simulação de Chamada (demonstração)
             </div>
             <div className="flex items-center gap-2">
@@ -136,7 +136,7 @@ export function CallSimulation() {
             <div className="flex items-center gap-4">
               <div className="flex items-center gap-2">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
-                  <User className="h-5 w-5 text-primary" />
+                  <User className="h-5 w-5 text-primary-text" />
                 </div>
                 <div>
                   <p className="text-sm font-medium">João Silva</p>
@@ -146,7 +146,7 @@ export function CallSimulation() {
               <div className="h-8 w-px bg-border" />
               <div className="flex items-center gap-2">
                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success/10">
-                  <Headphones className="h-5 w-5 text-success" />
+                  <Headphones className="h-5 w-5 text-success-text" />
                 </div>
                 <div>
                   <p className="text-sm font-medium">Maria Santos</p>
@@ -217,7 +217,7 @@ export function CallSimulation() {
                 >
                   <div className="flex items-center gap-2 mb-1">
                     {msg.speaker === 'agent' ? (
-                      <Headphones className="h-3 w-3 text-primary" />
+                      <Headphones className="h-3 w-3 text-primary-text" />
                     ) : (
                       <User className="h-3 w-3 text-muted-foreground" />
                     )}

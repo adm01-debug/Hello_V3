@@ -22,7 +22,7 @@ export function AlertsHeader({
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h1 className="text-2xl font-semibold flex items-center gap-2">
-          <ShieldAlert className="w-6 h-6 text-primary" />
+          <ShieldAlert className="w-6 h-6 text-primary-text" />
           Alertas de Segurança
         </h1>
         <p className="text-sm text-muted-foreground">

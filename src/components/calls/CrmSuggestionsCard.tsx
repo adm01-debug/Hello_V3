@@ -108,7 +108,7 @@ export function CrmSuggestionsCard({ callSessionId, contactId }: CrmSuggestionsC
     <Card className="p-3 bg-card/60 backdrop-blur border-primary/20">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <Database className="h-4 w-4 text-primary" />
+          <Database className="h-4 w-4 text-primary-text" />
           <span className="text-sm font-semibold">Sugestões para CRM</span>
         </div>
         <Badge variant="outline" className="text-xs">{pending.length}</Badge>

@@ -21,7 +21,7 @@ export function AgentFinancialLeaderboard({ days }: Props) {
     <Card className="bg-card/50 backdrop-blur border-primary/20 mt-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Trophy className="h-5 w-5 text-primary" /> Ranking por agente
+          <Trophy className="h-5 w-5 text-primary-text" /> Ranking por agente
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -67,7 +67,7 @@ export function AgentFinancialLeaderboard({ days }: Props) {
                       <td className="py-2 pr-3 font-medium">{r.agent_name}</td>
                       <td className="py-2 pr-3 text-right tabular-nums">{r.total_calls}</td>
                       <td className="py-2 pr-3 text-right tabular-nums">{r.deals_won}</td>
-                      <td className="py-2 pr-3 text-right tabular-nums text-success">
+                      <td className="py-2 pr-3 text-right tabular-nums text-success-text">
                         {brl(Number(r.revenue_cents))}
                       </td>
                       <td className="py-2 pr-3 text-right tabular-nums text-destructive">
@@ -75,7 +75,7 @@ export function AgentFinancialLeaderboard({ days }: Props) {
                       </td>
                       <td
                         className={`py-2 pr-3 text-right tabular-nums font-medium ${
-                          profitPositive ? 'text-success' : 'text-destructive'
+                          profitPositive ? 'text-success-text' : 'text-destructive'
                         }`}
                       >
                         {brl(Number(r.profit_cents))}
@@ -83,7 +83,7 @@ export function AgentFinancialLeaderboard({ days }: Props) {
                       <td className="py-2 pr-3 text-right tabular-nums">{brl(Number(r.cac_cents))}</td>
                       <td
                         className={`py-2 pr-3 text-right tabular-nums font-medium ${
-                          Number(r.roi_percent) >= 0 ? 'text-success' : 'text-destructive'
+                          Number(r.roi_percent) >= 0 ? 'text-success-text' : 'text-destructive'
                         }`}
                       >
                         {Number(r.roi_percent)}%

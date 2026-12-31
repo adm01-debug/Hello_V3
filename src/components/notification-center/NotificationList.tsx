@@ -68,7 +68,7 @@ export function NotificationList({
                   >
                     <Icon
                       className={`h-4 w-4 ${
-                        !n.is_read ? 'text-primary' : 'text-muted-foreground'
+                        !n.is_read ? 'text-primary-text' : 'text-muted-foreground'
                       }`}
                     />
                   </div>

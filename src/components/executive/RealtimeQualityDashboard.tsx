@@ -31,7 +31,7 @@ export function RealtimeQualityDashboard() {
         <Card className="glass-neon border-primary/20">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Zap className="h-4 w-4 text-primary" />
+              <Zap className="h-4 w-4 text-primary-text" />
               MOS Médio
             </CardTitle>
           </CardHeader>
@@ -45,7 +45,7 @@ export function RealtimeQualityDashboard() {
         <Card className="glass-neon border-warning/20">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Activity className="h-4 w-4 text-warning" />
+              <Activity className="h-4 w-4 text-warning-text" />
               Jitter Médio
             </CardTitle>
           </CardHeader>

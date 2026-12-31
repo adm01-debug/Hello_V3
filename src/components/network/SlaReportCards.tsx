@@ -87,7 +87,7 @@ export function SlaReportCards({ period = 'week' }: { period?: 'day' | 'week' | 
   const jitterDelta = delta(report.current.jitter_p95_ms, report.previous.jitter_p95_ms);
   const rttDelta = delta(report.current.rtt_p95_ms, report.previous.rtt_p95_ms);
   const slaPct = report.current.sla_pct ?? 0;
-  const slaColor = slaPct >= 95 ? 'text-success' : slaPct >= 85 ? 'text-warning' : 'text-destructive';
+  const slaColor = slaPct >= 95 ? 'text-success-text' : slaPct >= 85 ? 'text-warning-text' : 'text-destructive';
 
   return (
     <div className="space-y-4">
@@ -108,7 +108,7 @@ export function SlaReportCards({ period = 'week' }: { period?: 'day' | 'week' | 
           <CardContent className="text-xs text-muted-foreground space-y-1">
             <div>{report.current.total_calls} chamadas analisadas</div>
             {slaDelta && (
-              <div className={cn('flex items-center gap-1', slaDelta.positive ? 'text-success' : 'text-destructive')}>
+              <div className={cn('flex items-center gap-1', slaDelta.positive ? 'text-success-text' : 'text-destructive')}>
                 {slaDelta.positive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
                 {slaDelta.text} vs período anterior
               </div>
@@ -126,7 +126,7 @@ export function SlaReportCards({ period = 'week' }: { period?: 'day' | 'week' | 
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
             {jitterDelta && (
-              <div className={cn('flex items-center gap-1', !jitterDelta.positive ? 'text-success' : 'text-destructive')}>
+              <div className={cn('flex items-center gap-1', !jitterDelta.positive ? 'text-success-text' : 'text-destructive')}>
                 {jitterDelta.positive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
                 {jitterDelta.text} vs período anterior
               </div>
@@ -144,7 +144,7 @@ export function SlaReportCards({ period = 'week' }: { period?: 'day' | 'week' | 
           </CardHeader>
           <CardContent className="text-xs text-muted-foreground">
             {rttDelta && (
-              <div className={cn('flex items-center gap-1', !rttDelta.positive ? 'text-success' : 'text-destructive')}>
+              <div className={cn('flex items-center gap-1', !rttDelta.positive ? 'text-success-text' : 'text-destructive')}>
                 {rttDelta.positive ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
                 {rttDelta.text} vs período anterior
               </div>

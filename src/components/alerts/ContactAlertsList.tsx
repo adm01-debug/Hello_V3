@@ -31,7 +31,7 @@ interface Props {
 const getSeverityIcon = (severity: string) => {
   switch (severity) {
     case 'critical': return <AlertCircle className="h-5 w-5 text-destructive" />;
-    case 'warning': return <AlertTriangle className="h-5 w-5 text-warning" />;
+    case 'warning': return <AlertTriangle className="h-5 w-5 text-warning-text" />;
     default: return <Info className="h-5 w-5 text-info" />;
   }
 };
@@ -39,7 +39,7 @@ const getSeverityIcon = (severity: string) => {
 const getSeverityBadge = (severity: string) => {
   switch (severity) {
     case 'critical': return <Badge variant="destructive">Crítico</Badge>;
-    case 'warning': return <Badge className="bg-warning/20 text-warning hover:bg-warning/30">Aviso</Badge>;
+    case 'warning': return <Badge className="bg-warning/20 text-warning-text hover:bg-warning/30">Aviso</Badge>;
     default: return <Badge variant="secondary">Info</Badge>;
   }
 };
@@ -112,7 +112,7 @@ export function ContactAlertsList({ alerts }: Props) {
                           <h4 className="font-semibold">{alert.title}</h4>
                           {!alert.is_read && <span className="h-2 w-2 bg-primary rounded-full" />}
                           {alert.is_actioned && (
-                            <Badge variant="outline" className="text-success border-success/30">
+                            <Badge variant="outline" className="text-success-text border-success/30">
                               <CheckCircle2 className="h-3 w-3 mr-1" />Resolvido
                             </Badge>
                           )}
@@ -143,7 +143,7 @@ export function ContactAlertsList({ alerts }: Props) {
                         )}
                         {!alert.is_actioned && (
                           <Button variant="ghost" size="sm" onClick={() => alerts.markContactAlertAsActioned(alert.id)} title="Marcar como resolvido">
-                            <CheckCircle2 className="h-4 w-4 text-success" />
+                            <CheckCircle2 className="h-4 w-4 text-success-text" />
                           </Button>
                         )}
                         <Button variant="ghost" size="sm" onClick={() => alerts.deleteContactAlert(alert.id)} title="Excluir">

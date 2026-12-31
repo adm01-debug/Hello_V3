@@ -120,7 +120,7 @@ interface HoldAlertSettings {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Bell className="h-5 w-5 text-primary" />
+              <Bell className="h-5 w-5 text-primary-text" />
               Status do Sistema
             </CardTitle>
             <CardDescription>
@@ -179,7 +179,7 @@ interface HoldAlertSettings {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Clock className="h-5 w-5 text-primary" />
+              <Clock className="h-5 w-5 text-primary-text" />
               Limites de Tempo
             </CardTitle>
             <CardDescription>
@@ -194,7 +194,7 @@ interface HoldAlertSettings {
                   <div className="h-3 w-3 rounded-full bg-warning" />
                   Limite Warning
                 </Label>
-                <span className="text-lg font-semibold text-warning">
+                <span className="text-lg font-semibold text-warning-text">
                   {formatDuration(settings.warning_threshold_seconds)}
                 </span>
               </div>
@@ -262,7 +262,7 @@ interface HoldAlertSettings {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <AlertTriangle className="h-5 w-5 text-primary" />
+            <AlertTriangle className="h-5 w-5 text-primary-text" />
             Visualização dos Alertas
           </CardTitle>
           <CardDescription>
@@ -274,7 +274,7 @@ interface HoldAlertSettings {
             <div className="rounded-lg border border-warning/30 bg-warning/10 p-4">
               <div className="flex items-center gap-2 mb-2">
                 <div className="h-2 w-2 rounded-full bg-warning animate-pulse" />
-                <span className="font-semibold text-warning">⚠️ Tempo de Espera Elevado</span>
+                <span className="font-semibold text-warning-text">⚠️ Tempo de Espera Elevado</span>
               </div>
               <p className="text-sm text-muted-foreground">
                 Cliente está em espera há {formatDuration(settings.warning_threshold_seconds)} (limite: {formatDuration(settings.warning_threshold_seconds)}). 
@@ -296,7 +296,7 @@ interface HoldAlertSettings {
 
           <div className="flex flex-col sm:flex-row gap-2 mt-4">
             <Button variant="outline" className="gap-2" onClick={() => testSound('warning')}>
-              <Bell className="h-4 w-4 text-warning" />
+              <Bell className="h-4 w-4 text-warning-text" />
               Ouvir aviso
             </Button>
             <Button variant="outline" className="gap-2" onClick={() => testSound('critical')}>
@@ -312,7 +312,7 @@ interface HoldAlertSettings {
         <CardContent className="pt-6">
           <div className="flex items-start gap-4">
             <div className="rounded-full bg-primary/20 p-3">
-              <Clock className="h-6 w-6 text-primary" />
+              <Clock className="h-6 w-6 text-primary-text" />
             </div>
             <div>
               <h3 className="font-semibold text-foreground mb-1">Como funciona?</h3>

@@ -8,10 +8,10 @@ import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 
 const channelMeta = [
-  { key: 'voice', label: 'Voz', icon: Phone, color: 'text-primary' },
-  { key: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, color: 'text-success' },
+  { key: 'voice', label: 'Voz', icon: Phone, color: 'text-primary-text' },
+  { key: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, color: 'text-success-text' },
   { key: 'email', label: 'E-mail', icon: Mail, color: 'text-accent' },
-  { key: 'chat', label: 'Chat', icon: MessageSquare, color: 'text-warning' },
+  { key: 'chat', label: 'Chat', icon: MessageSquare, color: 'text-warning-text' },
   { key: 'sms', label: 'SMS', icon: Smartphone, color: 'text-secondary-foreground' },
 ] as const;
 
@@ -40,7 +40,7 @@ export function OmnichannelCard() {
       <Card className="p-5 bg-card/50 backdrop-blur border-primary/20 hover:border-primary/40 hover:shadow-[0_0_20px_hsl(var(--primary)/0.15)] transition-all">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <Inbox className="h-5 w-5 text-primary" />
+            <Inbox className="h-5 w-5 text-primary-text" />
             <h3 className="font-semibold">Omnichannel</h3>
           </div>
           {breaches > 0 && (
@@ -56,7 +56,7 @@ export function OmnichannelCard() {
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">Abertas</div>
           </div>
           <div>
-            <div className="text-2xl font-bold text-success">
+            <div className="text-2xl font-bold text-success-text">
               {compliance?.compliancePct != null ? `${compliance.compliancePct}%` : '—'}
             </div>
             <div className="text-[10px] uppercase tracking-wider text-muted-foreground">SLA 7d</div>

@@ -31,13 +31,13 @@ interface Props {
 }
 
 const sentimentIcon = (s: ParticipantSentiment['sentiment']) =>
-  s === 'positive' ? <Smile className="h-4 w-4 text-success" /> :
+  s === 'positive' ? <Smile className="h-4 w-4 text-success-text" /> :
   s === 'negative' ? <Frown className="h-4 w-4 text-destructive" /> :
   <Meh className="h-4 w-4 text-muted-foreground" />;
 
 const priorityColor = (p: ActionItem['priority']) =>
   p === 'high' ? 'bg-destructive/15 text-destructive border-destructive/30' :
-  p === 'medium' ? 'bg-warning/15 text-warning border-warning/30' :
+  p === 'medium' ? 'bg-warning/15 text-warning-text border-warning/30' :
   'bg-muted text-muted-foreground border-border';
 
 const IDIOMA_VAZIO = '__nenhum__';
@@ -77,7 +77,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
   if (!summary || summary.status === 'failed') {
     return (
       <Card className={cn('p-6 bg-card/50 backdrop-blur border-primary/20 flex flex-col items-center text-center gap-3', className)}>
-        <Sparkles className="h-10 w-10 text-primary" />
+        <Sparkles className="h-10 w-10 text-primary-text" />
         <h3 className="font-semibold">
           {summary?.status === 'failed' ? 'Falha ao gerar resumo' : 'Sem resumo IA ainda'}
         </h3>
@@ -96,7 +96,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
   if (summary.status === 'generating' || isGenerating) {
     return (
       <Card className={cn('p-6 bg-card/50 backdrop-blur border-primary/20 flex flex-col items-center gap-3', className)}>
-        <RefreshCw className="h-10 w-10 text-primary animate-spin" />
+        <RefreshCw className="h-10 w-10 text-primary-text animate-spin" />
         <p className="text-sm font-medium">Gerando resumo executivo...</p>
         <p className="text-xs text-muted-foreground">A IA está analisando a transcrição</p>
       </Card>
@@ -144,7 +144,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
     <Card className={cn('bg-card/50 backdrop-blur border-primary/20 overflow-hidden', className)}>
       <div className="flex items-center justify-between p-4 border-b border-border/40 bg-gradient-to-r from-primary/5 to-transparent">
         <div className="flex items-center gap-2 min-w-0">
-          <Sparkles className="h-4 w-4 text-primary shrink-0" />
+          <Sparkles className="h-4 w-4 text-primary-text shrink-0" />
           <div className="min-w-0">
             <h3 className="font-semibold text-sm">Resumo IA</h3>
             <p className="text-xs text-muted-foreground truncate">
@@ -156,7 +156,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
         </div>
         <div className="flex items-center gap-1.5">
           {summary.follow_up_required && (
-            <Badge variant="outline" className="border-warning/40 text-warning text-xs gap-1">
+            <Badge variant="outline" className="border-warning/40 text-warning-text text-xs gap-1">
               <AlertCircle className="h-3 w-3" /> Follow-up
             </Badge>
           )}
@@ -221,7 +221,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
               {idiomaTraduzido && traducao ? (
                 <div className="space-y-2 rounded-md border border-primary/20 bg-primary/5 p-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-primary flex items-center gap-1.5">
+                    <span className="text-xs font-medium text-primary-text flex items-center gap-1.5">
                       <Languages className="h-3 w-3" /> {langLabel(idiomaTraduzido)}
                     </span>
                     <Button
@@ -261,7 +261,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
               <h4 className="text-xs uppercase tracking-wider text-muted-foreground mb-2">Pontos-chave</h4>
               <ul className="space-y-1.5">
                 {summary.key_points.map((k, i) => (
-                  <li key={i} className="text-sm flex gap-2"><span className="text-primary">▸</span><span>{k}</span></li>
+                  <li key={i} className="text-sm flex gap-2"><span className="text-primary-text">▸</span><span>{k}</span></li>
                 ))}
               </ul>
             </div>
@@ -301,7 +301,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
             <ul className="space-y-1.5">
               {summary.decisions.map((d, i) => (
                 <li key={i} className="text-sm flex gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-success shrink-0 mt-0.5" />
+                  <CheckCircle2 className="h-4 w-4 text-success-text shrink-0 mt-0.5" />
                   <span>{d}</span>
                 </li>
               ))}
@@ -313,7 +313,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
               <ul className="space-y-1.5">
                 {summary.next_steps.map((n, i) => (
                   <li key={i} className="text-sm flex gap-2">
-                    <ArrowRight className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                    <ArrowRight className="h-4 w-4 text-primary-text shrink-0 mt-0.5" />
                     <span>{n}</span>
                   </li>
                 ))}
@@ -322,7 +322,7 @@ export function MeetingSummaryCard({ callSessionId, className }: Props) {
           )}
           {summary.follow_up_required && summary.follow_up_reason && (
             <div className="rounded-lg border border-warning/30 bg-warning/5 p-3 text-sm">
-              <p className="font-medium text-warning mb-1">Follow-up necessário</p>
+              <p className="font-medium text-warning-text mb-1">Follow-up necessário</p>
               <p className="text-muted-foreground">{summary.follow_up_reason}</p>
             </div>
           )}

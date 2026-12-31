@@ -18,7 +18,7 @@ export function BulkActionsBar({
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-bottom-4">
       <Card className="border-primary/40 shadow-[0_0_30px_hsl(var(--primary)/0.3)] backdrop-blur-md bg-card/95">
         <CardContent className="flex items-center gap-3 py-3 px-4">
-          <span className="text-sm font-semibold text-primary">
+          <span className="text-sm font-semibold text-primary-text">
             {count} selecionado{count > 1 ? 's' : ''}
           </span>
           <div className="h-6 w-px bg-border" />

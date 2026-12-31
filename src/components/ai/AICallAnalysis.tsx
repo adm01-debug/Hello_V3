@@ -208,17 +208,17 @@ export function AICallAnalysis() {
 
   const getSentimentIcon = (sentiment: string) => {
     switch (sentiment) {
-      case 'positive': return <TrendingUp className="h-5 w-5 text-success" />;
+      case 'positive': return <TrendingUp className="h-5 w-5 text-success-text" />;
       case 'negative': return <TrendingDown className="h-5 w-5 text-destructive" />;
-      default: return <Minus className="h-5 w-5 text-warning" />;
+      default: return <Minus className="h-5 w-5 text-warning-text" />;
     }
   };
 
   const getSentimentColor = (sentiment: string) => {
     switch (sentiment) {
-      case 'positive': return 'bg-success/10 text-success border-success/20';
+      case 'positive': return 'bg-success/10 text-success-text border-success/20';
       case 'negative': return 'bg-destructive/10 text-destructive border-destructive/20';
-      default: return 'bg-warning/10 text-warning border-warning/20';
+      default: return 'bg-warning/10 text-warning-text border-warning/20';
     }
   };
 
@@ -314,7 +314,7 @@ Cliente: Preciso de suporte técnico..."
               <div className="relative">
                 <div className="absolute inset-0 animate-ping rounded-full bg-primary/20" />
                 <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-                  <Bot className="h-8 w-8 text-primary animate-pulse" />
+                  <Bot className="h-8 w-8 text-primary-text animate-pulse" />
                 </div>
               </div>
               <p className="mt-4 font-medium">Analisando chamada...</p>
@@ -346,7 +346,7 @@ Cliente: Preciso de suporte técnico..."
                 {/* Summary */}
                 <div className="rounded-lg border border-border bg-accent/30 p-4">
                   <h4 className="mb-2 flex items-center gap-2 font-medium">
-                    <Sparkles className="h-4 w-4 text-primary" />
+                    <Sparkles className="h-4 w-4 text-primary-text" />
                     Resumo
                   </h4>
                   <p className="text-sm text-muted-foreground">{analysis.summary}</p>
@@ -369,7 +369,7 @@ Cliente: Preciso de suporte técnico..."
                 {/* Key Topics */}
                 <div className="space-y-2">
                   <h4 className="flex items-center gap-2 font-medium">
-                    <Tags className="h-4 w-4 text-primary" />
+                    <Tags className="h-4 w-4 text-primary-text" />
                     Tópicos Principais
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -382,7 +382,7 @@ Cliente: Preciso de suporte técnico..."
                 {/* Agent Performance */}
                 <div className="space-y-3">
                   <h4 className="flex items-center gap-2 font-medium">
-                    <Headphones className="h-4 w-4 text-primary" />
+                    <Headphones className="h-4 w-4 text-primary-text" />
                     Performance do Agente
                   </h4>
                   
@@ -416,7 +416,7 @@ Cliente: Preciso de suporte técnico..."
                 {/* Action Items */}
                 <div className="space-y-2">
                   <h4 className="flex items-center gap-2 font-medium">
-                    <ListChecks className="h-4 w-4 text-primary" />
+                    <ListChecks className="h-4 w-4 text-primary-text" />
                     Ações Necessárias
                   </h4>
                   
@@ -427,7 +427,7 @@ Cliente: Preciso de suporte técnico..."
                           key={index}
                           className="flex items-start gap-3 rounded-lg border border-border bg-accent/30 p-3 text-sm"
                         >
-                          <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-medium text-primary">
+                          <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-medium text-primary-text">
                             {index + 1}
                           </div>
                           {item}

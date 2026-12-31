@@ -17,7 +17,7 @@ const buttonVariants = cva(
         outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground hover:border-primary/25 active:scale-[0.98]",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80 active:scale-[0.98]",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-primary-text underline-offset-4 hover:underline",
         
         // Semantic variants
         success: "bg-success text-success-foreground hover:bg-success/90 active:scale-[0.98] shadow-[0_0_12px_hsl(var(--success)/0.15)]",
@@ -26,11 +26,11 @@ const buttonVariants = cva(
         
         // Neon variants
         gradient: "bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-[0_0_20px_hsl(var(--primary)/0.3)] hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)] active:scale-[0.98]",
-        neon: "bg-primary/10 text-primary border border-primary/30 hover:bg-primary/20 hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)] active:scale-[0.98]",
-        subtle: "bg-primary/10 text-primary hover:bg-primary/20 active:scale-[0.98]",
+        neon: "bg-primary/10 text-primary-text border border-primary/30 hover:bg-primary/20 hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)] active:scale-[0.98]",
+        subtle: "bg-primary/10 text-primary-text hover:bg-primary/20 active:scale-[0.98]",
         "subtle-destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 active:scale-[0.98]",
-        "subtle-success": "bg-success/10 text-success hover:bg-success/20 active:scale-[0.98]",
-        "subtle-warning": "bg-warning/10 text-warning hover:bg-warning/20 active:scale-[0.98]",
+        "subtle-success": "bg-success/10 text-success-text hover:bg-success/20 active:scale-[0.98]",
+        "subtle-warning": "bg-warning/10 text-warning-text hover:bg-warning/20 active:scale-[0.98]",
         
         // Premium/elevated — neon glow
         premium: "bg-gradient-to-r from-primary via-[hsl(280,80%,60%)] to-primary text-white shadow-[0_0_25px_hsl(var(--primary)/0.3)] hover:shadow-[0_0_35px_hsl(var(--primary)/0.4)] hover:-translate-y-0.5 active:translate-y-0",

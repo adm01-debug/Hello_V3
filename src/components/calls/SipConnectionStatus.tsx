@@ -35,8 +35,8 @@ export function SipConnectionStatus({ status, isRegistered, error }: SipConnecti
           variant={variant}
           className={cn(
             'gap-1.5 font-mono text-[11px] uppercase tracking-wider px-2.5 py-1',
-            isOk && 'bg-success/15 text-success border-success/30 shadow-[0_0_10px_hsl(var(--success)/0.25)]',
-            isLoading && 'bg-warning/15 text-warning border-warning/30',
+            isOk && 'bg-success/15 text-success-text border-success/30 shadow-[0_0_10px_hsl(var(--success)/0.25)]',
+            isLoading && 'bg-warning/15 text-warning-text border-warning/30',
           )}
         >
           <Icon className={cn('h-3 w-3', isLoading && 'animate-spin')} />

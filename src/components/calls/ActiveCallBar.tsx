@@ -236,9 +236,9 @@ export function ActiveCallBar() {
           <div className="flex items-center gap-4">
             <div className={cn(
               'flex h-10 w-10 items-center justify-center rounded-full',
-              call.status === 'active' && !onHold && 'bg-success/20 text-success',
-              onHold && 'bg-warning/20 text-warning',
-              call.status === 'ringing' && 'bg-primary/20 text-primary animate-ring'
+              call.status === 'active' && !onHold && 'bg-success/20 text-success-text',
+              onHold && 'bg-warning/20 text-warning-text',
+              call.status === 'ringing' && 'bg-primary/20 text-primary-text animate-ring'
             )}>
               <Phone className="h-5 w-5" />
             </div>
@@ -250,7 +250,7 @@ export function ActiveCallBar() {
                 </span>
                 <span className={cn(
                   'rounded-full px-2 py-0.5 text-xs font-medium',
-                  call.type === 'incoming' ? 'bg-primary/10 text-primary' : 'bg-secondary text-secondary-foreground'
+                  call.type === 'incoming' ? 'bg-primary/10 text-primary-text' : 'bg-secondary text-secondary-foreground'
                 )}>
                   {call.type === 'incoming' ? 'Entrada' : 'Saída'}
                 </span>
@@ -262,7 +262,7 @@ export function ActiveCallBar() {
                 {onHold && (
                   <>
                     <span>•</span>
-                    <span className="text-warning">Em espera</span>
+                    <span className="text-warning-text">Em espera</span>
                   </>
                 )}
                 {lastVerdict && (
@@ -271,7 +271,7 @@ export function ActiveCallBar() {
                     <span
                       className={cn(
                         lastVerdict.match === false && 'text-destructive',
-                        lastVerdict.match === true && 'text-success',
+                        lastVerdict.match === true && 'text-success-text',
                         lastVerdict.match === undefined && 'text-muted-foreground',
                       )}
                     >
@@ -332,7 +332,7 @@ export function ActiveCallBar() {
               variant="ghost"
               size="icon"
               onClick={() => toggleHold(call.id)}
-              className={cn(onHold && 'bg-warning/10 text-warning hover:bg-warning/20 hover:text-warning')}
+              className={cn(onHold && 'bg-warning/10 text-warning-text hover:bg-warning/20 hover:text-warning-text')}
             >
               {onHold ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
             </Button>

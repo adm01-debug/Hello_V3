@@ -27,7 +27,7 @@ export function HighlightedSnippet({ text, terms }: Props) {
         p.match ? (
           <mark
             key={i}
-            className="bg-primary/20 text-primary font-semibold rounded px-0.5 shadow-[0_0_8px_hsl(var(--primary)/0.5)]"
+            className="bg-primary/20 text-primary-text font-semibold rounded px-0.5 shadow-[0_0_8px_hsl(var(--primary)/0.5)]"
           >
             {p.text}
           </mark>

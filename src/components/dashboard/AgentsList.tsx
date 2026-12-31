@@ -60,7 +60,7 @@ interface Agent {
       )}>
         <div className="flex items-center gap-3">
          <div className="relative">
-           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">
+           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary-text">
              {getInitials(agent.name)}
            </div>
            <div
@@ -80,7 +80,7 @@ interface Agent {
          </div>
        </div>
        {duration !== null && (
-         <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-warning/10 text-warning text-xs font-medium animate-pulse">
+         <div className="flex items-center gap-1.5 px-2 py-1 rounded bg-warning/10 text-warning-text text-xs font-medium animate-pulse">
            <div className="h-1.5 w-1.5 rounded-full bg-warning" />
            {formatDuration(duration)}
          </div>

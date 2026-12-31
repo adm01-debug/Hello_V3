@@ -157,8 +157,8 @@ export function CallPlayerWithTranscript({ audioUrl, onOuvir, carregando = false
 
       {markers.length > 0 && (
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1"><Sparkles className="h-3 w-3 text-primary" /> Momentos</span>
-          <span className="flex items-center gap-1"><Lightbulb className="h-3 w-3 text-success" /> Coaching</span>
+          <span className="flex items-center gap-1"><Sparkles className="h-3 w-3 text-primary-text" /> Momentos</span>
+          <span className="flex items-center gap-1"><Lightbulb className="h-3 w-3 text-success-text" /> Coaching</span>
         </div>
       )}
 
@@ -180,7 +180,7 @@ export function CallPlayerWithTranscript({ audioUrl, onOuvir, carregando = false
               onClick={() => seekToTimestamp(s.start)}
             >
               <div className="flex items-center gap-2 text-xs text-muted-foreground mb-0.5">
-                <span className={s.speaker === 'agent' ? 'text-primary font-medium' : 'text-warning font-medium'}>
+                <span className={s.speaker === 'agent' ? 'text-primary-text font-medium' : 'text-warning-text font-medium'}>
                   {s.speaker === 'agent' ? 'Agente' : 'Cliente'}
                 </span>
                 <span>{fmt(s.start)}</span>

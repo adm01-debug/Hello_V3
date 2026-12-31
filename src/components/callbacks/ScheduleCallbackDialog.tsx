@@ -166,7 +166,7 @@ export function ScheduleCallbackDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Calendar className="h-5 w-5 text-primary" />
+            <Calendar className="h-5 w-5 text-primary-text" />
             {isEdit ? 'Editar callback' : 'Agendar Callback'}
           </DialogTitle>
           <DialogDescription>

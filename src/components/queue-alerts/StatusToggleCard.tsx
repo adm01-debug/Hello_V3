@@ -26,7 +26,7 @@ export const StatusToggleCard = ({ settings, updateSetting }: Props) => (
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           {settings.enabled ? (
-            <CheckCircle className="h-5 w-5 text-success" />
+            <CheckCircle className="h-5 w-5 text-success-text" />
           ) : (
             <AlertTriangle className="h-5 w-5 text-muted-foreground" />
           )}

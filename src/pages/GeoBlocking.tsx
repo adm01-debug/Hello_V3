@@ -31,7 +31,7 @@ export default function GeoBlocking() {
   return (
     <div className="container mx-auto p-6 space-y-6">
       <div className="flex items-center gap-3">
-        <Globe className="h-8 w-8 text-primary" />
+        <Globe className="h-8 w-8 text-primary-text" />
         <div>
           <h1 className="text-2xl font-bold">Bloqueio Geográfico</h1>
           <p className="text-muted-foreground">{isBlocklist ? 'Blacklist global — apenas os países listados são bloqueados' : 'Whitelist global — apenas os países listados podem acessar'}</p>
@@ -67,11 +67,11 @@ export default function GeoBlocking() {
             <Switch id="notify-block" checked={settings?.notify_on_block ?? false} onCheckedChange={(checked) => updateSettings.mutate({ notify_on_block: checked })} />
           </div>
           {settings?.enabled && (
-            <div className="p-3 bg-primary/10 rounded-lg flex items-center gap-2"><Check className="h-5 w-5 text-primary" /><span className="text-sm font-medium">Modo {isBlocklist ? 'Blacklist' : 'Whitelist'}: {modeCountries.length} países {isBlocklist ? 'bloqueados' : 'permitidos'}</span></div>
+            <div className="p-3 bg-primary/10 rounded-lg flex items-center gap-2"><Check className="h-5 w-5 text-primary-text" /><span className="text-sm font-medium">Modo {isBlocklist ? 'Blacklist' : 'Whitelist'}: {modeCountries.length} países {isBlocklist ? 'bloqueados' : 'permitidos'}</span></div>
           )}
           {!settings?.enabled && modeCountries.length === 0 && (
             <div className="p-3 bg-warning/15 border border-warning/30 rounded-lg flex items-center gap-2">
-              <AlertTriangle className="h-5 w-5 text-warning shrink-0" />
+              <AlertTriangle className="h-5 w-5 text-warning-text shrink-0" />
               <span className="text-sm">A {isBlocklist ? 'blacklist' : 'whitelist'} está vazia. Adicione ao menos um país — o bloqueio não pode ser ativado sem lista, porque não haveria o que aplicar.</span>
             </div>
           )}

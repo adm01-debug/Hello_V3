@@ -27,7 +27,7 @@ export function DNCStats({ total, active, complaints }: Props) {
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-full bg-success/10">
-              <CheckCircle className="h-6 w-6 text-success" />
+              <CheckCircle className="h-6 w-6 text-success-text" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Ativos</p>
@@ -40,7 +40,7 @@ export function DNCStats({ total, active, complaints }: Props) {
         <CardContent className="pt-6">
           <div className="flex items-center gap-4">
             <div className="p-3 rounded-full bg-warning/10">
-              <AlertTriangle className="h-6 w-6 text-warning" />
+              <AlertTriangle className="h-6 w-6 text-warning-text" />
             </div>
             <div>
               <p className="text-sm text-muted-foreground">Reclamações</p>

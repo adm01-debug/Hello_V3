@@ -72,7 +72,7 @@ interface Props {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-4xl max-h-[85vh]">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary" /> Transcrição e Análise de Sentimento</DialogTitle>
+          <DialogTitle className="flex items-center gap-2"><Sparkles className="h-5 w-5 text-primary-text" /> Transcrição e Análise de Sentimento</DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           {transcription.recording && (
@@ -142,13 +142,13 @@ interface Props {
                                </span>
                              )}
                            </div>
-                           {matches.includes(index) && searchQuery && <span className="text-[10px] text-primary font-bold">OCORRÊNCIA</span>}
+                           {matches.includes(index) && searchQuery && <span className="text-[10px] text-primary-text font-bold">OCORRÊNCIA</span>}
                          </div>
                          <p className="text-sm text-foreground pl-2 border-l-2 border-primary/30">
                            {searchQuery ? (
                              segment.text.split(new RegExp(`(${searchQuery})`, 'gi')).map((part, i) => (
                                part.toLowerCase() === searchQuery.toLowerCase() 
-                                 ? <span key={i} className="bg-primary/20 text-primary font-medium">{part}</span>
+                                 ? <span key={i} className="bg-primary/20 text-primary-text font-medium">{part}</span>
                                  : part
                              ))
                            ) : segment.text}
@@ -164,14 +164,14 @@ interface Props {
                 <ScrollArea className="h-[350px]">
                   <div className="space-y-6 pr-4">
                     <div className="p-4 rounded-lg bg-muted/50">
-                      <h4 className="font-medium mb-2 flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" /> Resumo</h4>
+                      <h4 className="font-medium mb-2 flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary-text" /> Resumo</h4>
                       <p className="text-sm text-muted-foreground">{transcription.sentiment.summary}</p>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="p-4 rounded-lg border">
                         <div className="flex items-center justify-between mb-2">
                           <span className="text-sm font-medium">Score de Sentimento</span>
-                          {transcription.sentiment.sentiment_score > 0 ? <TrendingUp className="h-4 w-4 text-success" /> : transcription.sentiment.sentiment_score < 0 ? <TrendingDown className="h-4 w-4 text-destructive" /> : <Minus className="h-4 w-4 text-muted-foreground" />}
+                          {transcription.sentiment.sentiment_score > 0 ? <TrendingUp className="h-4 w-4 text-success-text" /> : transcription.sentiment.sentiment_score < 0 ? <TrendingDown className="h-4 w-4 text-destructive" /> : <Minus className="h-4 w-4 text-muted-foreground" />}
                         </div>
                         <div className="text-2xl font-bold">{(transcription.sentiment.sentiment_score * 100).toFixed(0)}%</div>
                         <Progress value={(transcription.sentiment.sentiment_score + 1) * 50} className="h-2 mt-2" />
@@ -183,7 +183,7 @@ interface Props {
                       </div>
                     </div>
                     <div className="p-4 rounded-lg border">
-                      <h4 className="font-medium mb-4 flex items-center gap-2"><Zap className="h-4 w-4 text-warning" /> Emoções Detectadas</h4>
+                      <h4 className="font-medium mb-4 flex items-center gap-2"><Zap className="h-4 w-4 text-warning-text" /> Emoções Detectadas</h4>
                       <div className="space-y-3">
                         {[{ key: 'joy', label: 'Alegria', icon: '😊' }, { key: 'sadness', label: 'Tristeza', icon: '😢' }, { key: 'anger', label: 'Raiva', icon: '😠' }, { key: 'fear', label: 'Medo', icon: '😨' }, { key: 'surprise', label: 'Surpresa', icon: '😮' }].map(({ key, label, icon }) => (
                           <div key={key} className="flex items-center gap-3">

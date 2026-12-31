@@ -56,7 +56,7 @@ export function QueueGoalsTab({ goalStatuses, formatGoalValue, setActiveTab, get
                     <p className="text-sm text-muted-foreground">Meta: {formatGoalValue(goal.target_value, goal.metric_type)}</p>
                   </div>
                   <div className="text-right text-sm">
-                    <p className="text-warning">Aviso: {formatGoalValue(goal.warning_threshold, goal.metric_type)}</p>
+                    <p className="text-warning-text">Aviso: {formatGoalValue(goal.warning_threshold, goal.metric_type)}</p>
                     <p className="text-destructive">Crítico: {formatGoalValue(goal.critical_threshold, goal.metric_type)}</p>
                   </div>
                 </div>

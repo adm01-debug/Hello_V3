@@ -76,7 +76,7 @@ export default function Register() {
       >
         <div className="flex flex-col items-center text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/15 border border-primary/25 mb-4 shadow-[0_0_30px_hsl(var(--primary)/0.25)]">
-            <Phone className="h-8 w-8 text-primary" />
+            <Phone className="h-8 w-8 text-primary-text" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-display">CallCenter Pro</h1>
           <p className="text-muted-foreground mt-2">
@@ -196,7 +196,7 @@ export default function Register() {
                 Já tem uma conta?{' '}
                 <Link 
                   to="/login" 
-                  className="text-primary hover:text-primary-hover font-semibold transition-colors"
+                  className="text-primary-text hover:text-primary-hover font-semibold transition-colors"
                 >
                   Faça login
                 </Link>

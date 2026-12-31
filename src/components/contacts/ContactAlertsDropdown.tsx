@@ -52,11 +52,11 @@ export function ContactAlertsDropdown() {
   const getAlertIcon = (type: string) => {
     switch (type) {
       case 'buying_signal':
-        return <Target className="h-4 w-4 text-success" />;
+        return <Target className="h-4 w-4 text-success-text" />;
       case 'sentiment_negative':
         return <AlertTriangle className="h-4 w-4 text-destructive" />;
       case 'low_engagement':
-        return <TrendingDown className="h-4 w-4 text-warning" />;
+        return <TrendingDown className="h-4 w-4 text-warning-text" />;
       case 'vip_inactive':
         return <Crown className="h-4 w-4 text-purple-500" />;
       default:
@@ -67,9 +67,9 @@ export function ContactAlertsDropdown() {
   const getSeverityColor = (severity: string) => {
     switch (severity) {
       case 'critical':
-        return 'bg-success/10 text-success border-success/20';
+        return 'bg-success/10 text-success-text border-success/20';
       case 'warning':
-        return 'bg-warning/10 text-warning border-warning/20';
+        return 'bg-warning/10 text-warning-text border-warning/20';
       default:
         return 'bg-muted text-muted-foreground';
     }

@@ -25,7 +25,7 @@ export const AbandonmentRateCard = ({ settings, updateSetting }: Props) => (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-3">
           <Label className="flex items-center gap-2">
-            <Badge variant="outline" className="bg-warning/10 text-warning border-warning/30">
+            <Badge variant="outline" className="bg-warning/10 text-warning-text border-warning/30">
               Warning
             </Badge>
             Threshold de Aviso

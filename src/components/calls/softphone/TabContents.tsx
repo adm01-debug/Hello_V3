@@ -25,7 +25,7 @@ export function ContactsTab({ quickContacts, isInCall, activeChannel, onSelectCo
             onClick={() => onSelectContact(contact.phone.replace(/\D/g, ''), contact.name)}
             disabled={isInCall || activeChannel === 'webrtc'}
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-sm font-medium text-primary-text">
               {getInitials(contact.name)}
             </div>
             <span className="text-xs font-medium truncate w-full">{contact.name}</span>
@@ -74,7 +74,7 @@ export function HistoryTab({ callHistory, onSelectNumber }: HistoryTabProps) {
               )}>
                 {call.direction === 'inbound'
                   ? <PhoneIncoming className="h-4 w-4 text-info" />
-                  : <PhoneOutgoing className="h-4 w-4 text-success" />}
+                  : <PhoneOutgoing className="h-4 w-4 text-success-text" />}
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">

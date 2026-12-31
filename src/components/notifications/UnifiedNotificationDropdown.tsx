@@ -45,7 +45,7 @@ import { activateOnKey } from "../../lib/a11y-clickable";
            aria-label={`Notificações${totalUnread > 0 ? ` - ${totalUnread} não lidas` : ''}`}
          >
            {totalUnread > 0 ? (
-             <BellRing className="h-5 w-5 animate-pulse text-primary group-hover:scale-110 transition-transform" />
+             <BellRing className="h-5 w-5 animate-pulse text-primary-text group-hover:scale-110 transition-transform" />
            ) : (
              <Bell className="h-5 w-5 group-hover:scale-110 transition-transform" />
            )}
@@ -204,7 +204,7 @@ import { activateOnKey } from "../../lib/a11y-clickable";
            <Button 
              variant="ghost" 
              size="sm" 
-             className="text-xs gap-1 hover:text-primary transition-colors"
+             className="text-xs gap-1 hover:text-primary-text transition-colors"
              onClick={() => {
                setOpen(false);
                navigate('/notifications');
@@ -247,9 +247,9 @@ import { activateOnKey } from "../../lib/a11y-clickable";
      switch (sev) {
        case 'critical':
        case 'error': return 'bg-destructive/10 text-destructive border-destructive/20';
-       case 'warning': return 'bg-warning/10 text-warning border-warning/20';
-       case 'success': return 'bg-success/10 text-success border-success/20';
-       default: return 'bg-primary/10 text-primary border-primary/20';
+       case 'warning': return 'bg-warning/10 text-warning-text border-warning/20';
+       case 'success': return 'bg-success/10 text-success-text border-success/20';
+       default: return 'bg-primary/10 text-primary-text border-primary/20';
      }
    };
  

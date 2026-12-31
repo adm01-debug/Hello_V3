@@ -18,7 +18,7 @@
      title: 'Bem-vindo ao CallCenter Pro 10/10',
      description: 'Sua plataforma definitiva para gestão de atendimento. Vamos fazer um tour rápido?',
      icon: Bot,
-     color: 'text-primary'
+     color: 'text-primary-text'
    },
    {
      title: 'Painel de Controle',
@@ -30,25 +30,25 @@
      title: 'Central de Chamadas',
      description: 'Realize chamadas WebRTC, SIP ou via WhatsApp com transcrição em tempo real e IA.',
      icon: Phone,
-     color: 'text-success'
+     color: 'text-success-text'
    },
    {
      title: 'Gestão de Contatos',
      description: 'Organize sua base de clientes com insights automáticos e histórico completo de interações.',
      icon: Users,
-     color: 'text-warning'
+     color: 'text-warning-text'
    },
    {
      title: 'Segurança & Compliance',
      description: 'Controle de acesso granular, logs de auditoria e conformidade total com as normas do setor.',
      icon: ShieldCheck,
-     color: 'text-primary'
+     color: 'text-primary-text'
    },
    {
      title: 'Tudo pronto!',
      description: 'Você já pode começar a usar todas as funcionalidades. Rumo à perfeição!',
      icon: CheckCircle2,
-     color: 'text-success'
+     color: 'text-success-text'
    }
  ];
  

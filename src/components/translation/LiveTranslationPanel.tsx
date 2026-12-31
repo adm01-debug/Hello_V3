@@ -38,9 +38,9 @@ export function LiveTranslationPanel({ callSessionId, onTranslate }: Props) {
     <Card className="border-primary/20 bg-card/50 backdrop-blur">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <Languages className="h-4 w-4 text-primary" />
+          <Languages className="h-4 w-4 text-primary-text" />
           Tradução em Tempo Real
-          {isTranslating && <Loader2 className="h-3 w-3 animate-spin text-primary" />}
+          {isTranslating && <Loader2 className="h-3 w-3 animate-spin text-primary-text" />}
         </CardTitle>
         <div className="flex flex-wrap items-center gap-2 pt-2">
           <Select value={target} onValueChange={(v) => setTarget(v as SupportedLang)}>

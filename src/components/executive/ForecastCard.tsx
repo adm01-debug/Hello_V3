@@ -21,7 +21,7 @@ export function ForecastCard() {
       <CardHeader>
         <div className="flex items-center justify-between flex-wrap gap-2">
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-primary" />
+            <TrendingUp className="h-5 w-5 text-primary-text" />
             Previsão de receita
           </CardTitle>
           <Tabs value={period} onValueChange={(v) => setPeriod(v as "week" | "month" | "quarter")}>
@@ -61,15 +61,15 @@ export function ForecastCard() {
 
 function Stat({ icon: Icon, label, value, accent }: { icon: typeof DollarSign; label: string; value: string; accent: string }) {
   const colorMap: Record<string, string> = {
-    primary: "text-primary", emerald: "text-emerald-400", cyan: "text-cyan-400",
+    primary: "text-primary-text", emerald: "text-emerald-400", cyan: "text-cyan-400",
     amber: "text-amber-400", red: "text-red-400",
   };
   return (
     <div className="space-y-1">
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Icon className={`h-3 w-3 ${colorMap[accent] ?? "text-primary"}`} />{label}
+        <Icon className={`h-3 w-3 ${colorMap[accent] ?? "text-primary-text"}`} />{label}
       </div>
-      <p className={`text-xl font-bold ${colorMap[accent] ?? "text-primary"}`}>{value}</p>
+      <p className={`text-xl font-bold ${colorMap[accent] ?? "text-primary-text"}`}>{value}</p>
     </div>
   );
 }

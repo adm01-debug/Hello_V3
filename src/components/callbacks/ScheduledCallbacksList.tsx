@@ -157,10 +157,10 @@ export function ScheduledCallbacksList() {
       return { status: 'overdue', label: 'Atrasado', color: 'text-destructive' };
     }
     if (minutesUntil <= 15) {
-      return { status: 'soon', label: 'Em breve', color: 'text-warning' };
+      return { status: 'soon', label: 'Em breve', color: 'text-warning-text' };
     }
     if (isToday(date)) {
-      return { status: 'today', label: 'Hoje', color: 'text-primary' };
+      return { status: 'today', label: 'Hoje', color: 'text-primary-text' };
     }
     if (isTomorrow(date)) {
       return { status: 'tomorrow', label: 'Amanhã', color: 'text-muted-foreground' };
@@ -176,7 +176,7 @@ export function ScheduledCallbacksList() {
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Calendar className="h-5 w-5 text-primary" />
+            <Calendar className="h-5 w-5 text-primary-text" />
             Callbacks Agendados
             {overdueCallbacks.length > 0 && (
               <Badge variant="destructive" className="ml-2">
@@ -184,7 +184,7 @@ export function ScheduledCallbacksList() {
               </Badge>
             )}
             {upcomingCount > 0 && (
-              <Badge variant="outline" className="ml-2 border-warning text-warning">
+              <Badge variant="outline" className="ml-2 border-warning text-warning-text">
                 {upcomingCount} na proxima hora
               </Badge>
             )}
@@ -361,7 +361,7 @@ function CallbackCard({
                   <Button aria-label={`Ligar agora para ${callback.caller_name}`} 
                     size="icon" 
                     variant="ghost" 
-                    className="h-8 w-8 text-success hover:text-success hover:bg-success/10"
+                    className="h-8 w-8 text-success-text hover:text-success-text hover:bg-success/10"
                     onClick={() => onCall(callback)}
                     disabled={isBusy}
                   >
@@ -383,11 +383,11 @@ function CallbackCard({
                     Editar
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => onComplete(callback)} className="gap-2">
-                    <Check className="h-4 w-4 text-success" />
+                    <Check className="h-4 w-4 text-success-text" />
                     Marcar como Concluído
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => onCancel(callback)} className="gap-2">
-                    <X className="h-4 w-4 text-warning" />
+                    <X className="h-4 w-4 text-warning-text" />
                     Cancelar
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />

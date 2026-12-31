@@ -31,10 +31,10 @@ export function RecentCalls() {
       case 'abandoned':
         return 'text-destructive bg-destructive/10';
       case 'completed':
-        return 'text-success bg-success/10';
+        return 'text-success-text bg-success/10';
       case 'active':
       case 'ringing':
-        return 'text-warning bg-warning/10';
+        return 'text-warning-text bg-warning/10';
       default:
         return 'text-muted-foreground bg-muted';
     }

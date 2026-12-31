@@ -22,6 +22,7 @@
     --primary-hover: 185 100% 38%;
     --primary-muted: 185 50% 90%;
     --primary-glow: 185 100% 60%;
+    --primary-text: 185 100% 26%;
 
     --secondary: 230 18% 94%;
     --secondary-foreground: 230 30% 8%;
@@ -37,13 +38,16 @@
     --destructive-foreground: 0 0% 100%;
     --destructive-muted: 350 50% 93%;
 
-    --success: 160 100% 40%;
+    /* Verde de estado: no tema claro fica escuro para o branco de dentro ser legivel (5.35:1). */
+    --success: 160 100% 24%;
     --success-foreground: 0 0% 100%;
-    --success-muted: 160 50% 90%;
+    --success-muted: 160 50% 85%;
+    --success-text: 160 100% 24%;
 
     --warning: 45 100% 50%;
     --warning-foreground: 45 100% 10%;
     --warning-muted: 45 60% 90%;
+    --warning-text: 40 100% 28%;
 
     --info: 220 100% 55%;
     --info-foreground: 0 0% 100%;
@@ -114,6 +118,7 @@
     --primary-hover: 185 100% 55%;
     --primary-muted: 185 40% 14%;
     --primary-glow: 185 100% 65%;
+    --primary-text: 185 100% 60%;
 
     --secondary: 232 25% 13%;
     --secondary-foreground: 230 15% 93%;
@@ -131,10 +136,12 @@
     --success: 160 100% 45%;
     --success-foreground: 0 0% 100%;
     --success-muted: 160 40% 12%;
+    --success-text: 160 100% 62%;
 
     --warning: 45 100% 55%;
     --warning-foreground: 45 100% 8%;
     --warning-muted: 45 40% 12%;
+    --warning-text: 45 100% 62%;
 
     --info: 220 100% 60%;
     --info-foreground: 0 0% 100%;

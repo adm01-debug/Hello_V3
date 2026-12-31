@@ -149,7 +149,7 @@ export function HolidaysManager() {
                     </TableCell>
                     <TableCell>
                       {h.recurring ? (
-                        <Badge className="bg-primary/15 text-primary gap-1"><RotateCcw className="h-3 w-3" />Sim</Badge>
+                        <Badge className="bg-primary/15 text-primary-text gap-1"><RotateCcw className="h-3 w-3" />Sim</Badge>
                       ) : 'Não'}
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">{h.region_code || '—'}</TableCell>

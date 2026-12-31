@@ -14,7 +14,7 @@ export function SlowQueriesCard({ isLoading, queries }: Props) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Gauge className="w-4 h-4 text-primary" />
+          <Gauge className="w-4 h-4 text-primary-text" />
           Top 15 consultas mais lentas
         </CardTitle>
       </CardHeader>

@@ -29,12 +29,12 @@ function severityClasses(intent: string, severity?: string) {
     return 'border-destructive/40 bg-destructive/5 text-destructive';
   }
   if (intent === 'buying_signal') {
-    return 'border-success/40 bg-success/5 text-success';
+    return 'border-success/40 bg-success/5 text-success-text';
   }
   if (intent === 'objection' || intent === 'discount_request' || severity === 'warning') {
-    return 'border-warning/40 bg-warning/5 text-warning';
+    return 'border-warning/40 bg-warning/5 text-warning-text';
   }
-  return 'border-primary/30 bg-primary/5 text-primary';
+  return 'border-primary/30 bg-primary/5 text-primary-text';
 }
 
 export function NextBestActionPanel({ callSessionId, className }: NextBestActionPanelProps) {
@@ -54,7 +54,7 @@ export function NextBestActionPanel({ callSessionId, className }: NextBestAction
     <Card className={cn('p-3 bg-card/60 backdrop-blur border-primary/20', className)}>
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-2">
-          <Sparkles className={cn('h-4 w-4 text-primary', isAnalyzing && 'animate-pulse')} />
+          <Sparkles className={cn('h-4 w-4 text-primary-text', isAnalyzing && 'animate-pulse')} />
           <span className="text-sm font-semibold">Next-Best-Action</span>
         </div>
         <Badge variant="outline" className="text-xs">

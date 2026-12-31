@@ -73,7 +73,7 @@ export function AgentSelector({
           >
             <span className={statusDot(agent.status)} />
             <span className="flex-1">{agent.name}</span>
-            {currentAgent?.id === agent.id && <CheckCircle2 className="h-4 w-4 text-primary" />}
+            {currentAgent?.id === agent.id && <CheckCircle2 className="h-4 w-4 text-primary-text" />}
           </DropdownMenuItem>
         ))}
         {currentAgent && (

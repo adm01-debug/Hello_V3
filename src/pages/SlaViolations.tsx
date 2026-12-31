@@ -96,7 +96,7 @@ export default function SlaViolations() {
         </Card>
         <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
           <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Ainda abertas</div>
-          <div className="text-3xl font-bold text-warning">{stats?.open ?? 0}</div>
+          <div className="text-3xl font-bold text-warning-text">{stats?.open ?? 0}</div>
         </Card>
         <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
           <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Atraso médio</div>
@@ -154,7 +154,7 @@ export default function SlaViolations() {
           <div className="ml-auto pb-2 text-sm text-muted-foreground">
             {total} {total === 1 ? "violação" : "violações"} no filtro
             {liveTotal > 0 && (
-              <span className="text-warning"> · {liveTotal} em atraso agora</span>
+              <span className="text-warning-text"> · {liveTotal} em atraso agora</span>
             )}
           </div>
         </div>
@@ -163,9 +163,9 @@ export default function SlaViolations() {
       {!isLoading && !isError && liveRows.length > 0 && (
         <Card className="bg-warning/5 backdrop-blur border-warning/40 overflow-hidden">
           <div className="flex flex-wrap items-center gap-2 p-4 border-b border-warning/20">
-            <AlertTriangle className="h-4 w-4 text-warning" />
+            <AlertTriangle className="h-4 w-4 text-warning-text" />
             <span className="font-semibold">Em atraso agora</span>
-            <Badge variant="outline" className="border-warning/40 text-warning">
+            <Badge variant="outline" className="border-warning/40 text-warning-text">
               {liveTotal} {liveTotal === 1 ? "conversa" : "conversas"}
             </Badge>
             <span className="text-xs text-muted-foreground">
@@ -207,7 +207,7 @@ export default function SlaViolations() {
                       {safeFormatDatePtBR(row.created_at, "dd/MM/yyyy HH:mm")}
                     </TableCell>
                     <TableCell className="text-sm">{BREACH_LABEL[breach.kind]}</TableCell>
-                    <TableCell className="font-mono text-warning">
+                    <TableCell className="font-mono text-warning-text">
                       {breach.delayMinutes === null ? "—" : formatDelay(breach.delayMinutes)}
                     </TableCell>
                     <TableCell className="text-sm text-muted-foreground">

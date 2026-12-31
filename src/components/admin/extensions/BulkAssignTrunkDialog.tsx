@@ -100,7 +100,7 @@ export function BulkAssignTrunkDialog({ open, onOpenChange, agentIds, onSuccess 
       <DialogContent className="max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Network className="h-5 w-5 text-primary" />
+            <Network className="h-5 w-5 text-primary-text" />
             Atribuir Trunk em Massa
           </DialogTitle>
           <DialogDescription>

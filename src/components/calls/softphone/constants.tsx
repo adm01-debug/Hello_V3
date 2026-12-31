@@ -24,7 +24,7 @@ export const channelIcons: Record<CallChannel, React.ComponentType<{ className?:
 
 export const channelColors: Record<CallChannel, string> = {
   webrtc: 'text-info',
-  wavoip: 'text-success',
+  wavoip: 'text-success-text',
   sip: 'text-pending',
 };
 

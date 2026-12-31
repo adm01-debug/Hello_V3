@@ -64,7 +64,7 @@ export function SyncHistoryPanel() {
                 className={cn(
                   'rounded-full border px-2 py-0.5 text-[10px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive
-                    ? 'border-primary bg-primary/15 text-primary'
+                    ? 'border-primary bg-primary/15 text-primary-text'
                     : 'border-border/60 text-muted-foreground hover:bg-muted/50',
                 )}
               >

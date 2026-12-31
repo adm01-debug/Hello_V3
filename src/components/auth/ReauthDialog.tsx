@@ -109,7 +109,7 @@ export function ReauthDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Shield className="h-5 w-5 text-primary" />
+            <Shield className="h-5 w-5 text-primary-text" />
             {title}
           </DialogTitle>
           <DialogDescription>{description}</DialogDescription>

@@ -47,7 +47,7 @@ const RESOURCE_LABEL: Record<string, string> = {
 
 function operationMeta(action: string) {
   if (action.startsWith('INSERT')) {
-    return { label: 'Criado', icon: Plus, className: 'bg-success/15 text-success border-success/30' };
+    return { label: 'Criado', icon: Plus, className: 'bg-success/15 text-success-text border-success/30' };
   }
   if (action.startsWith('UPDATE')) {
     return { label: 'Alterado', icon: Pencil, className: 'bg-info/15 text-info border-info/30' };
@@ -152,7 +152,7 @@ export function RoleAuditTrail() {
       <CardHeader>
         <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
           <div className="flex items-center gap-2">
-            <History className="h-5 w-5 text-primary" />
+            <History className="h-5 w-5 text-primary-text" />
             <div>
               <CardTitle>Trilha de auditoria</CardTitle>
               <CardDescription>Alterações em roles e permissões — quem alterou e quando</CardDescription>

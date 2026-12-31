@@ -84,7 +84,7 @@ export function AgentQualityRanking() {
 
   const SortHeader = ({ k, label }: { k: SortKey; label: string }) => (
     <th
-      className="py-2 px-2 cursor-pointer hover:text-primary transition-colors"
+      className="py-2 px-2 cursor-pointer hover:text-primary-text transition-colors"
       onClick={() => toggleSort(k)}
     >
       <span className="inline-flex items-center gap-1">
@@ -98,7 +98,7 @@ export function AgentQualityRanking() {
       <CardHeader className="flex flex-row items-start justify-between gap-3 flex-wrap">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-primary" />
+            <Users className="h-5 w-5 text-primary-text" />
             Ranking por Agente (24h)
           </CardTitle>
           <CardDescription>Drill-down de qualidade — clique nos cabeçalhos para ordenar</CardDescription>
@@ -140,11 +140,11 @@ export function AgentQualityRanking() {
                         </span>
                       </td>
                       <td className="py-2 px-2 font-mono">{r.total_calls}</td>
-                      <td className={cn('py-2 px-2 font-mono', r.mos_avg >= MOS_THRESHOLDS.good ? 'text-success' : isPoorMos(r.mos_avg) ? 'text-destructive' : 'text-warning')}>
+                      <td className={cn('py-2 px-2 font-mono', r.mos_avg >= MOS_THRESHOLDS.good ? 'text-success-text' : isPoorMos(r.mos_avg) ? 'text-destructive' : 'text-warning-text')}>
                         {r.mos_avg.toFixed(2)}
                       </td>
                       <td className="py-2 px-2 font-mono">{r.alerts_count}</td>
-                      <td className={cn('py-2 px-2 font-mono', r.sla_pct >= 90 ? 'text-success' : r.sla_pct >= 70 ? 'text-warning' : 'text-destructive')}>
+                      <td className={cn('py-2 px-2 font-mono', r.sla_pct >= 90 ? 'text-success-text' : r.sla_pct >= 70 ? 'text-warning-text' : 'text-destructive')}>
                         {r.sla_pct.toFixed(1)}%
                       </td>
                     </tr>

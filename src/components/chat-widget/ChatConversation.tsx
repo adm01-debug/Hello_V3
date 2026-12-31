@@ -155,7 +155,7 @@ export function ChatConversation({
     <div className="flex h-full min-h-0 flex-col bg-background">
       <header className="flex items-center gap-3 border-b px-4 py-3">
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10">
-          <MessageCircle className="h-5 w-5 text-primary" />
+          <MessageCircle className="h-5 w-5 text-primary-text" />
         </div>
         <div className="min-w-0">
           <p className="truncate font-semibold">{titulo}</p>

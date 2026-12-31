@@ -23,7 +23,7 @@ const AIAssistant = () => {
         <div className="grid gap-4 md:grid-cols-3">
           <div className="flex items-start gap-3 rounded-xl border border-border/30 bg-card/60 backdrop-blur-xl p-4 hover:border-primary/20 hover:shadow-[0_0_20px_hsl(var(--primary)/0.1)] transition-all duration-300">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-              <Sparkles className="h-5 w-5 text-primary" />
+              <Sparkles className="h-5 w-5 text-primary-text" />
             </div>
             <div>
               <h3 className="font-semibold">Análise de Sentimento</h3>
@@ -35,7 +35,7 @@ const AIAssistant = () => {
 
           <div className="flex items-start gap-3 rounded-xl border border-border/30 bg-card/60 backdrop-blur-xl p-4 hover:border-success/20 hover:shadow-[0_0_20px_hsl(var(--success)/0.1)] transition-all duration-300">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-success/10">
-              <Zap className="h-5 w-5 text-success" />
+              <Zap className="h-5 w-5 text-success-text" />
             </div>
             <div>
               <h3 className="font-semibold">Extração de Insights</h3>
@@ -47,7 +47,7 @@ const AIAssistant = () => {
 
           <div className="flex items-start gap-3 rounded-xl border border-border/30 bg-card/60 backdrop-blur-xl p-4 hover:border-warning/20 hover:shadow-[0_0_20px_hsl(var(--warning)/0.1)] transition-all duration-300">
             <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-warning/10">
-              <Shield className="h-5 w-5 text-warning" />
+              <Shield className="h-5 w-5 text-warning-text" />
             </div>
             <div>
               <h3 className="font-semibold">Avaliação de Agentes</h3>

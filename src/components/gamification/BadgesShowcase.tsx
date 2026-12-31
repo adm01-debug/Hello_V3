@@ -39,15 +39,15 @@ export function BadgesShowcase({ badges, agentBadges, isLoading = false }: Badge
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Award className="h-5 w-5 text-primary" />
+            <Award className="h-5 w-5 text-primary-text" />
             Conquistas
           </CardTitle>
           <div className="flex items-center gap-4 text-sm">
             <span className="text-muted-foreground">
-              <span className="font-bold text-primary">{earnedCount}</span>/{totalCount} badges
+              <span className="font-bold text-primary-text">{earnedCount}</span>/{totalCount} badges
             </span>
             <span className="text-muted-foreground">
-              <span className="font-bold text-primary">{totalPoints}</span> pontos
+              <span className="font-bold text-primary-text">{totalPoints}</span> pontos
             </span>
           </div>
         </div>

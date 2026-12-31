@@ -138,7 +138,7 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
     <Card className={cn('border-border', className)}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg">
-          <Music className="h-5 w-5 text-primary" aria-hidden="true" />
+          <Music className="h-5 w-5 text-primary-text" aria-hidden="true" />
           Biblioteca de áudios
         </CardTitle>
       </CardHeader>

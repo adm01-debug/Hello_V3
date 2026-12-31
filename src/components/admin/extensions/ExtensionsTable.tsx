@@ -76,7 +76,7 @@ export function ExtensionsTable({
                     aria-label={`Selecionar ${ext.name}`}
                   />
                 </TableCell>
-                <TableCell className="font-mono font-bold text-primary">{ext.extension}</TableCell>
+                <TableCell className="font-mono font-bold text-primary-text">{ext.extension}</TableCell>
                 <TableCell>
                   <div className="flex flex-col">
                     <span className="font-medium">{ext.name}</span>
@@ -90,7 +90,7 @@ export function ExtensionsTable({
                 </TableCell>
                 <TableCell><ExtensionStatusBadge status={ext.status} /></TableCell>
                 <TableCell className="text-center">
-                  <span className={ext.device_count === 0 ? 'text-warning' : 'font-semibold'}>
+                  <span className={ext.device_count === 0 ? 'text-warning-text' : 'font-semibold'}>
                     {ext.device_count}
                   </span>
                 </TableCell>
@@ -101,14 +101,14 @@ export function ExtensionsTable({
                       <span className="text-xs text-muted-foreground capitalize">{ext.primary_trunk_provider}</span>
                     </div>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-xs text-warning">
+                    <span className="inline-flex items-center gap-1 text-xs text-warning-text">
                       <AlertTriangle className="h-3 w-3" /> Sem trunk
                     </span>
                   )}
                 </TableCell>
                 <TableCell><TrunkHealthBadge health={ext.primary_trunk_health} /></TableCell>
                 <TableCell className="text-center">
-                  <span className={ext.call_count_7d === 0 ? 'text-muted-foreground' : 'font-semibold text-primary'}>
+                  <span className={ext.call_count_7d === 0 ? 'text-muted-foreground' : 'font-semibold text-primary-text'}>
                     {ext.call_count_7d}
                   </span>
                 </TableCell>
