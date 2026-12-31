@@ -4,7 +4,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Phone, Smartphone, Network, QrCode, ExternalLink, Copy, UserCog, PhoneCall, History } from 'lucide-react';
+import { Phone, Smartphone, Network, QrCode, ExternalLink, Copy, Link2, UserCog, PhoneCall, History } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { ptBR } from 'date-fns/locale';
@@ -120,6 +120,9 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
 
             <Button variant="outline" className="w-full" onClick={() => navigate('/admin/users')}>
               <UserCog className="h-4 w-4 mr-2" /> Editar perfil do agente
+            </Button>
+            <Button variant="outline" className="w-full" onClick={() => { onOpenChange(false); navigate('/admin/extensions?tab=pessoas'); }}>
+              <Link2 className="h-4 w-4 mr-2" /> Ligar a uma pessoa
             </Button>
           </TabsContent>
 

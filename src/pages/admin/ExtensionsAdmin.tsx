@@ -87,7 +87,7 @@ export default function ExtensionsAdmin() {
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
-          <TabsList className="grid grid-cols-2 md:grid-cols-5 w-full md:w-auto">
+          <TabsList className="grid h-auto grid-cols-2 md:grid-cols-5 w-full md:w-auto">
             <TabsTrigger value="extensions" className="gap-2"><Users2 className="h-4 w-4" /> Ramais</TabsTrigger>
             <TabsTrigger value="trunks" className="gap-2"><Network className="h-4 w-4" /> Trunks</TabsTrigger>
             <TabsTrigger value="provisioning" className="gap-2"><QrCode className="h-4 w-4" /> Provisionamento</TabsTrigger>

@@ -4,7 +4,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, DropdownMenuSeparator } from '@/components/ui/dropdown-menu';
-import { AlertTriangle, Copy, MoreVertical, Network, QrCode, Search, Smartphone, UserCog } from 'lucide-react';
+import { AlertTriangle, Copy, Link2, MoreVertical, Network, QrCode, Search, Smartphone, UserCog } from 'lucide-react';
 import { toast } from 'sonner';
 import { ExtensionStatusBadge, TrunkHealthBadge } from './ExtensionStatusBadge';
 import { HealthScoreBadge } from './HealthScoreBadge';
@@ -129,6 +129,9 @@ export function ExtensionsTable({
                       <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={() => navigate('/admin/users')}>
                         <UserCog className="h-4 w-4 mr-2" /> Editar agente
+                      </DropdownMenuItem>
+                      <DropdownMenuItem onClick={() => navigate('/admin/extensions?tab=pessoas')}>
+                        <Link2 className="h-4 w-4 mr-2" /> Ligar a uma pessoa
                       </DropdownMenuItem>
                       <DropdownMenuItem onClick={() => navigate('/multi-device-ring')}>
                         <Smartphone className="h-4 w-4 mr-2" /> Dispositivos
