@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a457f42224` · branch `main` · 2026-12-31 09:57 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d162079f33` · branch `main` · 2026-12-31 10:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1978,11 +1978,11 @@ _nenhum item encontrado_
   ```
 - **scoreColor(score: number | null)** — `src/components/network/VoipHealthScoreCard.tsx`
   ```
-  if (score === null) return 'text-muted-foreground'; if (score >= 80) return 'text-success'; if (score >= 60) return 'text-warning'; return 'text-destructive';
+  if (score === null) return 'text-muted-foreground'; if (score >= 80) return 'text-success-text'; if (score >= 60) return 'text-warning-text'; return 'text-destructive';
   ```
 - **scoreBadgeClass(score: number | null)** — `src/components/network/VoipHealthScoreCard.tsx`
   ```
-  if (score === null) return 'bg-muted/15 text-muted-foreground border-border/30'; if (score >= 80) return 'bg-success/15 text-success border-success/30'; if (score >= 60) return 'bg-warning/15 text-warning border-warning/30'; return 'bg-destructive/15 text-destructive border-destructive/30';
+  if (score === null) return 'bg-muted/15 text-muted-foreground border-border/30'; if (score >= 80) return 'bg-success/15 text-success-text border-success/30'; if (score >= 60) return 'bg-warning/15 text-warning-text border-warning/30'; return 'bg-destructive/15 text-destructive border-destructive/30';
   ```
 - **scoreLabel(score: number | null)** — `src/components/network/VoipHealthScoreCard.tsx`
   ```

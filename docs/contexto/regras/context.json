@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a457f422240ea58b6dc37f50e5dab6a4a94304b2",
+  "sha": "d162079f33179937f00cc8a113c7367786408c49",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 09:57 UTC",
+  "generated_at": "2026-12-31 10:02 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290709
+  "code_lines": 290712
  },
  "version": "1.3.2",
- "facts_hash": "2bc957fe8a2145f0",
+ "facts_hash": "95d58e3fb9b099b2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47506,7 +47506,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 558,
+   "lines": 561,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -75383,13 +75383,13 @@
     "file": "src/components/network/VoipHealthScoreCard.tsx",
     "name": "scoreColor",
     "params": "score: number | null",
-    "body": "if (score === null) return 'text-muted-foreground'; if (score >= 80) return 'text-success'; if (score >= 60) return 'text-warning'; return 'text-destructive';"
+    "body": "if (score === null) return 'text-muted-foreground'; if (score >= 80) return 'text-success-text'; if (score >= 60) return 'text-warning-text'; return 'text-destructive';"
    },
    {
     "file": "src/components/network/VoipHealthScoreCard.tsx",
     "name": "scoreBadgeClass",
     "params": "score: number | null",
-    "body": "if (score === null) return 'bg-muted/15 text-muted-foreground border-border/30'; if (score >= 80) return 'bg-success/15 text-success border-success/30'; if (score >= 60) return 'bg-warning/15 text-warning border-warning/30'; return 'bg-destructive/15 text-destructive border-destructive/30';"
+    "body": "if (score === null) return 'bg-muted/15 text-muted-foreground border-border/30'; if (score >= 80) return 'bg-success/15 text-success-text border-success/30'; if (score >= 60) return 'bg-warning/15 text-warning-text border-warning/30'; return 'bg-destructive/15 text-destructive border-destructive/30';"
    },
    {
     "file": "src/components/network/VoipHealthScoreCard.tsx",
@@ -126000,7 +126000,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 233
+   "lines": 236
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -132290,12 +132290,12 @@
     {
      "name": "scoreColor",
      "params": "score: number | null",
-     "body": "if (score === null) return 'text-muted-foreground'; if (score >= 80) return 'text-success'; if (score >= 60) return 'text-warning'; return 'text-destructive';"
+     "body": "if (score === null) return 'text-muted-foreground'; if (score >= 80) return 'text-success-text'; if (score >= 60) return 'text-warning-text'; return 'text-destructive';"
     },
     {
      "name": "scoreBadgeClass",
      "params": "score: number | null",
-     "body": "if (score === null) return 'bg-muted/15 text-muted-foreground border-border/30'; if (score >= 80) return 'bg-success/15 text-success border-success/30'; if (score >= 60) return 'bg-warning/15 text-warning border-warning/30'; return 'bg-destructive/15 text-destructive border-destructive/30';"
+     "body": "if (score === null) return 'bg-muted/15 text-muted-foreground border-border/30'; if (score >= 80) return 'bg-success/15 text-success-text border-success/30'; if (score >= 60) return 'bg-warning/15 text-warning-text border-warning/30'; return 'bg-destructive/15 text-destructive border-destructive/30';"
     },
     {
      "name": "scoreLabel",
@@ -171749,10 +171749,288 @@
   }
  },
  "git": {
-  "sha": "a457f422240ea58b6dc37f50e5dab6a4a94304b2",
+  "sha": "d162079f33179937f00cc8a113c7367786408c49",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d162079",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): nome acessivel nos 42 switches e texto secundario legivel no tema escuro (#1039)",
+    "files": [
+     "src/components/accounts/ChurnSignalsPanel.tsx",
+     "src/components/admin/extensions/BulkActionsBar.tsx",
+     "src/components/admin/extensions/BulkAssignTrunkDialog.tsx",
+     "src/components/admin/extensions/ExtensionAuditTimeline.tsx",
+     "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
+     "src/components/admin/extensions/ExtensionStatusBadge.tsx",
+     "src/components/admin/extensions/ExtensionsTable.tsx",
+     "src/components/admin/extensions/HealthScoreBadge.tsx",
+     "src/components/admin/extensions/StatCard.tsx",
+     "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
+     "src/components/admin/ldap/LDAPConfigTab.tsx",
+     "src/components/admin/ldap/LDAPLogsTab.tsx",
+     "src/components/admin/voip/TrunkAssignmentsTab.tsx",
+     "src/components/admin/voip/TrunkHealthHistoryDrawer.tsx",
+     "src/components/admin/voip/TrunkMetricsTab.tsx",
+     "src/components/admin/webhook-health/EndpointList.tsx",
+     "src/components/agent/WhisperNotification.tsx",
+     "src/components/ai/AICallAnalysis.tsx",
+     "src/components/ai/CallSimulation.tsx",
+     "src/components/ai/LiveCallAnalysis.tsx",
+     "src/components/ai/live-call/InsightPanels.tsx",
+     "src/components/ai/live-call/TranscriptPreview.tsx",
+     "src/components/ai/live-call/types.tsx",
+     "src/components/alerts/AlertStatsCards.tsx",
+     "src/components/alerts/CallAlertsList.tsx",
+     "src/components/alerts/ContactAlertsList.tsx",
+     "src/components/auth/LoginBranding.tsx",
+     "src/components/auth/PasswordStrength.tsx",
+     "src/components/auth/ProtectedRoute.tsx",
+     "src/components/auth/ReauthDialog.tsx",
+     "src/components/blf/BlfLampCard.tsx",
+     "src/components/blf/BlfSummaryBar.tsx",
+     "src/components/call-history/CallDetailDialog.tsx",
+     "src/components/call-history/CallSessionsList.tsx",
+     "src/components/callbacks/ScheduleCallbackDialog.tsx",
+     "src/components/callbacks/ScheduledCallbacksList.tsx",
+     "src/components/calls/ActiveCallBar.tsx",
+     "src/components/calls/ActiveCallsIndicator.tsx",
+     "src/components/calls/CrmSuggestionsCard.tsx",
+     "src/components/calls/HoldReminderSettings.tsx",
+     "src/components/calls/MeetingSummaryCard.tsx",
+     "src/components/calls/NetworkStatusBadge.tsx",
+     "src/components/calls/NextBestActionPanel.tsx",
+     "src/components/calls/SipConnectionStatus.tsx",
+     "src/components/calls/VoipQualityIndicator.tsx",
+     "src/components/calls/live-transcription/TranscriptList.tsx",
+     "src/components/calls/live-transcription/TranscriptionHeader.tsx",
+     "src/components/calls/softphone/ActiveCallDisplay.tsx",
+     "src/components/calls/softphone/DialpadTab.tsx",
+     "src/components/calls/softphone/HeaderDropdowns.tsx",
+     "src/components/calls/softphone/TabContents.tsx",
+     "src/components/calls/softphone/constants.tsx",
+     "src/components/chat-widget/ChatConversation.tsx",
+     "src/components/coaching/CoachingCopilotCard.tsx",
+     "src/components/coaching/CoachingPanel.tsx",
+     "src/components/compliance/ComplianceRulesPanel.tsx",
+     "src/components/compliance/ComplianceSettings.tsx",
+     "src/components/compliance/DNCImportLogs.tsx",
+     "src/components/compliance/HolidaysManager.tsx",
+     "src/components/compliance/calling-hours/StatusCheckCard.tsx",
+     "src/components/compliance/dnc/DNCStats.tsx",
+     "src/components/contacts/ContactAlertsDropdown.tsx",
+     "src/components/contacts/ContactCard.tsx",
+     "src/components/contacts/ContactDetailSheet.tsx",
+     "src/components/contacts/ContactFilters.tsx",
+     "src/components/contacts/ContactHistoryTab.tsx",
+     "src/components/contacts/ContactProfileTab.tsx",
+     "src/components/contacts/CustomerJourneyTimeline.tsx",
+     "src/components/conversation-intelligence/BattleCardAlert.tsx",
+     "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx",
+     "src/components/conversation-intelligence/CoachingTimeline.tsx",
+     "src/components/conversation-intelligence/HighlightedSnippet.tsx",
+     "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
+     "src/components/conversation-intelligence/LiveSentimentGraph.tsx",
+     "src/components/conversation-intelligence/TalkRatioChart.tsx",
+     "src/components/dashboard/ActiveCallsRealtime.tsx",
+     "src/components/dashboard/AgentsList.tsx",
+     "src/components/dashboard/DashboardGoalsSettings.tsx",
+     "src/components/dashboard/GoalViolationsHistory.tsx",
+     "src/components/dashboard/HoldTrendChart.tsx",
+     "src/components/dashboard/QueueStatus.tsx",
+     "src/components/dashboard/RecentCalls.tsx",
+     "src/components/dashboard/StatsCard.tsx",
+     "src/components/dashboard/SystemIntegrityDashboard.tsx",
+     "src/components/dashboard/WidgetLibrary.tsx",
+     "src/components/dialer/AddContactsDialog.tsx",
+     "src/components/dialer/CreateCampaignDialog.tsx",
+     "src/components/dialer/DialerControlPanel.tsx",
+     "src/components/dialer/PredictiveDialerPanel.tsx",
+     "src/components/dialer/phone/FavoriteTagMenu.tsx",
+     "src/components/dialer/phone/PhoneCallScreen.tsx",
+     "src/components/dialer/phone/PhoneQuickAccess.tsx",
+     "src/components/dialer/phone/RemoteOriginNotice.tsx",
+     "src/components/dialer/phone/SyncHistoryPanel.tsx",
+     "src/components/executive/AgentAssistDashboardCard.tsx",
+     "src/components/executive/ConversationIntelligenceCard.tsx",
+     "src/components/executive/DealPipelineTrendCard.tsx",
+     "src/components/executive/ForecastCard.tsx",
+     "src/components/executive/GoalsComparisonSection.tsx",
+     "src/components/executive/KPICards.tsx",
+     "src/components/executive/MeetingSummaryDashboardCard.tsx",
+     "src/components/executive/MultilingualDashboardCard.tsx",
+     "src/components/executive/OmnichannelCard.tsx",
+     "src/components/executive/OutboundComplianceCard.tsx",
+     "src/components/executive/PendingFollowupsCard.tsx",
+     "src/components/executive/QualityTrunkDashboard.tsx",
+     "src/components/executive/RealtimeQualityDashboard.tsx",
+     "src/components/executive/VoipInfrastructureTab.tsx",
+     "src/components/executive/VolumeForecastCard.tsx",
+     "src/components/financial/AgentFinancialLeaderboard.tsx",
+     "src/components/gamification/AchievementCelebration.tsx",
+     "src/components/gamification/AgentGoalsProgress.tsx",
+     "src/components/gamification/BadgeCard.tsx",
+     "src/components/gamification/BadgesShowcase.tsx",
+     "src/components/gamification/GamificationDashboard.tsx",
+     "src/components/gamification/WeeklyRanking.tsx",
+     "src/components/hold-alerts/HoldAlertStatsCards.tsx",
+     "src/components/hold-alerts/HoldAlertsTable.tsx",
+     "src/components/knowledge/ArticleHistoryCard.tsx",
+     "src/components/layout/AppLayout.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/CommandPalette.tsx",
+     "src/components/layout/MobileBottomNav.tsx",
+     "src/components/layout/NeonPageHeader.tsx",
+     "src/components/layout/OnboardingWizard.tsx",
+     "src/components/network/AgentQualityRanking.tsx",
+     "src/components/network/AnomalyDetectionCard.tsx",
+     "src/components/network/CapacityForecastChart.tsx",
+     "src/components/network/ExecutiveSummaryDialog.tsx",
+     "src/components/network/QualityAlertsCard.tsx",
+     "src/components/network/QualityAlertsSummaryCard.tsx",
+     "src/components/network/QualityForecastCard.tsx",
+     "src/components/network/QualityHeatmap.tsx",
+     "src/components/network/RecommendationHistoryDrawer.tsx",
+     "src/components/network/RecommendationInsightsCard.tsx",
+     "src/components/network/SlaReportCards.tsx",
+     "src/components/network/VoipHealthScoreCard.tsx",
+     "src/components/network/VoipRecommendationsPanel.tsx",
+     "src/components/network/VoipVoiceQAPanel.tsx",
+     "src/components/network/WhatIfSimulatorDialog.tsx",
+     "src/components/notification-center/NotificationList.tsx",
+     "src/components/notification-center/constants.ts",
+     "src/components/notifications/UnifiedNotificationDropdown.tsx",
+     "src/components/park/ParkOrbitCard.tsx",
+     "src/components/queue-alerts/AbandonmentRateCard.tsx",
+     "src/components/queue-alerts/ServiceLevelCard.tsx",
+     "src/components/queue-alerts/StatusToggleCard.tsx",
+     "src/components/queue-alerts/WaitTimeThresholdCard.tsx",
+     "src/components/queue/QueueGoalsTab.tsx",
+     "src/components/queue/QueueMetricsCards.tsx",
+     "src/components/queues/QueueAudioLibrary.tsx",
+     "src/components/ranking/AgentGoalsGrid.tsx",
+     "src/components/ranking/AgentPodium.tsx",
+     "src/components/ranking/AgentRankingTable.tsx",
+     "src/components/ranking/AgentSummaryStats.tsx",
+     "src/components/ranking/PerformanceEvolutionChart.tsx",
+     "src/components/recordings/TranscriptionDialog.tsx",
+     "src/components/security-alerts/AlertsHeader.tsx",
+     "src/components/security-alerts/KpiStrip.tsx",
+     "src/components/security/NotificationPermissionBanner.tsx",
+     "src/components/settings/ChatWidgetSettings.tsx",
+     "src/components/settings/FilaCrmStatus.tsx",
+     "src/components/settings/IntegracoesCrm.tsx",
+     "src/components/settings/ProfileSettings.tsx",
+     "src/components/settings/SystemMaintenancePanel.tsx",
+     "src/components/settings/VoipSettings.tsx",
+     "src/components/supervisor/panel/ActiveCallsList.tsx",
+     "src/components/supervisor/panel/CallActionTabs.tsx",
+     "src/components/supervisor/panel/PanelHeader.tsx",
+     "src/components/supervisor/panel/QueueMetricsGrid.tsx",
+     "src/components/translation/LiveTranslationPanel.tsx",
+     "src/components/ui/badge.tsx",
+     "src/components/ui/button.tsx",
+     "src/components/ui/empty-state.tsx",
+     "src/components/ui/radio-group.tsx",
+     "src/components/voice-security/RedactionLogCard.tsx",
+     "src/components/voice/VoiceAssistantDialog.tsx",
+     "src/index.css",
+     "src/pages/AIAssistant.tsx",
+     "src/pages/AgentAssist.tsx",
+     "src/pages/AlertHistory.tsx",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/BattleCards.tsx",
+     "src/pages/BlfBoard.tsx",
+     "src/pages/Cadences.tsx",
+     "src/pages/CallFlowDesigner.tsx",
+     "src/pages/CallHistory.tsx",
+     "src/pages/CallLibrary.tsx",
+     "src/pages/CallPark.tsx",
+     "src/pages/Calls.tsx",
+     "src/pages/Compliance.tsx",
+     "src/pages/ConcurrencyConflicts.tsx",
+     "src/pages/ContactInsights.tsx",
+     "src/pages/Contacts.tsx",
+     "src/pages/Deals.tsx",
+     "src/pages/ExternalRecordingsImport.tsx",
+     "src/pages/FinancialImpact.tsx",
+     "src/pages/ForgotPassword.tsx",
+     "src/pages/GeoBlocking.tsx",
+     "src/pages/HoldAlertSettings.tsx",
+     "src/pages/HoldAlerts.tsx",
+     "src/pages/HoldMetrics.tsx",
+     "src/pages/HotDesking.tsx",
+     "src/pages/Inbox.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/LDAPSync.tsx",
+     "src/pages/Learning.tsx",
+     "src/pages/Login.tsx",
+     "src/pages/Marketplace.tsx",
+     "src/pages/MeetingSummaries.tsx",
+     "src/pages/MultiDeviceRing.tsx",
+     "src/pages/NetworkDiagnostics.tsx",
+     "src/pages/NotFound.tsx",
+     "src/pages/NumberPorting.tsx",
+     "src/pages/Onboarding.tsx",
+     "src/pages/OutboundCompliance.tsx",
+     "src/pages/Passkeys.tsx",
+     "src/pages/PasswordResetApproval.tsx",
+     "src/pages/Permissions.tsx",
+     "src/pages/PredictiveDialer.tsx",
+     "src/pages/QRProvisioning.tsx",
+     "src/pages/QueueMetricsAlertSettings.tsx",
+     "src/pages/QueueMetricsDashboard.tsx",
+     "src/pages/RateLimitDashboard.tsx",
+     "src/pages/Recordings.tsx",
+     "src/pages/Register.tsx",
+     "src/pages/Reports.tsx",
+     "src/pages/ResetPassword.tsx",
+     "src/pages/Roles.tsx",
+     "src/pages/RoutingRules.tsx",
+     "src/pages/SLAPolicies.tsx",
+     "src/pages/Scorecards.tsx",
+     "src/pages/SecurityDashboard.tsx",
+     "src/pages/SecurityMonitoring.tsx",
+     "src/pages/SecurityReport.tsx",
+     "src/pages/SessionManagement.tsx",
+     "src/pages/Settings.tsx",
+     "src/pages/ShiftSwapSuggestions.tsx",
+     "src/pages/SlaViolations.tsx",
+     "src/pages/Status.tsx",
+     "src/pages/TollFreeNumbers.tsx",
+     "src/pages/TopicDetection.tsx",
+     "src/pages/Trackers.tsx",
+     "src/pages/TranslationCenter.tsx",
+     "src/pages/TwoFactorAuth.tsx",
+     "src/pages/VerifyEmail.tsx",
+     "src/pages/VideoConference.tsx",
+     "src/pages/VirtualFax.tsx",
+     "src/pages/VoiceSecurity.tsx",
+     "src/pages/Voicemail.tsx",
+     "src/pages/admin/ExtensionsAdmin.tsx",
+     "src/pages/admin/SecurityAuditDashboard.tsx",
+     "src/pages/admin/SloDashboard.tsx",
+     "src/pages/admin/VoiceQuality.tsx",
+     "src/pages/admin/VoipTrunksAdmin.tsx",
+     "src/pages/admin/database-health/BloatCard.tsx",
+     "src/pages/admin/database-health/CronHealthCard.tsx",
+     "src/pages/admin/database-health/DropAuditCard.tsx",
+     "src/pages/admin/database-health/IdleIndexesCard.tsx",
+     "src/pages/admin/database-health/IndexUsageCard.tsx",
+     "src/pages/admin/database-health/SlowQueriesCard.tsx",
+     "src/pages/call-analytics/SentimentBreakdown.tsx",
+     "src/pages/marketing/Landing.tsx",
+     "src/pages/marketing/MarketingLayout.tsx",
+     "src/pages/marketing/Pricing.tsx",
+     "src/pages/marketing/VsThreeCPlus.tsx",
+     "src/pages/roles/RoleAuditTrail.tsx",
+     "src/pages/two-factor/DevicesCard.tsx",
+     "src/pages/two-factor/SmsCard.tsx",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "a457f42",
     "date": "2026-12-31",
@@ -172142,98 +172420,88 @@
      "supabase/tests/cron_watchdog_rls_test.sql",
      "supabase/voltas/20261228_historico_do_agendador_arquivado.sql"
     ]
-   },
-   {
-    "sha": "27d16f9",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "docs(garimpo): vereditos medidos de 7 itens C (#1016)",
-    "files": [
-     "docs/BANCO-FORA-DO-AR.md",
-     "docs/garimpo/INVENTARIO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/QRProvisioning.tsx",
+    5
+   ],
+   [
+    "src/pages/CallFlowDesigner.tsx",
     4
+   ],
+   [
+    "src/components/admin/ldap/LDAPConfigTab.tsx",
+    3
+   ],
+   [
+    "src/components/compliance/HolidaysManager.tsx",
+    3
+   ],
+   [
+    "src/components/dashboard/DashboardGoalsSettings.tsx",
+    3
+   ],
+   [
+    "src/components/financial/AgentFinancialLeaderboard.tsx",
+    3
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    3
+   ],
+   [
+    "src/index.css",
+    3
+   ],
+   [
+    "src/pages/FinancialImpact.tsx",
+    3
+   ],
+   [
+    "src/pages/MultiDeviceRing.tsx",
+    3
+   ],
+   [
+    "src/pages/Recordings.tsx",
+    3
+   ],
+   [
+    "src/pages/Trackers.tsx",
+    3
    ],
    [
     "src/pages/IPWhitelist.tsx",
     3
    ],
    [
-    "src/pages/CallFlowDesigner.tsx",
-    3
-   ],
-   [
-    "src/pages/PhoneDialer.tsx",
+    "src/components/accounts/ChurnSignalsPanel.tsx",
     2
    ],
    [
-    "src/index.css",
+    "src/components/admin/voip/TrunkAssignmentsTab.tsx",
     2
    ],
    [
-    "src/components/layout/AppSidebar.tsx",
+    "src/components/calls/ActiveCallBar.tsx",
     2
    ],
    [
-    "src/components/admin/ldap/LDAPConfigTab.tsx",
+    "src/components/calls/ActiveCallsIndicator.tsx",
     2
    ],
    [
-    "src/components/compliance/HolidaysManager.tsx",
+    "src/components/compliance/ComplianceRulesPanel.tsx",
     2
    ],
    [
-    "src/components/compliance/calling-hours/RegionFormDialog.tsx",
+    "src/components/compliance/ComplianceSettings.tsx",
     2
    ],
    [
-    "src/components/dashboard/DashboardGoalsSettings.tsx",
+    "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
     2
-   ],
-   [
-    "src/components/notification-center/PreferencesPanel.tsx",
-    2
-   ],
-   [
-    "src/pages/MultiDeviceRing.tsx",
-    2
-   ],
-   [
-    "src/pages/Trackers.tsx",
-    2
-   ],
-   [
-    "src/components/financial/AgentFinancialLeaderboard.tsx",
-    2
-   ],
-   [
-    "src/pages/FinancialImpact.tsx",
-    2
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md",
-    2
-   ],
-   [
-    "src/pages/Recordings.tsx",
-    2
-   ],
-   [
-    "docs/garimpo/INVENTARIO.md",
-    2
-   ],
-   [
-    "src/hooks/useIPWhitelist.ts",
-    1
-   ],
-   [
-    "src/hooks/useQueueMetrics.ts",
-    1
    ]
   ]
  }

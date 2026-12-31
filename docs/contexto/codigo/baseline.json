@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a457f422240ea58b6dc37f50e5dab6a4a94304b2",
+  "commit": "d162079f33179937f00cc8a113c7367786408c49",
   "branch": "main",
-  "data_commit": "2026-12-31T06:54:29-03:00",
+  "data_commit": "2026-12-31T07:01:44-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d162079",
+    "data": "2026-12-31",
+    "assunto": "fix(a11y): nome acessivel nos 42 switches e texto secundario legivel no tema escuro (#1039)"
+   },
    {
     "sha": "a457f42",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "a04f763",
     "data": "2026-12-30",
     "assunto": "fix: lead captado mantem a protecao da 120000 (a 153000 desfazia a #1014) (#1018)"
-   },
-   {
-    "sha": "c016d36",
-    "data": "2026-12-30",
-    "assunto": "feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)"
    }
   ],
-  "arquivos_mudados_7d": 685,
+  "arquivos_mudados_7d": 875,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 277
+    "mudancas": 276
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,57 +149,57 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 84
+    "mudancas": 83
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 74
+    "mudancas": 78
+   },
+   {
+    "pasta": "src/components/calls",
+    "mudancas": 72
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 62
    },
    {
     "pasta": "src/pages/__tests__",
     "mudancas": 61
    },
    {
-    "pasta": "src/components/calls",
-    "mudancas": 56
-   },
-   {
     "pasta": "docs/edge-functions/README.md",
     "mudancas": 50
    },
    {
-    "pasta": "src/components/admin",
-    "mudancas": 47
+    "pasta": "src/components/network",
+    "mudancas": 46
+   },
+   {
+    "pasta": "src/pages/admin",
+    "mudancas": 46
+   },
+   {
+    "pasta": "src/components/compliance",
+    "mudancas": 39
+   },
+   {
+    "pasta": "src/components/executive",
+    "mudancas": 37
    },
    {
     "pasta": "supabase/migrations/manifest.json",
     "mudancas": 37
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 35
-   },
-   {
-    "pasta": "src/components/compliance",
-    "mudancas": 33
-   },
-   {
-    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 31
-   },
-   {
-    "pasta": "src/components/network",
-    "mudancas": 31
-   },
-   {
-    "pasta": "docs/plano-execucao-2026-12-25/etapas",
-    "mudancas": 26
+    "pasta": "src/components/dialer",
+    "mudancas": 34
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 84
+    "mudancas": 83
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -238,6 +238,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/Recordings.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": ".env.example",
     "mudancas": 9
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/Recordings.tsx",
     "mudancas": 9
    },
    {
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/QRProvisioning.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/migrations.yml",
     "mudancas": 6
    },
@@ -282,19 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/IPWhitelist.tsx",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Knowledge.tsx",
+    "arquivo": "src/pages/Cadences.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/QRProvisioning.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/pages/CallFlowDesigner.tsx",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2567,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234306,
+  "linhas_codigo": 234309,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -464,7 +464,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 233
+   "linhas": 236
   },
   "tests/e2e": {
    "arquivos": 19,
