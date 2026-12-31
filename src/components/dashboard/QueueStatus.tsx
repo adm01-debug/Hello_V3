@@ -4,11 +4,32 @@ import { Skeleton } from '@/components/ui/skeleton';
  import { Progress } from '@/components/ui/progress';
  import { Users, Clock, AlertTriangle, CheckCircle } from 'lucide-react';
  import { cn, formatDuration } from '@/lib/utils';
+import { EmptyErrorState } from '@/components/ui/empty-state';
 
 export function QueueStatus() {
-   const { data: stats, isLoading, isFetching } = useQueueStatsData();
+   const { data: stats, isLoading, isFetching, error, refetch } = useQueueStatsData();
 
-   if ((isLoading || !stats) && !stats) {
+   // Falha da RPC deixava `stats` undefined para sempre e o card ficava em
+   // esqueleto eterno: o supervisor achava que so estava lento (auditoria 933, achado 19).
+   if (error) {
+     return (
+       <Card>
+         <CardHeader>
+           <CardTitle className="text-lg font-semibold">Fila de Atendimento</CardTitle>
+         </CardHeader>
+         <CardContent>
+           <EmptyErrorState
+             title="Nao foi possivel ler a fila de atendimento"
+             description={error instanceof Error ? error.message : String(error)}
+             hint="Sem leitura nao ha contagem: pode haver pessoas esperando agora."
+             onRetry={() => { void refetch(); }}
+           />
+         </CardContent>
+       </Card>
+     );
+   }
+
+   if (isLoading && !stats) {
      return (
        <Card>
          <CardHeader>
