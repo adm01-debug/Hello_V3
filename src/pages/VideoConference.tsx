@@ -16,6 +16,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 import { useLockedWrite } from '@/hooks/useLockedWrite';
 
 import { safeToLocaleString } from "@/lib/safe-date";
+import { isValidHttpUrl } from '@/lib/security-alerts-webhook';
 type VideoConferenceRow = Database['public']['Tables']['video_conferences']['Row'];
 
 export default function VideoConference() {
@@ -30,6 +31,12 @@ export default function VideoConference() {
      if (conf.status === 'ended') return;
      
      if (conf.status === 'active' && conf.meeting_url) {
+       // Achado 53: a coluna e gravavel pelo cliente, entao o link pode ter sido
+       // trocado no banco. So abre http(s); javascript:/data: viram aviso.
+       if (!isValidHttpUrl(conf.meeting_url)) {
+         toast.error('Link da reuniao invalido. Inicie a reuniao novamente para gerar um link novo.');
+         return;
+       }
        window.open(conf.meeting_url, '_blank', 'noopener,noreferrer');
        return;
      }
