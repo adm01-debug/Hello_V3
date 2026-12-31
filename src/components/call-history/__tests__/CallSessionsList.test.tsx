@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 vi.mock('@/lib/a11y-clickable', () => ({ activateOnKey: vi.fn() }));
 
@@ -36,5 +36,13 @@ describe('CallSessionsList', () => {
 
     expect(screen.getByText('Nenhuma chamada com esses filtros')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Limpar filtros' })).toBeInTheDocument();
+  });
+
+  it('filtro sem resultado nas chamadas carregadas ainda deixa buscar as mais antigas', () => {
+    const onLoadMore = vi.fn();
+    render(<CallSessionsList {...base} error={null} activeFiltersCount={1} hasMore onLoadMore={onLoadMore} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Carregar mais chamadas' }));
+    expect(onLoadMore).toHaveBeenCalledTimes(1);
   });
 });
