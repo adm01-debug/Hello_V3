@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Phone, Menu } from "lucide-react";
 
+const SITE_URL = "https://callcenterpro.app";
+
 const NAV_LINKS = [
   { to: "/landing#solucoes", label: "Soluções" },
   { to: "/pricing", label: "Planos" },
@@ -30,6 +32,41 @@ export function MarketingLayout({ children, title, description }: MarketingLayou
     document.title = title;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", description);
+
+    // Achado 39: o preview dos links compartilhados (WhatsApp, LinkedIn) e a URL
+    // canonica ficavam sempre os da home; agora seguem a pagina de marketing.
+    const canonica = `${SITE_URL}${window.location.pathname}`;
+    const ajustarMeta = (tag: "name" | "property", chave: string, valor: string) => {
+      let meta = document.head.querySelector<HTMLMetaElement>(`meta[${tag}="${chave}"]`);
+      if (!meta) {
+        meta = document.createElement("meta");
+        meta.setAttribute(tag, chave);
+        document.head.appendChild(meta);
+      }
+      meta.setAttribute("content", valor);
+    };
+    ajustarMeta("property", "og:title", title);
+    ajustarMeta("property", "og:description", description);
+    ajustarMeta("property", "og:url", canonica);
+    ajustarMeta("name", "twitter:title", title);
+    ajustarMeta("name", "twitter:description", description);
+    ajustarMeta("name", "twitter:url", canonica);
+
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!link) {
+      link = document.createElement("link");
+      link.setAttribute("rel", "canonical");
+      document.head.appendChild(link);
+    }
+    link.setAttribute("href", canonica);
+
+    // Ao sair da pagina de marketing o canonical/og:url voltam para a home.
+    return () => {
+      const home = `${SITE_URL}/`;
+      document.head.querySelector('meta[property="og:url"]')?.setAttribute("content", home);
+      document.head.querySelector('meta[name="twitter:url"]')?.setAttribute("content", home);
+      document.head.querySelector('link[rel="canonical"]')?.setAttribute("href", home);
+    };
   }, [title, description]);
 
   return (

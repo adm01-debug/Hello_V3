@@ -9,7 +9,6 @@ import { RecentCalls } from '@/components/dashboard/RecentCalls';
 import { AgentsList } from '@/components/dashboard/AgentsList';
 import { QueueStatus } from '@/components/dashboard/QueueStatus';
 import { ActiveCallsRealtime } from '@/components/dashboard/ActiveCallsRealtime';
-import { SupervisorPanel } from '@/components/supervisor/SupervisorPanel';
 import { WhisperNotification } from '@/components/agent/WhisperNotification';
 import { BargeInNotification } from '@/components/agent/BargeInNotification';
 import { ScheduledCallbacksList } from '@/components/callbacks/ScheduledCallbacksList';
@@ -27,7 +26,9 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
 
-// Achado 25: carregar os graficos sob demanda evita baixar recharts quando o widget esta desligado.
+// Achados 25 e 27: graficos e painel de supervisao baixam sob demanda.
+const SupervisorPanel = lazy(() =>
+  import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })));
 const CallVolumeChart = lazy(() =>
   import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
 const HoldTrendChart = lazy(() =>
@@ -63,7 +64,7 @@ const Index = () => {
         )
       );
       toast.success('Dashboard atualizado com sucesso');
-    } catch (error) {
+    } catch {
       toast.error('Erro ao atualizar o dashboard');
     } finally {
       setIsRefreshing(false);
@@ -195,5 +196,4 @@ const Index = () => {
     </main>
   );
 };
-
 export default Index;
