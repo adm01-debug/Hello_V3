@@ -12,6 +12,7 @@ import type { Formatter } from 'recharts/types/component/DefaultTooltipContent';
 import type { PieLabelRenderProps } from 'recharts/types/polar/Pie';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useHoldMetrics } from '@/hooks/useHoldMetrics';
+import { EmptyErrorState } from '@/components/ui/empty-state';
 import { HoldEventsIntegridadeCard } from '@/components/calls/HoldEventsIntegridadeCard';
 
 const CHART_COLORS = ['hsl(var(--primary))', 'hsl(var(--chart-2))', 'hsl(var(--chart-3))', 'hsl(var(--chart-4))', 'hsl(var(--chart-5))'];
@@ -23,8 +24,9 @@ export default function HoldMetrics() {
     agentMetrics, dailyMetrics, pieData,
     totalHoldTimeOverall, totalHoldCountOverall, avgHoldTimeOverall,
     totalCallsOverall, holdRateOverall,
-    bestPerformer, worstPerformer, isLoading,
+    bestPerformer, worstPerformer, isLoading, error,
   } = useHoldMetrics(dateRange);
+  const erro = error ? (error instanceof Error ? error.message : String(error)) : null;
 
   return (
     <div className="container mx-auto p-6 space-y-6">
@@ -43,6 +45,16 @@ export default function HoldMetrics() {
         }
       />
 
+      {/* Falha de leitura corta os numeros: 0s e 0% de hold sao medicao, nao ausencia
+          de informacao (auditoria 933, achado 22). */}
+      {erro ? (
+        <EmptyErrorState
+          title="Nao foi possivel carregar as metricas de espera"
+          description={erro}
+          hint="Nenhum numero e exibido aqui, nem zero: sem leitura nao existe prova de que ninguem ficou esperando."
+        />
+      ) : (
+      <>
       {/* Overview Cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
@@ -173,6 +185,8 @@ export default function HoldMetrics() {
           </div>
         </TabsContent>
       </Tabs>
+      </>
+      )}
 
       <HoldEventsIntegridadeCard />
     </div>

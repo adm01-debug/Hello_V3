@@ -24,7 +24,7 @@ export function useHoldMetrics(dateRange: '7d' | '30d' | '90d') {
   const startDate = startOfDay(subDays(new Date(), daysBack));
   const endDate = endOfDay(new Date());
 
-  const { data: holdEvents, isLoading: loadingHoldEvents } = useQuery({
+  const { data: holdEvents, isLoading: loadingHoldEvents, error: erroHoldEvents } = useQuery({
     queryKey: ['holdEvents', dateRange],
     queryFn: async () => {
       const { data, error } = await supabase.from('hold_events').select('*')
@@ -35,7 +35,7 @@ export function useHoldMetrics(dateRange: '7d' | '30d' | '90d') {
     }
   });
 
-  const { data: callSessions, isLoading: loadingCallSessions } = useQuery({
+  const { data: callSessions, isLoading: loadingCallSessions, error: erroCallSessions } = useQuery({
     queryKey: ['callSessionsWithHold', dateRange],
     queryFn: async () => {
       const { data, error } = await supabase.from('call_sessions').select('*')
@@ -46,7 +46,7 @@ export function useHoldMetrics(dateRange: '7d' | '30d' | '90d') {
     }
   });
 
-  const { data: agents } = useQuery({
+  const { data: agents, error: erroAgents } = useQuery({
     queryKey: ['agents'],
     queryFn: async () => {
       const { data, error } = await supabase.from('agents').select('*').order('name');
@@ -95,8 +95,13 @@ export function useHoldMetrics(dateRange: '7d' | '30d' | '90d') {
 
   const pieData = agentMetrics.filter(a => a.totalHoldTime > 0).slice(0, 5).map(a => ({ name: a.agentName, value: a.totalHoldTime }));
 
+  // Sem isto o consumidor nao tem como saber que a leitura falhou e a tela
+  // imprime 0s, 0 chamadas e 0% de hold como se fosse medicao (auditoria 933, achado 22).
+  const error = erroHoldEvents ?? erroCallSessions ?? erroAgents ?? null;
+
   return {
     agentMetrics, dailyMetrics, pieData,
+    error,
     totalHoldTimeOverall, totalHoldCountOverall, avgHoldTimeOverall,
     totalCallsOverall, holdRateOverall,
     bestPerformer, worstPerformer,
