@@ -2,6 +2,7 @@ import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { buildCorsHeaders } from "./cors.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { trackMetric } from "./observability.ts";
+import { chaveServico } from "./chaves.ts";
 import {
   type ContractFieldError,
   fieldErrorsFromZod,
@@ -61,7 +62,7 @@ const logValidationError = async (
 ) => {
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico();
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     const forwarded = req.headers.get('x-forwarded-for');

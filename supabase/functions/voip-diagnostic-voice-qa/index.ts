@@ -9,6 +9,7 @@ import { VoipDiagnosticVoiceQaBodySchema } from './schema.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 const PERIOD_DAYS: Record<string, number> = { day: 1, week: 7, month: 30 };
 
@@ -68,7 +69,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      chavePublica()!,
       { global: { headers: { Authorization: authHeader } } },
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));

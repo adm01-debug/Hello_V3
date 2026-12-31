@@ -10,6 +10,7 @@ import {
 } from "./track-engine.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 interface TrackRow {
   id: string;
@@ -31,8 +32,8 @@ serve(async (req) => {
     }
 
     const url = Deno.env.get("SUPABASE_URL")!;
-    const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
-    const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const anon = chavePublica()!;
+    const service = chaveServico()!;
     const admin = createClient(url, service);
 
     // Caminho do cron: o token mora no Vault e quem confere e o banco

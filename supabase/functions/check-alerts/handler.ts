@@ -10,6 +10,7 @@ import { CheckAlertsBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { campo, VALIDATION_ERROR_CODE, VALIDATION_ERROR_MESSAGE } from "../_shared/contract.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 
 export async function handler(req: Request): Promise<Response> {
@@ -27,7 +28,7 @@ export async function handler(req: Request): Promise<Response> {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
 
     // Use service role for database operations
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
     const validation = await validateBody(req, CheckAlertsBodySchema, buildCorsHeaders(req), { endpoint: 'check-alerts' });

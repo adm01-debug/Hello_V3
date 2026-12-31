@@ -5,6 +5,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ChatWidgetSessionSchema } from './schema.ts';
 import { loadAgentSkills, matchRoutingRules, pickAgent, recordRuleMatch } from '../_shared/routing-rules.ts';
 import { validationErrorResponse } from '../_shared/contract.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -22,7 +23,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+      chaveServico()!
     );
 
     // Corpo ausente ou invalido continua sendo sessao nova: o widget pode chamar sem body.

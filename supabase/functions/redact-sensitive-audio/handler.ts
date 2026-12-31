@@ -5,6 +5,7 @@ import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { findSensitiveMatches, maskText } from "../_shared/voice-utils.ts";
 import { RedactSensitiveAudioBodySchema } from "./schema.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 /**
  * Marca segmentos sensíveis na transcrição da chamada e gera log de redação.
@@ -27,7 +28,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    const supabase = createClient(supabaseUrl, chavePublica()!, {
       global: { headers: { Authorization: authHeader } },
     });
 
@@ -59,7 +60,7 @@ export async function handler(req: Request): Promise<Response> {
     if (!parsed.ok) return parsed.response;
     const callSessionId = parsed.data.callSessionId;
 
-    const adminClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const adminClient = createClient(supabaseUrl, chaveServico()!);
 
     // Busca transcrições da chamada (com timestamps)
     // Le com a sessao de quem pede: so entra a transcricao que ela enxerga.

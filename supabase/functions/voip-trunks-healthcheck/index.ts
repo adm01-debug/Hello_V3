@@ -6,6 +6,7 @@ import { assertSafeOutboundUrl, SsrfBlockedError } from "../_shared/allowed-host
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { tokenCronValido } from "../_shared/cron-db-token.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 import { classificarSaude, codigoRespostaSip, montarOptionsSip, parseSipServer, type DestinoSip, type SaudeTronco } from "./sip-health.ts";
 
@@ -246,10 +247,10 @@ export async function checkTrunk(server: string, transport: string): Promise<Res
     // 083/151. A service_role continua aceita porque e o que roda hoje.
     const bearer = authHeader.replace(/^Bearer\s+/i, "").trim();
     const isServiceRole = bearer.length > 0 &&
-      bearer === (Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "___");
+      bearer === (chaveServico() ?? "___");
 
      const supabaseUrl = Deno.env.get("SUPABASE_URL");
-     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+     const supabaseKey = chaveServico();
  
      if (!supabaseUrl || !supabaseKey) {
        throw new Error("Missing environment variables");

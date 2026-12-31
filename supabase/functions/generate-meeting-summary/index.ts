@@ -5,6 +5,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from "../_shared/validator.ts";
 import { GenerateMeetingSummaryBodySchema } from "../_shared/ai-body-schemas.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
+import { chaveServico, chavePublica } from "../_shared/chaves.ts";
 
 const SYSTEM_PROMPT = `Você é um assistente especializado em gerar notas executivas de reuniões e chamadas de atendimento em português brasileiro.
 Analise a transcrição fornecida e extraia, de forma estruturada e objetiva:
@@ -89,10 +90,10 @@ Deno.serve(async (req) => {
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const serviceKey = chaveServico();
 
     // Auth do usuário (extrai do JWT)
-    const userClient = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
+    const userClient = createClient(supabaseUrl, chavePublica(), {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();

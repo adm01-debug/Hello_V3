@@ -166,7 +166,9 @@ for (const file of entrypoints) {
 
   // R3 — service_role sem validação do chamador. Webhooks e crons são legítimos:
   //      declaram-se com `// edge-public-ok`.
-  const usesServiceRole = /SUPABASE_SERVICE_ROLE_KEY/.test(code);
+  // E061: a leitura da chave de servico passa por _shared/chaves.ts (`chaveServico()`),
+  // que cai na SUPABASE_SERVICE_ROLE_KEY. As duas formas contam.
+  const usesServiceRole = /SUPABASE_SERVICE_ROLE_KEY|chaveServico\s*\(/.test(code);
   const validatesCaller =
     /auth\.getUser\s*\(/.test(code) ||
     /jwtVerify|verifyJwt/.test(code) ||

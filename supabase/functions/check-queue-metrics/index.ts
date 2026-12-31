@@ -4,6 +4,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
 import { serviceLevel as calcularServiceLevel, DEFAULT_SERVICE_LEVEL_THRESHOLD } from '../_shared/queue-metrics.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 
 // Default thresholds (used as fallback)
@@ -32,7 +33,7 @@ serve(async (req) => {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
     const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
     // Disparo automatico do pg_cron: dono unico do segredo e o Vault
@@ -47,7 +48,7 @@ serve(async (req) => {
     );
 
     // Verify user is authenticated
-    const userClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    const userClient = createClient(supabaseUrl, chavePublica()!, {
       global: { headers: { Authorization: authHeader } },
     });
     const { data: { user }, error: authError } = viaCron

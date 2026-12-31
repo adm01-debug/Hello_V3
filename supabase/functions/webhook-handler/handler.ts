@@ -20,6 +20,7 @@ import {
   validationErrorResponse,
 } from "../_shared/contract.ts";
 import { WebhookHandlerV1Schema, WebhookHandlerV2Schema } from "./schema.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -33,7 +34,7 @@ export async function handler(req: Request): Promise<Response> {
   if (!isValid) {
     // Audit failed attempt
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     const { error: auditError } = await supabase.from('audit_logs').insert({
@@ -109,7 +110,7 @@ export async function handler(req: Request): Promise<Response> {
   // Reenvio do mesmo evento devolve 200 sem criar linha nova.
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     const provider = providerDaInbox(parsed.data);

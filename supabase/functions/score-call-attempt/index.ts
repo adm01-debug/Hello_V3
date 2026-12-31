@@ -3,6 +3,7 @@ import { buildCorsHeaders } from '../_shared/cors.ts';
 import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { ScoreCallAttemptBodySchema } from './schema.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -14,7 +15,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      chaveServico()!,
       { global: { headers: { Authorization: authHeader } } }
     );
 

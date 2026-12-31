@@ -12,6 +12,7 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { AI_CHAT_DEFAULTS, AI_CHAT_MODEL, AI_CHAT_URL } from './ai-gateway.ts';
+import { chaveServico } from './chaves.ts';
 import { fetchComPrazo, resilientFetch } from './resilience.ts';
 
 type NomeDoProvedor = 'deepseek' | 'openrouter';
@@ -81,7 +82,7 @@ function provedores(ler: (nome: string) => string | undefined): Provedor[] {
 }
 
 async function reservarNoBanco(funcao: string): Promise<boolean> {
-  const servico = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const servico = createClient(Deno.env.get('SUPABASE_URL')!, chaveServico());
   const { data, error } = await servico.rpc('ia_reservar', { p_funcao: funcao });
   if (error) throw error;
   return (data as { permitido?: unknown } | null)?.permitido === true;

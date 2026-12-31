@@ -1,5 +1,6 @@
 import { createHmac } from "https://deno.land/std@0.177.0/node/crypto.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { chaveServico } from "./chaves.ts";
 
 /**
  * Verify HMAC signature for incoming webhooks.
@@ -18,7 +19,7 @@ export async function verifyWebhookSignature(
     if (!signature) return false;
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico();
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     // Get secret from DB

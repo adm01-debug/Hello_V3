@@ -27,7 +27,10 @@ import { join } from "node:path";
 const RAIZ = "supabase/functions";
 const CHECK = process.argv.includes("--check");
 
-const USA_SERVICO = /SERVICE_ROLE_KEY/;
+// E061: desde a #<chaves> a leitura passa por _shared/chaves.ts (`chaveServico()`),
+// que cai na SUPABASE_SERVICE_ROLE_KEY. Sem esta forma, toda edge migrada sairia do
+// escopo do guarda em silencio e a checagem de identidade deixaria de ser exigida.
+const USA_SERVICO = /SERVICE_ROLE_KEY|chaveServico\s*\(/;
 // Vale a chamada direta (`requireUser(req)`) e o simbolo importado/reescrito
 // (`deps.autenticar = requireUser` em `ouvir-gravacao`): quem importa a checagem
 // da fonte unica ja a aplicou, mesmo que a chamada fique atras de uma dependencia

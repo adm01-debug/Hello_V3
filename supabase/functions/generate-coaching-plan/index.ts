@@ -6,6 +6,7 @@ import { validateBody } from "../_shared/validator.ts";
 import { GenerateCoachingPlanBodySchema } from "../_shared/ai-body-schemas.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 interface CallSummary {
   agent_performance_score: number | null;
@@ -32,7 +33,7 @@ function json(payload: unknown, status = 200): Response {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      chavePublica()!,
       { global: { headers: { Authorization: authHeader } } },
     );
     const token = authHeader.replace('Bearer ', '');

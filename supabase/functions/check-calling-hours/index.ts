@@ -5,6 +5,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { CheckCallingHoursBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { chavePublica } from "../_shared/chaves.ts";
 
 function json(body: unknown, status: number, req: Request): Response {
   return new Response(JSON.stringify(body), {
@@ -23,7 +24,7 @@ Deno.serve(async (req) => {
     if (!authHeader) return json({ error: "Não autorizado" }, 401, req);
 
     const url = Deno.env.get("SUPABASE_URL")!;
-    const anon = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const anon = chavePublica()!;
 
     const userClient = createClient(url, anon, {
       global: { headers: { Authorization: authHeader } },

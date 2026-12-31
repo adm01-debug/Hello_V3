@@ -12,6 +12,7 @@ import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
 import { type VoipRecommendationSimulateBody, VoipRecommendationSimulateBodySchema } from './schema.ts';
 import { MOS_THRESHOLDS } from '../_shared/mos.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 const BASELINE_DAYS = 7;
 
@@ -142,7 +143,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      chavePublica()!,
       { global: { headers: { Authorization: authHeader } } },
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));

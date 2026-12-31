@@ -5,6 +5,7 @@ import { DetectKeyMomentsBodySchema } from "./schema.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 
 const SYSTEM_PROMPT =
@@ -91,7 +92,7 @@ Deno.serve(async (req) => {
 
     if (persist && moments.length > 0) {
       const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-      const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+      const serviceKey = chaveServico()!;
       const supabase = createClient(supabaseUrl, serviceKey);
 
       const rows = moments.map((m) => ({
@@ -142,7 +143,7 @@ async function exigirSessao(
   }
   const comoUsuario = createClient(
     supabaseUrl,
-    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    chavePublica() ?? "",
     { global: { headers: { Authorization: authHeader } } },
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();

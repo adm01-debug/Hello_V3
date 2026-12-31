@@ -4,6 +4,7 @@ import fc from "https://esm.sh/fast-check"
 import { buildCorsHeaders } from "../_shared/cors.ts"
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { fetchComPrazo } from '../_shared/resilience.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 // Alvos permitidos: apenas Edge Functions deste projeto. Um `target` arbitrário
 // permitiria usar a função como proxy de requisições para qualquer host.
@@ -21,8 +22,8 @@ serve(async (req) => {
   // Fuzzing dispara até 100 requisições por chamada: exige admin autenticado.
   const authHeader = req.headers.get("Authorization") ?? ""
   const supabaseUrl = Deno.env.get("SUPABASE_URL")
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY")
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")
+  const anonKey = chavePublica()
+  const serviceKey = chaveServico()
   if (!supabaseUrl || !anonKey || !serviceKey) {
     return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: "Configuração ausente" }), {
       status: 500,
