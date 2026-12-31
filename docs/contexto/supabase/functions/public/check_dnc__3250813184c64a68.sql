@@ -4,21 +4,16 @@ CREATE OR REPLACE FUNCTION public.check_dnc(p_phone text)
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-DECLARE
-  v_normalized TEXT;
-  v_in_dnc BOOLEAN;
-BEGIN
-  -- Normaliza o telefone (remove caracteres não numéricos)
-  v_normalized := regexp_replace(p_phone, '[^0-9]', '', 'g');
-  
-  -- Verifica se está na lista DNC ativa
-  SELECT EXISTS (
-    SELECT 1 FROM public.dnc_list
-    WHERE phone_normalized = v_normalized
-      AND is_active = true
-      AND (expires_at IS NULL OR expires_at > now())
-  ) INTO v_in_dnc;
-  
-  RETURN v_in_dnc;
-END;
+declare
+  v_in_dnc boolean;
+begin
+  select exists (
+    select 1 from public.dnc_list
+     where phone_normalized = public.telefone_normalizado(p_phone)
+       and is_active = true
+       and (expires_at is null or expires_at > now())
+  ) into v_in_dnc;
+
+  return v_in_dnc;
+end;
 $function$

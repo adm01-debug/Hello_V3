@@ -1,6 +1,33 @@
 # Views
 
 
+## public.agendador_historico_linhas (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.agendador_historico |
+| populada | n/a |
+| comentário | O arquivo do agendador no formato de cron.job_run_details. |
+
+
+```sql
+SELECT h.jobid,
+    e.runid,
+    e.job_pid,
+    h.database,
+    h.username,
+    h.command,
+    h.status,
+    h.return_message,
+    e.start_time,
+    e.end_time
+   FROM agendador_historico h
+     CROSS JOIN LATERAL UNNEST(h.runids, h.pids, h.inicios, h.fins) e(runid, job_pid, start_time, end_time);
+```
+
 ## public.evento_fila_saude (view)
 
 | campo | valor |

@@ -8,6 +8,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.account_lockouts](tables/public/account_lockouts.md) | table | sim | 4 | 7 | não |  |
 | [public.accounts](tables/public/accounts.md) | table | sim | 4 | 24 | não |  |
 | [public.active_sessions](tables/public/active_sessions.md) | table | sim | 2 | 11 | não |  |
+| [public.agendador_historico](tables/public/agendador_historico.md) | table | sim | 0 | 14 | não | Execucoes antigas do pg_cron. Uma linha por dia, rotina e resultado; as listas guardam cada execucao, na mesma ordem. |
 | [public.agent_badges](tables/public/agent_badges.md) | table | sim | 5 | 6 | sim |  |
 | [public.agent_devices](tables/public/agent_devices.md) | table | sim | 5 | 11 | não |  |
 | [public.agent_goals](tables/public/agent_goals.md) | table | sim | 5 | 8 | não |  |
@@ -99,6 +100,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.hot_desking_stations](tables/public/hot_desking_stations.md) | table | sim | 3 | 11 | não |  |
 | [public.ia_uso_diario](tables/public/ia_uso_diario.md) | table | sim | 1 | 6 | não | Chamadas de IA por funcao e dia (Sao Paulo). Quem escreve e so ia_reservar(). `teto` = o que valia na ultima chamada. |
 | [public.index_drop_audit](tables/public/index_drop_audit.md) | table | sim | 1 | 8 | não |  |
+| [public.indicadores_360_chaves](tables/public/indicadores_360_chaves.md) | table | sim | 0 | 7 | não | Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256. |
 | [public.ip_whitelist](tables/public/ip_whitelist.md) | table | sim | 2 | 6 | não |  |
 | [public.kb_article_history](tables/public/kb_article_history.md) | table | sim | 1 | 9 | não |  |
 | [public.kb_article_views](tables/public/kb_article_views.md) | table | sim | 3 | 7 | não |  |

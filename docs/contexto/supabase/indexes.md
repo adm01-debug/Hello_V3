@@ -19,6 +19,8 @@ Uso e tamanho em `stats.md`.
 | public.active_sessions | active_sessions_session_token_key | btree | session_token | sim | sim |  |
 | public.active_sessions | idx_active_sessions_token | btree | session_token | não | sim |  |
 | public.active_sessions | idx_active_sessions_user_id | btree | user_id | não | sim |  |
+| public.agendador_historico | agendador_historico_pkey | btree | id | sim | sim |  |
+| public.agendador_historico | idx_agendador_historico_dia | btree | dia, jobid | não | sim |  |
 | public.agent_badges | agent_badges_agent_id_badge_id_key | btree | agent_id, badge_id | sim | sim |  |
 | public.agent_badges | agent_badges_pkey | btree | id | sim | sim |  |
 | public.agent_badges | idx_agent_badges_agent_id | btree | agent_id | não | sim |  |
@@ -338,6 +340,8 @@ Uso e tamanho em `stats.md`.
 | public.index_drop_audit | idx_index_drop_audit_admin_time | btree | admin_id, created_at | não | sim | `(admin_id IS NOT NULL)` |
 | public.index_drop_audit | idx_index_drop_audit_created_at | btree | created_at | não | sim |  |
 | public.index_drop_audit | index_drop_audit_pkey | btree | id | sim | sim |  |
+| public.indicadores_360_chaves | indicadores_360_chaves_chave_hash_key | btree | chave_hash | sim | sim |  |
+| public.indicadores_360_chaves | indicadores_360_chaves_pkey | btree | id | sim | sim |  |
 | public.ip_whitelist | ip_whitelist_ip_address_key | btree | ip_address | sim | sim |  |
 | public.ip_whitelist | ip_whitelist_pkey | btree | id | sim | sim |  |
 | public.kb_article_history | idx_kb_article_history_article_id | btree | article_id | não | sim |  |

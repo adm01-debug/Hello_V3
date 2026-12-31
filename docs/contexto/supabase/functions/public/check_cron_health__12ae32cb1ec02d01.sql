@@ -9,7 +9,7 @@ DECLARE
   v_admin record;
   v_jobs integer := 0;
   v_notified integer := 0;
-  v_deleted bigint := 0;
+  v_arquivadas bigint; -- nulo = não arquivou por erro
   v_detalhe text;
 BEGIN
   FOR v_row IN
@@ -90,16 +90,17 @@ BEGIN
     END LOOP;
   END LOOP;
 
-  -- Retenção: `cron.job_run_details` cresce sem parar (155 kB em 166 linhas no
-  -- snapshot de 20/11). O snapshot semanal olha 7 dias, então 30 dias de histórico
-  -- é folga suficiente.
-  DELETE FROM cron.job_run_details WHERE start_time < now() - interval '30 days';
-  GET DIAGNOSTICS v_deleted = ROW_COUNT;
+  -- Histórico com mais de 30 dias: vai para o arquivo, nunca some. Falha aqui não pode calar os avisos acima.
+  BEGIN
+    v_arquivadas := public.agendador_arquivar();
+  EXCEPTION WHEN OTHERS THEN
+    RAISE WARNING 'histórico do agendador não arquivado: %', SQLERRM;
+  END;
 
   RETURN jsonb_build_object(
     'jobs_com_problema', v_jobs,
     'notificacoes', v_notified,
-    'linhas_removidas', v_deleted,
+    'linhas_arquivadas', v_arquivadas,
     'ran_at', now()
   );
 END;

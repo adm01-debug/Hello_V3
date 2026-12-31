@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 15:23 UTC
+
+- **colunas** adicionado (31): `public.agendador_historico.arquivado_em`, `public.agendador_historico.command`, `public.agendador_historico.database`, `public.agendador_historico.dia`, `public.agendador_historico.fins`, `public.agendador_historico.id`, `public.agendador_historico.inicios`, `public.agendador_historico.jobid`, `public.agendador_historico.pids`, `public.agendador_historico.quantidade`, `public.agendador_historico.return_message`, `public.agendador_historico.runids`, `public.agendador_historico.status`, `public.agendador_historico.username`, `public.agendador_historico_linhas.command`, `public.agendador_historico_linhas.database`, `public.agendador_historico_linhas.end_time`, `public.agendador_historico_linhas.job_pid`, `public.agendador_historico_linhas.jobid`, `public.agendador_historico_linhas.return_message`, `public.agendador_historico_linhas.runid`, `public.agendador_historico_linhas.start_time`, `public.agendador_historico_linhas.status`, `public.agendador_historico_linhas.username`, `public.indicadores_360_chaves.ativo`, `public.indicadores_360_chaves.chave_hash`, `public.indicadores_360_chaves.criado_em`, `public.indicadores_360_chaves.empresa_id`, `public.indicadores_360_chaves.expira_em`, `public.indicadores_360_chaves.id`, `public.indicadores_360_chaves.nome`
+- **config: auth_config** alterado (1): `auth_config`
+- **constraints** adicionado (4): `public.agendador_historico.agendador_historico_listas_iguais`, `public.agendador_historico.agendador_historico_pkey`, `public.indicadores_360_chaves.indicadores_360_chaves_chave_hash_key`, `public.indicadores_360_chaves.indicadores_360_chaves_pkey`
+- **functions** adicionado (9): `public.agendador_arquivar()`, `public.check_calling_hours(p_region_code text, p_data date, p_hora time without time zone)`, `public.claim_next_dialer_contact(p_campaign_id uuid, p_agora timestamp with time zone)`, `public.indicadores_360_hello(desde timestamp with time zone)`, `public.indicadores_360_hello(p_chave text)`, `public.pode_discar(p_phone text, p_agora timestamp with time zone)`, `public.publica_lead_captado()`, `public.telefone_normalizado(p_phone text)`, `public.vincular_login_ramal_pessoa(p_login uuid, p_ramal uuid, p_pessoa uuid, p_confirmar boolean)`
+- **functions** removido (1): `public.claim_next_dialer_contact(p_campaign_id uuid)`
+- **functions** alterado (9): `public.check_calling_hours(p_region_code text)`, `public.check_cron_health()`, `public.check_dnc(p_phone text)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.is_admin()`, `public.log_audit_event(p_action text, p_resource_type text, p_resource_id text, p_details jsonb)`, `public.publica_contato_registrado()`, `public.publica_ligacao_registrada()`, `public.registro_recusa_apagar()`
+- **grants** adicionado (3): `public.agendador_historico:service_role`, `public.agendador_historico_linhas:service_role`, `public.indicadores_360_chaves:service_role`
+- **indexes** adicionado (4): `public.agendador_historico_pkey`, `public.idx_agendador_historico_dia`, `public.indicadores_360_chaves_chave_hash_key`, `public.indicadores_360_chaves_pkey`
+- **lints** adicionado (3): `rls_no_policies:public.agendador_historico`, `rls_no_policies:public.indicadores_360_chaves`, `rpc_anon_executable:public.indicadores_360_hello(desde timestamp with time zone)`
+- **tabelas** adicionado (2): `public.agendador_historico`, `public.indicadores_360_chaves`
+- **triggers** adicionado (3): `public.agendador_historico.registro_nao_apaga`, `public.agendador_historico.registro_nao_trunca`, `public.call_sessions.z_lead_captado_publica`
+- **views** adicionado (1): `public.agendador_historico_linhas`
+
 ## 2026-12-31 11:12 UTC
 
 - **functions** adicionado (1): `public.encerrar_sessoes_do_token()`

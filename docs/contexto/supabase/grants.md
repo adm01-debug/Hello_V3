@@ -19,6 +19,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.active_sessions | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.active_sessions | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.active_sessions | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.agendador_historico | service_role | SELECT |
+| public.agendador_historico_linhas | service_role | SELECT |
 | public.agent_badges | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER |
 | public.agent_badges | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER |
 | public.agent_badges | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -284,6 +286,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.index_drop_audit | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.index_drop_audit | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.index_usage | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.indicadores_360_chaves | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ip_whitelist | anon | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ip_whitelist | authenticated | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.ip_whitelist | service_role | DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -572,6 +575,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | sequence | role | privilégios |
 |---|---|---|
+| public.agendador_historico_id_seq | anon | USAGE, SELECT, UPDATE |
+| public.agendador_historico_id_seq | authenticated | USAGE, SELECT, UPDATE |
+| public.agendador_historico_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.evento_publicacao_falha_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.migration_rollbacks_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.migration_rollbacks_id_seq | authenticated | USAGE, SELECT, UPDATE |

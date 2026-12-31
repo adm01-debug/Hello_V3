@@ -7,7 +7,7 @@
       "custom_oauth_max_providers": 3,
       "db_max_pool_size": 10,
       "db_max_pool_size_unit": "connections",
-      "disable_signup": false,
+      "disable_signup": true,
       "external_anonymous_users_enabled": false,
       "external_apple_additional_client_ids": null,
       "external_apple_client_id": null,
@@ -2253,6 +2253,318 @@
         "position": 11,
         "schema": "public",
         "table": "active_sessions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": "a",
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dia",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "jobid",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "database",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "username",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "command",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "return_message",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": false,
+        "position": 9,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "runids",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "bigint[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pids",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "integer[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "inicios",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "timestamp with time zone[]"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fins",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "timestamp with time zone[]"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": false,
+        "position": 14,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "jobid",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "runid",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "job_pid",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "database",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "username",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "command",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "return_message",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "start_time",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "end_time",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "agendador_historico_linhas",
         "type": "timestamp with time zone"
       },
       {
@@ -16006,6 +16318,97 @@
         "nullable": false,
         "position": 1,
         "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_hash",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "true",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expira_em",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
         "table": "ip_whitelist",
         "type": "uuid"
       },
@@ -28480,6 +28883,44 @@
       },
       {
         "columns": [
+          "quantidade",
+          "runids",
+          "pids",
+          "inicios",
+          "fins"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (quantidade > 0 AND cardinality(runids) = quantidade AND cardinality(pids) = quantidade AND cardinality(inicios) = quantidade AND cardinality(fins) = quantidade)",
+        "name": "agendador_historico_listas_iguais",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "agendador_historico_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "agendador_historico",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "agent_id",
           "badge_id"
         ],
@@ -33563,6 +34004,40 @@
       },
       {
         "columns": [
+          "chave_hash"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (chave_hash)",
+        "name": "indicadores_360_chaves_chave_hash_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "indicadores_360_chaves_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "ip_address"
         ],
         "deferrable": false,
@@ -38500,6 +38975,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.check_cron_health"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Move o historico antigo do pg_cron para public.agendador_historico.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e612c0eb38232b88",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "agendador_arquivar",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_since timestamp with time zone",
         "callers": {
           "code": [
@@ -39490,7 +40002,9 @@
           ],
           "code_total_files": 7,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.pode_discar"
+          ],
           "triggers": [],
           "views": []
         },
@@ -39499,7 +40013,68 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "6415142e2f0801d4",
+        "definition_sha": "17776130fc214a64",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "check_calling_hours",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_region_code text, p_data date, p_hora time without time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/compliance/calling-hours/useCallingHoursManager.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/hooks/useDNCCompliance.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/check-calling-hours/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/score-call-attempt/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260712220202_52e516fc-3b1c-45ce-9c00-3dd4f6acb406.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261127233000_calling_hours_holiday_region_fix.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 7,
+          "cron": [],
+          "db": [
+            "public.pode_discar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 424. Mesmo contrato da de um argumento (feriado da regiao, recurring por mes/dia, fail-closed, holidays_allowed), mas decide com a data e a hora recebidas — e o que permite testar a janela legal sem depender do relogio do banco.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "889bd89e87384644",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -39548,7 +40123,7 @@
           "search_path=public, cron"
         ],
         "definition": null,
-        "definition_sha": "97e076d19cc326c6",
+        "definition_sha": "a427768e6524f0e5",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -39590,7 +40165,9 @@
           ],
           "code_total_files": 5,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.pode_discar"
+          ],
           "triggers": [],
           "views": []
         },
@@ -39599,7 +40176,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "30691060b3ed375a",
+        "definition_sha": "77d5717ae80c417f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -40011,7 +40588,7 @@
         "volatility": "stable"
       },
       {
-        "args": "p_campaign_id uuid",
+        "args": "p_campaign_id uuid, p_agora timestamp with time zone",
         "callers": {
           "code": [
             {
@@ -40029,17 +40606,17 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Reivindica o proximo contato pendente da campanha em uma unica operacao (etapa 079). Devolve a linha ja em status dialing, com attempts incrementado. Concorrentes recebem contatos diferentes (FOR UPDATE SKIP LOCKED). Exige usuario autenticado.",
+        "comment": "Reivindica o proximo contato pendente da campanha que PODE receber a chamada (etapa 424: lista de nao-perturbe, pedido de nao contato e janela legal conferidos no servidor). Concorrentes recebem contatos diferentes (FOR UPDATE SKIP LOCKED). Fora da janela legal nao entrega nada (a campanha espera o horario). Contato bloqueado por lista ou pedido de nao contato continua na fila, empurrado 1 dia. Exige usuario autenticado. p_agora permite que o teste fixe o horario; use o padrao em producao.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "3af0e02a8ca3efd9",
+        "definition_sha": "b2cbaca861f6c62f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "sql",
+        "language": "plpgsql",
         "leakproof": false,
         "name": "claim_next_dialer_contact",
         "owner": "postgres",
@@ -40840,6 +41417,7 @@
           "db": [
             "public.eventos_republicar_sem_destino",
             "public.publica_contato_registrado",
+            "public.publica_lead_captado",
             "public.publica_ligacao_registrada"
           ],
           "triggers": [],
@@ -43510,6 +44088,76 @@
         "volatility": "volatile"
       },
       {
+        "args": "desde timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Porta indicadores-360 do Hello V3 (Q70): indicador ja calculado da telefonia, sem dado pessoal. Chave no cabecalho X-Indicadores-Chave; ausente ou invalida: 401.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e45b5fdf7a0f326b",
+        "execute_api_roles": "anon, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "indicadores_360_hello",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_chave text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229180000_porta_indicadores_360_hello.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Calculo da porta indicadores-360 do Hello V3 (Q70). Nao e chamavel pelo cliente: use a versao (timestamptz).",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "638732d42ff08bf6",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "indicadores_360_hello",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "_agent_name text",
         "callers": {
           "code": [
@@ -43672,7 +44320,8 @@
             "public.get_database_health_snapshot",
             "public.get_top_slow_queries",
             "public.guard_vinculo_colaborador",
-            "public.log_index_drop_copy"
+            "public.log_index_drop_copy",
+            "public.vincular_login_ramal_pessoa"
           ],
           "triggers": [],
           "views": []
@@ -44590,7 +45239,8 @@
             "public.ligacao_arquivo_auditado",
             "public.ligacao_mudar_arquivo",
             "public.transcricao_antiga",
-            "public.validate_audit_insert"
+            "public.validate_audit_insert",
+            "public.vincular_login_ramal_pessoa"
           ],
           "triggers": [],
           "views": []
@@ -45394,6 +46044,43 @@
         "volatility": "stable"
       },
       {
+        "args": "p_phone text, p_agora timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.claim_next_dialer_contact"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 424: decide no servidor se o numero pode receber ligacao (lista de nao-perturbe, pedido de nao contato e janela legal) e devolve o motivo da recusa em `motivo` (vazio, dnc, opt_out, fora_da_janela). Emergencia passa direto. Fail-closed. p_agora permite que o teste fixe o horario; use o padrao em producao.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1cb51e326fdc1644",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pode_discar",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -45660,7 +46347,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "5b1d525cdc3c5bbf",
+        "definition_sha": "8bf906fb7da2ecdc",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -45668,6 +46355,51 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "publica_contato_registrado",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.call_sessions.z_lead_captado_publica"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "1980d682dcb6ebb2",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "publica_lead_captado",
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
@@ -45705,7 +46437,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "2b15f92f71c4cdfe",
+        "definition_sha": "bba075688d4f5b4b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -46248,6 +46980,8 @@
           "triggers": [
             "public.account_lockouts.registro_nao_apaga",
             "public.account_lockouts.registro_nao_trunca",
+            "public.agendador_historico.registro_nao_apaga",
+            "public.agendador_historico.registro_nao_trunca",
             "public.audit_logs.registro_nao_apaga",
             "public.audit_logs.registro_nao_trunca",
             "public.call_control_audit_logs.registro_nao_apaga",
@@ -46801,6 +47535,44 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_phone text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.check_dnc",
+            "public.pode_discar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Etapa 424: normaliza telefone para comparar lista de nao-perturbe e pedido de nao contato: so digitos, sem o 55 do pais quando sobram 10 ou 11 digitos. Emergencia fica como esta.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "39cccf522454df3f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "telefone_normalizado",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "p_nome text, p_token text",
@@ -48057,6 +48829,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_login uuid, p_ramal uuid, p_pessoa uuid, p_confirmar boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useVinculosPessoas.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Liga login, ramal e colaborador do DP numa transacao. So administrador. VG001 = ramal com gravacao, pede confirmacao.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "370dbf8f0b00e3eb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "vincular_login_ramal_pessoa",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_nome text",
         "callers": {
           "code": [
@@ -48529,6 +49336,24 @@
       ],
       "sequences": [
         {
+          "grantee": "anon",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "agendador_historico_id_seq"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "agendador_historico_id_seq"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "agendador_historico_id_seq"
+        },
+        {
           "grantee": "service_role",
           "privileges": "USAGE, SELECT, UPDATE",
           "schema": "public",
@@ -48643,6 +49468,18 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "active_sessions"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "agendador_historico"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "agendador_historico_linhas"
         },
         {
           "grantee": "anon",
@@ -50233,6 +51070,12 @@
           "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "index_usage"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "indicadores_360_chaves"
         },
         {
           "grantee": "anon",
@@ -52090,6 +52933,35 @@
         "predicate": null,
         "schema": "public",
         "table": "active_sessions"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX agendador_historico_pkey ON public.agendador_historico USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "agendador_historico_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "agendador_historico"
+      },
+      {
+        "columns": [
+          "dia",
+          "jobid"
+        ],
+        "definition": "CREATE INDEX idx_agendador_historico_dia ON public.agendador_historico USING btree (dia, jobid)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_agendador_historico_dia",
+        "predicate": null,
+        "schema": "public",
+        "table": "agendador_historico"
       },
       {
         "columns": [
@@ -56606,6 +57478,34 @@
       },
       {
         "columns": [
+          "chave_hash"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_360_chaves_chave_hash_key ON public.indicadores_360_chaves USING btree (chave_hash)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_360_chaves_chave_hash_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX indicadores_360_chaves_pkey ON public.indicadores_360_chaves USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "indicadores_360_chaves_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "indicadores_360_chaves"
+      },
+      {
+        "columns": [
           "ip_address"
         ],
         "definition": "CREATE UNIQUE INDEX ip_whitelist_ip_address_key ON public.ip_whitelist USING btree (ip_address)",
@@ -60383,6 +61283,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.agendador_historico",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.evento_destinos",
         "severity": "MÉDIA"
       },
@@ -60396,6 +61302,12 @@
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.evento_publicacao_falha",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.indicadores_360_chaves",
         "severity": "MÉDIA"
       },
       {
@@ -60648,6 +61560,12 @@
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
         "object": "public.whisper_messages",
+        "severity": "INFO"
+      },
+      {
+        "code": "rpc_anon_executable",
+        "detail": "SECURITY DEFINER chamável via RPC por anon (sem login): roda com privilégios do owner. Confirme que é intencional (Supabase dá EXECUTE a anon por padrão; revogue se não for API pública).",
+        "object": "public.indicadores_360_hello(desde timestamp with time zone)",
         "severity": "INFO"
       }
     ],
@@ -69212,6 +70130,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "agendador_historico_id_seq",
+        "owned_by": "public.agendador_historico.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "evento_publicacao_falha_id_seq",
         "owned_by": "public.evento_publicacao_falha.id",
         "schema": "public",
@@ -69352,6 +70279,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "active_sessions",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Execucoes antigas do pg_cron. Uma linha por dia, rotina e resultado; as listas guardam cada execucao, na mesma ordem.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "agendador_historico",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -70717,6 +71659,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "index_drop_audit",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Chaves de leitura da porta indicadores-360 (Q70). Uma por consumidor; guarda so o hash sha256.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "indicadores_360_chaves",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -72185,6 +73142,28 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER registro_nao_apaga BEFORE DELETE OR UPDATE ON agendador_historico FOR EACH ROW EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "DELETE OR UPDATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "ROW",
+        "name": "registro_nao_apaga",
+        "schema": "public",
+        "status": "always",
+        "table": "agendador_historico",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER registro_nao_trunca BEFORE TRUNCATE ON agendador_historico FOR EACH STATEMENT EXECUTE FUNCTION registro_recusa_apagar()",
+        "events": "TRUNCATE",
+        "function": "public.registro_recusa_apagar",
+        "level": "STATEMENT",
+        "name": "registro_nao_trunca",
+        "schema": "public",
+        "status": "always",
+        "table": "agendador_historico",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER medalha_calcula_pontos BEFORE INSERT ON agent_badges FOR EACH ROW EXECUTE FUNCTION medalha_pontos()",
         "events": "INSERT",
         "function": "public.medalha_pontos",
@@ -72799,6 +73778,17 @@
         "status": "enabled",
         "table": "call_sessions",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER z_lead_captado_publica AFTER INSERT OR UPDATE OF contact_id ON call_sessions FOR EACH ROW WHEN (new.direction = 'inbound'::text AND new.contact_id IS NULL) EXECUTE FUNCTION publica_lead_captado()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.publica_lead_captado",
+        "level": "ROW",
+        "name": "z_lead_captado_publica",
+        "schema": "public",
+        "status": "enabled",
+        "table": "call_sessions",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER z_ligacao_registrada_publica AFTER INSERT OR UPDATE OF status ON call_sessions FOR EACH ROW WHEN ((new.status = ANY (ARRAY['completed'::text, 'missed'::text, 'abandoned'::text])) AND new.origem_sistema IS DISTINCT FROM 'bitrix'::text) EXECUTE FUNCTION publica_ligacao_registrada()",
@@ -74726,6 +75716,22 @@
       }
     ],
     "views": [
+      {
+        "comment": "O arquivo do agendador no formato de cron.job_run_details.",
+        "definition": " SELECT h.jobid,\n    e.runid,\n    e.job_pid,\n    h.database,\n    h.username,\n    h.command,\n    h.status,\n    h.return_message,\n    e.start_time,\n    e.end_time\n   FROM agendador_historico h\n     CROSS JOIN LATERAL UNNEST(h.runids, h.pids, h.inicios, h.fins) e(runid, job_pid, start_time, end_time);",
+        "depends_on": [
+          "public.agendador_historico"
+        ],
+        "kind": "view",
+        "name": "agendador_historico_linhas",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
       {
         "comment": null,
         "definition": " SELECT d.nome AS destino,\n    d.ativo,\n    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,\n    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,\n    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,\n    ( SELECT count(*) AS count\n           FROM evento_publicacao_falha f\n          WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL) AS sem_destino,\n    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos\n   FROM evento_destinos d\n     LEFT JOIN outbox_entregas e ON e.destino = d.nome\n     LEFT JOIN outbox o ON o.evento_id = e.evento_id\n  GROUP BY d.nome, d.ativo;",

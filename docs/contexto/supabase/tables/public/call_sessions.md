@@ -217,6 +217,7 @@
 | ligacao_nao_apaga | BEFORE | DELETE | ROW | enabled | public.gravacao_recusa_apagar |
 | ligacao_nao_trunca | BEFORE | TRUNCATE | STATEMENT | enabled | public.gravacao_recusa_apagar |
 | preenche_criada_por | BEFORE | INSERT OR UPDATE | ROW | enabled | public.preenche_criada_por |
+| z_lead_captado_publica | AFTER | INSERT OR UPDATE | ROW | enabled | public.publica_lead_captado |
 | z_ligacao_registrada_publica | AFTER | INSERT OR UPDATE | ROW | enabled | public.publica_ligacao_registrada |
 
 
