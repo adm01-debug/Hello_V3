@@ -12,6 +12,7 @@ import { AlertTriangle, AlertCircle, Info, Calendar as CalendarIcon, Search, Fil
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { VirtualList } from '@/components/ui/VirtualList';
+import { EmptyErrorState } from '@/components/ui/empty-state';
 import { useAlertHistory } from '@/hooks/useAlertHistory';
 import { safeFormatDatePtBR } from "@/lib/safe-date";
 
@@ -40,7 +41,7 @@ const AlertHistory = () => {
   const {
     loading, searchQuery, setSearchQuery, severityFilter, setSeverityFilter,
     typeFilter, setTypeFilter, dateRange, setDateRange, stats, alertTypes, dailyStats,
-    filteredAlerts, fetchAlerts,
+    filteredAlerts, fetchAlerts, erro,
   } = useAlertHistory();
 
   const pieData = [
@@ -109,6 +110,12 @@ const AlertHistory = () => {
         <CardContent>
           <div className="h-[400px]">
             {loading ? (<div className="flex items-center justify-center h-32"><RefreshCw className="h-6 w-6 animate-spin text-muted-foreground" /></div>)
+            : erro ? (<EmptyErrorState
+                title="Nao foi possivel carregar o historico de alertas"
+                description={erro}
+                hint="Sem leitura nao existe prova de que nenhum alerta foi gerado neste periodo."
+                onRetry={() => { void fetchAlerts(); }}
+              />)
             : filteredAlerts.length === 0 ? (<div className="flex flex-col items-center justify-center h-32 text-muted-foreground"><Info className="h-8 w-8 mb-2" /><p>Nenhum alerta encontrado</p></div>)
             : (<VirtualList
                 items={filteredAlerts}

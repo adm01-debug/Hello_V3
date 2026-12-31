@@ -26,6 +26,7 @@ export interface AlertStats {
 export function useAlertHistory() {
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [erro, setErro] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [severityFilter, setSeverityFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<string>('all');
@@ -72,8 +73,12 @@ export function useAlertHistory() {
       setDailyStats(Array.from(dailyMap.entries()).map(([date, counts]) => ({
         date, ...counts, total: counts.critical + counts.warning + counts.info,
       })).reverse());
+      setErro(null);
     } catch (error) {
+      // Falha engolida virava lista vazia e a tela afirmava 'Nenhum alerta
+      // encontrado' (auditoria 933, achado 45/estados-vazios).
       logger.error('Error fetching alerts:', error);
+      setErro(error instanceof Error ? error.message : String(error));
     } finally {
       setLoading(false);
     }
@@ -94,6 +99,6 @@ export function useAlertHistory() {
   return {
     alerts, loading, searchQuery, setSearchQuery, severityFilter, setSeverityFilter,
     typeFilter, setTypeFilter, dateRange, setDateRange, stats, alertTypes, dailyStats,
-    filteredAlerts, fetchAlerts,
+    filteredAlerts, fetchAlerts, erro,
   };
 }
