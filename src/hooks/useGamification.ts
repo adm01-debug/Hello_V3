@@ -48,6 +48,8 @@ export interface RankingEntry {
   rank: number;
 }
 
+const SEM_PERMISSAO = 'Só o gestor direto da pessoa ou o administrador pode dar ou tirar medalha';
+
 export function useGamification(agentId?: string) {
   const [badges, setBadges] = useState<Badge[]>([]);
   const [agentBadges, setAgentBadges] = useState<AgentBadge[]>([]);
@@ -165,8 +167,9 @@ export function useGamification(agentId?: string) {
     setRankings(rankingData);
   };
 
-  const awardBadge = async (badgeId: string) => {
-    if (!agentId) return;
+  // Quem pode dar ou tirar quem decide e o banco: gestor direto da pessoa ou administrador.
+  const awardBadge = async (badgeId: string): Promise<boolean> => {
+    if (!agentId) return false;
 
     const { data, error } = await supabase
       .from('agent_badges')
@@ -181,18 +184,45 @@ export function useGamification(agentId?: string) {
       .single();
 
     if (error) {
-      if (error.code === '23505') return; // Already has badge
+      if (error.code === '23505') { toast.info('Esta pessoa já tem essa medalha'); return false; }
       log.error('Error awarding badge:', error);
-      return;
+      toast.error(error.code === '42501' ? SEM_PERMISSAO : 'Não foi possível dar a medalha');
+      return false;
     }
 
     const badge = (data as Record<string, unknown>).badge as Badge;
-    toast.success('🏆 Nova Conquista!', { description: `Você ganhou a badge "${badge.name}"!` });
+    toast.success('Medalha concedida', { description: `${badge.name}: +${badge.points} pontos na semana` });
 
     // Os pontos da medalha quem soma e o banco, na mesma gravacao. Aqui so se le de novo.
     fetchAgentBadges();
     fetchWeeklyStats();
     fetchRankings();
+    return true;
+  };
+
+  const revokeBadge = async (badgeId: string): Promise<boolean> => {
+    if (!agentId) return false;
+
+    const { data, error } = await supabase
+      .from('agent_badges')
+      .delete()
+      .eq('agent_id', agentId)
+      .eq('badge_id', badgeId)
+      .select('id');
+
+    if (error) {
+      log.error('Error revoking badge:', error);
+      toast.error('Não foi possível tirar a medalha');
+      return false;
+    }
+    // Sem permissao o banco nao devolve erro: so nao apaga nenhuma linha.
+    if (!data?.length) { toast.error(SEM_PERMISSAO); return false; }
+
+    toast.success('Medalha retirada', { description: 'Os pontos que ela somou foram descontados.' });
+    fetchAgentBadges();
+    fetchWeeklyStats();
+    fetchRankings();
+    return true;
   };
 
   const checkAndAwardBadges = async (stats: {
@@ -253,6 +283,7 @@ export function useGamification(agentId?: string) {
     rankings,
     isLoading,
     awardBadge,
+    revokeBadge,
     checkAndAwardBadges,
     refetch: () => {
       fetchBadges();
