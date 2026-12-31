@@ -10,6 +10,7 @@ import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Shield, Plus, Trash2, Globe, User, AlertTriangle, Clock, Network } from 'lucide-react';
 
@@ -129,7 +130,25 @@ export default function IPWhitelist() {
                         <TableCell>{ip.description || '-'}</TableCell>
                         <TableCell><Badge variant={ip.is_cidr ? 'default' : 'secondary'}>{ip.is_cidr ? 'CIDR' : 'IP'}</Badge></TableCell>
                         <TableCell>{safeFormatDatePtBR(ip.created_at, 'dd/MM/yyyy HH:mm')}</TableCell>
-                        <TableCell><Button aria-label="Remover o IP da lista global" variant="ghost" size="icon" onClick={() => removeGlobalIP(ip.id)}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell>
+                        <TableCell>
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button aria-label="Remover o IP da lista global" variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Remover o IP {ip.ip_address} da lista global?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  Quem acessa o sistema por esse IP perde o acesso no próximo login, inclusive você, se estiver por esta rede. A remoção não pode ser desfeita.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => removeGlobalIP(ip.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Remover</AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -184,7 +203,25 @@ export default function IPWhitelist() {
                           <TableCell className="font-mono">{ip.ip_address}</TableCell>
                           <TableCell>{ip.description || '-'}</TableCell>
                           <TableCell><Badge variant={ip.is_cidr ? 'default' : 'secondary'}>{ip.is_cidr ? 'CIDR' : 'IP'}</Badge></TableCell>
-                          <TableCell><Button aria-label="Remover o IP do usuário" variant="ghost" size="icon" onClick={() => removeUserIP(ip.id, selectedUserId)}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell>
+                          <TableCell>
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button aria-label="Remover o IP do usuário" variant="ghost" size="icon"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Remover o IP {ip.ip_address} deste usuário?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  Se a restrição por IP estiver ligada para este usuário, ele deixa de conseguir entrar por esse endereço no próximo login.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                                <AlertDialogAction onClick={() => removeUserIP(ip.id, selectedUserId)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">Remover</AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                        </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
