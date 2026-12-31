@@ -6,6 +6,15 @@ import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { LoginAttemptBodySchema } from "./schema.ts";
 import { chavePublica, chaveServico } from "../_shared/chaves.ts";
+import {
+  decidirAcessoDoLogin,
+  decidirPaisNoLogin,
+  mensagemRecusaLogin,
+  paisDaBorda,
+  paisPorProvedor,
+  registrarAcessoDoLogin,
+  type LeituraLogin,
+} from "../_shared/acesso-login.ts";
 
 // Login pelo servidor, no mesmo desenho do Zapp e do DP:
 //   1. limite de pedidos por endereco;
@@ -35,6 +44,45 @@ function recusouCredencial(erro: { status?: number; code?: string } | null): boo
 function enderecoVisto(req: Request): string {
   const visto = req.headers.get("cf-connecting-ip")?.trim() ?? "";
   return isIpLiteral(visto) ? visto : "0.0.0.0";
+}
+
+/**
+ * Trava de IP e de pais ANTES de a sessao existir (achado 9 da E527). A senha
+ * confere, mas o token so sai se o usuario nao estiver barrado por IP nem pelo
+ * pais de onde veio. Leitura pelo servidor, nas mesmas tabelas do `validate-ip`
+ * e do `validate-geo`. Erro de leitura dessas tabelas recusa (fail-closed).
+ */
+async function travarAcesso(
+  // deno-lint-ignore no-explicit-any
+  servidor: any,
+  userId: string | null,
+  email: string | null,
+  req: Request,
+): Promise<{ bloqueado: null } | { bloqueado: { status: number; code: string; error: string } }> {
+  const ua = req.headers.get("user-agent");
+  // So o endereco que a borda viu vale como decisao; header do cliente nao autoriza nem bloqueia.
+  const vip = enderecoVisto(req);
+  const ip = vip === "0.0.0.0" ? null : vip;
+  let leitura: LeituraLogin = { ip, pais: paisDaBorda(req.headers), paisNome: "", regiao: "", cidade: "", userAgent: ua };
+  let decisao = await decidirAcessoDoLogin(servidor, userId, leitura);
+
+  if (decisao.permitido && !leitura.pais && ip) {
+    const provedor = await paisPorProvedor(ip, Deno.env.get("IP_API_KEY"));
+    if (!provedor) {
+      await registrarAcessoDoLogin(servidor, decisao, { userId, email }, leitura);
+      return { bloqueado: null };
+    }
+    leitura = { ...leitura, pais: provedor.pais, paisNome: provedor.nome, regiao: provedor.regiao, cidade: provedor.cidade };
+    decisao = await decidirPaisNoLogin(servidor, provedor.pais);
+  }
+
+  if (!decisao.permitido) {
+    await registrarAcessoDoLogin(servidor, decisao, { userId, email }, leitura);
+    const status = decisao.motivo === "ACCESS_CHECK_UNAVAILABLE" ? 503 : 403;
+    return { bloqueado: { status, code: decisao.motivo!, error: mensagemRecusaLogin(decisao.motivo!) } };
+  }
+  await registrarAcessoDoLogin(servidor, decisao, { userId, email }, leitura);
+  return { bloqueado: null };
 }
 
 Deno.serve(async (req) => {
@@ -101,6 +149,20 @@ Deno.serve(async (req) => {
       }
       // A mesma resposta para senha errada, conta que nao existe e e-mail nao confirmado.
       return responder(401, { code: "INVALID_CREDENTIALS", error: "Email ou senha incorretos", ...paraATela(await concluir("errada")) });
+    }
+
+    // A senha estava certa. Antes de dizer "certa" ao banco, confere IP e pais do
+    // dono da conta: bloqueado, NENHUM token sai e o login e encerrado aqui.
+    const userId = (entrada as { user?: { id?: string } }).user?.id ?? entrada.session.user?.id ?? null;
+    const emailDaConta = (entrada as { user?: { email?: string } }).user?.email ?? email;
+    const trava = await travarAcesso(servidor, userId, emailDaConta, req);
+    if (trava.bloqueado) {
+      console.warn(`[login-attempt ${correlationId}] login barrado por politica de acesso: ${trava.bloqueado.code}`);
+      // Login barrado por politica nao e erro de senha: nao pode alimentar o
+      // bloqueio por tentativas erradas. Se nao der para fechar a reserva, o
+      // TTL do login_reservar devolve a contagem.
+      await concluir("indisponivel").catch((erro) => console.error(`[login-attempt ${correlationId}] reserva ficou contada:`, erro));
+      return responder(trava.bloqueado.status, { code: trava.bloqueado.code, error: trava.bloqueado.error });
     }
 
     // A senha estava certa: nao conseguir concluir a reserva nao tira a pessoa do sistema.
