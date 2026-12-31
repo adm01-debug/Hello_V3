@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 22:13 UTC
+
+- **functions** alterado (3): `public.add_to_dnc(p_phone text, p_reason text, p_source text, p_notes text, p_expires_at timestamp with time zone)`, `public.check_dnc(p_phone text)`, `public.telefone_normalizado(p_phone text)`
+
 ## 2026-12-31 18:56 UTC
 
 - **edge functions** alterado (100): `analyze-call`, `analyze-contact-profile`, `analyze-live-utterance`, `analyze-sentiment`, `analyze-talk-ratio`, `approve-password-reset`, `auto-scorecard`, `chat-widget-session`, `chatbot-respond`, `check-alerts`, `check-calling-hours`, `check-contact-alerts`, `check-dnc`, `check-goals`, `check-hold-alerts`, `check-queue-metrics`, `cleanup-lock-conflicts`, `cleanup-recordings`, `compute-account-health`, `compute-adherence`, `compute-best-time`, `compute-deal-health`, `data-lake-flush`, `database-backup`, `database-cleanup`, `detect-churn-risk`, `detect-key-moments`, `dialer-pacing-tick`, `elevenlabs-conversation-token`, `embed-kb-article`, `enforce-sla`, `enroll-voice`, `eventos-despachante`, `export-data-lake`, `extract-crm-fields`, `forecast-call-volume`, `forecast-deals`, `fuzz-test-runner`, `generate-coaching`, `generate-coaching-plan` … (+60)

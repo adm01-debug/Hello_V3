@@ -38954,12 +38954,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "E424: grava phone_normalized pelo telefone_normalizado(text), o mesmo usado por check_dnc, para o mesmo numero com e sem 55 cair na mesma linha.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "5e9c39f82d6c1c5b",
+        "definition_sha": "c0f13dffa53cb8bb",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -40171,12 +40171,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "E424: confere a lista de nao-perturbe normalizando a gravacao e o pedido com telefone_normalizado(text); linha gravada com formatacao (DDD, +55, hifen) continua bloqueando.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "77d5717ae80c417f",
+        "definition_sha": "f6a6eb49f2a5c5ad",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -47543,11 +47543,16 @@
             {
               "file": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.add_to_dnc",
             "public.check_dnc",
             "public.pode_discar"
           ],
