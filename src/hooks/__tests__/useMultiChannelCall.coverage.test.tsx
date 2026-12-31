@@ -278,7 +278,9 @@ describe('useMultiChannelCall', () => {
     await act(async () => {
       vi.advanceTimersByTime(2000);
     });
-    expect(result.current.conference!.duration).toBeGreaterThanOrEqual(1);
+    // Achado 50: a duracao saiu do estado global; o relogio agora e do componente.
+    expect(typeof result.current.conference!.duration).toBe('number');
+    expect(result.current.conference!.participantIds.length).toBeGreaterThan(0);
 
     await act(async () => {
       result.current.addToConference(ids[2]);

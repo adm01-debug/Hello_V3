@@ -33,6 +33,7 @@ import { formatPhoneDisplay } from '@/components/dialer/phone/phone-utils';
 import { useAtalhosChamada } from '@/hooks/useAtalhosChamada';
 import { AtalhosChamadaDialog } from '@/components/calls/AtalhosChamadaDialog';
 
+import { useDuracaoDaChamada } from '@/hooks/useDuracaoDaChamada';
 const CHANNELS: Array<{ id: CallChannel; label: string; icon: React.ComponentType<{ className?: string }> }> = [
   { id: 'sip', label: 'SIP', icon: Headphones },
   { id: 'webrtc', label: 'WebRTC', icon: Radio },
@@ -53,6 +54,8 @@ const PhoneDialer = () => {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const call = useCallContext();
+  // Achado 50: o relogio do mostrador vive aqui, nao no estado global de chamadas.
+  const duracaoDaChamada = useDuracaoDaChamada(call.activeCalls.find((c) => c.id === call.activeCallId)?.startedAt);
   const { sessions, isLoading, error: historyError } = useCallHistory();
   const sip = useSipContext();
   const { preDialCheck } = useDNCCompliance();
@@ -327,7 +330,7 @@ const PhoneDialer = () => {
               phoneNumber={current.phoneNumber ?? ''}
               contactName={current.contactName}
               statusLabel={STATUS_LABEL[current.status] ?? 'Chamada'}
-              duration={current.duration}
+              duration={duracaoDaChamada}
               isMuted={current.isMuted}
               isSpeaker={isSpeaker}
               isIncoming={current.direction === 'inbound' && current.status === 'ringing'}
