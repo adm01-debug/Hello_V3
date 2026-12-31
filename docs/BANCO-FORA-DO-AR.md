@@ -1,5 +1,14 @@
 # Banco fora do ar — as 26 migrations recentes da main, medidas pelo objeto
 
+> **HISTÓRICO, não estado.** A medição abaixo é de 30/12/2026. Em **31/12/2026, 15:20 UTC**, nada mais falta: o modo
+> `pendentes` do `migrations.yml` (run 52988024742) devolveu `pendentes: 0`, e o modo `verificar` (run 52987693686) passou
+> nos 34 testes de leitura. As cinco migrations da tabela "O que falta" foram aplicadas, e também `20261227012000`,
+> `20261228100000`, `20261230120000` e `20261230230000`, todas em 31/12/2026. Para saber o estado de
+> hoje, rode o modo `pendentes`: ele só lê.
+>
+> Ainda desligado de propósito: o destino `singu` do barramento (etapas E075 e E076) e a chave do Promo 360 em
+> `indicadores_360_chaves`.
+
 Pedido do coordenador (`claude/joaquim-x`, mural 17:32 e 18:51): medir as mudancas de banco
 da main que **nao** aparecem no registro da producao, uma linha por arquivo, com o estado
 medido **pelo objeto** (`pg_proc`, `pg_tables`, `pg_indexes`, `pg_policies`, `pg_trigger`,
