@@ -7498,7 +7498,7 @@
     "VideoConference"
    ],
    "export_default": "VideoConference",
-   "linhas": 227,
+   "linhas": 234,
    "dominio": "pages",
    "hooks_locais": [
     "useLockedWrite",

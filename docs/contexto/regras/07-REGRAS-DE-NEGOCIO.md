@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d162079f33` · branch `main` · 2026-12-31 10:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36057a836d` · branch `main` · 2026-12-31 11:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3233,7 +3233,7 @@ _nenhum item encontrado_
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
-| … +298 linhas — lista completa em `context.json` | |
+| … +299 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3286,7 +3286,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5479 testes em 636 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5482 testes em 636 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3518,6 +3518,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/errorReporter.test.ts` | 9 | errorReporter · nao monta linha sem usuario autenticado · grava so o pathname da rota (query e hash ficam de fora) · trunca mensagem e stack nos limites da tabela … |
 | `src/lib/recordings/__tests__/escuta.test.ts` | 9 | escuta de gravações por papel · mapeia papel para escopo de escuta · atendente ouve só as próprias · atendente sem nome no perfil não ouve nada (não dá para provar que é dele) … |
 | `src/pages/__tests__/SlaViolations.test.tsx` | 9 | SlaViolations · mostra os indicadores do periodo · lista contato, motivo e atraso de cada violacao · mostra vazio quando nao ha violacao … |
+| `src/pages/__tests__/VideoConference.duploClique.test.tsx` | 9 | VideoConference - duplo clique (etapa 218) · cria uma unica reuniao quando o botao e clicado duas vezes rapido · inicia uma unica vez quando o botao de iniciar e tocado duas vezes rapido · VideoConference - encerrar reuniao (fluxo completo) … |
 | `supabase/functions/__tests__/geo-decision.test.ts` | 9 | allowlist: pais listado e permitido · allowlist: pais fora da lista e bloqueado · blocklist: pais listado e bloqueado · blocklist: pais fora da lista e permitido … |
 | `supabase/functions/_shared/__tests__/auth_test.ts` | 9 | auth: requireUser sem header Authorization devolve 401 · auth: requireUser com header que nao e Bearer devolve 401 · auth: header Bearer vazio devolve 401 · auth: erro de credencial devolve o envelope com CORS da origem do chamador … |
 | `supabase/functions/_shared/__tests__/resilience.test.ts` | 9 | retry: sucesso na primeira tentativa não dorme · retry: exponencial sem jitter é determinístico · retry: respeita shouldRetry (não repete em 4xx) · retry: repete em 429 e 5xx … |
@@ -3589,7 +3590,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| `src/hooks/__tests__/usePermissions.coverage.test.tsx` | 7 | usePermissions (coverage) · loads permissions for active roles · returns empty when no user · returns empty when user has no roles … |
 | … +336 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

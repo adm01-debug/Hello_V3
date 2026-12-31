@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(videoconferencia): so abre link de reuniao http(s) (E527 53) (#1048)",
    "fix(a11y): nome acessivel nos 42 switches e texto secundario legivel no tema escuro (#1039)",
    "fix(desempenho): quatro consultas do painel em paralelo e assistente de voz sob demanda (E527 48/49) (#1046)",
    "fix(auth): grant de reautenticacao sem assinatura real deixa de ser aceito (E527 51) (#1047)",
-   "fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)",
-   "fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)"
+   "fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)"
   ]
  },
  "pr_template": null,

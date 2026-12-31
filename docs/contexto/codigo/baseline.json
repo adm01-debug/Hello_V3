@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d162079f33179937f00cc8a113c7367786408c49",
+  "commit": "36057a836d270c0c5958462a3e8b136152088c33",
   "branch": "main",
-  "data_commit": "2026-12-31T07:01:44-03:00",
+  "data_commit": "2026-12-31T08:18:58-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "36057a8",
+    "data": "2026-12-31",
+    "assunto": "fix(videoconferencia): so abre link de reuniao http(s) (E527 53) (#1048)"
+   },
    {
     "sha": "d162079",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "ab35e75",
     "data": "2026-12-30",
     "assunto": "feat(vinculos): termina a tela que liga login, ramal e pessoa do DP (#1023)"
-   },
-   {
-    "sha": "a04f763",
-    "data": "2026-12-30",
-    "assunto": "fix: lead captado mantem a protecao da 120000 (a 153000 desfazia a #1014) (#1018)"
    }
   ],
-  "arquivos_mudados_7d": 875,
+  "arquivos_mudados_7d": 876,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "pasta": "src/components/ui",
@@ -165,11 +165,11 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "pasta": "src/components/network",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2567,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234309,
+  "linhas_codigo": 234350,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27894
+   "linhas": 27935
   },
   "src/routes": {
    "arquivos": 5,

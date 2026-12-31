@@ -4672,7 +4672,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/logger.ts",
-   "src/lib/safe-date.ts"
+   "src/lib/safe-date.ts",
+   "src/lib/security-alerts-webhook.ts"
   ],
   "src/pages/VirtualFax.tsx": [
    "src/components/layout/NeonPageHeader.tsx",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "d162079f33179937f00cc8a113c7367786408c49",
+  "sha": "36057a836d270c0c5958462a3e8b136152088c33",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 10:02 UTC",
+  "generated_at": "2026-12-31 11:24 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290712
+  "code_lines": 290753
  },
  "version": "1.3.2",
- "facts_hash": "95d58e3fb9b099b2",
+ "facts_hash": "6f4e59090bddd2aa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -43699,7 +43699,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 15
+    "deps_count": 18
    },
    {
     "path": "",
@@ -48520,7 +48520,7 @@
   {
    "module": "src/pages",
    "files": 179,
-   "lines": 27894,
+   "lines": 27935,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -58023,6 +58023,10 @@
    {
     "file": "src/pages/VideoConference.tsx",
     "msg": "Erro ao iniciar reunião"
+   },
+   {
+    "file": "src/pages/VideoConference.tsx",
+    "msg": "Link da reuniao invalido. Inicie a reuniao novamente para gerar um link novo."
    },
    {
     "file": "src/pages/admin/SecurityAuditDashboard.tsx",
@@ -92126,6 +92130,18 @@
    {
     "file": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
     "name": "nao oferece Encerrar em reuniao apenas agendada"
+   },
+   {
+    "file": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
+    "name": "VideoConference - link da reuniao (achado 53)"
+   },
+   {
+    "file": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
+    "name": "nao abre link ativo com esquema perigoso e avisa o usuario"
+   },
+   {
+    "file": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
+    "name": "abre normalmente o link https legitimo"
    },
    {
     "file": "src/pages/admin/__tests__/ClientErrors.test.tsx",
@@ -154263,7 +154279,7 @@
   },
   "src/pages/VideoConference.tsx": {
    "path": "src/pages/VideoConference.tsx",
-   "lines": 227,
+   "lines": 234,
    "exports": [
     "function VideoConference"
    ],
@@ -154292,7 +154308,8 @@
    },
    "errors": [
     "Erro ao encerrar reunião",
-    "Erro ao iniciar reunião"
+    "Erro ao iniciar reunião",
+    "Link da reuniao invalido. Inicie a reuniao novamente para gerar um link novo."
    ],
    "status_values": [
     {
@@ -154899,7 +154916,7 @@
   },
   "src/pages/__tests__/VideoConference.duploClique.test.tsx": {
    "path": "src/pages/__tests__/VideoConference.duploClique.test.tsx",
-   "lines": 105,
+   "lines": 139,
    "is_test": true,
    "tests": [
     "VideoConference - duplo clique (etapa 218)",
@@ -154907,7 +154924,10 @@
     "inicia uma unica vez quando o botao de iniciar e tocado duas vezes rapido",
     "VideoConference - encerrar reuniao (fluxo completo)",
     "mostra Encerrar so na reuniao ativa e grava status, fim e duracao",
-    "nao oferece Encerrar em reuniao apenas agendada"
+    "nao oferece Encerrar em reuniao apenas agendada",
+    "VideoConference - link da reuniao (achado 53)",
+    "nao abre link ativo com esquema perigoso e avisa o usuario",
+    "abre normalmente o link https legitimo"
    ]
   },
   "src/pages/admin/ClientErrors.tsx": {
@@ -171749,10 +171769,20 @@
   }
  },
  "git": {
-  "sha": "d162079f33179937f00cc8a113c7367786408c49",
+  "sha": "36057a836d270c0c5958462a3e8b136152088c33",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "36057a8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(videoconferencia): so abre link de reuniao http(s) (E527 53) (#1048)",
+    "files": [
+     "src/pages/VideoConference.tsx",
+     "src/pages/__tests__/VideoConference.duploClique.test.tsx"
+    ]
+   },
    {
     "sha": "d162079",
     "date": "2026-12-31",
@@ -172408,18 +172438,6 @@
      "package.json",
      "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx"
     ]
-   },
-   {
-    "sha": "2bcad58",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(banco): historico antigo do agendador vai para arquivo em vez de ser apagado (#1017)",
-    "files": [
-     "supabase/migrations/20261228100000_historico_do_agendador_arquivado.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/cron_watchdog_rls_test.sql",
-     "supabase/voltas/20261228_historico_do_agendador_arquivado.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -172430,6 +172448,10 @@
    [
     "src/pages/CallFlowDesigner.tsx",
     4
+   ],
+   [
+    "src/pages/VideoConference.tsx",
+    3
    ],
    [
     "src/components/admin/ldap/LDAPConfigTab.tsx",
@@ -172497,10 +172519,6 @@
    ],
    [
     "src/components/compliance/ComplianceSettings.tsx",
-    2
-   ],
-   [
-    "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
     2
    ]
   ]
