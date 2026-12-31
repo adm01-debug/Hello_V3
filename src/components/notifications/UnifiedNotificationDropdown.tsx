@@ -13,7 +13,7 @@ import { safeFormatDistanceToNow } from "@/lib/safe-date";
  import { useRealtimeHoldAlerts } from '@/hooks/useRealtimeHoldAlerts';
 import { ptBR } from 'date-fns/locale';
 import { activateOnKey } from "../../lib/a11y-clickable";
- import { useAlerts } from '@/hooks/useAlerts';
+ import { useAlertasDoPainel } from '@/hooks/useAlerts';
  import { useNotifications } from '@/hooks/useNotifications';
  import { useNavigate } from 'react-router-dom';
  import { cn } from '@/lib/utils';
@@ -26,7 +26,8 @@ import { activateOnKey } from "../../lib/a11y-clickable";
    const systemAlerts = useRealtimeHoldAlerts();
    
    // Call & Contact Alerts
-   const allAlerts = useAlerts();
+   // Achado 26: o sino so usa contadores; nao baixa mais as tabelas inteiras.
+  const allAlerts = useAlertasDoPainel(true);
  
    // Notificações persistidas da tabela `notifications` (mesma fonte da página /notifications)
    const userNotifications = useNotifications();
