@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import SecurityReport from '../SecurityReport';
-import { securityFeatures } from '@/lib/security-report-data';
+import { securityFeatures, securityDecisions } from '@/lib/security-report-data';
 
 const { rpcMock } = vi.hoisted(() => ({ rpcMock: vi.fn() }));
 
@@ -40,6 +40,16 @@ describe('SecurityReport — catalogo com origem declarada (E172)', () => {
     expect(origens).toHaveLength(securityFeatures.length);
     expect(screen.getByText('Origem: Medido nesta tela pela RPC check_all_tables_rls_status')).toBeInTheDocument();
     expect(screen.getByText(/Nao verificado: depende de ativacao no painel do Supabase/)).toBeInTheDocument();
+  });
+
+  it('lista cada decisao contada no topo, com a justificativa', async () => {
+    renderPage();
+    await waitFor(() => expect(screen.getByText('Ativo')).toBeInTheDocument());
+    for (const d of securityDecisions) {
+      expect(screen.getByText(d.decision)).toBeInTheDocument();
+      expect(screen.getByText(d.justification)).toBeInTheDocument();
+    }
+    expect(screen.getAllByText(/^Risco /)).toHaveLength(securityDecisions.length);
   });
 
   it('a cobertura de RLS continua sendo medida pela RPC', async () => {
