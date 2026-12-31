@@ -138,7 +138,7 @@
    "nome": "analyze-call",
    "entrada": "supabase/functions/analyze-call/index.ts",
    "arquivos": 4,
-   "linhas": 225,
+   "linhas": 214,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -146,7 +146,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -154,12 +153,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
     "hmac.ts",
     "observability.ts",
     "rate-limit.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -174,7 +172,7 @@
    "nome": "analyze-contact-profile",
    "entrada": "supabase/functions/analyze-contact-profile/index.ts",
    "arquivos": 3,
-   "linhas": 146,
+   "linhas": 137,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -185,7 +183,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -194,11 +191,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/components/contacts/ContactDetailSheet.tsx"
@@ -212,7 +208,7 @@
    "nome": "analyze-live-utterance",
    "entrada": "supabase/functions/analyze-live-utterance/index.ts",
    "arquivos": 3,
-   "linhas": 289,
+   "linhas": 284,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -226,7 +222,6 @@
     "check_rate_limit"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -235,12 +230,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useLiveAssist.ts"
@@ -254,7 +248,7 @@
    "nome": "analyze-sentiment",
    "entrada": "supabase/functions/analyze-sentiment/index.ts",
    "arquivos": 3,
-   "linhas": 147,
+   "linhas": 138,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -266,7 +260,6 @@
     "ligacao_ouvivel"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -275,11 +268,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useRecordings.ts"
@@ -362,7 +354,7 @@
    "nome": "auto-scorecard",
    "entrada": "supabase/functions/auto-scorecard/index.ts",
    "arquivos": 2,
-   "linhas": 298,
+   "linhas": 282,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -376,7 +368,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -384,13 +375,12 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "auth.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "resilience.ts",
     "scorecard.ts",
     "validator.ts"
    ],
@@ -443,7 +433,7 @@
    "nome": "chatbot-respond",
    "entrada": "supabase/functions/chatbot-respond/index.ts",
    "arquivos": 3,
-   "linhas": 335,
+   "linhas": 314,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -458,7 +448,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -466,14 +455,13 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "auth.ts",
     "constant-time.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -1075,7 +1063,7 @@
    "nome": "detect-key-moments",
    "entrada": "supabase/functions/detect-key-moments/index.ts",
    "arquivos": 2,
-   "linhas": 234,
+   "linhas": 201,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1085,7 +1073,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1094,12 +1081,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCallSession.ts",
@@ -1355,7 +1341,7 @@
    "nome": "extract-crm-fields",
    "entrada": "supabase/functions/extract-crm-fields/index.ts",
    "arquivos": 3,
-   "linhas": 225,
+   "linhas": 205,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1366,7 +1352,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1375,12 +1360,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/components/calls/ActiveCallBar.tsx",
@@ -1496,7 +1480,7 @@
    "nome": "generate-coaching",
    "entrada": "supabase/functions/generate-coaching/index.ts",
    "arquivos": 2,
-   "linhas": 302,
+   "linhas": 284,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1514,7 +1498,6 @@
     "is_admin_user"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1524,10 +1507,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
     "rate-limit.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -1618,7 +1600,7 @@
    "nome": "generate-meeting-summary",
    "entrada": "supabase/functions/generate-meeting-summary/index.ts",
    "arquivos": 1,
-   "linhas": 308,
+   "linhas": 278,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1632,7 +1614,6 @@
     "ligacao_ouvivel"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1642,11 +1623,10 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
     "errors.ts",
     "rate-limit.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -1662,7 +1642,7 @@
    "nome": "generate-summary",
    "entrada": "supabase/functions/generate-summary/index.ts",
    "arquivos": 2,
-   "linhas": 110,
+   "linhas": 100,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1670,7 +1650,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -1679,10 +1658,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
     "rate-limit.ts",
-    "resilience.ts",
     "validator.ts"
    ],
    "chamada_pelo_front": [
@@ -2035,7 +2013,7 @@
    "nome": "realtime-analysis",
    "entrada": "supabase/functions/realtime-analysis/index.ts",
    "arquivos": 3,
-   "linhas": 149,
+   "linhas": 135,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2043,7 +2021,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -2051,11 +2028,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/components/ai/live-call/useLiveInsights.ts"
@@ -2217,7 +2193,7 @@
    "nome": "score-call",
    "entrada": "supabase/functions/score-call/index.ts",
    "arquivos": 1,
-   "linhas": 157,
+   "linhas": 150,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2232,7 +2208,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -2242,10 +2217,9 @@
    "hosts_externos": [],
    "usa_shared": [
     "ai-body-schemas.ts",
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "cors.ts",
     "rate-limit.ts",
-    "resilience.ts",
     "scorecard.ts",
     "validator.ts"
    ],
@@ -3032,7 +3006,7 @@
    "nome": "voip-diagnostic-voice-qa",
    "entrada": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
    "arquivos": 2,
-   "linhas": 243,
+   "linhas": 223,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3045,7 +3019,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -3053,12 +3026,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipDiagnosticVoiceQA.ts"
@@ -3072,7 +3044,7 @@
    "nome": "voip-executive-narrative",
    "entrada": "supabase/functions/voip-executive-narrative/index.ts",
    "arquivos": 2,
-   "linhas": 225,
+   "linhas": 210,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -3085,7 +3057,6 @@
    ],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -3093,12 +3064,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useVoipExecutiveNarrative.ts"
@@ -3752,7 +3722,7 @@
    "nome": "whatsapp-rewrite",
    "entrada": "supabase/functions/whatsapp-rewrite/index.ts",
    "arquivos": 3,
-   "linhas": 196,
+   "linhas": 169,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -3760,7 +3730,6 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -3768,12 +3737,11 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "ai-gateway.ts",
+    "ai-chat.ts",
     "contract.ts",
     "cors.ts",
     "errors.ts",
-    "rate-limit.ts",
-    "resilience.ts"
+    "rate-limit.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useWhatsappRewrite.ts"

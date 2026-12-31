@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1115,
- "arestas": 4357,
+ "arestas": 4351,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -73,12 +73,12 @@
    "importado_por": 59
   },
   {
-   "arquivo": "supabase/functions/_shared/validator.ts",
+   "arquivo": "src/components/layout/NeonPageHeader.tsx",
    "importado_por": 54
   },
   {
-   "arquivo": "src/components/layout/NeonPageHeader.tsx",
-   "importado_por": 53
+   "arquivo": "supabase/functions/_shared/validator.ts",
+   "importado_por": 54
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -125,10 +125,6 @@
    "importado_por": 31
   },
   {
-   "arquivo": "supabase/functions/_shared/resilience.ts",
-   "importado_por": 31
-  },
-  {
    "arquivo": "supabase/functions/_shared/numeric-body-schemas.ts",
    "importado_por": 29
   },
@@ -155,6 +151,10 @@
   {
    "arquivo": "src/lib/safe-number.ts",
    "importado_por": 23
+  },
+  {
+   "arquivo": "supabase/functions/_shared/ai-chat.ts",
+   "importado_por": 21
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",

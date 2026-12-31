@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40a0de23cca1eb7f08e460c152edf01c65e6bc21",
+  "sha": "0990304c313ef7799a58bbb907ba6e9e10cb856b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 17:03 UTC",
-  "files_total": 2632,
-  "code_files": 2342,
-  "code_lines": 292548
+  "generated_at": "2026-12-31 17:37 UTC",
+  "files_total": 2633,
+  "code_files": 2343,
+  "code_lines": 292472
  },
  "version": "1.3.2",
- "facts_hash": "b2ce45f11814f448",
+ "facts_hash": "5fda74b5f51e2e53",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,7 +219,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 920,
+   ".ts": 921,
    ".tsx": 792,
    ".sql": 566,
    ".mjs": 53,
@@ -42604,7 +42604,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -42692,7 +42692,7 @@
     "rpc_transitive": [
      "get_sla_compliance"
     ],
-    "deps_count": 40
+    "deps_count": 41
    },
    {
     "path": "",
@@ -42853,7 +42853,7 @@
      "chatbot-respond"
     ],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -42998,7 +42998,7 @@
     "rpc_transitive": [
      "agent_quality_ranking"
     ],
-    "deps_count": 59
+    "deps_count": 60
    },
    {
     "path": "",
@@ -43425,7 +43425,7 @@
      "score-call"
     ],
     "rpc_transitive": [],
-    "deps_count": 16
+    "deps_count": 17
    },
    {
     "path": "",
@@ -43903,7 +43903,6 @@
      "scorecard_templates"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -43950,7 +43949,7 @@
     "methods": [
      "OPTIONS"
     ],
-    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "auth": "service_role (ignora RLS) — NÃO valida usuário no código",
     "tables": [
      "audit_logs",
      "bot_conversations",
@@ -43962,7 +43961,6 @@
      "system_settings"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -43970,7 +43968,6 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "DEEPSEEK_API_KEY não configurada",
      "Resposta sem tool call"
     ],
     "side_effects": [],
@@ -44378,7 +44375,6 @@
      "rate_limit_logs"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -44725,7 +44721,6 @@
      "rate_limit_logs"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -45120,7 +45115,6 @@
      "scorecard_responses"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -45620,7 +45614,6 @@
      "voip_recommendation_actions"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
@@ -45648,7 +45641,6 @@
      "voip_recommendation_actions"
     ],
     "env": [
-     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
@@ -47754,7 +47746,7 @@
   {
    "module": "src/components",
    "files": 435,
-   "lines": 51437,
+   "lines": 51450,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48023,7 +48015,7 @@
   {
    "module": "src/hooks",
    "files": 416,
-   "lines": 54605,
+   "lines": 54678,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48352,7 +48344,7 @@
   {
    "module": "src/lib",
    "files": 195,
-   "lines": 22009,
+   "lines": 22029,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48522,7 +48514,7 @@
   {
    "module": "src/pages",
    "files": 180,
-   "lines": 28087,
+   "lines": 28147,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -48715,8 +48707,8 @@
   },
   {
    "module": "src/routes",
-   "files": 5,
-   "lines": 380,
+   "files": 6,
+   "lines": 396,
    "tables": [],
    "exports": [
     "CallHistoryAlias.tsx: CallHistoryAlias",
@@ -48738,7 +48730,8 @@
     "src/routes/protectedRoutes.tsx",
     "src/routes/publicRoutes.tsx",
     "src/routes/__tests__/callHistoryAlias.test.tsx",
-    "src/routes/__tests__/protectedRoutes.roles.test.tsx"
+    "src/routes/__tests__/protectedRoutes.roles.test.tsx",
+    "src/routes/__tests__/publicRoutes.raiz.test.ts"
    ]
   },
   {
@@ -48763,7 +48756,7 @@
   {
    "module": "supabase/functions",
    "files": 441,
-   "lines": 52948,
+   "lines": 52683,
    "tables": [
     "accounts",
     "agent_goals",
@@ -49251,7 +49244,7 @@
   {
    "module": "tests",
    "files": 19,
-   "lines": 1746,
+   "lines": 1753,
    "tables": [],
    "exports": [
     "adminSession.ts: SeedAdminSessionOptions, seedAdminSession",
@@ -52335,24 +52328,6 @@
     "scripts/diagnostico/inspect-schema.mjs",
     "scripts/diagnostico/test-rls-access.mjs"
    ],
-   "DEEPSEEK_API_KEY": [
-    "supabase/functions/analyze-call/handler.ts",
-    "supabase/functions/analyze-contact-profile/handler.ts",
-    "supabase/functions/analyze-live-utterance/handler.ts",
-    "supabase/functions/analyze-sentiment/handler.ts",
-    "supabase/functions/auto-scorecard/index.ts",
-    "supabase/functions/chatbot-respond/index.ts",
-    "supabase/functions/detect-key-moments/index.ts",
-    "supabase/functions/extract-crm-fields/handler.ts",
-    "supabase/functions/generate-coaching/handler.ts",
-    "supabase/functions/generate-meeting-summary/index.ts",
-    "supabase/functions/generate-summary/handler.ts",
-    "supabase/functions/realtime-analysis/handler.ts",
-    "supabase/functions/score-call/index.ts",
-    "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-    "supabase/functions/voip-executive-narrative/index.ts",
-    "supabase/functions/whatsapp-rewrite/handler.ts"
-   ],
    "DEV": [
     "src/components/alerts/CallAlertsList.tsx",
     "src/components/alerts/__tests__/CallAlertsList.botaoTestes.test.tsx",
@@ -53456,10 +53431,10 @@
    "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}": [
     "src/hooks/useScheduledCallbacks.ts"
    ],
-   "active-calls-realtime": [
+   "active-calls-realtime-${idInstancia.current}": [
     "src/hooks/useActiveCallsRealtime.ts"
    ],
-   "admin-security-alerts": [
+   "admin-security-alerts-${idInstancia.current}": [
     "src/hooks/useSecurityAlertNotifications.ts"
    ],
    "agent-bargein-${agentName}": [
@@ -53471,40 +53446,40 @@
    "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}": [
     "src/hooks/useAgentStatus.ts"
    ],
-   "alerts_page_calls": [
+   "alerts_page_calls-${idInstancia.current}": [
     "src/hooks/useAlerts.ts"
    ],
-   "alerts_page_contacts": [
+   "alerts_page_contacts-${idInstancia.current}": [
     "src/hooks/useAlerts.ts"
    ],
    "audit-logs-realtime": [
     "src/hooks/useSecurityMonitoringData.ts"
    ],
-   "badge-achievements": [
+   "badge-achievements-${idInstancia.current}": [
     "src/hooks/useAchievementNotifications.ts"
    ],
    "blf-board": [
     "src/hooks/useBlfBoard.ts"
    ],
-   "blocked-access-notifications": [
+   "blocked-access-notifications-${idInstancia.current}": [
     "src/hooks/useSecurityNotifications.ts"
    ],
-   "coaching-updates": [
+   "coaching-updates-${idInstancia.current}": [
     "src/hooks/useCoaching.ts"
    ],
-   "conversations-realtime": [
+   "conversations-realtime-${idInstancia.current}": [
     "src/hooks/useConversations.ts"
    ],
    "critical-alerts-notifications": [
     "src/hooks/useCriticalAlertNotifications.ts"
    ],
-   "crm-suggestions-${callSessionId}": [
+   "crm-suggestions-${callSessionId}-${idInstancia.current}": [
     "src/hooks/useCrmFieldSuggestions.ts"
    ],
    "crm-sync-queue-live": [
     "src/components/settings/FilaCrmStatus.tsx"
    ],
-   "deals-rt": [
+   "deals-rt-${idInstancia.current}": [
     "src/hooks/useDeals.ts"
    ],
    "executive-dashboard-realtime": [
@@ -53513,7 +53488,7 @@
    "extensions-overview-realtime": [
     "src/hooks/useExtensionsOverview.ts"
    ],
-   "goal-achievements": [
+   "goal-achievements-${idInstancia.current}": [
     "src/hooks/useAchievementNotifications.ts"
    ],
    "goal-violations": [
@@ -53525,19 +53500,19 @@
    "hold-alerts-realtime": [
     "src/hooks/useRealtimeHoldAlerts.ts"
    ],
-   "hold-sound-settings": [
+   "hold-sound-settings-${idInstancia.current}": [
     "src/hooks/useHoldSoundAlert.ts"
    ],
    "hold-trend-realtime": [
     "src/components/dashboard/HoldTrendChart.tsx"
    ],
-   "live-assist-${callSessionId}": [
+   "live-assist-${callSessionId}-${idInstancia.current}": [
     "src/hooks/useLiveAssist.ts"
    ],
    "messages-${conversationId}": [
     "src/hooks/useConversations.ts"
    ],
-   "notifications-${user.id}": [
+   "notifications-${user.id}-${idInstancia.current}": [
     "src/hooks/useNotifications.ts"
    ],
    "queue-metrics": [
@@ -53546,13 +53521,13 @@
    "rate-limit-alerts": [
     "src/hooks/useRateLimitData.ts"
    ],
-   "rate-limit-notifications": [
+   "rate-limit-notifications-${idInstancia.current}": [
     "src/hooks/useSecurityNotifications.ts"
    ],
-   "ringtone-profile-${userId}": [
+   "ringtone-profile-${userId}-${idInstancia.current}": [
     "src/hooks/useRingtoneSettings.ts"
    ],
-   "security-alerts-notifications": [
+   "security-alerts-notifications-${idInstancia.current}": [
     "src/hooks/useSecurityNotifications.ts"
    ],
    "security-alerts-realtime": [
@@ -53561,7 +53536,7 @@
    "sentiment-${callSessionId}": [
     "src/hooks/useLiveSentiment.ts"
    ],
-   "supervisor-panel-updates": [
+   "supervisor-panel-updates-${idInstancia.current}": [
     "src/hooks/useSupervisorPanel.ts"
    ],
    "trunk-realtime": [
@@ -56785,6 +56760,10 @@
     "msg": "Nao foi possivel resolver: ${error.message}"
    },
    {
+    "file": "src/hooks/useCoaching.ts",
+    "msg": "Não foi possível gerar as recomendações."
+   },
+   {
     "file": "src/hooks/useCoachingAssignments.ts",
     "msg": "Erro ao atribuir coaching"
    },
@@ -57075,6 +57054,10 @@
    {
     "file": "src/hooks/useLearning.ts",
     "msg": "Erro ao registrar conclusão"
+   },
+   {
+    "file": "src/hooks/useLiveAssist.ts",
+    "msg": "Assistência ao vivo sem inteligência artificial"
    },
    {
     "file": "src/hooks/useMFA.ts",
@@ -57777,6 +57760,10 @@
     "msg": "O navegador nao gerou a trilha de audio"
    },
    {
+    "file": "src/lib/edgeError.ts",
+    "msg": "Titulo"
+   },
+   {
     "file": "src/lib/entrar.ts",
     "msg": "A sessão não abriu. Tente de novo."
    },
@@ -58235,10 +58222,6 @@
    {
     "file": "supabase/functions/analyze-call/handler.ts",
     "msg": "Invalid AI format"
-   },
-   {
-    "file": "supabase/functions/chatbot-respond/index.ts",
-    "msg": "DEEPSEEK_API_KEY não configurada"
    },
    {
     "file": "supabase/functions/chatbot-respond/index.ts",
@@ -59019,6 +59002,10 @@
    {
     "file": "src/lib/edgeError.ts",
     "text": "401/403: sem sessao ou sem permissao"
+   },
+   {
+    "file": "src/lib/edgeError.ts",
+    "text": "* Detalhe do aviso quando a edge esta fora do ar ou no limite de uso: `toast.error('Titulo', ...(await motivoDaEdge(e)))`."
    },
    {
     "file": "src/lib/elevenlabs-stub.ts",
@@ -74915,12 +74902,6 @@
    {
     "file": "supabase/functions/generate-meeting-summary/index.ts",
     "field": "status",
-    "value": "failed",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/generate-meeting-summary/index.ts",
-    "field": "status",
     "value": "completed",
     "kind": "escreve"
    },
@@ -75584,7 +75565,7 @@
     "file": "src/hooks/useCoaching.ts",
     "name": "generateRecommendations",
     "params": "",
-    "body": "if (!agentId) return; setIsGenerating(true); try { const { data, error } = await supabase.functions.invoke('generate-coaching', { body: { agentId } }); if (error) { throw error; } toast.success('🎯 Recomendações Geradas', { description: `${data.recommendations?.length || 0} novas recomendações de coaching foram criadas.` }); await fetchRecommendations(); } catch (error: unknown) { logger.error('Error generating recommendations:', error); toast.error('Erro', { description: 'Não foi possível gerar …"
+    "body": "if (!agentId) return; setIsGenerating(true); try { const { data, error } = await supabase.functions.invoke('generate-coaching', { body: { agentId } }); if (error) { throw error; } toast.success('🎯 Recomendações Geradas', { description: `${data.recommendations?.length || 0} novas recomendações de coaching foram criadas.` }); await fetchRecommendations(); } catch (error: unknown) { logger.error('Error generating recommendations:', error); toast.error('Não foi possível gerar as recomendações.', ... …"
    },
    {
     "file": "src/hooks/useDeviceDetection.ts",
@@ -76438,7 +76419,7 @@
    },
    {
     "file": "src/pages/VerifyEmail.tsx",
-    "line": "setTimeout(() => { navigate('/'); }, 3000);"
+    "line": "setTimeout(() => { navigate('/discador'); }, 3000);"
    },
    {
     "file": "src/pages/VideoConference.tsx",
@@ -82554,6 +82535,10 @@
    },
    {
     "file": "src/hooks/__tests__/useLiveAssist.coverage.test.tsx",
+    "name": "sem IA avisa uma vez so, e nao a cada fala"
+   },
+   {
+    "file": "src/hooks/__tests__/useLiveAssist.coverage.test.tsx",
     "name": "analyze swallows edge function errors"
    },
    {
@@ -84187,6 +84172,10 @@
    {
     "file": "src/hooks/__tests__/useScorecards.coverage.test.tsx",
     "name": "generateAIScorecard success"
+   },
+   {
+    "file": "src/hooks/__tests__/useScorecards.coverage.test.tsx",
+    "name": "generateAIScorecard mostra o motivo quando a IA esta no limite"
    },
    {
     "file": "src/hooks/__tests__/useScorecards.coverage.test.tsx",
@@ -87571,6 +87560,10 @@
    {
     "file": "src/lib/__tests__/edgeError.test.ts",
     "name": "parseEdgeError nao devolve mensagem vazia"
+   },
+   {
+    "file": "src/lib/__tests__/edgeError.test.ts",
+    "name": "motivoDaEdge: so indisponibilidade e limite viram texto para a pessoa"
    },
    {
     "file": "src/lib/__tests__/entrar.test.ts",
@@ -92577,6 +92570,14 @@
     "name": "abre a navegacao de marketing no botao de menu"
    },
    {
+    "file": "src/pages/marketing/__tests__/MarketingLayout.menu.test.tsx",
+    "name": "MarketingLayout - SEO da pagina de marketing"
+   },
+   {
+    "file": "src/pages/marketing/__tests__/MarketingLayout.menu.test.tsx",
+    "name": "troca canonical e previa do link compartilhado conforme a pagina"
+   },
+   {
     "file": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
     "name": "etapa 091 — papel viewer"
    },
@@ -92675,6 +92676,14 @@
    {
     "file": "src/routes/__tests__/protectedRoutes.roles.test.tsx",
     "name": "viewer continua entrando no painel e nos proprios dados de seguranca"
+   },
+   {
+    "file": "src/routes/__tests__/publicRoutes.raiz.test.ts",
+    "name": "rotas publicas"
+   },
+   {
+    "file": "src/routes/__tests__/publicRoutes.raiz.test.ts",
+    "name": "serve a landing na raiz"
    },
    {
     "file": "supabase/functions/__tests__/geo-decision.test.ts",
@@ -94194,11 +94203,11 @@
    },
    {
     "file": "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
-    "name": "analyze-call: 500 do provedor devolve 503 AI_SERVICE_UNAVAILABLE"
+    "name": "analyze-call: 500 do provedor devolve 503 AI_UNAVAILABLE"
    },
    {
     "file": "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
-    "name": "analyze-call: 429 do provedor devolve 503 AI_SERVICE_UNAVAILABLE"
+    "name": "analyze-call: 429 do provedor devolve 503 AI_UNAVAILABLE"
    },
    {
     "file": "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
@@ -129653,7 +129662,7 @@
   },
   "src/components/calls/ActiveCallBar.tsx": {
    "path": "src/components/calls/ActiveCallBar.tsx",
-   "lines": 400,
+   "lines": 401,
    "exports": [
     "function ActiveCallBar"
    ],
@@ -130957,7 +130966,7 @@
   },
   "src/components/contacts/ContactDetailSheet.tsx": {
    "path": "src/components/contacts/ContactDetailSheet.tsx",
-   "lines": 132,
+   "lines": 133,
    "exports": [
     "function ContactDetailSheet"
    ],
@@ -131292,7 +131301,7 @@
   },
   "src/components/dashboard/ActiveCallsRealtime.tsx": {
    "path": "src/components/dashboard/ActiveCallsRealtime.tsx",
-   "lines": 122,
+   "lines": 126,
    "exports": [
     "const ActiveCallsRealtime"
    ],
@@ -131455,7 +131464,7 @@
   },
   "src/components/dashboard/SortableWidget.tsx": {
    "path": "src/components/dashboard/SortableWidget.tsx",
-   "lines": 67
+   "lines": 69
   },
   "src/components/dashboard/StatsCard.tsx": {
    "path": "src/components/dashboard/StatsCard.tsx",
@@ -132578,7 +132587,7 @@
   },
   "src/components/layout/NeonPageHeader.tsx": {
    "path": "src/components/layout/NeonPageHeader.tsx",
-   "lines": 40,
+   "lines": 45,
    "exports": [
     "function NeonPageHeader"
    ]
@@ -132645,7 +132654,7 @@
     "function BackButton"
    ],
    "navigates": [
-    "/"
+    "/discador"
    ]
   },
   "src/components/navigation/NavigationProgress.tsx": {
@@ -135450,7 +135459,7 @@
   },
   "src/hooks/useAchievementNotifications.ts": {
    "path": "src/hooks/useAchievementNotifications.ts",
-   "lines": 154,
+   "lines": 156,
    "exports": [
     "function useAchievementNotifications"
    ],
@@ -135484,8 +135493,8 @@
     ]
    },
    "channels": [
-    "badge-achievements",
-    "goal-achievements"
+    "badge-achievements-${idInstancia.current}",
+    "goal-achievements-${idInstancia.current}"
    ],
    "hooks": [
     "useAchievementNotifications"
@@ -135499,7 +135508,7 @@
   },
   "src/hooks/useActiveCallsRealtime.ts": {
    "path": "src/hooks/useActiveCallsRealtime.ts",
-   "lines": 129,
+   "lines": 131,
    "exports": [
     "function useActiveCallsRealtime"
    ],
@@ -135522,7 +135531,7 @@
     ]
    },
    "channels": [
-    "active-calls-realtime"
+    "active-calls-realtime-${idInstancia.current}"
    ],
    "params": [
     {
@@ -135818,7 +135827,7 @@
   },
   "src/hooks/useAlerts.ts": {
    "path": "src/hooks/useAlerts.ts",
-   "lines": 339,
+   "lines": 343,
    "exports": [
     "interface CallAlert",
     "interface ContactAlert",
@@ -135908,8 +135917,8 @@
     "check-contact-alerts"
    ],
    "channels": [
-    "alerts_page_calls",
-    "alerts_page_contacts"
+    "alerts_page_calls-${idInstancia.current}",
+    "alerts_page_contacts-${idInstancia.current}"
    ],
    "errors": [
     "Erro ao consultar a sessão de teste",
@@ -137081,7 +137090,7 @@
   },
   "src/hooks/useChatbot.ts": {
    "path": "src/hooks/useChatbot.ts",
-   "lines": 39,
+   "lines": 40,
    "exports": [
     "interface ChatbotResponse",
     "function useChatbot"
@@ -137198,7 +137207,7 @@
   },
   "src/hooks/useCoaching.ts": {
    "path": "src/hooks/useCoaching.ts",
-   "lines": 158,
+   "lines": 161,
    "exports": [
     "interface CoachingRecommendation",
     "function useCoaching"
@@ -137227,7 +137236,10 @@
     "generate-coaching"
    ],
    "channels": [
-    "coaching-updates"
+    "coaching-updates-${idInstancia.current}"
+   ],
+   "errors": [
+    "Não foi possível gerar as recomendações."
    ],
    "status_values": [
     {
@@ -137258,7 +137270,7 @@
     {
      "name": "generateRecommendations",
      "params": "",
-     "body": "if (!agentId) return; setIsGenerating(true); try { const { data, error } = await supabase.functions.invoke('generate-coaching', { body: { agentId } }); if (error) { throw error; } toast.success('🎯 Recomendações Geradas', { description: `${data.recommendations?.length || 0} novas recomendações de coaching foram criadas.` }); await fetchRecommendations(); } catch (error: unknown) { logger.error('Error generating recommendations:', error); toast.error('Erro', { description: 'Não foi possível gerar …"
+     "body": "if (!agentId) return; setIsGenerating(true); try { const { data, error } = await supabase.functions.invoke('generate-coaching', { body: { agentId } }); if (error) { throw error; } toast.success('🎯 Recomendações Geradas', { description: `${data.recommendations?.length || 0} novas recomendações de coaching foram criadas.` }); await fetchRecommendations(); } catch (error: unknown) { logger.error('Error generating recommendations:', error); toast.error('Não foi possível gerar as recomendações.', ... …"
     }
    ],
    "side_effects": [
@@ -137756,7 +137768,7 @@
   },
   "src/hooks/useConversations.ts": {
    "path": "src/hooks/useConversations.ts",
-   "lines": 307,
+   "lines": 309,
    "exports": [
     "type ConversationChannel",
     "type ConversationStatus",
@@ -137811,7 +137823,7 @@
     ]
    },
    "channels": [
-    "conversations-realtime",
+    "conversations-realtime-${idInstancia.current}",
     "messages-${conversationId}"
    ],
    "errors": [
@@ -137884,7 +137896,7 @@
   },
   "src/hooks/useCrmFieldSuggestions.ts": {
    "path": "src/hooks/useCrmFieldSuggestions.ts",
-   "lines": 143,
+   "lines": 145,
    "exports": [
     "interface CrmFieldSuggestion",
     "function useCrmFieldSuggestions"
@@ -137920,7 +137932,7 @@
     "extract-crm-fields"
    ],
    "channels": [
-    "crm-suggestions-${callSessionId}"
+    "crm-suggestions-${callSessionId}-${idInstancia.current}"
    ],
    "errors": [
     "callSessionId ausente"
@@ -138263,7 +138275,7 @@
   },
   "src/hooks/useDeals.ts": {
    "path": "src/hooks/useDeals.ts",
-   "lines": 152,
+   "lines": 154,
    "exports": [
     "interface Deal",
     "const DEAL_STAGES",
@@ -138292,7 +138304,7 @@
     "compute-deal-health"
    ],
    "channels": [
-    "deals-rt"
+    "deals-rt-${idInstancia.current}"
    ],
    "errors": [
     "Erro ao atualizar",
@@ -139217,7 +139229,7 @@
   },
   "src/hooks/useHoldSoundAlert.ts": {
    "path": "src/hooks/useHoldSoundAlert.ts",
-   "lines": 160,
+   "lines": 162,
    "exports": [
     "function useHoldSoundAlert"
    ],
@@ -139228,7 +139240,7 @@
     }
    ],
    "channels": [
-    "hold-sound-settings"
+    "hold-sound-settings-${idInstancia.current}"
    ],
    "status_values": [
     {
@@ -139638,7 +139650,7 @@
   },
   "src/hooks/useLiveAssist.ts": {
    "path": "src/hooks/useLiveAssist.ts",
-   "lines": 166,
+   "lines": 176,
    "exports": [
     "interface LiveAssistSignal",
     "function useLiveAssist",
@@ -139668,7 +139680,10 @@
     "analyze-live-utterance"
    ],
    "channels": [
-    "live-assist-${callSessionId}"
+    "live-assist-${callSessionId}-${idInstancia.current}"
+   ],
+   "errors": [
+    "Assistência ao vivo sem inteligência artificial"
    ],
    "params": [
     {
@@ -139867,7 +139882,7 @@
   },
   "src/hooks/useMeetingSummary.ts": {
    "path": "src/hooks/useMeetingSummary.ts",
-   "lines": 210,
+   "lines": 212,
    "exports": [
     "interface ActionItem",
     "interface ParticipantSentiment",
@@ -140355,7 +140370,7 @@
   },
   "src/hooks/useNotifications.ts": {
    "path": "src/hooks/useNotifications.ts",
-   "lines": 225,
+   "lines": 227,
    "exports": [
     "interface Notification",
     "interface NotificationPreferences",
@@ -140372,7 +140387,7 @@
     }
    ],
    "channels": [
-    "notifications-${user.id}"
+    "notifications-${user.id}-${idInstancia.current}"
    ],
    "role_checks": [
     "granted"
@@ -141389,7 +141404,7 @@
   },
   "src/hooks/useRingtoneSettings.ts": {
    "path": "src/hooks/useRingtoneSettings.ts",
-   "lines": 326,
+   "lines": 328,
    "exports": [
     "function useRingtoneSettings"
    ],
@@ -141417,7 +141432,7 @@
     ]
    },
    "channels": [
-    "ringtone-profile-${userId}"
+    "ringtone-profile-${userId}-${idInstancia.current}"
    ],
    "errors": [
     ";\nimport { getCurrentDeviceLabel, sanitizeDeviceLabel } from "
@@ -141733,7 +141748,7 @@
   },
   "src/hooks/useScorecards.ts": {
    "path": "src/hooks/useScorecards.ts",
-   "lines": 175,
+   "lines": 176,
    "exports": [
     "interface ScorecardTemplate",
     "interface ScorecardCriterion",
@@ -141821,7 +141836,7 @@
   },
   "src/hooks/useSecurityAlertNotifications.ts": {
    "path": "src/hooks/useSecurityAlertNotifications.ts",
-   "lines": 228,
+   "lines": 230,
    "exports": [
     "function useSecurityAlertNotifications"
    ],
@@ -141864,7 +141879,7 @@
     "security_alert_sources"
    ],
    "channels": [
-    "admin-security-alerts"
+    "admin-security-alerts-${idInstancia.current}"
    ],
    "errors": [
     "Falha ao marcar como lida",
@@ -141988,14 +142003,14 @@
   },
   "src/hooks/useSecurityNotifications.ts": {
    "path": "src/hooks/useSecurityNotifications.ts",
-   "lines": 120,
+   "lines": 122,
    "exports": [
     "function useSecurityNotifications"
    ],
    "channels": [
-    "blocked-access-notifications",
-    "rate-limit-notifications",
-    "security-alerts-notifications"
+    "blocked-access-notifications-${idInstancia.current}",
+    "rate-limit-notifications-${idInstancia.current}",
+    "security-alerts-notifications-${idInstancia.current}"
    ],
    "errors": [
     "Acesso bloqueado detectado",
@@ -142464,7 +142479,7 @@
   },
   "src/hooks/useSupervisorPanel.ts": {
    "path": "src/hooks/useSupervisorPanel.ts",
-   "lines": 336,
+   "lines": 338,
    "exports": [
     "interface ActiveCall",
     "interface WhisperMessage",
@@ -142555,7 +142570,7 @@
     ]
    },
    "channels": [
-    "supervisor-panel-updates",
+    "supervisor-panel-updates-${idInstancia.current}",
     "whisper-history-${selectedCall.id}"
    ],
    "errors": [
@@ -143378,7 +143393,7 @@
   },
   "src/hooks/useVoipExecutiveNarrative.ts": {
    "path": "src/hooks/useVoipExecutiveNarrative.ts",
-   "lines": 57,
+   "lines": 59,
    "exports": [
     "type NarrativePeriod",
     "type NarrativeFormat",
@@ -144115,7 +144130,7 @@
   },
   "src/hooks/useWhatsappRewrite.ts": {
    "path": "src/hooks/useWhatsappRewrite.ts",
-   "lines": 75,
+   "lines": 76,
    "exports": [
     "type RewriteTone",
     "function useWhatsappRewrite"
@@ -144258,7 +144273,7 @@
   },
   "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
-   "lines": 165,
+   "lines": 166,
    "is_test": true,
    "tests": [
     "useAchievementNotifications (coverage)",
@@ -145823,7 +145838,7 @@
   },
   "src/hooks/__tests__/useLiveAssist.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useLiveAssist.coverage.test.tsx",
-   "lines": 155,
+   "lines": 172,
    "is_test": true,
    "tests": [
     "useLiveAssist",
@@ -145831,6 +145846,7 @@
     "loads signals and subscribes to realtime when callSessionId present",
     "analyze invokes edge function when throttle allows",
     "analyze skips when throttle not met (short utterance after recent analysis)",
+    "sem IA avisa uma vez so, e nao a cada fala",
     "analyze swallows edge function errors",
     "markUsed updates the signal",
     "unsubscribes on unmount",
@@ -146620,7 +146636,7 @@
   },
   "src/hooks/__tests__/useScorecards.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useScorecards.coverage.test.tsx",
-   "lines": 132,
+   "lines": 141,
    "is_test": true,
    "tests": [
     "useScorecards",
@@ -146631,6 +146647,7 @@
     "clears responses when no scorecards",
     "generateAIScorecard returns null without callSessionId",
     "generateAIScorecard success",
+    "generateAIScorecard mostra o motivo quando a IA esta no limite",
     "generateAIScorecard error",
     "refresh re-loads"
    ]
@@ -148321,7 +148338,7 @@
   },
   "src/lib/edgeError.ts": {
    "path": "src/lib/edgeError.ts",
-   "lines": 186,
+   "lines": 196,
    "exports": [
     "type EdgeErrorKind",
     "interface EdgeErrorField",
@@ -148329,10 +148346,15 @@
     "function kindFromStatus",
     "function parseEdgeErrorResponse",
     "function parseEdgeErrorFromContext",
+    "function motivoDaEdge",
     "function parseEdgeError"
    ],
+   "errors": [
+    "Titulo"
+   ],
    "rule_comments": [
-    "401/403: sem sessao ou sem permissao"
+    "401/403: sem sessao ou sem permissao",
+    "* Detalhe do aviso quando a edge esta fora do ar ou no limite de uso: `toast.error('Titulo', ...(await motivoDaEdge(e)))`."
    ]
   },
   "src/lib/elevenlabs-stub.ts": {
@@ -150216,7 +150238,7 @@
   },
   "src/lib/__tests__/edgeError.test.ts": {
    "path": "src/lib/__tests__/edgeError.test.ts",
-   "lines": 104,
+   "lines": 114,
    "is_test": true,
    "tests": [
     "etapa 213 — leitor unico de erro das edges",
@@ -150230,7 +150252,8 @@
     "descarta fields malformados sem quebrar",
     "mapeia os status fixos do contrato",
     "adapta o erro do supabase.functions.invoke lendo o Response do context",
-    "parseEdgeError nao devolve mensagem vazia"
+    "parseEdgeError nao devolve mensagem vazia",
+    "motivoDaEdge: so indisponibilidade e limite viram texto para a pessoa"
    ]
   },
   "src/lib/__tests__/entrar.test.ts": {
@@ -152970,7 +152993,7 @@
     }
    ],
    "navigates": [
-    "/"
+    "/discador"
    ],
    "errors": [
     "Acesso negado. Apenas administradores podem ver logs de auditoria.",
@@ -153419,7 +153442,7 @@
   },
   "src/pages/Contacts.tsx": {
    "path": "src/pages/Contacts.tsx",
-   "lines": 421,
+   "lines": 419,
    "exports": [
     "default Contacts"
    ],
@@ -153694,7 +153717,7 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 199,
+   "lines": 200,
    "exports": [
     "default Index"
    ],
@@ -155015,7 +155038,7 @@
     "function VerifyEmail"
    ],
    "navigates": [
-    "/"
+    "/discador"
    ],
    "errors": [
     "Erro ao reenviar email"
@@ -155053,7 +155076,7 @@
     }
    ],
    "temporal": [
-    "setTimeout(() => { navigate('/'); }, 3000);"
+    "setTimeout(() => { navigate('/discador'); }, 3000);"
    ]
   },
   "src/pages/VideoConference.tsx": {
@@ -155813,7 +155836,7 @@
     "rls-audit"
    ],
    "navigates": [
-    "/"
+    "/discador"
    ],
    "errors": [
     "Acesso negado.",
@@ -156136,7 +156159,7 @@
   },
   "src/pages/marketing/MarketingLayout.tsx": {
    "path": "src/pages/marketing/MarketingLayout.tsx",
-   "lines": 152,
+   "lines": 189,
    "exports": [
     "function MarketingLayout"
    ]
@@ -156157,11 +156180,13 @@
   },
   "src/pages/marketing/__tests__/MarketingLayout.menu.test.tsx": {
    "path": "src/pages/marketing/__tests__/MarketingLayout.menu.test.tsx",
-   "lines": 23,
+   "lines": 47,
    "is_test": true,
    "tests": [
     "MarketingLayout - menu mobile",
-    "abre a navegacao de marketing no botao de menu"
+    "abre a navegacao de marketing no botao de menu",
+    "MarketingLayout - SEO da pagina de marketing",
+    "troca canonical e previa do link compartilhado conforme a pagina"
    ]
   },
   "src/pages/roles/AddRoleDialog.tsx": {
@@ -156454,7 +156479,7 @@
   },
   "src/routes/publicRoutes.tsx": {
    "path": "src/routes/publicRoutes.tsx",
-   "lines": 34,
+   "lines": 37,
    "exports": [
     "const publicRoutes"
    ]
@@ -156494,6 +156519,15 @@
     "admin alcanca todas as rotas e supervisor alcanca tudo o que agent alcanca",
     "as telas que mexem na operacao inteira exigem admin ou supervisor",
     "viewer continua entrando no painel e nos proprios dados de seguranca"
+   ]
+  },
+  "src/routes/__tests__/publicRoutes.raiz.test.ts": {
+   "path": "src/routes/__tests__/publicRoutes.raiz.test.ts",
+   "lines": 13,
+   "is_test": true,
+   "tests": [
+    "rotas publicas",
+    "serve a landing na raiz"
    ]
   },
   "src/test/setup.ts": {
@@ -159533,12 +159567,11 @@
   },
   "supabase/functions/analyze-call/handler.ts": {
    "path": "supabase/functions/analyze-call/handler.ts",
-   "lines": 153,
+   "lines": 142,
    "exports": [
     "const handler"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -159645,19 +159678,19 @@
    "path": "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
    "lines": 101,
    "is_test": true,
-   "doc": "Etapa 234 — resiliência de analyze-call com o provedor de IA fora do ar. Prova que timeout vira 503 AI_UNAVAILABLE, 4xx/5xx vira 503 AI_SERVICE_UNAVAILABLE e corpo quebrado vira 500 INTERNAL_ERROR — sempre sem gravar nada.",
+   "doc": "Etapa 234 — resiliência de analyze-call com o provedor de IA fora do ar. Prova que timeout, 4xx e 5xx viram 503 AI_UNAVAILABLE e corpo quebrado vira 500 INTERNAL_ERROR — sempre sem gravar nada.",
    "tests": [
     "analyze-call: caminho feliz devolve a analise estruturada",
     "analyze-call: IA sem prazo devolve 503 AI_UNAVAILABLE sem gravar nada",
-    "analyze-call: 500 do provedor devolve 503 AI_SERVICE_UNAVAILABLE",
-    "analyze-call: 429 do provedor devolve 503 AI_SERVICE_UNAVAILABLE",
+    "analyze-call: 500 do provedor devolve 503 AI_UNAVAILABLE",
+    "analyze-call: 429 do provedor devolve 503 AI_UNAVAILABLE",
     "analyze-call: corpo invalido do provedor devolve 500 INTERNAL_ERROR"
    ],
    "uses_service_role": true
   },
   "supabase/functions/analyze-contact-profile/handler.ts": {
    "path": "supabase/functions/analyze-contact-profile/handler.ts",
-   "lines": 114,
+   "lines": 105,
    "exports": [
     "function handler"
    ],
@@ -159695,7 +159728,6 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -159766,7 +159798,7 @@
   },
   "supabase/functions/analyze-live-utterance/handler.ts": {
    "path": "supabase/functions/analyze-live-utterance/handler.ts",
-   "lines": 239,
+   "lines": 234,
    "exports": [
     "function handler"
    ],
@@ -159816,7 +159848,6 @@
     "check_rate_limit"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -159898,7 +159929,7 @@
   },
   "supabase/functions/analyze-sentiment/handler.ts": {
    "path": "supabase/functions/analyze-sentiment/handler.ts",
-   "lines": 108,
+   "lines": 99,
    "exports": [
     "function handler"
    ],
@@ -159912,7 +159943,6 @@
     "ligacao_ouvivel"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -160248,7 +160278,7 @@
   },
   "supabase/functions/auto-scorecard/index.ts": {
    "path": "supabase/functions/auto-scorecard/index.ts",
-   "lines": 259,
+   "lines": 243,
    "exports": [
     "const handler"
    ],
@@ -160308,7 +160338,6 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -160627,7 +160656,7 @@
   },
   "supabase/functions/chatbot-respond/index.ts": {
    "path": "supabase/functions/chatbot-respond/index.ts",
-   "lines": 298,
+   "lines": 277,
    "exports": [
     "function handler"
    ],
@@ -160693,12 +160722,10 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
-    "DEEPSEEK_API_KEY não configurada",
     "Resposta sem tool call"
    ],
    "params": [
@@ -162141,7 +162168,7 @@
   },
   "supabase/functions/detect-key-moments/index.ts": {
    "path": "supabase/functions/detect-key-moments/index.ts",
-   "lines": 199,
+   "lines": 166,
    "tables": [
     {
      "table": "call_key_moments",
@@ -162149,7 +162176,6 @@
     }
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -162705,7 +162731,7 @@
   },
   "supabase/functions/extract-crm-fields/handler.ts": {
    "path": "supabase/functions/extract-crm-fields/handler.ts",
-   "lines": 181,
+   "lines": 161,
    "exports": [
     "function handler"
    ],
@@ -162730,7 +162756,6 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -162990,7 +163015,7 @@
   },
   "supabase/functions/generate-coaching/handler.ts": {
    "path": "supabase/functions/generate-coaching/handler.ts",
-   "lines": 297,
+   "lines": 279,
    "exports": [
     "function handler"
    ],
@@ -163048,7 +163073,6 @@
     "is_admin_user"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -163326,7 +163350,7 @@
   },
   "supabase/functions/generate-meeting-summary/index.ts": {
    "path": "supabase/functions/generate-meeting-summary/index.ts",
-   "lines": 308,
+   "lines": 278,
    "tables": [
     {
      "table": "call_sessions",
@@ -163343,10 +163367,6 @@
     {
      "table": "meeting_summaries",
      "op": "upsert"
-    },
-    {
-     "table": "meeting_summaries",
-     "op": "update"
     },
     {
      "table": "meeting_summaries",
@@ -163381,7 +163401,6 @@
     "ligacao_ouvivel"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -163544,11 +163563,6 @@
     },
     {
      "field": "status",
-     "value": "failed",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
      "value": "completed",
      "kind": "escreve"
     },
@@ -163612,12 +163626,11 @@
   },
   "supabase/functions/generate-summary/handler.ts": {
    "path": "supabase/functions/generate-summary/handler.ts",
-   "lines": 105,
+   "lines": 95,
    "exports": [
     "function handler"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -164716,12 +164729,11 @@
   },
   "supabase/functions/realtime-analysis/handler.ts": {
    "path": "supabase/functions/realtime-analysis/handler.ts",
-   "lines": 109,
+   "lines": 95,
    "exports": [
     "function handler"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -165189,7 +165201,7 @@
   },
   "supabase/functions/score-call/index.ts": {
    "path": "supabase/functions/score-call/index.ts",
-   "lines": 157,
+   "lines": 150,
    "exports": [
     "function computeWeightedTotal"
    ],
@@ -165236,7 +165248,6 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -166969,7 +166980,7 @@
   },
   "supabase/functions/voip-diagnostic-voice-qa/index.ts": {
    "path": "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-   "lines": 206,
+   "lines": 186,
    "exports": [
     "interface VoiceQAResponse"
    ],
@@ -167005,7 +167016,6 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -167125,7 +167135,7 @@
   },
   "supabase/functions/voip-executive-narrative/index.ts": {
    "path": "supabase/functions/voip-executive-narrative/index.ts",
-   "lines": 192,
+   "lines": 177,
    "exports": [
     "interface ExecKpis",
     "interface ExecutiveNarrativeResponse",
@@ -167163,7 +167173,6 @@
     ]
    },
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -169242,12 +169251,11 @@
   },
   "supabase/functions/whatsapp-rewrite/handler.ts": {
    "path": "supabase/functions/whatsapp-rewrite/handler.ts",
-   "lines": 146,
+   "lines": 119,
    "exports": [
     "function handler"
    ],
    "env": [
-    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -172256,7 +172264,7 @@
   },
   "tests/e2e/auth.spec.ts": {
    "path": "tests/e2e/auth.spec.ts",
-   "lines": 47,
+   "lines": 49,
    "is_test": true,
    "tests": [
     "Authentication Flow",
@@ -172329,7 +172337,7 @@
   },
   "tests/e2e/screenshots.spec.ts": {
    "path": "tests/e2e/screenshots.spec.ts",
-   "lines": 286,
+   "lines": 287,
    "is_test": true,
    "tests": [
     "Etapa 270/271 — telas internas em largura de celular",
@@ -172338,7 +172346,7 @@
   },
   "tests/e2e/teclado.spec.ts": {
    "path": "tests/e2e/teclado.spec.ts",
-   "lines": 340,
+   "lines": 341,
    "is_test": true,
    "params": [
     {
@@ -172347,7 +172355,7 @@
     },
     {
      "name": "ROTA_DISCADOR",
-     "value": "'/'"
+     "value": "'/discador'"
     }
    ],
    "rule_comments": [
@@ -172492,8 +172500,11 @@
   },
   "tests/e2e/legado/dashboard.spec.ts": {
    "path": "tests/e2e/legado/dashboard.spec.ts",
-   "lines": 43,
+   "lines": 46,
    "is_test": true,
+   "rule_comments": [
+    "o /* protegido. A regra de sessao se mede numa tela interna."
+   ],
    "tests": [
     "Dashboard",
     "sem sessao redireciona para /login",
@@ -172558,10 +172569,123 @@
   }
  },
  "git": {
-  "sha": "40a0de23cca1eb7f08e460c152edf01c65e6bc21",
+  "sha": "0990304c313ef7799a58bbb907ba6e9e10cb856b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0990304",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ia): liga a reserva e o teto do dia nas 16 funcoes que ficaram de fora (#1064)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/components/calls/ActiveCallBar.tsx",
+     "src/components/contacts/ContactDetailSheet.tsx",
+     "src/components/network/ExecutiveSummaryDialog.tsx",
+     "src/components/network/VoipVoiceQAPanel.tsx",
+     "src/hooks/__tests__/useLiveAssist.coverage.test.tsx",
+     "src/hooks/__tests__/useScorecards.coverage.test.tsx",
+     "src/hooks/useChatbot.ts",
+     "src/hooks/useCoaching.ts",
+     "src/hooks/useLiveAssist.ts",
+     "src/hooks/useMeetingSummary.ts",
+     "src/hooks/useRecordings.ts",
+     "src/hooks/useScorecards.ts",
+     "src/hooks/useVoipExecutiveNarrative.ts",
+     "src/hooks/useWhatsappRewrite.ts",
+     "src/lib/__tests__/edgeError.test.ts",
+     "src/lib/edgeError.ts",
+     "supabase/functions/_shared/ai-gateway_test.ts",
+     "supabase/functions/analyze-call/__tests__/upstream-falha.test.ts",
+     "supabase/functions/analyze-call/handler.ts",
+     "supabase/functions/analyze-contact-profile/handler.ts",
+     "supabase/functions/analyze-live-utterance/handler.ts",
+     "supabase/functions/analyze-sentiment/handler.ts",
+     "supabase/functions/auto-scorecard/__tests__/upstream-falha.test.ts",
+     "supabase/functions/auto-scorecard/index.ts",
+     "supabase/functions/chatbot-respond/__tests__/upstream-falha.test.ts",
+     "supabase/functions/chatbot-respond/index.ts",
+     "supabase/functions/detect-key-moments/index.ts",
+     "supabase/functions/extract-crm-fields/handler.ts",
+     "supabase/functions/generate-coaching/handler.ts",
+     "supabase/functions/generate-meeting-summary/index.ts",
+     "supabase/functions/generate-summary/handler.ts",
+     "supabase/functions/realtime-analysis/handler.ts",
+     "supabase/functions/score-call/index.ts",
+     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
+     "supabase/functions/voip-executive-narrative/index.ts",
+     "supabase/functions/whatsapp-rewrite/handler.ts"
+    ]
+   },
+   {
+    "sha": "64394d6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(realtime): canal nomeado por instancia para o hook nao colidir quando monta duas vezes (E527 2, 3 e 4) (#1070)",
+    "files": [
+     "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
+     "src/hooks/__tests__/useCrmFieldSuggestions.coverage.test.tsx",
+     "src/hooks/__tests__/useRingtoneSettings.test.tsx",
+     "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx",
+     "src/hooks/useAchievementNotifications.ts",
+     "src/hooks/useActiveCallsRealtime.ts",
+     "src/hooks/useAlerts.ts",
+     "src/hooks/useCoaching.ts",
+     "src/hooks/useConversations.ts",
+     "src/hooks/useCrmFieldSuggestions.ts",
+     "src/hooks/useDeals.ts",
+     "src/hooks/useHoldSoundAlert.ts",
+     "src/hooks/useLiveAssist.ts",
+     "src/hooks/useNotifications.ts",
+     "src/hooks/useRingtoneSettings.ts",
+     "src/hooks/useSecurityAlertNotifications.ts",
+     "src/hooks/useSecurityNotifications.ts",
+     "src/hooks/useSupervisorPanel.ts"
+    ]
+   },
+   {
+    "sha": "4e3c891",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(layout): botões do topo de Contatos cabem na tela do celular (#1071)",
+    "files": [
+     "src/pages/Contacts.tsx"
+    ]
+   },
+   {
+    "sha": "d60b815",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(seo): landing na raiz e o teste E2E mede a sessao em tela interna (achado 39) (#1061)",
+    "files": [
+     "src/components/dashboard/ActiveCallsRealtime.tsx",
+     "src/components/dashboard/SortableWidget.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/CommandPalette.tsx",
+     "src/components/layout/MobileBottomNav.tsx",
+     "src/components/layout/NeonPageHeader.tsx",
+     "src/components/navigation/BackButton.tsx",
+     "src/lib/route-prefetch.ts",
+     "src/pages/AuditLogs.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/NotFound.tsx",
+     "src/pages/Onboarding.tsx",
+     "src/pages/Unauthorized.tsx",
+     "src/pages/VerifyEmail.tsx",
+     "src/pages/admin/SecurityAuditDashboard.tsx",
+     "src/pages/marketing/MarketingLayout.tsx",
+     "src/pages/marketing/__tests__/MarketingLayout.menu.test.tsx",
+     "src/routes/__tests__/protectedRoutes.roles.test.tsx",
+     "src/routes/__tests__/publicRoutes.raiz.test.ts",
+     "src/routes/protectedRoutes.tsx",
+     "src/routes/publicRoutes.tsx",
+     "tests/e2e/auth.spec.ts",
+     "tests/e2e/legado/dashboard.spec.ts",
+     "tests/e2e/screenshots.spec.ts",
+     "tests/e2e/teclado.spec.ts"
+    ]
+   },
    {
     "sha": "40a0de2",
     "date": "2026-12-31",
@@ -172854,324 +172978,11 @@
      "src/pages/__tests__/Contacts.ligar.test.tsx",
      "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx"
     ]
-   },
-   {
-    "sha": "7cb02ae",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "perf(hooks): bloqueios e espera derivam em useMemo (E527 46 e 47) (#1051)",
-    "files": [
-     "src/hooks/useBlockedAccessLogs.ts",
-     "src/hooks/useHoldMetrics.ts",
-     "src/pages/HoldMetrics.tsx"
-    ]
-   },
-   {
-    "sha": "bcf1a0c",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(chamada): relogio da duracao sai do estado global (E527 50) (#1050)",
-    "files": [
-     "src/components/calls/ActiveCallBar.tsx",
-     "src/components/calls/ConferenceSection.tsx",
-     "src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx",
-     "src/hooks/useDuracaoDaChamada.ts",
-     "src/hooks/useMultiChannelCall.ts",
-     "src/pages/PhoneDialer.tsx"
-    ]
-   },
-   {
-    "sha": "36057a8",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(videoconferencia): so abre link de reuniao http(s) (E527 53) (#1048)",
-    "files": [
-     "src/pages/VideoConference.tsx",
-     "src/pages/__tests__/VideoConference.duploClique.test.tsx"
-    ]
-   },
-   {
-    "sha": "d162079",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): nome acessivel nos 42 switches e texto secundario legivel no tema escuro (#1039)",
-    "files": [
-     "src/components/accounts/ChurnSignalsPanel.tsx",
-     "src/components/admin/extensions/BulkActionsBar.tsx",
-     "src/components/admin/extensions/BulkAssignTrunkDialog.tsx",
-     "src/components/admin/extensions/ExtensionAuditTimeline.tsx",
-     "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
-     "src/components/admin/extensions/ExtensionStatusBadge.tsx",
-     "src/components/admin/extensions/ExtensionsTable.tsx",
-     "src/components/admin/extensions/HealthScoreBadge.tsx",
-     "src/components/admin/extensions/StatCard.tsx",
-     "src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx",
-     "src/components/admin/ldap/LDAPConfigTab.tsx",
-     "src/components/admin/ldap/LDAPLogsTab.tsx",
-     "src/components/admin/voip/TrunkAssignmentsTab.tsx",
-     "src/components/admin/voip/TrunkHealthHistoryDrawer.tsx",
-     "src/components/admin/voip/TrunkMetricsTab.tsx",
-     "src/components/admin/webhook-health/EndpointList.tsx",
-     "src/components/agent/WhisperNotification.tsx",
-     "src/components/ai/AICallAnalysis.tsx",
-     "src/components/ai/CallSimulation.tsx",
-     "src/components/ai/LiveCallAnalysis.tsx",
-     "src/components/ai/live-call/InsightPanels.tsx",
-     "src/components/ai/live-call/TranscriptPreview.tsx",
-     "src/components/ai/live-call/types.tsx",
-     "src/components/alerts/AlertStatsCards.tsx",
-     "src/components/alerts/CallAlertsList.tsx",
-     "src/components/alerts/ContactAlertsList.tsx",
-     "src/components/auth/LoginBranding.tsx",
-     "src/components/auth/PasswordStrength.tsx",
-     "src/components/auth/ProtectedRoute.tsx",
-     "src/components/auth/ReauthDialog.tsx",
-     "src/components/blf/BlfLampCard.tsx",
-     "src/components/blf/BlfSummaryBar.tsx",
-     "src/components/call-history/CallDetailDialog.tsx",
-     "src/components/call-history/CallSessionsList.tsx",
-     "src/components/callbacks/ScheduleCallbackDialog.tsx",
-     "src/components/callbacks/ScheduledCallbacksList.tsx",
-     "src/components/calls/ActiveCallBar.tsx",
-     "src/components/calls/ActiveCallsIndicator.tsx",
-     "src/components/calls/CrmSuggestionsCard.tsx",
-     "src/components/calls/HoldReminderSettings.tsx",
-     "src/components/calls/MeetingSummaryCard.tsx",
-     "src/components/calls/NetworkStatusBadge.tsx",
-     "src/components/calls/NextBestActionPanel.tsx",
-     "src/components/calls/SipConnectionStatus.tsx",
-     "src/components/calls/VoipQualityIndicator.tsx",
-     "src/components/calls/live-transcription/TranscriptList.tsx",
-     "src/components/calls/live-transcription/TranscriptionHeader.tsx",
-     "src/components/calls/softphone/ActiveCallDisplay.tsx",
-     "src/components/calls/softphone/DialpadTab.tsx",
-     "src/components/calls/softphone/HeaderDropdowns.tsx",
-     "src/components/calls/softphone/TabContents.tsx",
-     "src/components/calls/softphone/constants.tsx",
-     "src/components/chat-widget/ChatConversation.tsx",
-     "src/components/coaching/CoachingCopilotCard.tsx",
-     "src/components/coaching/CoachingPanel.tsx",
-     "src/components/compliance/ComplianceRulesPanel.tsx",
-     "src/components/compliance/ComplianceSettings.tsx",
-     "src/components/compliance/DNCImportLogs.tsx",
-     "src/components/compliance/HolidaysManager.tsx",
-     "src/components/compliance/calling-hours/StatusCheckCard.tsx",
-     "src/components/compliance/dnc/DNCStats.tsx",
-     "src/components/contacts/ContactAlertsDropdown.tsx",
-     "src/components/contacts/ContactCard.tsx",
-     "src/components/contacts/ContactDetailSheet.tsx",
-     "src/components/contacts/ContactFilters.tsx",
-     "src/components/contacts/ContactHistoryTab.tsx",
-     "src/components/contacts/ContactProfileTab.tsx",
-     "src/components/contacts/CustomerJourneyTimeline.tsx",
-     "src/components/conversation-intelligence/BattleCardAlert.tsx",
-     "src/components/conversation-intelligence/CallPlayerWithTranscript.tsx",
-     "src/components/conversation-intelligence/CoachingTimeline.tsx",
-     "src/components/conversation-intelligence/HighlightedSnippet.tsx",
-     "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
-     "src/components/conversation-intelligence/LiveSentimentGraph.tsx",
-     "src/components/conversation-intelligence/TalkRatioChart.tsx",
-     "src/components/dashboard/ActiveCallsRealtime.tsx",
-     "src/components/dashboard/AgentsList.tsx",
-     "src/components/dashboard/DashboardGoalsSettings.tsx",
-     "src/components/dashboard/GoalViolationsHistory.tsx",
-     "src/components/dashboard/HoldTrendChart.tsx",
-     "src/components/dashboard/QueueStatus.tsx",
-     "src/components/dashboard/RecentCalls.tsx",
-     "src/components/dashboard/StatsCard.tsx",
-     "src/components/dashboard/SystemIntegrityDashboard.tsx",
-     "src/components/dashboard/WidgetLibrary.tsx",
-     "src/components/dialer/AddContactsDialog.tsx",
-     "src/components/dialer/CreateCampaignDialog.tsx",
-     "src/components/dialer/DialerControlPanel.tsx",
-     "src/components/dialer/PredictiveDialerPanel.tsx",
-     "src/components/dialer/phone/FavoriteTagMenu.tsx",
-     "src/components/dialer/phone/PhoneCallScreen.tsx",
-     "src/components/dialer/phone/PhoneQuickAccess.tsx",
-     "src/components/dialer/phone/RemoteOriginNotice.tsx",
-     "src/components/dialer/phone/SyncHistoryPanel.tsx",
-     "src/components/executive/AgentAssistDashboardCard.tsx",
-     "src/components/executive/ConversationIntelligenceCard.tsx",
-     "src/components/executive/DealPipelineTrendCard.tsx",
-     "src/components/executive/ForecastCard.tsx",
-     "src/components/executive/GoalsComparisonSection.tsx",
-     "src/components/executive/KPICards.tsx",
-     "src/components/executive/MeetingSummaryDashboardCard.tsx",
-     "src/components/executive/MultilingualDashboardCard.tsx",
-     "src/components/executive/OmnichannelCard.tsx",
-     "src/components/executive/OutboundComplianceCard.tsx",
-     "src/components/executive/PendingFollowupsCard.tsx",
-     "src/components/executive/QualityTrunkDashboard.tsx",
-     "src/components/executive/RealtimeQualityDashboard.tsx",
-     "src/components/executive/VoipInfrastructureTab.tsx",
-     "src/components/executive/VolumeForecastCard.tsx",
-     "src/components/financial/AgentFinancialLeaderboard.tsx",
-     "src/components/gamification/AchievementCelebration.tsx",
-     "src/components/gamification/AgentGoalsProgress.tsx",
-     "src/components/gamification/BadgeCard.tsx",
-     "src/components/gamification/BadgesShowcase.tsx",
-     "src/components/gamification/GamificationDashboard.tsx",
-     "src/components/gamification/WeeklyRanking.tsx",
-     "src/components/hold-alerts/HoldAlertStatsCards.tsx",
-     "src/components/hold-alerts/HoldAlertsTable.tsx",
-     "src/components/knowledge/ArticleHistoryCard.tsx",
-     "src/components/layout/AppLayout.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/components/layout/CommandPalette.tsx",
-     "src/components/layout/MobileBottomNav.tsx",
-     "src/components/layout/NeonPageHeader.tsx",
-     "src/components/layout/OnboardingWizard.tsx",
-     "src/components/network/AgentQualityRanking.tsx",
-     "src/components/network/AnomalyDetectionCard.tsx",
-     "src/components/network/CapacityForecastChart.tsx",
-     "src/components/network/ExecutiveSummaryDialog.tsx",
-     "src/components/network/QualityAlertsCard.tsx",
-     "src/components/network/QualityAlertsSummaryCard.tsx",
-     "src/components/network/QualityForecastCard.tsx",
-     "src/components/network/QualityHeatmap.tsx",
-     "src/components/network/RecommendationHistoryDrawer.tsx",
-     "src/components/network/RecommendationInsightsCard.tsx",
-     "src/components/network/SlaReportCards.tsx",
-     "src/components/network/VoipHealthScoreCard.tsx",
-     "src/components/network/VoipRecommendationsPanel.tsx",
-     "src/components/network/VoipVoiceQAPanel.tsx",
-     "src/components/network/WhatIfSimulatorDialog.tsx",
-     "src/components/notification-center/NotificationList.tsx",
-     "src/components/notification-center/constants.ts",
-     "src/components/notifications/UnifiedNotificationDropdown.tsx",
-     "src/components/park/ParkOrbitCard.tsx",
-     "src/components/queue-alerts/AbandonmentRateCard.tsx",
-     "src/components/queue-alerts/ServiceLevelCard.tsx",
-     "src/components/queue-alerts/StatusToggleCard.tsx",
-     "src/components/queue-alerts/WaitTimeThresholdCard.tsx",
-     "src/components/queue/QueueGoalsTab.tsx",
-     "src/components/queue/QueueMetricsCards.tsx",
-     "src/components/queues/QueueAudioLibrary.tsx",
-     "src/components/ranking/AgentGoalsGrid.tsx",
-     "src/components/ranking/AgentPodium.tsx",
-     "src/components/ranking/AgentRankingTable.tsx",
-     "src/components/ranking/AgentSummaryStats.tsx",
-     "src/components/ranking/PerformanceEvolutionChart.tsx",
-     "src/components/recordings/TranscriptionDialog.tsx",
-     "src/components/security-alerts/AlertsHeader.tsx",
-     "src/components/security-alerts/KpiStrip.tsx",
-     "src/components/security/NotificationPermissionBanner.tsx",
-     "src/components/settings/ChatWidgetSettings.tsx",
-     "src/components/settings/FilaCrmStatus.tsx",
-     "src/components/settings/IntegracoesCrm.tsx",
-     "src/components/settings/ProfileSettings.tsx",
-     "src/components/settings/SystemMaintenancePanel.tsx",
-     "src/components/settings/VoipSettings.tsx",
-     "src/components/supervisor/panel/ActiveCallsList.tsx",
-     "src/components/supervisor/panel/CallActionTabs.tsx",
-     "src/components/supervisor/panel/PanelHeader.tsx",
-     "src/components/supervisor/panel/QueueMetricsGrid.tsx",
-     "src/components/translation/LiveTranslationPanel.tsx",
-     "src/components/ui/badge.tsx",
-     "src/components/ui/button.tsx",
-     "src/components/ui/empty-state.tsx",
-     "src/components/ui/radio-group.tsx",
-     "src/components/voice-security/RedactionLogCard.tsx",
-     "src/components/voice/VoiceAssistantDialog.tsx",
-     "src/index.css",
-     "src/pages/AIAssistant.tsx",
-     "src/pages/AgentAssist.tsx",
-     "src/pages/AlertHistory.tsx",
-     "src/pages/AuditLogs.tsx",
-     "src/pages/BattleCards.tsx",
-     "src/pages/BlfBoard.tsx",
-     "src/pages/Cadences.tsx",
-     "src/pages/CallFlowDesigner.tsx",
-     "src/pages/CallHistory.tsx",
-     "src/pages/CallLibrary.tsx",
-     "src/pages/CallPark.tsx",
-     "src/pages/Calls.tsx",
-     "src/pages/Compliance.tsx",
-     "src/pages/ConcurrencyConflicts.tsx",
-     "src/pages/ContactInsights.tsx",
-     "src/pages/Contacts.tsx",
-     "src/pages/Deals.tsx",
-     "src/pages/ExternalRecordingsImport.tsx",
-     "src/pages/FinancialImpact.tsx",
-     "src/pages/ForgotPassword.tsx",
-     "src/pages/GeoBlocking.tsx",
-     "src/pages/HoldAlertSettings.tsx",
-     "src/pages/HoldAlerts.tsx",
-     "src/pages/HoldMetrics.tsx",
-     "src/pages/HotDesking.tsx",
-     "src/pages/Inbox.tsx",
-     "src/pages/Index.tsx",
-     "src/pages/LDAPSync.tsx",
-     "src/pages/Learning.tsx",
-     "src/pages/Login.tsx",
-     "src/pages/Marketplace.tsx",
-     "src/pages/MeetingSummaries.tsx",
-     "src/pages/MultiDeviceRing.tsx",
-     "src/pages/NetworkDiagnostics.tsx",
-     "src/pages/NotFound.tsx",
-     "src/pages/NumberPorting.tsx",
-     "src/pages/Onboarding.tsx",
-     "src/pages/OutboundCompliance.tsx",
-     "src/pages/Passkeys.tsx",
-     "src/pages/PasswordResetApproval.tsx",
-     "src/pages/Permissions.tsx",
-     "src/pages/PredictiveDialer.tsx",
-     "src/pages/QRProvisioning.tsx",
-     "src/pages/QueueMetricsAlertSettings.tsx",
-     "src/pages/QueueMetricsDashboard.tsx",
-     "src/pages/RateLimitDashboard.tsx",
-     "src/pages/Recordings.tsx",
-     "src/pages/Register.tsx",
-     "src/pages/Reports.tsx",
-     "src/pages/ResetPassword.tsx",
-     "src/pages/Roles.tsx",
-     "src/pages/RoutingRules.tsx",
-     "src/pages/SLAPolicies.tsx",
-     "src/pages/Scorecards.tsx",
-     "src/pages/SecurityDashboard.tsx",
-     "src/pages/SecurityMonitoring.tsx",
-     "src/pages/SecurityReport.tsx",
-     "src/pages/SessionManagement.tsx",
-     "src/pages/Settings.tsx",
-     "src/pages/ShiftSwapSuggestions.tsx",
-     "src/pages/SlaViolations.tsx",
-     "src/pages/Status.tsx",
-     "src/pages/TollFreeNumbers.tsx",
-     "src/pages/TopicDetection.tsx",
-     "src/pages/Trackers.tsx",
-     "src/pages/TranslationCenter.tsx",
-     "src/pages/TwoFactorAuth.tsx",
-     "src/pages/VerifyEmail.tsx",
-     "src/pages/VideoConference.tsx",
-     "src/pages/VirtualFax.tsx",
-     "src/pages/VoiceSecurity.tsx",
-     "src/pages/Voicemail.tsx",
-     "src/pages/admin/ExtensionsAdmin.tsx",
-     "src/pages/admin/SecurityAuditDashboard.tsx",
-     "src/pages/admin/SloDashboard.tsx",
-     "src/pages/admin/VoiceQuality.tsx",
-     "src/pages/admin/VoipTrunksAdmin.tsx",
-     "src/pages/admin/database-health/BloatCard.tsx",
-     "src/pages/admin/database-health/CronHealthCard.tsx",
-     "src/pages/admin/database-health/DropAuditCard.tsx",
-     "src/pages/admin/database-health/IdleIndexesCard.tsx",
-     "src/pages/admin/database-health/IndexUsageCard.tsx",
-     "src/pages/admin/database-health/SlowQueriesCard.tsx",
-     "src/pages/call-analytics/SentimentBreakdown.tsx",
-     "src/pages/marketing/Landing.tsx",
-     "src/pages/marketing/MarketingLayout.tsx",
-     "src/pages/marketing/Pricing.tsx",
-     "src/pages/marketing/VsThreeCPlus.tsx",
-     "src/pages/roles/RoleAuditTrail.tsx",
-     "src/pages/two-factor/DevicesCard.tsx",
-     "src/pages/two-factor/SmsCard.tsx",
-     "tailwind.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
-    "src/pages/HoldMetrics.tsx",
+    "src/pages/Index.tsx",
     3
    ],
    [
@@ -173179,63 +172990,19 @@
     3
    ],
    [
-    "src/pages/Index.tsx",
-    3
-   ],
-   [
-    "src/hooks/useExecutiveDashboard.ts",
+    "src/hooks/useCoaching.ts",
     2
    ],
    [
-    "src/hooks/useHoldMetrics.ts",
+    "src/hooks/useLiveAssist.ts",
     2
    ],
    [
-    "src/pages/SecurityMonitoring.tsx",
+    "src/hooks/useAlerts.ts",
     2
    ],
    [
-    "src/components/calls/softphone/ActiveCallDisplay.tsx",
-    2
-   ],
-   [
-    "docs/garimpo/INVENTARIO.md",
-    2
-   ],
-   [
-    "src/components/supervisor/panel/QueueMetricsGrid.tsx",
-    2
-   ],
-   [
-    "src/components/layout/AppLayout.tsx",
-    2
-   ],
-   [
-    "src/components/gamification/AgentGoalsProgress.tsx",
-    2
-   ],
-   [
-    "src/components/gamification/BadgeCard.tsx",
-    2
-   ],
-   [
-    "src/components/gamification/GamificationDashboard.tsx",
-    2
-   ],
-   [
-    "src/components/gamification/WeeklyRanking.tsx",
-    2
-   ],
-   [
-    "src/components/contacts/CustomerJourneyTimeline.tsx",
-    2
-   ],
-   [
-    "src/components/call-history/CallSessionsList.tsx",
-    2
-   ],
-   [
-    "src/components/calls/ActiveCallsIndicator.tsx",
+    "src/pages/Contacts.tsx",
     2
    ],
    [
@@ -173243,12 +173010,56 @@
     2
    ],
    [
-    "src/pages/VoiceSecurity.tsx",
+    "src/pages/NotFound.tsx",
     2
    ],
    [
-    "src/pages/AlertHistory.tsx",
+    "src/hooks/useExecutiveDashboard.ts",
     2
+   ],
+   [
+    "docs/garimpo/INVENTARIO.md",
+    2
+   ],
+   [
+    "docs/edge-functions/README.md",
+    1
+   ],
+   [
+    "src/components/calls/ActiveCallBar.tsx",
+    1
+   ],
+   [
+    "src/components/contacts/ContactDetailSheet.tsx",
+    1
+   ],
+   [
+    "src/components/network/ExecutiveSummaryDialog.tsx",
+    1
+   ],
+   [
+    "src/components/network/VoipVoiceQAPanel.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useLiveAssist.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/__tests__/useScorecards.coverage.test.tsx",
+    1
+   ],
+   [
+    "src/hooks/useChatbot.ts",
+    1
+   ],
+   [
+    "src/hooks/useMeetingSummary.ts",
+    1
+   ],
+   [
+    "src/hooks/useRecordings.ts",
+    1
    ]
   ]
  }

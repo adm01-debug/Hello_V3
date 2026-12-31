@@ -955,7 +955,7 @@
     "ActiveCallBar"
    ],
    "export_default": null,
-   "linhas": 400,
+   "linhas": 401,
    "dominio": "components/calls",
    "hooks_locais": [
     "useCallContext",
@@ -1668,7 +1668,7 @@
     "ContactDetailSheet"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 133,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useAuditLog",
@@ -1909,7 +1909,7 @@
     "ActiveCallsRealtime"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 126,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useActiveCallsRealtime"
@@ -2038,7 +2038,7 @@
     "SortableWidget"
    ],
    "export_default": null,
-   "linhas": 67,
+   "linhas": 69,
    "dominio": "components/dashboard",
    "hooks_locais": [],
    "tabelas": [],
@@ -2909,12 +2909,12 @@
     "NeonPageHeader"
    ],
    "export_default": null,
-   "linhas": 40,
+   "linhas": 45,
    "dominio": "components/layout",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 53,
+   "usado_por": 54,
    "orfao": false
   },
   {
@@ -6121,7 +6121,7 @@
     "Contacts"
    ],
    "export_default": "Contacts",
-   "linhas": 421,
+   "linhas": 419,
    "dominio": "pages",
    "hooks_locais": [
     "useContacts",
@@ -6371,7 +6371,7 @@
     "Index"
    ],
    "export_default": "Index",
-   "linhas": 199,
+   "linhas": 200,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -6501,7 +6501,7 @@
     "MarketingLayout"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 189,
    "dominio": "pages/marketing",
    "hooks_locais": [],
    "tabelas": [],

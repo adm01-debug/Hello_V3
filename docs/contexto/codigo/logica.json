@@ -1250,12 +1250,13 @@
     "EdgeErrorKind",
     "ParsedEdgeError",
     "kindFromStatus",
+    "motivoDaEdge",
     "parseEdgeError",
     "parseEdgeErrorFromContext",
     "parseEdgeErrorResponse"
    ],
    "export_default": null,
-   "linhas": 186,
+   "linhas": 196,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1264,10 +1265,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 16,
    "usado_por_modulos": [
     "components/calls",
     "components/coaching",
+    "components/contacts",
+    "components/network",
     "hooks",
     "lib",
     "lib/recordings"

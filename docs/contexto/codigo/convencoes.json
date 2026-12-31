@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (619)",
+   "co-localizado (__tests__) (620)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(paineis): metas, espera, webhook e limite voltam a mostrar o que perderam (#1076)",
-   "feat(ligacao): comando de voz silencia, reativa e encerra (#1082)",
-   "docs(auditoria): segunda passada dos descartes (#1081)",
-   "fix(supervisor): tendencia do dia por hora e escolha dos sons de alerta (#1079)",
-   "feat(retornos): aviso no cabecalho quando chega a hora de ligar de volta (#1080)"
+   "fix(ia): liga a reserva e o teto do dia nas 16 funcoes que ficaram de fora (#1064)",
+   "fix(realtime): canal nomeado por instancia para o hook nao colidir quando monta duas vezes (E527 2, 3 e 4) (#1070)",
+   "fix(layout): botões do topo de Contatos cabem na tela do celular (#1071)",
+   "fix(seo): landing na raiz e o teste E2E mede a sessao em tela interna (achado 39) (#1061)",
+   "fix(paineis): metas, espera, webhook e limite voltam a mostrar o que perderam (#1076)"
   ]
  },
  "pr_template": null,

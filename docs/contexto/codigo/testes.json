@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 774,
+ "total": 775,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 637
+  "unit": 638
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 619
+   "arquivos": 620
   },
   {
    "padrao": "tests/",
@@ -1039,7 +1039,7 @@
   {
    "arquivo": "src/hooks/__tests__/useAchievementNotifications.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 165,
+   "linhas": 166,
    "testa": [
     "src/hooks/useAchievementNotifications.ts"
    ],
@@ -1922,12 +1922,12 @@
   {
    "arquivo": "src/hooks/__tests__/useLiveAssist.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 155,
+   "linhas": 172,
    "testa": [
     "src/hooks/useLiveAssist.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useLiveSentiment.coverage.test.tsx",
@@ -2348,11 +2348,11 @@
   {
    "arquivo": "src/hooks/__tests__/useScorecards.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 132,
+   "linhas": 141,
    "testa": [
     "src/hooks/useScorecards.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/useScorecards.transicao.test.tsx",
@@ -3142,11 +3142,11 @@
   {
    "arquivo": "src/lib/__tests__/edgeError.test.ts",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 114,
    "testa": [
     "src/lib/edgeError.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/lib/__tests__/entrar.test.ts",
@@ -4260,11 +4260,11 @@
   {
    "arquivo": "src/pages/marketing/__tests__/MarketingLayout.menu.test.tsx",
    "tipo": "unit",
-   "linhas": 23,
+   "linhas": 47,
    "testa": [
     "src/pages/marketing/MarketingLayout.tsx"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/pages/roles/__tests__/RolesViewerLegado.test.tsx",
@@ -4303,6 +4303,15 @@
     "src/routes/protectedRoutes.tsx"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/routes/__tests__/publicRoutes.raiz.test.ts",
+   "tipo": "unit",
+   "linhas": 13,
+   "testa": [
+    "src/routes/publicRoutes.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/test/__mocks__/supabase.ts",
@@ -6125,7 +6134,7 @@
   {
    "arquivo": "tests/e2e/auth.spec.ts",
    "tipo": "e2e",
-   "linhas": 47,
+   "linhas": 49,
    "testa": [],
    "casos": 6
   },
@@ -6160,7 +6169,7 @@
   {
    "arquivo": "tests/e2e/legado/dashboard.spec.ts",
    "tipo": "e2e",
-   "linhas": 43,
+   "linhas": 46,
    "testa": [],
    "casos": 6
   },
@@ -6223,14 +6232,14 @@
   {
    "arquivo": "tests/e2e/screenshots.spec.ts",
    "tipo": "e2e",
-   "linhas": 286,
+   "linhas": 287,
    "testa": [],
    "casos": 2
   },
   {
    "arquivo": "tests/e2e/teclado.spec.ts",
    "tipo": "e2e",
-   "linhas": 340,
+   "linhas": 341,
    "testa": [],
    "casos": 4
   },
@@ -6792,6 +6801,7 @@
   "src/pages/roles/useRoles.ts": 1,
   "src/routes/CallHistoryAlias.tsx": 2,
   "src/routes/protectedRoutes.tsx": 3,
+  "src/routes/publicRoutes.tsx": 1,
   "supabase/functions/_shared/ai-body-schemas.ts": 12,
   "supabase/functions/_shared/allowed-hosts.ts": 1,
   "supabase/functions/_shared/auth.ts": 2,

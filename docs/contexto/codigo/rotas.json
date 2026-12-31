@@ -2,10 +2,10 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 109,
+  "urls": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
-  "itens_menu": 104,
+  "itens_menu": 103,
   "lazy": 122
  },
  "urls": [
@@ -17,140 +17,21 @@
    "lazy": false,
    "tipo": "tela",
    "caminho": "/",
-   "componente": "PhoneDialer",
-   "arquivo": "src/pages/PhoneDialer.tsx",
-   "definida_em": "src/routes/protectedRoutes.tsx",
+   "componente": "Landing",
+   "arquivo": "src/pages/marketing/Landing.tsx",
+   "definida_em": "src/routes/publicRoutes.tsx",
    "hooks": [
-    "useAtalhosChamada",
-    "useAuditLog",
-    "useAuth",
-    "useAuthActions",
-    "useAuthContext",
-    "useAuthProfile",
-    "useAuthSession",
-    "useAuthState",
-    "useCallContext",
-    "useCallHistory",
-    "useCallSession",
-    "useCallTimers",
-    "useCallTransfer",
-    "useCallback",
-    "useContext",
-    "useDNCCompliance",
-    "useDeviceLabel",
-    "useDialerFavorites",
-    "useDuracaoDaChamada",
     "useEffect",
-    "useId",
-    "useLayoutEffect",
-    "useLocation",
-    "useMemo",
-    "useMultiChannelCall",
-    "useMutation",
-    "useNavigate",
-    "usePageTitle",
-    "usePersistedTagFilter",
-    "usePhaseColors",
-    "useQualityTrendAnalyzer",
-    "useQuery",
-    "useQueryClient",
-    "useRef",
-    "useRingtoneSettings",
-    "useSearchParams",
-    "useSipCall",
-    "useSipContext",
-    "useState",
-    "useSyncHistory",
-    "useTrunkUsageReporter",
-    "useVoiceCommand",
-    "useVoicePreferences",
-    "useVoipAutoRemediation",
-    "useVoipQualityMonitor"
+    "useState"
    ],
-   "hooks_locais": [
-    "useAtalhosChamada",
-    "useAuditLog",
-    "useAuth",
-    "useAuthActions",
-    "useAuthContext",
-    "useAuthProfile",
-    "useAuthSession",
-    "useAuthState",
-    "useCallContext",
-    "useCallHistory",
-    "useCallSession",
-    "useCallTimers",
-    "useCallTransfer",
-    "useDNCCompliance",
-    "useDeviceLabel",
-    "useDialerFavorites",
-    "useDuracaoDaChamada",
-    "useMultiChannelCall",
-    "usePageTitle",
-    "usePersistedTagFilter",
-    "usePhaseColors",
-    "useQualityTrendAnalyzer",
-    "useRingtoneSettings",
-    "useSipCall",
-    "useSipContext",
-    "useSyncHistory",
-    "useTrunkUsageReporter",
-    "useVoiceCommand",
-    "useVoicePreferences",
-    "useVoipAutoRemediation",
-    "useVoipQualityMonitor"
-   ],
-   "tabelas": [
-    "agents",
-    "call_analyses",
-    "call_quality_metrics",
-    "call_sessions",
-    "call_summaries",
-    "call_transcriptions",
-    "call_transcripts_searchable",
-    "calling_hours_config",
-    "compliance_settings",
-    "consent_history",
-    "dialer_favorites",
-    "dnc_list",
-    "hold_events",
-    "user_profiles",
-    "user_roles",
-    "voip_quality_alerts",
-    "voip_recommendation_actions"
-   ],
-   "rpcs": [
-    "add_to_dnc",
-    "check_calling_hours",
-    "check_dnc",
-    "get_call_history_with_summaries",
-    "log_audit_event",
-    "record_trunk_usage",
-    "reorder_dialer_favorites"
-   ],
-   "edges": [
-    "analyze-talk-ratio",
-    "detect-key-moments",
-    "generate-meeting-summary",
-    "login-attempt",
-    "sip-config",
-    "turn-credentials",
-    "voice-command",
-    "voice-transcribe"
-   ],
-   "canais_realtime": [
-    "ringtone-profile-${userId}"
-   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
    "flags": [],
-   "papeis": [
-    "button",
-    "dialog",
-    "group",
-    "status",
-    "tab",
-    "user"
-   ],
-   "arquivos_puxados": 86
+   "papeis": [],
+   "arquivos_puxados": 6
   },
   {
    "protegida": false,
@@ -417,6 +298,7 @@
     "usePageTitle",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useSearchParams",
     "useSecurityAlertNotifications",
     "useState",
@@ -444,7 +326,7 @@
    ],
    "edges": [],
    "canais_realtime": [
-    "admin-security-alerts"
+    "admin-security-alerts-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [
@@ -698,6 +580,7 @@
     "usePageTitle",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useState"
    ],
    "hooks_locais": [
@@ -715,7 +598,7 @@
     "analyze-live-utterance"
    ],
    "canais_realtime": [
-    "live-assist-${callSessionId}"
+    "live-assist-${callSessionId}-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [
@@ -850,8 +733,8 @@
     "login-attempt"
    ],
    "canais_realtime": [
-    "alerts_page_calls",
-    "alerts_page_contacts"
+    "alerts_page_calls-${idInstancia.current}",
+    "alerts_page_contacts-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [
@@ -1730,7 +1613,7 @@
    ],
    "canais_realtime": [
     "agents-status-${Date.now()}-${Math.random().toString(36).slice(2, 8)}",
-    "coaching-updates"
+    "coaching-updates-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [
@@ -1930,7 +1813,7 @@
     "searchbox",
     "status"
    ],
-   "arquivos_puxados": 48
+   "arquivos_puxados": 50
   },
   {
    "protegida": false,
@@ -2074,13 +1957,13 @@
    ],
    "canais_realtime": [
     "${CHANNEL_SCHEDULED_CALLBACKS_CHANGES}-${idInstancia.current}",
-    "active-calls-realtime",
+    "active-calls-realtime-${idInstancia.current}",
     "agent-bargein-${agentName}",
     "agent-whispers-${agentName}",
     "critical-alerts-notifications",
-    "hold-sound-settings",
+    "hold-sound-settings-${idInstancia.current}",
     "hold-trend-realtime",
-    "supervisor-panel-updates",
+    "supervisor-panel-updates-${idInstancia.current}",
     "whisper-history-${selectedCall.id}"
    ],
    "flags": [],
@@ -2129,7 +2012,7 @@
     "compute-deal-health"
    ],
    "canais_realtime": [
-    "deals-rt"
+    "deals-rt-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [],
@@ -2296,6 +2179,149 @@
    "indice": false,
    "lazy": false,
    "tipo": "tela",
+   "caminho": "/discador",
+   "componente": "PhoneDialer",
+   "arquivo": "src/pages/PhoneDialer.tsx",
+   "definida_em": "src/routes/protectedRoutes.tsx",
+   "hooks": [
+    "useAtalhosChamada",
+    "useAuditLog",
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
+    "useCallContext",
+    "useCallHistory",
+    "useCallSession",
+    "useCallTimers",
+    "useCallTransfer",
+    "useCallback",
+    "useContext",
+    "useDNCCompliance",
+    "useDeviceLabel",
+    "useDialerFavorites",
+    "useDuracaoDaChamada",
+    "useEffect",
+    "useId",
+    "useLayoutEffect",
+    "useLocation",
+    "useMemo",
+    "useMultiChannelCall",
+    "useMutation",
+    "useNavigate",
+    "usePageTitle",
+    "usePersistedTagFilter",
+    "usePhaseColors",
+    "useQualityTrendAnalyzer",
+    "useQuery",
+    "useQueryClient",
+    "useRef",
+    "useRingtoneSettings",
+    "useSearchParams",
+    "useSipCall",
+    "useSipContext",
+    "useState",
+    "useSyncHistory",
+    "useTrunkUsageReporter",
+    "useVoiceCommand",
+    "useVoicePreferences",
+    "useVoipAutoRemediation",
+    "useVoipQualityMonitor"
+   ],
+   "hooks_locais": [
+    "useAtalhosChamada",
+    "useAuditLog",
+    "useAuth",
+    "useAuthActions",
+    "useAuthContext",
+    "useAuthProfile",
+    "useAuthSession",
+    "useAuthState",
+    "useCallContext",
+    "useCallHistory",
+    "useCallSession",
+    "useCallTimers",
+    "useCallTransfer",
+    "useDNCCompliance",
+    "useDeviceLabel",
+    "useDialerFavorites",
+    "useDuracaoDaChamada",
+    "useMultiChannelCall",
+    "usePageTitle",
+    "usePersistedTagFilter",
+    "usePhaseColors",
+    "useQualityTrendAnalyzer",
+    "useRingtoneSettings",
+    "useSipCall",
+    "useSipContext",
+    "useSyncHistory",
+    "useTrunkUsageReporter",
+    "useVoiceCommand",
+    "useVoicePreferences",
+    "useVoipAutoRemediation",
+    "useVoipQualityMonitor"
+   ],
+   "tabelas": [
+    "agents",
+    "call_analyses",
+    "call_quality_metrics",
+    "call_sessions",
+    "call_summaries",
+    "call_transcriptions",
+    "call_transcripts_searchable",
+    "calling_hours_config",
+    "compliance_settings",
+    "consent_history",
+    "dialer_favorites",
+    "dnc_list",
+    "hold_events",
+    "user_profiles",
+    "user_roles",
+    "voip_quality_alerts",
+    "voip_recommendation_actions"
+   ],
+   "rpcs": [
+    "add_to_dnc",
+    "check_calling_hours",
+    "check_dnc",
+    "get_call_history_with_summaries",
+    "log_audit_event",
+    "record_trunk_usage",
+    "reorder_dialer_favorites"
+   ],
+   "edges": [
+    "analyze-talk-ratio",
+    "detect-key-moments",
+    "generate-meeting-summary",
+    "login-attempt",
+    "sip-config",
+    "turn-credentials",
+    "voice-command",
+    "voice-transcribe"
+   ],
+   "canais_realtime": [
+    "ringtone-profile-${userId}-${idInstancia.current}"
+   ],
+   "flags": [],
+   "papeis": [
+    "button",
+    "dialog",
+    "group",
+    "status",
+    "tab",
+    "user"
+   ],
+   "arquivos_puxados": 86
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
    "caminho": "/executive",
    "componente": "ExecutiveDashboard",
    "arquivo": "src/pages/ExecutiveDashboard.tsx",
@@ -2321,6 +2347,7 @@
     "usePendingActionItems",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useSendMessage",
     "useSlaCompliance",
     "useSlaPolicies",
@@ -2385,9 +2412,9 @@
     "generate-meeting-summary"
    ],
    "canais_realtime": [
-    "conversations-realtime",
+    "conversations-realtime-${idInstancia.current}",
     "executive-dashboard-realtime",
-    "live-assist-${callSessionId}",
+    "live-assist-${callSessionId}-${idInstancia.current}",
     "messages-${conversationId}"
    ],
    "flags": [],
@@ -2397,7 +2424,7 @@
     "img",
     "status"
    ],
-   "arquivos_puxados": 42
+   "arquivos_puxados": 43
   },
   {
    "protegida": false,
@@ -2785,6 +2812,7 @@
     "useHoldSoundAlert",
     "useMemo",
     "usePageTitle",
+    "useRef",
     "useState"
    ],
    "hooks_locais": [
@@ -2797,7 +2825,7 @@
    "rpcs": [],
    "edges": [],
    "canais_realtime": [
-    "hold-sound-settings"
+    "hold-sound-settings-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [],
@@ -2876,6 +2904,7 @@
     "usePageTitle",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useSendMessage",
     "useState",
     "useUpdateConversation",
@@ -2900,14 +2929,14 @@
     "whatsapp-rewrite"
    ],
    "canais_realtime": [
-    "conversations-realtime",
+    "conversations-realtime-${idInstancia.current}",
     "messages-${conversationId}"
    ],
    "flags": [],
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 25
   },
   {
    "protegida": false,
@@ -3435,7 +3464,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 59
+   "arquivos_puxados": 60
   },
   {
    "protegida": false,
@@ -4561,7 +4590,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 16
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,
@@ -4625,9 +4654,9 @@
     "validate-geo"
    ],
    "canais_realtime": [
-    "blocked-access-notifications",
-    "rate-limit-notifications",
-    "security-alerts-notifications"
+    "blocked-access-notifications-${idInstancia.current}",
+    "rate-limit-notifications-${idInstancia.current}",
+    "security-alerts-notifications-${idInstancia.current}"
    ],
    "flags": [],
    "papeis": [
@@ -6070,15 +6099,6 @@
    "resolve_para": "src/pages/Index.tsx"
   },
   {
-   "rotulo": "Dashboard",
-   "destino": "/",
-   "grupo": null,
-   "papeis": [],
-   "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/MobileBottomNav.tsx",
-   "resolve_para": "src/pages/PhoneDialer.tsx"
-  },
-  {
    "rotulo": "Detecção de Temas",
    "destino": "/topic-detection",
    "grupo": null,
@@ -6098,11 +6118,11 @@
   },
   {
    "rotulo": "Discador",
-   "destino": "/",
+   "destino": "/discador",
    "grupo": null,
    "papeis": [],
    "papeis_nao_resolvidos": null,
-   "definido_em": "src/components/layout/AppSidebar.tsx",
+   "definido_em": "src/components/layout/MobileBottomNav.tsx",
    "resolve_para": "src/pages/PhoneDialer.tsx"
   },
   {

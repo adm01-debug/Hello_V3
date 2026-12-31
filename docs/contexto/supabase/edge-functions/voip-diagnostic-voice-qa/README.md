@@ -4,7 +4,7 @@
 |---|---|
 | nome | voip-diagnostic-voice-qa |
 | status | ACTIVE |
-| versão | 24 |
+| versão | 25 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-diagnostic-voice-qa/index.ts |
 | import_map |  |

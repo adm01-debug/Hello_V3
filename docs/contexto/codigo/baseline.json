@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40a0de23cca1eb7f08e460c152edf01c65e6bc21",
+  "commit": "0990304c313ef7799a58bbb907ba6e9e10cb856b",
   "branch": "main",
-  "data_commit": "2026-12-31T13:46:45-03:00",
+  "data_commit": "2026-12-31T14:09:43-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0990304",
+    "data": "2026-12-31",
+    "assunto": "fix(ia): liga a reserva e o teto do dia nas 16 funcoes que ficaram de fora (#1064)"
+   },
+   {
+    "sha": "64394d6",
+    "data": "2026-12-31",
+    "assunto": "fix(realtime): canal nomeado por instancia para o hook nao colidir quando monta duas vezes (E527 2, 3 e 4) (#1070)"
+   },
+   {
+    "sha": "4e3c891",
+    "data": "2026-12-31",
+    "assunto": "fix(layout): botões do topo de Contatos cabem na tela do celular (#1071)"
+   },
+   {
+    "sha": "d60b815",
+    "data": "2026-12-31",
+    "assunto": "fix(seo): landing na raiz e o teste E2E mede a sessao em tela interna (achado 39) (#1061)"
+   },
    {
     "sha": "40a0de2",
     "data": "2026-12-31",
@@ -111,37 +131,17 @@
     "sha": "5e4038d",
     "data": "2026-12-31",
     "assunto": "fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)"
-   },
-   {
-    "sha": "f3fdd5f",
-    "data": "2026-12-31",
-    "assunto": "fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)"
-   },
-   {
-    "sha": "6c2e9b1",
-    "data": "2026-12-31",
-    "assunto": "fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)"
-   },
-   {
-    "sha": "6654f8d",
-    "data": "2026-12-31",
-    "assunto": "perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)"
-   },
-   {
-    "sha": "70e21e2",
-    "data": "2026-12-31",
-    "assunto": "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)"
    }
   ],
-  "arquivos_mudados_7d": 920,
+  "arquivos_mudados_7d": 957,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 274
+    "mudancas": 280
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 140
+    "mudancas": 139
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/components/admin",
@@ -169,15 +169,15 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/components/network",
-    "mudancas": 44
+    "mudancas": 46
    },
    {
     "pasta": "src/components/compliance",
@@ -192,22 +192,22 @@
     "mudancas": 34
    },
    {
-    "pasta": "supabase/migrations/manifest.json",
-    "mudancas": 34
+    "pasta": "src/components/contacts",
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/hooks/useMultiChannelCall.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/Cadences.tsx",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 6
    }
   ],
@@ -314,13 +314,13 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2585,
-  "arquivos_codigo": 1775,
-  "linhas_codigo": 236145,
-  "rotas": 109,
+  "arquivos_total": 2586,
+  "arquivos_codigo": 1776,
+  "linhas_codigo": 236069,
+  "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
-  "itens_menu": 104,
+  "itens_menu": 103,
   "modulos": 88,
   "componentes": 466,
   "hooks": 221,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 410,
   "cron_jobs": 36,
-  "testes": 774,
+  "testes": 775,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 435,
-   "linhas": 51437
+   "linhas": 51450
   },
   "src/contexts": {
    "arquivos": 7,
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 416,
-   "linhas": 54605
+   "linhas": 54678
   },
   "src/integrations": {
    "arquivos": 4,
@@ -440,7 +440,7 @@
   },
   "src/lib": {
    "arquivos": 195,
-   "linhas": 22009
+   "linhas": 22029
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -448,11 +448,11 @@
   },
   "src/pages": {
    "arquivos": 180,
-   "linhas": 28087
+   "linhas": 28147
   },
   "src/routes": {
-   "arquivos": 5,
-   "linhas": 380
+   "arquivos": 6,
+   "linhas": 396
   },
   "src/test": {
    "arquivos": 2,
@@ -460,7 +460,7 @@
   },
   "supabase/functions": {
    "arquivos": 441,
-   "linhas": 52948
+   "linhas": 52683
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -468,7 +468,7 @@
   },
   "tests/e2e": {
    "arquivos": 19,
-   "linhas": 1746
+   "linhas": 1753
   },
   "vite.config.ts": {
    "arquivos": 1,
@@ -558,7 +558,7 @@
   },
   {
    "arquivo": "src/pages/Contacts.tsx",
-   "linhas": 421
+   "linhas": 419
   },
   {
    "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",
@@ -569,11 +569,11 @@
    "linhas": 403
   },
   {
-   "arquivo": "scripts/ci/check-contratos-edge.mjs",
-   "linhas": 400
+   "arquivo": "src/components/calls/ActiveCallBar.tsx",
+   "linhas": 401
   },
   {
-   "arquivo": "src/components/calls/ActiveCallBar.tsx",
+   "arquivo": "scripts/ci/check-contratos-edge.mjs",
    "linhas": 400
   },
   {

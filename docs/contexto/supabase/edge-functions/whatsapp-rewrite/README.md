@@ -4,7 +4,7 @@
 |---|---|
 | nome | whatsapp-rewrite |
 | status | ACTIVE |
-| versão | 24 |
+| versão | 25 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-rewrite/index.ts |
 | import_map |  |

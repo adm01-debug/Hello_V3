@@ -4,7 +4,7 @@
 |---|---|
 | nome | detect-key-moments |
 | status | ACTIVE |
-| versão | 25 |
+| versão | 26 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/detect-key-moments/index.ts |
 | import_map |  |

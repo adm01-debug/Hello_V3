@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 17:38 UTC
+
+- **edge functions** alterado (16): `analyze-call`, `analyze-contact-profile`, `analyze-live-utterance`, `analyze-sentiment`, `auto-scorecard`, `chatbot-respond`, `detect-key-moments`, `extract-crm-fields`, `generate-coaching`, `generate-meeting-summary`, `generate-summary`, `realtime-analysis`, `score-call`, `voip-diagnostic-voice-qa`, `voip-executive-narrative`, `whatsapp-rewrite`
+
 ## 2026-12-31 15:23 UTC
 
 - **colunas** adicionado (31): `public.agendador_historico.arquivado_em`, `public.agendador_historico.command`, `public.agendador_historico.database`, `public.agendador_historico.dia`, `public.agendador_historico.fins`, `public.agendador_historico.id`, `public.agendador_historico.inicios`, `public.agendador_historico.jobid`, `public.agendador_historico.pids`, `public.agendador_historico.quantidade`, `public.agendador_historico.return_message`, `public.agendador_historico.runids`, `public.agendador_historico.status`, `public.agendador_historico.username`, `public.agendador_historico_linhas.command`, `public.agendador_historico_linhas.database`, `public.agendador_historico_linhas.end_time`, `public.agendador_historico_linhas.job_pid`, `public.agendador_historico_linhas.jobid`, `public.agendador_historico_linhas.return_message`, `public.agendador_historico_linhas.runid`, `public.agendador_historico_linhas.start_time`, `public.agendador_historico_linhas.status`, `public.agendador_historico_linhas.username`, `public.indicadores_360_chaves.ativo`, `public.indicadores_360_chaves.chave_hash`, `public.indicadores_360_chaves.criado_em`, `public.indicadores_360_chaves.empresa_id`, `public.indicadores_360_chaves.expira_em`, `public.indicadores_360_chaves.id`, `public.indicadores_360_chaves.nome`

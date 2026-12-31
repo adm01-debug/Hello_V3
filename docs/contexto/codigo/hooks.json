@@ -747,7 +747,7 @@
    "hooks_exportados": [
     "useAchievementNotifications"
    ],
-   "linhas": 154,
+   "linhas": 156,
    "dominio": "hooks",
    "tabelas": [
     "agent_badges",
@@ -758,11 +758,12 @@
    "edges": [],
    "hooks_internos": [
     "useCallback",
-    "useEffect"
+    "useEffect",
+    "useRef"
    ],
    "canais_realtime": [
-    "badge-achievements",
-    "goal-achievements"
+    "badge-achievements-${idInstancia.current}",
+    "goal-achievements-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -775,7 +776,7 @@
    "hooks_exportados": [
     "useActiveCallsRealtime"
    ],
-   "linhas": 129,
+   "linhas": 131,
    "dominio": "hooks",
    "tabelas": [
     "call_sessions",
@@ -787,10 +788,11 @@
     "useEffect",
     "useHoldSoundAlert",
     "useMemo",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "active-calls-realtime"
+    "active-calls-realtime-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -978,7 +980,7 @@
     "useAlertasDoPainel",
     "useAlerts"
    ],
-   "linhas": 339,
+   "linhas": 343,
    "dominio": "hooks",
    "tabelas": [
     "call_alerts",
@@ -992,11 +994,12 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "alerts_page_calls",
-    "alerts_page_contacts"
+    "alerts_page_calls-${idInstancia.current}",
+    "alerts_page_contacts-${idInstancia.current}"
    ],
    "usado_por": 2,
    "usado_por_arquivos": [
@@ -1745,7 +1748,7 @@
    "hooks_exportados": [
     "useChatbot"
    ],
-   "linhas": 39,
+   "linhas": 40,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1817,7 +1820,7 @@
    "hooks_exportados": [
     "useCoaching"
    ],
-   "linhas": 158,
+   "linhas": 161,
    "dominio": "hooks",
    "tabelas": [
     "coaching_recommendations"
@@ -1829,10 +1832,11 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "coaching-updates"
+    "coaching-updates-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -2141,7 +2145,7 @@
     "useSendMessage",
     "useUpdateConversation"
    ],
-   "linhas": 307,
+   "linhas": 309,
    "dominio": "hooks",
    "tabelas": [
     "conversation_messages",
@@ -2153,10 +2157,11 @@
     "useEffect",
     "useMutation",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useRef"
    ],
    "canais_realtime": [
-    "conversations-realtime",
+    "conversations-realtime-${idInstancia.current}",
     "messages-${conversationId}"
    ],
    "usado_por": 2,
@@ -2196,7 +2201,7 @@
    "hooks_exportados": [
     "useCrmFieldSuggestions"
    ],
-   "linhas": 143,
+   "linhas": 145,
    "dominio": "hooks",
    "tabelas": [
     "contacts",
@@ -2210,10 +2215,11 @@
     "useEffect",
     "useMutation",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useRef"
    ],
    "canais_realtime": [
-    "crm-suggestions-${callSessionId}"
+    "crm-suggestions-${callSessionId}-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -2380,7 +2386,7 @@
    "hooks_exportados": [
     "useDeals"
    ],
-   "linhas": 152,
+   "linhas": 154,
    "dominio": "hooks",
    "tabelas": [
     "deals"
@@ -2396,7 +2402,7 @@
     "useState"
    ],
    "canais_realtime": [
-    "deals-rt"
+    "deals-rt-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -2967,7 +2973,7 @@
    "hooks_exportados": [
     "useHoldSoundAlert"
    ],
-   "linhas": 160,
+   "linhas": 162,
    "dominio": "hooks",
    "tabelas": [
     "hold_alert_settings"
@@ -2977,10 +2983,11 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "hold-sound-settings"
+    "hold-sound-settings-${idInstancia.current}"
    ],
    "usado_por": 2,
    "usado_por_arquivos": [
@@ -3178,7 +3185,7 @@
     "useAgentAssistHistory",
     "useLiveAssist"
    ],
-   "linhas": 166,
+   "linhas": 176,
    "dominio": "hooks",
    "tabelas": [
     "live_assist_signals"
@@ -3192,10 +3199,11 @@
     "useEffect",
     "useQuery",
     "useQueryClient",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "live-assist-${callSessionId}"
+    "live-assist-${callSessionId}-${idInstancia.current}"
    ],
    "usado_por": 4,
    "usado_por_arquivos": [
@@ -3310,7 +3318,7 @@
     "useMeetingSummary",
     "usePendingActionItems"
    ],
-   "linhas": 210,
+   "linhas": 212,
    "dominio": "hooks",
    "tabelas": [
     "meeting_summaries"
@@ -3512,7 +3520,7 @@
    "hooks_exportados": [
     "useNotifications"
    ],
-   "linhas": 225,
+   "linhas": 227,
    "dominio": "hooks",
    "tabelas": [
     "notification_preferences",
@@ -3524,10 +3532,11 @@
     "useAuth",
     "useCallback",
     "useEffect",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "notifications-${user.id}"
+    "notifications-${user.id}-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -4162,7 +4171,7 @@
    "hooks_exportados": [
     "useRingtoneSettings"
    ],
-   "linhas": 326,
+   "linhas": 328,
    "dominio": "hooks",
    "tabelas": [
     "user_profiles"
@@ -4172,11 +4181,12 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useRef",
     "useState",
     "useSyncHistory"
    ],
    "canais_realtime": [
-    "ringtone-profile-${userId}"
+    "ringtone-profile-${userId}-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -4268,7 +4278,7 @@
    "hooks_exportados": [
     "useScorecards"
    ],
-   "linhas": 175,
+   "linhas": 176,
    "dominio": "hooks",
    "tabelas": [
     "call_scorecards",
@@ -4297,7 +4307,7 @@
    "hooks_exportados": [
     "useSecurityAlertNotifications"
    ],
-   "linhas": 228,
+   "linhas": 230,
    "dominio": "hooks",
    "tabelas": [
     "notifications"
@@ -4312,10 +4322,11 @@
     "useInfiniteQuery",
     "useMemo",
     "useQuery",
-    "useQueryClient"
+    "useQueryClient",
+    "useRef"
    ],
    "canais_realtime": [
-    "admin-security-alerts"
+    "admin-security-alerts-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -4384,7 +4395,7 @@
    "hooks_exportados": [
     "useSecurityNotifications"
    ],
-   "linhas": 120,
+   "linhas": 122,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -4393,12 +4404,13 @@
     "useAuthContext",
     "useCallback",
     "useEffect",
+    "useRef",
     "useState"
    ],
    "canais_realtime": [
-    "blocked-access-notifications",
-    "rate-limit-notifications",
-    "security-alerts-notifications"
+    "blocked-access-notifications-${idInstancia.current}",
+    "rate-limit-notifications-${idInstancia.current}",
+    "security-alerts-notifications-${idInstancia.current}"
    ],
    "usado_por": 1,
    "usado_por_arquivos": [
@@ -4629,7 +4641,7 @@
    "hooks_exportados": [
     "useSupervisorPanel"
    ],
-   "linhas": 336,
+   "linhas": 338,
    "dominio": "hooks",
    "tabelas": [
     "barge_in_sessions",
@@ -4644,11 +4656,12 @@
    "hooks_internos": [
     "useCriticalAlertNotifications",
     "useEffect",
+    "useRef",
     "useState",
     "useSupervisorName"
    ],
    "canais_realtime": [
-    "supervisor-panel-updates",
+    "supervisor-panel-updates-${idInstancia.current}",
     "whisper-history-${selectedCall.id}"
    ],
    "usado_por": 3,
@@ -5210,7 +5223,7 @@
    "hooks_exportados": [
     "useVoipExecutiveNarrative"
    ],
-   "linhas": 57,
+   "linhas": 59,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -5673,7 +5686,7 @@
    "hooks_exportados": [
     "useWhatsappRewrite"
    ],
-   "linhas": 75,
+   "linhas": 76,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40a0de23cc` · branch `main` · 2026-12-31 17:03 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0990304c31` · branch `main` · 2026-12-31 17:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2009,7 +2009,7 @@ _nenhum item encontrado_
   ```
 - **generateRecommendations()** — `src/hooks/useCoaching.ts`
   ```
-  if (!agentId) return; setIsGenerating(true); try { const { data, error } = await supabase.functions.invoke('generate-coaching', { body: { agentId } }); if (error) { throw error; } toast.success('🎯 Recomendações Geradas', { description: `${data.recommendations?.length || 0} novas recomendações de coaching foram criadas.` }); await fetchRecommendations(); } catch (error: unknown) { logger.error('Error generating recommendations:', error); toast.error('Erro', { description: 'Não foi possível gerar …
+  if (!agentId) return; setIsGenerating(true); try { const { data, error } = await supabase.functions.invoke('generate-coaching', { body: { agentId } }); if (error) { throw error; } toast.success('🎯 Recomendações Geradas', { description: `${data.recommendations?.length || 0} novas recomendações de coaching foram criadas.` }); await fetchRecommendations(); } catch (error: unknown) { logger.error('Error generating recommendations:', error); toast.error('Não foi possível gerar as recomendações.', ... …
   ```
 - **generateDeviceFingerprint(deviceInfo: DeviceInfo)** — `src/hooks/useDeviceDetection.ts`
   ```
@@ -2709,7 +2709,7 @@ _nenhum item encontrado_
 | `setTimeout(() => setCopied(false), 2000);` | `src/pages/QRProvisioning.tsx` |
 | `setTimeout(() => { navigate('/login'); }, 3000);` | `src/pages/ResetPassword.tsx` |
 | `const interval = setInterval(load, 5 * 60 * 1000);` | `src/pages/Status.tsx` |
-| `setTimeout(() => { navigate('/'); }, 3000);` | `src/pages/VerifyEmail.tsx` |
+| `setTimeout(() => { navigate('/discador'); }, 3000);` | `src/pages/VerifyEmail.tsx` |
 | `setTimeout(() => setCopiedId(null), 2000);` | `src/pages/VideoConference.tsx` |
 | `return new Date(agora - horas * 60 * 60 * 1000).toISOString();` | `supabase/functions/_shared/digest.ts` |
 | `z.number().finite().min(0).max(24 * 60 * 60 * 1000 * 365);` | `supabase/functions/_shared/numeric-schemas.ts` |
@@ -3159,6 +3159,7 @@ _nenhum item encontrado_
 | Falha ao carregar sinais de churn | `src/hooks/useChurnRisk.ts` |
 | Falha ao resolver sinal | `src/hooks/useChurnRisk.ts` |
 | Nao foi possivel resolver: ${error.message} | `src/hooks/useClientErrors.ts` |
+| Não foi possível gerar as recomendações. | `src/hooks/useCoaching.ts` |
 | Erro ao atribuir coaching | `src/hooks/useCoachingAssignments.ts` |
 | Erro ao concluir | `src/hooks/useCoachingAssignments.ts` |
 | Erro ao gerar trilhas | `src/hooks/useCoachingTrack.ts` |
@@ -3232,6 +3233,7 @@ _nenhum item encontrado_
 | Preencha servidor e Base DN | `src/hooks/useLDAPSync.ts` |
 | Sincronização falhou: ${result.error ??  | `src/hooks/useLDAPSync.ts` |
 | Erro ao registrar conclusão | `src/hooks/useLearning.ts` |
+| Assistência ao vivo sem inteligência artificial | `src/hooks/useLiveAssist.ts` |
 | Código inválido | `src/hooks/useMFA.ts` |
 | Erro ao configurar SMS | `src/hooks/useMFA.ts` |
 | Erro ao configurar TOTP | `src/hooks/useMFA.ts` |
@@ -3246,9 +3248,7 @@ _nenhum item encontrado_
 | Contato ${queueItem.name \|\| queueItem.phone} pulado | `src/hooks/usePredictiveDialer.ts` |
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
-| Erro ao criar campanha | `src/hooks/usePredictiveDialer.ts` |
-| … +307 linhas — lista completa em `context.json` | |
+| … +309 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3304,7 +3304,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5531 testes em 648 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5538 testes em 649 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3414,6 +3414,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDashboardData.coverage.test.tsx` | 13 | useDashboardData · useDashboardStats success · useDashboardStats error · useAgentsListData success returns data … |
 | `src/hooks/__tests__/useSurveys.coverage.test.tsx` | 13 | useSurveys · carrega respostas e calcula nps · npsScore null quando sem scores válidos · trata erro de carregamento … |
 | `src/hooks/__tests__/useVoicePreferences.test.tsx` | 13 | useVoicePreferences · nasce com a fala ligada quando o navegador suporta · nasce com a fala desligada quando nao ha suporte · assina voiceschanged so quando ha suporte … |
+| `src/lib/__tests__/edgeError.test.ts` | 13 | etapa 213 — leitor unico de erro das edges · le o envelope padrao { code, message, fields } · le o formato legado { error: string } — o mais comum no repositorio · le o formato { success: false, error: { message } } do wavoip/webauthn … |
 | `src/lib/__tests__/executive-dashboard-utils.test.ts` | 13 | getPeriodLabel · returns correct label for today · returns correct label for week · returns correct label for month … |
 | `supabase/functions/_shared/promo-tarefas/versionamento.test.ts` | 13 | lerData: só AAAA-MM-DD de calendário vira data; o resto some (env mal escrita não vira cabeçalho) · lerModoEnvelope: v1 (padrão), v2 e transicao; qualquer outra coisa é v1 · cabeçalhos: Deprecation @epoch (RFC 9745), Sunset em data HTTP (RFC 8594), datas mais cedo vencem · registro: a marca vale só para a versão marcada; a v2 e os outros tipos seguem em dia … |
 | `supabase/functions/analyze-call/__tests__/contrato.test.ts` | 13 | analyze-call: payload valido passa no schema · analyze-call: callInfo ausente segue aceito (optional) · analyze-call (handler): payload valido responde 200 com a analise · analyze-call: transcript ausente devolve 422 apontando transcript … |
@@ -3425,11 +3426,11 @@ _nenhum item encontrado_
 | `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts` | 13 | voip-failover-notifier: sem token o corpo invalido ainda devolve 401, nao 422 · voip-failover-notifier: payload valido passa no schema · voip-failover-notifier (handler): payload valido responde 200 e notifica os agentes · voip-failover-notifier: corpo vazio passa pela validacao e responde 200 … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 12 | useAlerts · mostra a falha de leitura em vez de dizer que nao ha alerta · loads alerts and computes counts · applies filters … |
+| `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 12 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
 | `src/hooks/__tests__/useWebhookSecrets.test.tsx` | 12 | useWebhookSecrets · lista os segredos ordenados por provedor · cadastra provedor normalizado e invalida o cache · distingue rotação de cadastro na mensagem de sucesso … |
 | `src/lib/__tests__/call-audio.test.ts` | 12 | findAudioSender · prefere o sender com trilha de audio · cai para o primeiro sender quando nao ha trilha de audio · devolve null sem senders … |
-| `src/lib/__tests__/edgeError.test.ts` | 12 | etapa 213 — leitor unico de erro das edges · le o envelope padrao { code, message, fields } · le o formato legado { error: string } — o mais comum no repositorio · le o formato { success: false, error: { message } } do wavoip/webauthn … |
 | `src/lib/__tests__/guard-edge-numeric.test.ts` | 12 | guard-edge-numeric — Regra 1 (z.number sem .finite) · detecta z.number() em qualquer disposição de whitespace · aceita z.number().finite() com whitespace variável · ignora z.number() dentro de comentários e strings … |
 | `src/lib/__tests__/meeting-summary-utils.test.ts` | 12 | isValidActionItem · aceita item válido · rejeita prioridade inválida · rejeita sem descrição … |
 | `src/lib/__tests__/security-alerts-webhook-validation.test.ts` | 12 | validateWebhookConfig · aceita config mínima válida sem erros nem avisos · aceita URL vazia (= remover config) · rejeita URL inválida: %s … |
@@ -3452,9 +3453,9 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 11 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
 | `src/hooks/__tests__/useDNCCompliance.coverage.test.tsx` | 11 | useDNCCompliance · loads queries and getSettingValue parses values · checkDNC success and error branches · checkCallingHours success and error branches … |
-| `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 11 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
 | `src/hooks/__tests__/usePersistedTagFilter.test.tsx` | 11 | usePersistedTagFilter · comeca em  · sem login mantem o valor do escopo anonimo · hidrata do escopo do usuario quando logado … |
 | `src/hooks/__tests__/usePredictivePacing.test.tsx` | 11 | useCampaignPacing · nao consulta o banco sem campanha selecionada · passa o id da campanha para a funcao do banco · propaga erro do banco em vez de devolver dado vazio … |
+| `src/hooks/__tests__/useScorecards.coverage.test.tsx` | 11 | useScorecards · loads templates and criteria without callSessionId · exposes the template read error instead of an empty model list · clears the template error on the next successful read … |
 | `src/hooks/__tests__/useTrackers.coverage.test.tsx` | 11 | useTrackers · loads trackers on mount (success) · logs error when load fails · createTracker success path … |
 | `src/hooks/__tests__/useWebhookQueue.test.tsx` | 11 | useWebhookQueue · carrega a fila persistida e instala o auto-flush · fila vazia tem idade zero · idade e do item mais antigo, nao do mais novo … |
 | `src/hooks/auth/__tests__/useAuthSession.coverage.test.tsx` | 11 | withTimeout · resolves when the promise resolves first · rejects with message on timeout · useAuthSession … |
@@ -3486,7 +3487,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useMeetingSummary.coverage.test.tsx` | 10 | useMeetingSummary · loads summary and runs generate/update/share · disabled when no callSessionId · generate handles skipped response … |
 | `src/hooks/__tests__/useNotifications.coverage.test.tsx` | 10 | useNotifications · loads notifications and unread count · marks single and all as read · archives a notification … |
 | `src/hooks/__tests__/useReauth.grant.test.tsx` | 10 | Reauth grant persistido (HMAC) · grava grant assinado no sessionStorage apos verificar · rehidrata lastVerified em nova montagem (nao exige reauth) · descarta grant com assinatura invalida … |
-| `src/hooks/__tests__/useScorecards.coverage.test.tsx` | 10 | useScorecards · loads templates and criteria without callSessionId · exposes the template read error instead of an empty model list · clears the template error on the next successful read … |
 | `src/hooks/__tests__/useSessionManager.coverage.test.tsx` | 10 | useSessionManager · loads sessions and creates current session · revokes a non-current session · revokes the current session and signs out … |
 | `src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx` | 10 | useVoipQualityMonitor · returns unknown state when no peer connection · collects stats and computes MOS for a good connection · uses candidate-pair RTT fallback and tolerates packet loss … |
 | `src/lib/__tests__/dialing-gate.test.ts` | 10 | dialing-gate (etapa 297) · normaliza o numero para digitos · reconhece os numeros de emergencia · emergencia disca sem consultar nada … |
@@ -3608,7 +3608,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| … +348 linhas — lista completa em `context.json` | | |
+| … +349 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3910,6 +3910,7 @@ _nenhum item encontrado_
 | - `UNTAGGED_FILTER` → apenas itens sem etiqueta válida; | `src/lib/dialer-favorite-tags.ts` |
 | * Retorna apenas os itens cuja posição mudou em relação ao valor original — | `src/lib/dialer-favorites-order.ts` |
 | 401/403: sem sessao ou sem permissao | `src/lib/edgeError.ts` |
+| * Detalhe do aviso quando a edge esta fora do ar ou no limite de uso: `toast.error('Titulo', ...(await motivoDaEdge(e)))`. | `src/lib/edgeError.ts` |
 | E100/PR #752: o canal WhatsApp-Voz (wavoip) responde 501 — a mensagem não pode | `src/lib/elevenlabs-stub.ts` |
 | * Só para testes: zera o estado de dedupe/limite. */ | `src/lib/errorReporter.ts` |
 | * `true` quando o relato deve ser gravado (fora da janela de dedupe e do teto). */ | `src/lib/errorReporter.ts` |
@@ -4096,5 +4097,4 @@ _nenhum item encontrado_
 | Contrato de corpo da edge. Cada regra abaixo veio, uma a uma, do validador | `supabase/functions/extract-crm-fields/schema.ts` |
 | Alvos permitidos: apenas Edge Functions deste projeto. Um `target` arbitrário | `supabase/functions/fuzz-test-runner/index.ts` |
 | Somente supervisor/admin podem disparar geracao em massa. | `supabase/functions/generate-coaching-track/index.ts` |
-| Rate-limit: uma trilha aberta por agente (evita duplicar). | `supabase/functions/generate-coaching-track/index.ts` |
-| … +84 linhas — lista completa em `context.json` | |
+| … +85 linhas — lista completa em `context.json` | |
