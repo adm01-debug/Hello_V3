@@ -2,6 +2,7 @@
 import { useComplianceRules } from '@/hooks/useComplianceRules';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -91,9 +92,27 @@ export function ComplianceRulesPanel() {
                 <Button aria-label={r.is_active ? 'Desativar a regra' : 'Ativar a regra'} aria-pressed={r.is_active} size="icon" variant="ghost" title={r.is_active ? 'Desativar' : 'Ativar'} onClick={() => toggleActive({ id: r.id, is_active: !r.is_active })}>
                   <Power className={`h-4 w-4 ${r.is_active ? 'text-success-text' : 'text-muted-foreground'}`} />
                 </Button>
-                <Button aria-label="Excluir a regra" size="icon" variant="ghost" title="Remover" onClick={() => remove(r.id)}>
-                  <Trash2 className="h-4 w-4 text-destructive" />
-                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button aria-label="Excluir a regra" size="icon" variant="ghost" title="Remover">
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Excluir a regra {r.rule_name}?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        A regra deixa de valer na hora e nao ha como voltar atras.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => remove(r.id)} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+                        Excluir
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </div>
             </CardContent>
           </Card>

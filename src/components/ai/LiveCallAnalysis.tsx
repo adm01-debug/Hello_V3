@@ -70,8 +70,8 @@ export const LiveCallAnalysis = forwardRef<HTMLDivElement, LiveCallAnalysisProps
         ref={ref}
         className={cn(
           'shadow-xl transition-all duration-300',
-          inline ? 'w-full' : 'fixed bottom-4 right-4 z-50',
-          !inline && (isExpanded ? 'w-[420px]' : 'w-[320px]'),
+          inline ? 'w-full' : 'fixed bottom-20 right-4 z-40 md:bottom-4',
+          !inline && (isExpanded ? 'w-[420px] max-w-[calc(100vw-2rem)]' : 'w-[320px] max-w-[calc(100vw-2rem)]'),
         )}
       >
         <CardHeader className="flex flex-row items-center justify-between border-b border-border py-3">
