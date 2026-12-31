@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `158681fa086cacfb4a72c09d0b321aa63105c992` (2026-12-31T01:42:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a74e30982eb6668d290544d3938a2c7c367922a3` (2026-12-31T01:53:43-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -402,14 +402,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15054 nós · 37071 arestas · 1348 comunidades · grafo do commit `158681fa`
+- 15054 nós · 37071 arestas · 1348 comunidades · grafo do commit `a74e3098`
 - comunidades maiores: comBackendFalso (381), supabase/client.ts (322), lucide-react (318), vitest (240), cn (238), buildCorsHeaders (231), 5. Em uso por rota (229), react (228), protectedRoutes.tsx (207), logger.ts (187), checkRateLimitDB (182), badge.tsx (164)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (99)
-- docs/edge-functions/README.md (58)
+- docs/qa/05-PROGRESSO.md (98)
+- docs/edge-functions/README.md (57)
 - docs/audits/auditoria-pendencias-2026-12-05.md (37)
 - supabase/migrations/manifest.json (37)
 - docs/qa/04-PLANO.md (17)
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `a74e309` docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)
 - 2026-12-31 `158681f` chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)
 - 2026-12-31 `903401b` docs: plano de 200 etapas do que foi planejado e não executado (#1029)
 - 2026-12-31 `441e2bf` feat(gravacoes): escuta por papel resgatada da PR fechada #943 (#1027)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `2bcad58` feat(banco): historico antigo do agendador vai para arquivo em vez de ser apagado (#1017)
 - 2026-12-30 `27d16f9` docs(garimpo): vereditos medidos de 7 itens C (#1016)
 - 2026-12-30 `70aabe6` feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)
-- 2026-12-30 `26673d5` fix: retornos mostram falha de leitura em vez de lista vazia (#1015)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

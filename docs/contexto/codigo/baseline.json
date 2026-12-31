@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "158681fa086cacfb4a72c09d0b321aa63105c992",
+  "commit": "a74e30982eb6668d290544d3938a2c7c367922a3",
   "branch": "main",
-  "data_commit": "2026-12-31T01:42:02-03:00",
+  "data_commit": "2026-12-31T01:53:43-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a74e309",
+    "data": "2026-12-31",
+    "assunto": "docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)"
+   },
    {
     "sha": "158681f",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "ee73f9c",
     "data": "2026-12-30",
     "assunto": "feat(leads): ligação de número desconhecido vira lead captado para o Singu (E296) (#1008)"
-   },
-   {
-    "sha": "c7e8107",
-    "data": "2026-12-30",
-    "assunto": "fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)"
    }
   ],
   "arquivos_mudados_7d": 631,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 99
+    "mudancas": 98
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "pasta": "src/components/calls",
@@ -185,25 +185,25 @@
    },
    {
     "pasta": "src/components/network",
-    "mudancas": 31
+    "mudancas": 30
+   },
+   {
+    "pasta": "docs/plano-execucao-2026-12-25/etapas",
+    "mudancas": 26
    },
    {
     "pasta": "src/components/dialer",
     "mudancas": 26
-   },
-   {
-    "pasta": "docs/plano-execucao-2026-12-25/etapas",
-    "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 99
+    "mudancas": 98
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 58
+    "mudancas": 57
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",

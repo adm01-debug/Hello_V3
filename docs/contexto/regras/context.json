@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "158681fa086cacfb4a72c09d0b321aa63105c992",
+  "sha": "a74e30982eb6668d290544d3938a2c7c367922a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 04:42 UTC",
+  "generated_at": "2026-12-31 05:15 UTC",
   "files_total": 2614,
   "code_files": 2325,
   "code_lines": 290510
@@ -171455,10 +171455,19 @@
   }
  },
  "git": {
-  "sha": "158681fa086cacfb4a72c09d0b321aa63105c992",
+  "sha": "a74e30982eb6668d290544d3938a2c7c367922a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a74e309",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md"
+    ]
+   },
    {
     "sha": "158681f",
     "date": "2026-12-31",
@@ -171830,16 +171839,6 @@
      ".github/workflows/deploy-watchdog.yml",
      ".github/workflows/migrations.yml"
     ]
-   },
-   {
-    "sha": "e98658e",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(seguranca): guarda que exige dizer quem chama cada edge com chave de servico (E196) (#1002)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "scripts/guard-edge-servico.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -171850,6 +171849,10 @@
    [
     "docs/garimpo/INVENTARIO.md",
     3
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md",
+    2
    ],
    [
     "src/pages/Recordings.tsx",
@@ -171877,10 +171880,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md",
     1
    ],
    [

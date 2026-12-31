@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)",
    "chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)",
    "docs: plano de 200 etapas do que foi planejado e não executado (#1029)",
    "feat(gravacoes): escuta por papel resgatada da PR fechada #943 (#1027)",
-   "fix(provisionamento): QR do ramal fica na tela, sem sair em arquivo (#1025)",
-   "docs(garimpo): registra os vereditos medidos da onda 2 (#1024)"
+   "fix(provisionamento): QR do ramal fica na tela, sem sair em arquivo (#1025)"
   ]
  },
  "pr_template": null,
