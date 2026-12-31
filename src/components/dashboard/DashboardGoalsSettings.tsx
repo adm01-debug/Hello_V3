@@ -39,15 +39,15 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
               <DialogContent className="sm:max-w-[500px]">
                 <DialogHeader><DialogTitle>{editingGoal ? 'Editar Meta' : 'Nova Meta'}</DialogTitle></DialogHeader>
                 <div className="space-y-4 py-4">
-                  <div className="space-y-2"><Label>Nome da Meta</Label><Input value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Ex: Nível de Serviço Mínimo" /></div>
+                  <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-nome-da-meta">Nome da Meta</Label><Input id="dashboardgoalssettings-nome-da-meta" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Ex: Nível de Serviço Mínimo" /></div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2"><Label>Tipo de Métrica</Label><Select value={formData.metric_type} onValueChange={(v) => setFormData({ ...formData, metric_type: v })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{METRIC_TYPES.map(t => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}</SelectContent></Select></div>
                     <div className="space-y-2"><Label>Operador</Label><Select value={formData.comparison_operator} onValueChange={(v) => setFormData({ ...formData, comparison_operator: v })}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent>{COMPARISON_OPERATORS.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select></div>
                   </div>
                   <div className="grid grid-cols-3 gap-4">
-                    <div className="space-y-2"><Label>Meta ({getMetricUnit(formData.metric_type)})</Label><Input type="number" value={formData.target_value} onChange={(e) => setFormData({ ...formData, target_value: e.target.value })} placeholder="80" /></div>
-                    <div className="space-y-2"><Label className="text-warning">Aviso</Label><Input type="number" value={formData.warning_threshold} onChange={(e) => setFormData({ ...formData, warning_threshold: e.target.value })} placeholder="75" /></div>
-                    <div className="space-y-2"><Label className="text-destructive">Crítico</Label><Input type="number" value={formData.critical_threshold} onChange={(e) => setFormData({ ...formData, critical_threshold: e.target.value })} placeholder="60" /></div>
+                    <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-meta-getmetricunit-formdata-">Meta ({getMetricUnit(formData.metric_type)})</Label><Input id="dashboardgoalssettings-meta-getmetricunit-formdata-" type="number" value={formData.target_value} onChange={(e) => setFormData({ ...formData, target_value: e.target.value })} placeholder="80" /></div>
+                    <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-aviso" className="text-warning">Aviso</Label><Input id="dashboardgoalssettings-aviso" type="number" value={formData.warning_threshold} onChange={(e) => setFormData({ ...formData, warning_threshold: e.target.value })} placeholder="75" /></div>
+                    <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-critico" className="text-destructive">Crítico</Label><Input id="dashboardgoalssettings-critico" type="number" value={formData.critical_threshold} onChange={(e) => setFormData({ ...formData, critical_threshold: e.target.value })} placeholder="60" /></div>
                   </div>
                   <div className="space-y-3 pt-4 border-t">
                     <div className="flex items-center justify-between"><Label>Meta Ativa</Label><Switch checked={formData.is_active} onCheckedChange={(c) => setFormData({ ...formData, is_active: c })} /></div>

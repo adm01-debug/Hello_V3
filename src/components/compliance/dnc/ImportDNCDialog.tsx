@@ -59,8 +59,8 @@ export function ImportDNCDialog({ onImport }: Props) {
             </Select>
           </div>
           <div className="space-y-2">
-            <Label>Números de Telefone</Label>
-            <Textarea
+            <Label htmlFor="importdncdialog-numeros-de-telefone">Números de Telefone</Label>
+            <Textarea id="importdncdialog-numeros-de-telefone"
               placeholder="(11) 99999-9999&#10;(21) 88888-8888&#10;..."
               value={text}
               onChange={(e) => setText(e.target.value)}

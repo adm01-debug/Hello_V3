@@ -77,8 +77,8 @@ export function SmsCard({
         ) : (
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Número de Telefone</Label>
-              <Input
+              <Label htmlFor="smscard-numero-de-telefone">Número de Telefone</Label>
+              <Input id="smscard-numero-de-telefone"
                 type="tel"
                 placeholder="+55 11 99999-9999"
                 value={phoneNumber}

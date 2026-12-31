@@ -94,8 +94,8 @@ export const RegionFormDialog = ({
         <div className="space-y-5 py-2">
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
-              <Label>Código da região</Label>
-              <Input
+              <Label htmlFor="regionformdialog-codigo-da-regiao">Código da região</Label>
+              <Input id="regionformdialog-codigo-da-regiao"
                 value={draft.region_code}
                 onChange={(e) => patch('region_code', e.target.value.toUpperCase())}
                 placeholder="BR, SP, US..."
@@ -107,8 +107,8 @@ export const RegionFormDialog = ({
               )}
             </div>
             <div className="space-y-1">
-              <Label>Nome da região</Label>
-              <Input
+              <Label htmlFor="regionformdialog-nome-da-regiao">Nome da região</Label>
+              <Input id="regionformdialog-nome-da-regiao"
                 value={draft.region_name}
                 onChange={(e) => patch('region_name', e.target.value)}
                 placeholder="Brasil"
@@ -140,8 +140,8 @@ export const RegionFormDialog = ({
             <Label className="text-base font-medium">Dias úteis (segunda a sexta)</Label>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Início</Label>
-                <Input
+                <Label htmlFor="regionformdialog-inicio" className="text-xs text-muted-foreground">Início</Label>
+                <Input id="regionformdialog-inicio"
                   type="time"
                   value={draft.weekday_start}
                   onChange={(e) => patch('weekday_start', e.target.value)}
@@ -149,8 +149,8 @@ export const RegionFormDialog = ({
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Fim</Label>
-                <Input
+                <Label htmlFor="regionformdialog-fim" className="text-xs text-muted-foreground">Fim</Label>
+                <Input id="regionformdialog-fim"
                   type="time"
                   value={draft.weekday_end}
                   onChange={(e) => patch('weekday_end', e.target.value)}
@@ -169,16 +169,16 @@ export const RegionFormDialog = ({
             <Label className="text-base font-medium">Sábado</Label>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Início</Label>
-                <Input
+                <Label htmlFor="regionformdialog-inicio-2" className="text-xs text-muted-foreground">Início</Label>
+                <Input id="regionformdialog-inicio-2"
                   type="time"
                   value={draft.saturday_start ?? ''}
                   onChange={(e) => patch('saturday_start', e.target.value || null)}
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Fim</Label>
-                <Input
+                <Label htmlFor="regionformdialog-fim-2" className="text-xs text-muted-foreground">Fim</Label>
+                <Input id="regionformdialog-fim-2"
                   type="time"
                   value={draft.saturday_end ?? ''}
                   onChange={(e) => patch('saturday_end', e.target.value || null)}
@@ -212,16 +212,16 @@ export const RegionFormDialog = ({
             {draft.sunday_allowed && (
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <Label className="text-xs text-muted-foreground">Início</Label>
-                  <Input
+                  <Label htmlFor="regionformdialog-inicio-3" className="text-xs text-muted-foreground">Início</Label>
+                  <Input id="regionformdialog-inicio-3"
                     type="time"
                     value={draft.sunday_start ?? ''}
                     onChange={(e) => patch('sunday_start', e.target.value || null)}
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs text-muted-foreground">Fim</Label>
-                  <Input
+                  <Label htmlFor="regionformdialog-fim-3" className="text-xs text-muted-foreground">Fim</Label>
+                  <Input id="regionformdialog-fim-3"
                     type="time"
                     value={draft.sunday_end ?? ''}
                     onChange={(e) => patch('sunday_end', e.target.value || null)}

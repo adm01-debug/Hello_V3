@@ -85,7 +85,7 @@ export default function GeoBlocking() {
             <div className="flex-1 min-w-[200px]"><Label>País</Label>
               <Select value={selectedCountry} onValueChange={setSelectedCountry}><SelectTrigger><SelectValue placeholder="Selecione um país" /></SelectTrigger><SelectContent>{availableCountries.map(c => <SelectItem key={c.code} value={c.code}>{c.name} ({c.code})</SelectItem>)}</SelectContent></Select>
             </div>
-            <div className="flex-1 min-w-[200px]"><Label>Motivo (opcional)</Label><Input placeholder="Ex: Escritório principal" value={reason} onChange={(e) => setReason(e.target.value)} /></div>
+            <div className="flex-1 min-w-[200px]"><Label htmlFor="geoblocking-motivo-opcional">Motivo (opcional)</Label><Input id="geoblocking-motivo-opcional" placeholder="Ex: Escritório principal" value={reason} onChange={(e) => setReason(e.target.value)} /></div>
             <div className="flex items-end"><Button onClick={() => addCountry.mutate()} disabled={!selectedCountry || addCountry.isPending}><Plus className="h-4 w-4 mr-2" />Adicionar</Button></div>
           </div>
         </CardContent>

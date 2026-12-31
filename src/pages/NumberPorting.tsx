@@ -68,10 +68,10 @@ export default function NumberPorting() {
               <DialogContent>
                 <DialogHeader><DialogTitle>Solicitar Portabilidade</DialogTitle></DialogHeader>
                 <div className="space-y-4">
-                  <div><Label>Número Telefônico</Label><Input value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} placeholder="+55 11 9999-9999" /></div>
-                  <div><Label>Operadora Atual</Label><Input value={form.provider} onChange={e => setForm(p => ({ ...p, provider: e.target.value }))} placeholder="Ex: Vivo, Claro" /></div>
-                  <div><Label>Nº da Conta (opcional)</Label><Input value={form.account} onChange={e => setForm(p => ({ ...p, account: e.target.value }))} /></div>
-                  <div><Label>Nome Autorizado</Label><Input value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} placeholder="Nome do titular" /></div>
+                  <div><Label htmlFor="numberporting-numero-telefonico">Número Telefônico</Label><Input id="numberporting-numero-telefonico" value={form.phone} onChange={e => setForm(p => ({ ...p, phone: e.target.value }))} placeholder="+55 11 9999-9999" /></div>
+                  <div><Label htmlFor="numberporting-operadora-atual">Operadora Atual</Label><Input id="numberporting-operadora-atual" value={form.provider} onChange={e => setForm(p => ({ ...p, provider: e.target.value }))} placeholder="Ex: Vivo, Claro" /></div>
+                  <div><Label htmlFor="numberporting-no-da-conta-opcional">Nº da Conta (opcional)</Label><Input id="numberporting-no-da-conta-opcional" value={form.account} onChange={e => setForm(p => ({ ...p, account: e.target.value }))} /></div>
+                  <div><Label htmlFor="numberporting-nome-autorizado">Nome Autorizado</Label><Input id="numberporting-nome-autorizado" value={form.name} onChange={e => setForm(p => ({ ...p, name: e.target.value }))} placeholder="Nome do titular" /></div>
                   <Button onClick={() => createRequest.mutate()} disabled={!form.phone.trim() || !form.provider.trim() || !form.name.trim()}>Solicitar</Button>
                 </div>
               </DialogContent>

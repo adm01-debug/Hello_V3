@@ -96,8 +96,8 @@ export default function Deals() {
             <DialogContent>
               <DialogHeader><DialogTitle>{editing ? "Editar oportunidade" : "Nova oportunidade"}</DialogTitle></DialogHeader>
               <div className="space-y-3">
-                <div><Label>Nome</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
-                <div><Label>Valor (R$)</Label><Input type="number" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} /></div>
+                <div><Label htmlFor="deals-nome">Nome</Label><Input id="deals-nome" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
+                <div><Label htmlFor="deals-valor-r">Valor (R$)</Label><Input id="deals-valor-r" type="number" value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} /></div>
                 <div>
                   <Label>Estágio</Label>
                   <Select value={form.stage} onValueChange={(v) => setForm({ ...form, stage: v })}>
@@ -107,7 +107,7 @@ export default function Deals() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div><Label>Probabilidade (%)</Label><Input type="number" min={0} max={100} value={form.probability} onChange={(e) => setForm({ ...form, probability: e.target.value })} /></div>
+                <div><Label htmlFor="deals-probabilidade">Probabilidade (%)</Label><Input id="deals-probabilidade" type="number" min={0} max={100} value={form.probability} onChange={(e) => setForm({ ...form, probability: e.target.value })} /></div>
                 <Button onClick={handleSave} disabled={isLocked(editing ? `editar-oportunidade-${editing.id}` : "nova-oportunidade") || !form.name}>{editing ? "Salvar" : "Criar"}</Button>
               </div>
             </DialogContent>

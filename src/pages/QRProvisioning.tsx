@@ -122,16 +122,16 @@ export default function QRProvisioning() {
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Nome de Exibição *</Label>
-                    <Input
+                    <Label htmlFor="qrprovisioning-nome-de-exibicao">Nome de Exibição *</Label>
+                    <Input id="qrprovisioning-nome-de-exibicao"
                       placeholder="Agente João"
                       value={config.displayName}
                       onChange={(e) => setConfig(p => ({ ...p, displayName: e.target.value }))}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Usuário SIP *</Label>
-                    <Input
+                    <Label htmlFor="qrprovisioning-usuario-sip">Usuário SIP *</Label>
+                    <Input id="qrprovisioning-usuario-sip"
                       placeholder="1001"
                       value={config.username}
                       onChange={(e) => setConfig(p => ({ ...p, username: e.target.value }))}
@@ -140,8 +140,8 @@ export default function QRProvisioning() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Senha *</Label>
-                  <Input
+                  <Label htmlFor="qrprovisioning-senha">Senha *</Label>
+                  <Input id="qrprovisioning-senha"
                     type="password"
                     placeholder="••••••••"
                     value={config.password}
@@ -151,16 +151,16 @@ export default function QRProvisioning() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label>Domínio/Servidor *</Label>
-                    <Input
+                    <Label htmlFor="qrprovisioning-dominio-servidor">Domínio/Servidor *</Label>
+                    <Input id="qrprovisioning-dominio-servidor"
                       placeholder="sip.empresa.com"
                       value={config.domain}
                       onChange={(e) => setConfig(p => ({ ...p, domain: e.target.value }))}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Porta</Label>
-                    <Input
+                    <Label htmlFor="qrprovisioning-porta">Porta</Label>
+                    <Input id="qrprovisioning-porta"
                       placeholder="5060"
                       value={config.port}
                       onChange={(e) => setConfig(p => ({ ...p, port: e.target.value }))}
@@ -201,8 +201,8 @@ export default function QRProvisioning() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Outbound Proxy (opcional)</Label>
-                  <Input
+                  <Label htmlFor="qrprovisioning-outbound-proxy-opcional">Outbound Proxy (opcional)</Label>
+                  <Input id="qrprovisioning-outbound-proxy-opcional"
                     placeholder="proxy.empresa.com"
                     value={config.proxy}
                     onChange={(e) => setConfig(p => ({ ...p, proxy: e.target.value }))}
@@ -210,8 +210,8 @@ export default function QRProvisioning() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>STUN Server (opcional)</Label>
-                  <Input
+                  <Label htmlFor="qrprovisioning-stun-server-opcional">STUN Server (opcional)</Label>
+                  <Input id="qrprovisioning-stun-server-opcional"
                     placeholder="stun.l.google.com:19302"
                     value={config.stunServer}
                     onChange={(e) => setConfig(p => ({ ...p, stunServer: e.target.value }))}

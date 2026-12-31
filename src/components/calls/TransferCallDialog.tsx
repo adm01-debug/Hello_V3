@@ -56,16 +56,16 @@ export function TransferCallDialog({ open, onOpenChange, callId, callerName, onT
             </Select>
           </div>
           <div className="space-y-2">
-            <Label>Número de Destino</Label>
-            <Input
+            <Label htmlFor="transfercalldialog-numero-de-destino">Número de Destino</Label>
+            <Input id="transfercalldialog-numero-de-destino"
               value={targetNumber}
               onChange={(e) => setTargetNumber(e.target.value)}
               placeholder="(00) 00000-0000"
             />
           </div>
           <div className="space-y-2">
-            <Label>Nome (opcional)</Label>
-            <Input
+            <Label htmlFor="transfercalldialog-nome-opcional">Nome (opcional)</Label>
+            <Input id="transfercalldialog-nome-opcional"
               value={targetName}
               onChange={(e) => setTargetName(e.target.value)}
               placeholder="Nome do destinatário"

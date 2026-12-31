@@ -120,7 +120,7 @@ export default function Trackers() {
               <DialogContent>
                 <DialogHeader><DialogTitle>Novo tracker</DialogTitle></DialogHeader>
                 <div className="space-y-3">
-                  <div><Label>Nome</Label><Input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
+                  <div><Label htmlFor="trackers-nome">Nome</Label><Input id="trackers-nome" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /></div>
                   <div>
                     <Label>Categoria</Label>
                     <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v })}>
@@ -128,8 +128,8 @@ export default function Trackers() {
                       <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}</SelectContent>
                     </Select>
                   </div>
-                  <div><Label>Descrição</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
-                  <div><Label>Palavras-chave (separadas por vírgula)</Label><Input value={form.keywords} onChange={(e) => setForm({ ...form, keywords: e.target.value })} /></div>
+                  <div><Label htmlFor="trackers-descricao">Descrição</Label><Textarea id="trackers-descricao" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></div>
+                  <div><Label htmlFor="trackers-palavras-chave-separadas-por">Palavras-chave (separadas por vírgula)</Label><Input id="trackers-palavras-chave-separadas-por" value={form.keywords} onChange={(e) => setForm({ ...form, keywords: e.target.value })} /></div>
                   <div>
                     <Label>Tipo de match</Label>
                     <Select value={form.match_type} onValueChange={(v) => setForm({ ...form, match_type: v as "any" | "all" })}>

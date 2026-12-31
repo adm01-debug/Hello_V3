@@ -256,12 +256,12 @@ export default function CallFlowDesigner() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Nome</Label>
-                  <Input value={newFlowName} onChange={e => setNewFlowName(e.target.value)} placeholder="Ex: Atendimento Principal" />
+                  <Label htmlFor="callflowdesigner-nome">Nome</Label>
+                  <Input id="callflowdesigner-nome" value={newFlowName} onChange={e => setNewFlowName(e.target.value)} placeholder="Ex: Atendimento Principal" />
                 </div>
                 <div>
-                  <Label>Descrição</Label>
-                  <Textarea value={newFlowDesc} onChange={e => setNewFlowDesc(e.target.value)} placeholder="Descrição do fluxo..." />
+                  <Label htmlFor="callflowdesigner-descricao">Descrição</Label>
+                  <Textarea id="callflowdesigner-descricao" value={newFlowDesc} onChange={e => setNewFlowDesc(e.target.value)} placeholder="Descrição do fluxo..." />
                 </div>
                 <Button onClick={() => createFlow.mutate()} disabled={!newFlowName.trim()}>Criar Fluxo</Button>
               </div>
