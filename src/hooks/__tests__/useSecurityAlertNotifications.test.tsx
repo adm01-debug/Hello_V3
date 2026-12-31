@@ -137,6 +137,7 @@ describe('useSecurityAlertNotifications', () => {
     await waitFor(() => expect(mocks.select).toHaveBeenCalled());
     const q = mocks.select.mock.results[0].value;
     await waitFor(() => expect(q.or).toHaveBeenCalled());
+    expect(q.or).toHaveBeenCalledWith(expect.stringContaining('source_type.ilike.'));
     const [clause] = q.or.mock.calls.find((c: any[]) => String(c[0]).includes('ilike'))!;
     expect(clause).toContain('falha_50\\%');
     // `_` nao e escapado pelo hook: continua curinga de 1 caractere no ilike.

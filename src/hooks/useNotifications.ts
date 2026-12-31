@@ -51,7 +51,10 @@ const DEFAULT_PREFERENCES: NotificationPreferences = {
 const notificationsTable = () => supabase.from('notifications');
 const preferencesTable = () => supabase.from('notification_preferences');
 
-export function useNotifications() {
+export function useNotifications({ aoChegar }: { aoChegar?: (nova: Notification) => void } = {}) {
+  // Ref: quem chama passa uma funcao nova a cada render, e o canal nao pode reabrir por isso.
+  const aoChegarRef = useRef(aoChegar);
+  aoChegarRef.current = aoChegar;
   // Achado 2/3/4: canal nomeado por instancia evita colidir quando o hook monta duas vezes.
   const idInstancia = useRef(Math.random().toString(36).slice(2));
   const { user } = useAuth();
@@ -59,7 +62,7 @@ export function useNotifications() {
   const [unreadCount, setUnreadCount] = useState(0);
   const [preferences, setPreferences] = useState<NotificationPreferences>(DEFAULT_PREFERENCES);
   const [loading, setLoading] = useState(true);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<AudioContext | null>(null);
 
   const fetchNotifications = useCallback(async () => {
     if (!user) return;
@@ -160,10 +163,17 @@ export function useNotifications() {
   const playSound = useCallback(() => {
     if (!preferences.sound_enabled) return;
     try {
-      if (!audioRef.current) {
-        audioRef.current = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=');
-      }
-      audioRef.current.play().catch(() => {});
+      const audio = (audioRef.current ??= new AudioContext());
+      void audio.resume?.();
+      const volume = audio.createGain();
+      volume.gain.setValueAtTime(0.15, audio.currentTime);
+      volume.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.25);
+      volume.connect(audio.destination);
+      const bipe = audio.createOscillator();
+      bipe.frequency.setValueAtTime(880, audio.currentTime);
+      bipe.connect(volume);
+      bipe.start(audio.currentTime);
+      bipe.stop(audio.currentTime + 0.25);
     } catch {
       // Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio.
     }
@@ -194,6 +204,7 @@ export function useNotifications() {
           setNotifications(prev => [newNotif, ...prev]);
           setUnreadCount(prev => prev + 1);
           playSound();
+          aoChegarRef.current?.(newNotif);
 
           if (preferences.push_enabled && 'Notification' in window && Notification.permission === 'granted') {
             new Notification(newNotif.title, {

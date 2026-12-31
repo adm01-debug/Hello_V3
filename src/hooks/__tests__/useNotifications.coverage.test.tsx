@@ -104,6 +104,22 @@ describe('useNotifications', () => {
     await waitFor(() => expect(result.current.notifications.some(notif => notif.id === 'n3')).toBe(true));
   });
 
+  it('notificacao nova toca e avisa quem chamou, uma vez', async () => {
+    const start = vi.fn();
+    const no = () => ({ connect: vi.fn(), start, stop: vi.fn(), frequency: { setValueAtTime: vi.fn() }, gain: { setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() } });
+    const original = globalThis.AudioContext;
+    (globalThis as unknown as { AudioContext: unknown }).AudioContext = class { currentTime = 0; destination = {}; createGain = no; createOscillator = no; };
+    const aoChegar = vi.fn();
+    const { result } = renderHook(() => useNotifications({ aoChegar }));
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    const nova = { id: 'n4', title: 'Retorno', message: 'm', is_read: false };
+    act(() => { channelCb?.({ new: nova }); });
+    expect(aoChegar).toHaveBeenCalledTimes(1);
+    expect(aoChegar).toHaveBeenCalledWith(nova);
+    expect(start).toHaveBeenCalledTimes(1);
+    globalThis.AudioContext = original;
+  });
+
   it('refetch works', async () => {
     const { result } = renderHook(() => useNotifications());
     await waitFor(() => expect(result.current.loading).toBe(false));
