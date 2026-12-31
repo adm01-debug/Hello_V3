@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
+import { format } from 'date-fns';
 import { useSecurityAlertNotifications } from '../useSecurityAlertNotifications';
 
 const mocks = vi.hoisted(() => ({
@@ -159,9 +160,10 @@ describe('useSecurityAlertNotifications', () => {
   it('grafico cobre exatamente os 30 dias', async () => {
     const { result } = mount();
     await waitFor(() => expect(result.current.chartData.length).toBe(30));
-    expect(result.current.chartData.at(-1)!.day).toBe(
-      new Date().toISOString().slice(0, 10),
-    );
+    // A hook formata os dias em horario local (date-fns format), entao comparar
+    // com toISOString() (UTC) quebra depois das 21h em BRT, quando o dia UTC
+    // ja virou e o local nao. Compara no mesmo fuso que a hook usa.
+    expect(result.current.chartData.at(-1)!.day).toBe(format(new Date(), "yyyy-MM-dd"));
   });
 
   it('origens do filtro vem da funcao do banco', async () => {
