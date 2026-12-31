@@ -14,7 +14,8 @@ test.describe('Dashboard', () => {
   test.describe('com sessao', () => {
     test.beforeEach(async ({ page, context }) => {
       const seeded = await seedAdminSession(context, page);
-      await page.goto('/');
+      // Achado 39: a raiz e a landing publica; com sessao, a home do app e /dashboard.
+      await page.goto('/dashboard');
       if (await shouldSkipNoSession(page, seeded)) {
         test.skip(true, 'configure E2E_ADMIN_EMAIL/E2E_ADMIN_PASSWORD para rodar logado');
       }
