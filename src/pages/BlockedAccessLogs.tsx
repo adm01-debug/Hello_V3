@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 import { Search, RefreshCw, ShieldX, Globe, MapPin, TrendingUp, Filter, X } from "lucide-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, LineChart, Line, Legend } from "recharts";
-import { EmptyState } from '@/components/ui/empty-state';
+import { EmptyState, EmptyErrorState } from '@/components/ui/empty-state';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useBlockedAccessLogs } from '@/hooks/useBlockedAccessLogs';
 
@@ -23,8 +23,7 @@ const BlockedAccessLogs = () => {
     countryFilter, setCountryFilter, reasonFilter, setReasonFilter,
     dailyStats, reasonStats, countryStats, uniqueCountriesList, uniqueReasonsList,
     filteredLogs, clearFilters, hasActiveFilters, totalBlocks, uniqueIPs, uniqueCountries,
-    fetchLogs,
-  } = useBlockedAccessLogs();
+    fetchLogs, erro } = useBlockedAccessLogs();
 
   return (
     <div className="space-y-6">
@@ -50,7 +49,17 @@ const BlockedAccessLogs = () => {
         }
       />
 
-      {/* Stats Cards */}
+      {/* Erro corta os numeros: "0 bloqueios" numa tela de seguranca e numero
+          falso e esconde ataque em andamento (auditoria 933, achado 8). */}
+      {erro ? (
+        <EmptyErrorState
+          title="Nao foi possivel carregar os bloqueios de acesso"
+          description={erro}
+          hint="Nenhum numero e exibido aqui, nem zero: sem leitura nao existe prova de que ninguem foi bloqueado."
+          onRetry={() => { void fetchLogs(); }}
+        />
+      ) : (
+        <>
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">

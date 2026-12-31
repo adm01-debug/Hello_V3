@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useFinancialImpact } from '@/hooks/useFinancialImpact';
 import { AgentFinancialLeaderboard } from '@/components/financial/AgentFinancialLeaderboard';
+import { EmptyErrorState } from '@/components/ui/empty-state';
 import { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts';
 
@@ -30,7 +31,9 @@ interface KPI {
 export default function FinancialImpact() {
   usePageTitle('Impacto Financeiro');
   const [days, setDays] = useState<number>(30);
-  const { data, isLoading } = useFinancialImpact(days);
+  // Sem ler `error` a tela mostrava R$ 0,00 de receita e lucro quando a consulta
+  // falhava — indistinguivel de um periodo sem faturamento (auditoria 933, achado 7).
+  const { data, isLoading, error, refetch } = useFinancialImpact(days);
 
   const summary = data?.summary;
   const deltas = data?.deltas;

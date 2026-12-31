@@ -36,6 +36,9 @@ export interface CountryStats {
 export function useBlockedAccessLogs() {
   const [logs, setLogs] = useState<BlockedLog[]>([]);
   const [loading, setLoading] = useState(true);
+  // Erro exposto: a tela de seguranca nao pode dizer "0 bloqueios" quando a
+  // leitura falhou (auditoria 933, achado 8).
+  const [erro, setErro] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [dateRange, setDateRange] = useState('7');
   const [countryFilter, setCountryFilter] = useState<string>('all');
@@ -87,9 +90,11 @@ export function useBlockedAccessLogs() {
       if (error) throw error;
       setLogs(data || []);
       processStats(data || [], startDate);
+      setErro(null);
     } catch (error) {
       logger.error('Error fetching blocked logs:', error);
       toast.error('Erro ao carregar histórico de bloqueios');
+      setErro(error instanceof Error ? error.message : String(error));
     } finally {
       setLoading(false);
     }
@@ -118,7 +123,7 @@ export function useBlockedAccessLogs() {
   const uniqueCountries = new Set(logs.map(l => l.country).filter(Boolean)).size;
 
   return {
-    logs, loading, searchTerm, setSearchTerm, dateRange, setDateRange,
+    logs, loading, erro, searchTerm, setSearchTerm, dateRange, setDateRange,
     countryFilter, setCountryFilter, reasonFilter, setReasonFilter,
     dailyStats, reasonStats, countryStats, uniqueCountriesList, uniqueReasonsList,
     filteredLogs, clearFilters, hasActiveFilters, totalBlocks, uniqueIPs, uniqueCountries,
