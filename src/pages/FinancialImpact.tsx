@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useFinancialImpact } from '@/hooks/useFinancialImpact';
 import { AgentFinancialLeaderboard } from '@/components/financial/AgentFinancialLeaderboard';
+import { EmptyErrorState } from '@/components/ui/empty-state';
 import { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Legend } from 'recharts';
 
@@ -30,7 +31,9 @@ interface KPI {
 export default function FinancialImpact() {
   usePageTitle('Impacto Financeiro');
   const [days, setDays] = useState<number>(30);
-  const { data, isLoading } = useFinancialImpact(days);
+  // Sem ler `error` a tela mostrava R$ 0,00 de receita e lucro quando a consulta
+  // falhava — indistinguivel de um periodo sem faturamento (auditoria 933, achado 7).
+  const { data, isLoading, error, refetch } = useFinancialImpact(days);
 
   const summary = data?.summary;
   const deltas = data?.deltas;
@@ -51,6 +54,26 @@ export default function FinancialImpact() {
     Lucro: d.profit_cents / 100,
   }));
 
+
+  // Tela de dinheiro nao exibe numero quando a leitura falhou: "receita R$ 0,00"
+  // e indistinguivel de um periodo sem faturamento (auditoria 933, achado 7).
+  if (error) {
+    return (
+      <NeonPageLayout>
+        <NeonPageHeader
+          title="Impacto Financeiro"
+          description="Custo por chamada x receita por deal"
+          icon={<DollarSign />}
+        />
+        <EmptyErrorState
+          title="Nao foi possivel carregar o impacto financeiro"
+          description={error instanceof Error ? error.message : String(error)}
+          hint="Nenhum valor e exibido aqui, nem zero: sem leitura nao existe prova de que a receita do periodo foi essa."
+          onRetry={() => { void refetch(); }}
+        />
+      </NeonPageLayout>
+    );
+  }
 
   return (
     <NeonPageLayout>
