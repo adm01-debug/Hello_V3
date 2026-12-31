@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4bef5c078b14465c8cbf8500d07e0446d84f2fc3",
+  "sha": "cac01e6ca264f54015743cc7ac80a9c1aea1b3d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 19:08 UTC",
-  "files_total": 2641,
-  "code_files": 2351,
-  "code_lines": 293299
+  "generated_at": "2026-12-31 21:31 UTC",
+  "files_total": 2644,
+  "code_files": 2354,
+  "code_lines": 293582
  },
  "version": "1.3.2",
- "facts_hash": "18421a262bb0df4c",
+ "facts_hash": "a9269698842d8c47",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 924,
    ".tsx": 797,
-   ".sql": 566,
+   ".sql": 569,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -26471,7 +26471,7 @@
     "args": "p_phone text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_in_dnc boolean; begin select exists ( select 1 from public.dnc_list where phone_normalized = public.telefone_normalizado(p_phone) and is_active = true and (expires_at is null or expires_at > now()) ) into v_in_dnc; return v_in_dnc; end;",
@@ -26482,10 +26482,10 @@
     ]
    },
    "add_to_dnc": {
-    "args": "p_phone TEXT, p_reason TEXT DEFAULT 'manual', p_source TEXT DEFAULT 'manual', p_notes TEXT DEFAULT NULL, p_expires_at TIMESTAMP WITH TIME ZONE DEFAULT NULL",
-    "returns": "UUID",
+    "args": "p_phone text, p_reason text DEFAULT 'manual'::text, p_source text DEFAULT 'manual'::text, p_notes text DEFAULT NULL::text, p_expires_at timestamp with time zone DEFAULT NULL::timestamp with time zone",
+    "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260103145030_b2c1f366-245b-4264-9139-4def0d930fd6.sql",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_normalized TEXT; v_id UUID; v_user_email TEXT; BEGIN v_normalized := regexp_replace(p_phone, '[^0-9]', '', 'g'); SELECT email INTO v_user_email FROM public.user_profiles WHERE id = auth.uid(); INSERT INTO public.dnc_list (phone, phone_normalized, reason, source, notes, expires_at, added_by) VALUES (p_phone, v_normalized, p_reason, p_source, p_notes, p_expires_at, v_user_email) ON CONFLICT (phone_normalized) DO UPDATE SET reason = EXCLUDED.reason, source = EXCLUDED.source, notes = COALESCE(EXCLUDED.notes, dnc_list.notes), expires_at = EXCLUDED.expires_at, is_active = true, updated_at = now() RETURNING id INTO v_id; RETURN v_id; END;",
@@ -35422,6 +35422,7 @@
    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
    "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
+   "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35458,6 +35459,7 @@
    "supabase/tests/discagem_decidida_no_banco_rls_test.sql",
    "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
    "supabase/tests/dnc_removal_audit_rls_test.sql",
+   "supabase/tests/e424_dnc_formato_diferente_rls_test.sql",
    "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
    "supabase/tests/etapa_104_abandono_unico_test.sql",
    "supabase/tests/etapa_124_estados_rls_test.sql",
@@ -35570,6 +35572,7 @@
    "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
    "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
    "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
+   "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -39524,6 +39527,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "add_to_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_to_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -41184,6 +41219,38 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "add_to_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_to_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
    }
   ],
   "raises": [
@@ -48897,8 +48964,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 410,
-   "lines": 33470,
+   "files": 411,
+   "lines": 33557,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49019,8 +49086,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 114,
-   "lines": 14465,
+   "files": 115,
+   "lines": 14588,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49057,6 +49124,7 @@
     "supabase/tests/discagem_decidida_no_banco_rls_test.sql",
     "supabase/tests/discagem_normalizacao_telefone_rls_test.sql",
     "supabase/tests/dnc_removal_audit_rls_test.sql",
+    "supabase/tests/e424_dnc_formato_diferente_rls_test.sql",
     "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
     "supabase/tests/etapa_104_abandono_unico_test.sql",
     "supabase/tests/etapa_124_estados_rls_test.sql",
@@ -49105,14 +49173,13 @@
     "supabase/tests/polymorphic_pointer_comments_rls_test.sql",
     "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
     "supabase/tests/probe_065_101_rls_test.sql",
-    "supabase/tests/probe_083_crm_queue_rls_test.sql",
-    "supabase/tests/probe_083b_cron_tick_rls_test.sql"
+    "supabase/tests/probe_083_crm_queue_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 29,
-   "lines": 1249,
+   "files": 30,
+   "lines": 1322,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49147,6 +49214,7 @@
     "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql",
     "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
     "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
+    "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
    ]
   },
@@ -107531,7 +107599,7 @@
     "args": "p_phone text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261229200000_discagem_decidida_no_banco.sql",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_in_dnc boolean; begin select exists ( select 1 from public.dnc_list where phone_normalized = public.telefone_normalizado(p_phone) and is_active = true and (expires_at is null or expires_at > now()) ) into v_in_dnc; return v_in_dnc; end;",
@@ -107542,10 +107610,10 @@
     ]
    },
    "add_to_dnc": {
-    "args": "p_phone TEXT, p_reason TEXT DEFAULT 'manual', p_source TEXT DEFAULT 'manual', p_notes TEXT DEFAULT NULL, p_expires_at TIMESTAMP WITH TIME ZONE DEFAULT NULL",
-    "returns": "UUID",
+    "args": "p_phone text, p_reason text DEFAULT 'manual'::text, p_source text DEFAULT 'manual'::text, p_notes text DEFAULT NULL::text, p_expires_at timestamp with time zone DEFAULT NULL::timestamp with time zone",
+    "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260103145030_b2c1f366-245b-4264-9139-4def0d930fd6.sql",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_normalized TEXT; v_id UUID; v_user_email TEXT; BEGIN v_normalized := regexp_replace(p_phone, '[^0-9]', '', 'g'); SELECT email INTO v_user_email FROM public.user_profiles WHERE id = auth.uid(); INSERT INTO public.dnc_list (phone, phone_normalized, reason, source, notes, expires_at, added_by) VALUES (p_phone, v_normalized, p_reason, p_source, p_notes, p_expires_at, v_user_email) ON CONFLICT (phone_normalized) DO UPDATE SET reason = EXCLUDED.reason, source = EXCLUDED.source, notes = COALESCE(EXCLUDED.notes, dnc_list.notes), expires_at = EXCLUDED.expires_at, is_active = true, updated_at = now() RETURNING id INTO v_id; RETURN v_id; END;",
@@ -118387,6 +118455,7 @@
    "supabase/migrations/20261230153000_lead_captado_numero_desconhecido.sql",
    "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
+   "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -118420,7 +118489,8 @@
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_retencao_parada.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
-   "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
+   "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
+   "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -122430,6 +122500,38 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "add_to_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_to_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -124090,6 +124192,38 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "check_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "add_to_dnc",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "add_to_dnc",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
    }
   ],
   "guards": [
@@ -171049,6 +171183,11 @@
    "lines": 31,
    "uses_service_role": true
   },
+  "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql": {
+   "path": "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql",
+   "lines": 87,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -171281,6 +171420,11 @@
    "temporal": [
     "'complaint', 'editado no gate', (now() + interval '30 days')::text, v_id);"
    ]
+  },
+  "supabase/tests/e424_dnc_formato_diferente_rls_test.sql": {
+   "path": "supabase/tests/e424_dnc_formato_diferente_rls_test.sql",
+   "lines": 123,
+   "is_test": true
   },
   "supabase/tests/etapa_104_abandono_unico_rls_test.sql": {
    "path": "supabase/tests/etapa_104_abandono_unico_rls_test.sql",
@@ -172014,6 +172158,11 @@
    "path": "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
    "lines": 7
   },
+  "supabase/voltas/20261231163000_dnc_confere_normalizado.sql": {
+   "path": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
+   "lines": 73,
+   "uses_service_role": true
+  },
   "supabase/voltas/20261231_rh_espelho_so_gestao.sql": {
    "path": "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "lines": 10
@@ -172325,10 +172474,21 @@
   }
  },
  "git": {
-  "sha": "4bef5c078b14465c8cbf8500d07e0446d84f2fc3",
+  "sha": "cac01e6ca264f54015743cc7ac80a9c1aea1b3d2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "cac01e6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(e424): numero bloqueado com formatacao diferente deixa de ser discado (#1094)",
+    "files": [
+     "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql",
+     "supabase/tests/e424_dnc_formato_diferente_rls_test.sql",
+     "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+    ]
+   },
    {
     "sha": "4bef5c0",
     "date": "2026-12-31",
@@ -172843,18 +173003,6 @@
     "files": [
      "docs/auditoria-branches-261231.md",
      "docs/garimpo/INVENTARIO.md"
-    ]
-   },
-   {
-    "sha": "26b7338",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(ramais): volta o atalho Ligar a uma pessoa no menu e no detalhe (#1065)",
-    "files": [
-     "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
-     "src/components/admin/extensions/ExtensionsTable.tsx",
-     "src/components/admin/extensions/__tests__/ligarPessoa.test.tsx",
-     "src/pages/admin/ExtensionsAdmin.tsx"
     ]
    }
   ],

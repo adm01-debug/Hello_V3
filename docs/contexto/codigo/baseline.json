@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4bef5c078b14465c8cbf8500d07e0446d84f2fc3",
+  "commit": "cac01e6ca264f54015743cc7ac80a9c1aea1b3d2",
   "branch": "main",
-  "data_commit": "2026-12-31T19:01:59Z",
+  "data_commit": "2026-12-31T21:22:43Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "cac01e6",
+    "data": "2026-12-31",
+    "assunto": "fix(e424): numero bloqueado com formatacao diferente deixa de ser discado (#1094)"
+   },
    {
     "sha": "4bef5c0",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "bd5fc17",
     "data": "2026-12-31",
     "assunto": "docs(banco): marca a medicao de 30/12 como historica e registra a fila zerada (#1072)"
-   },
-   {
-    "sha": "1dce616",
-    "data": "2026-12-31",
-    "assunto": "fix(menu): barra inferior do celular respeita o papel do usuario (E527 29) (#1068)"
    }
   ],
-  "arquivos_mudados_7d": 1011,
+  "arquivos_mudados_7d": 1014,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -282,10 +282,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/migrations.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "deno.lock",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "scripts/ci/apply-migrations.sh",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/calls/ActiveCallBar.tsx",
     "mudancas": 6
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2594,
+  "arquivos_total": 2597,
   "arquivos_codigo": 1784,
   "linhas_codigo": 236896,
   "rotas": 110,
@@ -326,9 +326,9 @@
   "hooks": 221,
   "edge_functions": 100,
   "tabelas": 191,
-  "migrations": 410,
+  "migrations": 411,
   "cron_jobs": 36,
-  "testes": 779,
+  "testes": 780,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
