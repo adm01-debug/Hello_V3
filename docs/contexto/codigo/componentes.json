@@ -490,7 +490,7 @@
     "AICallAnalysis"
    ],
    "export_default": null,
-   "linhas": 534,
+   "linhas": 535,
    "dominio": "components/ai",
    "hooks_locais": [
     "useCallTriage",
@@ -1436,7 +1436,7 @@
     "ComplianceRulesPanel"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 123,
    "dominio": "components/compliance",
    "hooks_locais": [
     "useComplianceRules"
@@ -4358,7 +4358,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {

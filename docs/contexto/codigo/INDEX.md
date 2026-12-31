@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6654f8da89a297353ea2f504c1e58b47df4e3dbb` (2026-12-31T11:34:22Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5e4038d0edeacd18457b5121d2790afc8a76d2f2` (2026-12-31T08:37:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1696), SQL (566), Markdown (189), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
+- linguagens: TypeScript (1697), SQL (566), Markdown (189), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2568 |
-| arquivos_codigo | 1759 |
-| linhas_codigo | 234533 |
+| arquivos_total | 2569 |
+| arquivos_codigo | 1760 |
+| linhas_codigo | 234643 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -57,13 +57,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (108), src/routes (1)
 - componentes: src/components (325), src/pages (132), src/contexts (6)
 - hooks: src/hooks (200), src/components (12), src/contexts (6)
-- servicos_logica: src/lib (91), src/integrations (3), scripts/carga-ligacoes-bitrix (2)
+- servicos_logica: src/lib (92), src/integrations (3), scripts/carga-ligacoes-bitrix (2)
 - testes: co-localizado (__tests__) (607), tests/ (19), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (18), scripts/diagnostico (12), scripts/inventario (7)
 - docs: (raiz) (5), docs (5), .github (1)
-- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"camelCase (50%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
+- nomenclatura: {"componentes":"PascalCase (91%)","hooks":"use + PascalCase","servicos":"camelCase (51%)","edge_functions":"kebab-case (100%)","tabelas":"snake_case (90%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -95,7 +95,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | contexts | 0 | 0 | 6 | 21 | 6 | 16 |
 | hooks | 0 | 0 | 194 | 247 | 61 | 138 |
 | hooks/auth | 0 | 0 | 5 | 5 | 1 | 2 |
-| lib | 0 | 0 | 63 | 144 | 35 | 85 |
+| lib | 0 | 0 | 64 | 144 | 35 | 85 |
 | lib/validation | 0 | 0 | 5 | 7 | 1 | 0 |
 | pages | 91 | 96 | 96 | 228 | 76 | 149 |
 | pages/admin | 9 | 9 | 18 | 44 | 5 | 21 |
@@ -402,16 +402,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15060 nós · 37126 arestas · 1276 comunidades · grafo do commit `6654f8da`
-- comunidades maiores: comBackendFalso (382), card.tsx (328), vitest (325), supabase/client.ts (278), usePageTitle (247), buildCorsHeaders (223), react (214), checkRateLimitDB (192), @tanstack/react-query (176), lucide-react (172), traceHeaders (166), skeleton.tsx (149)
+- 15062 nós · 37148 arestas · 1286 comunidades · grafo do commit `5e4038d0`
+- comunidades maiores: comBackendFalso (383), lucide-react (326), usePageTitle (286), vitest (279), cn (274), logger.ts (253), supabase/client.ts (230), buildCorsHeaders (225), react (217), A-283 — Extração de campos CRM sem gatilho manual (209), 5. Em uso por rota (208), sonner (154)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (77)
+- docs/qa/05-PROGRESSO.md (75)
 - docs/edge-functions/README.md (48)
 - supabase/migrations/manifest.json (37)
-- docs/audits/auditoria-pendencias-2026-12-05.md (27)
+- docs/audits/auditoria-pendencias-2026-12-05.md (26)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (13)
@@ -472,6 +472,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `5e4038d` fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)
+- 2026-12-31 `f3fdd5f` fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)
+- 2026-12-31 `6c2e9b1` fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)
 - 2026-12-31 `6654f8d` perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)
 - 2026-12-31 `70e21e2` perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)
 - 2026-12-31 `720a6a0` fix(seguranca): auto-discar sai da URL e vira estado da navegacao (E527 52) (#1052)
@@ -484,9 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `c11b1e9` fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)
 - 2026-12-31 `c73a95e` fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)
 - 2026-12-31 `c778c02` fix(marca-toque): aba do navegador e menu dizem CallCenter Pro e acoes de chamada comecam a caber no dedo (E527 40/41) (
-- 2026-12-31 `dd10b04` fix(pwa-seo): icone proprio no app instalado e 404 em portugues (E527 56/55) (#1042)
-- 2026-12-31 `95c9c1f` fix(ux): Encerrar cabe no celular e remover IP pede confirmacao (E527 33/34) (#1041)
-- 2026-12-31 `b319ea8` fix(ci): gate de acessibilidade passa a enxergar Label/Input/Switch (E527 achado 12) (#1040)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

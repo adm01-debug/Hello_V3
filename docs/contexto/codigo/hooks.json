@@ -87,7 +87,7 @@
    "hooks_exportados": [
     "useLiveTranscription"
    ],
-   "linhas": 166,
+   "linhas": 167,
    "dominio": "components/calls",
    "tabelas": [],
    "rpcs": [],

@@ -17,7 +17,7 @@
    "src/contexts (6)"
   ],
   "servicos_logica": [
-   "src/lib (91)",
+   "src/lib (92)",
    "src/integrations (3)",
    "scripts/carga-ligacoes-bitrix (2)"
   ],
@@ -42,7 +42,7 @@
  "nomenclatura": {
   "componentes": "PascalCase (91%)",
   "hooks": "use + PascalCase",
-  "servicos": "camelCase (50%)",
+  "servicos": "camelCase (51%)",
   "edge_functions": "kebab-case (100%)",
   "tabelas": "snake_case (90%)"
  },
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)",
+   "fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)",
+   "fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)",
    "perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)",
-   "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)",
-   "fix(seguranca): auto-discar sai da URL e vira estado da navegacao (E527 52) (#1052)",
-   "perf(hooks): bloqueios e espera derivam em useMemo (E527 46 e 47) (#1051)",
-   "fix(chamada): relogio da duracao sai do estado global (E527 50) (#1050)"
+   "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)"
   ]
  },
  "pr_template": null,

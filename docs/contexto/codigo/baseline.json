@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6654f8da89a297353ea2f504c1e58b47df4e3dbb",
+  "commit": "5e4038d0edeacd18457b5121d2790afc8a76d2f2",
   "branch": "main",
-  "data_commit": "2026-12-31T11:34:22Z",
+  "data_commit": "2026-12-31T08:37:24-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5e4038d",
+    "data": "2026-12-31",
+    "assunto": "fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)"
+   },
+   {
+    "sha": "f3fdd5f",
+    "data": "2026-12-31",
+    "assunto": "fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)"
+   },
+   {
+    "sha": "6c2e9b1",
+    "data": "2026-12-31",
+    "assunto": "fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)"
+   },
    {
     "sha": "6654f8d",
     "data": "2026-12-31",
@@ -116,24 +131,9 @@
     "sha": "81025c6",
     "data": "2026-12-31",
     "assunto": "fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)"
-   },
-   {
-    "sha": "9c21920",
-    "data": "2026-12-31",
-    "assunto": "fix(realtime): nome de canal unico por instancia (achados 2, 3 e 4 da auditoria 933) (#1032)"
-   },
-   {
-    "sha": "a74e309",
-    "data": "2026-12-31",
-    "assunto": "docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)"
-   },
-   {
-    "sha": "158681f",
-    "data": "2026-12-31",
-    "assunto": "chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)"
    }
   ],
-  "arquivos_mudados_7d": 885,
+  "arquivos_mudados_7d": 891,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 95
+    "mudancas": 96
    },
    {
     "pasta": "src/components/ui",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
+    "mudancas": 75
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 74
+    "mudancas": 75
    },
    {
     "pasta": "src/pages/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/compliance",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "src/components/executive",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 77
+    "mudancas": 75
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2568,
-  "arquivos_codigo": 1759,
-  "linhas_codigo": 234533,
+  "arquivos_total": 2569,
+  "arquivos_codigo": 1760,
+  "linhas_codigo": 234643,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50136
+   "linhas": 50187
   },
   "src/contexts": {
    "arquivos": 7,
@@ -439,8 +439,8 @@
    "linhas": 8926
   },
   "src/lib": {
-   "arquivos": 191,
-   "linhas": 21870
+   "arquivos": 192,
+   "linhas": 21929
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -510,7 +510,7 @@
   },
   {
    "arquivo": "src/components/ai/AICallAnalysis.tsx",
-   "linhas": 534
+   "linhas": 535
   },
   {
    "arquivo": "src/pages/Cadences.tsx",

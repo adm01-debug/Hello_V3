@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6654f8da89a297353ea2f504c1e58b47df4e3dbb",
+  "sha": "5e4038d0edeacd18457b5121d2790afc8a76d2f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 11:36 UTC",
-  "files_total": 2615,
-  "code_files": 2326,
-  "code_lines": 290936
+  "generated_at": "2026-12-31 11:38 UTC",
+  "files_total": 2616,
+  "code_files": 2327,
+  "code_lines": 291046
  },
  "version": "1.3.2",
- "facts_hash": "aad69172b18a737d",
+ "facts_hash": "0cd1674cdafe4637",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,7 +219,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 916,
+   ".ts": 917,
    ".tsx": 780,
    ".sql": 566,
    ".mjs": 53,
@@ -42118,7 +42118,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -47760,7 +47760,7 @@
   {
    "module": "src/components",
    "files": 424,
-   "lines": 50136,
+   "lines": 50187,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48357,8 +48357,8 @@
   },
   {
    "module": "src/lib",
-   "files": 191,
-   "lines": 21870,
+   "files": 192,
+   "lines": 21929,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48372,6 +48372,7 @@
     "agent-assist-utils.ts: IntentType, MinimalSignal, INTENT_LABELS, INTENT_COLORS, matchesKeywords, buildRecentContext",
     "agentStatus.ts: AGENT_STATUSES, AgentStatus, AGENT_STATUS_PADRAO, normalizarStatus, estaOcupado, estaDisponivel",
     "blf.ts: LAMP_STATES, LampState, LAMP_LABELS, AGENT_STATUS_LABELS, AgentStatusKey, rotuloStatusAgente",
+    "cabecalhoDoUsuario.ts: cabecalhoDoUsuario",
     "call-audio.ts: CallAudioError, AudioSenderLike, PeerConnectionLike, CallAudioDeps, CallAudioHandle, findAudioSender",
     "call-park.ts: PARK_TIMEOUT_ACTIONS, ParkTimeoutAction, PARK_TIMEOUT_ACTION_LABELS, ACTIONS_REQUIRING_TARGET, PARKED_CALL_STATUSES, ParkedCallStatus",
     "call-queue.ts: QUEUE_STRATEGIES, QueueStrategy, OVERFLOW_ACTIONS, OverflowAction, QUEUE_LIMITS, CallQueueDraft",
@@ -48406,8 +48407,7 @@
     "ringtone-presets.ts: RingtoneTone, RingtonePreset, RINGTONE_PRESETS, DEFAULT_RINGTONE_ID, RINGTONE_STORAGE_KEY, RINGTONE_VOLUME_STORAGE_KEY",
     "route-prefetch.ts: prefetchRoute, prefetchHandlers",
     "safe-date.ts: safeFormatDate, safeFormatDatePtBR, safeFormatDistanceToNow, safeToLocaleString, safeToLocaleDateString, safeToLocaleTimeString",
-    "safe-number.ts: SafeNumberRejectionReason, SafeNumberRejection, SafeNumberOptions, onSafeNumberRejection, getSafeNumberMetrics, resetSafeNumberMetrics",
-    "schema.ts: zodFormErrors"
+    "safe-number.ts: SafeNumberRejectionReason, SafeNumberRejection, SafeNumberOptions, onSafeNumberRejection, getSafeNumberMetrics, resetSafeNumberMetrics"
    ],
    "docs": [
     "agent-assist-utils.ts: Utilitários puros para Real-Time Agent Assist. Sem efeitos colaterais — fáceis de testar.",
@@ -48447,6 +48447,7 @@
     "src/lib/agent-assist-utils.ts",
     "src/lib/agentStatus.ts",
     "src/lib/blf.ts",
+    "src/lib/cabecalhoDoUsuario.ts",
     "src/lib/call-audio.ts",
     "src/lib/call-park.ts",
     "src/lib/call-queue.ts",
@@ -48521,8 +48522,7 @@
     "src/lib/__tests__/dashboard-integration.test.ts",
     "src/lib/__tests__/device-identity.test.ts",
     "src/lib/__tests__/dialer-favorites-and-alert.test.ts",
-    "src/lib/__tests__/dialer-filter-storage.test.ts",
-    "src/lib/__tests__/dialer-tag-filter.test.ts"
+    "src/lib/__tests__/dialer-filter-storage.test.ts"
    ]
   },
   {
@@ -52819,9 +52819,7 @@
     "tests/e2e/helpers/adminSession.ts"
    ],
    "VITE_SUPABASE_PUBLISHABLE_KEY": [
-    "src/components/ai/AICallAnalysis.tsx",
     "src/components/ai/live-call/useLiveInsights.ts",
-    "src/components/calls/live-transcription/useLiveTranscription.ts",
     "src/components/network/SlaReportCards.tsx",
     "src/hooks/useAgentStatus.ts",
     "src/integrations/supabase/client.ts",
@@ -57723,6 +57721,10 @@
    {
     "file": "src/integrations/supabase/client.ts",
     "msg": "Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY. Check your .env file (see .env.example)."
+   },
+   {
+    "file": "src/lib/cabecalhoDoUsuario.ts",
+    "msg": "Sessao expirada: entre de novo para usar este recurso."
    },
    {
     "file": "src/lib/call-audio.ts",
@@ -77805,6 +77807,10 @@
    },
    {
     "file": "src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts",
+    "name": "sem sessao nao chama a edge function e pede login"
+   },
+   {
+    "file": "src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts",
     "name": "stopRecording é idempotente quando nada foi iniciado"
    },
    {
@@ -89658,6 +89664,18 @@
    {
     "file": "src/lib/__tests__/security-alerts-webhook.test.ts",
     "name": "sem secret configurado continua entregando sem header de assinatura"
+   },
+   {
+    "file": "src/lib/__tests__/security-alerts-webhook.test.ts",
+    "name": "segredo do webhook nao fica no localStorage"
+   },
+   {
+    "file": "src/lib/__tests__/security-alerts-webhook.test.ts",
+    "name": "grava so na aba (sessionStorage) e limpa a copia antiga do localStorage"
+   },
+   {
+    "file": "src/lib/__tests__/security-alerts-webhook.test.ts",
+    "name": "apagar o segredo limpa a aba"
    },
    {
     "file": "src/lib/__tests__/session-expiry.test.ts",
@@ -128501,12 +128519,11 @@
   },
   "src/components/ai/AICallAnalysis.tsx": {
    "path": "src/components/ai/AICallAnalysis.tsx",
-   "lines": 534,
+   "lines": 535,
    "exports": [
     "function AICallAnalysis"
    ],
    "env": [
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "errors": [
@@ -128551,7 +128568,7 @@
   },
   "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx": {
    "path": "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
-   "lines": 97,
+   "lines": 102,
    "is_test": true,
    "tests": [
     "AICallAnalysis - triagem persistida (etapa 164)",
@@ -129718,12 +129735,11 @@
   },
   "src/components/calls/live-transcription/useLiveTranscription.ts": {
    "path": "src/components/calls/live-transcription/useLiveTranscription.ts",
-   "lines": 166,
+   "lines": 167,
    "exports": [
     "function useLiveTranscription"
    ],
    "env": [
-    "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
    "status_values": [
@@ -129744,7 +129760,7 @@
   },
   "src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts": {
    "path": "src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts",
-   "lines": 151,
+   "lines": 176,
    "is_test": true,
    "tests": [
     "useLiveTranscription",
@@ -129753,6 +129769,7 @@
     "startRecording ativa gravação e stopRecording faz cleanup",
     "processa segmentos retornados pela edge function",
     "define erro quando fetch falha",
+    "sem sessao nao chama a edge function e pede login",
     "stopRecording é idempotente quando nada foi iniciado"
    ]
   },
@@ -130030,7 +130047,7 @@
   },
   "src/components/compliance/ComplianceRulesPanel.tsx": {
    "path": "src/components/compliance/ComplianceRulesPanel.tsx",
-   "lines": 104,
+   "lines": 123,
    "exports": [
     "function ComplianceRulesPanel"
    ],
@@ -147376,6 +147393,16 @@
    ],
    "doc": "Lógica pura do painel BLF (Busy Lamp Field) — Onda #5 do roadmap 3CX. Deriva o estado de \"lâmpada\" de cada ramal a partir de três fontes voláteis: agentes (`public.agents`), sessões ativas (`public.call_sessions`) e chamadas estacionadas (`public.parked_calls`). Toda a lógica é determinística e livr …"
   },
+  "src/lib/cabecalhoDoUsuario.ts": {
+   "path": "src/lib/cabecalhoDoUsuario.ts",
+   "lines": 14,
+   "exports": [
+    "function cabecalhoDoUsuario"
+   ],
+   "errors": [
+    "Sessao expirada: entre de novo para usar este recurso."
+   ]
+  },
   "src/lib/call-audio.ts": {
    "path": "src/lib/call-audio.ts",
    "lines": 111,
@@ -148481,7 +148508,7 @@
   },
   "src/lib/security-alerts-webhook.ts": {
    "path": "src/lib/security-alerts-webhook.ts",
-   "lines": 371,
+   "lines": 388,
    "exports": [
     "const WEBHOOK_MAX_ATTEMPTS_MIN",
     "const WEBHOOK_MAX_ATTEMPTS_MAX",
@@ -150553,7 +150580,7 @@
   },
   "src/lib/__tests__/security-alerts-webhook.test.ts": {
    "path": "src/lib/__tests__/security-alerts-webhook.test.ts",
-   "lines": 214,
+   "lines": 242,
    "is_test": true,
    "tests": [
     "security-alerts-webhook",
@@ -150571,7 +150598,10 @@
     "trata falha de rede como retriável",
     "assina o payload quando secret informado (X-Lovable-Signature)",
     "nao entrega o payload quando o HMAC falha com secret configurado",
-    "sem secret configurado continua entregando sem header de assinatura"
+    "sem secret configurado continua entregando sem header de assinatura",
+    "segredo do webhook nao fica no localStorage",
+    "grava so na aba (sessionStorage) e limpa a copia antiga do localStorage",
+    "apagar o segredo limpa a aba"
    ]
   },
   "src/lib/__tests__/session-expiry.test.ts": {
@@ -171809,10 +171839,43 @@
   }
  },
  "git": {
-  "sha": "6654f8da89a297353ea2f504c1e58b47df4e3dbb",
+  "sha": "5e4038d0edeacd18457b5121d2790afc8a76d2f2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "5e4038d",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)",
+    "files": [
+     "src/components/ai/LiveCallAnalysis.tsx",
+     "src/components/compliance/ComplianceRulesPanel.tsx"
+    ]
+   },
+   {
+    "sha": "f3fdd5f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)",
+    "files": [
+     "src/lib/__tests__/security-alerts-webhook.test.ts",
+     "src/lib/security-alerts-webhook.ts"
+    ]
+   },
+   {
+    "sha": "6c2e9b1",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)",
+    "files": [
+     "src/components/ai/AICallAnalysis.tsx",
+     "src/components/ai/__tests__/AICallAnalysis.triagem.test.tsx",
+     "src/components/calls/live-transcription/__tests__/useLiveTranscription.test.ts",
+     "src/components/calls/live-transcription/useLiveTranscription.ts",
+     "src/lib/cabecalhoDoUsuario.ts"
+    ]
+   },
    {
     "sha": "6654f8d",
     "date": "2026-12-31",
@@ -172445,49 +172508,9 @@
      "src/pages/Recordings.tsx",
      "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx"
     ]
-   },
-   {
-    "sha": "f86b7d9",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(provisionamento): QR do ramal fica na tela, sem sair em arquivo (#1025)",
-    "files": [
-     "src/pages/QRProvisioning.tsx",
-     "src/pages/__tests__/QRProvisioning.sem-download.test.tsx"
-    ]
-   },
-   {
-    "sha": "c0a3787",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "docs(garimpo): registra os vereditos medidos da onda 2 (#1024)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md"
-    ]
-   },
-   {
-    "sha": "ab35e75",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat(vinculos): termina a tela que liga login, ramal e pessoa do DP (#1023)",
-    "files": [
-     "docs/agentes/telefonia-voip.md",
-     "src/components/admin/extensions/VinculosPessoas.tsx",
-     "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
-     "src/hooks/useVinculosPessoas.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/admin/ExtensionsAdmin.tsx",
-     "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
-     "supabase/tests/vinculo_login_ramal_pessoa_rls_test.sql",
-     "supabase/voltas/20261227_vinculos.sql"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/QRProvisioning.tsx",
-    5
-   ],
    [
     "src/pages/PhoneDialer.tsx",
     4
@@ -172495,6 +172518,14 @@
    [
     "src/pages/CallFlowDesigner.tsx",
     4
+   ],
+   [
+    "src/pages/QRProvisioning.tsx",
+    4
+   ],
+   [
+    "src/components/compliance/ComplianceRulesPanel.tsx",
+    3
    ],
    [
     "src/pages/HoldMetrics.tsx",
@@ -172541,6 +172572,14 @@
     3
    ],
    [
+    "src/components/ai/LiveCallAnalysis.tsx",
+    2
+   ],
+   [
+    "src/components/ai/AICallAnalysis.tsx",
+    2
+   ],
+   [
     "src/pages/Index.tsx",
     2
    ],
@@ -172550,18 +172589,6 @@
    ],
    [
     "src/components/callbacks/ScheduledCallbacksList.tsx",
-    2
-   ],
-   [
-    "src/pages/Contacts.tsx",
-    2
-   ],
-   [
-    "src/hooks/useBlockedAccessLogs.ts",
-    2
-   ],
-   [
-    "src/hooks/useHoldMetrics.ts",
     2
    ]
   ]
