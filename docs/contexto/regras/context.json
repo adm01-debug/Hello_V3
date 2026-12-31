@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "120138e7cfb6d76c8f2935166618dc1d4fe4647b",
+  "sha": "a457f422240ea58b6dc37f50e5dab6a4a94304b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 09:54 UTC",
+  "generated_at": "2026-12-31 09:57 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290675
+  "code_lines": 290709
  },
  "version": "1.3.2",
- "facts_hash": "d74f9bef38c7df6b",
+ "facts_hash": "2bc957fe8a2145f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -43168,9 +43168,7 @@
      "detect-key-moments",
      "generate-meeting-summary",
      "sip-config",
-     "turn-credentials",
-     "voice-command",
-     "voice-transcribe"
+     "turn-credentials"
     ],
     "rpc_transitive": [
      "add_to_dnc",
@@ -43181,7 +43179,7 @@
      "record_trunk_usage",
      "reorder_dialer_favorites"
     ],
-    "deps_count": 83
+    "deps_count": 75
    },
    {
     "path": "",
@@ -48023,7 +48021,7 @@
   {
    "module": "src/hooks",
    "files": 415,
-   "lines": 54417,
+   "lines": 54442,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48522,7 +48520,7 @@
   {
    "module": "src/pages",
    "files": 179,
-   "lines": 27885,
+   "lines": 27894,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -58696,7 +58694,7 @@
    },
    {
     "file": "src/hooks/useIPWhitelist.ts",
-    "text": "').order('created_at', { ascending: false }).limit(100);"
+    "text": "').order('created_at', { ascending: false }).limit(100),"
    },
    {
     "file": "src/hooks/useKnowledgeBase.ts",
@@ -58808,7 +58806,7 @@
    },
    {
     "file": "src/hooks/useSecurityDashboard.ts",
-    "text": "').order('created_at', { ascending: false }).limit(5);"
+    "text": "').order('created_at', { ascending: false }).limit(5),"
    },
    {
     "file": "src/hooks/useSecurityMonitoringData.ts",
@@ -138551,7 +138549,7 @@
   },
   "src/hooks/useIPWhitelist.ts": {
    "path": "src/hooks/useIPWhitelist.ts",
-   "lines": 167,
+   "lines": 176,
    "exports": [
     "interface IPEntry",
     "interface UserRestriction",
@@ -138632,7 +138630,7 @@
     "Usuário e IP são obrigatórios"
    ],
    "rule_comments": [
-    "').order('created_at', { ascending: false }).limit(100);"
+    "').order('created_at', { ascending: false }).limit(100),"
    ],
    "hooks": [
     "useIPWhitelist"
@@ -140058,7 +140056,7 @@
   },
   "src/hooks/useQueueMetrics.ts": {
    "path": "src/hooks/useQueueMetrics.ts",
-   "lines": 297,
+   "lines": 305,
    "exports": [
     "interface QueueMetrics",
     "interface RealtimeData",
@@ -141160,7 +141158,7 @@
   },
   "src/hooks/useSecurityDashboard.ts": {
    "path": "src/hooks/useSecurityDashboard.ts",
-   "lines": 106,
+   "lines": 114,
    "exports": [
     "interface SecurityAlert",
     "function useSecurityDashboard"
@@ -141189,7 +141187,7 @@
     ]
    },
    "rule_comments": [
-    "').order('created_at', { ascending: false }).limit(5);"
+    "').order('created_at', { ascending: false }).limit(5),"
    ],
    "hooks": [
     "useSecurityDashboard"
@@ -153354,7 +153352,7 @@
   },
   "src/pages/PhoneDialer.tsx": {
    "path": "src/pages/PhoneDialer.tsx",
-   "lines": 412,
+   "lines": 421,
    "exports": [
     "default PhoneDialer"
    ],
@@ -171751,10 +171749,22 @@
   }
  },
  "git": {
-  "sha": "120138e7cfb6d76c8f2935166618dc1d4fe4647b",
+  "sha": "a457f422240ea58b6dc37f50e5dab6a4a94304b2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "a457f42",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(desempenho): quatro consultas do painel em paralelo e assistente de voz sob demanda (E527 48/49) (#1046)",
+    "files": [
+     "src/hooks/useIPWhitelist.ts",
+     "src/hooks/useQueueMetrics.ts",
+     "src/hooks/useSecurityDashboard.ts",
+     "src/pages/PhoneDialer.tsx"
+    ]
+   },
    {
     "sha": "120138e",
     "date": "2026-12-31",
@@ -172142,18 +172152,6 @@
      "docs/BANCO-FORA-DO-AR.md",
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "70aabe6",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)",
-    "files": [
-     "supabase/migrations/20261230120000_lead_captado_do_hello.sql",
-     "supabase/migrations/manifest.json",
-     "supabase/tests/lead_captado_do_hello_rls_test.sql",
-     "supabase/voltas/20261230_lead_captado_do_hello.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -172168,6 +172166,10 @@
    [
     "src/pages/CallFlowDesigner.tsx",
     3
+   ],
+   [
+    "src/pages/PhoneDialer.tsx",
+    2
    ],
    [
     "src/index.css",
@@ -172226,15 +172228,11 @@
     2
    ],
    [
-    "supabase/migrations/manifest.json",
-    2
-   ],
-   [
-    "src/contexts/ReauthContext.tsx",
+    "src/hooks/useIPWhitelist.ts",
     1
    ],
    [
-    "src/components/network/RecommendationInsightsCard.tsx",
+    "src/hooks/useQueueMetrics.ts",
     1
    ]
   ]

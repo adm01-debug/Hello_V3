@@ -6751,7 +6751,7 @@
     "PhoneDialer"
    ],
    "export_default": "PhoneDialer",
-   "linhas": 412,
+   "linhas": 421,
    "dominio": "pages",
    "hooks_locais": [
     "useAtalhosChamada",

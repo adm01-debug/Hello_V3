@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "120138e7cfb6d76c8f2935166618dc1d4fe4647b",
+  "commit": "a457f422240ea58b6dc37f50e5dab6a4a94304b2",
   "branch": "main",
-  "data_commit": "2026-12-31T06:53:54-03:00",
+  "data_commit": "2026-12-31T06:54:29-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "a457f42",
+    "data": "2026-12-31",
+    "assunto": "fix(desempenho): quatro consultas do painel em paralelo e assistente de voz sob demanda (E527 48/49) (#1046)"
+   },
    {
     "sha": "120138e",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "c016d36",
     "data": "2026-12-30",
     "assunto": "feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)"
-   },
-   {
-    "sha": "42cbf4c",
-    "data": "2026-12-30",
-    "assunto": "fix: tela nao baixa arquivo (E163) em tres telas (#1021)"
    }
   ],
-  "arquivos_mudados_7d": 682,
+  "arquivos_mudados_7d": 685,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 278
+    "mudancas": 277
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 32
+    "mudancas": 31
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2567,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234272,
+  "linhas_codigo": 234306,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 54417
+   "linhas": 54442
   },
   "src/integrations": {
    "arquivos": 4,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27885
+   "linhas": 27894
   },
   "src/routes": {
    "arquivos": 5,
@@ -553,12 +553,12 @@
    "linhas": 426
   },
   {
-   "arquivo": "src/pages/Contacts.tsx",
-   "linhas": 420
+   "arquivo": "src/pages/PhoneDialer.tsx",
+   "linhas": 421
   },
   {
-   "arquivo": "src/pages/PhoneDialer.tsx",
-   "linhas": 412
+   "arquivo": "src/pages/Contacts.tsx",
+   "linhas": 420
   },
   {
    "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",

@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
-  "lazy": 117
+  "lazy": 118
  },
  "urls": [
   {
@@ -6800,6 +6800,7 @@
   "VideoConference": "src/pages/VideoConference.tsx",
   "VinculosPessoas": "src/components/admin/extensions/VinculosPessoas.tsx",
   "VirtualFax": "src/pages/VirtualFax.tsx",
+  "VoiceAssistantDialog": "src/components/voice/VoiceAssistantDialog.tsx",
   "VoiceQuality": "src/pages/admin/VoiceQuality.tsx",
   "VoiceSecurity": "src/pages/VoiceSecurity.tsx",
   "Voicemail": "src/pages/Voicemail.tsx",

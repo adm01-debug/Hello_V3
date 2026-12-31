@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `120138e7cf` · branch `main` · 2026-12-31 09:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a457f42224` · branch `main` · 2026-12-31 09:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3824,7 +3824,7 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(50); | `src/hooks/useGeoBlocking.ts` |
 | de existir: nao se liga sem lista. A constraint do banco repete a regra. | `src/hooks/useGeoBlocking.ts` |
 | mesmo país não pode estar nas duas listas ao mesmo tempo. | `src/hooks/useGeoBlocking.ts` |
-| ').order('created_at', { ascending: false }).limit(100); | `src/hooks/useIPWhitelist.ts` |
+| ').order('created_at', { ascending: false }).limit(100), | `src/hooks/useIPWhitelist.ts` |
 | o comportamento historico (somente publicados). | `src/hooks/useKnowledgeBase.ts` |
 | * mínimo de palavras para disparar tradução */ | `src/hooks/useLiveTranslation.ts` |
 | * Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`, | `src/hooks/useMultiChannelCall.ts` |
@@ -3852,7 +3852,7 @@ _nenhum item encontrado_
 | * Conversas que estao fora do prazo neste instante e que o `enforce-sla` ainda | `src/hooks/useSLA.ts` |
 | Motivo: e uma lista auxiliar; falhar aqui nao pode derrubar a lista principal. | `src/hooks/useSLA.ts` |
 | Etapa 238: o `.limit(2000)` era o PostgREST cortando em silencio — a | `src/hooks/useSLA.ts` |
-| ').order('created_at', { ascending: false }).limit(5); | `src/hooks/useSecurityDashboard.ts` |
+| ').order('created_at', { ascending: false }).limit(5), | `src/hooks/useSecurityDashboard.ts` |
 | ').order('created_at', { ascending: false }).limit(50); | `src/hooks/useSecurityMonitoringData.ts` |
 | ').order('created_at', { ascending: false }).limit(20); | `src/hooks/useSecurityMonitoringData.ts` |
 | (no maximo 1 hora), nao no instante do clique. | `src/hooks/useSessionManager.ts` |

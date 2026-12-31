@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `120138e7cfb6d76c8f2935166618dc1d4fe4647b` (2026-12-31T06:53:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a457f422240ea58b6dc37f50e5dab6a4a94304b2` (2026-12-31T06:54:29-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2567 |
 | arquivos_codigo | 1758 |
-| linhas_codigo | 234272 |
+| linhas_codigo | 234306 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,16 +402,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15052 nós · 37100 arestas · 1302 comunidades · grafo do commit `120138e7`
-- comunidades maiores: comBackendFalso (324), card.tsx (319), lucide-react (268), vitest (260), supabase/client.ts (255), usePageTitle (232), buildCorsHeaders (203), react (201), checkRateLimitDB (188), @tanstack/react-query (167), safeFormatDatePtBR (161), sonner (136)
+- 15053 nós · 37101 arestas · 1293 comunidades · grafo do commit `a457f422`
+- comunidades maiores: lucide-react (379), comBackendFalso (363), react (277), button.tsx (260), vitest (223), supabase/client.ts (220), buildCorsHeaders (215), checkRateLimitDB (168), @tanstack/react-query (167), cn (159), 5. Em uso por rota (125), sonner (117)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (85)
+- docs/qa/05-PROGRESSO.md (84)
 - docs/edge-functions/README.md (50)
 - supabase/migrations/manifest.json (37)
-- docs/audits/auditoria-pendencias-2026-12-05.md (32)
+- docs/audits/auditoria-pendencias-2026-12-05.md (31)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (13)
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `a457f42` fix(desempenho): quatro consultas do painel em paralelo e assistente de voz sob demanda (E527 48/49) (#1046)
 - 2026-12-31 `120138e` fix(auth): grant de reautenticacao sem assinatura real deixa de ser aceito (E527 51) (#1047)
 - 2026-12-31 `c11b1e9` fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)
 - 2026-12-31 `c73a95e` fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `8c64387` fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)
 - 2026-12-31 `7c3d638` chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)
 - 2026-12-31 `81025c6` fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)
-- 2026-12-31 `9c21920` fix(realtime): nome de canal unico por instancia (achados 2, 3 e 4 da auditoria 933) (#1032)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

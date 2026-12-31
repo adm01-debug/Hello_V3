@@ -2986,7 +2986,7 @@
    "hooks_exportados": [
     "useIPWhitelist"
    ],
-   "linhas": 167,
+   "linhas": 176,
    "dominio": "hooks",
    "tabelas": [
     "blocked_access_logs",
@@ -3881,7 +3881,7 @@
    "hooks_exportados": [
     "useQueueMetrics"
    ],
-   "linhas": 297,
+   "linhas": 305,
    "dominio": "hooks",
    "tabelas": [
     "agents",
@@ -4298,7 +4298,7 @@
    "hooks_exportados": [
     "useSecurityDashboard"
    ],
-   "linhas": 106,
+   "linhas": 114,
    "dominio": "hooks",
    "tabelas": [
     "blocked_access_logs",
