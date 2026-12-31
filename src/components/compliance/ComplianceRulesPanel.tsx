@@ -41,8 +41,8 @@ export function ComplianceRulesPanel() {
         </CardHeader>
         <CardContent className="grid gap-3 md:grid-cols-2">
           <div className="space-y-1">
-            <Label>Nome</Label>
-            <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Mencionar concorrente" />
+            <Label htmlFor="compliancerulespanel-nome">Nome</Label>
+            <Input id="compliancerulespanel-nome" value={name} onChange={(e) => setName(e.target.value)} placeholder="Ex.: Mencionar concorrente" />
           </div>
           <div className="space-y-1">
             <Label>Tipo</Label>
@@ -58,12 +58,12 @@ export function ComplianceRulesPanel() {
             </Select>
           </div>
           <div className="space-y-1">
-            <Label>Padrão</Label>
-            <Input value={pattern} onChange={(e) => setPattern(e.target.value)} placeholder="concorrente|outra empresa" />
+            <Label htmlFor="compliancerulespanel-padrao">Padrão</Label>
+            <Input id="compliancerulespanel-padrao" value={pattern} onChange={(e) => setPattern(e.target.value)} placeholder="concorrente|outra empresa" />
           </div>
           <div className="space-y-1">
-            <Label>Mensagem</Label>
-            <Input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Treinamento: não citar concorrentes" />
+            <Label htmlFor="compliancerulespanel-mensagem">Mensagem</Label>
+            <Input id="compliancerulespanel-mensagem" value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Treinamento: não citar concorrentes" />
           </div>
           <Button disabled={!name.trim() || !pattern.trim() || !message.trim()} onClick={handleSave}>Salvar Regra</Button>
         </CardContent>

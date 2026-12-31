@@ -92,16 +92,16 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
           {quietHoursEnabled && (
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <Label className="text-xs">Início</Label>
-                <Input
+                <Label htmlFor="preferencespanel-inicio" className="text-xs">Início</Label>
+                <Input id="preferencespanel-inicio"
                   type="time"
                   value={quietHoursStart}
                   onChange={(e) => onUpdate({ quiet_hours_start: e.target.value })}
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-xs">Fim</Label>
-                <Input
+                <Label htmlFor="preferencespanel-fim" className="text-xs">Fim</Label>
+                <Input id="preferencespanel-fim"
                   type="time"
                   value={quietHoursEnd}
                   onChange={(e) => onUpdate({ quiet_hours_end: e.target.value })}

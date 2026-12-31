@@ -31,8 +31,8 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
         <CardContent className="space-y-4">
           <div className="grid grid-cols-3 gap-4">
             <div className="col-span-2 space-y-2">
-              <Label>Servidor LDAP *</Label>
-              <Input
+              <Label htmlFor="ldapconfigtab-servidor-ldap">Servidor LDAP *</Label>
+              <Input id="ldapconfigtab-servidor-ldap"
                 placeholder="ldap.empresa.com"
                 value={config.serverUrl}
                 disabled={loading}
@@ -40,8 +40,8 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
               />
             </div>
             <div className="space-y-2">
-              <Label>Porta</Label>
-              <Input
+              <Label htmlFor="ldapconfigtab-porta">Porta</Label>
+              <Input id="ldapconfigtab-porta"
                 placeholder="389"
                 value={config.port}
                 disabled={loading}
@@ -51,8 +51,8 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
           </div>
 
           <div className="space-y-2">
-            <Label>Base DN *</Label>
-            <Input
+            <Label htmlFor="ldapconfigtab-base-dn">Base DN *</Label>
+            <Input id="ldapconfigtab-base-dn"
               placeholder="dc=empresa,dc=com"
               value={config.baseDn}
               disabled={loading}
@@ -61,8 +61,8 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
           </div>
 
           <div className="space-y-2">
-            <Label>Bind DN</Label>
-            <Input
+            <Label htmlFor="ldapconfigtab-bind-dn">Bind DN</Label>
+            <Input id="ldapconfigtab-bind-dn"
               placeholder="cn=admin,dc=empresa,dc=com"
               value={config.bindDn}
               disabled={loading}
@@ -71,8 +71,8 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
           </div>
 
           <div className="space-y-2">
-            <Label>Bind Password</Label>
-            <Input
+            <Label htmlFor="ldapconfigtab-bind-password">Bind Password</Label>
+            <Input id="ldapconfigtab-bind-password"
               type="password"
               placeholder="•••••••• (deixe vazio para manter a atual)"
               value={config.bindPassword}
@@ -116,8 +116,8 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>Filtro de Busca LDAP</Label>
-            <Input
+            <Label htmlFor="ldapconfigtab-filtro-de-busca-ldap">Filtro de Busca LDAP</Label>
+            <Input id="ldapconfigtab-filtro-de-busca-ldap"
               placeholder="(objectClass=person)"
               value={config.searchFilter}
               disabled={loading}

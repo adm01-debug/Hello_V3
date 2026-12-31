@@ -139,7 +139,7 @@ export default function VideoConference() {
             <DialogContent>
               <DialogHeader><DialogTitle>Criar Reunião</DialogTitle></DialogHeader>
               <div className="space-y-4">
-                <div><Label>Título</Label><Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Reunião de equipe" /></div>
+                <div><Label htmlFor="videoconference-titulo">Título</Label><Input id="videoconference-titulo" value={title} onChange={e => setTitle(e.target.value)} placeholder="Reunião de equipe" /></div>
                 <Button onClick={() => runLocked("nova-reuniao", () => createConference.mutateAsync().catch(() => {}))} disabled={!title.trim() || isLocked("nova-reuniao") || createConference.isPending}>Criar</Button>
               </div>
             </DialogContent>

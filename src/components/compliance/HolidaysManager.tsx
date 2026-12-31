@@ -91,12 +91,12 @@ export function HolidaysManager() {
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-1">
-                <Label>Nome</Label>
-                <Input placeholder="Ex: Natal" value={name} onChange={e => setName(e.target.value)} />
+                <Label htmlFor="holidaysmanager-nome">Nome</Label>
+                <Input id="holidaysmanager-nome" placeholder="Ex: Natal" value={name} onChange={e => setName(e.target.value)} />
               </div>
               <div className="space-y-1">
-                <Label>Data</Label>
-                <Input type="date" value={date} onChange={e => setDate(e.target.value)} />
+                <Label htmlFor="holidaysmanager-data">Data</Label>
+                <Input id="holidaysmanager-data" type="date" value={date} onChange={e => setDate(e.target.value)} />
               </div>
               <div className="flex items-center justify-between">
                 <Label className="flex items-center gap-2"><Globe className="h-4 w-4" />Nacional</Label>
@@ -104,8 +104,8 @@ export function HolidaysManager() {
               </div>
               {!isNational && (
                 <div className="space-y-1">
-                  <Label>Código da Região</Label>
-                  <Input placeholder="Ex: SP" value={regionCode} onChange={e => setRegionCode(e.target.value)} />
+                  <Label htmlFor="holidaysmanager-codigo-da-regiao">Código da Região</Label>
+                  <Input id="holidaysmanager-codigo-da-regiao" placeholder="Ex: SP" value={regionCode} onChange={e => setRegionCode(e.target.value)} />
                 </div>
               )}
               <div className="flex items-center justify-between">

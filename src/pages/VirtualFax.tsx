@@ -65,8 +65,8 @@ export default function VirtualFax() {
               <DialogContent>
                 <DialogHeader><DialogTitle>Enviar Fax</DialogTitle></DialogHeader>
                 <div className="space-y-4">
-                  <div><Label>Número Destino</Label><Input value={to} onChange={e => setTo(e.target.value)} placeholder="+55 11 9999-9999" /></div>
-                  <div><Label>Assunto</Label><Input value={subject} onChange={e => setSubject(e.target.value)} placeholder="Assunto do fax" /></div>
+                  <div><Label htmlFor="virtualfax-numero-destino">Número Destino</Label><Input id="virtualfax-numero-destino" value={to} onChange={e => setTo(e.target.value)} placeholder="+55 11 9999-9999" /></div>
+                  <div><Label htmlFor="virtualfax-assunto">Assunto</Label><Input id="virtualfax-assunto" value={subject} onChange={e => setSubject(e.target.value)} placeholder="Assunto do fax" /></div>
                   <Button onClick={() => sendFax.mutate()} disabled={!to.trim()}>Enviar</Button>
                 </div>
               </DialogContent>

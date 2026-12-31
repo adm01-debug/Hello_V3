@@ -87,8 +87,8 @@ export function ReconcileDNCDialog({ onResend }: Props) {
         </DialogHeader>
         <div className="space-y-3 py-4">
           <div className="space-y-2">
-            <Label>Números do arquivo</Label>
-            <Textarea
+            <Label htmlFor="reconciledncdialog-numeros-do-arquivo">Números do arquivo</Label>
+            <Textarea id="reconciledncdialog-numeros-do-arquivo"
               placeholder="(11) 99999-9999&#10;(21) 88888-8888&#10;..."
               value={text}
               onChange={(e) => setText(e.target.value)}

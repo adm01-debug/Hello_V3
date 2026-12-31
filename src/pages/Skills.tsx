@@ -99,22 +99,22 @@ export default function Skills() {
               </DialogHeader>
               <div className="space-y-3">
                 <div>
-                  <Label>Nome</Label>
-                  <Input
+                  <Label htmlFor="skills-nome">Nome</Label>
+                  <Input id="skills-nome"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                   />
                 </div>
                 <div>
-                  <Label>Categoria</Label>
-                  <Input
+                  <Label htmlFor="skills-categoria">Categoria</Label>
+                  <Input id="skills-categoria"
                     value={form.category}
                     onChange={(e) => setForm({ ...form, category: e.target.value })}
                   />
                 </div>
                 <div>
-                  <Label>Descrição</Label>
-                  <Input
+                  <Label htmlFor="skills-descricao">Descrição</Label>
+                  <Input id="skills-descricao"
                     value={form.description}
                     onChange={(e) => setForm({ ...form, description: e.target.value })}
                   />

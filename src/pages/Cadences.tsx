@@ -233,8 +233,8 @@ export default function Cadences() {
             <DialogContent>
               <DialogHeader><DialogTitle>Nova cadência</DialogTitle></DialogHeader>
               <div className="space-y-3">
-                <div><Label>Nome</Label><Input value={name} onChange={(e) => setName(e.target.value)} /></div>
-                <div><Label>Descrição</Label><Textarea value={description} onChange={(e) => setDescription(e.target.value)} /></div>
+                <div><Label htmlFor="cadences-nome">Nome</Label><Input id="cadences-nome" value={name} onChange={(e) => setName(e.target.value)} /></div>
+                <div><Label htmlFor="cadences-descricao">Descrição</Label><Textarea id="cadences-descricao" value={description} onChange={(e) => setDescription(e.target.value)} /></div>
                 <Button onClick={handleCreate} disabled={!name || submitting}>Criar</Button>
               </div>
             </DialogContent>
@@ -336,11 +336,11 @@ export default function Cadences() {
                           </Select>
                         </div>
                         <div className="grid grid-cols-2 gap-2">
-                          <div><Label>Dias</Label><Input type="number" value={stepForm.delay_days} onChange={(e) => setStepForm({ ...stepForm, delay_days: +e.target.value })} /></div>
-                          <div><Label>Horas</Label><Input type="number" value={stepForm.delay_hours} onChange={(e) => setStepForm({ ...stepForm, delay_hours: +e.target.value })} /></div>
+                          <div><Label htmlFor="cadences-dias">Dias</Label><Input id="cadences-dias" type="number" value={stepForm.delay_days} onChange={(e) => setStepForm({ ...stepForm, delay_days: +e.target.value })} /></div>
+                          <div><Label htmlFor="cadences-horas">Horas</Label><Input id="cadences-horas" type="number" value={stepForm.delay_hours} onChange={(e) => setStepForm({ ...stepForm, delay_hours: +e.target.value })} /></div>
                         </div>
-                        <div><Label>Assunto</Label><Input value={stepForm.subject ?? ""} onChange={(e) => setStepForm({ ...stepForm, subject: e.target.value })} /></div>
-                        <div><Label>Conteúdo</Label><Textarea value={stepForm.body ?? ""} onChange={(e) => setStepForm({ ...stepForm, body: e.target.value })} /></div>
+                        <div><Label htmlFor="cadences-assunto">Assunto</Label><Input id="cadences-assunto" value={stepForm.subject ?? ""} onChange={(e) => setStepForm({ ...stepForm, subject: e.target.value })} /></div>
+                        <div><Label htmlFor="cadences-conteudo">Conteúdo</Label><Textarea id="cadences-conteudo" value={stepForm.body ?? ""} onChange={(e) => setStepForm({ ...stepForm, body: e.target.value })} /></div>
                         <Button onClick={() => handleAddStep(c.id)} disabled={submitting}>Adicionar</Button>
                       </div>
                     </DialogContent>
@@ -451,8 +451,8 @@ export default function Cadences() {
           <DialogHeader><DialogTitle>Editar cadência</DialogTitle></DialogHeader>
           <DialogDescription>Ajuste o nome e a descrição desta cadência.</DialogDescription>
           <div className="space-y-3">
-            <div><Label>Nome</Label><Input value={editName} onChange={(e) => setEditName(e.target.value)} /></div>
-            <div><Label>Descrição</Label><Textarea value={editDescription} onChange={(e) => setEditDescription(e.target.value)} /></div>
+            <div><Label htmlFor="cadences-nome-2">Nome</Label><Input id="cadences-nome-2" value={editName} onChange={(e) => setEditName(e.target.value)} /></div>
+            <div><Label htmlFor="cadences-descricao-2">Descrição</Label><Textarea id="cadences-descricao-2" value={editDescription} onChange={(e) => setEditDescription(e.target.value)} /></div>
             <Button onClick={handleSaveCadence} disabled={!editName || submitting}>Salvar</Button>
           </div>
         </DialogContent>
@@ -476,11 +476,11 @@ export default function Cadences() {
               </Select>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <div><Label>Dias</Label><Input type="number" value={stepForm.delay_days} onChange={(e) => setStepForm({ ...stepForm, delay_days: +e.target.value })} /></div>
-              <div><Label>Horas</Label><Input type="number" value={stepForm.delay_hours} onChange={(e) => setStepForm({ ...stepForm, delay_hours: +e.target.value })} /></div>
+              <div><Label htmlFor="cadences-dias-2">Dias</Label><Input id="cadences-dias-2" type="number" value={stepForm.delay_days} onChange={(e) => setStepForm({ ...stepForm, delay_days: +e.target.value })} /></div>
+              <div><Label htmlFor="cadences-horas-2">Horas</Label><Input id="cadences-horas-2" type="number" value={stepForm.delay_hours} onChange={(e) => setStepForm({ ...stepForm, delay_hours: +e.target.value })} /></div>
             </div>
-            <div><Label>Assunto</Label><Input value={stepForm.subject ?? ""} onChange={(e) => setStepForm({ ...stepForm, subject: e.target.value })} /></div>
-            <div><Label>Conteúdo</Label><Textarea value={stepForm.body ?? ""} onChange={(e) => setStepForm({ ...stepForm, body: e.target.value })} /></div>
+            <div><Label htmlFor="cadences-assunto-2">Assunto</Label><Input id="cadences-assunto-2" value={stepForm.subject ?? ""} onChange={(e) => setStepForm({ ...stepForm, subject: e.target.value })} /></div>
+            <div><Label htmlFor="cadences-conteudo-2">Conteúdo</Label><Textarea id="cadences-conteudo-2" value={stepForm.body ?? ""} onChange={(e) => setStepForm({ ...stepForm, body: e.target.value })} /></div>
             <Button onClick={handleSaveStep} disabled={submitting}>Salvar</Button>
           </div>
         </DialogContent>

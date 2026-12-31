@@ -87,15 +87,15 @@ const MultiDeviceRing = () => {
               <DialogTrigger asChild><Button size="sm" className="gap-1.5"><Plus className="h-4 w-4" />Adicionar</Button></DialogTrigger>
               <DialogContent><DialogHeader><DialogTitle>Adicionar Dispositivo</DialogTitle></DialogHeader>
                 <div className="space-y-4 pt-2">
-                  <div className="space-y-2"><Label>Nome do Dispositivo</Label><Input placeholder="Ex: Meu Celular" value={newDevice.device_name} onChange={(e) => setNewDevice(p => ({ ...p, device_name: e.target.value }))} /></div>
+                  <div className="space-y-2"><Label htmlFor="multidevicering-nome-do-dispositivo">Nome do Dispositivo</Label><Input id="multidevicering-nome-do-dispositivo" placeholder="Ex: Meu Celular" value={newDevice.device_name} onChange={(e) => setNewDevice(p => ({ ...p, device_name: e.target.value }))} /></div>
                   <div className="space-y-2"><Label>Tipo</Label>
                     <Select value={newDevice.device_type} onValueChange={(v) => setNewDevice(p => ({ ...p, device_type: v }))}>
                       <SelectTrigger><SelectValue /></SelectTrigger>
                       <SelectContent>{Object.entries(deviceTypeLabels).map(([value, label]) => { const Icon = deviceTypeIcons[value]; return <SelectItem key={value} value={value}><div className="flex items-center gap-2"><Icon className="h-4 w-4" />{label}</div></SelectItem>; })}</SelectContent>
                     </Select>
                   </div>
-                  {(newDevice.device_type === 'sip_phone' || newDevice.device_type === 'softphone') && (<div className="space-y-2"><Label>URI SIP</Label><Input placeholder="sip:ramal@servidor.com" value={newDevice.sip_uri} onChange={(e) => setNewDevice(p => ({ ...p, sip_uri: e.target.value }))} /></div>)}
-                  <div className="space-y-2"><Label>Ramal (opcional)</Label><Input placeholder="Ex: 1001" value={newDevice.extension} onChange={(e) => setNewDevice(p => ({ ...p, extension: e.target.value }))} /></div>
+                  {(newDevice.device_type === 'sip_phone' || newDevice.device_type === 'softphone') && (<div className="space-y-2"><Label htmlFor="multidevicering-uri-sip">URI SIP</Label><Input id="multidevicering-uri-sip" placeholder="sip:ramal@servidor.com" value={newDevice.sip_uri} onChange={(e) => setNewDevice(p => ({ ...p, sip_uri: e.target.value }))} /></div>)}
+                  <div className="space-y-2"><Label htmlFor="multidevicering-ramal-opcional">Ramal (opcional)</Label><Input id="multidevicering-ramal-opcional" placeholder="Ex: 1001" value={newDevice.extension} onChange={(e) => setNewDevice(p => ({ ...p, extension: e.target.value }))} /></div>
                   <Button className="w-full" onClick={() => addDevice.mutate(newDevice)} disabled={!newDevice.device_name || addDevice.isPending}>{addDevice.isPending ? 'Adicionando...' : 'Adicionar Dispositivo'}</Button>
                 </div>
               </DialogContent>

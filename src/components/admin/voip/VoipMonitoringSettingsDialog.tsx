@@ -38,10 +38,8 @@ export function VoipMonitoringSettingsDialog({ open, onOpenChange }: { open: boo
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label className="flex items-center gap-2">
-              <BarChart3 className="h-4 w-4" /> Alerta de Ocupação (%)
-            </Label>
-            <Input 
+            <Label htmlFor="voipmonitoringsettingsdialog-alerta-de-ocupacao" className="flex items-center gap-2"><BarChart3 className="h-4 w-4" /> Alerta de Ocupação (%)</Label>
+            <Input id="voipmonitoringsettingsdialog-alerta-de-ocupacao" 
               type="number" 
               value={localSettings.occupancy_threshold_percent}
               onChange={e => setLocalSettings(p => ({ ...p, occupancy_threshold_percent: safeParseInt(e.target.value, { fallback: 0, min: 0, max: 100 }) }))}
@@ -49,10 +47,8 @@ export function VoipMonitoringSettingsDialog({ open, onOpenChange }: { open: boo
             <p className="text-xs text-muted-foreground">Define o limite para o alerta de capacidade crítica.</p>
           </div>
           <div className="space-y-2">
-            <Label className="flex items-center gap-2">
-              <Clock className="h-4 w-4" /> Alerta de Latência (ms)
-            </Label>
-            <Input 
+            <Label htmlFor="voipmonitoringsettingsdialog-alerta-de-latencia-ms" className="flex items-center gap-2"><Clock className="h-4 w-4" /> Alerta de Latência (ms)</Label>
+            <Input id="voipmonitoringsettingsdialog-alerta-de-latencia-ms" 
               type="number" 
               value={localSettings.latency_threshold_ms}
               onChange={e => setLocalSettings(p => ({ ...p, latency_threshold_ms: safeParseInt(e.target.value, { fallback: 0, min: 0, max: 10_000 }) }))}

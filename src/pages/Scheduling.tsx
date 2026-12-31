@@ -150,13 +150,13 @@ export default function Scheduling() {
               <DialogContent>
                 <DialogHeader><DialogTitle>{editingShift ? 'Editar Turno' : 'Novo Turno'}</DialogTitle></DialogHeader>
                 <div className="space-y-3">
-                  <div><Label>Agente</Label><Input value={form.agent_name} onChange={e => setForm({ ...form, agent_name: e.target.value })} /></div>
-                  <div><Label>Data</Label><Input type="date" value={form.shift_date} onChange={e => setForm({ ...form, shift_date: e.target.value })} /></div>
+                  <div><Label htmlFor="scheduling-agente">Agente</Label><Input id="scheduling-agente" value={form.agent_name} onChange={e => setForm({ ...form, agent_name: e.target.value })} /></div>
+                  <div><Label htmlFor="scheduling-data">Data</Label><Input id="scheduling-data" type="date" value={form.shift_date} onChange={e => setForm({ ...form, shift_date: e.target.value })} /></div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div><Label>Início</Label><Input type="time" value={form.start_time} onChange={e => setForm({ ...form, start_time: e.target.value })} /></div>
-                    <div><Label>Fim</Label><Input type="time" value={form.end_time} onChange={e => setForm({ ...form, end_time: e.target.value })} /></div>
+                    <div><Label htmlFor="scheduling-inicio">Início</Label><Input id="scheduling-inicio" type="time" value={form.start_time} onChange={e => setForm({ ...form, start_time: e.target.value })} /></div>
+                    <div><Label htmlFor="scheduling-fim">Fim</Label><Input id="scheduling-fim" type="time" value={form.end_time} onChange={e => setForm({ ...form, end_time: e.target.value })} /></div>
                   </div>
-                  <div><Label>Intervalo (min)</Label><Input type="number" value={form.break_minutes} onChange={e => setForm({ ...form, break_minutes: Number(e.target.value) })} /></div>
+                  <div><Label htmlFor="scheduling-intervalo-min">Intervalo (min)</Label><Input id="scheduling-intervalo-min" type="number" value={form.break_minutes} onChange={e => setForm({ ...form, break_minutes: Number(e.target.value) })} /></div>
                 </div>
                 <DialogFooter><Button onClick={handleSubmit} disabled={creating}>{editingShift ? 'Salvar' : 'Criar'}</Button></DialogFooter>
               </DialogContent>
@@ -207,10 +207,10 @@ export default function Scheduling() {
               <DialogContent>
                 <DialogHeader><DialogTitle>Solicitar Folga</DialogTitle></DialogHeader>
                 <div className="space-y-3">
-                  <div><Label>Agente</Label><Input value={timeOffForm.agent_name} onChange={e => setTimeOffForm({ ...timeOffForm, agent_name: e.target.value })} /></div>
+                  <div><Label htmlFor="scheduling-agente-2">Agente</Label><Input id="scheduling-agente-2" value={timeOffForm.agent_name} onChange={e => setTimeOffForm({ ...timeOffForm, agent_name: e.target.value })} /></div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div><Label>Início</Label><Input type="date" value={timeOffForm.start_date} onChange={e => setTimeOffForm({ ...timeOffForm, start_date: e.target.value })} /></div>
-                    <div><Label>Fim</Label><Input type="date" value={timeOffForm.end_date} onChange={e => setTimeOffForm({ ...timeOffForm, end_date: e.target.value })} /></div>
+                    <div><Label htmlFor="scheduling-inicio-2">Início</Label><Input id="scheduling-inicio-2" type="date" value={timeOffForm.start_date} onChange={e => setTimeOffForm({ ...timeOffForm, start_date: e.target.value })} /></div>
+                    <div><Label htmlFor="scheduling-fim-2">Fim</Label><Input id="scheduling-fim-2" type="date" value={timeOffForm.end_date} onChange={e => setTimeOffForm({ ...timeOffForm, end_date: e.target.value })} /></div>
                   </div>
                   <div>
                     <Label>Tipo</Label>
@@ -223,7 +223,7 @@ export default function Scheduling() {
                       </SelectContent>
                     </Select>
                   </div>
-                  <div><Label>Motivo</Label><Textarea value={timeOffForm.reason} onChange={e => setTimeOffForm({ ...timeOffForm, reason: e.target.value })} /></div>
+                  <div><Label htmlFor="scheduling-motivo">Motivo</Label><Textarea id="scheduling-motivo" value={timeOffForm.reason} onChange={e => setTimeOffForm({ ...timeOffForm, reason: e.target.value })} /></div>
                 </div>
                 <DialogFooter>
                   <Button onClick={handleRequestTimeOff} disabled={requesting}>Enviar solicitação</Button>
