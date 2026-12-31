@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1dce6163f29a46baa35704059c23803f1f5fc0ef",
+  "sha": "c3765f659d3866e4f88beef22a2aed11a294cae1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 14:37 UTC",
-  "files_total": 2621,
-  "code_files": 2331,
-  "code_lines": 291277
+  "generated_at": "2026-12-31 16:41 UTC",
+  "files_total": 2622,
+  "code_files": 2332,
+  "code_lines": 291454
  },
  "version": "1.3.2",
- "facts_hash": "fcdca8fd21b98c1a",
+ "facts_hash": "6ed78558510c3b2f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,7 +220,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 917,
-   ".tsx": 784,
+   ".tsx": 785,
    ".sql": 566,
    ".mjs": 53,
    ".py": 9,
@@ -46425,7 +46425,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 427,
+  "components_count": 428,
   "hooks": [
    {
     "name": "useContacts",
@@ -47753,8 +47753,8 @@
   },
   {
    "module": "src/components",
-   "files": 427,
-   "lines": 50312,
+   "files": 428,
+   "lines": 50489,
    "tables": [
     "accounts",
     "agent_goals",
@@ -49444,6 +49444,7 @@
    "agents": {
     "select": [
      "src/components/admin/voip/TrunkAssignmentsTab.tsx",
+     "src/components/calls/TransferCallDialog.tsx",
      "src/hooks/useAchievementNotifications.ts",
      "src/hooks/useAgentStatus.ts",
      "src/hooks/useBlfBoard.ts",
@@ -56210,6 +56211,10 @@
    },
    {
     "file": "src/components/calls/NextBestActionPanel.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/calls/TransferCallDialog.tsx",
     "msg": " className="
    },
    {
@@ -70116,6 +70121,42 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/calls/TransferCallDialog.tsx",
+    "field": "type",
+    "value": "agent",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/calls/TransferCallDialog.tsx",
+    "field": "type",
+    "value": "external",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/calls/TransferCallDialog.tsx",
+    "field": "situacao",
+    "value": "carregando",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/calls/TransferCallDialog.tsx",
+    "field": "situacao",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/calls/TransferCallDialog.tsx",
+    "field": "situacao",
+    "value": "pronto",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/calls/TransferCallDialog.tsx",
+    "field": "situacao",
+    "value": "pronto",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/calls/UnifiedSoftphone.tsx",
     "field": "status",
     "value": "disconnected",
@@ -77774,6 +77815,26 @@
    {
     "file": "src/components/calls/__tests__/NextBestActionPanel.test.tsx",
     "name": "ignorar nao registra a sugestao como usada (A-212)"
+   },
+   {
+    "file": "src/components/calls/__tests__/TransferCallDialog.test.tsx",
+    "name": "TransferCallDialog"
+   },
+   {
+    "file": "src/components/calls/__tests__/TransferCallDialog.test.tsx",
+    "name": "transfere para o ramal do colega escolhido"
+   },
+   {
+    "file": "src/components/calls/__tests__/TransferCallDialog.test.tsx",
+    "name": "nao deixa escolher colega indisponivel e busca por departamento"
+   },
+   {
+    "file": "src/components/calls/__tests__/TransferCallDialog.test.tsx",
+    "name": "continua transferindo para um numero de fora"
+   },
+   {
+    "file": "src/components/calls/__tests__/TransferCallDialog.test.tsx",
+    "name": "avisa quando a lista de colegas nao carrega"
    },
    {
     "file": "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
@@ -114152,14 +114213,21 @@
      "completo": [
       "compara:src/components/admin/extensions/VinculosPessoas.tsx"
      ],
+     "carregando": [
+      "compara:src/components/calls/TransferCallDialog.tsx"
+     ],
+     "erro": [
+      "compara:src/components/calls/TransferCallDialog.tsx",
+      "compara:src/pages/Recordings.tsx"
+     ],
+     "pronto": [
+      "compara:src/components/calls/TransferCallDialog.tsx"
+     ],
      "em_preparo": [
       "compara:src/hooks/useRecordings.ts",
       "compara:src/pages/Recordings.tsx"
      ],
      "ok": [
-      "compara:src/pages/Recordings.tsx"
-     ],
-     "erro": [
       "compara:src/pages/Recordings.tsx"
      ],
      "certa": [
@@ -114221,6 +114289,13 @@
      ],
      "nextWeek": [
       "compara:src/components/callbacks/ScheduleCallbackDialog.tsx"
+     ],
+     "agent": [
+      "escreve:src/components/calls/TransferCallDialog.tsx",
+      "escreve:src/hooks/useMultiChannelCall.ts"
+     ],
+     "external": [
+      "escreve:src/components/calls/TransferCallDialog.tsx"
      ],
      "buying_signal": [
       "compara:src/components/contacts/ContactAlertsDropdown.tsx"
@@ -114307,9 +114382,6 @@
       "compara:src/pages/TwoFactorAuth.tsx",
       "escreve:src/hooks/useMFA.ts",
       "escreve:src/pages/TwoFactorAuth.tsx"
-     ],
-     "agent": [
-      "escreve:src/hooks/useMultiChannelCall.ts"
      ],
      "recommendation": [
       "escreve:src/hooks/useVoipDiagnosticVoiceQA.ts",
@@ -125372,6 +125444,20 @@
    },
    {
     "kind": "status",
+    "msg": "valor `carregando` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/calls/TransferCallDialog.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `pronto` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/calls/TransferCallDialog.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/hooks/useRecordings.ts",
@@ -129561,9 +129647,59 @@
   },
   "src/components/calls/TransferCallDialog.tsx": {
    "path": "src/components/calls/TransferCallDialog.tsx",
-   "lines": 82,
+   "lines": 199,
    "exports": [
     "function TransferCallDialog"
+   ],
+   "tables": [
+    {
+     "table": "agents",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "agents": [
+     "department",
+     "extension",
+     "id",
+     "name",
+     "status"
+    ]
+   },
+   "errors": [
+    " className="
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "agent",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "external",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "carregando",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "pronto",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "pronto",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/calls/UnifiedSoftphone.tsx": {
@@ -129761,6 +129897,21 @@
     "distingue carregando de sem sugestao",
     "lista o sinal e marca como usado",
     "ignorar nao registra a sugestao como usada (A-212)"
+   ]
+  },
+  "src/components/calls/__tests__/TransferCallDialog.test.tsx": {
+   "path": "src/components/calls/__tests__/TransferCallDialog.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "TransferCallDialog",
+    "transfere para o ramal do colega escolhido",
+    "nao deixa escolher colega indisponivel e busca por departamento",
+    "continua transferindo para um numero de fora",
+    "avisa quando a lista de colegas nao carrega"
    ]
   },
   "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx": {
@@ -171960,10 +172111,29 @@
   }
  },
  "git": {
-  "sha": "1dce6163f29a46baa35704059c23803f1f5fc0ef",
+  "sha": "c3765f659d3866e4f88beef22a2aed11a294cae1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c3765f6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(chamadas): transferir volta a listar os colegas e seus ramais (#1073)",
+    "files": [
+     "src/components/calls/TransferCallDialog.tsx",
+     "src/components/calls/__tests__/TransferCallDialog.test.tsx"
+    ]
+   },
+   {
+    "sha": "bd5fc17",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(banco): marca a medicao de 30/12 como historica e registra a fila zerada (#1072)",
+    "files": [
+     "docs/BANCO-FORA-DO-AR.md"
+    ]
+   },
    {
     "sha": "1dce616",
     "date": "2026-12-31",
@@ -172559,65 +172729,9 @@
      "src/pages/QRProvisioning.tsx",
      "src/pages/Voicemail.tsx"
     ]
-   },
-   {
-    "sha": "9b0db30",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(erro-vira-zero): telas nao afirmam vazio nem zero quando a leitura falha (#1037)",
-    "files": [
-     "src/components/accounts/ChurnSignalsPanel.tsx",
-     "src/components/dashboard/AgentsList.tsx",
-     "src/components/dashboard/CallVolumeChart.tsx",
-     "src/components/dashboard/QueueStatus.tsx",
-     "src/components/financial/AgentFinancialLeaderboard.tsx",
-     "src/hooks/useChurnRisk.ts",
-     "src/hooks/useHoldMetrics.ts",
-     "src/pages/HoldMetrics.tsx"
-    ]
-   },
-   {
-    "sha": "85194c6",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)",
-    "files": [
-     "src/components/admin/ldap/LDAPConfigTab.tsx",
-     "src/components/admin/voip/VoipMonitoringSettingsDialog.tsx",
-     "src/components/calls/TransferCallDialog.tsx",
-     "src/components/compliance/ComplianceRulesPanel.tsx",
-     "src/components/compliance/HolidaysManager.tsx",
-     "src/components/compliance/calling-hours/RegionFormDialog.tsx",
-     "src/components/compliance/dnc/ImportDNCDialog.tsx",
-     "src/components/compliance/dnc/ReconcileDNCDialog.tsx",
-     "src/components/dashboard/DashboardGoalsSettings.tsx",
-     "src/components/notification-center/PreferencesPanel.tsx",
-     "src/pages/Cadences.tsx",
-     "src/pages/CallFlowDesigner.tsx",
-     "src/pages/Deals.tsx",
-     "src/pages/GeoBlocking.tsx",
-     "src/pages/IPWhitelist.tsx",
-     "src/pages/MultiDeviceRing.tsx",
-     "src/pages/NumberPorting.tsx",
-     "src/pages/QRProvisioning.tsx",
-     "src/pages/Scheduling.tsx",
-     "src/pages/Skills.tsx",
-     "src/pages/Trackers.tsx",
-     "src/pages/VideoConference.tsx",
-     "src/pages/VirtualFax.tsx",
-     "src/pages/two-factor/SmsCard.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/CallFlowDesigner.tsx",
-    4
-   ],
-   [
-    "src/pages/QRProvisioning.tsx",
-    4
-   ],
    [
     "src/pages/Index.tsx",
     3
@@ -172627,35 +172741,11 @@
     3
    ],
    [
-    "src/components/compliance/ComplianceRulesPanel.tsx",
-    3
-   ],
-   [
     "src/pages/PhoneDialer.tsx",
     3
    ],
    [
-    "src/pages/HoldMetrics.tsx",
-    3
-   ],
-   [
     "src/components/calls/ActiveCallBar.tsx",
-    3
-   ],
-   [
-    "src/pages/VideoConference.tsx",
-    3
-   ],
-   [
-    "src/components/admin/ldap/LDAPConfigTab.tsx",
-    3
-   ],
-   [
-    "src/components/compliance/HolidaysManager.tsx",
-    3
-   ],
-   [
-    "src/components/dashboard/DashboardGoalsSettings.tsx",
     3
    ],
    [
@@ -172667,15 +172757,11 @@
     3
    ],
    [
-    "src/pages/MultiDeviceRing.tsx",
+    "src/pages/CallFlowDesigner.tsx",
     3
    ],
    [
-    "src/pages/Trackers.tsx",
-    3
-   ],
-   [
-    "src/pages/IPWhitelist.tsx",
+    "src/pages/QRProvisioning.tsx",
     3
    ],
    [
@@ -172683,11 +172769,47 @@
     2
    ],
    [
-    "src/pages/Scheduling.tsx",
+    "src/pages/VoiceSecurity.tsx",
     2
    ],
    [
-    "src/pages/VoiceSecurity.tsx",
+    "src/pages/AlertHistory.tsx",
+    2
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    2
+   ],
+   [
+    "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
+    2
+   ],
+   [
+    "src/components/admin/extensions/ExtensionsTable.tsx",
+    2
+   ],
+   [
+    "src/pages/admin/ExtensionsAdmin.tsx",
+    2
+   ],
+   [
+    "src/pages/PredictiveDialer.tsx",
+    2
+   ],
+   [
+    "tailwind.config.ts",
+    2
+   ],
+   [
+    "src/components/ai/LiveCallAnalysis.tsx",
+    2
+   ],
+   [
+    "src/components/compliance/ComplianceRulesPanel.tsx",
+    2
+   ],
+   [
+    "src/components/ai/AICallAnalysis.tsx",
     2
    ]
   ]

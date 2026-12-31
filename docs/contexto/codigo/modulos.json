@@ -636,8 +636,8 @@
   {
    "modulo": "components/calls",
    "arquivos": 26,
-   "testes": 14,
-   "linhas": 3627,
+   "testes": 15,
+   "linhas": 3744,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -786,6 +786,7 @@
      "voice-transcribe"
     ],
     "tabelas": [
+     "agents",
      "call_transcriptions"
     ],
     "rpcs": []

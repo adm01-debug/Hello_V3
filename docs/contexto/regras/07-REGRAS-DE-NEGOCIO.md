@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1dce6163f2` · branch `main` · 2026-12-31 14:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3765f659d` · branch `main` · 2026-12-31 16:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1121,13 +1121,15 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `voicemail` | escreve | `src/data/mockData.ts` |
 | `status` | `warning` | compara | `src/components/queue/QueueGoalsTab.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/pages/QueueMetricsDashboard.tsx`<br>`src/pages/admin/SloDashboard.tsx`<br>`supabase/functions/check-goals/handler.ts` |
 | `status` | `won` | compara | `src/hooks/useRenewals.ts` |
+| `situacao` | `carregando` | compara | `src/components/calls/TransferCallDialog.tsx` |
 | `situacao` | `certa` | escreve | `supabase/functions/login-attempt/index.ts` |
 | `situacao` | `completo` | compara | `src/components/admin/extensions/VinculosPessoas.tsx` |
 | `situacao` | `configuracao_invalida` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
 | `situacao` | `em_preparo` | compara | `src/hooks/useRecordings.ts`<br>`src/pages/Recordings.tsx` |
-| `situacao` | `erro` | compara | `src/pages/Recordings.tsx` |
+| `situacao` | `erro` | compara | `src/components/calls/TransferCallDialog.tsx`<br>`src/pages/Recordings.tsx` |
 | `situacao` | `ok` | compara | `src/pages/Recordings.tsx` |
 | `situacao` | `pronta` | compara, escreve | `supabase/functions/transcribe-recording/index.ts`<br>`supabase/functions/transcribe-recording/transcrever.ts` |
+| `situacao` | `pronto` | compara | `src/components/calls/TransferCallDialog.tsx` |
 | `situacao` | `recusada` | compara, escreve | `supabase/functions/transcribe-recording/index.ts`<br>`supabase/functions/transcribe-recording/transcrever.ts` |
 | `situacao` | `reservada` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
 | `situacao` | `sem_fala` | compara | `supabase/functions/transcribe-recording/transcrever.ts` |
@@ -1137,7 +1139,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `action` | escreve | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
-| `type` | `agent` | escreve | `src/hooks/useMultiChannelCall.ts` |
+| `type` | `agent` | escreve | `src/components/calls/TransferCallDialog.tsx`<br>`src/hooks/useMultiChannelCall.ts` |
 | `type` | `alert` | escreve | `supabase/functions/voip-diagnostic-voice-qa/index.ts` |
 | `type` | `announcement` | escreve | `src/pages/CallFlowDesigner.tsx` |
 | `type` | `array` | escreve | `supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
@@ -1156,6 +1158,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `email` | compara | `src/pages/VerifyEmail.tsx` |
 | `type` | `error` | compara, escreve | `src/components/observability/ErrorsTab.tsx`<br>`src/lib/error-tracking.ts` |
 | `type` | `event` | escreve | `src/lib/web-vitals.ts` |
+| `type` | `external` | escreve | `src/components/calls/TransferCallDialog.tsx` |
 | `type` | `first-input` | escreve | `src/lib/web-vitals.ts` |
 | `type` | `function` | escreve | `supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/extract-crm-fields/handler.ts`<br>`supabase/functions/generate-meeting-summary/index.ts` |
 | `type` | `hangup` | escreve | `src/pages/CallFlowDesigner.tsx` |
@@ -3003,6 +3006,7 @@ _nenhum item encontrado_
 | Não foi possível ler a transcrição desta chamada | `src/components/calls/CrmSuggestionsCard.tsx` |
 | Não foi possível traduzir o resumo | `src/components/calls/MeetingSummaryCard.tsx` |
 |  className= | `src/components/calls/NextBestActionPanel.tsx` |
+|  className= | `src/components/calls/TransferCallDialog.tsx` |
 | ; import { Button } from  | `src/components/calls/UnifiedSoftphone.tsx` |
 | Digite um número WhatsApp para ligar | `src/components/calls/UnifiedSoftphone.tsx` |
 | Digite um número para ligar | `src/components/calls/UnifiedSoftphone.tsx` |
@@ -3232,8 +3236,7 @@ _nenhum item encontrado_
 | Não foi possível reservar o contato na fila. Campanha pausada. | `src/hooks/usePredictiveDialer.ts` |
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
-| Not authenticated | `src/hooks/useProfile.ts` |
-| … +300 linhas — lista completa em `context.json` | |
+| … +301 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3289,7 +3292,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5498 testes em 640 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5503 testes em 641 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3593,7 +3596,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| … +340 linhas — lista completa em `context.json` | | |
+| … +341 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

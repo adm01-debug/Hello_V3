@@ -1258,10 +1258,12 @@
     "TransferCallDialog"
    ],
    "export_default": null,
-   "linhas": 82,
+   "linhas": 199,
    "dominio": "components/calls",
    "hooks_locais": [],
-   "tabelas": [],
+   "tabelas": [
+    "agents"
+   ],
    "edges": [],
    "usado_por": 2,
    "orfao": false
@@ -4407,7 +4409,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 212,
+   "usado_por": 213,
    "orfao": false
   },
   {
@@ -4711,7 +4713,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -4945,7 +4947,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "orfao": false
   },
   {

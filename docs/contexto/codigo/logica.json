@@ -419,7 +419,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 268,
+   "usado_por": 269,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -587,8 +587,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
+    "components/calls",
     "hooks"
    ],
    "coberto_por_testes": 1,
@@ -1763,7 +1764,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 209,
+   "usado_por": 210,
    "usado_por_modulos": [
     "components/admin",
     "components/agent",
@@ -2826,7 +2827,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "usado_por_modulos": [
     "components/admin",
     "components/ai",

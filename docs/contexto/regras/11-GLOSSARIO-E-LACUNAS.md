@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1dce6163f2` · branch `main` · 2026-12-31 14:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c3765f659d` · branch `main` · 2026-12-31 16:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -356,6 +356,8 @@
 | status | valor `created` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/auto-scorecard/index.ts` |
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/health-check/index.ts` |
 | status | valor `ready` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/wavoip-call/index.ts` |
+| status | valor `carregando` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/calls/TransferCallDialog.tsx` |
+| status | valor `pronto` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/calls/TransferCallDialog.tsx` |
 | status | valor `em_preparo` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRecordings.ts`<br>`compara:src/pages/Recordings.tsx` |
 | status | valor `recusada` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/index.ts`<br>`escreve:supabase/functions/transcribe-recording/transcrever.ts` |
 | status | valor `configuracao_invalida` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/transcribe-recording/transcrever.ts` |

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1dce6163f29a46baa35704059c23803f1f5fc0ef",
+  "commit": "c3765f659d3866e4f88beef22a2aed11a294cae1",
   "branch": "main",
-  "data_commit": "2026-12-31T11:11:49-03:00",
+  "data_commit": "2026-12-31T13:12:12-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c3765f6",
+    "data": "2026-12-31",
+    "assunto": "fix(chamadas): transferir volta a listar os colegas e seus ramais (#1073)"
+   },
+   {
+    "sha": "bd5fc17",
+    "data": "2026-12-31",
+    "assunto": "docs(banco): marca a medicao de 30/12 como historica e registra a fila zerada (#1072)"
+   },
    {
     "sha": "1dce616",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "c73a95e",
     "data": "2026-12-31",
     "assunto": "fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)"
-   },
-   {
-    "sha": "c778c02",
-    "data": "2026-12-31",
-    "assunto": "fix(marca-toque): aba do navegador e menu dizem CallCenter Pro e acoes de chamada comecam a caber no dedo (E527 40/41) ("
-   },
-   {
-    "sha": "dd10b04",
-    "data": "2026-12-31",
-    "assunto": "fix(pwa-seo): icone proprio no app instalado e 404 em portugues (E527 56/55) (#1042)"
    }
   ],
-  "arquivos_mudados_7d": 901,
+  "arquivos_mudados_7d": 902,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 75
+    "mudancas": 77
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/ci/apply-migrations.sh",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/QRProvisioning.tsx",
     "mudancas": 7
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "docs/audits/pendencias-2026-07.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/ci/apply-migrations.sh",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2574,
-  "arquivos_codigo": 1764,
-  "linhas_codigo": 234874,
+  "arquivos_total": 2575,
+  "arquivos_codigo": 1765,
+  "linhas_codigo": 235051,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 410,
   "cron_jobs": 36,
-  "testes": 766,
+  "testes": 767,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -419,8 +419,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 427,
-   "linhas": 50312
+   "arquivos": 428,
+   "linhas": 50489
   },
   "src/contexts": {
    "arquivos": 7,

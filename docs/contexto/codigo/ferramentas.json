@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1701)",
+   "TypeScript (1702)",
    "SQL (566)",
    "Markdown (190)",
    "JavaScript (55)",
@@ -517,7 +517,7 @@
   {
    "arquivo": "docs/BANCO-FORA-DO-AR.md",
    "titulo": "Banco fora do ar — as 26 migrations recentes da main, medidas pelo objeto",
-   "linhas": 117
+   "linhas": 126
   },
   {
    "arquivo": "docs/CONTEXTO-PARA-AGENTES.md",
@@ -1087,12 +1087,12 @@
     "ocorrencias": 37
    },
    {
-    "papel": "user",
+    "papel": "alert",
     "ocorrencias": 24
    },
    {
-    "papel": "alert",
-    "ocorrencias": 23
+    "papel": "user",
+    "ocorrencias": 24
    },
    {
     "papel": "button",
