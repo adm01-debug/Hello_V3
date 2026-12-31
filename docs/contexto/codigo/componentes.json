@@ -3158,7 +3158,7 @@
     "RecommendationInsightsCard"
    ],
    "export_default": null,
-   "linhas": 230,
+   "linhas": 239,
    "dominio": "components/network",
    "hooks_locais": [
     "useVoipRecommendationInsights"

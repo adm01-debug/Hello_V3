@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c73a95ecd3f163c96dcc57b565773a22eadafd9b` (2026-12-31T06:41:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c11b1e9b2367d8e546e28aa20f1a141bb82e6d2d` (2026-12-31T06:41:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2567 |
 | arquivos_codigo | 1758 |
-| linhas_codigo | 234261 |
+| linhas_codigo | 234270 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,14 +402,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15052 nós · 37100 arestas · 1302 comunidades · grafo do commit `c73a95ec`
+- 15052 nós · 37100 arestas · 1302 comunidades · grafo do commit `c11b1e9b`
 - comunidades maiores: comBackendFalso (324), card.tsx (319), lucide-react (268), vitest (260), supabase/client.ts (255), usePageTitle (232), buildCorsHeaders (203), react (201), checkRateLimitDB (188), @tanstack/react-query (167), safeFormatDatePtBR (161), sonner (136)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (87)
-- docs/edge-functions/README.md (52)
+- docs/qa/05-PROGRESSO.md (86)
+- docs/edge-functions/README.md (51)
 - supabase/migrations/manifest.json (37)
 - docs/audits/auditoria-pendencias-2026-12-05.md (33)
 - docs/qa/04-PLANO.md (17)
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `c11b1e9` fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)
 - 2026-12-31 `c73a95e` fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)
 - 2026-12-31 `c778c02` fix(marca-toque): aba do navegador e menu dizem CallCenter Pro e acoes de chamada comecam a caber no dedo (E527 40/41) (
 - 2026-12-31 `dd10b04` fix(pwa-seo): icone proprio no app instalado e 404 em portugues (E527 56/55) (#1042)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `81025c6` fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)
 - 2026-12-31 `9c21920` fix(realtime): nome de canal unico por instancia (achados 2, 3 e 4 da auditoria 933) (#1032)
 - 2026-12-31 `a74e309` docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)
-- 2026-12-31 `158681f` chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c73a95ecd3f163c96dcc57b565773a22eadafd9b",
+  "sha": "c11b1e9b2367d8e546e28aa20f1a141bb82e6d2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 09:43 UTC",
+  "generated_at": "2026-12-31 09:47 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290664
+  "code_lines": 290673
  },
  "version": "1.3.2",
- "facts_hash": "bacfe50186d29d85",
+ "facts_hash": "b95c093b19f13dfc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47754,7 +47754,7 @@
   {
    "module": "src/components",
    "files": 424,
-   "lines": 50110,
+   "lines": 50119,
    "tables": [
     "accounts",
     "agent_goals",
@@ -56381,6 +56381,10 @@
    {
     "file": "src/components/network/QualityHeatmap.tsx",
     "msg": "Não foi possível carregar o heatmap"
+   },
+   {
+    "file": "src/components/network/RecommendationInsightsCard.tsx",
+    "msg": "Historico indisponivel: o painel de recomendacoes nao carregou."
    },
    {
     "file": "src/components/network/SlaReportCards.tsx",
@@ -132251,9 +132255,12 @@
   },
   "src/components/network/RecommendationInsightsCard.tsx": {
    "path": "src/components/network/RecommendationInsightsCard.tsx",
-   "lines": 230,
+   "lines": 239,
    "exports": [
     "function RecommendationInsightsCard"
+   ],
+   "errors": [
+    "Historico indisponivel: o painel de recomendacoes nao carregou."
    ],
    "percents": [
     ": `hsl(var(--primary) / ${0.2 + intensity * 0.8})`,"
@@ -171753,10 +171760,19 @@
   }
  },
  "git": {
-  "sha": "c73a95ecd3f163c96dcc57b565773a22eadafd9b",
+  "sha": "c11b1e9b2367d8e546e28aa20f1a141bb82e6d2d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c11b1e9",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)",
+    "files": [
+     "src/components/network/RecommendationInsightsCard.tsx"
+    ]
+   },
    {
     "sha": "c73a95e",
     "date": "2026-12-31",
@@ -172149,32 +172165,6 @@
      "src/hooks/__tests__/useScheduledCallbacks.coverage.test.tsx",
      "src/hooks/useScheduledCallbacks.ts"
     ]
-   },
-   {
-    "sha": "c82523f",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(ia): teto de requisicoes nas 11 edges que pagavam IA sem limite (G140) (#1013)",
-    "files": [
-     "docs/arquivo/edges/sync-colaboradores-dp.md",
-     "docs/edge-functions/README.md",
-     "src/hooks/useColaboradores.ts",
-     "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
-     "supabase/functions/auto-scorecard/index.ts",
-     "supabase/functions/detect-key-moments/index.ts",
-     "supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts",
-     "supabase/functions/generate-coaching-plan/index.ts",
-     "supabase/functions/generate-coaching/handler.ts",
-     "supabase/functions/ocr-virtual-fax/handler.ts",
-     "supabase/functions/score-call/index.ts",
-     "supabase/functions/translate-summary/handler.ts",
-     "supabase/functions/translate-utterance/index.ts",
-     "supabase/functions/voice-command/handler.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts",
-     "supabase/functions/voip-diagnostic-voice-qa/index.ts",
-     "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
-     "supabase/functions/voip-executive-narrative/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -172255,7 +172245,7 @@
     2
    ],
    [
-    "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
+    "src/components/network/RecommendationInsightsCard.tsx",
     1
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c73a95ecd3f163c96dcc57b565773a22eadafd9b",
+  "commit": "c11b1e9b2367d8e546e28aa20f1a141bb82e6d2d",
   "branch": "main",
-  "data_commit": "2026-12-31T06:41:46-03:00",
+  "data_commit": "2026-12-31T06:41:51-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c11b1e9",
+    "data": "2026-12-31",
+    "assunto": "fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)"
+   },
    {
     "sha": "c73a95e",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "34dcc67",
     "data": "2026-12-30",
     "assunto": "fix: barramento fora do ar nao derruba ligacao nem contato (#1020)"
-   },
-   {
-    "sha": "9f813e7",
-    "data": "2026-12-30",
-    "assunto": "fix(ci): ws sem vulnerabilidade e teste de 30 dias no fuso local (#1022)"
    }
   ],
-  "arquivos_mudados_7d": 680,
+  "arquivos_mudados_7d": 681,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 87
+    "mudancas": 86
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "pasta": "src/components/admin",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/components/network",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "pasta": "docs/plano-execucao-2026-12-25/etapas",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 87
+    "mudancas": 86
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 52
+    "mudancas": 51
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2567,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234261,
+  "linhas_codigo": 234270,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50110
+   "linhas": 50119
   },
   "src/contexts": {
    "arquivos": 7,

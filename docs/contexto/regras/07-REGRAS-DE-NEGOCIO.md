@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c73a95ecd3` · branch `main` · 2026-12-31 09:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c11b1e9b23` · branch `main` · 2026-12-31 09:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3046,6 +3046,7 @@ _nenhum item encontrado_
 | Não foi possível carregar alertas de qualidade | `src/components/network/QualityAlertsCard.tsx` |
 | Não foi possível registrar a leitura | `src/components/network/QualityForecastCard.tsx` |
 | Não foi possível carregar o heatmap | `src/components/network/QualityHeatmap.tsx` |
+| Historico indisponivel: o painel de recomendacoes nao carregou. | `src/components/network/RecommendationInsightsCard.tsx` |
 | HTTP ${res.status} | `src/components/network/SlaReportCards.tsx` |
 | Não foi possível carregar relatório SLA | `src/components/network/SlaReportCards.tsx` |
 | Nao foi possivel auto-aplicar a recomendacao | `src/components/network/VoipRecommendationsPanel.tsx` |
@@ -3233,8 +3234,7 @@ _nenhum item encontrado_
 | Falha ao aplicar pacing | `src/hooks/usePredictivePacing.ts` |
 | Erro ao atualizar perfil | `src/hooks/useProfile.ts` |
 | Not authenticated | `src/hooks/useProfile.ts` |
-| Qualidade de Chamada Crítica | `src/hooks/useQualityAlerts.ts` |
-| … +297 linhas — lista completa em `context.json` | |
+| … +298 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
