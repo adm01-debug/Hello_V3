@@ -4,6 +4,7 @@ import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { verificarAssercao, WebAuthnError } from "./verify.ts";
 import { WebauthnAuthBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 
 Deno.serve(async (req) => {
@@ -41,7 +42,7 @@ Deno.serve(async (req) => {
     // Create admin client
     const supabaseAdmin = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '',
+      chaveServico() ?? '',
       {
         auth: {
           autoRefreshToken: false,

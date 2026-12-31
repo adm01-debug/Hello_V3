@@ -12,6 +12,7 @@ import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 import { AnalyzeLiveUtteranceBodySchema } from "./schema.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 interface AssistSignal {
   intent: string;
@@ -36,7 +37,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    const supabase = createClient(supabaseUrl, chavePublica()!, {
       global: { headers: { Authorization: authHeader } },
     });
 
@@ -81,7 +82,7 @@ export async function handler(req: Request): Promise<Response> {
     const timestampSeconds = Math.floor(Number(parsed.data.timestampSeconds ?? 0)); // safe-numeric-ok: valor já validado por schema Zod ou vindo de linha do DB tipada
 
     // Carrega regras de compliance e biblioteca de objeções (via service role para garantir acesso)
-    const adminClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const adminClient = createClient(supabaseUrl, chaveServico()!);
     const [{ data: complianceRules }, { data: objections }] = await Promise.all([
       adminClient.from('compliance_rules').select('id, rule_name, pattern, severity, message, applies_to')
         .eq('is_active', true).limit(50),

@@ -10,6 +10,7 @@ import { VoipFailoverNotifierBodySchema } from "../_shared/numeric-body-schemas.
 import { validateBody } from "../_shared/validator.ts";
 import { requireCronToken } from "../_shared/auth.ts";
 import { mesmaString } from "../_shared/constant-time.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 export const handler = async (req: Request): Promise<Response> => {
   const cors = buildCorsHeaders(req);
@@ -17,7 +18,7 @@ export const handler = async (req: Request): Promise<Response> => {
 
   try {
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabaseKey = chaveServico()!;
     const authHeader = req.headers.get("Authorization") ?? "";
 
     // Endpoint interno: usa service_role e grava notificacao para terceiros.

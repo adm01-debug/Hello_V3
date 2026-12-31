@@ -4,6 +4,7 @@ import { clientIpFromHeaders } from "../_shared/client-ip.ts";
 import { ipMatchesAny } from "../_shared/ip-range.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 import { requireUser } from "../_shared/auth.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request) {
   if (req.method === 'OPTIONS') {
@@ -12,8 +13,8 @@ export async function handler(req: Request) {
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabaseAnon = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
+    const supabaseAnon = chavePublica()!;
 
     // SEC-001: o userId vem do JWT, nunca do corpo. Desde a E196 passa pelo
     // helper comum, como as demais edges.

@@ -9,6 +9,7 @@ import { SipConfigBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { resolverSenhaDoTrunk } from "../_shared/sip-secret.ts";
 import { requireUser } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 interface TrunkRow {
   id: string;
@@ -41,7 +42,7 @@ export async function handler(req: Request): Promise<Response> {
     const validation = await validateBody(req, SipConfigBodySchema, buildCorsHeaders(req), { endpoint: 'sip-config' });
     if (validation.errorResponse) return validation.errorResponse;
     const { action = 'check' } = validation.data!;
-    const adminClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const adminClient = createClient(supabaseUrl, chaveServico()!);
 
     const { data: profile } = await adminClient
       .from('user_profiles').select('agent_id').eq('id', user.id).maybeSingle();

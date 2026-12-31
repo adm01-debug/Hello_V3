@@ -7,6 +7,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { requireRole } from "../_shared/auth.ts";
 import { TABELAS_CRITICAS } from "./tabelas-criticas.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 
 serve(async (req) => {
@@ -23,8 +24,8 @@ serve(async (req) => {
   if (acesso instanceof Response) return acesso;
 
   const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-  const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const anonKey = chavePublica()!;
+  const serviceKey = chaveServico()!;
 
   try {
     const admin = createClient(supabaseUrl, serviceKey);

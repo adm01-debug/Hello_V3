@@ -5,6 +5,7 @@ import { ApprovePasswordResetBodySchema } from "../_shared/numeric-body-schemas.
 import { validateBody } from "../_shared/validator.ts";
 import { decidirPedido, marcarExpirado, resolverSiteUrl, urlResetSenha } from "./regra.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 // Corpo separado de `index.ts` so para ser testavel: `index.ts` chama
 // `Deno.serve` no topo do modulo, entao importa-lo em teste subiria uma porta.
@@ -15,7 +16,7 @@ export async function handler(req: Request): Promise<Response> {
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
     // Destino do link de recuperacao. Derivar de SUPABASE_URL produzia
     // `*.lovable.app` (dominio da plataforma de origem), que nao e a producao:
     // o usuario caia em pagina inexistente e nao trocava a senha.

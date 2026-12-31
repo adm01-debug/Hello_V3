@@ -4,6 +4,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { AccountIdBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 interface HealthFactors {
   contact_frequency: number;
@@ -32,7 +33,7 @@ Deno.serve(async (req: Request) => {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      chaveServico()!,
     );
 
     const { data: account, error: accErr } = await supabase
@@ -161,7 +162,7 @@ async function exigirSessao(
   }
   const comoUsuario = createClient(
     supabaseUrl,
-    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    chavePublica() ?? "",
     { global: { headers: { Authorization: authHeader } } },
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();

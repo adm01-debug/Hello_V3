@@ -5,6 +5,7 @@ import { VoiceCommandBodySchema } from "../_shared/ai-body-schemas.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { requireUser } from "../_shared/auth.ts";
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 
 export async function handler(req: Request) {
@@ -26,7 +27,7 @@ export async function handler(req: Request) {
       });
     }
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabase = createClient(supabaseUrl, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const supabase = createClient(supabaseUrl, chaveServico()!);
 
     const bodyParsed = await validateBody(req, VoiceCommandBodySchema, buildCorsHeaders(req), { endpoint: 'voice-command' });
     if (bodyParsed.errorResponse) return bodyParsed.errorResponse;

@@ -9,6 +9,7 @@ import {
 import { SendNotificationBodySchema } from "./schema.ts";
 import { requireRole } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 /**
  * Rejeita texto com tag HTML. Um titulo/mensagem de notificacao e conteudo
@@ -32,8 +33,8 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-    const supabaseAnon = Deno.env.get("SUPABASE_ANON_KEY")!;
+    const supabaseServiceKey = chaveServico()!;
+    const supabaseAnon = chavePublica()!;
 
     const supabaseAuth = createClient(supabaseUrl, supabaseAnon, {
       global: { headers: { Authorization: authHeader } },

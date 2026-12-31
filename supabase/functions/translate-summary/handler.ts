@@ -6,6 +6,7 @@ import { TranslateSummaryBodySchema } from '../_shared/ai-body-schemas.ts';
 import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { requireUser } from '../_shared/auth.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 const SUPPORTED = ['pt','en','es','fr','it','de','ja','zh'];
 
@@ -78,7 +79,7 @@ export async function handler(req: Request) {
       translation = { summary: json.choices?.[0]?.message?.content ?? '' };
     }
 
-    const service = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const service = createClient(Deno.env.get('SUPABASE_URL')!, chaveServico()!);
     const merged = { ...existing, [body.targetLang]: translation };
     const { error: cacheErr } = await service.from('call_summaries').update({ translated_summary: merged }).eq('id', summary.id);
     // A traducao ja vai no corpo; sem persistir, a proxima chamada paga o modelo de novo.

@@ -5,6 +5,7 @@ import { ComputeBestTimeBodySchema } from './schema.ts';
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { fusoDaOperacao } from '../_shared/fuso-operacao.ts';
 import { patternFromRows, type PatternRow } from '../_shared/call-patterns.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 // Histórico considerado por contato, igual ao `.limit(500)` que existia por contato.
 const SESSIONS_PER_CONTACT = 500;
@@ -21,7 +22,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      chaveServico()!,
       { global: { headers: { Authorization: authHeader } } }
     );
 

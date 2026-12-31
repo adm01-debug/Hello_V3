@@ -2,6 +2,7 @@
 // Uses the public.check_rate_limit() DB function for persistence across cold starts
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { chaveServico } from "./chaves.ts";
 
 export interface RateLimitResult {
   allowed: boolean;
@@ -38,7 +39,7 @@ export async function checkRateLimitDB(
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const supabaseServiceKey = chaveServico();
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
     const { data, error } = await supabase.rpc('check_rate_limit', {

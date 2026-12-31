@@ -5,6 +5,7 @@ import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
 import { RealtimeAnalysisBodySchema } from "./schema.ts";
+import { chavePublica } from "../_shared/chaves.ts";
 
 // Corpo separado de `index.ts` so para ser testavel: `index.ts` chama `serve(...)`
 // no topo do modulo, entao importa-lo em teste subiria uma porta de verdade.
@@ -20,7 +21,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    const supabase = createClient(supabaseUrl, chavePublica()!, {
       global: { headers: { Authorization: authHeader } }
     });
 

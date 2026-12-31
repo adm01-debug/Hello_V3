@@ -4,6 +4,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { ComputeDealHealthBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { requireUser } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 interface Body { dealId: string }
 
@@ -23,7 +24,7 @@ export async function handler(req: Request) {
     // so e usada depois que o JWT foi validado.
     const acesso = await requireUser(req);
     if (acesso instanceof Response) return acesso;
-    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, chaveServico()!);
 
     const validation = await validateBody(req, ComputeDealHealthBodySchema, buildCorsHeaders(req), { endpoint: 'compute-deal-health' });
     if (validation.errorResponse) return validation.errorResponse;

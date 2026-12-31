@@ -14,6 +14,7 @@ import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 type Tone = "profissional" | "amigavel" | "conciso" | "empatico";
 
@@ -39,7 +40,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      chavePublica()!,
       { global: { headers: { Authorization: authHeader } } },
     );
 

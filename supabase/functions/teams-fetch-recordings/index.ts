@@ -4,6 +4,7 @@ import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } fro
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { TeamsFetchRecordingsBodySchema } from "./schema.ts";
+import { chavePublica } from "../_shared/chaves.ts";
 
 const GRAPH_URL = "https://graph.microsoft.com/v1.0";
 
@@ -176,7 +177,7 @@ async function exigirSessao(
   }
   const comoUsuario = createClient(
     supabaseUrl,
-    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    chavePublica() ?? "",
     { global: { headers: { Authorization: authHeader } } },
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();
