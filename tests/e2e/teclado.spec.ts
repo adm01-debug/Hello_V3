@@ -31,7 +31,8 @@ interface Parada {
 const MAX_TABS = 40;
 
 /** Meta do plano: percorrer o fluxo com Tab/Enter/Esc, sem mouse. */
-const ROTA_DISCADOR = '/';
+// Achado 39: a raiz virou a landing publica; o discador mora em /dashboard.
+const ROTA_DISCADOR = '/dashboard';
 
 async function lerFoco(page: Page, ordem: number): Promise<Parada | null> {
   return page.evaluate((n) => {
