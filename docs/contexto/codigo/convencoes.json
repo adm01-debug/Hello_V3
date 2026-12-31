@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ux): Encerrar cabe no celular e remover IP pede confirmacao (E527 33/34) (#1041)",
    "fix(ci): gate de acessibilidade passa a enxergar Label/Input/Switch (E527 achado 12) (#1040)",
    "fix(a11y-e-espera): teclado nos cartoes clicaveis, foco visivel no menu, conquista fechavel e alerta de espera que nunca disparava (#1038)",
    "fix(erro-vira-zero): telas nao afirmam vazio nem zero quando a leitura falha (#1037)",
-   "fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)",
-   "fix(voz): comando de voz executado uma vez, nao a cada segundo (#1035)"
+   "fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)"
   ]
  },
  "pr_template": null,

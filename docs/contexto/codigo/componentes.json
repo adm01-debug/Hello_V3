@@ -4355,7 +4355,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -6362,7 +6362,7 @@
     "IPWhitelist"
    ],
    "export_default": "IPWhitelist",
-   "linhas": 227,
+   "linhas": 264,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",

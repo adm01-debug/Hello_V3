@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b319ea84a38959965342aa2ca767afc92c6b05e4` (2026-12-31T06:06:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `95c9c1fdd802cf919639bcbc581643bdb60a3bfd` (2026-12-31T06:18:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2564 |
 | arquivos_codigo | 1758 |
-| linhas_codigo | 234223 |
+| linhas_codigo | 234260 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,16 +402,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15052 nós · 37088 arestas · 1283 comunidades · grafo do commit `b319ea84`
-- comunidades maiores: lucide-react (335), comBackendFalso (313), vitest (301), cn (282), supabase/client.ts (272), react (231), buildCorsHeaders (198), badge.tsx (188), checkRateLimitDB (184), usePageTitle (183), protectedRoutes.tsx (159), A-283 — Extração de campos CRM sem gatilho manual (157)
+- 15052 nós · 37098 arestas · 1302 comunidades · grafo do commit `95c9c1fd`
+- comunidades maiores: comBackendFalso (324), card.tsx (319), lucide-react (268), vitest (260), supabase/client.ts (255), usePageTitle (232), buildCorsHeaders (203), react (201), safeFormatDatePtBR (190), checkRateLimitDB (188), @tanstack/react-query (167), sonner (136)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (91)
+- docs/qa/05-PROGRESSO.md (90)
 - docs/edge-functions/README.md (53)
 - supabase/migrations/manifest.json (37)
-- docs/audits/auditoria-pendencias-2026-12-05.md (35)
+- docs/audits/auditoria-pendencias-2026-12-05.md (34)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (13)
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `95c9c1f` fix(ux): Encerrar cabe no celular e remover IP pede confirmacao (E527 33/34) (#1041)
 - 2026-12-31 `b319ea8` fix(ci): gate de acessibilidade passa a enxergar Label/Input/Switch (E527 achado 12) (#1040)
 - 2026-12-31 `e1799ad` fix(a11y-e-espera): teclado nos cartoes clicaveis, foco visivel no menu, conquista fechavel e alerta de espera que nunca
 - 2026-12-31 `9b0db30` fix(erro-vira-zero): telas nao afirmam vazio nem zero quando a leitura falha (#1037)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `903401b` docs: plano de 200 etapas do que foi planejado e não executado (#1029)
 - 2026-12-31 `441e2bf` feat(gravacoes): escuta por papel resgatada da PR fechada #943 (#1027)
 - 2026-12-30 `f86b7d9` fix(provisionamento): QR do ramal fica na tela, sem sair em arquivo (#1025)
-- 2026-12-30 `c0a3787` docs(garimpo): registra os vereditos medidos da onda 2 (#1024)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

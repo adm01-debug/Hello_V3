@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b319ea84a38959965342aa2ca767afc92c6b05e4",
+  "commit": "95c9c1fdd802cf919639bcbc581643bdb60a3bfd",
   "branch": "main",
-  "data_commit": "2026-12-31T06:06:51-03:00",
+  "data_commit": "2026-12-31T06:18:35-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "95c9c1f",
+    "data": "2026-12-31",
+    "assunto": "fix(ux): Encerrar cabe no celular e remover IP pede confirmacao (E527 33/34) (#1041)"
+   },
    {
     "sha": "b319ea8",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "70aabe6",
     "data": "2026-12-30",
     "assunto": "feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)"
-   },
-   {
-    "sha": "26673d5",
-    "data": "2026-12-30",
-    "assunto": "fix: retornos mostram falha de leitura em vez de lista vazia (#1015)"
    }
   ],
-  "arquivos_mudados_7d": 668,
+  "arquivos_mudados_7d": 669,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 91
+    "mudancas": 90
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 54
+    "mudancas": 55
    },
    {
     "pasta": "docs/edge-functions/README.md",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "pasta": "src/components/compliance",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 91
+    "mudancas": 90
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/IPWhitelist.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/Knowledge.tsx",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "supabase/config.toml",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/analyze-live-utterance/index.ts",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2564,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234223,
+  "linhas_codigo": 234260,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27848
+   "linhas": 27885
   },
   "src/routes": {
    "arquivos": 5,
