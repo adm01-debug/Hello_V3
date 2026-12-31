@@ -42,7 +42,10 @@ vi.mock('@/integrations/supabase/client', () => ({
             cortes.push({ table, coluna, valor });
             return chain;
           },
-          order: () => Promise.resolve(result),
+          not: () => chain,
+          order: () => chain,
+          range: (de: number, ate: number) =>
+            Promise.resolve({ ...result, data: result.data?.slice(de, ate + 1) ?? null }),
           then: (resolve: (value: unknown) => unknown) => Promise.resolve(result).then(resolve),
         };
         return chain;
@@ -102,6 +105,14 @@ describe('AgentGoalsProgress', () => {
     expect(await screen.findByText('0/10')).toBeInTheDocument();
     expect(cortes.map((c) => c.table).sort()).toEqual(['call_sessions', 'call_summaries']);
     expect(cortes.every((c) => new Date(c.valor).getDay() === 1)).toBe(true);
+  });
+
+  it('conta alem das 1000 linhas que o banco devolve por consulta', async () => {
+    state.goals = [{ ...goal, calls_target: 2000 }];
+    state.sessions = Array.from({ length: 1500 }, (_, i) => ({ id: `s${i}`, agent_name: 'Ana Souza' }));
+    render(<AgentGoalsProgress />);
+
+    expect(await screen.findByText('1500/2000')).toBeInTheDocument();
   });
 
   it('mostra as notas medias quando existe resumo da chamada', async () => {

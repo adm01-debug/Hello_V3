@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
+import { lerTodasAsPaginas } from '@/lib/exportacao-paginada';
 import { inicioDaSemana } from '@/lib/semana';
 import { Progress } from '@/components/ui/progress';
 import { CheckCircle, Target } from 'lucide-react';
@@ -43,28 +44,38 @@ export function AgentGoalsProgress() {
         const desde = inicioDaSemana().toISOString();
         // O realizado do periodo vem das proprias chamadas: antes o progresso era
         // `current_calls: 0` fixo, entao toda meta aparecia sempre em 0%.
-        const [
-          { data: sessions, error: sessionsError },
-          { data: summaries, error: summariesError },
-        ] = await Promise.all([
-          // Metas medem a producao de agora: as ligacoes antigas do sistema anterior nao contam.
-          supabase.from('call_sessions').select('id, agent_name')
-            .or('origem_sistema.is.null,origem_sistema.neq.bitrix')
-            .gte('started_at', desde),
-          supabase
-            .from('call_summaries')
-            .select('call_session_id, customer_satisfaction, agent_performance_score')
-            .gte('created_at', desde),
-        ]);
-        if (sessionsError || summariesError) {
-          logger.error('Falha ao carregar realizados das metas:', sessionsError ?? summariesError);
+        // Lido em paginas: o banco devolve no maximo 1000 linhas por consulta, e a semana passa disso.
+        let sessions: { id: string; agent_name: string | null }[];
+        let summaries: {
+          call_session_id: string | null;
+          customer_satisfaction: number | null;
+          agent_performance_score: number | null;
+        }[];
+        try {
+          [sessions, summaries] = await Promise.all([
+            // Metas medem a producao de agora: as ligacoes antigas do sistema anterior nao contam.
+            lerTodasAsPaginas<(typeof sessions)[number]>(() =>
+              supabase.from('call_sessions').select('id, agent_name')
+                .or('origem_sistema.is.null,origem_sistema.neq.bitrix')
+                .not('agent_name', 'is', null)
+                .gte('started_at', desde)
+                .order('id')),
+            lerTodasAsPaginas<(typeof summaries)[number]>(() =>
+              supabase
+                .from('call_summaries')
+                .select('call_session_id, customer_satisfaction, agent_performance_score')
+                .gte('created_at', desde)
+                .order('id')),
+          ]);
+        } catch (falha) {
+          logger.error('Falha ao carregar realizados das metas:', falha);
           setError('Nao foi possivel carregar o realizado das metas.');
           return;
         }
 
-        const sessionRows = sessions ?? [];
+        const sessionRows = sessions;
         const scoresBySession = new Map(
-          (summaries ?? []).map((summary) => [
+          summaries.map((summary) => [
             summary.call_session_id,
             {
               satisfaction: summary.customer_satisfaction,
