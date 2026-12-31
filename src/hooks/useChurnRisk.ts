@@ -20,6 +20,9 @@ export interface ChurnSignal {
 
 export function useChurnRisk(accountId?: string) {
   const [signals, setSignals] = useState<ChurnSignal[]>([]);
+  // O toast some e o painel volta a afirmar "nenhum sinal ativo": o erro precisa
+  // viver no estado (auditoria 933, achado 24).
+  const [erro, setErro] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
@@ -33,8 +36,10 @@ export function useChurnRisk(accountId?: string) {
       const { data, error } = await q;
       if (error) throw error;
       setSignals((data ?? []) as unknown as ChurnSignal[]);
+      setErro(null);
     } catch (err) {
       logger.error('useChurnRisk load failed', err);
+      setErro(err instanceof Error ? err.message : 'Falha ao carregar sinais de churn');
       toast.error('Falha ao carregar sinais de churn');
     } finally {
       setLoading(false);
@@ -62,5 +67,5 @@ export function useChurnRisk(accountId?: string) {
 
   useEffect(() => { load(); }, [load]);
 
-  return { signals, loading, refresh: load, resolve };
+  return { signals, loading, error: erro, refresh: load, resolve };
 }

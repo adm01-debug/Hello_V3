@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
+import { EmptyErrorState } from '@/components/ui/empty-state';
 import { Trophy } from 'lucide-react';
 import { useAgentFinancialLeaderboard } from '@/hooks/useAgentFinancialLeaderboard';
 
@@ -11,8 +12,9 @@ interface Props {
 }
 
 export function AgentFinancialLeaderboard({ days }: Props) {
-  const { data, isLoading } = useAgentFinancialLeaderboard(days);
+  const { data, isLoading, error } = useAgentFinancialLeaderboard(days);
   const rows = data ?? [];
+  const erro = error ? (error instanceof Error ? error.message : String(error)) : null;
 
 
   return (
@@ -25,6 +27,14 @@ export function AgentFinancialLeaderboard({ days }: Props) {
       <CardContent>
         {isLoading ? (
           <Skeleton className="h-64 w-full" />
+        ) : erro ? (
+          // "Sem dados no periodo" era afirmacao falsa quando a leitura falhava
+          // (auditoria 933, achado 23).
+          <EmptyErrorState
+            title="Nao foi possivel carregar o ranking por agente"
+            description={erro}
+            hint={"Ranking vazio nao significa 'nenhum agente produziu nada': a leitura das chamadas falhou."}
+          />
         ) : rows.length === 0 ? (
           <p className="text-sm text-muted-foreground py-8 text-center">
             Sem dados no período selecionado.
