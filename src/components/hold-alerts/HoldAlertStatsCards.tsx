@@ -11,9 +11,9 @@ export interface HoldAlertStats {
 export function HoldAlertStatsCards({ stats }: { stats: HoldAlertStats }) {
   const cards = [
     { label: 'Total de Alertas', value: stats.total, color: 'text-foreground', Icon: Bell, iconColor: 'text-muted-foreground/50' },
-    { label: 'Não Lidos', value: stats.unread, color: 'text-primary', Icon: Info, iconColor: 'text-primary/50' },
+    { label: 'Não Lidos', value: stats.unread, color: 'text-primary-text', Icon: Info, iconColor: 'text-primary-text/50' },
     { label: 'Críticos', value: stats.critical, color: 'text-destructive', Icon: AlertCircle, iconColor: 'text-destructive/50' },
-    { label: 'Avisos', value: stats.warning, color: 'text-warning', Icon: AlertTriangle, iconColor: 'text-warning/50' },
+    { label: 'Avisos', value: stats.warning, color: 'text-warning-text', Icon: AlertTriangle, iconColor: 'text-warning-text/50' },
   ];
 
   return (

@@ -25,7 +25,7 @@ export function LiveSentimentGraph({ snapshots }: Props) {
   return (
     <Card className="p-4">
       <div className="flex items-center gap-2 mb-3">
-        <Activity className="h-4 w-4 text-primary" />
+        <Activity className="h-4 w-4 text-primary-text" />
         <h3 className="text-sm font-semibold">Sentimento ao Vivo</h3>
       </div>
       {data.length < 2 ? (

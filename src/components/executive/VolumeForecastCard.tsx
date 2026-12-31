@@ -24,7 +24,7 @@ export const VolumeForecastCard = () => {
     <Card className="bg-gradient-to-br from-card to-primary/5 border-primary/20">
       <CardHeader className="pb-3">
         <CardTitle className="flex items-center gap-2 text-base">
-          <TrendingUp className="h-5 w-5 text-primary" />
+          <TrendingUp className="h-5 w-5 text-primary-text" />
           Previsão de Volume (próximos 7 dias)
         </CardTitle>
       </CardHeader>

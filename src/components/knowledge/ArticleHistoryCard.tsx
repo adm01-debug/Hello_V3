@@ -16,8 +16,8 @@ import {
 import { safeFormatDatePtBR } from '@/lib/safe-date';
 
 const TONE_CLASS: Record<string, string> = {
-  create: 'bg-success/10 text-success border-success/30',
-  update: 'bg-primary/10 text-primary border-primary/30',
+  create: 'bg-success/10 text-success-text border-success/30',
+  update: 'bg-primary/10 text-primary-text border-primary/30',
   status: 'bg-muted text-foreground border-border',
   neutral: 'bg-muted text-muted-foreground border-border',
 };

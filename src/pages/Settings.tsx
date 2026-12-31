@@ -199,7 +199,7 @@ const Settings = () => {
                       className="block p-4 rounded-lg border border-border bg-accent/30 hover:bg-accent/50 transition-colors cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                        <div className="p-2 rounded-lg bg-primary/10 text-primary-text group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                           <LifeBuoy className="h-5 w-5" />
                         </div>
                         <h4 className="font-semibold">Central de Ajuda</h4>
@@ -211,7 +211,7 @@ const Settings = () => {
 
                     <div className="p-4 rounded-lg border border-border bg-accent/30 hover:bg-accent/50 transition-colors cursor-pointer group">
                       <div className="flex items-center gap-3 mb-2">
-                        <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                        <div className="p-2 rounded-lg bg-primary/10 text-primary-text group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                           <MessageSquare className="h-5 w-5" />
                         </div>
                         <h4 className="font-semibold">Enviar Feedback</h4>

@@ -85,9 +85,9 @@ export function IntegracoesCrm() {
           <div className="flex items-center justify-between">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <Database className="h-5 w-5 text-primary" />
+                <Database className="h-5 w-5 text-primary-text" />
                 CRM Proprio
-                <Badge variant="default" className="bg-success/10 text-success border-success/20">
+                <Badge variant="default" className="bg-success/10 text-success-text border-success/20">
                   Ativo
                 </Badge>
               </CardTitle>
@@ -110,7 +110,7 @@ export function IntegracoesCrm() {
           <div className="grid gap-4 md:grid-cols-3">
             <div className="p-4 rounded-lg border">
               <h4 className="font-medium flex items-center gap-2 mb-2">
-                <User className="h-4 w-4 text-primary" />
+                <User className="h-4 w-4 text-primary-text" />
                 CRM
               </h4>
               <p className="text-xs text-muted-foreground">
@@ -119,7 +119,7 @@ export function IntegracoesCrm() {
             </div>
             <div className="p-4 rounded-lg border">
               <h4 className="font-medium flex items-center gap-2 mb-2">
-                <Phone className="h-4 w-4 text-primary" />
+                <Phone className="h-4 w-4 text-primary-text" />
                 Telefonia
               </h4>
               <p className="text-xs text-muted-foreground">
@@ -128,7 +128,7 @@ export function IntegracoesCrm() {
             </div>
             <div className="p-4 rounded-lg border">
               <h4 className="font-medium flex items-center gap-2 mb-2">
-                <LinkIcon className="h-4 w-4 text-primary" />
+                <LinkIcon className="h-4 w-4 text-primary-text" />
                 Eventos
               </h4>
               <p className="text-xs text-muted-foreground">

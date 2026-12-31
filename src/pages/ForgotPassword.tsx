@@ -66,7 +66,7 @@ export default function ForgotPassword() {
         <div className="w-full max-w-md space-y-8">
           <div className="flex flex-col items-center text-center">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-success/10 mb-4">
-              <CheckCircle className="h-8 w-8 text-success" />
+              <CheckCircle className="h-8 w-8 text-success-text" />
             </div>
             <h1 className="text-2xl font-bold tracking-tight">Solicitação Enviada!</h1>
             <p className="text-muted-foreground mt-2 max-w-sm">
@@ -119,7 +119,7 @@ export default function ForgotPassword() {
       <div className="w-full max-w-md space-y-8">
         <div className="flex flex-col items-center text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 mb-4">
-            <Phone className="h-8 w-8 text-primary" />
+            <Phone className="h-8 w-8 text-primary-text" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Esqueci Minha Senha</h1>
           <p className="text-muted-foreground mt-2">
@@ -143,7 +143,7 @@ export default function ForgotPassword() {
               )}
               
               <Alert className="border-warning/30 bg-warning/5">
-                <ShieldCheck className="h-4 w-4 text-warning" />
+                <ShieldCheck className="h-4 w-4 text-warning-text" />
                 <AlertDescription className="text-warning-foreground">
                   Por segurança, redefinições de senha requerem aprovação de um administrador.
                 </AlertDescription>
@@ -184,7 +184,7 @@ export default function ForgotPassword() {
               
               <Link 
                 to="/login" 
-                className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1"
+                className="text-sm text-muted-foreground hover:text-primary-text flex items-center gap-1"
               >
                 <ArrowLeft className="h-3 w-3" />
                 Voltar ao Login

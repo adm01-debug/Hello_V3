@@ -51,7 +51,7 @@ export function IndexUsageCard({ isLoading, isError, error, rows }: Props) {
       <CardHeader className="flex flex-row items-center justify-between gap-3 flex-wrap">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <Activity className="w-4 h-4 text-primary" />
+            <Activity className="w-4 h-4 text-primary-text" />
             Uso por índice
           </CardTitle>
           <p className="text-xs text-muted-foreground mt-1">

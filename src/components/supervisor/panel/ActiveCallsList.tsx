@@ -46,7 +46,7 @@ export function ActiveCallsList({ s }: { s: SupervisorPanelState }) {
                         {inBargeIn ? (
                           <Users className="h-3 w-3 text-destructive" />
                         ) : (
-                          <Phone className="h-3 w-3 text-success" />
+                          <Phone className="h-3 w-3 text-success-text" />
                         )}
                       </div>
                       <div>

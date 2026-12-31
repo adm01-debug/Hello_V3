@@ -87,8 +87,8 @@ const INTEGRATIONS: Integration[] = [
 ];
 
 const STATUS_STYLES: Record<Integration["status"], string> = {
-  disponivel: "bg-success/15 text-success border-success/30",
-  beta: "bg-warning/15 text-warning border-warning/30",
+  disponivel: "bg-success/15 text-success-text border-success/30",
+  beta: "bg-warning/15 text-warning-text border-warning/30",
   roadmap: "bg-muted text-muted-foreground border-border",
 };
 
@@ -138,7 +138,7 @@ export default function Marketplace() {
                 >
                   <CardHeader className="flex flex-row items-start justify-between space-y-0 pb-2">
                     <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-                      <Icon className="h-5 w-5 text-primary" />
+                      <Icon className="h-5 w-5 text-primary-text" />
                     </div>
                     <Badge variant="outline" className={STATUS_STYLES[integration.status]}>
                       {STATUS_LABEL[integration.status]}

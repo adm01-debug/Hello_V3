@@ -15,7 +15,7 @@
        <CardContent className="space-y-6">
          <div className="rounded-lg border border-primary/20 bg-primary/5 p-4 space-y-3">
            <div className="flex items-start gap-3">
-             <Phone className="h-5 w-5 text-primary mt-0.5" />
+             <Phone className="h-5 w-5 text-primary-text mt-0.5" />
              <div className="flex-1">
                <p className="font-medium">Painel de Linhas VoIP</p>
                <p className="text-sm text-muted-foreground">

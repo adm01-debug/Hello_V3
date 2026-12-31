@@ -52,10 +52,10 @@ const iconContainerVariants = cva(
     variants: {
       variant: {
         default: "bg-muted text-muted-foreground",
-        search: "bg-primary/10 text-primary",
+        search: "bg-primary/10 text-primary-text",
         error: "bg-destructive/10 text-destructive",
-        denied: "bg-warning/10 text-warning",
-        success: "bg-success/10 text-success",
+        denied: "bg-warning/10 text-warning-text",
+        success: "bg-success/10 text-success-text",
         minimal: "text-muted-foreground",
         card: "bg-muted text-muted-foreground",
       },

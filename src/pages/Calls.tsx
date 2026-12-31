@@ -85,13 +85,13 @@ const Calls = () => {
             <CardContent>
               <div className="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
                 <div>
-                  <p className="text-2xl font-bold text-primary">
+                  <p className="text-2xl font-bold text-primary-text">
                     {callStats.loading ? '--' : callStats.today}
                   </p>
                   <p className="text-xs text-muted-foreground">Total</p>
                 </div>
                 <div>
-                  <p className="text-2xl font-bold text-success">
+                  <p className="text-2xl font-bold text-success-text">
                     {callStats.loading ? '--' : callStats.answered}
                   </p>
                   <p className="text-xs text-muted-foreground">Atendidas</p>
@@ -151,7 +151,7 @@ const Calls = () => {
               {/* Wavoip */}
               <div className="flex flex-wrap items-center gap-3 p-3 rounded-lg border">
                 <div className="p-2 rounded-lg bg-success/10">
-                  <MessageCircle className="h-5 w-5 text-success" />
+                  <MessageCircle className="h-5 w-5 text-success-text" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">

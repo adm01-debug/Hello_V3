@@ -68,7 +68,7 @@ export function SystemMaintenancePanel() {
             <div key={fn.name} className="flex items-center justify-between p-3 rounded-lg border hover:bg-muted/50 transition-colors">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-primary/10">
-                  <Icon className="h-4 w-4 text-primary" />
+                  <Icon className="h-4 w-4 text-primary-text" />
                 </div>
                 <div>
                   <p className="font-medium text-sm">{fn.label}</p>

@@ -19,10 +19,10 @@ const sentimentVisual: Record<
   'positive' | 'neutral' | 'negative' | 'mixed',
   { label: string; icon: JSX.Element }
 > = {
-  positive: { label: 'Positivo', icon: <Smile className="h-3 w-3 text-success" /> },
+  positive: { label: 'Positivo', icon: <Smile className="h-3 w-3 text-success-text" /> },
   neutral: { label: 'Neutro', icon: <Meh className="h-3 w-3 text-muted-foreground" /> },
   negative: { label: 'Negativo', icon: <Frown className="h-3 w-3 text-destructive" /> },
-  mixed: { label: 'Misto', icon: <Activity className="h-3 w-3 text-warning" /> },
+  mixed: { label: 'Misto', icon: <Activity className="h-3 w-3 text-warning-text" /> },
 };
 import { useLiveSentiment } from '@/hooks/useLiveSentiment';
 
@@ -183,7 +183,7 @@ export function ActiveCallDisplay({
       {currentCall.transcripts.length > 0 && (
         <ScrollArea className="h-24 rounded border bg-background/50 p-2">
           {currentCall.transcripts.slice(-5).map((t, i) => (
-            <p key={i} className={cn("text-xs mb-1", t.role === 'user' ? "text-primary" : "text-muted-foreground")}>
+            <p key={i} className={cn("text-xs mb-1", t.role === 'user' ? "text-primary-text" : "text-muted-foreground")}>
               <span className="font-medium">{t.role === 'user' ? 'Você: ' : 'Agente: '}</span>
               {t.text}
             </p>
@@ -193,8 +193,8 @@ export function ActiveCallDisplay({
 
       {lastCommand && (
         <div className="mb-2 px-2 py-1 bg-primary/5 rounded border border-primary/10 flex items-center gap-2 animate-in fade-in slide-in-from-top-1">
-          <Zap className="h-3 w-3 text-primary" />
-          <span className="text-[10px] text-primary font-medium">Comando: {lastCommand.command}</span>
+          <Zap className="h-3 w-3 text-primary-text" />
+          <span className="text-[10px] text-primary-text font-medium">Comando: {lastCommand.command}</span>
         </div>
       )}
 
@@ -215,7 +215,7 @@ export function ActiveCallDisplay({
         <Tooltip>
           <TooltipTrigger asChild>
             <Button aria-label={currentCall.isOnHold ? 'Retomar a chamada' : 'Colocar a chamada em espera'} aria-pressed={currentCall.isOnHold} variant="outline" size="icon"
-              className={cn("h-11 w-11 rounded-full", currentCall.isOnHold && "bg-warning/10 text-warning border-warning/30")}
+              className={cn("h-11 w-11 rounded-full", currentCall.isOnHold && "bg-warning/10 text-warning-text border-warning/30")}
               onClick={onHoldToggle}
             >
               {currentCall.isOnHold ? <Play className="h-5 w-5" /> : <Pause className="h-5 w-5" />}
@@ -251,7 +251,7 @@ export function ActiveCallDisplay({
         <Tooltip>
           <TooltipTrigger asChild>
             <Button aria-label={isListening ? 'Parar o comando de voz' : 'Comando de voz'} aria-pressed={isListening} variant="outline" size="icon"
-              className={cn("h-11 w-11 rounded-full", (isListening || isProcessing) && "bg-primary/10 text-primary border-primary/30")}
+              className={cn("h-11 w-11 rounded-full", (isListening || isProcessing) && "bg-primary/10 text-primary-text border-primary/30")}
               onClick={isListening ? stopListening : startListening}
               disabled={isProcessing}
             >
@@ -265,7 +265,7 @@ export function ActiveCallDisplay({
           <>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button aria-label="Confirmar a transferência" variant="outline" size="icon" className="h-11 w-11 rounded-full text-success border-success/40"
+                <Button aria-label="Confirmar a transferência" variant="outline" size="icon" className="h-11 w-11 rounded-full text-success-text border-success/40"
                   onClick={() => onCompleteTransfer(currentCall.id)}
                 >
                   <Check className="h-5 w-5" />

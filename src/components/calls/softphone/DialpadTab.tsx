@@ -70,7 +70,7 @@ export function DialpadTab({
       {activeChannel === 'webrtc' && !isInCall && (
         <div className="space-y-3">
           <div className="flex items-center gap-3 p-3 rounded-lg bg-primary/5 border border-primary/20">
-            <Waves className="h-8 w-8 text-primary" />
+            <Waves className="h-8 w-8 text-primary-text" />
             <div>
               <p className="font-medium">Chamada com Agente IA</p>
               <p className="text-xs text-muted-foreground">Converse naturalmente com o agente de voz</p>
@@ -91,12 +91,12 @@ export function DialpadTab({
           wavoipConfigured ? "border-success/30 bg-success/5" : "border-dashed border-warning/50 bg-warning/5"
         )}>
           <div className="flex items-center justify-center gap-2 mb-2">
-            <MessageCircle className={cn("h-8 w-8", wavoipConfigured ? "text-success" : "text-warning")} />
+            <MessageCircle className={cn("h-8 w-8", wavoipConfigured ? "text-success-text" : "text-warning-text")} />
             {wavoipConfigured
-              ? <CheckCircle2 className="h-5 w-5 text-success" />
-              : <XCircle className="h-5 w-5 text-warning" />}
+              ? <CheckCircle2 className="h-5 w-5 text-success-text" />
+              : <XCircle className="h-5 w-5 text-warning-text" />}
           </div>
-          <p className={cn("font-medium", wavoipConfigured ? "text-success" : "text-warning")}>
+          <p className={cn("font-medium", wavoipConfigured ? "text-success-text" : "text-warning-text")}>
             {wavoipConfigured ? 'WhatsApp Conectado' : 'WhatsApp Calls'}
           </p>
           <p className="text-xs text-muted-foreground mt-1">
@@ -105,7 +105,7 @@ export function DialpadTab({
           {wavoipConfigured && (
             <div className="flex items-center justify-center gap-1 mt-2">
               <div className="h-2 w-2 rounded-full bg-success animate-pulse" />
-              <span className="text-xs text-success">Online</span>
+              <span className="text-xs text-success-text">Online</span>
             </div>
           )}
           {wavoipError && !wavoipConfigured && (

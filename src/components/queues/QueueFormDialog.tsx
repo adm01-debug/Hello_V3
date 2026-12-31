@@ -245,7 +245,7 @@ export function QueueFormDialog({
 
           <div className="space-y-3 rounded-lg border border-border p-4">
             <div className="flex items-center justify-between gap-4">
-              <Label className="cursor-pointer">
+              <Label htmlFor="queue-moh" className="cursor-pointer">
                 Música em espera
               </Label>
               <Switch
@@ -286,7 +286,7 @@ export function QueueFormDialog({
 
             {draft.greeting_prompt_id && (
               <div className="flex items-center justify-between gap-4">
-                <Label className="cursor-pointer">
+                <Label htmlFor="queue-greeting-enabled" className="cursor-pointer">
                   Tocar saudação ao entrar na fila
                 </Label>
                 <Switch
@@ -313,7 +313,7 @@ export function QueueFormDialog({
 
 
             <div className="flex items-center justify-between gap-4">
-              <Label className="cursor-pointer">
+              <Label htmlFor="queue-announce" className="cursor-pointer">
                 Anunciar posição na fila
               </Label>
               <Switch
@@ -324,7 +324,7 @@ export function QueueFormDialog({
             </div>
 
             <div className="flex items-center justify-between gap-4">
-              <Label className="cursor-pointer">
+              <Label htmlFor="queue-announce-hold" className="cursor-pointer">
                 Anunciar tempo estimado de espera
               </Label>
               <Switch
@@ -352,7 +352,7 @@ export function QueueFormDialog({
           </div>
 
           <div className="flex items-center justify-between gap-4">
-            <Label className="cursor-pointer">
+            <Label htmlFor="queue-active" className="cursor-pointer">
               Fila ativa
             </Label>
             <Switch

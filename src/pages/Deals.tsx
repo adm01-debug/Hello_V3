@@ -25,8 +25,8 @@ function formatCurrency(cents: number, currency = "BRL") {
 
 function healthClass(score: number | null) {
   if (score == null) return "bg-muted text-muted-foreground";
-  if (score >= 75) return "bg-success/20 text-success border-success/40";
-  if (score >= 50) return "bg-warning/20 text-warning border-warning/40";
+  if (score >= 75) return "bg-success/20 text-success-text border-success/40";
+  if (score >= 50) return "bg-warning/20 text-warning-text border-warning/40";
   return "bg-destructive/20 text-destructive border-destructive/40";
 }
 

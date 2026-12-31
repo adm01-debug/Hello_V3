@@ -12,7 +12,7 @@ export function PanelHeader({ s }: { s: SupervisorPanelState }) {
     <CardHeader className="pb-3">
       <div className="flex items-center justify-between">
         <CardTitle className="flex items-center gap-2">
-          <Radio className="h-5 w-5 text-primary" />
+          <Radio className="h-5 w-5 text-primary-text" />
           Painel do Supervisor
           {s.activeBargeIn && (
             <Badge variant="destructive" className="ml-2 animate-pulse">

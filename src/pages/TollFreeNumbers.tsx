@@ -21,7 +21,7 @@ export default function TollFreeNumbers() {
     <div className="space-y-6 p-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight flex items-center gap-3">
-          <PhoneCall className="h-8 w-8 text-primary" />
+          <PhoneCall className="h-8 w-8 text-primary-text" />
           Números Gratuitos (0800)
         </h1>
         <p className="text-muted-foreground">Gerenciamento de números toll-free</p>
@@ -30,15 +30,15 @@ export default function TollFreeNumbers() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Phone className="h-5 w-5 text-primary" /></div>
+          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Phone className="h-5 w-5 text-primary-text" /></div>
           <div><p className="text-2xl font-bold">{numbers.length}</p><p className="text-xs text-muted-foreground">Números</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center"><PhoneCall className="h-5 w-5 text-success" /></div>
+          <div className="h-10 w-10 rounded-lg bg-success/10 flex items-center justify-center"><PhoneCall className="h-5 w-5 text-success-text" /></div>
           <div><p className="text-2xl font-bold">{numbers.filter((n) => n.status === 'active').length}</p><p className="text-xs text-muted-foreground">Ativos</p></div>
         </CardContent></Card>
         <Card><CardContent className="p-4 flex items-center gap-4">
-          <div className="h-10 w-10 rounded-lg bg-warning/10 flex items-center justify-center"><DollarSign className="h-5 w-5 text-warning" /></div>
+          <div className="h-10 w-10 rounded-lg bg-warning/10 flex items-center justify-center"><DollarSign className="h-5 w-5 text-warning-text" /></div>
           <div><p className="text-2xl font-bold">R$ {numbers.reduce((acc: number, n) => acc + (n.monthly_cost || 0), 0).toFixed(2)}</p><p className="text-xs text-muted-foreground">Custo Mensal</p></div>
         </CardContent></Card>
       </div>
@@ -54,7 +54,7 @@ export default function TollFreeNumbers() {
           <Card key={num.id} className="hover:shadow-md transition-all">
             <CardContent className="p-4 flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Phone className="h-5 w-5 text-primary" /></div>
+                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center"><Phone className="h-5 w-5 text-primary-text" /></div>
                 <div>
                   <p className="font-medium font-mono text-lg">{num.number}</p>
                   <p className="text-xs text-muted-foreground flex items-center gap-3">

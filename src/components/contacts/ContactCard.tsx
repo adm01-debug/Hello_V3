@@ -66,7 +66,7 @@ export const ContactCard = ({
         <div className="relative flex items-start justify-between">
           <div className="flex items-center gap-3">
             <div className="relative">
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary border border-primary/20 group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.25)] transition-shadow duration-300">
+              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary-text border border-primary/20 group-hover:shadow-[0_0_12px_hsl(var(--primary)/0.25)] transition-shadow duration-300">
                 {getInitials(contact.name)}
               </div>
               {contact.source === 'singu' && (
@@ -95,7 +95,7 @@ export const ContactCard = ({
                     className={cn(
                       'h-4 w-4 transition-all',
                       isFavorite
-                        ? 'fill-warning text-warning drop-shadow-[0_0_4px_hsl(var(--warning)/0.5)]'
+                        ? 'fill-warning text-warning-text drop-shadow-[0_0_4px_hsl(var(--warning)/0.5)]'
                         : 'text-muted-foreground',
                     )}
                   />
@@ -136,7 +136,7 @@ export const ContactCard = ({
               )}
               <DropdownMenuSeparator />
               <DropdownMenuItem onSelect={() => onToggleFavorite(contact.id)}>
-                <Star className={cn('mr-2 h-4 w-4', isFavorite && 'fill-warning text-warning')} />
+                <Star className={cn('mr-2 h-4 w-4', isFavorite && 'fill-warning text-warning-text')} />
                 {isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
               </DropdownMenuItem>
               {onDelete && (
@@ -159,7 +159,7 @@ export const ContactCard = ({
           {contact.phone && (
             <Badge
               variant="secondary"
-              className="font-mono text-xs bg-primary/5 text-primary border border-primary/15"
+              className="font-mono text-xs bg-primary/5 text-primary-text border border-primary/15"
             >
               {contact.phone}
             </Badge>

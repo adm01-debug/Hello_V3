@@ -12,7 +12,7 @@ export function MeetingSummaryDashboardCard() {
     <Card className="p-6 bg-card/50 backdrop-blur border-primary/20 col-span-full">
       <div className="flex items-start justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-primary" />
+          <Sparkles className="h-5 w-5 text-primary-text" />
           <div>
             <h3 className="font-semibold">Resumos IA de Reuniões</h3>
             <p className="text-xs text-muted-foreground">Notas executivas pós-chamada geradas automaticamente</p>
@@ -39,13 +39,13 @@ export function MeetingSummaryDashboardCard() {
             <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
               <AlertCircle className="h-3 w-3" /> Follow-ups
             </div>
-            <div className="text-2xl font-bold text-warning">{data?.followUps ?? 0}</div>
+            <div className="text-2xl font-bold text-warning-text">{data?.followUps ?? 0}</div>
           </div>
           <div className="rounded-lg border border-primary/20 bg-primary/5 p-4">
             <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
               <ListChecks className="h-3 w-3" /> Itens de ação
             </div>
-            <div className="text-2xl font-bold text-primary">{data?.total ?? 0}</div>
+            <div className="text-2xl font-bold text-primary-text">{data?.total ?? 0}</div>
           </div>
         </div>
       )}

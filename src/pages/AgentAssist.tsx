@@ -52,7 +52,7 @@ export default function AgentAssist() {
            <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
              <TrendingUp className="h-3 w-3" /> Aceitação
            </div>
-           <div className="text-3xl font-bold text-success">{stats.acceptance}%</div>
+           <div className="text-3xl font-bold text-success-text">{stats.acceptance}%</div>
          </Card>
          <Card variant="neon" className="p-4">
            <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
@@ -64,14 +64,14 @@ export default function AgentAssist() {
            <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
              <MessageSquare className="h-3 w-3" /> Objeções
            </div>
-           <div className="text-3xl font-bold text-warning">{stats.objectionCount}</div>
+           <div className="text-3xl font-bold text-warning-text">{stats.objectionCount}</div>
          </Card>
        </div>
  
        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
          <Card variant="neon" className="lg:col-span-2 p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-primary" /> Sinais recentes
+            <Sparkles className="h-4 w-4 text-primary-text" /> Sinais recentes
           </h3>
           {isLoading ? (
             <div className="space-y-2">
@@ -108,7 +108,7 @@ export default function AgentAssist() {
 
          <Card variant="neon" className="p-4">
           <h3 className="text-sm font-semibold mb-3 flex items-center gap-2">
-            <MessageSquare className="h-4 w-4 text-warning" /> Top objeções
+            <MessageSquare className="h-4 w-4 text-warning-text" /> Top objeções
           </h3>
           {topObjections.length === 0 ? (
             <p className="text-xs text-muted-foreground">Nenhuma objeção registrada.</p>

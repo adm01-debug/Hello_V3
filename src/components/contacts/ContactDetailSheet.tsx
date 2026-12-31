@@ -67,13 +67,13 @@ export function ContactDetailSheet({ contact, open, onOpenChange, onEdit, onDele
   const getInitials = (name: string) => name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
   const getSentimentColor = (sentiment: string | null) => {
     switch (sentiment?.toLowerCase()) {
-      case 'positivo': case 'positive': case 'melhorando': return 'bg-success/10 text-success';
+      case 'positivo': case 'positive': case 'melhorando': return 'bg-success/10 text-success-text';
       case 'negativo': case 'negative': case 'piorando': return 'bg-destructive/10 text-destructive';
       default: return 'bg-muted text-muted-foreground';
     }
   };
   const getEngagementColor = (level: string) => {
-    switch (level?.toLowerCase()) { case 'alto': return 'bg-success/10 text-success'; case 'médio': return 'bg-warning/10 text-warning'; case 'baixo': return 'bg-destructive/10 text-destructive'; default: return 'bg-muted text-muted-foreground'; }
+    switch (level?.toLowerCase()) { case 'alto': return 'bg-success/10 text-success-text'; case 'médio': return 'bg-warning/10 text-warning-text'; case 'baixo': return 'bg-destructive/10 text-destructive'; default: return 'bg-muted text-muted-foreground'; }
   };
   const getRelationshipLabel = (status: string) => ({ novo: 'Novo', em_desenvolvimento: 'Em Desenvolvimento', estabelecido: 'Estabelecido', vip: 'VIP' }[status] || status);
 
@@ -83,7 +83,7 @@ export function ContactDetailSheet({ contact, open, onOpenChange, onEdit, onDele
         <SheetHeader className="space-y-4">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-4">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-xl font-bold text-primary">{getInitials(contact.name)}</div>
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 text-xl font-bold text-primary-text">{getInitials(contact.name)}</div>
               <div>
                 <SheetTitle className="text-left text-xl">{contact.name}</SheetTitle>
                 {contact.company && <p className="flex items-center gap-1 text-sm text-muted-foreground"><Building2 className="h-3 w-3" />{contact.company}{contact.position && ` • ${contact.position}`}</p>}

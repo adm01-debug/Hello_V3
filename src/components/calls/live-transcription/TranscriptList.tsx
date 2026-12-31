@@ -157,14 +157,14 @@ export const TranscriptList = forwardRef<HTMLDivElement, Props>(({ transcripts, 
                 >
                   <div className="flex items-center gap-2 mb-1">
                     {entry.speaker === 'agent' ? (
-                      <Headphones className="h-3 w-3 text-primary" />
+                      <Headphones className="h-3 w-3 text-primary-text" />
                     ) : (
-                      <User className="h-3 w-3 text-warning" />
+                      <User className="h-3 w-3 text-warning-text" />
                     )}
                     <span
                       className={cn(
                         'text-xs font-medium',
-                        entry.speaker === 'agent' ? 'text-primary' : 'text-warning',
+                        entry.speaker === 'agent' ? 'text-primary-text' : 'text-warning-text',
                       )}
                     >
                       {entry.speaker === 'agent' ? 'Agente' : 'Cliente'}

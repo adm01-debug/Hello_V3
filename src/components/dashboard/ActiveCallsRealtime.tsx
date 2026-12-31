@@ -20,7 +20,7 @@ export const ActiveCallsRealtime = () => {
        <Card>
          <CardHeader>
            <CardTitle className="flex items-center gap-2">
-             <Phone className="h-5 w-5 text-primary" />
+             <Phone className="h-5 w-5 text-primary-text" />
              Chamadas Ativas
            </CardTitle>
          </CardHeader>
@@ -49,10 +49,10 @@ export const ActiveCallsRealtime = () => {
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-2">
-            <CardTitle className="flex items-center gap-2"><Phone className="h-5 w-5 text-primary" />Chamadas Ativas{filteredCalls.length > 0 && <Badge variant="secondary" className="ml-2">{filteredCalls.length}</Badge>}</CardTitle>
+            <CardTitle className="flex items-center gap-2"><Phone className="h-5 w-5 text-primary-text" />Chamadas Ativas{filteredCalls.length > 0 && <Badge variant="secondary" className="ml-2">{filteredCalls.length}</Badge>}</CardTitle>
             {statusCounts.total > 0 && (
               <div className="flex items-center gap-3 text-sm">
-                <TooltipProvider><Tooltip><TooltipTrigger asChild><div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-success/10 border border-success/20 cursor-default"><Phone className="h-3 w-3 text-success" /><span className="font-medium text-success">{statusCounts.inCall}</span></div></TooltipTrigger><TooltipContent><p>{statusCounts.inCall} chamada{statusCounts.inCall !== 1 ? 's' : ''} em andamento</p></TooltipContent></Tooltip></TooltipProvider>
+                <TooltipProvider><Tooltip><TooltipTrigger asChild><div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-success/10 border border-success/20 cursor-default"><Phone className="h-3 w-3 text-success-text" /><span className="font-medium text-success-text">{statusCounts.inCall}</span></div></TooltipTrigger><TooltipContent><p>{statusCounts.inCall} chamada{statusCounts.inCall !== 1 ? 's' : ''} em andamento</p></TooltipContent></Tooltip></TooltipProvider>
                 <TooltipProvider><Tooltip><TooltipTrigger asChild>
                   <div className={`flex items-center gap-1.5 px-2 py-1 rounded-md cursor-default transition-all ${statusCounts.maxSeverity === 'critical' ? 'bg-destructive/20 border border-destructive/40 animate-pulse' : statusCounts.maxSeverity === 'warning' ? 'bg-call-hold/20 border border-call-hold/40 animate-pulse' : statusCounts.onHold > 0 ? 'bg-destructive/10 border border-destructive/20' : 'bg-muted border border-border'}`}>
                     <Pause className={`h-3 w-3 ${statusCounts.maxSeverity === 'critical' ? 'text-destructive' : statusCounts.maxSeverity === 'warning' ? 'text-call-hold' : statusCounts.onHold > 0 ? 'text-destructive' : 'text-muted-foreground'}`} />
@@ -63,7 +63,7 @@ export const ActiveCallsRealtime = () => {
             )}
           </div>
           <div className="flex items-center gap-2">
-            <TooltipProvider><Tooltip><TooltipTrigger asChild><Button aria-label={soundEnabled ? 'Desligar o som das chamadas' : 'Ligar o som das chamadas'} aria-pressed={soundEnabled} variant="ghost" size="icon" onClick={toggleSound} className={soundEnabled ? 'text-primary' : 'text-muted-foreground'}>{soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}</Button></TooltipTrigger><TooltipContent><p>{soundEnabled ? 'Desativar som' : 'Ativar som'}</p></TooltipContent></Tooltip></TooltipProvider>
+            <TooltipProvider><Tooltip><TooltipTrigger asChild><Button aria-label={soundEnabled ? 'Desligar o som das chamadas' : 'Ligar o som das chamadas'} aria-pressed={soundEnabled} variant="ghost" size="icon" onClick={toggleSound} className={soundEnabled ? 'text-primary-text' : 'text-muted-foreground'}>{soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}</Button></TooltipTrigger><TooltipContent><p>{soundEnabled ? 'Desativar som' : 'Ativar som'}</p></TooltipContent></Tooltip></TooltipProvider>
             <Select value={selectedHoldStatus} onValueChange={setSelectedHoldStatus}><SelectTrigger className="w-[140px]"><Pause className="h-4 w-4 mr-2" /><SelectValue placeholder="Status" /></SelectTrigger><SelectContent><SelectItem value="all">Todos</SelectItem><SelectItem value="on_hold">Em Espera</SelectItem><SelectItem value="in_call">Em Chamada</SelectItem></SelectContent></Select>
             {agents.length > 0 && (<Select value={selectedAgent} onValueChange={setSelectedAgent}><SelectTrigger className="w-[180px]"><Filter className="h-4 w-4 mr-2" /><SelectValue placeholder="Filtrar por agente" /></SelectTrigger><SelectContent><SelectItem value="all">Todos os agentes</SelectItem>{agents.map(a => <SelectItem key={a} value={a}>{a}</SelectItem>)}</SelectContent></Select>)}
           </div>
@@ -95,7 +95,7 @@ export const ActiveCallsRealtime = () => {
                    <div className="flex items-start justify-between">
                     <div className="flex items-center gap-3">
                       <div className={`p-2 rounded-full ${holdSeverity === 'critical' ? 'bg-destructive/20' : holdSeverity === 'warning' ? 'bg-call-hold/20' : onHold ? 'bg-destructive/10' : 'bg-primary/10'}`}>
-                        {onHold ? <Pause className={`h-4 w-4 ${holdSeverity === 'critical' ? 'text-destructive' : holdSeverity === 'warning' ? 'text-call-hold' : 'text-destructive'}`} /> : <Phone className="h-4 w-4 text-primary" />}
+                        {onHold ? <Pause className={`h-4 w-4 ${holdSeverity === 'critical' ? 'text-destructive' : holdSeverity === 'warning' ? 'text-call-hold' : 'text-destructive'}`} /> : <Phone className="h-4 w-4 text-primary-text" />}
                       </div>
                       <div><p className="font-medium">{call.caller_name || call.caller_phone || 'Desconhecido'}</p>{call.caller_phone && call.caller_name && <p className="text-sm text-muted-foreground">{call.caller_phone}</p>}</div>
                     </div>

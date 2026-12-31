@@ -280,7 +280,7 @@ export default function Cadences() {
                         aria-label={c.is_active ? `Desativar cadência ${c.name}` : `Ativar cadência ${c.name}`}
                         onClick={() => handleToggleActive(c)}
                       >
-                        <Power className={c.is_active ? "h-4 w-4 text-primary" : "h-4 w-4"} />
+                        <Power className={c.is_active ? "h-4 w-4 text-primary-text" : "h-4 w-4"} />
                       </Button>
                       <Button
                         variant="ghost"
@@ -299,7 +299,7 @@ export default function Cadences() {
                     const Icon = STEP_ICONS[s.step_type] ?? Phone;
                     return (
                       <div key={s.id} className="flex items-center gap-2 p-2 border rounded">
-                        <Icon className="h-4 w-4 text-primary" />
+                        <Icon className="h-4 w-4 text-primary-text" />
                         <span className="text-sm flex-1">Passo {s.step_order} — {s.step_type}</span>
                         <Badge variant="outline">+{s.delay_days}d {s.delay_hours}h</Badge>
                         <Button variant="ghost" size="icon" aria-label={`Editar passo ${s.step_order}`} onClick={() => openEditStep(s)}>

@@ -29,8 +29,8 @@ const typeIcons: Record<string, LucideIcon> = {
 };
 
 const sentimentColors: Record<string, string> = {
-  positive: 'bg-success/10 text-success border-success/20',
-  neutral: 'bg-warning/10 text-warning border-warning/20',
+  positive: 'bg-success/10 text-success-text border-success/20',
+  neutral: 'bg-warning/10 text-warning-text border-warning/20',
   negative: 'bg-destructive/10 text-destructive border-destructive/20',
 };
 
@@ -53,7 +53,7 @@ export function CustomerJourneyTimeline({ interactions }: CustomerJourneyTimelin
           <div key={interaction.id} className="flex gap-3">
             <div className="flex flex-col items-center">
               <div className="p-2 rounded-full bg-primary/10">
-                <Icon className="h-4 w-4 text-primary" />
+                <Icon className="h-4 w-4 text-primary-text" />
               </div>
               {index < interactions.length - 1 && (
                 <div className="w-px h-full bg-border mt-1" />

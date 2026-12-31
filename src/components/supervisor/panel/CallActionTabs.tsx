@@ -33,7 +33,7 @@ export function CallActionTabs({ s }: { s: SupervisorPanelState }) {
 
       <TabsContent value="listen" className="space-y-3 mt-3">
           <div className="p-4 rounded-lg border bg-muted/30 text-center">
-          <Headphones className="h-10 w-10 mx-auto mb-3 text-primary opacity-60" />
+          <Headphones className="h-10 w-10 mx-auto mb-3 text-primary-text opacity-60" />
           <h4 className="font-medium mb-1">Modo Escuta silenciosa</h4>
           <p className="text-xs text-muted-foreground mb-4">
             Registra a sessão de escuta da chamada para auditoria. O áudio chega pelo canal SIP do
@@ -62,7 +62,7 @@ export function CallActionTabs({ s }: { s: SupervisorPanelState }) {
 
       <TabsContent value="whisper" className="space-y-3 mt-3">
         <div className="flex items-center gap-2 text-sm">
-          <Volume2 className="h-4 w-4 text-primary" />
+          <Volume2 className="h-4 w-4 text-primary-text" />
           <span>Sussurrar para:</span>
           <Badge variant="default">{s.selectedCall.agent_name}</Badge>
         </div>
@@ -95,7 +95,7 @@ export function CallActionTabs({ s }: { s: SupervisorPanelState }) {
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="text-muted-foreground">{s.formatTime(wh.created_at)}</span>
-                    {wh.is_read && <Check className="h-3 w-3 text-success" />}
+                    {wh.is_read && <Check className="h-3 w-3 text-success-text" />}
                   </div>
                   <p>{wh.message}</p>
                 </div>
@@ -107,7 +107,7 @@ export function CallActionTabs({ s }: { s: SupervisorPanelState }) {
 
       <TabsContent value="bargein" className="space-y-3 mt-3">
         <div className="p-4 rounded-lg border bg-muted/30 text-center">
-          <Users className="h-10 w-10 mx-auto mb-3 text-primary opacity-60" />
+          <Users className="h-10 w-10 mx-auto mb-3 text-primary-text opacity-60" />
           <h4 className="font-medium mb-1">Modo Barge-in</h4>
           <p className="text-xs text-muted-foreground mb-4">Entre na chamada como conferência tripartite.</p>
           {s.isCallInBargeIn(s.selectedCall.id) ? (

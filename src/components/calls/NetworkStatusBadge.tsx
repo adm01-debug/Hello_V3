@@ -8,8 +8,8 @@ export function NetworkStatusBadge() {
   const net = useNetworkMonitor();
 
   const statusConfig = {
-    online: { label: 'Online', icon: Wifi, className: 'bg-success/15 text-success border-success/30' },
-    unstable: { label: 'Instável', icon: Activity, className: 'bg-warning/15 text-warning border-warning/30' },
+    online: { label: 'Online', icon: Wifi, className: 'bg-success/15 text-success-text border-success/30' },
+    unstable: { label: 'Instável', icon: Activity, className: 'bg-warning/15 text-warning-text border-warning/30' },
     offline: { label: 'Offline', icon: WifiOff, className: 'bg-destructive/15 text-destructive border-destructive/30' },
     checking: { label: 'Verificando', icon: Activity, className: 'bg-muted text-muted-foreground border-border' },
   } as const;

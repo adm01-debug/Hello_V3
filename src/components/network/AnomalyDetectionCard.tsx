@@ -124,7 +124,7 @@ export const AnomalyDetectionCard = () => {
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <Activity className="h-5 w-5 text-primary" />
+                <Activity className="h-5 w-5 text-primary-text" />
                 Detecção de Anomalias (24h)
               </CardTitle>
               <CardDescription>
@@ -133,8 +133,8 @@ export const AnomalyDetectionCard = () => {
             </div>
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-primary" />
-                <Label className="text-xs cursor-pointer">
+                <ShieldCheck className="h-4 w-4 text-primary-text" />
+                <Label htmlFor="auto-remediate" className="text-xs cursor-pointer">
                   Auto-remediação (outage)
                 </Label>
                 <Switch
@@ -178,7 +178,7 @@ export const AnomalyDetectionCard = () => {
                     <KindIcon
                       className={cn(
                         'h-4 w-4 flex-shrink-0',
-                        isCritical ? 'text-destructive' : 'text-warning',
+                        isCritical ? 'text-destructive' : 'text-warning-text',
                       )}
                     />
                     <div className="min-w-0 flex-1">
@@ -192,7 +192,7 @@ export const AnomalyDetectionCard = () => {
                             'font-mono text-[10px]',
                             isCritical
                               ? 'border-destructive/40 text-destructive'
-                              : 'border-warning/40 text-warning',
+                              : 'border-warning/40 text-warning-text',
                           )}
                         >
                           z={a.z_score > 0 ? '+' : ''}
@@ -242,7 +242,7 @@ export const AnomalyDetectionCard = () => {
                       {previous ? (
                         <Badge
                           variant="outline"
-                          className="h-7 gap-1 border-success/40 font-mono text-[10px] text-success"
+                          className="h-7 gap-1 border-success/40 font-mono text-[10px] text-success-text"
                           title={`Ação "${previous.action_type}" registrada em ${formatWhen(previous.applied_at)}`}
                         >
                           <CheckCircle2 className="h-3 w-3" />

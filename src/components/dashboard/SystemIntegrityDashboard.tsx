@@ -41,10 +41,10 @@ function statusBadge(status?: string) {
     return <Badge variant="outline" className="text-[9px] bg-muted/5 text-muted-foreground border-muted/20">Sem medição</Badge>;
   }
   if (status === 'operational') {
-    return <Badge variant="outline" className="text-[9px] bg-success/5 text-success border-success/20">Operacional</Badge>;
+    return <Badge variant="outline" className="text-[9px] bg-success/5 text-success-text border-success/20">Operacional</Badge>;
   }
   if (status === 'degraded') {
-    return <Badge variant="outline" className="text-[9px] bg-warning/5 text-warning border-warning/20">Degradado</Badge>;
+    return <Badge variant="outline" className="text-[9px] bg-warning/5 text-warning-text border-warning/20">Degradado</Badge>;
   }
   return <Badge variant="outline" className="text-[9px] bg-destructive/5 text-destructive border-destructive/20">Indisponível</Badge>;
 }
@@ -143,7 +143,7 @@ export function SystemIntegrityDashboard() {
           <div className="flex items-center justify-between mb-1">
             <span className="p-1.5 rounded-md bg-background/50"><Shield className="h-4 w-4" /></span>
             {rls && rls.totalCount > 0
-              ? <Badge variant="outline" className="text-[9px] bg-success/5 text-success border-success/20">Protegido</Badge>
+              ? <Badge variant="outline" className="text-[9px] bg-success/5 text-success-text border-success/20">Protegido</Badge>
               : <Badge variant="outline" className="text-[9px] bg-muted/5 text-muted-foreground border-muted/20">Sem medição</Badge>}
           </div>
           <p className="text-xs font-semibold">RLS Policies</p>

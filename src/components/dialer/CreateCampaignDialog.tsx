@@ -105,7 +105,7 @@ export function CreateCampaignDialog({ trigger }: CreateCampaignDialogProps) {
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Phone className="h-5 w-5 text-primary" />
+            <Phone className="h-5 w-5 text-primary-text" />
             Criar Campanha de Discagem
           </DialogTitle>
           <DialogDescription>

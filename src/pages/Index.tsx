@@ -78,8 +78,8 @@ const Index = () => {
         badge={
           <div className="hidden sm:flex items-center gap-4">
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full glass-neon" aria-label="Status do sistema: ativo">
-              <Zap className="h-3.5 w-3.5 text-primary animate-glow-pulse" aria-hidden="true" />
-              <span className="text-[10px] font-bold text-primary uppercase tracking-wider">Ativo</span>
+              <Zap className="h-3.5 w-3.5 text-primary-text animate-glow-pulse" aria-hidden="true" />
+              <span className="text-[10px] font-bold text-primary-text uppercase tracking-wider">Ativo</span>
             </div>
             {dataUpdatedAt > 0 && (
               <div className="flex items-center gap-2 text-muted-foreground/60">

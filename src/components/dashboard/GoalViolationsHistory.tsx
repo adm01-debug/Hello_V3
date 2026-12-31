@@ -36,7 +36,7 @@ export const GoalViolationsHistory = () => {
       <div className="grid gap-4 md:grid-cols-3">
         <Card><CardContent className="p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Total de Violações</p><p className="text-3xl font-bold">{totalViolations}</p></div><div className="p-3 rounded-full bg-muted"><BarChart3 className="h-6 w-6 text-muted-foreground" /></div></div></CardContent></Card>
         <Card className="border-destructive/30"><CardContent className="p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Violações Críticas</p><p className="text-3xl font-bold text-destructive">{criticalCount}</p></div><div className="p-3 rounded-full bg-destructive/20"><AlertCircle className="h-6 w-6 text-destructive" /></div></div></CardContent></Card>
-        <Card className="border-warning/30"><CardContent className="p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Avisos</p><p className="text-3xl font-bold text-warning">{warningCount}</p></div><div className="p-3 rounded-full bg-warning/20"><AlertTriangle className="h-6 w-6 text-warning" /></div></div></CardContent></Card>
+        <Card className="border-warning/30"><CardContent className="p-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Avisos</p><p className="text-3xl font-bold text-warning-text">{warningCount}</p></div><div className="p-3 rounded-full bg-warning/20"><AlertTriangle className="h-6 w-6 text-warning-text" /></div></div></CardContent></Card>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -58,13 +58,13 @@ export const GoalViolationsHistory = () => {
             {violations.slice(0, 50).map(v => (
               <div key={v.id} className={`p-4 rounded-lg border ${v.threshold_type === 'critical' ? 'border-destructive/30 bg-destructive/5' : 'border-warning/30 bg-warning/5'}`}>
                 <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-3">{v.threshold_type === 'critical' ? <AlertCircle className="h-5 w-5 text-destructive" /> : <AlertTriangle className="h-5 w-5 text-warning" />}<div><p className="font-medium">{v.goal_name}</p><p className="text-sm text-muted-foreground">{METRIC_LABELS[v.metric_type] || v.metric_type}</p></div></div>
+                  <div className="flex items-center gap-3">{v.threshold_type === 'critical' ? <AlertCircle className="h-5 w-5 text-destructive" /> : <AlertTriangle className="h-5 w-5 text-warning-text" />}<div><p className="font-medium">{v.goal_name}</p><p className="text-sm text-muted-foreground">{METRIC_LABELS[v.metric_type] || v.metric_type}</p></div></div>
                   <div className="text-right"><Badge variant={v.threshold_type === 'critical' ? 'destructive' : 'outline'}>{v.threshold_type === 'critical' ? 'Crítico' : 'Aviso'}</Badge><p className="text-xs text-muted-foreground mt-1">{safeFormatDatePtBR(v.created_at, "dd/MM/yyyy 'às' HH:mm")}</p></div>
                 </div>
                 <div className="mt-3 flex items-center gap-4 text-sm">
                   <span><span className="text-muted-foreground">Atual:</span> <span className="font-medium">{formatValue(v.actual_value, v.metric_type)}</span></span>
                   <span><span className="text-muted-foreground">Meta:</span> <span className="font-medium">{formatValue(v.target_value, v.metric_type)}</span></span>
-                  {v.deviation_percentage !== null && <span><span className="text-muted-foreground">Desvio:</span> <span className={`font-medium ${v.threshold_type === 'critical' ? 'text-destructive' : 'text-warning'}`}>{v.deviation_percentage.toFixed(1)}%</span></span>}
+                  {v.deviation_percentage !== null && <span><span className="text-muted-foreground">Desvio:</span> <span className={`font-medium ${v.threshold_type === 'critical' ? 'text-destructive' : 'text-warning-text'}`}>{v.deviation_percentage.toFixed(1)}%</span></span>}
                 </div>
               </div>
             ))}

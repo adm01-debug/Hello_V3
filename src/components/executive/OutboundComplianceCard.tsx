@@ -40,7 +40,7 @@ export function OutboundComplianceCard() {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 rounded-lg bg-primary/10">
-              <ShieldCheck className="h-5 w-5 text-primary" />
+              <ShieldCheck className="h-5 w-5 text-primary-text" />
             </div>
             <div>
               <CardTitle>Outbound Compliance & Score</CardTitle>

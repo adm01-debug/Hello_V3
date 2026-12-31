@@ -71,7 +71,7 @@ export default function RoutingRules() {
                     <Badge variant="outline">{r.channel || 'all'}</Badge>
                     <Badge variant="secondary">prioridade {r.priority}</Badge>
                     {r.is_active ? (
-                      <Badge className="bg-success/20 text-success">Ativa</Badge>
+                      <Badge className="bg-success/20 text-success-text">Ativa</Badge>
                     ) : (
                       <Badge variant="outline">Inativa</Badge>
                     )}
@@ -90,7 +90,7 @@ export default function RoutingRules() {
                       upsert.mutate({ id: r.id, name: r.name, is_active: !r.is_active })
                     }
                   >
-                    {r.is_active ? <ToggleRight className="h-4 w-4 text-success" /> : <ToggleLeft className="h-4 w-4" />}
+                    {r.is_active ? <ToggleRight className="h-4 w-4 text-success-text" /> : <ToggleLeft className="h-4 w-4" />}
                   </Button>
                   <Button size="sm" variant="ghost" onClick={() => setEditing(r)}>
                     Editar

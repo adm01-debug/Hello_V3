@@ -65,7 +65,7 @@ export default function PredictiveDialer() {
       <header className="flex items-start justify-between gap-4 flex-wrap">
         <div>
           <h1 className="text-2xl font-bold flex items-center gap-2">
-            <Gauge className="h-6 w-6 text-primary" />
+            <Gauge className="h-6 w-6 text-primary-text" />
             Discador Preditivo — Pacing Inteligente
           </h1>
           <p className="text-sm text-muted-foreground mt-1">

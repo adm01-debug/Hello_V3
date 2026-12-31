@@ -35,14 +35,14 @@ export function TrunkHealthHistoryDrawer({ trunkId, trunkName, open, onOpenChang
       <SheetContent className="w-full sm:max-w-2xl overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-2">
-            <Activity className="h-5 w-5 text-primary" />
+            <Activity className="h-5 w-5 text-primary-text" />
             Histórico de saúde — {trunkName ?? 'Trunk'}
           </SheetTitle>
           <SheetDescription>Últimas 24 horas de verificações</SheetDescription>
         </SheetHeader>
 
         {isLoading ? (
-          <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+          <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary-text" /></div>
         ) : history.length === 0 ? (
           <div className="text-center py-12 text-muted-foreground">
             Nenhuma verificação registrada nas últimas 24h
@@ -52,7 +52,7 @@ export function TrunkHealthHistoryDrawer({ trunkId, trunkName, open, onOpenChang
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-lg border bg-card p-3">
                 <p className="text-xs text-muted-foreground">Uptime</p>
-                <p className="text-2xl font-bold text-success">{uptime}%</p>
+                <p className="text-2xl font-bold text-success-text">{uptime}%</p>
               </div>
               <div className="rounded-lg border bg-card p-3">
                 <p className="text-xs text-muted-foreground">Latência média</p>
@@ -89,7 +89,7 @@ export function TrunkHealthHistoryDrawer({ trunkId, trunkName, open, onOpenChang
                     </span>
                     <div className="flex items-center gap-2">
                       {h.reachable ? (
-                        <Badge variant="default" className="bg-success/10 text-success border-success/20">
+                        <Badge variant="default" className="bg-success/10 text-success-text border-success/20">
                           {h.latency_ms}ms
                         </Badge>
                       ) : (

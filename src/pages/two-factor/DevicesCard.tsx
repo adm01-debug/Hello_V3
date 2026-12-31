@@ -35,7 +35,7 @@ export function DevicesCard({ factors, onDisable }: Props) {
                   {factor.type === 'totp' ? (
                     <Smartphone className="h-5 w-5 text-info" />
                   ) : (
-                    <MessageSquare className="h-5 w-5 text-success" />
+                    <MessageSquare className="h-5 w-5 text-success-text" />
                   )}
                   <div>
                     <p className="font-medium">

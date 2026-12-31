@@ -26,7 +26,7 @@ export function RemoteOriginNotice({
       aria-live="polite"
       className={`mb-2 flex items-center gap-2 rounded-md border border-primary/40 bg-primary/10 px-2 py-1.5 text-[11px] text-foreground ${className ?? ''}`}
     >
-      <RefreshCw className="h-3 w-3 shrink-0 text-primary" aria-hidden="true" />
+      <RefreshCw className="h-3 w-3 shrink-0 text-primary-text" aria-hidden="true" />
       <span className="flex-1">{formatOriginNotice(subject, device, updatedAt)}</span>
       <button
         type="button"

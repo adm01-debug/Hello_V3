@@ -105,9 +105,9 @@ export function ConversationIntelligenceCard() {
     <Card className="border-primary/30 bg-card/50 backdrop-blur-sm shadow-[0_0_30px_hsl(var(--primary)/0.15)]">
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
         <CardTitle className="flex items-center gap-2 text-lg">
-          <Brain className="h-5 w-5 text-primary" />
+          <Brain className="h-5 w-5 text-primary-text" />
           Conversation Intelligence
-          <Badge variant="outline" className="ml-2 text-xs border-primary/40 text-primary">Últimos 7 dias</Badge>
+          <Badge variant="outline" className="ml-2 text-xs border-primary/40 text-primary-text">Últimos 7 dias</Badge>
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -149,7 +149,7 @@ function Metric({ icon, label, value, hint }: { icon: React.ReactNode; label: st
   return (
     <div className="space-y-1">
       <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{icon}{label}</div>
-      <div className="text-2xl font-bold text-primary">{value}</div>
+      <div className="text-2xl font-bold text-primary-text">{value}</div>
       {hint && <p className="text-[10px] text-muted-foreground">{hint}</p>}
     </div>
   );

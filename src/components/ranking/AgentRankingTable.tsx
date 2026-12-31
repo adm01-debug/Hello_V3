@@ -17,7 +17,7 @@ const getInitials = (name: string) =>
 
 const getRankIcon = (index: number) => {
   switch (index) {
-    case 0: return <Trophy className="h-6 w-6 text-warning" />;
+    case 0: return <Trophy className="h-6 w-6 text-warning-text" />;
     case 1: return <Medal className="h-6 w-6 text-gray-400" />;
     case 2: return <Medal className="h-6 w-6 text-amber-600 dark:text-amber-400" />;
     default: return <span className="text-lg font-bold text-muted-foreground">#{index + 1}</span>;

@@ -73,7 +73,7 @@ export const CapacityForecastChart = () => {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <div>
             <CardTitle className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-primary" />
+              <TrendingUp className="h-5 w-5 text-primary-text" />
               Forecast de Capacidade (7d)
             </CardTitle>
             <CardDescription>

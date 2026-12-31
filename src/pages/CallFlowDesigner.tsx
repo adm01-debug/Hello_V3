@@ -43,12 +43,12 @@ interface CallFlow {
 }
 
 const NODE_TYPES = [
-  { type: 'start', label: 'Início', icon: Play, color: 'bg-success/20 text-success border-success/30' },
-  { type: 'menu', label: 'Menu IVR', icon: GitBranch, color: 'bg-primary/20 text-primary border-primary/30' },
+  { type: 'start', label: 'Início', icon: Play, color: 'bg-success/20 text-success-text border-success/30' },
+  { type: 'menu', label: 'Menu IVR', icon: GitBranch, color: 'bg-primary/20 text-primary-text border-primary/30' },
   { type: 'queue', label: 'Fila', icon: Users, color: 'bg-info/20 text-info border-info/30' },
-  { type: 'voicemail', label: 'Correio de Voz', icon: Voicemail, color: 'bg-warning/20 text-warning border-warning/30' },
+  { type: 'voicemail', label: 'Correio de Voz', icon: Voicemail, color: 'bg-warning/20 text-warning-text border-warning/30' },
   { type: 'transfer', label: 'Transferir', icon: PhoneForwarded, color: 'bg-pending/20 text-pending border-pending/30' },
-  { type: 'ring_group', label: 'Grupo de Toque', icon: Phone, color: 'bg-primary/20 text-primary border-primary/30' },
+  { type: 'ring_group', label: 'Grupo de Toque', icon: Phone, color: 'bg-primary/20 text-primary-text border-primary/30' },
   { type: 'time_check', label: 'Horário', icon: Clock, color: 'bg-call-hold/20 text-call-hold border-call-hold/30' },
   { type: 'announcement', label: 'Anúncio', icon: Music, color: 'bg-accent text-accent-foreground border-accent' },
   { type: 'hangup', label: 'Desligar', icon: PhoneOff, color: 'bg-destructive/20 text-destructive border-destructive/30' },
@@ -72,7 +72,7 @@ function FlowNodeCard({ node, onDelete, onConnect }: {
         <p className="text-xs opacity-60">{nodeType.label}</p>
       </div>
       <div className="flex items-center gap-1">
-        <Button aria-label={`Ativar ou desativar o fluxo {activeFlow.name}`} variant="ghost" size="icon" className="h-7 w-7" onClick={() => onConnect(node.id)}>
+        <Button aria-label="Conectar este bloco" variant="ghost" size="icon" className="h-7 w-7" onClick={() => onConnect(node.id)}>
           <MoveRight className="h-3.5 w-3.5" />
         </Button>
         <Button aria-label="Excluir este bloco" variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => onDelete(node.id)}>
@@ -321,7 +321,7 @@ export default function CallFlowDesigner() {
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2">
-                    <Switch aria-label="activeFlow.description"
+                    <Switch aria-label={`Ativar ou desativar o fluxo ${activeFlow.name}`}
                       checked={activeFlow.is_active}
                       onCheckedChange={(checked) => updateFlow.mutate({ id: activeFlow.id, data: { is_active: checked } })}
                     />

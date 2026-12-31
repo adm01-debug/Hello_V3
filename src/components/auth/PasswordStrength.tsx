@@ -158,9 +158,9 @@ export function PasswordStrength({ password, showRequirements = true, checkLeake
           <span className={cn(
             "text-xs font-medium",
             analysis.strength === 'weak' && 'text-destructive',
-            analysis.strength === 'fair' && 'text-warning',
+            analysis.strength === 'fair' && 'text-warning-text',
             analysis.strength === 'good' && 'text-call-hold',
-            analysis.strength === 'strong' && 'text-success',
+            analysis.strength === 'strong' && 'text-success-text',
           )}>
             {analysis.label}
           </span>
@@ -184,7 +184,7 @@ export function PasswordStrength({ password, showRequirements = true, checkLeake
               key={index}
               className={cn(
                 "flex items-center gap-1.5 text-xs",
-                req.met ? 'text-success' : req.critical ? 'text-destructive' : 'text-muted-foreground'
+                req.met ? 'text-success-text' : req.critical ? 'text-destructive' : 'text-muted-foreground'
               )}
             >
               {req.met ? (
@@ -202,7 +202,7 @@ export function PasswordStrength({ password, showRequirements = true, checkLeake
             <div 
               className={cn(
                 "flex items-center gap-1.5 text-xs col-span-2",
-                isCheckingLeak ? 'text-muted-foreground' : isLeaked ? 'text-destructive' : password.length >= 8 ? 'text-success' : 'text-muted-foreground'
+                isCheckingLeak ? 'text-muted-foreground' : isLeaked ? 'text-destructive' : password.length >= 8 ? 'text-success-text' : 'text-muted-foreground'
               )}
             >
               {isCheckingLeak ? (

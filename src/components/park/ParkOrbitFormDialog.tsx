@@ -205,7 +205,7 @@ export function ParkOrbitFormDialog({
 
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
             <div>
-              <Label>Anunciar número da vaga</Label>
+              <Label htmlFor="orbit-announce">Anunciar número da vaga</Label>
               <p className="text-xs text-muted-foreground">
                 O agente ouve a vaga usada logo após estacionar.
               </p>
@@ -219,7 +219,7 @@ export function ParkOrbitFormDialog({
 
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
             <div>
-              <Label>Órbita ativa</Label>
+              <Label htmlFor="orbit-active">Órbita ativa</Label>
               <p className="text-xs text-muted-foreground">
                 Órbitas inativas não aceitam novos estacionamentos.
               </p>

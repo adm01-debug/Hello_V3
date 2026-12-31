@@ -38,12 +38,12 @@ export function AgentAssistDashboardCard() {
     <Card className="p-5 bg-card/60 backdrop-blur border-primary/20">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-primary" />
+          <Sparkles className="h-5 w-5 text-primary-text" />
           <h3 className="font-semibold">Agent Assist (7d)</h3>
         </div>
         <Link
           to="/agent-assist"
-          className="text-xs text-primary hover:underline"
+          className="text-xs text-primary-text hover:underline"
         >
           ver tudo →
         </Link>
@@ -103,9 +103,9 @@ interface MetricProps {
 
 function Metric({ icon: Icon, label, value, sub, tone }: MetricProps) {
   const toneClasses = {
-    primary: 'border-primary/30 text-primary',
-    success: 'border-success/30 text-success',
-    warning: 'border-warning/30 text-warning',
+    primary: 'border-primary/30 text-primary-text',
+    success: 'border-success/30 text-success-text',
+    warning: 'border-warning/30 text-warning-text',
     destructive: 'border-destructive/30 text-destructive',
   }[tone];
 

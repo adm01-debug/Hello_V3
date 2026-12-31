@@ -262,7 +262,7 @@ export function RingGroupFormDialog({
 
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
             <div>
-              <Label>Ignorar agentes ocupados</Label>
+              <Label htmlFor="ring-group-skip-busy">Ignorar agentes ocupados</Label>
               <p className="text-xs text-muted-foreground">
                 Não toca em quem já está em chamada ou pausado.
               </p>
@@ -275,7 +275,7 @@ export function RingGroupFormDialog({
           </div>
 
           <div className="flex items-center justify-between rounded-lg border border-border p-3">
-            <Label>Grupo ativo</Label>
+            <Label htmlFor="ring-group-active">Grupo ativo</Label>
             <Switch
               id="ring-group-active"
               checked={draft.is_active}

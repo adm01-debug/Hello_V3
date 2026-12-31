@@ -12,7 +12,7 @@ export function GamificationDashboard() {
   return (
     <div className="space-y-6">
       <div className="flex items-center gap-3">
-        <Trophy className="h-7 w-7 text-primary" />
+        <Trophy className="h-7 w-7 text-primary-text" />
         <h2 className="text-2xl font-bold text-foreground">Gamificação</h2>
       </div>
 

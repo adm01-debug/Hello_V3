@@ -39,7 +39,7 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
       <SheetContent className="w-full sm:max-w-xl overflow-y-auto">
         <SheetHeader>
           <SheetTitle className="flex items-center gap-3 text-display">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary font-bold">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/15 text-primary-text font-bold">
               {extension.extension}
             </span>
             <div className="flex flex-col">
@@ -91,12 +91,12 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
               <CardContent className="pt-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <p className="font-semibold flex items-center gap-2">
-                    <PhoneCall className="h-4 w-4 text-primary" /> Atividade (últimos 7 dias)
+                    <PhoneCall className="h-4 w-4 text-primary-text" /> Atividade (últimos 7 dias)
                   </p>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-lg bg-muted/40 p-2">
-                    <p className="text-xl font-bold text-primary">{extension.call_count_7d}</p>
+                    <p className="text-xl font-bold text-primary-text">{extension.call_count_7d}</p>
                     <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Chamadas</p>
                   </div>
                   <div className="rounded-lg bg-muted/40 p-2">
@@ -130,7 +130,7 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
                   <p className="font-semibold">{extension.device_count} dispositivo(s) ativo(s)</p>
                   <p className="text-xs text-muted-foreground">Ramal toca em todos conforme estratégia configurada</p>
                 </div>
-                <Smartphone className="h-5 w-5 text-primary" />
+                <Smartphone className="h-5 w-5 text-primary-text" />
               </div>
               <Button className="w-full" variant="outline" onClick={() => navigate('/multi-device-ring')}>
                 <ExternalLink className="h-4 w-4 mr-2" /> Configurar Multi-Device Ring
@@ -145,7 +145,7 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-semibold flex items-center gap-2">
-                        <Network className="h-4 w-4 text-primary" /> {extension.primary_trunk_name}
+                        <Network className="h-4 w-4 text-primary-text" /> {extension.primary_trunk_name}
                       </p>
                       <p className="text-xs text-muted-foreground capitalize">{extension.primary_trunk_provider}</p>
                     </div>
@@ -160,7 +160,7 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
                 </>
               ) : (
                 <>
-                  <p className="text-sm text-warning">Nenhum trunk atribuído</p>
+                  <p className="text-sm text-warning-text">Nenhum trunk atribuído</p>
                   <Button className="w-full" onClick={() => navigate('/admin/voip-trunks')}>
                     <Phone className="h-4 w-4 mr-2" /> Atribuir trunk
                   </Button>
@@ -183,7 +183,7 @@ export function ExtensionDetailsDrawer({ extension, open, onOpenChange }: Props)
           <TabsContent value="history" className="space-y-3 mt-4">
             <Card><CardContent className="pt-4">
               <div className="flex items-center gap-2 mb-3">
-                <History className="h-4 w-4 text-primary" />
+                <History className="h-4 w-4 text-primary-text" />
                 <p className="font-semibold text-sm">Últimas 20 ações registradas</p>
               </div>
               <ExtensionAuditTimeline agentId={extension.agent_id} />

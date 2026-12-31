@@ -24,7 +24,7 @@ export interface HoldAlertRow {
 
 const severityConfig = {
   info: { label: 'Informativo', icon: Info, color: 'bg-info/10 text-info border-info/20', badgeVariant: 'secondary' as const },
-  warning: { label: 'Aviso', icon: AlertTriangle, color: 'bg-warning/10 text-warning border-warning/20', badgeVariant: 'outline' as const },
+  warning: { label: 'Aviso', icon: AlertTriangle, color: 'bg-warning/10 text-warning-text border-warning/20', badgeVariant: 'outline' as const },
   critical: { label: 'Crítico', icon: AlertCircle, color: 'bg-destructive/10 text-destructive border-destructive/20', badgeVariant: 'destructive' as const },
 };
 

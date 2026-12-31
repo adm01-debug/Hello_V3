@@ -102,14 +102,14 @@ export default function FinancialImpact() {
           const deltaColor = isNeutral
             ? 'text-muted-foreground'
             : isGoodDelta
-            ? 'text-success'
+            ? 'text-success-text'
             : 'text-destructive';
           const DeltaIcon = k.delta >= 0 ? ArrowUpRight : ArrowDownRight;
           return (
             <Card key={k.label} className="bg-card/50 backdrop-blur border-primary/20">
               <CardContent className="p-4">
                 <div className="flex items-center justify-between mb-2">
-                  <k.icon className={`h-4 w-4 ${k.positive ? 'text-success' : 'text-muted-foreground'}`} />
+                  <k.icon className={`h-4 w-4 ${k.positive ? 'text-success-text' : 'text-muted-foreground'}`} />
                   {!isLoading && (
                     <div className={`flex items-center gap-0.5 text-[11px] font-medium ${deltaColor}`}>
                       <DeltaIcon className="h-3 w-3" />

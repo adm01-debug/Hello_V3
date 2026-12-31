@@ -46,7 +46,7 @@ const ContactInsights = () => {
       {isLoading ? (
         <div className="flex items-center justify-center py-20">
           <div className="text-center">
-            <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-primary" />
+            <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-primary-text" />
             <p className="text-muted-foreground">Carregando insights...</p>
           </div>
         </div>
@@ -100,7 +100,7 @@ const ContactInsights = () => {
           <Card>
             <CardHeader className="pb-2">
               <CardTitle className="text-sm font-medium flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-primary" />
+                <Sparkles className="h-4 w-4 text-primary-text" />
                 Cobertura de Perfis IA
               </CardTitle>
             </CardHeader>
@@ -195,10 +195,10 @@ const ContactInsights = () => {
               </CardContent>
             </Card>
             <Card>
-              <CardHeader><CardTitle className="text-sm font-medium flex items-center gap-2"><Target className="h-4 w-4 text-success" />Sinais de Compra</CardTitle></CardHeader>
+              <CardHeader><CardTitle className="text-sm font-medium flex items-center gap-2"><Target className="h-4 w-4 text-success-text" />Sinais de Compra</CardTitle></CardHeader>
               <CardContent>
                 {metrics.topBuyingSignals.length > 0 ? (
-                  <div className="space-y-3">{metrics.topBuyingSignals.map((signal, i) => (<div key={i} className="flex items-center justify-between"><span className="text-sm truncate flex-1">{signal.name}</span><Badge className="bg-success/10 text-success">{signal.count}</Badge></div>))}</div>
+                  <div className="space-y-3">{metrics.topBuyingSignals.map((signal, i) => (<div key={i} className="flex items-center justify-between"><span className="text-sm truncate flex-1">{signal.name}</span><Badge className="bg-success/10 text-success-text">{signal.count}</Badge></div>))}</div>
                 ) : (<p className="text-sm text-muted-foreground">Nenhum sinal identificado</p>)}
               </CardContent>
             </Card>
@@ -247,14 +247,14 @@ const ContactInsights = () => {
           {metrics.allRecommendations.length > 0 && (
             <Card className="border-primary/20 bg-primary/5">
               <CardHeader>
-                <CardTitle className="text-sm font-medium flex items-center gap-2"><Lightbulb className="h-4 w-4 text-primary" />Recomendações da IA</CardTitle>
+                <CardTitle className="text-sm font-medium flex items-center gap-2"><Lightbulb className="h-4 w-4 text-primary-text" />Recomendações da IA</CardTitle>
                 <CardDescription>Ações sugeridas baseadas nos perfis analisados</CardDescription>
               </CardHeader>
               <CardContent>
                 <ScrollArea className="h-[300px]">
                   <div className="space-y-4">{metrics.allRecommendations.map((rec, i) => (
                     <div key={i} className="flex items-start gap-3 p-3 rounded-lg bg-background">
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-bold shrink-0">{i + 1}</div>
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary-text text-xs font-bold shrink-0">{i + 1}</div>
                       <div className="flex-1 min-w-0"><p className="text-sm">{rec.recommendation}</p><p className="text-xs text-muted-foreground mt-1">Para: {rec.contactName}</p></div>
                     </div>
                   ))}</div>
@@ -268,7 +268,7 @@ const ContactInsights = () => {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <MessageSquare className="h-5 w-5 text-primary" />
+            <MessageSquare className="h-5 w-5 text-primary-text" />
             Interações registradas (últimos 90 dias)
           </CardTitle>
           <CardDescription>

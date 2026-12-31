@@ -4,8 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 type SentimentKey = 'positive' | 'neutral' | 'negative';
 
 const SENTIMENT_META: Record<SentimentKey, { label: string; dot: string; text: string }> = {
-  positive: { label: 'Positivo', dot: 'bg-success', text: 'text-success' },
-  neutral: { label: 'Neutro', dot: 'bg-warning', text: 'text-warning' },
+  positive: { label: 'Positivo', dot: 'bg-success', text: 'text-success-text' },
+  neutral: { label: 'Neutro', dot: 'bg-warning', text: 'text-warning-text' },
   negative: { label: 'Negativo', dot: 'bg-destructive', text: 'text-destructive' },
 };
 

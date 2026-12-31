@@ -46,7 +46,7 @@ const StatusBadge = ({ status }: { status: EstadoFila }) => {
       );
     case 'success':
       return (
-        <Badge className="gap-1 bg-success/10 text-success border border-success/20">
+        <Badge className="gap-1 bg-success/10 text-success-text border border-success/20">
           <CheckCircle2 className="h-3 w-3" /> Sucesso
         </Badge>
       );

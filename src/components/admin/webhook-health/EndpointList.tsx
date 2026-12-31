@@ -41,7 +41,7 @@ export function EndpointList({ endpoints, totalRows, endpointFilter, onSelect }:
         const trendClass = trendUp
           ? "text-destructive"
           : trendDown
-            ? "text-success"
+            ? "text-success-text"
             : "text-muted-foreground";
         return (
           <Button

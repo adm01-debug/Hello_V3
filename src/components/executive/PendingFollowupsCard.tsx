@@ -30,9 +30,9 @@ export function PendingFollowupsCard() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">
         <CardTitle className="text-sm font-medium flex items-center gap-2">
-          <Clock className="h-4 w-4 text-primary" /> Follow-ups pendentes (24h)
+          <Clock className="h-4 w-4 text-primary-text" /> Follow-ups pendentes (24h)
         </CardTitle>
-        <Link to="/callbacks" className="text-xs text-primary hover:underline">Ver todos</Link>
+        <Link to="/callbacks" className="text-xs text-primary-text hover:underline">Ver todos</Link>
       </CardHeader>
       <CardContent>
         {isLoading ? (

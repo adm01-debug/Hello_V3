@@ -42,8 +42,8 @@ export const categoryLabels: Record<string, string> = {
 export const severityColors: Record<string, string> = {
   critical: 'bg-destructive text-destructive-foreground',
   error: 'bg-destructive text-destructive-foreground',
-  warning: 'bg-warning/20 text-warning',
-  info: 'bg-primary/15 text-primary',
+  warning: 'bg-warning/20 text-warning-text',
+  info: 'bg-primary/15 text-primary-text',
   success: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
 };
 

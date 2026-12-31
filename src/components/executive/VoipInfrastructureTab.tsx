@@ -27,7 +27,7 @@ export function VoipInfrastructureTab() {
   if (isLoading) {
     return (
       <div className="flex justify-center py-12">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -38,7 +38,7 @@ export function VoipInfrastructureTab() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium flex items-center gap-2">
-              <Database className="h-4 w-4 text-primary" />
+              <Database className="h-4 w-4 text-primary-text" />
               Total de Troncos
             </CardTitle>
           </CardHeader>
