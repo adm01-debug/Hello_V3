@@ -7,18 +7,19 @@ const { loadMoreMock, useRecordingsMock } = vi.hoisted(() => ({
 }));
 
 vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: vi.fn() }));
-vi.mock('@/hooks/useDebouncedSearchParam', () => ({
-  useDebouncedSearchParam: () => ({ inputValue: '', debouncedValue: '', setValue: vi.fn(), clear: vi.fn() }),
+vi.mock('@/hooks/useRecordings', () => ({
+  useRecordings: useRecordingsMock,
+  // A regra de quem ouve o quê é do banco; a tela só respeita o campo.
+  podeOuvir: (r: { tem_audio: boolean; gravacao_id: string | null }) => r.tem_audio && !!r.gravacao_id,
 }));
-vi.mock('@/hooks/useRecordings', () => ({ useRecordings: useRecordingsMock }));
 vi.mock('@/components/recordings/TranscriptionDialog', () => ({ TranscriptionDialog: () => <div /> }));
 
 import Recordings from '../Recordings';
 
 const gravacao = {
-  id: 'r1', file_path: 'a/b.webm', conference_id: null, call_session_id: 'cs1',
-  duration_seconds: 30, file_size_bytes: 1024, participant_count: 2,
-  recorded_at: '2024-01-01T10:00:00Z', created_at: '2024-01-01T10:00:00Z',
+  id: 'r1', ligacao_id: 'cs1', gravacao_id: 'g1', tem_audio: true, audio_arquivado: false, telefone: '11999999999',
+  cliente_nome: 'Maria', atendente_nome: 'João', iniciada_em: '2024-01-01T10:00:00Z',
+  duracao_segundos: 30, direcao: 'inbound', status: 'completed', origem: 'hello',
 };
 
 const base = {
@@ -28,7 +29,7 @@ const base = {
   isMuted: false, setIsMuted: vi.fn(), transcribing: null, analyzingSentiment: false,
   transcriptionDialog: false, setTranscriptionDialog: vi.fn(), currentTranscription: null,
   currentRecording: undefined, handlePlay: vi.fn(), handleSeek: vi.fn(), handleSkip: vi.fn(),
-  handleDownload: vi.fn(), handleDelete: vi.fn(), handleTranscribe: vi.fn(), handleAnalyzeSentiment: vi.fn(),
+  handleTranscribe: vi.fn(), handleAnalyzeSentiment: vi.fn(),
 };
 
 describe('Recordings (paginacao)', () => {
@@ -39,7 +40,7 @@ describe('Recordings (paginacao)', () => {
     // "50 gravações" como se fosse o total da conta.
     render(<Recordings />);
 
-    expect(screen.getByText('50 de 120 gravações')).toBeTruthy();
+    expect(screen.getByText('50 de 120 ligações')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /carregar mais/i }));
     expect(loadMoreMock).toHaveBeenCalledTimes(1);
   });
@@ -49,6 +50,6 @@ describe('Recordings (paginacao)', () => {
     render(<Recordings />);
 
     expect(screen.queryByRole('button', { name: /carregar mais/i })).toBeNull();
-    expect(screen.getByText('120 gravações')).toBeTruthy();
+    expect(screen.getByText('120 ligações')).toBeTruthy();
   });
 });

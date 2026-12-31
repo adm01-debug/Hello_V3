@@ -23,6 +23,9 @@ export interface PlayerMarker {
 
 interface Props {
   audioUrl?: string;
+  /** Existe gravação, mas o áudio só é pedido (e a escuta registrada) quando a pessoa clica. */
+  onOuvir?: () => void;
+  carregando?: boolean;
   segments: TranscriptSegment[];
   seekTo?: number;
   markers?: PlayerMarker[];
@@ -34,12 +37,20 @@ function fmt(s: number) {
   return `${m}:${r.toString().padStart(2, '0')}`;
 }
 
-export function CallPlayerWithTranscript({ audioUrl, segments, seekTo, markers = [], onSeek }: Props) {
+export function CallPlayerWithTranscript({ audioUrl, onOuvir, carregando = false, segments, seekTo, markers = [], onSeek }: Props) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
+  const tocarAoCarregar = useRef(false);
+
+  useEffect(() => {
+    if (!audioUrl || !tocarAoCarregar.current) return;
+    tocarAoCarregar.current = false;
+    void audioRef.current?.play()?.catch(() => setPlaying(false));
+    setPlaying(true);
+  }, [audioUrl]);
 
   useEffect(() => {
     const a = audioRef.current; if (!a) return;
@@ -110,7 +121,11 @@ export function CallPlayerWithTranscript({ audioUrl, segments, seekTo, markers =
           <SkipForward className="h-4 w-4" />
         </Button>
         <span className="text-xs text-muted-foreground tabular-nums">{fmt(current)} / {fmt(totalDuration)}</span>
-        {!audioUrl && <span className="text-xs text-muted-foreground ml-auto">Áudio indisponível — modo navegação</span>}
+        {!audioUrl && (onOuvir ? (
+          <Button size="sm" variant="outline" className="ml-auto" disabled={carregando} onClick={() => { tocarAoCarregar.current = true; onOuvir(); }}>
+            {carregando ? 'Carregando…' : 'Ouvir a gravação'}
+          </Button>
+        ) : <span className="text-xs text-muted-foreground ml-auto">Áudio indisponível — modo navegação</span>)}
       </div>
 
       <div className="relative">
