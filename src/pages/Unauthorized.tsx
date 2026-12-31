@@ -76,7 +76,7 @@ export default function Unauthorized() {
             </Button>
           ) : (
             <Button asChild>
-              <Link to="/">
+              <Link to="/discador">
                 <Home className="mr-2 h-4 w-4" aria-hidden="true" />
                 Ir para o painel inicial
               </Link>

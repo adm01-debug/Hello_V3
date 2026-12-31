@@ -3,7 +3,9 @@ import { seedAdminSession } from './helpers/adminSession';
 
 test.describe('Authentication Flow', () => {
   test('should redirect to login when not authenticated', async ({ page }) => {
-    await page.goto('/');
+    // Achado 39: a raiz agora serve a landing publica; quem precisa de sessao
+    // sao as telas internas, e / ainda leva ao dashboard para quem esta logado.
+    await page.goto('/dashboard');
     await expect(page).toHaveURL(/\/login/);
   });
 

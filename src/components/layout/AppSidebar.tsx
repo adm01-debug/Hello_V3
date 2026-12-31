@@ -13,7 +13,7 @@ import { prefetchHandlers } from '@/lib/route-prefetch';
 import { routeRoles } from '@/routes/protectedRoutes';
 
 const mainNavItems = [
-  { title: 'Discador', url: '/', icon: PhoneOutgoing },
+  { title: 'Discador', url: '/discador', icon: PhoneOutgoing },
   { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
   { title: 'Executivo', url: '/executive', icon: Gauge },
   { title: 'Impacto Financeiro', url: '/financial-impact', icon: PieChart },

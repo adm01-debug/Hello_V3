@@ -107,7 +107,7 @@ export interface RouteConfig {
 
 export const protectedRoutes: RouteConfig[] = [
   // General
-  { path: "/", element: PhoneDialer, roles: ["viewer", "agent", "supervisor", "admin"] },
+  { path: "/discador", element: PhoneDialer, roles: ["viewer", "agent", "supervisor", "admin"] },
   { path: "/dashboard", element: Index, roles: ["viewer", "agent", "supervisor", "admin"] },
   { path: "/onboarding", element: Onboarding, roles: ["admin"] },
   { path: "/calls", element: Calls, roles: ["agent", "supervisor", "admin"] },

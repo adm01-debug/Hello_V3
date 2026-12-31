@@ -25,7 +25,7 @@ import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { safeToLocaleTimeString } from "@/lib/safe-date";
 
-// Achado 25: carregar os graficos sob demanda evita baixar recharts quando o widget esta desligado.
+// Achados 25 e 27: graficos e painel de supervisao baixam sob demanda.
 const CallVolumeChart = lazy(() =>
   import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
 const HoldTrendChart = lazy(() =>
@@ -98,7 +98,9 @@ const Index = () => {
         }
         actions={
           <div className="flex items-center gap-2">
-            <div className="hidden lg:flex items-center gap-2 mr-2 border-r border-border/30 pr-2">
+            {/* E527 39: xl (nao lg) ? a partir de 768px a biblioteca + Customizar + Sincronizar
+                passavam da borda; abaixo disso as acoes ficam no menu da Biblioteca. */}
+            <div className="hidden xl:flex items-center gap-2 mr-2 border-r border-border/30 pr-2">
               <WidgetLibrary layout={layout} toggleWidget={toggleWidget} />
             </div>
             <Button variant={isEditing ? 'premium' : 'glass'} size="sm" onClick={() => setIsEditing(!isEditing)} className="gap-2 shadow-neon-glow">
@@ -194,5 +196,4 @@ const Index = () => {
     </main>
   );
 };
-
 export default Index;

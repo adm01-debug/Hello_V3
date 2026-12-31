@@ -12,7 +12,7 @@ type Loader = () => Promise<unknown>;
 const prefetched = new Set<string>();
 
 const loaders: Record<string, Loader> = {
-  "/": () => import("@/pages/PhoneDialer"),
+  "/discador": () => import("@/pages/PhoneDialer"),
   "/dashboard": () => import("@/pages/Index"),
   "/executive": () => import("@/pages/ExecutiveDashboard"),
   "/queue-dashboard": () => import("@/pages/QueueMetricsDashboard"),
