@@ -31,19 +31,19 @@ forma estranha.
 |---|---|---|
 | Visibilidade | **público** | `gh repo view --json isPrivate` → `false` (medido 29/11/2026, etapa 288) |
 | Branch default | `main` | idem |
-| Branch protection em `main` | **nenhuma** — a API responde `404 Branch not protected` | `github_get_branch_protection` |
-| Required status checks | **nenhum** | consequência do acima |
-| Merge — squash / merge commit / rebase | **todos `true`** | `github_graphql` |
+| Proteção da `main` | **2 rulesets ativos** (medido 31/12/2026): `protecao-main` (PR obrigatória, sem force-push nem exclusão; administrador fura) e a trava de banco (ninguém fura) | `gh api repos/adm01-debug/Hello_V3/rules/branches/main` e `.../rulesets/<id>` |
+| Required status checks | **3** (medido 31/12/2026): `Lint • Type-check • Test • Build`, `Security audit`, `Liberacao de banco` | idem |
+| Merge — squash / merge commit / rebase | **todos `true`** no repo; na `main` o ruleset só aceita squash e merge commit | `github_graphql` e o ruleset |
 | `allow_auto_merge` | **`false`** | idem |
-| `delete_branch_on_merge` | **`false`** — apague a branch à mão depois do merge | idem |
+| `delete_branch_on_merge` | **`true`** (medido 31/12/2026) — a branch some sozinha no merge | `gh api repos/adm01-debug/Hello_V3` |
 | Environments | nenhum declarado em `.github/workflows/ci.yml` | leitura do workflow |
 | Workflows | **1** arquivo: `.github/workflows/ci.yml` (2 jobs: `quality`, `security`) | `ls .github/workflows/` |
 | Checks de app externo | **GitHub App do Vercel instalado**: `Vercel Preview Comments` e `Vercel Agent Review` rodam em cada PR (nenhum é required check) | `github_list_check_runs` no head de uma PR |
 
 Fatos do perímetro que importam:
 
-- **Nada no servidor impede merge com CI vermelho.** Sem branch protection e sem required check, o único
-  gate é a disciplina do agente. É por isso que a regra "chame o dono" de `AGENTS.md` vale literalmente.
+- **O servidor barra merge com CI vermelho, menos para administrador.** A conta dos agentes tem esse papel, então
+  para ela o gate continua sendo a disciplina. É por isso que a regra "chame o dono" de `AGENTS.md` vale literalmente.
 - **`on: push/pull_request branches: [main]`** (`ci.yml:3-7`): push em branch de trabalho **não** dispara
   nada; só PRs *para* `main` e pushes na própria `main`. Não há `workflow_dispatch` — **é impossível rodar o
   CI sob demanda**. Não há filtro `paths:`: quando dispara, dispara inteiro.
