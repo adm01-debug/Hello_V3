@@ -231,7 +231,7 @@ export function ActiveCallBar() {
           call.status === 'ringing' && 'bg-primary animate-pulse'
         )} />
 
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           {/* Call Info */}
           <div className="flex items-center gap-4">
             <div className={cn(
@@ -288,7 +288,7 @@ export function ActiveCallBar() {
           </div>
 
           {/* Call Controls */}
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             {/* Transcription Toggle */}
             <Button
               variant={showTranscription ? 'default' : 'outline'}
