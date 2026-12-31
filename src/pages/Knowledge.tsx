@@ -20,6 +20,7 @@ import { useAuthContext } from '@/contexts/AuthContext';
 import { ptBR } from 'date-fns/locale';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
+import { activateOnKey } from '@/lib/a11y-clickable';
 export default function Knowledge() {
   usePageTitle('Knowledge Base');
   const { profile } = useAuthContext();
@@ -153,6 +154,10 @@ export default function Knowledge() {
              <Card
                key={a.id}
                variant="neon-interactive"
+               role="button"
+               tabIndex={0}
+               onKeyDown={activateOnKey}
+               aria-label={isEditor ? `Editar artigo ${a.title}` : `Ler artigo ${a.title}`}
                className="p-4"
                onClick={() => (isEditor ? setEditing(a) : setViewingId(a.id))}
              >

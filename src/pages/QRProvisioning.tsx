@@ -12,6 +12,7 @@ import { QrCode, Copy, Smartphone, Monitor, Phone, Shield, Check } from 'lucide-
 import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { activateOnKey } from '@/lib/a11y-clickable';
 
 interface SIPConfig {
   displayName: string;
@@ -284,6 +285,10 @@ export default function QRProvisioning() {
             {presets.map((preset) => (
               <Card
                 key={preset.name}
+                role="button"
+                tabIndex={0}
+                onKeyDown={activateOnKey}
+                aria-label={`Aplicar preset ${preset.name}: porta ${preset.port}, ${preset.transport}`}
                 className="cursor-pointer transition-all hover:border-primary/50 hover:shadow-md"
                 onClick={() => {
                   setConfig(p => ({

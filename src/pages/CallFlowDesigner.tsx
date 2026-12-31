@@ -14,6 +14,7 @@ import { toast } from 'sonner';
 import { Plus, Phone, Voicemail, Users, Clock, ArrowRight, GitBranch, Trash2, Play, PhoneForwarded, PhoneOff, Music, MoveRight, GripVertical } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
+import { activateOnKey } from '@/lib/a11y-clickable';
 
 interface FlowNode {
   id: string;
@@ -284,6 +285,11 @@ export default function CallFlowDesigner() {
           ) : flows.map(flow => (
             <Card 
               key={flow.id}
+              role="button"
+              tabIndex={0}
+              onKeyDown={activateOnKey}
+              aria-pressed={selectedFlow === flow.id}
+              aria-label={`Abrir fluxo ${flow.name}`}
               className={`cursor-pointer transition-all hover:shadow-md ${selectedFlow === flow.id ? 'ring-2 ring-primary' : ''}`}
               onClick={() => setSelectedFlow(flow.id)}
             >

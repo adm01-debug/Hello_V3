@@ -207,6 +207,7 @@ function NavItem({ item, collapsed, isFavorite, onToggleFavorite }: { item: NavI
       <SidebarMenuButton asChild>
         <NavLink
           to={item.url}
+          aria-label={collapsed ? item.title : undefined}
           {...prefetchHandlers(item.url)}
           className={cn(
             'flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-sidebar-foreground/80 transition-all duration-200 group/nav',
@@ -233,24 +234,29 @@ function NavItem({ item, collapsed, isFavorite, onToggleFavorite }: { item: NavI
                   {conflictCount! > 99 ? '99+' : conflictCount}
                 </Badge>
               )}
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  onToggleFavorite(item.url);
-                }}
-                className={cn(
-                  "h-4 w-4 shrink-0 transition-opacity",
-                  isFavorite ? "opacity-100 text-warning" : "opacity-0 group-hover/nav:opacity-50 hover:!opacity-100 text-muted-foreground"
-                )}
-                aria-label={isFavorite ? `Remover ${item.title} dos favoritos` : `Adicionar ${item.title} aos favoritos`}
-              >
-                {isFavorite ? <Star className="h-3.5 w-3.5 fill-current" /> : <Star className="h-3.5 w-3.5" />}
-              </button>
             </>
           )}
         </NavLink>
       </SidebarMenuButton>
+      {/* O favorito vive FORA do link: botao dentro de <a> e HTML invalido e o
+          foco de teclado caia num elemento invisivel (E527-16). */}
+      {!collapsed && (
+        <button
+          type="button"
+          onClick={() => onToggleFavorite(item.url)}
+          className={cn(
+            "absolute right-1 top-1/2 z-10 flex h-5 w-5 -translate-y-1/2 items-center justify-center rounded-md transition-opacity",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            isFavorite
+              ? "opacity-100 text-warning"
+              : "opacity-0 group-hover/nav:opacity-60 hover:!opacity-100 focus-visible:!opacity-100 focus-visible:opacity-100 text-muted-foreground"
+          )}
+          aria-label={isFavorite ? `Remover ${item.title} dos favoritos` : `Adicionar ${item.title} aos favoritos`}
+          aria-pressed={isFavorite}
+        >
+          {isFavorite ? <Star className="h-3.5 w-3.5 fill-current" /> : <Star className="h-3.5 w-3.5" />}
+        </button>
+      )}
     </SidebarMenuItem>
   );
 }

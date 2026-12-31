@@ -17,6 +17,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
+import { activateOnKey } from '@/lib/a11y-clickable';
 interface VoicemailMessage {
   id: string;
   caller_name: string | null;
@@ -92,7 +93,15 @@ export default function VoicemailPage() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card className="cursor-pointer hover:shadow-md" onClick={() => setFilter('all')}>
+        <Card
+          role="button"
+          tabIndex={0}
+          onKeyDown={activateOnKey}
+          aria-pressed={filter === 'all'}
+          aria-label="Filtrar: todas as mensagens"
+          className="cursor-pointer hover:shadow-md"
+          onClick={() => setFilter('all')}
+        >
           <CardContent className="p-4 flex items-center gap-4">
             <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
               <Mail className="h-5 w-5 text-primary" />
@@ -103,7 +112,15 @@ export default function VoicemailPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="cursor-pointer hover:shadow-md" onClick={() => setFilter('unread')}>
+        <Card
+          role="button"
+          tabIndex={0}
+          onKeyDown={activateOnKey}
+          aria-pressed={filter === 'unread'}
+          aria-label="Filtrar: mensagens n?o lidas"
+          className="cursor-pointer hover:shadow-md"
+          onClick={() => setFilter('unread')}
+        >
           <CardContent className="p-4 flex items-center gap-4">
             <div className="h-10 w-10 rounded-lg bg-info/10 flex items-center justify-center">
               <MailOpen className="h-5 w-5 text-info" />
@@ -114,7 +131,15 @@ export default function VoicemailPage() {
             </div>
           </CardContent>
         </Card>
-        <Card className="cursor-pointer hover:shadow-md" onClick={() => setFilter('urgent')}>
+        <Card
+          role="button"
+          tabIndex={0}
+          onKeyDown={activateOnKey}
+          aria-pressed={filter === 'urgent'}
+          aria-label="Filtrar: mensagens urgentes"
+          className="cursor-pointer hover:shadow-md"
+          onClick={() => setFilter('urgent')}
+        >
           <CardContent className="p-4 flex items-center gap-4">
             <div className="h-10 w-10 rounded-lg bg-destructive/10 flex items-center justify-center">
               <AlertTriangle className="h-5 w-5 text-destructive" />
