@@ -112,17 +112,25 @@ export function useExecutiveDashboardData(period: PeriodType) {
     setIsLoading(true);
     const dateFilter = getDateFilter(period);
 
-    let sessionsQuery = supabase.from('call_sessions').select('*');
-    if (period !== 'all') sessionsQuery = sessionsQuery.gte('created_at', dateFilter.toISOString());
-    const { data: sessions, error: sessionsError } = await sessionsQuery;
+    const desde = period !== 'all' ? dateFilter.toISOString() : null;
 
-        const { data: summaries, error: summariesError } = await supabase.from('call_summaries').select('*');
-        const { data: alerts, error: alertsError } = await supabase.from('call_alerts').select('*').eq('is_read', false);
-        const { data: agentGoals, error: agentGoalsError } = await supabase.from('agent_goals').select('*');
+    // As cinco leituras sao independentes: vao juntas e cada uma com o filtro de periodo.
+    const comPeriodo = <T extends { gte: (coluna: string, valor: string) => T }>(base: T): T =>
+      desde ? base.gte('created_at', desde) : base;
 
-    let holdQuery = supabase.from('hold_events').select('*');
-    if (period !== 'all') holdQuery = holdQuery.gte('created_at', dateFilter.toISOString());
-        const { data: holdEvents, error: holdError } = await holdQuery;
+    const [sessionsRes, summariesRes, alertsRes, agentGoalsRes, holdRes] = await Promise.all([
+      comPeriodo(supabase.from('call_sessions').select('*')),
+      comPeriodo(supabase.from('call_summaries').select('*')),
+      comPeriodo(supabase.from('call_alerts').select('*').eq('is_read', false)),
+      comPeriodo(supabase.from('agent_goals').select('*')),
+      comPeriodo(supabase.from('hold_events').select('*')),
+    ]);
+
+    const { data: sessions, error: sessionsError } = sessionsRes;
+    const { data: summaries, error: summariesError } = summariesRes;
+    const { data: alerts, error: alertsError } = alertsRes;
+    const { data: agentGoals, error: agentGoalsError } = agentGoalsRes;
+    const { data: holdEvents, error: holdError } = holdRes;
 
     if (!sessions) {
       setError(sessionsError?.message ?? 'Falha ao ler as chamadas do período');

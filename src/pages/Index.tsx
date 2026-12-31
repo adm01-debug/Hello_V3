@@ -1,7 +1,7 @@
 import { Phone, Clock, CheckCircle, Users, Zap, LayoutDashboard, RefreshCw, Settings2, RotateCcw, Save } from 'lucide-react';
 import { cn, formatDuration } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { StatsCard } from '@/components/dashboard/StatsCard';
@@ -11,7 +11,6 @@ import { AgentsList } from '@/components/dashboard/AgentsList';
 import { QueueStatus } from '@/components/dashboard/QueueStatus';
 import { ActiveCallsRealtime } from '@/components/dashboard/ActiveCallsRealtime';
 import { HoldTrendChart } from '@/components/dashboard/HoldTrendChart';
-import { SupervisorPanel } from '@/components/supervisor/SupervisorPanel';
 import { WhisperNotification } from '@/components/agent/WhisperNotification';
 import { BargeInNotification } from '@/components/agent/BargeInNotification';
 import { ScheduledCallbacksList } from '@/components/callbacks/ScheduledCallbacksList';
@@ -28,12 +27,16 @@ import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
+const SupervisorPanel = lazy(() =>
+  import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })),
+);
 const Index = () => {
   usePageTitle('Dashboard');
   const queryClient = useQueryClient();
   const { data: stats, isLoading, isFetching: isFetchingStats, dataUpdatedAt } = useDashboardStats();
   const { layout, isEditing, setIsEditing, saveLayout, resetLayout, toggleWidget } = useDashboardLayout();
   const { profile } = useAuthContext();
+  const podeVerSupervisao = profile?.role === 'supervisor' || profile?.role === 'admin';
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const sensors = useSensors(
@@ -158,7 +161,11 @@ const Index = () => {
                   <SectionBoundary section="Callbacks e Supervisão">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Callbacks agendados e painel do supervisor">
                       <ScheduledCallbacksList />
-                      <SupervisorPanel />
+                      {podeVerSupervisao && (
+                        <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                          <SupervisorPanel />
+                        </Suspense>
+                      )}
                     </section>
                   </SectionBoundary>
                 )}

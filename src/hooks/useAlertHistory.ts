@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { subDays, startOfDay, endOfDay } from 'date-fns';
 import { logger } from '@/lib/logger';
@@ -81,12 +81,15 @@ export function useAlertHistory() {
 
   useEffect(() => { fetchAlerts(); }, [fetchAlerts]);
 
-  const filteredAlerts = alerts.filter(alert => {
-    const matchesSearch = alert.title.toLowerCase().includes(searchQuery.toLowerCase()) || alert.message.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesSeverity = severityFilter === 'all' || alert.severity === severityFilter;
-    const matchesType = typeFilter === 'all' || alert.alert_type === typeFilter;
-    return matchesSearch && matchesSeverity && matchesType;
-  });
+  const filteredAlerts = useMemo(() => {
+    const busca = searchQuery.toLowerCase();
+    return alerts.filter(alert => {
+      const matchesSearch = alert.title.toLowerCase().includes(busca) || alert.message.toLowerCase().includes(busca);
+      const matchesSeverity = severityFilter === 'all' || alert.severity === severityFilter;
+      const matchesType = typeFilter === 'all' || alert.alert_type === typeFilter;
+      return matchesSearch && matchesSeverity && matchesType;
+    });
+  }, [alerts, searchQuery, severityFilter, typeFilter]);
 
   return {
     alerts, loading, searchQuery, setSearchQuery, severityFilter, setSeverityFilter,
