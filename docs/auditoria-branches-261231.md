@@ -96,6 +96,8 @@ Resíduo: `supabase/migrations/20261123030000_hold_time_from_events.sql` (47 lin
 - `eda022b18`: lista "Decisões de Design de Segurança" saiu do relatório e ficou só a contagem.
 - `6fc380bf5`: o sino novo não levou a chave dos alertas de espera nem o botão que ativa os avisos do navegador.
 
+Uma função pela metade, achada ao procurar função de hook que nenhuma tela chama: dar e tirar medalha. O banco aceita desde a `20261229110000`; faltava o botão.
+
 O resto mudou de nome ou de lugar, foi retirado por decisão registrada, era simulação (o antigo `/voice`) ou nunca foi importado por tela nenhuma (o lote de `src/lib` de 05/03).
 
 **Não são perda:** exportação de arquivos, limpeza de logs, Bitrix24, download e exclusão de gravação. Foram retirados por decisão registrada (#908, #923, #944, #946, #965, #975, #983, #989, #1013, #1021, #1025).
