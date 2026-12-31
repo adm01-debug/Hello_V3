@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 778,
+ "total": 779,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 641
+  "unit": 642
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 623
+   "arquivos": 624
   },
   {
    "padrao": "tests/",
@@ -821,6 +821,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/network/__tests__/RecommendationInsightsCard.erro.test.tsx",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "src/components/network/RecommendationInsightsCard.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/network/__tests__/VoipRecommendationsPanel.acoes.test.tsx",
    "tipo": "unit",
    "linhas": 88,
@@ -1252,7 +1261,7 @@
   {
    "arquivo": "src/hooks/__tests__/useBlockedAccessLogs.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 107,
    "testa": [
     "src/hooks/useBlockedAccessLogs.ts",
     "src/integrations/supabase/client.ts"
@@ -1802,11 +1811,11 @@
   {
    "arquivo": "src/hooks/__tests__/useGamification.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 227,
+   "linhas": 242,
    "testa": [
     "src/hooks/useGamification.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useGeoBlocking.coverage.test.tsx",
@@ -3978,7 +3987,7 @@
   {
    "arquivo": "src/pages/__tests__/Knowledge.reader.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 74,
    "testa": [
     "src/pages/Knowledge.tsx"
    ],
@@ -6487,6 +6496,7 @@
   "src/components/network/AnomalyDetectionCard.tsx": 1,
   "src/components/network/ExecutiveSummaryDialog.tsx": 1,
   "src/components/network/QualityForecastCard.tsx": 1,
+  "src/components/network/RecommendationInsightsCard.tsx": 1,
   "src/components/network/VoipRecommendationsPanel.tsx": 1,
   "src/components/notification-center/useNotificationCenter.ts": 1,
   "src/components/notifications/UnifiedNotificationDropdown.tsx": 1,

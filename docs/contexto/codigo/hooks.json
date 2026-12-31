@@ -1324,7 +1324,7 @@
    "hooks_exportados": [
     "useBlockedAccessLogs"
    ],
-   "linhas": 145,
+   "linhas": 152,
    "dominio": "hooks",
    "tabelas": [
     "blocked_access_logs"
@@ -2788,7 +2788,7 @@
    "hooks_exportados": [
     "useGamification"
    ],
-   "linhas": 296,
+   "linhas": 313,
    "dominio": "hooks",
    "tabelas": [
     "agent_badges",

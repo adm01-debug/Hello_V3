@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26f3432907` · branch `main` · 2026-12-31 19:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4bef5c078b` · branch `main` · 2026-12-31 19:08 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1936,6 +1936,7 @@ _nenhum item encontrado_
 | `scheduling-fim-2` | type=date | `src/pages/Scheduling.tsx` |
 | `email` | type=email | `src/pages/roles/AddRoleDialog.tsx` |
 | `confirm-login-code` | max | `src/pages/two-factor/ConfirmLoginCard.tsx` |
+| `smscard-codigo` | max | `src/pages/two-factor/SmsCard.tsx` |
 | `smscard-numero-de-telefone` | type=tel | `src/pages/two-factor/SmsCard.tsx` |
 
 ## G. Fórmulas e derivações (como valores são calculados)
@@ -2016,7 +2017,7 @@ _nenhum item encontrado_
   ```
 - **fetchRankings()** — `src/hooks/useGamification.ts`
   ```
-  const weekStart = getWeekStart(); const { data: stats, error: statsError } = await supabase .from('agent_weekly_stats') .select('*') .eq('week_start', weekStart) .order('points_earned', { ascending: false }); if (statsError) { log.error('Error fetching rankings:', statsError); return; } const { data: agents, error: agentsError } = await supabase .from('agents') .select('id, name, avatar_url'); if (agentsError) { log.error('Error fetching agents:', agentsError); return; } const agentsMap = new Ma …
+  const weekStart = getWeekStart(); const { data: stats, error: statsError } = await supabase .from('agent_weekly_stats') .select('*') .eq('week_start', weekStart) .order('points_earned', { ascending: false }); if (statsError) { log.error('Error fetching rankings:', statsError); return false; } const { data: agents, error: agentsError } = await supabase .from('agents') .select('id, name, avatar_url'); if (agentsError) { log.error('Error fetching agents:', agentsError); return false; } const agents …
   ```
 - **validateIP(ip: string, isCidr: boolean)** — `src/hooks/useIPWhitelist.ts`
   ```
@@ -2398,6 +2399,7 @@ _nenhum item encontrado_
 | `WINDOW_HOURS` | `24` | `src/hooks/useAnomalyRemediationHistory.ts` |
 | `BUCKET` | `'avatars'` | `src/hooks/useAvatar.ts` |
 | `MAX_BYTES` | `2` | `src/hooks/useAvatar.ts` |
+| `TETO_DE_LINHAS` | `500` | `src/hooks/useBlockedAccessLogs.ts` |
 | `CADENCES_PAGE_SIZE` | `50` | `src/hooks/useCadences.ts` |
 | `ENROLLMENTS_PAGE_SIZE` | `200` | `src/hooks/useCadences.ts` |
 | `RUNS_PAGE_SIZE` | `300` | `src/hooks/useCadences.ts` |
@@ -3303,7 +3305,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5555 testes em 652 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5559 testes em 653 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3425,6 +3427,7 @@ _nenhum item encontrado_
 | `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts` | 13 | voip-failover-notifier: sem token o corpo invalido ainda devolve 401, nao 422 · voip-failover-notifier: payload valido passa no schema · voip-failover-notifier (handler): payload valido responde 200 e notifica os agentes · voip-failover-notifier: corpo vazio passa pela validacao e responde 200 … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 12 | useAlerts · mostra a falha de leitura em vez de dizer que nao ha alerta · loads alerts and computes counts · applies filters … |
+| `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 12 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
@@ -3453,7 +3456,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAuth.coverage.test.tsx` | 11 | useAuth · calls getSession on mount and exposes API · hasRole false without profile, true with matching role · handles SIGNED_OUT auth state change … |
 | `src/hooks/__tests__/useDNCCompliance.coverage.test.tsx` | 11 | useDNCCompliance · loads queries and getSettingValue parses values · checkDNC success and error branches · checkCallingHours success and error branches … |
 | `src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx` | 11 | useExecutiveDashboard helpers · getPeriodLabel covers all periods and fallback · formatDuration formats minutes and seconds · useExecutiveDashboardData … |
-| `src/hooks/__tests__/useGamification.coverage.test.tsx` | 11 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useNotifications.coverage.test.tsx` | 11 | useNotifications · loads notifications and unread count · marks single and all as read · archives a notification … |
 | `src/hooks/__tests__/usePersistedTagFilter.test.tsx` | 11 | usePersistedTagFilter · comeca em  · sem login mantem o valor do escopo anonimo · hidrata do escopo do usuario quando logado … |
 | `src/hooks/__tests__/usePredictivePacing.test.tsx` | 11 | useCampaignPacing · nao consulta o banco sem campanha selecionada · passa o id da campanha para a funcao do banco · propaga erro do banco em vez de devolver dado vazio … |
@@ -3607,7 +3609,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| … +352 linhas — lista completa em `context.json` | | |
+| … +353 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3827,6 +3829,7 @@ _nenhum item encontrado_
 | Falha de leitura nao pode virar "nenhum alerta": a tela diria zero quando na verdade nao conseguiu ler. | `src/hooks/useAlerts.ts` |
 | autenticada ate a proxima consulta falhar. Reagimos apenas a remocao do | `src/hooks/useAuth.ts` |
 | Erro exposto: a tela de seguranca nao pode dizer "0 bloqueios" quando a | `src/hooks/useBlockedAccessLogs.ts` |
+| mostra no maximo isso; os contadores por pais vem das mesmas linhas. | `src/hooks/useBlockedAccessLogs.ts` |
 | A-102 / etapa 156: sem limite a lista de inscricoes cresce indefinidamente na tela. | `src/hooks/useCadences.ts` |
 | trocar o filtro durante um "carregar mais" nao pode anexar a pagina antiga na lista nova. | `src/hooks/useCallHistory.ts` |
 | ').order('recorded_at', { ascending: false }).limit(RECORDINGS_LIMIT); | `src/hooks/useCallRecording.ts` |
@@ -4095,5 +4098,4 @@ _nenhum item encontrado_
 | `sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua | `supabase/functions/enforce-sla/handler.ts` |
 | protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento. | `supabase/functions/enforce-sla/handler.ts` |
 | (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta). | `supabase/functions/enforce-sla/index.ts` |
-| e as falhas de validacao passaram a sair no formato unico de `_shared/contract.ts` | `supabase/functions/enroll-voice/handler.ts` |
-| … +89 linhas — lista completa em `context.json` | |
+| … +90 linhas — lista completa em `context.json` | |

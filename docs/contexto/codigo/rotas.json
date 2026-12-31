@@ -2585,9 +2585,10 @@
    "flags": [],
    "papeis": [
     "alert",
-    "img"
+    "img",
+    "status"
    ],
-   "arquivos_puxados": 29
+   "arquivos_puxados": 30
   },
   {
    "protegida": false,
@@ -4638,9 +4639,10 @@
    "flags": [],
    "papeis": [
     "alert",
+    "button",
     "status"
    ],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 31
   },
   {
    "protegida": false,

@@ -1584,7 +1584,7 @@
    "modulo": "components/gamification",
    "arquivos": 8,
    "testes": 4,
-   "linhas": 907,
+   "linhas": 923,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1620,7 +1620,8 @@
    "papeis": [
     "alert",
     "dialog",
-    "img"
+    "img",
+    "status"
    ],
    "diretos": {
     "edges": [],
@@ -2430,8 +2431,8 @@
   {
    "modulo": "components/network",
    "arquivos": 17,
-   "testes": 4,
-   "linhas": 3031,
+   "testes": 5,
+   "linhas": 3040,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3950,7 +3951,7 @@
    "modulo": "hooks",
    "arquivos": 194,
    "testes": 0,
-   "linhas": 25671,
+   "linhas": 25695,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6421,7 +6422,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19473,
+   "linhas": 19484,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7655,7 +7656,7 @@
    "modulo": "pages/two-factor",
    "arquivos": 5,
    "testes": 0,
-   "linhas": 382,
+   "linhas": 383,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

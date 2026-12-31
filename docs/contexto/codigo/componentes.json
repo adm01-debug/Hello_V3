@@ -2734,7 +2734,7 @@
     "BadgesShowcase"
    ],
    "export_default": null,
-   "linhas": 113,
+   "linhas": 123,
    "dominio": "components/gamification",
    "hooks_locais": [],
    "tabelas": [],
@@ -2748,7 +2748,7 @@
     "GamificationDashboard"
    ],
    "export_default": null,
-   "linhas": 111,
+   "linhas": 117,
    "dominio": "components/gamification",
    "hooks_locais": [
     "useAgentStatus",
@@ -3199,7 +3199,7 @@
     "RecommendationInsightsCard"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 248,
    "dominio": "components/network",
    "hooks_locais": [
     "useVoipRecommendationInsights"
@@ -4474,7 +4474,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -4618,7 +4618,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "orfao": false
   },
   {
@@ -5646,7 +5646,7 @@
     "AgentRanking"
    ],
    "export_default": "AgentRanking",
-   "linhas": 100,
+   "linhas": 105,
    "dominio": "pages",
    "hooks_locais": [
     "useAgentRanking",
@@ -6422,7 +6422,7 @@
     "Knowledge"
    ],
    "export_default": "Knowledge",
-   "linhas": 375,
+   "linhas": 380,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -7144,7 +7144,7 @@
     "SecurityDashboard"
    ],
    "export_default": "SecurityDashboard",
-   "linhas": 183,
+   "linhas": 184,
    "dominio": "pages",
    "hooks_locais": [
     "useAuthContext",
@@ -7460,7 +7460,7 @@
     "SmsCard"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 103,
    "dominio": "pages/two-factor",
    "hooks_locais": [],
    "tabelas": [],

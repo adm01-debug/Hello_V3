@@ -1392,6 +1392,7 @@
   "src/components/gamification/BadgesShowcase.tsx": [
    "src/components/gamification/BadgeCard.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/empty-state.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useGamification.ts"
   ],
@@ -1629,6 +1630,7 @@
   ],
   "src/components/network/RecommendationInsightsCard.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/skeleton.tsx",
@@ -4528,7 +4530,8 @@
    "src/components/ui/scroll-area.tsx",
    "src/contexts/AuthContext.tsx",
    "src/hooks/usePageTitle.ts",
-   "src/hooks/useSecurityDashboard.ts"
+   "src/hooks/useSecurityDashboard.ts",
+   "src/lib/a11y-clickable.ts"
   ],
   "src/pages/SecurityMonitoring.tsx": [
    "src/components/layout/NeonPageHeader.tsx",
