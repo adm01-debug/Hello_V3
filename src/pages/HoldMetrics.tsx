@@ -23,7 +23,7 @@ export default function HoldMetrics() {
   const {
     agentMetrics, dailyMetrics, pieData,
     totalHoldTimeOverall, totalHoldCountOverall, avgHoldTimeOverall,
-    totalCallsOverall, holdRateOverall,
+    totalCallsOverall, callsWithHoldOverall, holdRateOverall,
     bestPerformer, worstPerformer, isLoading, error,
   } = useHoldMetrics(dateRange);
   // Achado 47: array estavel para o recharts nao recalcular por identidade nova.
@@ -182,6 +182,22 @@ export default function HoldMetrics() {
                     </div>
                   ))}
                 </div>
+              </CardContent>
+            </Card>
+            <Card className="md:col-span-2">
+              <CardHeader><CardTitle>Estatísticas Rápidas</CardTitle><CardDescription>Resumo do período selecionado</CardDescription></CardHeader>
+              <CardContent>
+                <dl className="grid gap-3 sm:grid-cols-3">
+                  {[
+                    ['Chamadas com hold', `${callsWithHoldOverall} de ${totalCallsOverall}`],
+                    ['Agentes com hold', `${agentesComEspera.length} de ${agentMetrics.length}`],
+                    ['Holds por chamada', callsWithHoldOverall > 0 ? (totalHoldCountOverall / callsWithHoldOverall).toFixed(1).replace('.', ',') : '0'],
+                  ].map(([rotulo, valor]) => (
+                    <div key={rotulo} className="flex items-center justify-between rounded-lg bg-muted/50 p-3">
+                      <dt className="text-sm">{rotulo}</dt><dd className="font-semibold">{valor}</dd>
+                    </div>
+                  ))}
+                </dl>
               </CardContent>
             </Card>
           </div>

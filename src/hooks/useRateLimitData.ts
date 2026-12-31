@@ -90,7 +90,7 @@ export function useRateLimitData() {
 
   const resolveAlert = async (alertId: string) => {
     try {
-      const { error } = await supabase.from('rate_limit_alerts').update({ is_resolved: true }).eq('id', alertId);
+      const { error } = await supabase.from('rate_limit_alerts').update({ is_resolved: true, resolved_at: new Date().toISOString() }).eq('id', alertId);
       if (error) throw error;
       toast.success('Alerta resolvido');
       await loadData();

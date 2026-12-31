@@ -116,7 +116,7 @@ export function useHoldMetrics(dateRange: '7d' | '30d' | '90d') {
     agentMetrics, dailyMetrics, pieData,
     error,
     totalHoldTimeOverall, totalHoldCountOverall, avgHoldTimeOverall,
-    totalCallsOverall, holdRateOverall,
+    totalCallsOverall, callsWithHoldOverall, holdRateOverall,
     bestPerformer, worstPerformer,
     isLoading: loadingHoldEvents || loadingCallSessions,
   };

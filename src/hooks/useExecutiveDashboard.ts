@@ -115,6 +115,7 @@ export function useExecutiveDashboardData(period: PeriodType) {
     const desde = period !== 'all' ? dateFilter.toISOString() : null;
 
     // As cinco leituras sao independentes: vao juntas e cada uma com o filtro de periodo.
+    // Meta e cadastro, nao evento: filtrar pela data de criacao sumia com toda meta antiga.
     const comPeriodo = <T extends { gte: (coluna: string, valor: string) => T }>(base: T): T =>
       desde ? base.gte('created_at', desde) : base;
 
@@ -122,7 +123,7 @@ export function useExecutiveDashboardData(period: PeriodType) {
       comPeriodo(supabase.from('call_sessions').select('*')),
       comPeriodo(supabase.from('call_summaries').select('*')),
       comPeriodo(supabase.from('call_alerts').select('*').eq('is_read', false)),
-      comPeriodo(supabase.from('agent_goals').select('*')),
+      supabase.from('agent_goals').select('*'),
       comPeriodo(supabase.from('hold_events').select('*')),
     ]);
 
