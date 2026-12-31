@@ -90,7 +90,7 @@ Resíduo: `supabase/migrations/20261123030000_hold_time_from_events.sql` (47 lin
 - `src/hooks/useSecurityAlertNotifications.ts:61`: a busca não encontra pela origem do alerta.
 - `src/hooks/useNotifications.ts`: a notificação nova não abre aviso com "Ver", e o som está vazio.
 
-**Sem conserto, por falta de decisão:** o webhook de alertas de segurança só dispara pelo botão "Testar"; nada o aciona quando um alerta real nasce.
+**Sobra de função retirada:** o "Configurar webhook" de Alertas de Segurança avisava um sistema externo a cada **exportação** (`src/lib/security-alerts-webhook.ts`, evento `security_alerts.export`). A exportação saiu por decisão (#989), então hoje só o botão "Testar" o usa. Ele nunca avisou sobre alerta novo. Remover ou passar a avisar de alertas é decisão do dono.
 
 **Não são perda:** exportação de arquivos, limpeza de logs, Bitrix24, download e exclusão de gravação. Foram retirados por decisão registrada (#908, #923, #944, #946, #965, #975, #983, #989, #1013, #1021, #1025).
 
