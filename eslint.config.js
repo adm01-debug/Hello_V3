@@ -36,12 +36,28 @@ const sharedRules = {
   ],
 };
 
-// Acessibilidade — etapa 264 (achados A-123/A-046). A contagem em `src` zerou
-// (2026-12-08), então as regras passam a barrar a CI: nova ocorrência quebra o build.
+// Acessibilidade - etapa 264 (achados A-123/A-046). A contagem dos elementos
+// min?sculos (`<label>`/`<input>`) zerou em 2026-12-08. Os componentes do projeto
+// (`<Label>`, `<Input>`, `<Switch>`...) s? passaram a ser vistos em 2026-12-31, via
+// A11Y_COMPONENTS abaixo: at? ent?o as tr?s regras eram cegas para eles (0 erros
+// num arquivo com <Label> sem controle). Por isso seguem em "warn" e n?o quebram a
+// CI: vire para "error" quando a contagem zerar com o mapa ligado.
+const A11Y_COMPONENTS = {
+  Input: "input",
+  Textarea: "textarea",
+  Label: "label",
+  Switch: "input",
+  Checkbox: "input",
+  SelectTrigger: "select",
+};
+
 const a11yRules = {
-  "jsx-a11y/control-has-associated-label": "error",
-  "jsx-a11y/alt-text": "error",
-  "jsx-a11y/label-has-associated-control": "error",
+  "jsx-a11y/control-has-associated-label": "warn",
+  "jsx-a11y/alt-text": "warn",
+  "jsx-a11y/label-has-associated-control": [
+    "warn",
+    { labelComponents: ["Label"], controlComponents: ["Input", "Textarea", "Switch", "Checkbox", "SelectTrigger"] },
+  ],
 };
 
 export default tseslint.config(
@@ -68,6 +84,9 @@ export default tseslint.config(
       "react-hooks": reactHooks,
       "react-refresh": reactRefresh,
       "jsx-a11y": jsxA11y,
+    },
+    settings: {
+      "jsx-a11y": { components: A11Y_COMPONENTS },
     },
     rules: {
       ...sharedRules,
