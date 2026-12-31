@@ -1,7 +1,9 @@
-import { useRef, useState, type RefObject } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
+import { toast } from 'sonner';
 import { PhoneIncoming, PhoneOutgoing, Mic, MicOff, Pause, Play, Volume2, VolumeX, PhoneForwarded, PhoneOff, Circle, AudioLines, Zap, Activity, Smile, Meh, Frown, Check, X } from 'lucide-react';
 
 import { useVoiceCommand } from '@/hooks/useVoiceCommand';
+import { parseVoiceIntent } from '@/components/voice/voice-intent';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -25,6 +27,10 @@ const sentimentVisual: Record<
   mixed: { label: 'Misto', icon: <Activity className="h-3 w-3 text-warning-text" /> },
 };
 import { useLiveSentiment } from '@/hooks/useLiveSentiment';
+
+// Encerrar por engano perde o cliente: so vale a ordem inteira ("desligar", "encerrar a chamada").
+// "Nao desliga" e "desliga o mudo" contem a palavra, mas nao mandam encerrar.
+const ORDEM_DE_DESLIGAR = /^(pode )?(desligar?|encerrar?|finalizar?)( (a|essa|esta))?( (chamada|liga[cç][aã]o))?[\s.!]*$/i;
 
 interface ActiveCallDisplayProps {
   currentCall: CallSession;
@@ -55,6 +61,25 @@ export function ActiveCallDisplay({
   const audioOutput = useAudioOutputDevices(remoteAudioRef ?? fallbackAudioRef);
   const ChannelIcon = channelIcons[activeChannel];
   const { isListening, isProcessing, lastCommand, startListening, stopListening } = useVoiceCommand();
+  const comandoExecutadoRef = useRef(lastCommand);
+
+  // O comando de voz age na chamada uma unica vez: o ref guarda o ultimo ja tratado,
+  // porque os callbacks mudam de identidade a cada render.
+  useEffect(() => {
+    if (!lastCommand || lastCommand === comandoExecutadoRef.current) return;
+    comandoExecutadoRef.current = lastCommand;
+    const { action } = parseVoiceIntent(lastCommand.command);
+    if (action === 'mute' || action === 'unmute') {
+      const silenciar = action === 'mute';
+      if (silenciar !== !!currentCall.isMuted) onMuteToggle();
+      toast.success(silenciar ? 'Microfone silenciado' : 'Microfone ativado');
+    } else if (action === 'hangup' && ORDEM_DE_DESLIGAR.test(lastCommand.command.trim())) {
+      onEndCall();
+    } else {
+      toast.info('Comando não reconhecido', { description: 'Diga "mudo", "tirar o mudo" ou "desligar".' });
+    }
+  }, [lastCommand, currentCall.isMuted, onMuteToggle, onEndCall]);
+
   // Latencia e codec vem do proprio WebRTC (getStats); sem medicao a tela mostra '--'.
   const mediaInfo = useCallMediaInfo(pc ?? null);
 
