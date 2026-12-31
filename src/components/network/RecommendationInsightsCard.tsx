@@ -126,7 +126,7 @@ export function RecommendationInsightsCard({ period = 'week' }: Props) {
           </CardDescription>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          <Switch id="proactive-check" checked={proactive} onCheckedChange={handleToggleProactive} />
+          <Switch id="proactive-check" aria-label="Checagem proativa" checked={proactive} onCheckedChange={handleToggleProactive} />
           <Label htmlFor="proactive-check" className="text-xs flex items-center gap-1 cursor-pointer">
             <Radar className="h-3.5 w-3.5 text-primary-text" /> Checagem proativa
           </Label>
