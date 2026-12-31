@@ -119,36 +119,49 @@ export function useExecutiveDashboardData(period: PeriodType) {
     const comPeriodo = <T extends { gte: (coluna: string, valor: string) => T }>(base: T): T =>
       desde ? base.gte('created_at', desde) : base;
 
-    const [sessionsRes, summariesRes, alertsRes, agentGoalsRes, holdRes] = await Promise.all([
+    const [sessionsRes, alertsRes, agentGoalsRes, holdRes] = await Promise.all([
       comPeriodo(supabase.from('call_sessions').select('*')),
-      comPeriodo(supabase.from('call_summaries').select('*')),
       comPeriodo(supabase.from('call_alerts').select('*').eq('is_read', false)),
       supabase.from('agent_goals').select('*'),
       comPeriodo(supabase.from('hold_events').select('*')),
     ]);
 
     const { data: sessions, error: sessionsError } = sessionsRes;
-    const { data: summaries, error: summariesError } = summariesRes;
     const { data: alerts, error: alertsError } = alertsRes;
     const { data: agentGoals, error: agentGoalsError } = agentGoalsRes;
     const { data: holdEvents, error: holdError } = holdRes;
 
     if (!sessions) {
-      setError(sessionsError?.message ?? 'Falha ao ler as chamadas do período');
+      setError(sessionsError?.message ?? 'Falha ao ler as chamadas do periodo');
       setIsLoading(false);
       return;
     }
 
-    const errMsg = (sessionsError ?? summariesError ?? alertsError ?? agentGoalsError ?? holdError)?.message;
+    const errMsg = (sessionsError ?? alertsError ?? agentGoalsError ?? holdError)?.message;
     if (errMsg) {
-      console.error('[ExecutiveDashboard] erro ao carregar métricas:', errMsg);
+      console.error('[ExecutiveDashboard] erro ao carregar metricas:', errMsg);
       setError(errMsg);
       setIsLoading(false);
       return;
     }
 
-    const sessionIds = new Set(sessions.map(s => s.id));
-    const filteredSummaries = summaries?.filter(s => sessionIds.has(s.call_session_id)) ?? [];
+    // Os resumos so valem para as chamadas do periodo: o filtro vai para o banco
+    // (.in) em vez de baixar a tabela inteira e descartar no navegador, que ficava
+    // truncada no teto de 1000 linhas do PostgREST (auditoria 933, achado 28).
+    const sessionIdsList = sessions.map(s => s.id);
+    const summariesRes = sessionIdsList.length === 0
+      ? { data: [] as never[], error: null }
+      : await supabase.from('call_summaries').select('*').in('call_session_id', sessionIdsList);
+
+    const summaries = summariesRes.data ?? [];
+    if (summariesRes.error) {
+      console.error('[ExecutiveDashboard] erro ao carregar resumos:', summariesRes.error.message);
+      setError(summariesRes.error.message);
+      setIsLoading(false);
+      return;
+    }
+
+    const filteredSummaries = summaries;
 
     // Basic metrics
     const totalCalls = sessions.length;
@@ -212,7 +225,7 @@ export function useExecutiveDashboardData(period: PeriodType) {
       const dayStr = format(day, 'yyyy-MM-dd');
       const daySessions = sessions.filter(s => safeFormatDate(s.created_at, 'yyyy-MM-dd') === dayStr);
       const dayIds = new Set(daySessions.map(s => s.id));
-      const ds = summaries?.filter(s => dayIds.has(s.call_session_id) && (s.customer_satisfaction || s.agent_performance_score)) ?? [];
+      const ds = summaries.filter(s => dayIds.has(s.call_session_id) && (s.customer_satisfaction || s.agent_performance_score));
       return {
         date: format(day, 'dd/MM', { locale: ptBR }),
         satisfaction: ds.length > 0 ? Number((ds.reduce((s, x) => s + (x.customer_satisfaction ?? 0), 0) / ds.length).toFixed(1)) : 0,
@@ -222,14 +235,14 @@ export function useExecutiveDashboardData(period: PeriodType) {
 
     // Sentiment
     const sc: Record<string, number> = { positive: 0, neutral: 0, negative: 0 };
-    summaries?.forEach(s => { if (s.overall_sentiment && sc[s.overall_sentiment] !== undefined) sc[s.overall_sentiment]++; });
+    summaries.forEach(s => { if (s.overall_sentiment && sc[s.overall_sentiment] !== undefined) sc[s.overall_sentiment]++; });
     setSentimentData([{ name: 'Positivo', value: sc.positive }, { name: 'Neutro', value: sc.neutral }, { name: 'Negativo', value: sc.negative }]);
 
     // Top agents
     const agentStats = new Map<string, { calls: number; satisfaction: number[]; performance: number[] }>();
     sessions.forEach(s => { if (!s.agent_name) return; const c = agentStats.get(s.agent_name) ?? { calls: 0, satisfaction: [], performance: [] }; c.calls++; agentStats.set(s.agent_name, c); });
     const sessionAgent = new Map(sessions.map(s => [s.id, s.agent_name]));
-    summaries?.forEach(su => {
+    summaries.forEach(su => {
       const an = sessionAgent.get(su.call_session_id);
       if (!an) return;
       const c = agentStats.get(an);

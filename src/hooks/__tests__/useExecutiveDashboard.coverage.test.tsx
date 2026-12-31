@@ -5,6 +5,15 @@ interface QueryResult { data: unknown; error: unknown; }
 
 const tableResults: Record<string, QueryResult> = {};
 const filtradasPorPeriodo = new Set<string>();
+const filtradasPorId: Record<string, string[]> = {};
+
+function filtrarPorId(data: unknown, ids: string[]): unknown {
+  if (!Array.isArray(data)) return data;
+  return data.filter((row) => {
+    const id = (row as { call_session_id?: string }).call_session_id;
+    return id !== undefined && ids.includes(id);
+  });
+}
 
 function makeBuilder(table: string) {
   const result = () => Promise.resolve(tableResults[table] ?? { data: [], error: null });
@@ -14,6 +23,16 @@ function makeBuilder(table: string) {
   builder.eq = vi.fn(chain);
   builder.gte = vi.fn(() => { filtradasPorPeriodo.add(table); return builder; });
   builder.lte = vi.fn(chain);
+  // Achado 28: o filtro dos resumos e feito no banco (.in), nao mais no navegador.
+  builder.in = vi.fn((_coluna: string, valores: string[]) => {
+    filtradasPorId[table] = valores;
+    const filtrado = { ...(tableResults[table] ?? { data: [], error: null }) };
+    filtrado.data = filtrarPorId(filtrado.data, valores);
+    return {
+      ...builder,
+      then: (cb: (r: QueryResult) => unknown) => Promise.resolve(filtrado).then(cb),
+    };
+  });
   builder.order = vi.fn(chain);
   builder.then = (cb: (r: QueryResult) => unknown) => result().then(cb);
   return builder;
@@ -158,6 +177,50 @@ describe('useExecutiveDashboardData', () => {
     const { result } = renderHook(() => useExecutiveDashboardData('today'));
     await waitFor(() => expect(result.current.isLoading).toBe(false));
     expect(result.current.metrics.totalCalls).toBe(0);
+  });
+
+  it('busca os resumos so das chamadas do periodo e nao baixa a tabela inteira', async () => {
+    // Achado 28: com a tabela inteira o resultado ficava truncado no teto de 1000
+    // linhas do PostgREST e a media de satisfacao saia de chamadas de outro periodo.
+    for (const k of Object.keys(filtradasPorId)) delete filtradasPorId[k];
+    setResults({
+      call_sessions: {
+        data: [
+          { id: 's1', agent_name: 'Alice', status: 'completed', duration_seconds: 60, created_at: nowISO(1) },
+          { id: 's2', agent_name: 'Bob', status: 'completed', duration_seconds: 60, created_at: nowISO(1) },
+        ],
+        error: null,
+      },
+      call_summaries: {
+        data: [
+          { call_session_id: 's1', customer_satisfaction: 5, agent_performance_score: 5, overall_sentiment: 'neutral' },
+          { call_session_id: 's2', customer_satisfaction: 9, agent_performance_score: 9, overall_sentiment: 'positive' },
+        ],
+        error: null,
+      },
+      call_alerts: { data: [], error: null },
+      agent_goals: { data: [], error: null },
+      hold_events: { data: [], error: null },
+    });
+    const { result } = renderHook(() => useExecutiveDashboardData('week'));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(filtradasPorId.call_summaries).toEqual(['s1', 's2']);
+    expect(result.current.metrics.avgSatisfaction).toBe(7);
+  });
+
+  it('com o periodo vazio nao consulta resumos (nada a filtrar)', async () => {
+    for (const k of Object.keys(filtradasPorId)) delete filtradasPorId[k];
+    setResults({
+      call_sessions: { data: [], error: null },
+      call_summaries: { data: [{ call_session_id: 'x', customer_satisfaction: 10, agent_performance_score: 10 }], error: null },
+      call_alerts: { data: [], error: null },
+      agent_goals: { data: [], error: null },
+      hold_events: { data: [], error: null },
+    });
+    const { result } = renderHook(() => useExecutiveDashboardData('week'));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(filtradasPorId.call_summaries).toBeUndefined();
+    expect(result.current.metrics.avgSatisfaction).toBe(0);
   });
 
   it('handles "month" period', async () => {
