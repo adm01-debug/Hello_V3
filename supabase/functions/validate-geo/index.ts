@@ -5,6 +5,7 @@ import { checkRateLimitDB } from "../_shared/rate-limit.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
 import { decideGeoAccess } from './decide.ts';
 import { fetchComPrazo } from '../_shared/resilience.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -23,8 +24,8 @@ Deno.serve(async (req) => {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-    const supabaseAnon = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabaseServiceKey = chaveServico()!;
+    const supabaseAnon = chavePublica()!;
 
     // SEC-001 FIX: Extract userId from JWT when available, fallback for unauthenticated geo checks
     let userId: string | null = null;

@@ -5,6 +5,7 @@ import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { validateBody } from "../_shared/validator.ts";
 import { SendSurveyBodySchema } from "../_shared/ai-body-schemas.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -32,7 +33,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      chaveServico()!,
     );
 
     // Validate survey exists & active

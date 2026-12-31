@@ -13,6 +13,7 @@ import { arquivoDaGravacao } from "../_shared/gravacao.ts";
 import { tokenCronValido, tokenDoBearer } from "../_shared/cron-db-token.ts";
 import type { Trecho } from "./trechos.ts";
 import { type Admin, transcreverGravacao } from "./transcrever.ts";
+import { chavePublica, chaveServico, chaveServicoOuNula } from "../_shared/chaves.ts";
 
 /** Nome do segredo no Vault que guarda o token da tarefa `transcrever-novas`. */
 const SEGREDO_CRON = 'transcricao_cron_token';
@@ -42,11 +43,11 @@ Deno.serve(async (req) => {
 
     const token = tokenDoBearer(authHeader);
     if (token && FORMATO_DO_TOKEN.test(token)) {
-      const admin: Admin = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+      const admin: Admin = createClient(supabaseUrl, chaveServico()!);
       if (await tokenCronValido(admin, token, SEGREDO_CRON)) return await atenderTarefa(admin, buildCorsHeaders(req));
     }
 
-    const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!;
+    const supabaseAnonKey = chavePublica();
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } }
     });
@@ -79,7 +80,7 @@ Deno.serve(async (req) => {
       );
     }
     const ELEVENLABS_API_KEY = Deno.env.get('ELEVENLABS_API_KEY');
-    const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+    const SUPABASE_SERVICE_ROLE_KEY = chaveServicoOuNula();
 
     if (!ELEVENLABS_API_KEY) {
       console.error('ELEVENLABS_API_KEY not configured');
@@ -89,7 +90,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const supabaseAdmin = createClient(supabaseUrl, SUPABASE_SERVICE_ROLE_KEY!);
+    const supabaseAdmin = createClient(supabaseUrl, chaveServico());
 
     // Transcrever entrega o conteudo da gravacao: vale a mesma regra de quem ouve, com o mesmo
     // registro. O caminho do arquivo vem do banco; o `filePath` do cliente e ignorado.

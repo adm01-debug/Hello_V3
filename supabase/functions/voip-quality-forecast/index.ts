@@ -2,6 +2,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { validate, number } from "../_shared/validator.ts";
 import { internalErrorResponse } from "../_shared/errors.ts";
+import { chavePublica } from "../_shared/chaves.ts";
 
 export interface QualitySample {
   created_at: string;
@@ -196,7 +197,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      chavePublica()!,
       { global: { headers: { Authorization: auth } } },
     );
 

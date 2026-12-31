@@ -15,6 +15,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { arquivoDaGravacao, BUCKET_GRAVACOES } from "../_shared/gravacao.ts";
 import { createErrorResponse, validateBody } from "../_shared/validator.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 export const VALIDADE_SEGUNDOS = 60;
 const Corpo = z.object({ gravacao_id: z.string().uuid() });
@@ -32,7 +33,7 @@ export type Dependencias = {
 function dependenciasReais(): Dependencias {
   const admin = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    chaveServico()!,
   );
   return {
     autenticar: requireUser,

@@ -12,6 +12,7 @@ import { trackMetric, withRequestLog, logError } from "../_shared/observability.
 import { verifyWebhookSignature } from "../_shared/hmac.ts";
 import { fetchComPrazo } from "../_shared/resilience.ts";
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { chavePublica } from "../_shared/chaves.ts";
 
 interface AnalysisResult {
   summary: string;
@@ -49,7 +50,7 @@ export const handler = withRequestLog('analyze-call', async (req: Request) => {
       if (!authHeader) return createErrorResponse('Não autorizado', 'UNAUTHORIZED', undefined, 401, cors);
 
       const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-      const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      const supabase = createClient(supabaseUrl, chavePublica()!, {
         global: { headers: { Authorization: authHeader } }
       });
 

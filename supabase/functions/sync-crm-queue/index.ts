@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 // Teto por execucao (etapa 083): o job roda a cada 5 min e drena a fila em lotes.
 const ITENS_POR_EXECUCAO = 50;
@@ -13,7 +14,7 @@ serve(async (req) => {
 
   const supabase = createClient(
     Deno.env.get("SUPABASE_URL")!,
-    Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    chaveServico()!,
   );
 
   // Caminho do cron (migration 20261128110000): bearer opaco do Vault conferido
@@ -121,7 +122,7 @@ async function exigirSessao(
   }
   const comoUsuario = createClient(
     supabaseUrl,
-    Deno.env.get("SUPABASE_ANON_KEY") ?? "",
+    chavePublica() ?? "",
     { global: { headers: { Authorization: authHeader } } },
   );
   const { data: { user }, error } = await comoUsuario.auth.getUser();

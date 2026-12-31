@@ -9,6 +9,7 @@ import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 const PERIOD_DAYS: Record<string, number> = { week: 7, month: 30 };
 
@@ -66,7 +67,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      chavePublica()!,
       { global: { headers: { Authorization: authHeader } } },
     );
     const { data: userData, error: authError } = await supabase.auth.getUser(authHeader.replace('Bearer ', ''));

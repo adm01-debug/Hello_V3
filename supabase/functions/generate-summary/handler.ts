@@ -9,6 +9,7 @@ import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { validateBody } from '../_shared/validator.ts';
 import { GenerateSummaryBodySchema } from '../_shared/ai-body-schemas.ts';
 import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -21,7 +22,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    const supabase = createClient(supabaseUrl, chavePublica()!, {
       global: { headers: { Authorization: authHeader } }
     });
 

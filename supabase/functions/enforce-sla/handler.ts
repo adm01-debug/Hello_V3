@@ -4,6 +4,7 @@ import { addBusinessMinutes, scheduleFromRows, type BusinessSchedule } from "../
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { tokenCronValido, tokenDoBearer } from '../_shared/cron-db-token.ts';
 import { requireRole } from '../_shared/auth.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -15,7 +16,7 @@ export async function handler(req: Request): Promise<Response> {
   try {
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      chaveServico()!,
     );
   // O nome do segredo tem de ser o mesmo que o job le do Vault
   // (`enforce_sla_cron_token`, migration 20261205001000). Sem ele o helper usa o
@@ -35,7 +36,7 @@ export async function handler(req: Request): Promise<Response> {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      chaveServico()!,
     );
 
     // Buscar políticas SLA ativas

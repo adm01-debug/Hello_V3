@@ -8,6 +8,7 @@ import { tokenCronValido, tokenDoBearer } from "../_shared/cron-db-token.ts";
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { DataLakeFlushBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 type Dataset = "call_sessions" | "call_summaries" | "deals";
 const DATASETS: Dataset[] = ["call_sessions", "call_summaries", "deals"];
@@ -34,13 +35,13 @@ function json(payload: unknown, status = 200): Response {
     const auth = req.headers.get("Authorization") ?? "";
     const bearer = auth.replace(/^Bearer\s+/i, "").trim();
     const veioDoCron = await tokenCronValido(
-      createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!),
+      createClient(Deno.env.get("SUPABASE_URL")!, chaveServico()!),
       tokenDoBearer(auth),
       "data_lake_cron_token",
     );
     if (!veioDoCron) {
       // Fallback: JWT de usuario com role admin (invocacao manual pelo painel).
-      const probe = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+      const probe = createClient(Deno.env.get("SUPABASE_URL")!, chavePublica()!, {
         global: { headers: { Authorization: `Bearer ${bearer}` } },
       });
       const { data: claims, error: claimsErr } = await probe.auth.getClaims(bearer);
@@ -48,7 +49,7 @@ function json(payload: unknown, status = 200): Response {
       if (claimsErr || !sub) {
         return json({ error: "Unauthorized" }, 401);
       }
-      const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+      const admin = createClient(Deno.env.get("SUPABASE_URL")!, chaveServico()!);
       const { data: profile } = await admin.from("user_profiles").select("role").eq("id", sub).maybeSingle();
       if (!profile || profile.role !== "admin") {
         return json({ error: "Forbidden" }, 403);
@@ -57,7 +58,7 @@ function json(payload: unknown, status = 200): Response {
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      chaveServico()!,
     );
 
     const validation = await validateBody(req, DataLakeFlushBodySchema, buildCorsHeaders(req), { endpoint: 'data-lake-flush' });
