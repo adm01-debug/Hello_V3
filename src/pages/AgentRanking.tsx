@@ -28,7 +28,7 @@ export default function AgentRanking() {
 
   const { currentAgent } = useAgentStatus();
   const [selectedAgentId, setSelectedAgentId] = useState<string | undefined>();
-  const { badges, agentBadges } = useGamification(selectedAgentId);
+  const { badges, agentBadges, falhaAoConsultar: falhaNasMedalhas, refetch: recarregarMedalhas } = useGamification(selectedAgentId);
 
   useEffect(() => {
     if (currentAgent?.id && !selectedAgentId) {
@@ -91,7 +91,12 @@ export default function AgentRanking() {
       <AgentRankingTable agents={agents} isLoading={isLoading} />
         </>
       )}
-      <BadgesShowcase badges={badges} agentBadges={agentBadges} />
+      <BadgesShowcase
+        badges={badges}
+        agentBadges={agentBadges}
+        falhaAoConsultar={falhaNasMedalhas}
+        onTentarDeNovo={() => { void recarregarMedalhas(); }}
+      />
        <GoalsConfigDialog open={goalsDialogOpen} onOpenChange={setGoalsDialogOpen}
          editingGoals={editingGoals} setEditingGoals={setEditingGoals} onSave={saveGoals} />
      </NeonPageLayout>

@@ -56,6 +56,9 @@ export function useGamification(agentId?: string) {
   const [weeklyStats, setWeeklyStats] = useState<AgentWeeklyStats | null>(null);
   const [rankings, setRankings] = useState<RankingEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  // Fila de medalhas que nao puderam ser consultadas: o painel precisa dizer
+  // "nao foi possivel conferir" em vez de mostrar zero medalha (E527-21).
+  const [falhaAoConsultar, setFalhaAoConsultar] = useState(false);
   
 
   const getWeekStart = () => {
@@ -66,7 +69,7 @@ export function useGamification(agentId?: string) {
     return monday.toISOString().split('T')[0];
   };
 
-  const fetchBadges = async () => {
+  const fetchBadges = async (marcar = true): Promise<boolean> => {
     const { data, error } = await supabase
       .from('badges')
       .select('*')
@@ -75,14 +78,16 @@ export function useGamification(agentId?: string) {
 
     if (error) {
       log.error('Error fetching badges:', error);
-      return;
+      if (marcar) setFalhaAoConsultar(true);
+      return false;
     }
 
     setBadges(data as Badge[]);
+    return true;
   };
 
-  const fetchAgentBadges = async () => {
-    if (!agentId) return;
+  const fetchAgentBadges = async (marcar = true): Promise<boolean> => {
+    if (!agentId) return true;
 
     const { data, error } = await supabase
       .from('agent_badges')
@@ -95,17 +100,19 @@ export function useGamification(agentId?: string) {
 
     if (error) {
       log.error('Error fetching agent badges:', error);
-      return;
+      if (marcar) setFalhaAoConsultar(true);
+      return false;
     }
 
     setAgentBadges(data.map((ab) => ({
       ...ab,
       badge: (ab as unknown as { badge: Badge }).badge
     })) as AgentBadge[]);
+    return true;
   };
 
-  const fetchWeeklyStats = async () => {
-    if (!agentId) return;
+  const fetchWeeklyStats = async (): Promise<boolean> => {
+    if (!agentId) return true;
 
     const weekStart = getWeekStart();
 
@@ -118,13 +125,14 @@ export function useGamification(agentId?: string) {
 
     if (error) {
       log.error('Error fetching weekly stats:', error);
-      return;
+      return false;
     }
 
     setWeeklyStats(data as AgentWeeklyStats | null);
+    return true;
   };
 
-  const fetchRankings = async () => {
+  const fetchRankings = async (): Promise<boolean> => {
     const weekStart = getWeekStart();
 
     const { data: stats, error: statsError } = await supabase
@@ -135,7 +143,7 @@ export function useGamification(agentId?: string) {
 
     if (statsError) {
       log.error('Error fetching rankings:', statsError);
-      return;
+      return false;
     }
 
     const { data: agents, error: agentsError } = await supabase
@@ -144,7 +152,7 @@ export function useGamification(agentId?: string) {
 
     if (agentsError) {
       log.error('Error fetching agents:', agentsError);
-      return;
+      return false;
     }
 
     const agentsMap = new Map(agents.map(a => [a.id, a]));
@@ -165,6 +173,7 @@ export function useGamification(agentId?: string) {
     });
 
     setRankings(rankingData);
+    return true;
   };
 
   // Quem pode dar ou tirar quem decide e o banco: gestor direto da pessoa ou administrador.
@@ -264,6 +273,7 @@ export function useGamification(agentId?: string) {
   useEffect(() => {
     const loadData = async () => {
       setIsLoading(true);
+      setFalhaAoConsultar(false);
       await fetchBadges();
       await fetchAgentBadges();
       await fetchWeeklyStats();
@@ -282,14 +292,21 @@ export function useGamification(agentId?: string) {
     weeklyStats,
     rankings,
     isLoading,
+    falhaAoConsultar,
     awardBadge,
     revokeBadge,
     checkAndAwardBadges,
-    refetch: () => {
-      fetchBadges();
-      fetchAgentBadges();
-      fetchWeeklyStats();
-      fetchRankings();
+    refetch: async () => {
+      // Refazer a leitura apaga o aviso antigo antes de tentar; se falhar de novo,
+      // os fetches marcam. Sem isso o aviso de "nao foi possivel conferir" nunca saia.
+      setFalhaAoConsultar(false);
+      const resultado = await Promise.all([
+        fetchBadges(),
+        fetchAgentBadges(),
+        fetchWeeklyStats(),
+        fetchRankings(),
+      ]);
+      setFalhaAoConsultar(resultado.some((ok) => !ok));
     }
   };
 }
