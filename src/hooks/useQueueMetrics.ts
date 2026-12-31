@@ -142,15 +142,23 @@ export function useQueueMetrics() {
 
   const fetchMetrics = useCallback(async () => {
     try {
-      const { data: activeCalls, error: activeCallsError } = await supabase.from('call_sessions').select('status').in('status', [...CHAMADA_EM_CURSO]);
-      const { data: agents, error: agentsError } = await supabase.from('agents').select('status');
+      // Achado 48: as quatro leituras nao dependem uma da outra. Em serie elas
+      // custavam quatro tempos de rede por ciclo de 60 s no painel do supervisor.
       const oneHourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-      const { data: recentCalls, error: recentCallsError } = await supabase.from('call_sessions').select('duration_seconds, hold_time_seconds, status').gte('created_at', oneHourAgo);
       // Etapa 103: o limiar do nivel de servico deixou de ser o 20 s escrito aqui
-      // e passou a vir de queue_metrics_settings — a mesma fonte do painel do
+      // e passou a vir de queue_metrics_settings - a mesma fonte do painel do
       // supervisor e das duas edges de alerta. Falha de leitura cai no padrao.
-      const { data: settingsRow, error: settingsError } = await supabase.from('queue_metrics_settings')
-        .select('service_level_threshold_seconds').limit(1).maybeSingle();
+      const [
+        { data: activeCalls, error: activeCallsError },
+        { data: agents, error: agentsError },
+        { data: recentCalls, error: recentCallsError },
+        { data: settingsRow, error: settingsError },
+      ] = await Promise.all([
+        supabase.from('call_sessions').select('status').in('status', [...CHAMADA_EM_CURSO]),
+        supabase.from('agents').select('status'),
+        supabase.from('call_sessions').select('duration_seconds, hold_time_seconds, status').gte('created_at', oneHourAgo),
+        supabase.from('queue_metrics_settings').select('service_level_threshold_seconds').limit(1).maybeSingle(),
+      ]);
       // Achado 201: a leitura do limiar era cega ? falha caia no padrao sem deixar rastro.
       if (settingsError) logger.warn('Falha ao ler o limiar de nivel de servico; usando o padrao', settingsError);
       const limiarSegundos = settingsRow?.service_level_threshold_seconds ?? LIMIAR_PADRAO_SEGUNDOS;

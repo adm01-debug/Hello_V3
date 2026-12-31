@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Sparkles, Radio, Headphones, MessageCircle, Keyboard } from 'lucide-react';
 import { toast } from 'sonner';
@@ -17,7 +17,12 @@ import { PhoneDialpad } from '@/components/dialer/phone/PhoneDialpad';
 import { PhoneCallScreen } from '@/components/dialer/phone/PhoneCallScreen';
 import { PhoneQuickAccess, type QuickAccessEntry } from '@/components/dialer/phone/PhoneQuickAccess';
 import { sanitizeDialInput, isDialable } from '@/components/dialer/phone/phone-utils';
-import { VoiceAssistantDialog } from '@/components/voice/VoiceAssistantDialog';
+// Achado 49: o dialogo de voz (631 linhas, com particulas, orbe e espectro)
+// so aparece sob clique. Carregado de forma estatica, ele entrava no pacote da
+// rota "/" - a mais usada do dia - e atrasava a primeira discagem.
+const VoiceAssistantDialog = lazy(() =>
+  import('@/components/voice/VoiceAssistantDialog').then((m) => ({ default: m.VoiceAssistantDialog })),
+);
 import { VoiceAssistantOrb } from '@/components/voice/VoiceAssistantOrb';
 import type { VoiceIntent } from '@/components/voice/voice-intent';
 import {
@@ -398,7 +403,11 @@ const PhoneDialer = () => {
         <VoiceAssistantOrb size={64} active={assistantOpen} />
       </button>
 
-      <VoiceAssistantDialog open={assistantOpen} onOpenChange={setAssistantOpen} onIntent={handleVoiceIntent} />
+      {assistantOpen && (
+        <Suspense fallback={null}>
+          <VoiceAssistantDialog open onOpenChange={setAssistantOpen} onIntent={handleVoiceIntent} />
+        </Suspense>
+      )}
       <AtalhosChamadaDialog open={atalhosOpen} onOpenChange={setAtalhosOpen} disponiveis={['atender', 'desligar', 'mudo']} />
 
       <Badge variant="outline" className="sr-only">
