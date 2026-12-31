@@ -47,7 +47,7 @@ export function TrunkMetricsTab() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <BarChart3 className="h-5 w-5 text-primary" />
+          <BarChart3 className="h-5 w-5 text-primary-text" />
           <h3 className="font-semibold">Métricas de Uso</h3>
         </div>
         <div className="flex gap-1">
@@ -65,7 +65,7 @@ export function TrunkMetricsTab() {
       </div>
 
       {isLoading ? (
-        <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>
+        <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin text-primary-text" /></div>
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -147,7 +147,7 @@ export function TrunkMetricsTab() {
                         </p>
                       </div>
                       {row.failover_calls > 0 && (
-                        <Badge variant="outline" className="bg-warning/10 text-warning border-warning/20 gap-1">
+                        <Badge variant="outline" className="bg-warning/10 text-warning-text border-warning/20 gap-1">
                           <Shuffle className="h-3 w-3" />
                           {row.failover_calls} failover{row.failover_calls > 1 ? 's' : ''} ({Math.round(row.failover_rate * 100)}%)
                         </Badge>

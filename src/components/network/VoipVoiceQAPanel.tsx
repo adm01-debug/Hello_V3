@@ -116,7 +116,7 @@ export const VoipVoiceQAPanel = () => {
     <Card className="glass-card border-primary/30">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-primary" />
+          <Sparkles className="h-5 w-5 text-primary-text" />
           Pergunte ao Diagnóstico VoIP
         </CardTitle>
         <CardDescription>

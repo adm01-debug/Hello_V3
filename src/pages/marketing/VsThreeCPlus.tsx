@@ -61,9 +61,9 @@ const rows: Row[] = [
 ];
 
 function Cell({ value }: { value: boolean | string }) {
-  if (value === true) return <CheckCircle2 className="mx-auto h-5 w-5 text-primary" />;
+  if (value === true) return <CheckCircle2 className="mx-auto h-5 w-5 text-primary-text" />;
   if (value === false) return <X className="mx-auto h-5 w-5 text-muted-foreground/50" />;
-  return <span className="text-xs font-medium text-warning">{value}</span>;
+  return <span className="text-xs font-medium text-warning-text">{value}</span>;
 }
 
 export default function VsThreeCPlus() {
@@ -76,7 +76,7 @@ export default function VsThreeCPlus() {
       description="Comparativo detalhado entre CallCenter Pro e 3C Plus: discador, omnichannel, inteligência de conversa, sales enablement, WFM, compliance e integrações."
     >
       <section className="container mx-auto px-4 py-16 text-center">
-        <Badge variant="outline" className="mb-4 border-primary/40 bg-primary/5 text-primary">
+        <Badge variant="outline" className="mb-4 border-primary/40 bg-primary/5 text-primary-text">
           Comparativo transparente
         </Badge>
         <h1 className="text-4xl font-bold md:text-5xl">
@@ -87,9 +87,9 @@ export default function VsThreeCPlus() {
         </p>
 
         <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-6 rounded-xl border border-primary/30 bg-primary/5 p-4">
-          <Trophy className="h-8 w-8 text-primary" />
+          <Trophy className="h-8 w-8 text-primary-text" />
           <div className="text-left">
-            <div className="text-2xl font-bold text-primary">{ourWins} recursos exclusivos</div>
+            <div className="text-2xl font-bold text-primary-text">{ourWins} recursos exclusivos</div>
             <div className="text-xs text-muted-foreground">que a 3C Plus não oferece hoje</div>
           </div>
         </div>
@@ -103,8 +103,8 @@ export default function VsThreeCPlus() {
                 <th className="px-6 py-4 text-left font-semibold">Recurso</th>
                 <th scope="col" aria-label="CallCenter Pro" className="w-40 px-6 py-4 text-center">
                   <div className="flex flex-col items-center gap-1">
-                    <span className="font-bold text-primary">CallCenter Pro</span>
-                    <Badge variant="outline" className="text-[10px] border-primary/40 text-primary">Nós</Badge>
+                    <span className="font-bold text-primary-text">CallCenter Pro</span>
+                    <Badge variant="outline" className="text-[10px] border-primary/40 text-primary-text">Nós</Badge>
                   </div>
                 </th>
                 <th scope="col" aria-label="3C Plus" className="w-40 px-6 py-4 text-center">
@@ -149,7 +149,7 @@ export default function VsThreeCPlus() {
 
       <section className="container mx-auto max-w-3xl px-4 py-12">
         <Card className="border-primary/30 p-8 text-center shadow-[0_0_40px_hsl(var(--primary)/0.15)]">
-          <Sparkles className="mx-auto mb-4 h-10 w-10 text-primary" />
+          <Sparkles className="mx-auto mb-4 h-10 w-10 text-primary-text" />
           <h2 className="text-2xl font-bold">Migração assistida, sem downtime</h2>
           <p className="mt-3 text-muted-foreground">
             Nosso time de onboarding importa seus contatos, filas e gravações da 3C Plus sem downtime.

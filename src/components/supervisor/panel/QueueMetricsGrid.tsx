@@ -18,7 +18,7 @@ function Metric({ label, value, icon, tooltip, tone = 'default' }: MetricProps) 
       : tone === 'warning'
         ? 'bg-warning/10 border-warning/30'
         : 'bg-accent/30';
-  const textCls = tone === 'destructive' ? 'text-destructive' : tone === 'warning' ? 'text-warning' : '';
+  const textCls = tone === 'destructive' ? 'text-destructive' : tone === 'warning' ? 'text-warning-text' : '';
   return (
     <TooltipProvider>
       <Tooltip>

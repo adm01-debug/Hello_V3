@@ -14,15 +14,15 @@ interface Props {
 
 function scoreColor(score: number | null): string {
   if (score === null) return 'text-muted-foreground';
-  if (score >= 80) return 'text-success';
-  if (score >= 60) return 'text-warning';
+  if (score >= 80) return 'text-success-text';
+  if (score >= 60) return 'text-warning-text';
   return 'text-destructive';
 }
 
 function scoreBadgeClass(score: number | null): string {
   if (score === null) return 'bg-muted/15 text-muted-foreground border-border/30';
-  if (score >= 80) return 'bg-success/15 text-success border-success/30';
-  if (score >= 60) return 'bg-warning/15 text-warning border-warning/30';
+  if (score >= 80) return 'bg-success/15 text-success-text border-success/30';
+  if (score >= 60) return 'bg-warning/15 text-warning-text border-warning/30';
   return 'bg-destructive/15 text-destructive border-destructive/30';
 }
 
@@ -175,7 +175,7 @@ export function VoipHealthScoreCard({ period = 'week' }: Props) {
               <p className="font-mono text-base flex items-center gap-1.5">
                 {data.sla.current_pct !== null ? `${data.sla.current_pct}%` : '—'}
                 {delta !== null && delta !== 0 && (
-                  <span className={cn('text-[10px] flex items-center gap-0.5', delta > 0 ? 'text-success' : 'text-destructive')}>
+                  <span className={cn('text-[10px] flex items-center gap-0.5', delta > 0 ? 'text-success-text' : 'text-destructive')}>
                     {delta > 0 ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
                     {Math.abs(delta).toFixed(1)}pp
                   </span>
@@ -188,7 +188,7 @@ export function VoipHealthScoreCard({ period = 'week' }: Props) {
             </div>
             <div>
               <p className="text-muted-foreground">Alertas pendentes</p>
-              <p className={cn('font-mono text-base', data.alerts.unacknowledged > 0 && 'text-warning')}>
+              <p className={cn('font-mono text-base', data.alerts.unacknowledged > 0 && 'text-warning-text')}>
                 {data.alerts.unacknowledged}
                 <span className="text-muted-foreground text-xs"> / {data.alerts.total}</span>
               </p>

@@ -90,7 +90,7 @@ export default function ResetPassword() {
   if (isValidSession === null) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background p-4">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -124,7 +124,7 @@ export default function ResetPassword() {
         <div className="w-full max-w-md space-y-8">
           <div className="flex flex-col items-center text-center">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-success/10 mb-4">
-              <CheckCircle className="h-8 w-8 text-success" />
+              <CheckCircle className="h-8 w-8 text-success-text" />
             </div>
             <h1 className="text-2xl font-bold tracking-tight">Senha Redefinida!</h1>
             <p className="text-muted-foreground mt-2">
@@ -149,7 +149,7 @@ export default function ResetPassword() {
       <div className="w-full max-w-md space-y-8">
         <div className="flex flex-col items-center text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 mb-4">
-            <Phone className="h-8 w-8 text-primary" />
+            <Phone className="h-8 w-8 text-primary-text" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">Redefinir Senha</h1>
           <p className="text-muted-foreground mt-2">
@@ -160,7 +160,7 @@ export default function ResetPassword() {
         <Card className="border-border/50">
           <CardHeader className="space-y-1">
             <CardTitle className="text-xl flex items-center gap-2">
-              <ShieldCheck className="h-5 w-5 text-primary" />
+              <ShieldCheck className="h-5 w-5 text-primary-text" />
               Nova Senha
             </CardTitle>
             <CardDescription>

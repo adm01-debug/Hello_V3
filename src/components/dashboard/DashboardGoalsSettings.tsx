@@ -46,7 +46,7 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
                   </div>
                   <div className="grid grid-cols-3 gap-4">
                     <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-meta-getmetricunit-formdata-">Meta ({getMetricUnit(formData.metric_type)})</Label><Input id="dashboardgoalssettings-meta-getmetricunit-formdata-" type="number" value={formData.target_value} onChange={(e) => setFormData({ ...formData, target_value: e.target.value })} placeholder="80" /></div>
-                    <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-aviso" className="text-warning">Aviso</Label><Input id="dashboardgoalssettings-aviso" type="number" value={formData.warning_threshold} onChange={(e) => setFormData({ ...formData, warning_threshold: e.target.value })} placeholder="75" /></div>
+                    <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-aviso" className="text-warning-text">Aviso</Label><Input id="dashboardgoalssettings-aviso" type="number" value={formData.warning_threshold} onChange={(e) => setFormData({ ...formData, warning_threshold: e.target.value })} placeholder="75" /></div>
                     <div className="space-y-2"><Label htmlFor="dashboardgoalssettings-critico" className="text-destructive">Crítico</Label><Input id="dashboardgoalssettings-critico" type="number" value={formData.critical_threshold} onChange={(e) => setFormData({ ...formData, critical_threshold: e.target.value })} placeholder="60" /></div>
                   </div>
                   <div className="space-y-3 pt-4 border-t">
@@ -73,8 +73,8 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
                       <div className="flex items-center gap-2 mb-2"><span className="font-medium">{goal.name}</span><Badge variant={goal.is_active ? 'default' : 'outline'}>{goal.is_active ? 'Ativa' : 'Inativa'}</Badge></div>
                       <div className="text-sm text-muted-foreground mb-2">{getMetricLabel(goal.metric_type)}</div>
                       <div className="flex items-center gap-4 text-sm">
-                        <div className="flex items-center gap-1"><CheckCircle className="h-4 w-4 text-success" /><span>Meta: {formatValue(goal.target_value, goal.metric_type)}</span></div>
-                        <div className="flex items-center gap-1"><AlertTriangle className="h-4 w-4 text-warning" /><span>Aviso: {formatValue(goal.warning_threshold, goal.metric_type)}</span></div>
+                        <div className="flex items-center gap-1"><CheckCircle className="h-4 w-4 text-success-text" /><span>Meta: {formatValue(goal.target_value, goal.metric_type)}</span></div>
+                        <div className="flex items-center gap-1"><AlertTriangle className="h-4 w-4 text-warning-text" /><span>Aviso: {formatValue(goal.warning_threshold, goal.metric_type)}</span></div>
                         <div className="flex items-center gap-1"><AlertCircle className="h-4 w-4 text-destructive" /><span>Crítico: {formatValue(goal.critical_threshold, goal.metric_type)}</span></div>
                       </div>
                     </div>

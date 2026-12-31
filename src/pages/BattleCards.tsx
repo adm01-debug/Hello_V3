@@ -184,7 +184,7 @@ export default function BattleCards() {
       {cards.length === 0 ? (
         <Card className="p-12 text-center border-2 border-dashed border-primary/30 bg-card/50 backdrop-blur-md shadow-[0_0_40px_hsl(var(--primary)/0.15)]">
           <div className="mx-auto w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 shadow-[0_0_30px_hsl(var(--primary)/0.4)]">
-            <Sparkles className="h-8 w-8 text-primary" />
+            <Sparkles className="h-8 w-8 text-primary-text" />
           </div>
           <h3 className="text-xl font-bold mb-2">Nenhum battle card ainda</h3>
           <p className="text-muted-foreground mb-6 max-w-md mx-auto">
@@ -214,8 +214,8 @@ export default function BattleCards() {
                   {kws.map((t) => <Badge key={t.id} variant="outline" className="text-xs">{t.keyword}</Badge>)}
                 </div>
                 <div className="text-xs space-y-1">
-                  <p><span className="text-success font-semibold">{c.our_strengths.length}</span> vantagens</p>
-                  <p><span className="text-primary font-semibold">{c.talking_points.length}</span> talking points</p>
+                  <p><span className="text-success-text font-semibold">{c.our_strengths.length}</span> vantagens</p>
+                  <p><span className="text-primary-text font-semibold">{c.talking_points.length}</span> talking points</p>
                 </div>
               </Card>
             );

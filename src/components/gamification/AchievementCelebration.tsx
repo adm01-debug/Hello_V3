@@ -131,7 +131,7 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
 
         {/* Sparkles decoration */}
         <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-          <Sparkles className="h-8 w-8 text-warning animate-pulse" />
+          <Sparkles className="h-8 w-8 text-warning-text animate-pulse" />
         </div>
 
         {/* Badge icon */}
@@ -161,9 +161,9 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
         {/* Title */}
         <div className="text-center space-y-2">
           <h2 id="achv-title" className="text-2xl font-bold flex items-center justify-center gap-2">
-            <Star className="h-5 w-5 text-warning fill-warning" />
+            <Star className="h-5 w-5 text-warning-text fill-warning" />
             Nova Conquista!
-            <Star className="h-5 w-5 text-warning fill-warning" />
+            <Star className="h-5 w-5 text-warning-text fill-warning" />
           </h2>
           
           <p className="text-lg text-muted-foreground">
@@ -172,7 +172,7 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
 
           {/* Badge name */}
           <div className="py-4">
-            <h3 className="text-xl font-bold text-primary">{badge.name}</h3>
+            <h3 className="text-xl font-bold text-primary-text">{badge.name}</h3>
             <p className="text-sm text-muted-foreground mt-1">{badge.description}</p>
           </div>
 
@@ -188,9 +188,9 @@ export function AchievementCelebration({ badge, agentName, onClose }: Achievemen
           {/* Tier badge */}
           <p className={cn(
             'text-sm font-medium capitalize mt-2',
-            badge.tier === 'bronze' && 'text-warning',
+            badge.tier === 'bronze' && 'text-warning-text',
             badge.tier === 'silver' && 'text-muted-foreground',
-            badge.tier === 'gold' && 'text-warning',
+            badge.tier === 'gold' && 'text-warning-text',
             badge.tier === 'platinum' && 'text-pending'
           )}>
             Badge {badge.tier}

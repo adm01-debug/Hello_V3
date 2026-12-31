@@ -64,7 +64,7 @@ export const ContactFilters = ({ contacts, value, onChange }: Props) => {
           <Filter className="h-4 w-4" />
           Filtros
           {activeCount > 0 && (
-            <Badge variant="secondary" className="ml-1 bg-primary/15 text-primary text-[10px]">
+            <Badge variant="secondary" className="ml-1 bg-primary/15 text-primary-text text-[10px]">
               {activeCount}
             </Badge>
           )}

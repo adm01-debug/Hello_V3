@@ -48,7 +48,7 @@ export function ChurnSignalsPanel() {
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center justify-between text-base">
               <span className="flex items-center gap-2">
-                <AlertTriangle className="h-4 w-4 text-warning" />
+                <AlertTriangle className="h-4 w-4 text-warning-text" />
                 {s.signal_type}
               </span>
               <Badge variant={SEVERITY_VARIANT[s.severity] ?? 'secondary'}>{s.severity}</Badge>

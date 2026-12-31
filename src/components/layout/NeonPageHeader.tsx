@@ -17,7 +17,7 @@ export function NeonPageHeader({ title, description, icon, actions, badge, class
         <div className="flex items-center gap-3">
           <h1 className="flex items-center gap-3 text-2xl sm:text-3xl font-bold tracking-tight text-gradient">
             {icon && (
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary shrink-0 shadow-[0_0_15px_hsl(var(--primary)/0.15)]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary-text shrink-0 shadow-[0_0_15px_hsl(var(--primary)/0.15)]">
                 {icon}
               </span>
             )}

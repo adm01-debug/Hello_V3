@@ -119,7 +119,7 @@ export function CoachingPanel() {
       {/* Header */}
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div className="flex items-center gap-3">
-          <Brain className="h-8 w-8 text-primary" />
+          <Brain className="h-8 w-8 text-primary-text" />
           <div>
             <h2 className="text-2xl font-bold">Coaching IA</h2>
             <p className="text-muted-foreground">Recomendações personalizadas de melhoria</p>
@@ -169,7 +169,7 @@ export function CoachingPanel() {
                 <p className="text-2xl font-bold">{pendingCount}</p>
               </div>
               <div className="p-2 rounded-full bg-warning/20">
-                <Lightbulb className="h-5 w-5 text-warning" />
+                <Lightbulb className="h-5 w-5 text-warning-text" />
               </div>
             </div>
           </CardContent>
@@ -197,7 +197,7 @@ export function CoachingPanel() {
                 <p className="text-2xl font-bold">{completedCount}</p>
               </div>
               <div className="p-2 rounded-full bg-success/20">
-                <CheckCircle2 className="h-5 w-5 text-success" />
+                <CheckCircle2 className="h-5 w-5 text-success-text" />
               </div>
             </div>
           </CardContent>
@@ -296,7 +296,7 @@ export function CoachingPanel() {
                         <ul className="space-y-1">
                           {rec.action_items.map((item, idx) => (
                             <li key={idx} className="flex items-start gap-2 text-sm">
-                              <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                              <CheckCircle2 className="h-4 w-4 text-primary-text mt-0.5 shrink-0" />
                               <span>{item}</span>
                             </li>
                           ))}

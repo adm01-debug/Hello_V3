@@ -3,11 +3,11 @@ import { cn } from '@/lib/utils';
 import type { BlfSummary } from '@/lib/blf';
 
 const ITEMS: Array<{ key: keyof BlfSummary; label: string; cls: string }> = [
-  { key: 'ringing', label: 'Chamando', cls: 'text-primary' },
-  { key: 'talking', label: 'Em chamada', cls: 'text-warning' },
+  { key: 'ringing', label: 'Chamando', cls: 'text-primary-text' },
+  { key: 'talking', label: 'Em chamada', cls: 'text-warning-text' },
   { key: 'hold', label: 'Em espera', cls: 'text-destructive' },
   { key: 'parked', label: 'Estacionadas', cls: 'text-accent-foreground' },
-  { key: 'available', label: 'Disponíveis', cls: 'text-success' },
+  { key: 'available', label: 'Disponíveis', cls: 'text-success-text' },
   { key: 'offline', label: 'Offline', cls: 'text-muted-foreground' },
 ];
 

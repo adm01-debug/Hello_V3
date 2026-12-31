@@ -34,7 +34,7 @@ export function FavoriteTagMenu({ entryName, currentTag, options, onSelect }: Fa
               : `Definir etiqueta para ${entryName}`
           }
         >
-          <Tag className={cn('h-4 w-4', currentTag ? 'text-primary' : 'text-muted-foreground')} />
+          <Tag className={cn('h-4 w-4', currentTag ? 'text-primary-text' : 'text-muted-foreground')} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-48">
@@ -44,7 +44,7 @@ export function FavoriteTagMenu({ entryName, currentTag, options, onSelect }: Fa
           <DropdownMenuItem
             key={option}
             onSelect={() => onSelect(option)}
-            className={cn(isSameTag(option, currentTag) && 'font-semibold text-primary')}
+            className={cn(isSameTag(option, currentTag) && 'font-semibold text-primary-text')}
           >
             {option}
           </DropdownMenuItem>
@@ -52,7 +52,7 @@ export function FavoriteTagMenu({ entryName, currentTag, options, onSelect }: Fa
         <DropdownMenuSeparator />
         <DropdownMenuItem
           onSelect={() => onSelect(null)}
-          className={cn(!currentTag && 'font-semibold text-primary')}
+          className={cn(!currentTag && 'font-semibold text-primary-text')}
         >
           {UNTAGGED_LABEL}
         </DropdownMenuItem>

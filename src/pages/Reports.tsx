@@ -128,7 +128,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
               <CardContent className="p-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10">
-                    <Phone className="h-5 w-5 text-primary" />
+                    <Phone className="h-5 w-5 text-primary-text" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Total Chamadas</p>
@@ -142,7 +142,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
               <CardContent className="p-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-success/10">
-                    <TrendingUp className="h-5 w-5 text-success" />
+                    <TrendingUp className="h-5 w-5 text-success-text" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Taxa Atendimento</p>
@@ -156,7 +156,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
               <CardContent className="p-4">
                 <div className="flex items-center gap-3">
                   <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-warning/10">
-                    <Clock className="h-5 w-5 text-warning" />
+                    <Clock className="h-5 w-5 text-warning-text" />
                   </div>
                   <div>
                     <p className="text-sm text-muted-foreground">Duração Média</p>

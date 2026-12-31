@@ -154,7 +154,7 @@ export default function Status() {
                   <CheckCircle2 className="h-4 w-4" /> Todos os sistemas operacionais
                 </Badge>
               ) : overallWarn ? (
-                <Badge variant="secondary" className="gap-2 border-warning/40 bg-warning/10 text-warning">
+                <Badge variant="secondary" className="gap-2 border-warning/40 bg-warning/10 text-warning-text">
                   <AlertTriangle className="h-4 w-4" /> Desempenho degradado
                 </Badge>
               ) : overallUnknown ? (
@@ -186,7 +186,7 @@ export default function Status() {
                     {svc.uptime === null ? (
                       <p className="text-2xl font-bold text-muted-foreground">Sem medição</p>
                     ) : (
-                      <p className="text-2xl font-bold text-primary">{svc.uptime.toFixed(2)}%</p>
+                      <p className="text-2xl font-bold text-primary-text">{svc.uptime.toFixed(2)}%</p>
                     )}
                     <p className="text-xs text-muted-foreground">
                       {svc.incidents === 0

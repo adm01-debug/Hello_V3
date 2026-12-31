@@ -221,7 +221,7 @@ export default function QRProvisioning() {
 
                 <div className="flex items-center justify-between rounded-lg border border-border p-3">
                   <div className="flex items-center gap-2">
-                    <Shield className="h-4 w-4 text-primary" />
+                    <Shield className="h-4 w-4 text-primary-text" />
                     <Label htmlFor="q-r-provisioning-1">SRTP (Criptografia de Mídia)</Label>
                   </div>
                   <Switch aria-label="SRTP (Criptografia de Mídia)"
@@ -303,9 +303,9 @@ export default function QRProvisioning() {
                 <CardContent className="flex items-center gap-4 p-6">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10">
                     {preset.srtp ? (
-                      <Shield className="h-6 w-6 text-primary" />
+                      <Shield className="h-6 w-6 text-primary-text" />
                     ) : (
-                      <Monitor className="h-6 w-6 text-primary" />
+                      <Monitor className="h-6 w-6 text-primary-text" />
                     )}
                   </div>
                   <div>

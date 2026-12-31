@@ -86,19 +86,19 @@ const formatTimer = (seconds: number) => {
             <div className="space-y-3">
               <div className="flex items-center justify-center">
                 <div className="h-16 w-16 rounded-full bg-primary/10 flex items-center justify-center animate-pulse">
-                  <Phone className="h-8 w-8 text-primary" />
+                  <Phone className="h-8 w-8 text-primary-text" />
                 </div>
               </div>
               <div>
                 <p className="font-semibold text-lg">{currentCall.name || 'Desconhecido'}</p>
                 <p className="text-sm text-muted-foreground font-mono">{currentCall.phone}</p>
               </div>
-              <div className="text-3xl font-mono font-bold text-primary">{formatTimer(callTimer)}</div>
+              <div className="text-3xl font-mono font-bold text-primary-text">{formatTimer(callTimer)}</div>
                <div className="flex flex-col items-center gap-2">
                  <Badge className="bg-success text-success-foreground">Em Chamada</Badge>
                  <div className="flex gap-2">
                    {isMuted && <Badge variant="outline" className="text-destructive border-destructive/50">Mudo</Badge>}
-                   {isOnHold && <Badge variant="outline" className="text-warning border-warning/50">Em Espera</Badge>}
+                   {isOnHold && <Badge variant="outline" className="text-warning-text border-warning/50">Em Espera</Badge>}
                  </div>
                  {audioError && (
                    <p role="alert" className="flex items-center justify-center gap-1 text-xs text-destructive">
@@ -166,7 +166,7 @@ const formatTimer = (seconds: number) => {
              <div className="space-y-2">
                <p className="text-sm font-medium">Resultado da Chamada:</p>
                <div className="grid grid-cols-2 gap-2">
-                 <Button size="sm" variant="outline" className="gap-1 text-success hover:bg-success/10" onClick={() => onCompleteCall('answered', notes)}>
+                 <Button size="sm" variant="outline" className="gap-1 text-success-text hover:bg-success/10" onClick={() => onCompleteCall('answered', notes)}>
                    <CheckCircle className="h-3 w-3" /> Atendida
                  </Button>
                  <Button size="sm" variant="outline" className="gap-1" onClick={() => onCompleteCall('no_answer', notes)}>
@@ -181,7 +181,7 @@ const formatTimer = (seconds: number) => {
                  <Button size="sm" variant="outline" className="gap-1 text-destructive hover:bg-destructive/10" onClick={() => onCompleteCall('wrong_number', notes)}>
                    <XCircle className="h-3 w-3" /> Número Errado
                  </Button>
-                 <Button size="sm" variant="outline" className="gap-1 text-primary hover:bg-primary/10" onClick={() => onCompleteCall('callback', notes)}>
+                 <Button size="sm" variant="outline" className="gap-1 text-primary-text hover:bg-primary/10" onClick={() => onCompleteCall('callback', notes)}>
                    <RotateCcw className="h-3 w-3" /> Retornar
                  </Button>
                </div>

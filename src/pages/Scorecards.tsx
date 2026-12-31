@@ -102,7 +102,7 @@ export default function Scorecards() {
   return (
     <div className="container mx-auto space-y-6 p-6">
       <div className="flex items-center gap-3">
-        <ClipboardCheck className="h-7 w-7 text-primary" />
+        <ClipboardCheck className="h-7 w-7 text-primary-text" />
         <div>
           <h1 className="text-2xl font-semibold">Avaliações de Chamada</h1>
           <p className="text-sm text-muted-foreground">

@@ -48,8 +48,8 @@ const getSentimentBadge = (sentiment: string | null | undefined) => {
   if (!sentiment) return null;
   return (
     <Badge variant="outline" className={cn('text-xs',
-      sentiment === 'positive' ? 'text-success border-success/50' :
-      sentiment === 'negative' ? 'text-destructive border-destructive/50' : 'text-warning border-warning/50'
+      sentiment === 'positive' ? 'text-success-text border-success/50' :
+      sentiment === 'negative' ? 'text-destructive border-destructive/50' : 'text-warning-text border-warning/50'
     )}>
       {sentiment === 'positive' ? <TrendingUp className="h-3 w-3 mr-1" /> :
        sentiment === 'negative' ? <TrendingDown className="h-3 w-3 mr-1" /> :
@@ -189,7 +189,7 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
                 <CardContent className="pt-4">
                   <div className="space-y-3">
                     <div className="flex items-start justify-between">
-                      <div><h4 className="font-medium text-sm text-primary mb-1">Resumo da Chamada</h4><p className="text-sm">{sessionSummary.summary}</p></div>
+                      <div><h4 className="font-medium text-sm text-primary-text mb-1">Resumo da Chamada</h4><p className="text-sm">{sessionSummary.summary}</p></div>
                       {getSentimentBadge(sessionSummary.overall_sentiment)}
                     </div>
                     {sessionSummary.main_topics && sessionSummary.main_topics.length > 0 && (
@@ -243,7 +243,7 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
                                  className={cn('max-w-[75%] rounded-lg px-4 py-3 text-left transition-colors hover:ring-2 hover:ring-primary/50', t.speaker === 'agent' ? 'bg-primary/10 border border-primary/20' : 'bg-warning/10 border border-warning/20')}
                                >
                                  <div className="flex items-center gap-2 mb-1">
-                                   <span className={cn('text-xs font-medium', t.speaker === 'agent' ? 'text-primary' : 'text-warning')}>{t.speaker === 'agent' ? 'Agente' : 'Cliente'}</span>
+                                   <span className={cn('text-xs font-medium', t.speaker === 'agent' ? 'text-primary-text' : 'text-warning-text')}>{t.speaker === 'agent' ? 'Agente' : 'Cliente'}</span>
                                    <span className="text-xs text-muted-foreground">{safeFormatDate(t.created_at, 'HH:mm:ss')}</span>
                                  </div>
                                  <p className="text-sm">{t.text}</p>
@@ -270,7 +270,7 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
                       <div key={a.id} className="rounded-lg border border-border p-4 space-y-3">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <Badge variant="outline" className={cn(a.sentiment === 'positive' ? 'text-success' : a.sentiment === 'negative' ? 'text-destructive' : 'text-warning')}>
+                            <Badge variant="outline" className={cn(a.sentiment === 'positive' ? 'text-success-text' : a.sentiment === 'negative' ? 'text-destructive' : 'text-warning-text')}>
                               {a.sentiment === 'positive' ? <TrendingUp className="h-3 w-3 mr-1" /> : a.sentiment === 'negative' ? <TrendingDown className="h-3 w-3 mr-1" /> : <Minus className="h-3 w-3 mr-1" />}{a.sentiment}
                             </Badge>
                             <Badge variant="secondary">{a.emotion}</Badge>
@@ -279,7 +279,7 @@ export function CallDetailDialog({ selectedSession, onClose, isLoadingDetails, s
                           <span className="text-xs text-muted-foreground">{safeFormatDate(a.created_at, 'HH:mm:ss')}</span>
                         </div>
                         {a.message_analyzed && <p className="text-sm text-muted-foreground italic">"{a.message_analyzed}"</p>}
-                        {a.suggestion && <div className="rounded-lg bg-primary/5 border border-primary/20 p-3"><p className="text-xs font-medium text-primary mb-1">Sugestão</p><p className="text-sm">{a.suggestion}</p></div>}
+                        {a.suggestion && <div className="rounded-lg bg-primary/5 border border-primary/20 p-3"><p className="text-xs font-medium text-primary-text mb-1">Sugestão</p><p className="text-sm">{a.suggestion}</p></div>}
                         {a.risk_alert && <div className="rounded-lg bg-destructive/5 border border-destructive/20 p-3"><p className="text-xs font-medium text-destructive mb-1">Alerta de Risco</p><p className="text-sm">{a.risk_alert}</p></div>}
                       </div>
                     ))}

@@ -36,8 +36,8 @@ const getStatusColor = (status: string) => {
 
 const getQueueStatusColor = (status: string) => {
   switch (status) {
-    case 'completed': return 'bg-success/10 text-success';
-    case 'dialing': return 'bg-primary/10 text-primary';
+    case 'completed': return 'bg-success/10 text-success-text';
+    case 'dialing': return 'bg-primary/10 text-primary-text';
     case 'pending': return 'bg-muted text-muted-foreground';
     default: return 'bg-secondary text-secondary-foreground';
   }
@@ -45,12 +45,12 @@ const getQueueStatusColor = (status: string) => {
 
 const getResultIcon = (result: string | null) => {
   switch (result) {
-    case 'answered': return <CheckCircle className="h-4 w-4 text-success" />;
-    case 'no_answer': return <PhoneMissed className="h-4 w-4 text-warning" />;
-    case 'busy': return <PhoneOff className="h-4 w-4 text-warning" />;
+    case 'answered': return <CheckCircle className="h-4 w-4 text-success-text" />;
+    case 'no_answer': return <PhoneMissed className="h-4 w-4 text-warning-text" />;
+    case 'busy': return <PhoneOff className="h-4 w-4 text-warning-text" />;
     case 'voicemail': return <Voicemail className="h-4 w-4 text-muted-foreground" />;
     case 'wrong_number': return <XCircle className="h-4 w-4 text-destructive" />;
-    case 'callback': return <RotateCcw className="h-4 w-4 text-primary" />;
+    case 'callback': return <RotateCcw className="h-4 w-4 text-primary-text" />;
     default: return null;
   }
 };
@@ -144,7 +144,7 @@ export function PredictiveDialerPanel() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2"><Phone className="h-6 w-6 text-primary" />Discador Preditivo</h2>
+          <h2 className="text-2xl font-bold tracking-tight flex items-center gap-2"><Phone className="h-6 w-6 text-primary-text" />Discador Preditivo</h2>
           <p className="text-muted-foreground">Gerencie campanhas e fila de discagem automática</p>
         </div>
          <div className="flex items-center gap-2">
@@ -158,9 +158,9 @@ export function PredictiveDialerPanel() {
           <Select value={selectedCampaignId} onValueChange={setSelectedCampaignId}><SelectTrigger><SelectValue placeholder="Selecione uma campanha" /></SelectTrigger><SelectContent>{campaigns.map(c => (<SelectItem key={c.id} value={c.id}><div className="flex items-center gap-2"><span>{c.name}</span><Badge className={`text-xs ${getStatusColor(c.status)}`}>{c.status === 'active' ? 'Ativa' : c.status === 'paused' ? 'Pausada' : 'Concluída'}</Badge></div></SelectItem>))}</SelectContent></Select>
         </CardContent></Card>
         {selectedCampaign && (<>
-          <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Progresso</p><p className="text-2xl font-bold">{getProgressPercent(selectedCampaign)}%</p></div><Target className="h-8 w-8 text-primary opacity-50" /></div><Progress value={getProgressPercent(selectedCampaign)} className="mt-2" /><p className="text-xs text-muted-foreground mt-1">{selectedCampaign.completed_contacts}/{selectedCampaign.total_contacts} contatos</p></CardContent></Card>
-          <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Taxa de Sucesso</p><p className="text-2xl font-bold">{getSuccessRate(selectedCampaign)}%</p></div><TrendingUp className="h-8 w-8 text-success opacity-50" /></div><p className="text-xs text-muted-foreground mt-2">{selectedCampaign.successful_contacts} atendidas</p></CardContent></Card>
-          <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Na Fila</p><p className="text-2xl font-bold">{pendingQueue.length}</p></div><Users className="h-8 w-8 text-warning opacity-50" /></div><p className="text-xs text-muted-foreground mt-2">contatos pendentes</p></CardContent></Card>
+          <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Progresso</p><p className="text-2xl font-bold">{getProgressPercent(selectedCampaign)}%</p></div><Target className="h-8 w-8 text-primary-text opacity-50" /></div><Progress value={getProgressPercent(selectedCampaign)} className="mt-2" /><p className="text-xs text-muted-foreground mt-1">{selectedCampaign.completed_contacts}/{selectedCampaign.total_contacts} contatos</p></CardContent></Card>
+          <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Taxa de Sucesso</p><p className="text-2xl font-bold">{getSuccessRate(selectedCampaign)}%</p></div><TrendingUp className="h-8 w-8 text-success-text opacity-50" /></div><p className="text-xs text-muted-foreground mt-2">{selectedCampaign.successful_contacts} atendidas</p></CardContent></Card>
+          <Card><CardContent className="pt-6"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Na Fila</p><p className="text-2xl font-bold">{pendingQueue.length}</p></div><Users className="h-8 w-8 text-warning-text opacity-50" /></div><p className="text-xs text-muted-foreground mt-2">contatos pendentes</p></CardContent></Card>
         </>)}
       </div>
 

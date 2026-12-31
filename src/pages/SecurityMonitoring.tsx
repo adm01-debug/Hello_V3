@@ -32,9 +32,9 @@ const SecurityMonitoring = () => {
   const getActionIcon = (action: string) => {
     switch (action) {
       case 'view': return <Eye className="h-4 w-4 text-info" />;
-      case 'export': return <Download className="h-4 w-4 text-warning" />;
-      case 'download': return <Download className="h-4 w-4 text-success" />;
-      case 'create': return <FileText className="h-4 w-4 text-success" />;
+      case 'export': return <Download className="h-4 w-4 text-warning-text" />;
+      case 'download': return <Download className="h-4 w-4 text-success-text" />;
+      case 'create': return <FileText className="h-4 w-4 text-success-text" />;
       case 'update': return <FileText className="h-4 w-4 text-info" />;
       case 'delete': return <XCircle className="h-4 w-4 text-destructive" />;
       default: return <Activity className="h-4 w-4 text-muted-foreground" />;
@@ -44,7 +44,7 @@ const SecurityMonitoring = () => {
   const getSeverityColor = (severity: string) => {
     switch (severity) {
       case 'critical': return 'bg-destructive/10 text-destructive border-destructive/20';
-      case 'warning': return 'bg-warning/10 text-warning border-warning/20';
+      case 'warning': return 'bg-warning/10 text-warning-text border-warning/20';
       case 'info': return 'bg-info/10 text-info border-info/20';
       default: return 'bg-muted text-muted-foreground';
     }
@@ -157,7 +157,7 @@ const SecurityMonitoring = () => {
                     <div key={alert.id} className={`p-4 rounded-lg border ${alert.is_resolved ? 'bg-muted/50 opacity-60' : alert.severity === 'critical' ? 'border-destructive/50 bg-destructive/5' : 'border-warning/50 bg-warning/5'}`}>
                       <div className="flex items-start justify-between">
                         <div className="flex items-start gap-3">
-                          {alert.is_resolved ? <CheckCircle2 className="h-5 w-5 text-success mt-0.5" /> : alert.severity === 'critical' ? <XCircle className="h-5 w-5 text-destructive mt-0.5" /> : <AlertTriangle className="h-5 w-5 text-warning mt-0.5" />}
+                          {alert.is_resolved ? <CheckCircle2 className="h-5 w-5 text-success-text mt-0.5" /> : alert.severity === 'critical' ? <XCircle className="h-5 w-5 text-destructive mt-0.5" /> : <AlertTriangle className="h-5 w-5 text-warning-text mt-0.5" />}
                           <div>
                             <div className="flex items-center gap-2"><h4 className="font-medium">{alert.title}</h4><Badge className={getSeverityColor(alert.severity)}>{alert.severity}</Badge></div>
                             <p className="text-sm text-muted-foreground mt-1">{alert.description}</p>

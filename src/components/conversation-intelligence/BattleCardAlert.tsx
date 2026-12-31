@@ -71,10 +71,10 @@ export function BattleCardAlert({ card, onDismiss, callSessionId, agentName, aut
       )}>
         <div className="flex items-center gap-3 px-4 py-3 border-b border-warning/30 bg-warning/10">
           <div className="rounded-lg bg-warning/20 p-2 shadow-[0_0_15px_hsl(var(--warning)/0.5)]">
-            <Swords className="h-4 w-4 text-warning" />
+            <Swords className="h-4 w-4 text-warning-text" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[10px] uppercase tracking-widest text-warning font-bold">Concorrente detectado</p>
+            <p className="text-[10px] uppercase tracking-widest text-warning-text font-bold">Concorrente detectado</p>
             <h4 className="text-sm font-bold text-foreground truncate">{card.competitor_name}</h4>
           </div>
           <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onDismiss} aria-label="Fechar">
@@ -85,13 +85,13 @@ export function BattleCardAlert({ card, onDismiss, callSessionId, agentName, aut
         <div className="p-4 space-y-3 max-h-[60vh] overflow-y-auto">
           {card.our_strengths.length > 0 && (
             <section>
-              <p className="text-xs font-semibold text-success mb-1.5 flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-success-text mb-1.5 flex items-center gap-1.5">
                 <Check className="h-3.5 w-3.5" />Nossas vantagens
               </p>
               <ul className="space-y-1">
                 {card.our_strengths.slice(0, 4).map((s, i) => (
                   <li key={i} className="flex items-start gap-1.5 text-sm">
-                    <span className="text-success mt-1">•</span>
+                    <span className="text-success-text mt-1">•</span>
                     <span>{s}</span>
                   </li>
                 ))}
@@ -101,7 +101,7 @@ export function BattleCardAlert({ card, onDismiss, callSessionId, agentName, aut
 
           {card.talking_points.length > 0 && (
             <section>
-              <p className="text-xs font-semibold text-primary mb-1.5 flex items-center gap-1.5">
+              <p className="text-xs font-semibold text-primary-text mb-1.5 flex items-center gap-1.5">
                 <AlertCircle className="h-3.5 w-3.5" />Pontos a destacar
               </p>
               <ul className="space-y-1">

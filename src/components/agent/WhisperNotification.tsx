@@ -196,7 +196,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
         >
           <div className="flex items-center gap-2">
             <div className="p-1.5 rounded-full bg-primary/20 animate-pulse">
-              <Headphones className="h-4 w-4 text-primary" />
+              <Headphones className="h-4 w-4 text-primary-text" />
             </div>
             <div>
               <span className="font-medium text-sm">Whisper do Supervisor</span>
@@ -231,7 +231,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
             <div className="p-3 bg-primary/5 rounded-lg border border-primary/20 mb-2">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
-                  <Volume2 className="h-4 w-4 text-primary" />
+                  <Volume2 className="h-4 w-4 text-primary-text" />
                   <span className="text-xs text-muted-foreground">
                     {latestWhisper.supervisor_name} • {formatTime(latestWhisper.created_at)}
                   </span>
@@ -242,7 +242,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
                   className="h-6 w-6"
                   onClick={() => markAsRead(latestWhisper.id)}
                 >
-                  <Check className="h-4 w-4 text-success" />
+                  <Check className="h-4 w-4 text-success-text" />
                 </Button>
               </div>
               <p className="text-sm font-medium">{latestWhisper.message}</p>
@@ -268,7 +268,7 @@ export const WhisperNotification = ({ agentName }: WhisperNotificationProps) => 
                         className="h-5 w-5"
                         onClick={() => markAsRead(whisper.id)}
                       >
-                        <Check className="h-3 w-3 text-success" />
+                        <Check className="h-3 w-3 text-success-text" />
                       </Button>
                     </div>
                     <p className="text-xs">{whisper.message}</p>

@@ -68,7 +68,7 @@ export default function SloDashboard() {
     <div className="container mx-auto p-6 space-y-6">
       <header>
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Gauge className="h-6 w-6 text-primary" />
+          <Gauge className="h-6 w-6 text-primary-text" />
           SLO Dashboard
         </h1>
         <p className="text-sm text-muted-foreground mt-1">

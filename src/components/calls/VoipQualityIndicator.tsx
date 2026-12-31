@@ -17,9 +17,9 @@ export function VoipQualityIndicator({ pc, callSessionId }: VoipQualityIndicator
   if (quality.label === 'unknown') return null;
 
   const config = {
-    excellent: { label: 'Excelente', color: 'text-success', bg: 'bg-success/10', icon: Signal },
+    excellent: { label: 'Excelente', color: 'text-success-text', bg: 'bg-success/10', icon: Signal },
     good: { label: 'Boa', color: 'text-info', bg: 'bg-info/10', icon: Signal },
-    fair: { label: 'Instável', color: 'text-warning', bg: 'bg-warning/10', icon: Activity },
+    fair: { label: 'Instável', color: 'text-warning-text', bg: 'bg-warning/10', icon: Activity },
     poor: { label: 'Crítica', color: 'text-destructive', bg: 'bg-destructive/10', icon: Zap },
     unknown: { label: 'Desconhecida', color: 'text-muted-foreground', bg: 'bg-muted', icon: Activity },
   };

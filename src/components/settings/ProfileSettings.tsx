@@ -39,7 +39,7 @@
    if (isLoading) {
      return (
        <div className="flex justify-center p-8">
-         <Loader2 className="h-8 w-8 animate-spin text-primary" />
+         <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
        </div>
      );
    }
@@ -52,7 +52,7 @@
        </CardHeader>
        <CardContent className="space-y-6">
          <div className="flex items-center gap-6">
-           <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-2xl font-bold text-primary">
+           <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-2xl font-bold text-primary-text">
              {signedUrl ? (
                <img src={signedUrl} alt="Sua foto de perfil" className="h-full w-full object-cover" />
              ) : name ? (

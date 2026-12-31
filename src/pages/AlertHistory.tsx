@@ -24,14 +24,14 @@ const SEVERITY_COLORS = {
 const getSeverityIcon = (severity: string) => {
   switch (severity) {
     case 'critical': return <AlertCircle className="h-4 w-4 text-destructive" />;
-    case 'warning': return <AlertTriangle className="h-4 w-4 text-warning" />;
-    default: return <Info className="h-4 w-4 text-primary" />;
+    case 'warning': return <AlertTriangle className="h-4 w-4 text-warning-text" />;
+    default: return <Info className="h-4 w-4 text-primary-text" />;
   }
 };
 
 const getSeverityBadge = (severity: string) => {
   const variants: Record<string, 'destructive' | 'outline' | 'default'> = { critical: 'destructive', warning: 'outline', info: 'default' };
-  return <Badge variant={variants[severity] || 'default'} className={severity === 'warning' ? 'border-warning text-warning' : ''}>{severity === 'critical' ? 'Crítico' : severity === 'warning' ? 'Aviso' : 'Info'}</Badge>;
+  return <Badge variant={variants[severity] || 'default'} className={severity === 'warning' ? 'border-warning text-warning-text' : ''}>{severity === 'critical' ? 'Crítico' : severity === 'warning' ? 'Aviso' : 'Info'}</Badge>;
 };
 
 const AlertHistory = () => {
@@ -58,11 +58,11 @@ const AlertHistory = () => {
       />
 
       <div className="grid gap-4 md:grid-cols-5">
-        <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Total de Alertas</p><p className="text-2xl font-bold">{stats.total}</p></div><BarChart3 className="h-8 w-8 text-primary" /></div></CardContent></Card>
+        <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Total de Alertas</p><p className="text-2xl font-bold">{stats.total}</p></div><BarChart3 className="h-8 w-8 text-primary-text" /></div></CardContent></Card>
         <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Críticos</p><p className="text-2xl font-bold text-destructive">{stats.critical}</p></div><AlertCircle className="h-8 w-8 text-destructive" /></div></CardContent></Card>
-        <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Avisos</p><p className="text-2xl font-bold text-warning">{stats.warning}</p></div><AlertTriangle className="h-8 w-8 text-warning" /></div></CardContent></Card>
-        <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Informativos</p><p className="text-2xl font-bold text-primary">{stats.info}</p></div><Info className="h-8 w-8 text-primary" /></div></CardContent></Card>
-        <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Taxa de Leitura</p><p className="text-2xl font-bold">{stats.readRate.toFixed(0)}%</p></div><CheckCircle className="h-8 w-8 text-success" /></div></CardContent></Card>
+        <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Avisos</p><p className="text-2xl font-bold text-warning-text">{stats.warning}</p></div><AlertTriangle className="h-8 w-8 text-warning-text" /></div></CardContent></Card>
+        <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Informativos</p><p className="text-2xl font-bold text-primary-text">{stats.info}</p></div><Info className="h-8 w-8 text-primary-text" /></div></CardContent></Card>
+        <Card className="glass"><CardContent className="p-4"><div className="flex items-center justify-between"><div><p className="text-sm text-muted-foreground">Taxa de Leitura</p><p className="text-2xl font-bold">{stats.readRate.toFixed(0)}%</p></div><CheckCircle className="h-8 w-8 text-success-text" /></div></CardContent></Card>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
@@ -115,7 +115,7 @@ const AlertHistory = () => {
                   <div key={alert.id} className={`flex items-start gap-4 p-4 rounded-lg border transition-colors ${alert.is_read ? 'bg-muted/30' : 'bg-card'}`}>
                     <div className="mt-1">{getSeverityIcon(alert.severity)}</div>
                     <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-1"><span className="font-medium truncate">{alert.title}</span>{getSeverityBadge(alert.severity)}<Badge variant="outline" className="text-xs">{alert.alert_type}</Badge>{alert.is_read && <CheckCircle className="h-4 w-4 text-success" />}</div>
+                      <div className="flex items-center gap-2 mb-1"><span className="font-medium truncate">{alert.title}</span>{getSeverityBadge(alert.severity)}<Badge variant="outline" className="text-xs">{alert.alert_type}</Badge>{alert.is_read && <CheckCircle className="h-4 w-4 text-success-text" />}</div>
                       <p className="text-sm text-muted-foreground truncate">{alert.message}</p>
                       <div className="flex items-center gap-2 mt-2 text-xs text-muted-foreground"><Clock className="h-3 w-3" />{safeFormatDatePtBR(alert.created_at, "dd/MM/yyyy 'às' HH:mm")}</div>
                     </div>

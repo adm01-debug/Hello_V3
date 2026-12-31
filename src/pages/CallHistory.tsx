@@ -104,7 +104,7 @@ export default function CallHistory() {
            <Card variant="neon-interactive">
              <CardContent className="p-4">
                <p className="text-xs uppercase tracking-wider text-muted-foreground">Atendidas</p>
-               <p className="text-2xl font-bold text-success">{stats.completed}</p>
+               <p className="text-2xl font-bold text-success-text">{stats.completed}</p>
              </CardContent>
            </Card>
            <Card variant="neon-interactive">
@@ -164,8 +164,8 @@ export default function CallHistory() {
                     <SelectTrigger id="pages-callhistory-161"><SelectValue placeholder="Selecionar sentimento" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">Todos</SelectItem>
-                      <SelectItem value="positive"><span className="flex items-center gap-2"><TrendingUp className="h-3 w-3 text-success" /> Positivo</span></SelectItem>
-                      <SelectItem value="neutral"><span className="flex items-center gap-2"><Minus className="h-3 w-3 text-warning" /> Neutro</span></SelectItem>
+                      <SelectItem value="positive"><span className="flex items-center gap-2"><TrendingUp className="h-3 w-3 text-success-text" /> Positivo</span></SelectItem>
+                      <SelectItem value="neutral"><span className="flex items-center gap-2"><Minus className="h-3 w-3 text-warning-text" /> Neutro</span></SelectItem>
                       <SelectItem value="negative"><span className="flex items-center gap-2"><TrendingDown className="h-3 w-3 text-destructive" /> Negativo</span></SelectItem>
                     </SelectContent>
                   </Select>

@@ -32,7 +32,7 @@ export function QualityAlertsSummaryCard() {
       <CardHeader className="flex flex-row items-start justify-between gap-3 flex-wrap">
         <div>
           <CardTitle className="flex items-center gap-2">
-            <BarChart3 className="h-5 w-5 text-primary" />
+            <BarChart3 className="h-5 w-5 text-primary-text" />
             Resumo de Alertas de Qualidade
           </CardTitle>
           <CardDescription>Agregado por período — complementa a lista de alertas abaixo</CardDescription>
@@ -66,7 +66,7 @@ export function QualityAlertsSummaryCard() {
               </div>
               <div className="rounded-lg border border-border/40 p-3">
                 <p className="text-xs text-muted-foreground">Não lidos</p>
-                <p className={`text-2xl font-mono ${data.unacknowledged > 0 ? 'text-warning' : ''}`}>
+                <p className={`text-2xl font-mono ${data.unacknowledged > 0 ? 'text-warning-text' : ''}`}>
                   {data.unacknowledged}
                 </p>
               </div>

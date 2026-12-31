@@ -67,7 +67,7 @@ export default function SLAPolicies() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
             <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Compliance 7d</div>
-            <div className="text-3xl font-bold text-success">{compliance.compliancePct}%</div>
+            <div className="text-3xl font-bold text-success-text">{compliance.compliancePct}%</div>
           </Card>
           <Card className="p-4 bg-card/50 backdrop-blur border-primary/20">
             <div className="text-xs uppercase tracking-wider text-muted-foreground mb-1">Conversas analisadas</div>
@@ -127,7 +127,7 @@ export default function SLAPolicies() {
                     <Badge variant="outline">{p.channel}</Badge>
                     <Badge variant="secondary">{p.priority}</Badge>
                     {p.is_active ? (
-                      <Badge className="bg-success/20 text-success gap-1">
+                      <Badge className="bg-success/20 text-success-text gap-1">
                         <CheckCircle2 className="h-3 w-3" /> Ativa
                       </Badge>
                     ) : (

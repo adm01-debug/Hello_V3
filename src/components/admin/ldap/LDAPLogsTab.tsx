@@ -6,8 +6,8 @@ import type { SyncLog } from './types';
 import { safeToLocaleString } from "@/lib/safe-date";
 function statusIcon(status: SyncLog['status']) {
   switch (status) {
-    case 'success': return <CheckCircle2 className="h-4 w-4 text-success" />;
-    case 'partial': return <AlertTriangle className="h-4 w-4 text-warning" />;
+    case 'success': return <CheckCircle2 className="h-4 w-4 text-success-text" />;
+    case 'partial': return <AlertTriangle className="h-4 w-4 text-warning-text" />;
     case 'error': return <XCircle className="h-4 w-4 text-destructive" />;
     default: return <XCircle className="h-4 w-4 text-destructive" />;
   }

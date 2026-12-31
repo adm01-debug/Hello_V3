@@ -25,8 +25,8 @@ const getSentimentBadge = (sentiment: string | null | undefined) => {
   if (!sentiment) return null;
   return (
     <Badge variant="outline" className={cn('text-xs',
-      sentiment === 'positive' ? 'text-success border-success/50' :
-      sentiment === 'negative' ? 'text-destructive border-destructive/50' : 'text-warning border-warning/50'
+      sentiment === 'positive' ? 'text-success-text border-success/50' :
+      sentiment === 'negative' ? 'text-destructive border-destructive/50' : 'text-warning-text border-warning/50'
     )}>
       {sentiment === 'positive' ? <TrendingUp className="h-3 w-3 mr-1" /> :
        sentiment === 'negative' ? <TrendingDown className="h-3 w-3 mr-1" /> :
@@ -48,14 +48,14 @@ export function CallSessionsList({ sessions, isLoading, error, activeFiltersCoun
       <div className="flex items-center gap-4">
         <div className={cn(
           'flex h-10 w-10 items-center justify-center rounded-full relative',
-          session.status === 'completed' ? 'bg-success/10 text-success' : 'bg-warning/10 text-warning'
+          session.status === 'completed' ? 'bg-success/10 text-success-text' : 'bg-warning/10 text-warning-text'
         )}>
           <Phone className="h-5 w-5" />
           <div className="absolute -top-1 -right-1 bg-background rounded-full border border-border p-0.5">
             {session.direction === 'outbound' ? (
-              <ArrowUpRight className="h-3 w-3 text-primary" />
+              <ArrowUpRight className="h-3 w-3 text-primary-text" />
             ) : (
-              <ArrowDownLeft className="h-3 w-3 text-success" />
+              <ArrowDownLeft className="h-3 w-3 text-success-text" />
             )}
           </div>
         </div>

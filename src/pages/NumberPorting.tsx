@@ -50,7 +50,7 @@ export default function NumberPorting() {
   const statusConfig: Record<string, { icon: React.ComponentType<{ className?: string }>; color: string }> = {
     pending: { icon: Clock, color: 'text-amber-500' },
     processing: { icon: Loader2, color: 'text-blue-500' },
-    completed: { icon: CheckCircle2, color: 'text-success' },
+    completed: { icon: CheckCircle2, color: 'text-success-text' },
     rejected: { icon: XCircle, color: 'text-destructive' },
   };
 

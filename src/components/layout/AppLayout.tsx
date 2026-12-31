@@ -57,7 +57,7 @@ interface AppLayoutProps {
           {/* Header — glass morphism */}
           <header className="sticky top-0 z-40 flex h-16 min-w-0 items-center justify-between gap-2 border-b border-border/30 px-4 md:px-6 glass">
             <div className="flex min-w-0 flex-1 items-center gap-2 md:gap-4">
-              <SidebarTrigger className="-ml-2 text-muted-foreground hover:text-primary transition-colors" />
+              <SidebarTrigger className="-ml-2 text-muted-foreground hover:text-primary-text transition-colors" />
               
               {/* Back button */}
               <BackButton />

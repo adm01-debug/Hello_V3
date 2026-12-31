@@ -19,8 +19,8 @@ const QueueMetricsDashboard = () => {
 
   const getStatusIcon = (status: 'ok' | 'warning' | 'critical') => {
     switch (status) {
-      case 'ok': return <CheckCircle className="h-5 w-5 text-success" />;
-      case 'warning': return <AlertTriangle className="h-5 w-5 text-warning" />;
+      case 'ok': return <CheckCircle className="h-5 w-5 text-success-text" />;
+      case 'warning': return <AlertTriangle className="h-5 w-5 text-warning-text" />;
       case 'critical': return <AlertCircle className="h-5 w-5 text-destructive" />;
     }
   };

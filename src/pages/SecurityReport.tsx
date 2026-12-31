@@ -16,8 +16,8 @@ import { securityFeatures, securityDecisions } from '@/lib/security-report-data'
 
 const getStatusIcon = (status: string) => {
   switch (status) {
-    case "implemented": return <CheckCircle2 className="h-5 w-5 text-success" />;
-    case "partial": return <AlertTriangle className="h-5 w-5 text-warning" />;
+    case "implemented": return <CheckCircle2 className="h-5 w-5 text-success-text" />;
+    case "partial": return <AlertTriangle className="h-5 w-5 text-warning-text" />;
     case "pending": return <Info className="h-5 w-5 text-info" />;
     default: return null;
   }
@@ -25,8 +25,8 @@ const getStatusIcon = (status: string) => {
 
 const getStatusBadge = (status: string) => {
   switch (status) {
-    case "implemented": return <Badge className="bg-success/10 text-success border-success/20">Implementado</Badge>;
-    case "partial": return <Badge className="bg-warning/10 text-warning border-warning/20">Parcial</Badge>;
+    case "implemented": return <Badge className="bg-success/10 text-success-text border-success/20">Implementado</Badge>;
+    case "partial": return <Badge className="bg-warning/10 text-warning-text border-warning/20">Parcial</Badge>;
     case "pending": return <Badge className="bg-info/10 text-info border-info/20">Pendente</Badge>;
     default: return null;
   }
@@ -106,8 +106,8 @@ const SecurityReport = () => {
         <CardContent>
           <div className="grid gap-4 md:grid-cols-3">
             <div className="border rounded-lg p-4 bg-destructive/5 border-destructive/20"><h4 className="font-medium flex items-center gap-2 text-destructive"><Shield className="h-4 w-4" />Admin</h4><ul className="mt-2 space-y-1 text-sm"><li>• Acesso total a todos os dados</li><li>• Visualização de audit logs</li><li>• Gestão de usuários e roles</li><li>• Configurações do sistema</li><li>• Relatórios de segurança</li></ul></div>
-            <div className="border rounded-lg p-4 bg-warning/5 border-warning/20"><h4 className="font-medium flex items-center gap-2 text-warning"><Eye className="h-4 w-4" />Supervisor</h4><ul className="mt-2 space-y-1 text-sm"><li>• Visualização de todos os dados operacionais</li><li>• Gestão de agentes e equipes</li><li>• Coaching e recomendações</li><li>• Criação de contatos e callbacks</li><li>• Relatórios de desempenho</li></ul></div>
-            <div className="border rounded-lg p-4 bg-success/5 border-success/20"><h4 className="font-medium flex items-center gap-2 text-success"><Users className="h-4 w-4" />Agent</h4><ul className="mt-2 space-y-1 text-sm"><li>• Apenas dados das próprias chamadas</li><li>• Contatos com histórico de interação</li><li>• Callbacks atribuídos</li><li>• Próprias estatísticas e badges</li><li>• Coaching recebido</li></ul></div>
+            <div className="border rounded-lg p-4 bg-warning/5 border-warning/20"><h4 className="font-medium flex items-center gap-2 text-warning-text"><Eye className="h-4 w-4" />Supervisor</h4><ul className="mt-2 space-y-1 text-sm"><li>• Visualização de todos os dados operacionais</li><li>• Gestão de agentes e equipes</li><li>• Coaching e recomendações</li><li>• Criação de contatos e callbacks</li><li>• Relatórios de desempenho</li></ul></div>
+            <div className="border rounded-lg p-4 bg-success/5 border-success/20"><h4 className="font-medium flex items-center gap-2 text-success-text"><Users className="h-4 w-4" />Agent</h4><ul className="mt-2 space-y-1 text-sm"><li>• Apenas dados das próprias chamadas</li><li>• Contatos com histórico de interação</li><li>• Callbacks atribuídos</li><li>• Próprias estatísticas e badges</li><li>• Coaching recebido</li></ul></div>
           </div>
         </CardContent>
       </Card>
@@ -134,10 +134,10 @@ const SecurityReport = () => {
       </Card>
 
       <Card className="border-warning/30 bg-warning/5">
-        <CardHeader><CardTitle className="flex items-center gap-2 text-warning"><ShieldAlert className="h-5 w-5" />Recomendações Pendentes</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2 text-warning-text"><ShieldAlert className="h-5 w-5" />Recomendações Pendentes</CardTitle></CardHeader>
         <CardContent>
           <ul className="space-y-2">
-            <li className="flex items-start gap-2"><AlertTriangle className="h-4 w-4 text-warning mt-0.5" /><span>Ativar Leaked Password Protection no painel do Cloud</span></li>
+            <li className="flex items-start gap-2"><AlertTriangle className="h-4 w-4 text-warning-text mt-0.5" /><span>Ativar Leaked Password Protection no painel do Cloud</span></li>
             <li className="flex items-start gap-2"><Info className="h-4 w-4 text-info mt-0.5" /><span>Configurar alertas automáticos para padrões suspeitos de acesso</span></li>
             <li className="flex items-start gap-2"><Info className="h-4 w-4 text-info mt-0.5" /><span>Implementar expiração temporal de acesso para ex-funcionários</span></li>
           </ul>

@@ -86,7 +86,7 @@ export default function SessionManagement() {
   if (isLoading) {
     return (
       <div className="flex h-full items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        <Loader2 className="h-8 w-8 animate-spin text-primary-text" />
       </div>
     );
   }
@@ -95,7 +95,7 @@ export default function SessionManagement() {
     <div className="container max-w-4xl py-8 space-y-8">
       <div>
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Shield className="h-6 w-6 text-primary" />
+          <Shield className="h-6 w-6 text-primary-text" />
           Gerenciamento de Sessões
         </h1>
         <p className="text-muted-foreground mt-1">
@@ -128,7 +128,7 @@ export default function SessionManagement() {
             <div className="flex items-center gap-4">
               {(() => {
                 const Icon = getDeviceIcon(currentSession.device_info?.device);
-                return <Icon className="h-10 w-10 text-primary" />;
+                return <Icon className="h-10 w-10 text-primary-text" />;
               })()}
               <div className="flex-1 space-y-1">
                 <div className="flex items-center gap-2">

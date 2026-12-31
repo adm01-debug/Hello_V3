@@ -134,7 +134,7 @@ export default function Onboarding() {
             >
               <div className="mb-1 flex items-center gap-1.5">
                 {isCompleted ? (
-                  <CheckCircle2 className="h-3.5 w-3.5 text-success" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-success-text" />
                 ) : (
                   <Circle className="h-3.5 w-3.5 text-muted-foreground" />
                 )}
@@ -150,7 +150,7 @@ export default function Onboarding() {
         <CardHeader>
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-              <Icon className="h-5 w-5 text-primary" />
+              <Icon className="h-5 w-5 text-primary-text" />
             </div>
             <div className="flex-1">
               <CardTitle className="text-lg">{step.title}</CardTitle>
@@ -199,7 +199,7 @@ export default function Onboarding() {
       {done === total && (
         <Card className="mt-6 border-success/40 bg-success/5">
           <CardContent className="flex items-center gap-3 py-6">
-            <CheckCircle2 className="h-8 w-8 text-success" />
+            <CheckCircle2 className="h-8 w-8 text-success-text" />
             <div className="flex-1">
               <p className="font-semibold">Operação pronta!</p>
               <p className="text-sm text-muted-foreground">

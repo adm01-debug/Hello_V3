@@ -67,7 +67,7 @@ export default function VoiceQuality() {
     <div className="container mx-auto p-6 space-y-6">
       <header>
         <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Waves className="h-6 w-6 text-primary" />
+          <Waves className="h-6 w-6 text-primary-text" />
           Qualidade de Voz (últimas 24h)
         </h1>
         <p className="text-sm text-muted-foreground mt-1">

@@ -34,7 +34,7 @@ export function ContactHistoryTab({ interactions, loadingInteractions, getSentim
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     {interaction.interaction_type === 'call' ? (
-                      <Phone className="h-4 w-4 text-primary" />
+                      <Phone className="h-4 w-4 text-primary-text" />
                     ) : (
                       <FileText className="h-4 w-4 text-muted-foreground" />
                     )}

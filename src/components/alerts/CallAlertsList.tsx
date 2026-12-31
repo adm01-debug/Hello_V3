@@ -30,7 +30,7 @@ interface Props {
 const getSeverityIcon = (severity: string) => {
   switch (severity) {
     case 'critical': return <AlertCircle className="h-5 w-5 text-destructive" />;
-    case 'warning': return <AlertTriangle className="h-5 w-5 text-warning" />;
+    case 'warning': return <AlertTriangle className="h-5 w-5 text-warning-text" />;
     default: return <Info className="h-5 w-5 text-info" />;
   }
 };
@@ -38,7 +38,7 @@ const getSeverityIcon = (severity: string) => {
 const getSeverityBadge = (severity: string) => {
   switch (severity) {
     case 'critical': return <Badge variant="destructive">Crítico</Badge>;
-    case 'warning': return <Badge className="bg-warning/20 text-warning hover:bg-warning/30">Aviso</Badge>;
+    case 'warning': return <Badge className="bg-warning/20 text-warning-text hover:bg-warning/30">Aviso</Badge>;
     default: return <Badge variant="secondary">Info</Badge>;
   }
 };

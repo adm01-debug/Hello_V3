@@ -35,7 +35,7 @@ export function SmsCard({
         <CardTitle className="flex items-center gap-2">
           <MessageSquare className="h-5 w-5" />
           SMS (Código por Mensagem)
-          {hasPhone && <ShieldCheck className="h-4 w-4 text-success ml-auto" />}
+          {hasPhone && <ShieldCheck className="h-4 w-4 text-success-text ml-auto" />}
         </CardTitle>
         <CardDescription>Receba códigos de verificação por SMS</CardDescription>
       </CardHeader>
@@ -68,7 +68,7 @@ export function SmsCard({
           </div>
         ) : hasPhone ? (
           <div className="flex items-center gap-4">
-            <ShieldCheck className="h-6 w-6 text-success" />
+            <ShieldCheck className="h-6 w-6 text-success-text" />
             <div className="flex-1">
               <p className="font-medium">SMS Ativo</p>
               <p className="text-sm text-muted-foreground">Verificação por SMS configurada</p>

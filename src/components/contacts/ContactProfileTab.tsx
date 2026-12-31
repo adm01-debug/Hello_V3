@@ -44,7 +44,7 @@ export function ContactProfileTab({ profile, isAnalyzing, interactionsCount, onA
         </div>
       ) : (
         <div className="space-y-4">
-          <Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary" />Resumo do Perfil</CardTitle></CardHeader><CardContent><p className="text-sm text-muted-foreground">{profile.summary}</p></CardContent></Card>
+          <Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Sparkles className="h-4 w-4 text-primary-text" />Resumo do Perfil</CardTitle></CardHeader><CardContent><p className="text-sm text-muted-foreground">{profile.summary}</p></CardContent></Card>
 
           <div className="grid grid-cols-3 gap-2">
             <div className="rounded-lg border p-2 text-center"><p className="text-xs text-muted-foreground">Relacionamento</p><Badge variant="outline" className="mt-1 text-xs">{getRelationshipLabel(profile.relationship_status)}</Badge></div>
@@ -52,19 +52,19 @@ export function ContactProfileTab({ profile, isAnalyzing, interactionsCount, onA
             <div className="rounded-lg border p-2 text-center"><p className="text-xs text-muted-foreground">Tendência</p><Badge className={`mt-1 text-xs ${getSentimentColor(profile.sentiment_trend)}`}>{profile.sentiment_trend}</Badge></div>
           </div>
 
-          {profile.personality_traits.length > 0 && (<Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><User className="h-4 w-4 text-primary" />Traços de Personalidade</CardTitle></CardHeader><CardContent><div className="flex flex-wrap gap-2">{profile.personality_traits.map((t, i) => <Badge key={i} variant="secondary">{t}</Badge>)}</div></CardContent></Card>)}
+          {profile.personality_traits.length > 0 && (<Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><User className="h-4 w-4 text-primary-text" />Traços de Personalidade</CardTitle></CardHeader><CardContent><div className="flex flex-wrap gap-2">{profile.personality_traits.map((t, i) => <Badge key={i} variant="secondary">{t}</Badge>)}</div></CardContent></Card>)}
 
           {profile.communication_style && profile.communication_style !== 'não identificado' && (
-            <Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><MessageSquare className="h-4 w-4 text-primary" />Estilo de Comunicação</CardTitle></CardHeader><CardContent><p className="text-sm">{profile.communication_style}</p>{profile.preferred_contact_time && profile.preferred_contact_time !== 'não identificado' && <p className="text-xs text-muted-foreground mt-2"><Clock className="inline h-3 w-3 mr-1" />Melhor horário: {profile.preferred_contact_time}</p>}</CardContent></Card>
+            <Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><MessageSquare className="h-4 w-4 text-primary-text" />Estilo de Comunicação</CardTitle></CardHeader><CardContent><p className="text-sm">{profile.communication_style}</p>{profile.preferred_contact_time && profile.preferred_contact_time !== 'não identificado' && <p className="text-xs text-muted-foreground mt-2"><Clock className="inline h-3 w-3 mr-1" />Melhor horário: {profile.preferred_contact_time}</p>}</CardContent></Card>
           )}
 
-          {profile.interests.length > 0 && (<Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Heart className="h-4 w-4 text-primary" />Interesses</CardTitle></CardHeader><CardContent><div className="flex flex-wrap gap-2">{profile.interests.map((i, idx) => <Badge key={idx} variant="outline">{i}</Badge>)}</div></CardContent></Card>)}
+          {profile.interests.length > 0 && (<Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Heart className="h-4 w-4 text-primary-text" />Interesses</CardTitle></CardHeader><CardContent><div className="flex flex-wrap gap-2">{profile.interests.map((i, idx) => <Badge key={idx} variant="outline">{i}</Badge>)}</div></CardContent></Card>)}
 
           {profile.pain_points.length > 0 && (<Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><AlertCircle className="h-4 w-4 text-destructive" />Pontos de Dor</CardTitle></CardHeader><CardContent><ul className="text-sm space-y-1">{profile.pain_points.map((p, i) => <li key={i} className="flex items-start gap-2"><span className="text-destructive">•</span>{p}</li>)}</ul></CardContent></Card>)}
 
-          {profile.buying_signals.length > 0 && (<Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Target className="h-4 w-4 text-success" />Sinais de Compra</CardTitle></CardHeader><CardContent><ul className="text-sm space-y-1">{profile.buying_signals.map((s, i) => <li key={i} className="flex items-start gap-2"><span className="text-success">✓</span>{s}</li>)}</ul></CardContent></Card>)}
+          {profile.buying_signals.length > 0 && (<Card><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Target className="h-4 w-4 text-success-text" />Sinais de Compra</CardTitle></CardHeader><CardContent><ul className="text-sm space-y-1">{profile.buying_signals.map((s, i) => <li key={i} className="flex items-start gap-2"><span className="text-success-text">✓</span>{s}</li>)}</ul></CardContent></Card>)}
 
-          {profile.recommendations.length > 0 && (<Card className="border-primary/20 bg-primary/5"><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Lightbulb className="h-4 w-4 text-primary" />Recomendações</CardTitle></CardHeader><CardContent><ul className="text-sm space-y-2">{profile.recommendations.map((r, i) => <li key={i} className="flex items-start gap-2"><span className="text-primary font-bold">{i + 1}.</span>{r}</li>)}</ul></CardContent></Card>)}
+          {profile.recommendations.length > 0 && (<Card className="border-primary/20 bg-primary/5"><CardHeader className="pb-2"><CardTitle className="text-sm flex items-center gap-2"><Lightbulb className="h-4 w-4 text-primary-text" />Recomendações</CardTitle></CardHeader><CardContent><ul className="text-sm space-y-2">{profile.recommendations.map((r, i) => <li key={i} className="flex items-start gap-2"><span className="text-primary-text font-bold">{i + 1}.</span>{r}</li>)}</ul></CardContent></Card>)}
 
           <Button variant="outline" className="w-full gap-2" onClick={onAnalyze} disabled={isAnalyzing}>
             {isAnalyzing ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}

@@ -79,14 +79,14 @@ export default function HoldMetrics() {
       <div className="grid gap-4 md:grid-cols-2">
         {bestPerformer && (
           <Card className="border-success/30 bg-success/5">
-            <CardHeader className="flex flex-row items-center gap-3 pb-2"><div className="rounded-full bg-success/20 p-2"><TrendingDown className="h-5 w-5 text-success" /></div><div><CardTitle className="text-sm font-medium">Menor Tempo Médio</CardTitle><CardDescription>Melhor performance em espera</CardDescription></div></CardHeader>
-             <CardContent><div className="flex items-center justify-between"><span className="text-lg font-semibold">{bestPerformer.agentName}</span><Badge variant="outline" className="bg-success/10 text-success border-success/30">{formatDurationFriendly(bestPerformer.avgHoldTime)} média</Badge></div></CardContent>
+            <CardHeader className="flex flex-row items-center gap-3 pb-2"><div className="rounded-full bg-success/20 p-2"><TrendingDown className="h-5 w-5 text-success-text" /></div><div><CardTitle className="text-sm font-medium">Menor Tempo Médio</CardTitle><CardDescription>Melhor performance em espera</CardDescription></div></CardHeader>
+             <CardContent><div className="flex items-center justify-between"><span className="text-lg font-semibold">{bestPerformer.agentName}</span><Badge variant="outline" className="bg-success/10 text-success-text border-success/30">{formatDurationFriendly(bestPerformer.avgHoldTime)} média</Badge></div></CardContent>
           </Card>
         )}
         {worstPerformer && worstPerformer !== bestPerformer && (
           <Card className="border-warning/30 bg-warning/5">
-            <CardHeader className="flex flex-row items-center gap-3 pb-2"><div className="rounded-full bg-warning/20 p-2"><AlertTriangle className="h-5 w-5 text-warning" /></div><div><CardTitle className="text-sm font-medium">Maior Tempo Médio</CardTitle><CardDescription>Precisa de atenção</CardDescription></div></CardHeader>
-             <CardContent><div className="flex items-center justify-between"><span className="text-lg font-semibold">{worstPerformer.agentName}</span><Badge variant="outline" className="bg-warning/10 text-warning border-warning/30">{formatDurationFriendly(worstPerformer.avgHoldTime)} média</Badge></div></CardContent>
+            <CardHeader className="flex flex-row items-center gap-3 pb-2"><div className="rounded-full bg-warning/20 p-2"><AlertTriangle className="h-5 w-5 text-warning-text" /></div><div><CardTitle className="text-sm font-medium">Maior Tempo Médio</CardTitle><CardDescription>Precisa de atenção</CardDescription></div></CardHeader>
+             <CardContent><div className="flex items-center justify-between"><span className="text-lg font-semibold">{worstPerformer.agentName}</span><Badge variant="outline" className="bg-warning/10 text-warning-text border-warning/30">{formatDurationFriendly(worstPerformer.avgHoldTime)} média</Badge></div></CardContent>
           </Card>
         )}
       </div>
@@ -122,7 +122,7 @@ export default function HoldMetrics() {
               <div className="space-y-4">
                 {agentMetrics.sort((a, b) => b.totalHoldTime - a.totalHoldTime).map((agent) => (
                   <div key={agent.agentName} className="flex items-center gap-4">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary font-semibold">{agent.agentName.split(' ').map(n => n[0]).join('').slice(0, 2)}</div>
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary-text font-semibold">{agent.agentName.split(' ').map(n => n[0]).join('').slice(0, 2)}</div>
                     <div className="flex-1 space-y-1">
                       <div className="flex items-center justify-between"><span className="font-medium">{agent.agentName}</span><div className="flex items-center gap-2"><Badge variant="outline" className="text-xs">{agent.totalCalls} chamadas</Badge><Badge variant="secondary" className="text-xs">{agent.holdCount} holds</Badge></div></div>
                        <div className="flex items-center gap-2"><Progress value={agent.holdPercentage} className="flex-1 h-2" /><span className="text-xs text-muted-foreground w-16 text-right">{formatDurationFriendly(agent.avgHoldTime)} avg</span></div>

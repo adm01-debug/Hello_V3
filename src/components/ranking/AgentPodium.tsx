@@ -18,7 +18,7 @@ export function AgentPodium({ agents }: Props) {
      <Card variant="glass-neon">
        <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2">
-          <Trophy className="h-5 w-5 text-warning" /> Pódio
+          <Trophy className="h-5 w-5 text-warning-text" /> Pódio
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -40,11 +40,11 @@ export function AgentPodium({ agents }: Props) {
             <Avatar className="h-20 w-20 mb-2 border-4 border-warning">
               <AvatarFallback className="text-xl bg-warning/20">{getInitials(topAgents[0].name)}</AvatarFallback>
             </Avatar>
-            <Trophy className="h-10 w-10 text-warning mb-1" />
+            <Trophy className="h-10 w-10 text-warning-text mb-1" />
             <span className="font-bold text-lg text-center">{topAgents[0].name}</span>
             <span className="text-sm text-muted-foreground">{topAgents[0].score.toFixed(1)} pts</span>
             <div className="h-28 w-28 bg-warning/20 rounded-t-lg mt-2 flex items-center justify-center">
-              <span className="text-3xl font-bold text-warning">1º</span>
+              <span className="text-3xl font-bold text-warning-text">1º</span>
             </div>
           </div>
           {/* 3rd Place */}
@@ -52,11 +52,11 @@ export function AgentPodium({ agents }: Props) {
             <Avatar className="h-14 w-14 mb-2 border-4 border-warning">
               <AvatarFallback className="text-base bg-warning/20">{getInitials(topAgents[2].name)}</AvatarFallback>
             </Avatar>
-            <Medal className="h-7 w-7 text-warning mb-1" />
+            <Medal className="h-7 w-7 text-warning-text mb-1" />
             <span className="font-semibold text-center">{topAgents[2].name}</span>
             <span className="text-sm text-muted-foreground">{topAgents[2].score.toFixed(1)} pts</span>
             <div className="h-14 w-20 bg-warning/20 rounded-t-lg mt-2 flex items-center justify-center">
-              <span className="text-xl font-bold text-warning">3º</span>
+              <span className="text-xl font-bold text-warning-text">3º</span>
             </div>
           </div>
         </div>

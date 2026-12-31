@@ -34,7 +34,7 @@ export default function Learning() {
         <div className="space-y-6">
           {Object.entries(grouped).map(([cat, items]) => (
             <div key={cat}>
-              <h3 className="text-lg font-semibold capitalize mb-3 flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary" />{cat}</h3>
+              <h3 className="text-lg font-semibold capitalize mb-3 flex items-center gap-2"><BookOpen className="h-5 w-5 text-primary-text" />{cat}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {items.map(m => {
                   const done = completedIds.has(m.id);
@@ -43,7 +43,7 @@ export default function Learning() {
                       <CardHeader className="pb-2">
                         <div className="flex items-start justify-between gap-2">
                           <CardTitle className="text-sm">{m.title}</CardTitle>
-                          {done && <CheckCircle2 className="h-5 w-5 text-success shrink-0" />}
+                          {done && <CheckCircle2 className="h-5 w-5 text-success-text shrink-0" />}
                         </div>
                       </CardHeader>
                       <CardContent className="space-y-3">

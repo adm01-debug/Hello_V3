@@ -95,7 +95,7 @@ export default function VerifyEmail() {
         return (
           <div className="flex flex-col items-center text-center gap-4">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
-              <Loader2 className="h-8 w-8 text-primary animate-spin" />
+              <Loader2 className="h-8 w-8 text-primary-text animate-spin" />
             </div>
             <div>
               <h2 className="text-xl font-semibold">Verificando Email</h2>
@@ -110,7 +110,7 @@ export default function VerifyEmail() {
         return (
           <div className="flex flex-col items-center text-center gap-4">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-success/10">
-              <CheckCircle className="h-8 w-8 text-success" />
+              <CheckCircle className="h-8 w-8 text-success-text" />
             </div>
             <div>
               <h2 className="text-xl font-semibold">Email Verificado!</h2>
@@ -133,7 +133,7 @@ export default function VerifyEmail() {
         return (
           <div className="flex flex-col items-center text-center gap-4">
             <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-warning/10">
-              <Mail className="h-8 w-8 text-warning" />
+              <Mail className="h-8 w-8 text-warning-text" />
             </div>
             <div>
               <h2 className="text-xl font-semibold">Link Expirado</h2>
@@ -196,7 +196,7 @@ export default function VerifyEmail() {
       <div className="w-full max-w-md space-y-8">
         <div className="flex flex-col items-center text-center">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 mb-4">
-            <Phone className="h-8 w-8 text-primary" />
+            <Phone className="h-8 w-8 text-primary-text" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight">CallCenter Pro</h1>
         </div>

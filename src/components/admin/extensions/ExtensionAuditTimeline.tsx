@@ -9,14 +9,14 @@ interface Props {
 }
 
 const actionMeta: Record<string, { icon: React.ElementType; label: string; tone: string }> = {
-  bulk_assign_trunk: { icon: Network, label: 'Atribuição de trunk em massa', tone: 'text-primary' },
-  bulk_force_offline: { icon: PowerOff, label: 'Forçado offline em massa', tone: 'text-warning' },
+  bulk_assign_trunk: { icon: Network, label: 'Atribuição de trunk em massa', tone: 'text-primary-text' },
+  bulk_force_offline: { icon: PowerOff, label: 'Forçado offline em massa', tone: 'text-warning-text' },
   bulk_export_csv: { icon: Download, label: 'Exportação CSV', tone: 'text-muted-foreground' },
-  update: { icon: FileEdit, label: 'Atualização', tone: 'text-primary' },
-  create: { icon: UserCog, label: 'Criação', tone: 'text-success' },
+  update: { icon: FileEdit, label: 'Atualização', tone: 'text-primary-text' },
+  create: { icon: UserCog, label: 'Criação', tone: 'text-success-text' },
   delete: { icon: Trash2, label: 'Remoção', tone: 'text-destructive' },
   view: { icon: Eye, label: 'Visualização', tone: 'text-muted-foreground' },
-  login: { icon: LogIn, label: 'Login', tone: 'text-success' },
+  login: { icon: LogIn, label: 'Login', tone: 'text-success-text' },
 };
 
 export function ExtensionAuditTimeline({ agentId }: Props) {
@@ -25,7 +25,7 @@ export function ExtensionAuditTimeline({ agentId }: Props) {
   if (isLoading) {
     return (
       <div className="flex justify-center py-8">
-        <Loader2 className="h-5 w-5 animate-spin text-primary" />
+        <Loader2 className="h-5 w-5 animate-spin text-primary-text" />
       </div>
     );
   }

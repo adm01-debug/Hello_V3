@@ -42,7 +42,7 @@ export default function ShiftSwapSuggestions() {
       <div className="space-y-6">
         <section>
           <h2 className="text-lg font-semibold mb-3 flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-primary" /> Pendentes ({pending.length})
+            <Calendar className="h-4 w-4 text-primary-text" /> Pendentes ({pending.length})
           </h2>
           {isLoading ? (
             <div className="grid gap-3">

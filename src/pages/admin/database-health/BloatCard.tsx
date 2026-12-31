@@ -14,7 +14,7 @@ export function BloatCard({ isLoading, bloat }: Props) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <AlertTriangle className="w-4 h-4 text-warning" />
+          <AlertTriangle className="w-4 h-4 text-warning-text" />
           Hotspots de Bloat
         </CardTitle>
       </CardHeader>

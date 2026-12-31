@@ -69,7 +69,7 @@ export default function TranslationCenter() {
     <div className="container mx-auto p-6 space-y-6">
       <div>
         <h1 className="text-3xl font-bold flex items-center gap-2">
-          <Languages className="h-7 w-7 text-primary" />
+          <Languages className="h-7 w-7 text-primary-text" />
           Centro de Tradução Multilíngue
         </h1>
         <p className="text-muted-foreground">Histórico, qualidade e dicas culturais para atendimento global</p>
@@ -167,7 +167,7 @@ function KpiCard({ icon: Icon, label, value }: { icon: React.ComponentType<{ cla
   return (
     <Card>
       <CardContent className="p-4 flex items-center gap-3">
-        <Icon className="h-8 w-8 text-primary" />
+        <Icon className="h-8 w-8 text-primary-text" />
         <div>
           <p className="text-xs text-muted-foreground">{label}</p>
           <p className="text-lg font-bold">{value}</p>

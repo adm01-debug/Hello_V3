@@ -30,7 +30,7 @@ export const MobileBottomNav = memo(function MobileBottomNav() {
             className={cn(
               'flex flex-col items-center gap-0.5 py-2 px-3 text-[10px] font-medium transition-colors relative',
               active
-                ? 'text-primary'
+                ? 'text-primary-text'
                 : 'text-muted-foreground hover:text-foreground'
             )}
             aria-current={active ? 'page' : undefined}

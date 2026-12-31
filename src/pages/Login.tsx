@@ -149,7 +149,7 @@ export default function Login() {
             <div className="flex-1 min-w-0">
               {ipLoading ? (<span className="flex items-center gap-2 text-xs text-muted-foreground"><Loader2 className="h-3 w-3 animate-spin" />Detectando localização...</span>)
               : ipBlocked ? (<span className="text-xs text-destructive">IP não autorizado ({ipInfo?.ip})</span>)
-              : (<div className="flex items-center gap-2 text-xs text-muted-foreground"><span className="font-mono text-primary/80">{ipInfo?.ip}</span><span className="text-muted-foreground/30">·</span><span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{ipInfo?.city !== 'Desconhecido' ? `${ipInfo?.city}, ${ipInfo?.countryCode}` : ipInfo?.country}</span><Wifi className="h-3 w-3 text-success ml-auto shrink-0" /></div>)}
+              : (<div className="flex items-center gap-2 text-xs text-muted-foreground"><span className="font-mono text-primary-text/80">{ipInfo?.ip}</span><span className="text-muted-foreground/30">·</span><span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{ipInfo?.city !== 'Desconhecido' ? `${ipInfo?.city}, ${ipInfo?.countryCode}` : ipInfo?.country}</span><Wifi className="h-3 w-3 text-success-text ml-auto shrink-0" /></div>)}
             </div>
           </div>
 
@@ -161,7 +161,7 @@ export default function Login() {
             <div className="space-y-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="password" className="text-sm font-medium">Senha</Label>
-                <Link to="/forgot-password" className="text-xs text-primary hover:text-primary-hover transition-colors">Esqueceu a senha?</Link>
+                <Link to="/forgot-password" className="text-xs text-primary-text hover:text-primary-hover transition-colors">Esqueceu a senha?</Link>
               </div>
               <div className="relative">
                 <Input id="password" type={showPassword ? 'text' : 'password'} placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required autoComplete="current-password" className="h-11 pr-10 bg-muted/30 border-border/50 focus:border-primary/40 focus:shadow-[0_0_15px_hsl(var(--primary)/0.15)] transition-shadow" />
@@ -187,7 +187,7 @@ export default function Login() {
 
           {isWebAuthnSupported() && <PasskeyLogin onSuccess={() => navigate(from, { replace: true })}  />}
 
-          <p className="text-center text-sm text-muted-foreground">Não tem uma conta?{' '}<Link to="/register" className="text-primary hover:text-primary-hover font-semibold transition-colors">Registre-se</Link></p>
+          <p className="text-center text-sm text-muted-foreground">Não tem uma conta?{' '}<Link to="/register" className="text-primary-text hover:text-primary-hover font-semibold transition-colors">Registre-se</Link></p>
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground/50 pt-2"><Shield className="h-3 w-3" /><span>Conexão segura · Dados criptografados</span></div>
         </motion.div>
       </div>

@@ -23,11 +23,11 @@ export function LoginBranding() {
       >
         <div className="flex items-center gap-3">
           <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 border border-primary/30 shadow-[0_0_25px_hsl(185_100%_50%/0.2)]">
-            <Phone className="h-6 w-6 text-primary" />
+            <Phone className="h-6 w-6 text-primary-text" />
           </div>
           <div>
             <h2 className="text-xl font-bold text-white text-display tracking-wider">CallCenter Pro</h2>
-            <p className="text-xs uppercase tracking-[0.2em] text-primary/60">Enterprise Suite</p>
+            <p className="text-xs uppercase tracking-[0.2em] text-primary-text/60">Enterprise Suite</p>
           </div>
         </div>
 
@@ -56,7 +56,7 @@ export function LoginBranding() {
                 className="flex items-start gap-4 p-4 rounded-xl bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] hover:border-primary/20 hover:bg-white/[0.05] transition-all duration-300 group"
               >
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 border border-primary/20 group-hover:shadow-[0_0_15px_hsl(185_100%_50%/0.2)] transition-shadow duration-300">
-                  <Icon className="h-5 w-5 text-primary" />
+                  <Icon className="h-5 w-5 text-primary-text" />
                 </div>
                 <div>
                   <p className="font-medium text-white text-sm">{label}</p>

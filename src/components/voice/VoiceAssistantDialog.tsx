@@ -525,7 +525,7 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
                           type="submit"
                           disabled={!textCommand.trim() || isProcessing}
                           aria-label="Enviar comando"
-                          className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/30 bg-primary/20 text-primary transition-colors hover:bg-primary/30 disabled:cursor-not-allowed disabled:opacity-30"
+                          className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary/30 bg-primary/20 text-primary-text transition-colors hover:bg-primary/30 disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           <Send className="h-3.5 w-3.5" />
                         </button>
