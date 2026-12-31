@@ -22,6 +22,63 @@
 -- fechadas pela 20261227010000). Roda igual com ou sem a migration anterior aplicada.
 -- Volta: supabase/voltas/20261231_e039_historico_de_ligacoes_por_equipe.sql.
 
+-- Quem pode ser dono de uma ligacao que EU enxergo, pela equipe do DP.
+--
+-- Nao da para reaproveitar `gravacao_atendentes_visiveis()` aqui: ele comeca com
+-- `colaborador_origem_id in (select gravacao_colaboradores_visiveis())`, e `in (subconsulta
+-- vazia)` vale FALSO, nunca nulo. O de baixo da cadeia (atendente sem ninguem abaixo, que e a
+-- maioria) ficava de fora e so via a propria ligacao pelo `atendente_ref`. Aqui o conjunto tem
+-- as linhas do `union` principal e tambem o "todo mundo enxerga a propria equipe" dos ramos de
+-- baixo, que e o que o `gravacao_atendentes_visiveis()` faz pelo `when v_papel <> 'gestor'` --
+-- ali as duas subconsultas vazias somam zero em vez de derrubar a linha.
+create or replace function public.ligacao_meus_vinculos()
+returns setof text
+language sql
+stable
+security definer
+set search_path = ''
+as $fn$
+  with eu as (
+    select p.agent_id,
+           coalesce(p.colaborador_origem_id, a.colaborador_origem_id) as colaborador
+      from public.user_profiles p
+      left join public.agents a on a.id = p.agent_id
+     where p.id = auth.uid()
+  ), gente as (
+    select ag.id
+      from public.agents ag
+     where ag.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())
+    union
+    select b.id::uuid
+      from public.bitrix_users b
+     where b.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())
+    union
+    select ag.id
+      from eu
+      join public.agents ag on ag.colaborador_origem_id = eu.colaborador
+     where eu.colaborador is not null
+    union
+    select ag.id
+      from eu
+     cross join lateral (
+       select e.origem_id
+         from public.rh_colaboradores_espelho e
+        where e.origem_id = eu.colaborador
+        union
+       select e.origem_id
+         from public.rh_colaboradores_espelho e
+        where e.supervisor_origem_id = eu.colaborador) equipe
+      join public.agents ag on ag.colaborador_origem_id = equipe.origem_id
+     where eu.colaborador is not null
+  )
+  select 'agente:' || id::text from gente
+  union
+  select 'bitrix:' || id::text from gente
+$fn$;
+
+comment on function public.ligacao_meus_vinculos() is
+  'E039: atendentes cujas ligacoes eu enxergo (eu, minha equipe, quem esta abaixo dela). Sempre inclui a propria pessoa, para a entrada de ligacao nova nunca ser recusada.';
+
 -- ---------------------------------------------------------------------------
 -- 1. Quem e quem: a pessoa logada e o nome dela em `agents`
 -- ---------------------------------------------------------------------------
@@ -143,12 +200,13 @@ create policy ligacoes_historico_por_equipe on public.call_sessions
     or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
     or (
       atendente_ref is not null
-      and atendente_ref in (select public.gravacao_atendentes_visiveis())
+      and atendente_ref in (select public.ligacao_meus_vinculos())
     )
   );
 
 comment on policy ligacoes_historico_por_equipe on public.call_sessions is
   'E039: administrador tudo; gestor a propria equipe; atendente o que e seu. Mesma equipe das gravacoes.';
+
 
 -- ---------------------------------------------------------------------------
 -- 3. A funcao que a tela de historico chama
