@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (608)",
+   "co-localizado (__tests__) (611)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(ramais): volta o atalho Ligar a uma pessoa no menu e no detalhe (#1065)",
-   "docs(agentes): corrige a regra de proteção da main e do merge (#1062)",
-   "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1059)",
-   "fix(ux): respiro do container e 404 sem recarregar o app (E527 54/55) (#1049)",
-   "fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)"
+   "fix(menu): barra inferior do celular respeita o papel do usuario (E527 29) (#1068)",
+   "fix(escala): confirma a remocao de turno e de frase-chave (E527 37) (#1069)",
+   "perf(dashboard): supervisao por papel, executivo em uma rodada, historico virtualizado (E527 27, 28, 30) (#1055)",
+   "fix(ui): dialogo cabe na tela do celular e rola por dentro (E527 36) (#1063)",
+   "docs(auditoria): registra a varredura dos descartes e corrige o G139 (#1066)"
   ]
  },
  "pr_template": null,

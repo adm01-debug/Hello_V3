@@ -1454,7 +1454,9 @@
    "src/hooks/useTrunkFailoverMonitor.ts"
   ],
   "src/components/layout/MobileBottomNav.tsx": [
-   "src/lib/utils.ts"
+   "src/contexts/AuthContext.tsx",
+   "src/lib/utils.ts",
+   "src/routes/protectedRoutes.tsx"
   ],
   "src/components/layout/NeonPageHeader.tsx": [
    "src/lib/utils.ts"
@@ -3518,13 +3520,13 @@
   ],
   "src/pages/AlertHistory.tsx": [
    "src/components/layout/NeonPageHeader.tsx",
+   "src/components/ui/VirtualList.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx",
-   "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useAlertHistory.ts",
    "src/hooks/usePageTitle.ts",
@@ -4432,6 +4434,7 @@
    "src/components/layout/NeonPageHeader.tsx",
    "src/components/layout/NeonPageLayout.tsx",
    "src/components/scheduling/AdherencePanel.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4700,6 +4703,7 @@
   ],
   "src/pages/VoiceSecurity.tsx": [
    "src/components/layout/NeonPageHeader.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

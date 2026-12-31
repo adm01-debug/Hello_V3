@@ -340,7 +340,7 @@
     "useContext"
    ],
    "canais_realtime": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/auth/ProtectedRoute.tsx",
@@ -350,6 +350,7 @@
     "src/components/dialer/CreateCampaignDialog.tsx",
     "src/components/layout/AppLayout.tsx",
     "src/components/layout/AppSidebar.tsx",
+    "src/components/layout/MobileBottomNav.tsx",
     "src/contexts/ReauthContext.tsx",
     "src/contexts/SessionExpiryContext.tsx",
     "src/hooks/telemetry/useTelemetry.ts",
@@ -370,8 +371,7 @@
     "src/pages/IPWhitelist.tsx",
     "src/pages/Index.tsx",
     "src/pages/Knowledge.tsx",
-    "src/pages/Learning.tsx",
-    "src/pages/Login.tsx"
+    "src/pages/Learning.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -931,7 +931,7 @@
    "hooks_exportados": [
     "useAlertHistory"
    ],
-   "linhas": 97,
+   "linhas": 100,
    "dominio": "hooks",
    "tabelas": [
     "call_alerts"
@@ -941,6 +941,7 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useMemo",
     "useState"
    ],
    "canais_realtime": [],
@@ -2598,7 +2599,7 @@
    "hooks_exportados": [
     "useExecutiveDashboardData"
    ],
-   "linhas": 278,
+   "linhas": 286,
    "dominio": "hooks",
    "tabelas": [
     "agent_goals",

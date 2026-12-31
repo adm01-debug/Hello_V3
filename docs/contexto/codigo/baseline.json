@@ -2,11 +2,36 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "26b73380c9b123ed37cbc3bd1c58be8bfa7b68bc",
+  "commit": "1dce6163f29a46baa35704059c23803f1f5fc0ef",
   "branch": "main",
-  "data_commit": "2026-12-31T10:32:35-03:00",
+  "data_commit": "2026-12-31T11:11:49-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "1dce616",
+    "data": "2026-12-31",
+    "assunto": "fix(menu): barra inferior do celular respeita o papel do usuario (E527 29) (#1068)"
+   },
+   {
+    "sha": "cd487dc",
+    "data": "2026-12-31",
+    "assunto": "fix(escala): confirma a remocao de turno e de frase-chave (E527 37) (#1069)"
+   },
+   {
+    "sha": "8ee73f5",
+    "data": "2026-12-31",
+    "assunto": "perf(dashboard): supervisao por papel, executivo em uma rodada, historico virtualizado (E527 27, 28, 30) (#1055)"
+   },
+   {
+    "sha": "11b21a7",
+    "data": "2026-12-31",
+    "assunto": "fix(ui): dialogo cabe na tela do celular e rola por dentro (E527 36) (#1063)"
+   },
+   {
+    "sha": "3c26622",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): registra a varredura dos descartes e corrige o G139 (#1066)"
+   },
    {
     "sha": "26b7338",
     "data": "2026-12-31",
@@ -106,38 +131,13 @@
     "sha": "dd10b04",
     "data": "2026-12-31",
     "assunto": "fix(pwa-seo): icone proprio no app instalado e 404 em portugues (E527 56/55) (#1042)"
-   },
-   {
-    "sha": "95c9c1f",
-    "data": "2026-12-31",
-    "assunto": "fix(ux): Encerrar cabe no celular e remover IP pede confirmacao (E527 33/34) (#1041)"
-   },
-   {
-    "sha": "b319ea8",
-    "data": "2026-12-31",
-    "assunto": "fix(ci): gate de acessibilidade passa a enxergar Label/Input/Switch (E527 achado 12) (#1040)"
-   },
-   {
-    "sha": "e1799ad",
-    "data": "2026-12-31",
-    "assunto": "fix(a11y-e-espera): teclado nos cartoes clicaveis, foco visivel no menu, conquista fechavel e alerta de espera que nunca"
-   },
-   {
-    "sha": "9b0db30",
-    "data": "2026-12-31",
-    "assunto": "fix(erro-vira-zero): telas nao afirmam vazio nem zero quando a leitura falha (#1037)"
-   },
-   {
-    "sha": "85194c6",
-    "data": "2026-12-31",
-    "assunto": "fix(a11y): rotulo e campo ligados por htmlFor/id em 24 telas (#1036)"
    }
   ],
-  "arquivos_mudados_7d": 895,
+  "arquivos_mudados_7d": 901,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 273
+    "mudancas": 271
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 78
+    "mudancas": 80
    },
    {
     "pasta": "src/components/calls",
@@ -157,19 +157,19 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 71
+    "mudancas": 68
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 64
+    "mudancas": 63
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "pasta": "src/pages/admin",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/network",
-    "mudancas": 45
+    "mudancas": 44
    },
    {
     "pasta": "src/components/compliance",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 71
+    "mudancas": 68
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 48
+    "mudancas": 47
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -219,18 +219,18 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
     "mudancas": 13
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "arquivo": "package.json",
+    "mudancas": 12
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
@@ -255,7 +255,7 @@
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
-    "mudancas": 8
+    "mudancas": 7
    },
    {
     "arquivo": "inventario/estado/banco.json",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/Cadences.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/CallFlowDesigner.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2571,
-  "arquivos_codigo": 1761,
-  "linhas_codigo": 234696,
+  "arquivos_total": 2574,
+  "arquivos_codigo": 1764,
+  "linhas_codigo": 234874,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 410,
   "cron_jobs": 36,
-  "testes": 763,
+  "testes": 766,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -419,8 +419,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 425,
-   "linhas": 50237
+   "arquivos": 427,
+   "linhas": 50312
   },
   "src/contexts": {
    "arquivos": 7,
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 416,
-   "linhas": 54545
+   "linhas": 54556
   },
   "src/integrations": {
    "arquivos": 4,
@@ -447,8 +447,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 179,
-   "linhas": 27978
+   "arquivos": 180,
+   "linhas": 28070
   },
   "src/routes": {
    "arquivos": 5,

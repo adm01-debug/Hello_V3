@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26b73380c9` · branch `main` · 2026-12-31 14:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1dce6163f2` · branch `main` · 2026-12-31 14:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1223,13 +1223,13 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `state` | `recording` | compara | `src/components/calls/live-transcription/useLiveTranscription.ts`<br>`src/hooks/useVoiceCommand.ts` |
 | `state` | `succeeded` | compara | `src/hooks/useCallMediaInfo.ts` |
 | `state` | `suspended` | compara | `src/hooks/useCriticalAlertNotifications.ts`<br>`src/hooks/useHoldSoundAlert.ts`<br>`src/lib/call-audio.ts`<br>`src/lib/incoming-call-alert.ts` |
-| `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/lib/recordings/escuta.ts`<br>`src/pages/Knowledge.tsx`<br>… +8 |
+| `role` | `admin` | compara, filtra | `src/components/layout/AppLayout.tsx`<br>`src/components/layout/AppSidebar.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/lib/recordings/escuta.ts`<br>`src/pages/Index.tsx`<br>… +9 |
 | `role` | `agent` | compara, escreve | `src/lib/recordings/escuta.ts`<br>`src/lib/talkRatio.ts`<br>`src/pages/roles/RoleStatsCards.tsx`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `button` | escreve | `src/lib/a11y-clickable.ts` |
 | `role` | `customer` | compara | `src/lib/talkRatio.ts`<br>`supabase/functions/analyze-talk-ratio/index.ts` |
 | `role` | `owner` | escreve | `supabase/functions/_shared/auth.ts` |
 | `role` | `string` | compara | `src/pages/roles/RoleAuditTrail.tsx`<br>`supabase/functions/_shared/auth.ts` |
-| `role` | `supervisor` | compara | `src/components/layout/AppLayout.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/lib/recordings/escuta.ts`<br>`src/pages/Knowledge.tsx`<br>`src/pages/roles/RoleStatsCards.tsx` |
+| `role` | `supervisor` | compara | `src/components/layout/AppLayout.tsx`<br>`src/hooks/useUnreadConflicts.ts`<br>`src/lib/recordings/escuta.ts`<br>`src/pages/Index.tsx`<br>`src/pages/Knowledge.tsx`<br>… +1 |
 | `role` | `system` | escreve | `supabase/functions/analyze-call/handler.ts`<br>`supabase/functions/analyze-live-utterance/handler.ts`<br>`supabase/functions/auto-scorecard/index.ts`<br>`supabase/functions/chatbot-respond/index.ts`<br>`supabase/functions/detect-key-moments/index.ts`<br>… +12 |
 | `role` | `user` | compara, escreve | `src/components/calls/softphone/ActiveCallDisplay.tsx`<br>`src/hooks/useMultiChannelCall.ts`<br>`supabase/functions/_shared/ai-chat_test.ts`<br>`supabase/functions/analyze-call/handler.ts`<br>`supabase/functions/analyze-contact-profile/handler.ts`<br>… +19 |
 | `role` | `viewer` | compara | `src/pages/roles/RoleStatsCards.tsx` |
@@ -3245,6 +3245,7 @@ _nenhum item encontrado_
 | `supervisor` | `src/components/layout/AppLayout.tsx` |
 | `admin` | `src/components/layout/AppSidebar.tsx` |
 | `profile` | `src/components/layout/AppSidebar.tsx` |
+| `role` | `src/components/layout/MobileBottomNav.tsx` |
 | `denied` | `src/components/security/NotificationPermissionBanner.tsx` |
 | `granted` | `src/components/security/NotificationPermissionBanner.tsx` |
 | `authState` | `src/hooks/useAuth.ts` |
@@ -3263,6 +3264,8 @@ _nenhum item encontrado_
 | `supervisor` | `src/pages/CallHistory.tsx` |
 | `supervisor` | `src/pages/CallPark.tsx` |
 | `supervisor` | `src/pages/CallQueues.tsx` |
+| `admin` | `src/pages/Index.tsx` |
+| `supervisor` | `src/pages/Index.tsx` |
 | `admin` | `src/pages/Knowledge.tsx` |
 | `supervisor` | `src/pages/Knowledge.tsx` |
 | `admin` | `src/pages/Permissions.tsx` |
@@ -3286,7 +3289,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5490 testes em 637 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5498 testes em 640 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3590,7 +3593,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
 | `src/hooks/__tests__/useOnboardingProgress.test.ts` | 7 | useOnboardingProgress · comeca vazio sem progresso salvo · marca e desmarca o passo gravando no localStorage · rele o progresso salvo ao montar de novo … |
-| … +337 linhas — lista completa em `context.json` | | |
+| … +340 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

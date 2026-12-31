@@ -6,7 +6,7 @@
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
-  "lazy": 120
+  "lazy": 121
  },
  "urls": [
   {
@@ -782,8 +782,10 @@
     "useAlertHistory",
     "useCallback",
     "useEffect",
+    "useMemo",
     "usePageTitle",
-    "useState"
+    "useState",
+    "useVirtualizer"
    ],
    "hooks_locais": [
     "useAlertHistory",
@@ -2090,6 +2092,7 @@
    ],
    "flags": [],
    "papeis": [
+    "admin",
     "alert",
     "article",
     "button",
@@ -4516,7 +4519,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 26
+   "arquivos_puxados": 27
   },
   {
    "protegida": false,
@@ -5518,7 +5521,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 20
+   "arquivos_puxados": 21
   },
   {
    "protegida": false,
@@ -6801,6 +6804,7 @@
   "SloDashboard": "src/pages/admin/SloDashboard.tsx",
   "Status": "src/pages/Status.tsx",
   "SuccessPlans": "src/pages/SuccessPlans.tsx",
+  "SupervisorPanel": "src/components/supervisor/SupervisorPanel.tsx",
   "TollFreeNumbers": "src/pages/TollFreeNumbers.tsx",
   "TopicDetection": "src/pages/TopicDetection.tsx",
   "Trackers": "src/pages/Trackers.tsx",

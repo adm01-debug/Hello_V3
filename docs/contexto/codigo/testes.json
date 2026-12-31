@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 763,
+ "total": 766,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 626
+  "unit": 629
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 608
+   "arquivos": 611
   },
   {
    "padrao": "tests/",
@@ -705,6 +705,15 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/layout/MobileBottomNav.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
    "tipo": "unit",
    "linhas": 60,
@@ -843,6 +852,15 @@
    "linhas": 19,
    "testa": [
     "src/components/ui/button.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/dialog.altura.test.tsx",
+   "tipo": "unit",
+   "linhas": 21,
+   "testa": [
+    "src/components/ui/dialog.tsx"
    ],
    "casos": 1
   },
@@ -3989,6 +4007,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/__tests__/Scheduling.confirmarRemocao.test.tsx",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "src/pages/Scheduling.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/pages/__tests__/Scheduling.folga.test.tsx",
    "tipo": "unit",
    "linhas": 105,
@@ -6333,6 +6360,7 @@
   "src/components/gamification/WeeklyRanking.tsx": 1,
   "src/components/knowledge/ArticleHistoryCard.tsx": 1,
   "src/components/layout/AppSidebar.tsx": 1,
+  "src/components/layout/MobileBottomNav.tsx": 1,
   "src/components/navigation/RouteSuspenseFallback.tsx": 1,
   "src/components/network/AnomalyDetectionCard.tsx": 1,
   "src/components/network/ExecutiveSummaryDialog.tsx": 1,
@@ -6348,6 +6376,7 @@
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
   "src/components/supervisor/panel/types.ts": 1,
   "src/components/ui/button.tsx": 1,
+  "src/components/ui/dialog.tsx": 1,
   "src/components/ui/search-input.tsx": 1,
   "src/components/ui/sidebar.tsx": 1,
   "src/components/ui/tooltip.tsx": 3,
@@ -6653,7 +6682,7 @@
   "src/pages/Recordings.tsx": 2,
   "src/pages/Renewals.tsx": 1,
   "src/pages/SLAPolicies.tsx": 1,
-  "src/pages/Scheduling.tsx": 1,
+  "src/pages/Scheduling.tsx": 2,
   "src/pages/SecurityDashboard.tsx": 1,
   "src/pages/SecurityMonitoring.tsx": 1,
   "src/pages/SecurityReport.tsx": 1,

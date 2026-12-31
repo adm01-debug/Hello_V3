@@ -1717,8 +1717,8 @@
   {
    "modulo": "components/layout",
    "arquivos": 9,
-   "testes": 1,
-   "linhas": 1066,
+   "testes": 2,
+   "linhas": 1078,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3491,8 +3491,8 @@
   {
    "modulo": "components/ui",
    "arquivos": 42,
-   "testes": 2,
-   "linhas": 4071,
+   "testes": 3,
+   "linhas": 4072,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3935,7 +3935,7 @@
    "modulo": "hooks",
    "arquivos": 194,
    "testes": 0,
-   "linhas": 25544,
+   "linhas": 25555,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6403,7 +6403,7 @@
    "modulo": "pages",
    "arquivos": 96,
    "testes": 0,
-   "linhas": 19533,
+   "linhas": 19576,
    "itens_menu": [
     "Acessos Bloqueados",
     "Agent Assist",
@@ -7279,7 +7279,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 37,
+   "testes": 38,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

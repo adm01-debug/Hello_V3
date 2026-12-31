@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "26b73380c9b123ed37cbc3bd1c58be8bfa7b68bc",
+  "sha": "1dce6163f29a46baa35704059c23803f1f5fc0ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 14:11 UTC",
-  "files_total": 2618,
-  "code_files": 2328,
-  "code_lines": 291099
+  "generated_at": "2026-12-31 14:37 UTC",
+  "files_total": 2621,
+  "code_files": 2331,
+  "code_lines": 291277
  },
  "version": "1.3.2",
- "facts_hash": "c84409c1f05e224f",
+ "facts_hash": "fcdca8fd21b98c1a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,7 +220,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 917,
-   ".tsx": 781,
+   ".tsx": 784,
    ".sql": 566,
    ".mjs": 53,
    ".py": 9,
@@ -42860,14 +42860,10 @@
     "file": "src/pages/Index.tsx",
     "component": "Index",
     "tables_transitive": [
-     "agents",
      "barge_in_sessions",
-     "call_control_audit_logs",
      "call_sessions",
-     "dashboard_goals",
      "hold_alert_settings",
      "hold_events",
-     "queue_metrics_settings",
      "scheduled_callbacks",
      "user_preferences",
      "user_profiles",
@@ -42876,17 +42872,15 @@
     ],
     "invokes_transitive": [
      "charge",
-     "check-goals",
      "login-attempt"
     ],
     "rpc_transitive": [
      "get_agents_with_active_calls",
      "get_call_volume_stats",
      "get_dashboard_stats",
-     "get_queue_stats",
-     "minha_equipe"
+     "get_queue_stats"
     ],
-    "deps_count": 80
+    "deps_count": 58
    },
    {
     "path": "",
@@ -43415,7 +43409,7 @@
      "compute-adherence"
     ],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -43729,7 +43723,7 @@
      "verify-voice"
     ],
     "rpc_transitive": [],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -46431,7 +46425,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 425,
+  "components_count": 427,
   "hooks": [
    {
     "name": "useContacts",
@@ -47759,8 +47753,8 @@
   },
   {
    "module": "src/components",
-   "files": 425,
-   "lines": 50237,
+   "files": 427,
+   "lines": 50312,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48029,7 +48023,7 @@
   {
    "module": "src/hooks",
    "files": 416,
-   "lines": 54545,
+   "lines": 54556,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48527,8 +48521,8 @@
   },
   {
    "module": "src/pages",
-   "files": 179,
-   "lines": 27978,
+   "files": 180,
+   "lines": 28070,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -58365,6 +58359,10 @@
     "value": "profile"
    },
    {
+    "file": "src/components/layout/MobileBottomNav.tsx",
+    "value": "role"
+   },
+   {
     "file": "src/components/security/NotificationPermissionBanner.tsx",
     "value": "denied"
    },
@@ -58434,6 +58432,14 @@
    },
    {
     "file": "src/pages/CallQueues.tsx",
+    "value": "supervisor"
+   },
+   {
+    "file": "src/pages/Index.tsx",
+    "value": "admin"
+   },
+   {
+    "file": "src/pages/Index.tsx",
     "value": "supervisor"
    },
    {
@@ -73044,6 +73050,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/Index.tsx",
+    "field": "role",
+    "value": "supervisor",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/Index.tsx",
+    "field": "role",
+    "value": "admin",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/Knowledge.tsx",
     "field": "status",
     "value": "draft",
@@ -78370,6 +78388,22 @@
     "name": "nenhum item de menu aponta para rota inexistente nem se repete"
    },
    {
+    "file": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
+    "name": "MobileBottomNav - papeis (E527 29)"
+   },
+   {
+    "file": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
+    "name": "esconde Config do agente"
+   },
+   {
+    "file": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
+    "name": "mostra Config para o admin"
+   },
+   {
+    "file": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
+    "name": "sem perfil carregado nao mostra item que exige papel"
+   },
+   {
     "file": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
     "name": "RouteSuspenseFallback"
    },
@@ -78632,6 +78666,14 @@
    {
     "file": "src/components/ui/__tests__/button.test.tsx",
     "name": "entrega o filho como link real, com o texto visivel"
+   },
+   {
+    "file": "src/components/ui/__tests__/dialog.altura.test.tsx",
+    "name": "DialogContent (achado 36)"
+   },
+   {
+    "file": "src/components/ui/__tests__/dialog.altura.test.tsx",
+    "name": "limita a altura e rola por dentro"
    },
    {
     "file": "src/components/ui/__tests__/search-input.test.tsx",
@@ -91912,6 +91954,14 @@
    {
     "file": "src/pages/__tests__/SLAPolicies.enforce.test.tsx",
     "name": "bloqueia o botao enquanto a verificacao roda"
+   },
+   {
+    "file": "src/pages/__tests__/Scheduling.confirmarRemocao.test.tsx",
+    "name": "Scheduling (achado 37)"
+   },
+   {
+    "file": "src/pages/__tests__/Scheduling.confirmarRemocao.test.tsx",
+    "name": "pede confirmacao antes de remover o turno"
    },
    {
     "file": "src/pages/__tests__/Scheduling.folga.test.tsx",
@@ -114500,6 +114550,7 @@
       "compara:src/components/layout/AppSidebar.tsx",
       "compara:src/hooks/useUnreadConflicts.ts",
       "compara:src/lib/recordings/escuta.ts",
+      "compara:src/pages/Index.tsx",
       "compara:src/pages/Knowledge.tsx",
       "compara:src/pages/Permissions.tsx",
       "compara:src/pages/SecurityMonitoring.tsx",
@@ -114514,6 +114565,7 @@
       "compara:src/components/layout/AppLayout.tsx",
       "compara:src/hooks/useUnreadConflicts.ts",
       "compara:src/lib/recordings/escuta.ts",
+      "compara:src/pages/Index.tsx",
       "compara:src/pages/Knowledge.tsx",
       "compara:src/pages/roles/RoleStatsCards.tsx"
      ],
@@ -132007,9 +132059,12 @@
   },
   "src/components/layout/MobileBottomNav.tsx": {
    "path": "src/components/layout/MobileBottomNav.tsx",
-   "lines": 52,
+   "lines": 64,
    "exports": [
     "const MobileBottomNav"
+   ],
+   "role_checks": [
+    "role"
    ]
   },
   "src/components/layout/NeonPageHeader.tsx": {
@@ -132061,6 +132116,17 @@
     "toda rota protegida tem item de menu, ou esta registrada como link direto",
     "os links diretos registrados continuam existindo como rota",
     "nenhum item de menu aponta para rota inexistente nem se repete"
+   ]
+  },
+  "src/components/layout/__tests__/MobileBottomNav.test.tsx": {
+   "path": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "MobileBottomNav - papeis (E527 29)",
+    "esconde Config do agente",
+    "mostra Config para o admin",
+    "sem perfil carregado nao mostra item que exige papel"
    ]
   },
   "src/components/navigation/BackButton.tsx": {
@@ -133856,7 +133922,7 @@
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
-   "lines": 104
+   "lines": 105
   },
   "src/components/ui/dropdown-menu.tsx": {
    "path": "src/components/ui/dropdown-menu.tsx",
@@ -134071,6 +134137,15 @@
    "tests": [
     "Button asChild",
     "entrega o filho como link real, com o texto visivel"
+   ]
+  },
+  "src/components/ui/__tests__/dialog.altura.test.tsx": {
+   "path": "src/components/ui/__tests__/dialog.altura.test.tsx",
+   "lines": 21,
+   "is_test": true,
+   "tests": [
+    "DialogContent (achado 36)",
+    "limita a altura e rola por dentro"
    ]
   },
   "src/components/ui/__tests__/search-input.test.tsx": {
@@ -135138,7 +135213,7 @@
   },
   "src/hooks/useAlertHistory.ts": {
    "path": "src/hooks/useAlertHistory.ts",
-   "lines": 97,
+   "lines": 100,
    "exports": [
     "interface AlertItem",
     "interface AlertStats",
@@ -137891,7 +137966,7 @@
   },
   "src/hooks/useExecutiveDashboard.ts": {
    "path": "src/hooks/useExecutiveDashboard.ts",
-   "lines": 278,
+   "lines": 286,
    "exports": [
     "interface DashboardMetrics",
     "interface CallsByDay",
@@ -152269,7 +152344,7 @@
   },
   "src/pages/AlertHistory.tsx": {
    "path": "src/pages/AlertHistory.tsx",
-   "lines": 133,
+   "lines": 137,
    "exports": [
     "default AlertHistory"
    ]
@@ -153021,12 +153096,28 @@
   },
   "src/pages/Index.tsx": {
    "path": "src/pages/Index.tsx",
-   "lines": 200,
+   "lines": 199,
    "exports": [
     "default Index"
    ],
    "errors": [
     "Erro ao atualizar o dashboard"
+   ],
+   "status_values": [
+    {
+     "field": "role",
+     "value": "supervisor",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "compara"
+    }
+   ],
+   "role_checks": [
+    "admin",
+    "supervisor"
    ]
   },
   "src/pages/Knowledge.tsx": {
@@ -153765,7 +153856,7 @@
   },
   "src/pages/Scheduling.tsx": {
    "path": "src/pages/Scheduling.tsx",
-   "lines": 280,
+   "lines": 300,
    "exports": [
     "function Scheduling"
    ],
@@ -154518,7 +154609,7 @@
   },
   "src/pages/VoiceSecurity.tsx": {
    "path": "src/pages/VoiceSecurity.tsx",
-   "lines": 217,
+   "lines": 237,
    "exports": [
     "function VoiceSecurity"
    ]
@@ -154849,6 +154940,15 @@
     "mostra as violacoes por canal, so os canais com violacao",
     "lista as conversas em violacao",
     "bloqueia o botao enquanto a verificacao roda"
+   ]
+  },
+  "src/pages/__tests__/Scheduling.confirmarRemocao.test.tsx": {
+   "path": "src/pages/__tests__/Scheduling.confirmarRemocao.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "Scheduling (achado 37)",
+    "pede confirmacao antes de remover o turno"
    ]
   },
   "src/pages/__tests__/Scheduling.folga.test.tsx": {
@@ -171860,10 +171960,63 @@
   }
  },
  "git": {
-  "sha": "26b73380c9b123ed37cbc3bd1c58be8bfa7b68bc",
+  "sha": "1dce6163f29a46baa35704059c23803f1f5fc0ef",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "1dce616",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(menu): barra inferior do celular respeita o papel do usuario (E527 29) (#1068)",
+    "files": [
+     "src/components/layout/MobileBottomNav.tsx",
+     "src/components/layout/__tests__/MobileBottomNav.test.tsx"
+    ]
+   },
+   {
+    "sha": "cd487dc",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(escala): confirma a remocao de turno e de frase-chave (E527 37) (#1069)",
+    "files": [
+     "src/pages/Scheduling.tsx",
+     "src/pages/VoiceSecurity.tsx",
+     "src/pages/__tests__/Scheduling.confirmarRemocao.test.tsx"
+    ]
+   },
+   {
+    "sha": "8ee73f5",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "perf(dashboard): supervisao por papel, executivo em uma rodada, historico virtualizado (E527 27, 28, 30) (#1055)",
+    "files": [
+     "src/hooks/useAlertHistory.ts",
+     "src/hooks/useExecutiveDashboard.ts",
+     "src/pages/AlertHistory.tsx",
+     "src/pages/Index.tsx"
+    ]
+   },
+   {
+    "sha": "11b21a7",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ui): dialogo cabe na tela do celular e rola por dentro (E527 36) (#1063)",
+    "files": [
+     "src/components/ui/__tests__/dialog.altura.test.tsx",
+     "src/components/ui/dialog.tsx"
+    ]
+   },
+   {
+    "sha": "3c26622",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra a varredura dos descartes e corrige o G139 (#1066)",
+    "files": [
+     "docs/auditoria-branches-261231.md",
+     "docs/garimpo/INVENTARIO.md"
+    ]
+   },
    {
     "sha": "26b7338",
     "date": "2026-12-31",
@@ -172454,63 +172607,9 @@
      "src/pages/VirtualFax.tsx",
      "src/pages/two-factor/SmsCard.tsx"
     ]
-   },
-   {
-    "sha": "d4384a8",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(voz): comando de voz executado uma vez, nao a cada segundo (#1035)",
-    "files": [
-     "src/components/voice/VoiceAssistantDialog.tsx"
-    ]
-   },
-   {
-    "sha": "8c64387",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)",
-    "files": [
-     "src/hooks/useBlockedAccessLogs.ts",
-     "src/pages/BlockedAccessLogs.tsx",
-     "src/pages/FinancialImpact.tsx"
-    ]
-   },
-   {
-    "sha": "7c3d638",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)",
-    "files": [
-     "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-    ]
-   },
-   {
-    "sha": "81025c6",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)",
-    "files": [
-     "src/components/calls/UnifiedSoftphone.tsx",
-     "src/pages/PhoneDialer.tsx"
-    ]
-   },
-   {
-    "sha": "9c21920",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(realtime): nome de canal unico por instancia (achados 2, 3 e 4 da auditoria 933) (#1032)",
-    "files": [
-     "src/hooks/useContactAlerts.ts",
-     "src/hooks/usePredictiveDialer.ts",
-     "src/hooks/useScheduledCallbacks.ts"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/PhoneDialer.tsx",
-    4
-   ],
    [
     "src/pages/CallFlowDesigner.tsx",
     4
@@ -172520,11 +172619,19 @@
     4
    ],
    [
+    "src/pages/Index.tsx",
+    3
+   ],
+   [
     "src/pages/NotFound.tsx",
     3
    ],
    [
     "src/components/compliance/ComplianceRulesPanel.tsx",
+    3
+   ],
+   [
+    "src/pages/PhoneDialer.tsx",
     3
    ],
    [
@@ -172572,19 +172679,15 @@
     3
    ],
    [
-    "src/components/admin/extensions/ExtensionDetailsDrawer.tsx",
+    "src/components/layout/MobileBottomNav.tsx",
     2
    ],
    [
-    "src/components/admin/extensions/ExtensionsTable.tsx",
+    "src/pages/Scheduling.tsx",
     2
    ],
    [
-    "src/pages/admin/ExtensionsAdmin.tsx",
-    2
-   ],
-   [
-    "src/pages/PredictiveDialer.tsx",
+    "src/pages/VoiceSecurity.tsx",
     2
    ]
   ]
