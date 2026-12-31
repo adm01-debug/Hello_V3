@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const APP_NAME = 'VoIP Panel';
+const APP_NAME = 'CallCenter Pro';
 
 /**
  * Sets the document title for SEO and browser tab UX.

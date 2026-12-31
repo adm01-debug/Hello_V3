@@ -330,7 +330,7 @@ export function AppSidebar() {
           {!collapsed && (
             <div className="flex flex-col">
                <span className="text-base font-bold text-sidebar-foreground text-display tracking-wider" aria-hidden="true">
-                VoIP Panel
+                CallCenter Pro
               </span>
                <span className="text-[10px] uppercase tracking-widest text-sidebar-primary/60" aria-hidden="true">
                 Central de Atendimento
