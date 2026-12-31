@@ -110,16 +110,6 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript, telefon
     sipToggleMute(!!currentCall.isMuted);
   }, [sipToggleMute, currentCall?.channel, currentCall?.isMuted]);
 
-  // A promocao para 'active' e declarativa: o poll antigo lia `sipCall.status`
-  // de uma closure congelada no clique, entao nunca via o 'accepted' e a
-  // chamada SIP de saida ficava em 'ringing' — sem call_sessions e sem cronometro.
-  useEffect(() => {
-    if (currentCall?.channel !== 'sip') return;
-    if (sipCall.status !== 'active') return;
-    if (currentCall.status === 'active') return;
-    updateCallStatus('active', currentCall.id);
-  }, [sipCall.status, currentCall?.id, currentCall?.status, currentCall?.channel, updateCallStatus]);
-
   const conversation = useConversation({
     onConnect: () => { logger.create('Softphone').debug('WebRTC connected'); updateCallStatus('active'); toast.success('Conectado'); },
     onDisconnect: () => { logger.create('Softphone').debug('WebRTC disconnected'); handleEndCall(); },
