@@ -27,15 +27,11 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
 
-// Achado 25: os dois graficos puxam o recharts (~117 kB gzip). Estaticos, esse
-// pacote descia em toda abertura do dashboard, mesmo com o widget desligado no
-// layout. Carregados sob demanda, o recharts so vem quando o widget aparece.
+// Achado 25: carregar os graficos sob demanda evita baixar recharts quando o widget esta desligado.
 const CallVolumeChart = lazy(() =>
-  import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })),
-);
+  import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
 const HoldTrendChart = lazy(() =>
-  import('@/components/dashboard/HoldTrendChart').then((m) => ({ default: m.HoldTrendChart })),
-);
+  import('@/components/dashboard/HoldTrendChart').then((m) => ({ default: m.HoldTrendChart })));
 const Index = () => {
   usePageTitle('Dashboard');
   const queryClient = useQueryClient();
