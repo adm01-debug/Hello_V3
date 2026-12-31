@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ux): respiro do container e 404 sem recarregar o app (E527 54/55) (#1049)",
    "fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)",
    "fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)",
    "fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)",
-   "perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)",
-   "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)"
+   "perf(dashboard): graficos do recharts carregam sob demanda (E527 25) (#1053)"
   ]
  },
  "pr_template": null,

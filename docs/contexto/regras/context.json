@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5e4038d0edeacd18457b5121d2790afc8a76d2f2",
+  "sha": "0cb2499b3eefe01d47b6987767637b280593e3b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 11:38 UTC",
+  "generated_at": "2026-12-31 12:06 UTC",
   "files_total": 2616,
   "code_files": 2327,
-  "code_lines": 291046
+  "code_lines": 291049
  },
  "version": "1.3.2",
- "facts_hash": "0cd1674cdafe4637",
+ "facts_hash": "46227ac77c8d5d06",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47514,7 +47514,7 @@
   {
    "module": "(raiz)",
    "files": 6,
-   "lines": 561,
+   "lines": 563,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -48528,7 +48528,7 @@
   {
    "module": "src/pages",
    "files": 179,
-   "lines": 27977,
+   "lines": 27978,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -126050,7 +126050,7 @@
   },
   "tailwind.config.ts": {
    "path": "tailwind.config.ts",
-   "lines": 236
+   "lines": 238
   },
   "vite.config.ts": {
    "path": "vite.config.ts",
@@ -153214,9 +153214,6 @@
    "lines": 29,
    "exports": [
     "default NotFound"
-   ],
-   "navigates": [
-    "/"
    ]
   },
   "src/pages/NotificationCenter.tsx": {
@@ -153488,7 +153485,7 @@
   },
   "src/pages/PredictiveDialer.tsx": {
    "path": "src/pages/PredictiveDialer.tsx",
-   "lines": 249,
+   "lines": 250,
    "exports": [
     "function PredictiveDialer"
    ],
@@ -171839,10 +171836,21 @@
   }
  },
  "git": {
-  "sha": "5e4038d0edeacd18457b5121d2790afc8a76d2f2",
+  "sha": "0cb2499b3eefe01d47b6987767637b280593e3b0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "0cb2499",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(ux): respiro do container e 404 sem recarregar o app (E527 54/55) (#1049)",
+    "files": [
+     "src/pages/NotFound.tsx",
+     "src/pages/PredictiveDialer.tsx",
+     "tailwind.config.ts"
+    ]
+   },
    {
     "sha": "5e4038d",
     "date": "2026-12-31",
@@ -172496,18 +172504,6 @@
      "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
      "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
     ]
-   },
-   {
-    "sha": "441e2bf",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "feat(gravacoes): escuta por papel resgatada da PR fechada #943 (#1027)",
-    "files": [
-     "src/lib/recordings/__tests__/escuta.test.ts",
-     "src/lib/recordings/escuta.ts",
-     "src/pages/Recordings.tsx",
-     "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -172522,6 +172518,10 @@
    [
     "src/pages/QRProvisioning.tsx",
     4
+   ],
+   [
+    "src/pages/NotFound.tsx",
+    3
    ],
    [
     "src/components/compliance/ComplianceRulesPanel.tsx",
@@ -172572,23 +172572,19 @@
     3
    ],
    [
+    "src/pages/PredictiveDialer.tsx",
+    2
+   ],
+   [
+    "tailwind.config.ts",
+    2
+   ],
+   [
     "src/components/ai/LiveCallAnalysis.tsx",
     2
    ],
    [
     "src/components/ai/AICallAnalysis.tsx",
-    2
-   ],
-   [
-    "src/pages/Index.tsx",
-    2
-   ],
-   [
-    "src/components/notifications/UnifiedNotificationDropdown.tsx",
-    2
-   ],
-   [
-    "src/components/callbacks/ScheduledCallbacksList.tsx",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5e4038d0edeacd18457b5121d2790afc8a76d2f2` (2026-12-31T08:37:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0cb2499b3eefe01d47b6987767637b280593e3b0` (2026-12-31T11:53:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2569 |
 | arquivos_codigo | 1760 |
-| linhas_codigo | 234643 |
+| linhas_codigo | 234646 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,13 +402,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15062 nós · 37148 arestas · 1286 comunidades · grafo do commit `5e4038d0`
+- 15062 nós · 37148 arestas · 1286 comunidades · grafo do commit `0cb2499b`
 - comunidades maiores: comBackendFalso (383), lucide-react (326), usePageTitle (286), vitest (279), cn (274), logger.ts (253), supabase/client.ts (230), buildCorsHeaders (225), react (217), A-283 — Extração de campos CRM sem gatilho manual (209), 5. Em uso por rota (208), sonner (154)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (75)
+- docs/qa/05-PROGRESSO.md (74)
 - docs/edge-functions/README.md (48)
 - supabase/migrations/manifest.json (37)
 - docs/audits/auditoria-pendencias-2026-12-05.md (26)
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `0cb2499` fix(ux): respiro do container e 404 sem recarregar o app (E527 54/55) (#1049)
 - 2026-12-31 `5e4038d` fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)
 - 2026-12-31 `f3fdd5f` fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)
 - 2026-12-31 `6c2e9b1` fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `120138e` fix(auth): grant de reautenticacao sem assinatura real deixa de ser aceito (E527 51) (#1047)
 - 2026-12-31 `c11b1e9` fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)
 - 2026-12-31 `c73a95e` fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)
-- 2026-12-31 `c778c02` fix(marca-toque): aba do navegador e menu dizem CallCenter Pro e acoes de chamada comecam a caber no dedo (E527 40/41) (
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

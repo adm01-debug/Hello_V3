@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5e4038d0edeacd18457b5121d2790afc8a76d2f2",
+  "commit": "0cb2499b3eefe01d47b6987767637b280593e3b0",
   "branch": "main",
-  "data_commit": "2026-12-31T08:37:24-03:00",
+  "data_commit": "2026-12-31T11:53:33Z",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "0cb2499",
+    "data": "2026-12-31",
+    "assunto": "fix(ux): respiro do container e 404 sem recarregar o app (E527 54/55) (#1049)"
+   },
    {
     "sha": "5e4038d",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "7c3d638",
     "data": "2026-12-31",
     "assunto": "chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)"
-   },
-   {
-    "sha": "81025c6",
-    "data": "2026-12-31",
-    "assunto": "fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)"
    }
   ],
   "arquivos_mudados_7d": 891,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 277
+    "mudancas": 275
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -152,12 +152,12 @@
     "mudancas": 78
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
+    "pasta": "src/components/calls",
     "mudancas": 75
    },
    {
-    "pasta": "src/components/calls",
-    "mudancas": 75
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 74
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 75
+    "mudancas": 74
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2569,
   "arquivos_codigo": 1760,
-  "linhas_codigo": 234643,
+  "linhas_codigo": 234646,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27977
+   "linhas": 27978
   },
   "src/routes": {
    "arquivos": 5,
@@ -464,7 +464,7 @@
   },
   "tailwind.config.ts": {
    "arquivos": 1,
-   "linhas": 236
+   "linhas": 238
   },
   "tests/e2e": {
    "arquivos": 19,
