@@ -102,6 +102,7 @@ export default function SecurityAlerts() {
     setMaxDelayDraft: setWebhookMaxDelayDraft,
     dialogOpen: webhookDialogOpen,
     setDialogOpen: setWebhookDialogOpen,
+    openDialog: openWebhookDialog,
     save: handleSaveWebhook,
     validation: webhookValidation,
   } = webhookConfig;
@@ -139,7 +140,7 @@ export default function SecurityAlerts() {
     <div className="space-y-6 p-4 md:p-6 max-w-6xl">
       <AlertsHeader
         onRefresh={() => alerts.refetch()}
-        onOpenWebhookDialog={() => setWebhookDialogOpen(true)}
+        onOpenWebhookDialog={openWebhookDialog}
         webhookConfigured={!!webhookUrl}
         onMarkAllRead={() => markAllRead(allData.filter((a) => !a.is_read).map((a) => a.id))}
         unreadCount={unreadCount}

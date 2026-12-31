@@ -59,6 +59,15 @@ describe('useRateLimitData — resultado real das escritas', () => {
     expect(estado.updateArgs).toEqual([[{ is_blocked: false }, { count: 'exact' }]]);
   });
 
+  it('resolver um alerta grava tambem quando ele foi resolvido', async () => {
+    const { result } = renderHook(() => useRateLimitData());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => { await result.current.resolveAlert('a1'); });
+
+    expect(estado.updateArgs).toEqual([[{ is_resolved: true, resolved_at: expect.any(String) }]]);
+  });
+
   it('unblockIP nao anuncia sucesso quando 0 linhas foram alteradas', async () => {
     const { result } = renderHook(() => useRateLimitData());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
