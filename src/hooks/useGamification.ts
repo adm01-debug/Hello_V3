@@ -56,6 +56,9 @@ export function useGamification(agentId?: string) {
   const [weeklyStats, setWeeklyStats] = useState<AgentWeeklyStats | null>(null);
   const [rankings, setRankings] = useState<RankingEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  // Fila de medalhas que nao puderam ser consultadas: o painel precisa dizer
+  // "nao foi possivel conferir" em vez de mostrar zero medalha (E527-21).
+  const [falhaAoConsultar, setFalhaAoConsultar] = useState(false);
   
 
   const getWeekStart = () => {
@@ -75,6 +78,7 @@ export function useGamification(agentId?: string) {
 
     if (error) {
       log.error('Error fetching badges:', error);
+      setFalhaAoConsultar(true);
       return;
     }
 
@@ -95,6 +99,7 @@ export function useGamification(agentId?: string) {
 
     if (error) {
       log.error('Error fetching agent badges:', error);
+      setFalhaAoConsultar(true);
       return;
     }
 
@@ -264,6 +269,7 @@ export function useGamification(agentId?: string) {
   useEffect(() => {
     const loadData = async () => {
       setIsLoading(true);
+      setFalhaAoConsultar(false);
       await fetchBadges();
       await fetchAgentBadges();
       await fetchWeeklyStats();
@@ -282,6 +288,7 @@ export function useGamification(agentId?: string) {
     weeklyStats,
     rankings,
     isLoading,
+    falhaAoConsultar,
     awardBadge,
     revokeBadge,
     checkAndAwardBadges,

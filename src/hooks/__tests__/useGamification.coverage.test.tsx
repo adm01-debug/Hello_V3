@@ -119,6 +119,21 @@ describe('useGamification', () => {
     });
     const { result } = renderHook(() => useGamification('a1'));
     await waitFor(() => expect(result.current.isLoading).toBe(false));
+    // Sem este sinal a tela diria "nenhuma medalha" com a leitura falhando (E527-21).
+    expect(result.current.falhaAoConsultar).toBe(true);
+  });
+
+  it('limpa o aviso de falha quando a leitura seguinte funciona', async () => {
+    setResults({
+      badges: [{ data: null, error: { message: 'boom' } }, { data: [], error: null }],
+      agent_badges: [{ data: [], error: null }, { data: [], error: null }],
+      agent_weekly_stats: [{ data: [], error: null }, { data: [], error: null }],
+      agents: [{ data: [], error: null }, { data: [], error: null }],
+    });
+    const { result } = renderHook(() => useGamification('a1'));
+    await waitFor(() => expect(result.current.falhaAoConsultar).toBe(true));
+    await act(async () => { result.current.refetch(); });
+    await waitFor(() => expect(result.current.falhaAoConsultar).toBe(false));
   });
 
   it('da a medalha sem mandar pontos: quem soma e o banco', async () => {
