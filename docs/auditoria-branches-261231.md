@@ -82,12 +82,15 @@ Resíduo: `supabase/migrations/20261123030000_hold_time_from_events.sql` (47 lin
 | Jornada do cliente: alertas, criação do contato, resumo, assuntos, duração | `e455457f6` | #1078 |
 | Supervisor: tendência do dia por hora, tom e toque dos alertas, perfis de som próprios | 03/2026 | #1079 |
 | Aviso de retorno no cabeçalho, feito e nunca ligado | início do projeto | #1080 |
+| Comando de voz na ligação: ouvia e transcrevia, mas não executava nada | início do projeto | #1082 |
 
 **Achado e ainda não corrigido**, porque os arquivos estão na #1070, de outro agente:
 
 - `src/hooks/useSupervisorPanel.ts`: ao entrar numa chamada, a tela não mostra "Em Conferência" nem o botão de sair (`startBargeIn` não chama `setActiveBargeIn`).
 - `src/hooks/useSecurityAlertNotifications.ts:61`: a busca não encontra pela origem do alerta.
 - `src/hooks/useNotifications.ts`: a notificação nova não abre aviso com "Ver", e o som está vazio.
+
+**Sem conserto, por falta de decisão:** o webhook de alertas de segurança só dispara pelo botão "Testar"; nada o aciona quando um alerta real nasce.
 
 **Não são perda:** exportação de arquivos, limpeza de logs, Bitrix24, download e exclusão de gravação. Foram retirados por decisão registrada (#908, #923, #944, #946, #965, #975, #983, #989, #1013, #1021, #1025).
 
