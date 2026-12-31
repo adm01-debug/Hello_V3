@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c21920410` · branch `main` · 2026-12-31 06:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c3d638e7c` · branch `main` · 2026-12-31 06:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1031,7 +1031,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `TIMED_OUT` | compara | `src/hooks/useHealthCheck.ts` |
 | `status` | `abandoned` | compara, filtra | `src/components/dashboard/RecentCalls.tsx`<br>`src/hooks/useQueueMetrics.ts`<br>`src/hooks/useSupervisorPanel.ts`<br>`src/pages/CallHistory.tsx`<br>`supabase/functions/check-goals/handler.ts`<br>… +1 |
 | `status` | `accepted` | escreve | `src/hooks/useCrmFieldSuggestions.ts` |
-| `status` | `active` | compara, escreve, filtra | `src/components/agent/BargeInNotification.tsx`<br>`src/components/calls/ActiveCallBar.tsx`<br>`src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>… +20 |
+| `status` | `active` | compara, escreve, filtra | `src/components/agent/BargeInNotification.tsx`<br>`src/components/calls/ActiveCallBar.tsx`<br>`src/components/calls/SipConnectionStatus.tsx`<br>`src/components/calls/UnifiedSoftphone.tsx`<br>`src/components/calls/softphone/ActiveCallDisplay.tsx`<br>… +21 |
 | `status` | `afastado` | compara | `src/pages/Colaboradores.tsx` |
 | `status` | `agent_high` | compara | `src/components/conversation-intelligence/TalkRatioChart.tsx` |
 | `status` | `agent_low` | escreve | `src/hooks/useTalkRatio.ts`<br>`src/lib/talkRatio.ts` |
@@ -2568,7 +2568,6 @@ _nenhum item encontrado_
 | `date = setMinutes(setHours(addDays(new Date(), 1), 10), 0);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `date = setMinutes(setHours(addDays(new Date(), 7), 10), 0);` | `src/components/callbacks/ScheduleCallbackDialog.tsx` |
 | `await new Promise(r => setTimeout(r, 3000));` | `src/components/calls/UnifiedSoftphone.tsx` |
-| `setTimeout(() => clearInterval(check), 30000);` | `src/components/calls/UnifiedSoftphone.tsx` |
 | `const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;` | `src/components/executive/AgentAssistDashboardCard.tsx` |
 | `const since = subDays(new Date(), 7).toISOString();` | `src/components/executive/ConversationIntelligenceCard.tsx` |
 | `const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/components/executive/MultilingualDashboardCard.tsx` |

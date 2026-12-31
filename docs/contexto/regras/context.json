@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9c219204104520ebefd6217b45360b5db5957e49",
+  "sha": "7c3d638e7c3f588937be31f9d0f25204ec24f2e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 06:11 UTC",
+  "generated_at": "2026-12-31 06:14 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290525
+  "code_lines": 290376
  },
  "version": "1.3.2",
- "facts_hash": "79aad3b0fe70a5a7",
+ "facts_hash": "19ef3d4164ced99c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -30596,22 +30596,18 @@
      "gravacao_transcricoes"
     ]
    },
-   "check_calling_hours": {
-    "args": "p_region_code text DEFAULT 'BR'::text",
-    "returns": "jsonb",
-    "lang": "plpgsql",
+   "claim_next_dialer_contact": {
+    "args": "p_campaign_id uuid",
+    "returns": "SETOF public.dialer_queue",
+    "lang": "sql",
     "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_config RECORD; v_current_time TIME; v_current_date DATE; v_current_dow INTEGER; v_is_holiday BOOLEAN; v_can_call BOOLEAN := false; v_reason TEXT; BEGIN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = p_region_code AND is_active = true; IF NOT FOUND THEN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = 'BR' AND is_active = true; END IF; IF NOT FOUND THEN RETURN jsonb_build_object( 'can_call', false, 'reason', 'Sem configuração de horário para a região — discagem bloqueada por segurança' ); END IF; v_current_time := (now() AT TIME ZONE v_config.timezone)::TIME; v_current_date := (now() AT TIME ZONE v_config.timezone)::DATE; v_cur …",
+    "body": "update public.dialer_queue q set status = 'dialing', attempts = q.attempts + 1, last_attempt_at = now() where q.id = ( select dq.id from public.dialer_queue dq where dq.campaign_id = p_campaign_id and dq.status = 'pending' and (dq.next_attempt_at is null or dq.next_attempt_at <= now()) and auth.uid() is not null order by dq.priority desc, dq.created_at asc for update skip locked limit 1 ) returning q.*;",
     "raises": [],
     "tables": [
-     "calling_hours_config",
-     "h",
-     "holidays",
-     "v_config",
-     "v_current_date",
-     "v_is_holiday"
+     "dialer_queue",
+     "skip"
     ]
    },
    "publica_lead_captado": {
@@ -41124,38 +41120,6 @@
     "src": "supabase/voltas/20261227_transcricao_automatica.sql"
    },
    {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "claim_next_dialer_contact",
-    "objkind": "function",
-    "roles": "public, anon",
-    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "claim_next_dialer_contact",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "check_dnc",
-    "objkind": "function",
-    "roles": "public, anon",
-    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "check_dnc",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-   },
-   {
     "kind": "grant",
     "privs": "update, truncate",
     "object": "agent_badges",
@@ -47790,7 +47754,7 @@
   {
    "module": "src/components",
    "files": 424,
-   "lines": 50008,
+   "lines": 50013,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48558,7 +48522,7 @@
   {
    "module": "src/pages",
    "files": 179,
-   "lines": 27751,
+   "lines": 27760,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -49246,7 +49210,7 @@
   {
    "module": "supabase/voltas",
    "files": 29,
-   "lines": 1412,
+   "lines": 1249,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -70008,6 +69972,12 @@
    {
     "file": "src/components/calls/UnifiedSoftphone.tsx",
     "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/calls/UnifiedSoftphone.tsx",
+    "field": "status",
     "value": "error",
     "kind": "compara"
    },
@@ -73086,6 +73056,18 @@
    {
     "file": "src/pages/PhoneDialer.tsx",
     "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/PhoneDialer.tsx",
+    "field": "status",
+    "value": "active",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/PhoneDialer.tsx",
+    "field": "status",
     "value": "ringing",
     "kind": "compara"
    },
@@ -75754,10 +75736,6 @@
    {
     "file": "src/components/calls/UnifiedSoftphone.tsx",
     "line": "await new Promise(r => setTimeout(r, 3000));"
-   },
-   {
-    "file": "src/components/calls/UnifiedSoftphone.tsx",
-    "line": "setTimeout(() => clearInterval(check), 30000);"
    },
    {
     "file": "src/components/executive/AgentAssistDashboardCard.tsx",
@@ -111256,22 +111234,18 @@
      "gravacao_transcricoes"
     ]
    },
-   "check_calling_hours": {
-    "args": "p_region_code text DEFAULT 'BR'::text",
-    "returns": "jsonb",
-    "lang": "plpgsql",
+   "claim_next_dialer_contact": {
+    "args": "p_campaign_id uuid",
+    "returns": "SETOF public.dialer_queue",
+    "lang": "sql",
     "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_config RECORD; v_current_time TIME; v_current_date DATE; v_current_dow INTEGER; v_is_holiday BOOLEAN; v_can_call BOOLEAN := false; v_reason TEXT; BEGIN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = p_region_code AND is_active = true; IF NOT FOUND THEN SELECT * INTO v_config FROM public.calling_hours_config WHERE region_code = 'BR' AND is_active = true; END IF; IF NOT FOUND THEN RETURN jsonb_build_object( 'can_call', false, 'reason', 'Sem configuração de horário para a região — discagem bloqueada por segurança' ); END IF; v_current_time := (now() AT TIME ZONE v_config.timezone)::TIME; v_current_date := (now() AT TIME ZONE v_config.timezone)::DATE; v_cur …",
+    "body": "update public.dialer_queue q set status = 'dialing', attempts = q.attempts + 1, last_attempt_at = now() where q.id = ( select dq.id from public.dialer_queue dq where dq.campaign_id = p_campaign_id and dq.status = 'pending' and (dq.next_attempt_at is null or dq.next_attempt_at <= now()) and auth.uid() is not null order by dq.priority desc, dq.created_at asc for update skip locked limit 1 ) returning q.*;",
     "raises": [],
     "tables": [
-     "calling_hours_config",
-     "h",
-     "holidays",
-     "v_config",
-     "v_current_date",
-     "v_is_holiday"
+     "dialer_queue",
+     "skip"
     ]
    },
    "publica_lead_captado": {
@@ -113410,6 +113384,7 @@
       "compara:src/hooks/useWavoipCall.ts",
       "compara:src/pages/Cadences.tsx",
       "compara:src/pages/CallPark.tsx",
+      "compara:src/pages/PhoneDialer.tsx",
       "compara:src/pages/SuccessPlans.tsx",
       "compara:src/pages/TollFreeNumbers.tsx",
       "compara:src/pages/VideoConference.tsx",
@@ -118051,7 +118026,6 @@
    "supabase/tests/webhook_secrets_rls_test.sql",
    "supabase/voltas/20261227_retencao_parada.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
-   "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
    "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
   ],
   "security_definer_fns": [
@@ -118079,7 +118053,6 @@
    "can_access_agent_data",
    "carga_bitrix_conferir",
    "check_all_tables_rls_status",
-   "check_calling_hours",
    "check_cron_health",
    "check_dnc",
    "check_idle_indexes",
@@ -118091,6 +118064,7 @@
    "check_rls_enabled",
    "check_suspicious_activity",
    "check_table_bloat",
+   "claim_next_dialer_contact",
    "cleanup_expired_challenges",
    "cleanup_old_data",
    "cleanup_old_logs",
@@ -123658,38 +123632,6 @@
     "src": "supabase/voltas/20261227_transcricao_automatica.sql"
    },
    {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "claim_next_dialer_contact",
-    "objkind": "function",
-    "roles": "public, anon",
-    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "claim_next_dialer_contact",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-   },
-   {
-    "kind": "revoke",
-    "privs": "all",
-    "object": "check_dnc",
-    "objkind": "function",
-    "roles": "public, anon",
-    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-   },
-   {
-    "kind": "grant",
-    "privs": "execute",
-    "object": "check_dnc",
-    "objkind": "function",
-    "roles": "authenticated, service_role",
-    "src": "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
-   },
-   {
     "kind": "grant",
     "privs": "update, truncate",
     "object": "agent_badges",
@@ -125596,9 +125538,12 @@
    },
    {
     "kind": "rpc",
-    "msg": "RPC `claim_next_dialer_contact` chamada mas não definida nas migrations/types",
+    "msg": "RPC `check_calling_hours` chamada mas não definida nas migrations/types",
     "where": [
-     "src/hooks/predictive-dialer/api.ts"
+     "src/components/compliance/calling-hours/useCallingHoursManager.ts",
+     "src/hooks/useDNCCompliance.ts",
+     "supabase/functions/check-calling-hours/index.ts",
+     "supabase/functions/score-call-attempt/index.ts"
     ]
    },
    {
@@ -129304,7 +129249,7 @@
   },
   "src/components/calls/UnifiedSoftphone.tsx": {
    "path": "src/components/calls/UnifiedSoftphone.tsx",
-   "lines": 436,
+   "lines": 441,
    "exports": [
     "function UnifiedSoftphone"
    ],
@@ -129336,6 +129281,11 @@
     {
      "field": "status",
      "value": "error",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
      "kind": "compara"
     },
     {
@@ -129384,8 +129334,7 @@
     "Sem call aqui o motivo ja foi dito ao operador: limite de linhas no"
    ],
    "temporal": [
-    "await new Promise(r => setTimeout(r, 3000));",
-    "setTimeout(() => clearInterval(check), 30000);"
+    "await new Promise(r => setTimeout(r, 3000));"
    ],
    "side_effects": [
     "invoke("
@@ -153130,7 +153079,7 @@
   },
   "src/pages/PhoneDialer.tsx": {
    "path": "src/pages/PhoneDialer.tsx",
-   "lines": 403,
+   "lines": 412,
    "exports": [
     "default PhoneDialer"
    ],
@@ -153152,6 +153101,16 @@
     {
      "field": "status",
      "value": "ringing",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "active",
      "kind": "compara"
     },
     {
@@ -171133,8 +171092,7 @@
   },
   "supabase/voltas/20261229_discagem_decidida_no_banco.sql": {
    "path": "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
-   "lines": 212,
-   "uses_service_role": true
+   "lines": 49
   },
   "supabase/voltas/20261229_discagem_normalizacao_telefone.sql": {
    "path": "supabase/voltas/20261229_discagem_normalizacao_telefone.sql",
@@ -171488,10 +171446,29 @@
   }
  },
  "git": {
-  "sha": "9c219204104520ebefd6217b45360b5db5957e49",
+  "sha": "7c3d638e7c3f588937be31f9d0f25204ec24f2e5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "7c3d638",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)",
+    "files": [
+     "supabase/voltas/20261229_discagem_decidida_no_banco.sql"
+    ]
+   },
+   {
+    "sha": "81025c6",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)",
+    "files": [
+     "src/components/calls/UnifiedSoftphone.tsx",
+     "src/pages/PhoneDialer.tsx"
+    ]
+   },
    {
     "sha": "9c21920",
     "date": "2026-12-31",
@@ -171857,22 +171834,6 @@
     "author": "adm01-debug",
     "subject": "chore(banco): pausa a copia diaria em arquivo (E163) (#1009)",
     "files": []
-   },
-   {
-    "sha": "1c233e5",
-    "date": "2026-12-30",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump @types/react-dom from 18.3.7 to 19.3.0 (#939)",
-    "files": [
-     "package.json"
-    ]
-   },
-   {
-    "sha": "6685024",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "infra(ci): avisa quando o deploy de edge functions fica preso (#1000)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -171883,6 +171844,10 @@
    [
     "docs/garimpo/INVENTARIO.md",
     3
+   ],
+   [
+    "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
+    2
    ],
    [
     "src/hooks/useScheduledCallbacks.ts",
@@ -171905,8 +171870,12 @@
     2
    ],
    [
-    "package.json",
-    2
+    "src/components/calls/UnifiedSoftphone.tsx",
+    1
+   ],
+   [
+    "src/pages/PhoneDialer.tsx",
+    1
    ],
    [
     "src/hooks/useContactAlerts.ts",
@@ -171946,14 +171915,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/01-onda-1-e.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/02-onda-2-a.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/02-onda-2-b.md",
     1
    ]
   ]

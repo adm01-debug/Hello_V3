@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9c219204104520ebefd6217b45360b5db5957e49` (2026-12-31T03:10:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c3d638e7c3f588937be31f9d0f25204ec24f2e5` (2026-12-31T03:10:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2564 |
 | arquivos_codigo | 1758 |
-| linhas_codigo | 233959 |
+| linhas_codigo | 233973 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,8 +402,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15054 nós · 37071 arestas · 1348 comunidades · grafo do commit `9c219204`
-- comunidades maiores: comBackendFalso (381), supabase/client.ts (322), lucide-react (318), vitest (240), cn (238), buildCorsHeaders (231), 5. Em uso por rota (229), react (228), protectedRoutes.tsx (207), logger.ts (187), checkRateLimitDB (182), badge.tsx (164)
+- 15051 nós · 37068 arestas · 1365 comunidades · grafo do commit `7c3d638e`
+- comunidades maiores: comBackendFalso (356), lucide-react (302), buildCorsHeaders (276), supabase/client.ts (243), vitest (239), react (213), cn (205), supabase (202), protectedRoutes.tsx (199), 5. Em uso por rota (162), A-283 — Extração de campos CRM sem gatilho manual (138), react-router-dom (138)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -472,6 +472,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `7c3d638` chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)
+- 2026-12-31 `81025c6` fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)
 - 2026-12-31 `9c21920` fix(realtime): nome de canal unico por instancia (achados 2, 3 e 4 da auditoria 933) (#1032)
 - 2026-12-31 `a74e309` docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)
 - 2026-12-31 `158681f` chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)
@@ -485,8 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `42cbf4c` fix: tela nao baixa arquivo (E163) em tres telas (#1021)
 - 2026-12-30 `34dcc67` fix: barramento fora do ar nao derruba ligacao nem contato (#1020)
 - 2026-12-30 `9f813e7` fix(ci): ws sem vulnerabilidade e teste de 30 dias no fuso local (#1022)
-- 2026-12-30 `2bcad58` feat(banco): historico antigo do agendador vai para arquivo em vez de ser apagado (#1017)
-- 2026-12-30 `27d16f9` docs(garimpo): vereditos medidos de 7 itens C (#1016)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

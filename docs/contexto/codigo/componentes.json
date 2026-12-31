@@ -1269,7 +1269,7 @@
     "UnifiedSoftphone"
    ],
    "export_default": null,
-   "linhas": 436,
+   "linhas": 441,
    "dominio": "components/calls",
    "hooks_locais": [
     "useAgentStatus",
@@ -6751,7 +6751,7 @@
     "PhoneDialer"
    ],
    "export_default": "PhoneDialer",
-   "linhas": 403,
+   "linhas": 412,
    "dominio": "pages",
    "hooks_locais": [
     "useAtalhosChamada",

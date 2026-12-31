@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9c21920410` · branch `main` · 2026-12-31 06:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c3d638e7c` · branch `main` · 2026-12-31 06:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -418,7 +418,7 @@
 | rpc | RPC `carga_bitrix_ligacoes` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
 | rpc | RPC `carga_bitrix_textos` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
 | rpc | RPC `carga_bitrix_usuarios` chamada mas não definida nas migrations/types | `scripts/carga-ligacoes-bitrix/carga.py` |
-| rpc | RPC `claim_next_dialer_contact` chamada mas não definida nas migrations/types | `src/hooks/predictive-dialer/api.ts` |
+| rpc | RPC `check_calling_hours` chamada mas não definida nas migrations/types | `src/components/compliance/calling-hours/useCallingHoursManager.ts`<br>`src/hooks/useDNCCompliance.ts`<br>`supabase/functions/check-calling-hours/index.ts`<br>`supabase/functions/score-call-attempt/index.ts` |
 | rpc | RPC `dashboard_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |
 | rpc | RPC `demo` chamada mas não definida nas migrations/types | `scripts/supabase_snapshot/test_snapshot.py` |
 | rpc | RPC `fixture_rpc` chamada mas não definida nas migrations/types | `scripts/ai-context/gerar.unit.mjs` |

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9c219204104520ebefd6217b45360b5db5957e49",
+  "commit": "7c3d638e7c3f588937be31f9d0f25204ec24f2e5",
   "branch": "main",
-  "data_commit": "2026-12-31T03:10:42-03:00",
+  "data_commit": "2026-12-31T03:10:51-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "7c3d638",
+    "data": "2026-12-31",
+    "assunto": "chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)"
+   },
+   {
+    "sha": "81025c6",
+    "data": "2026-12-31",
+    "assunto": "fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)"
+   },
    {
     "sha": "9c21920",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "7f82696",
     "data": "2026-12-30",
     "assunto": "fix: normaliza o 55 na lista de nao-perturbe da discagem (#996)"
-   },
-   {
-    "sha": "9151696",
-    "data": "2026-12-30",
-    "assunto": "fix: revogar sessao passa a encerrar o login no servidor (#999)"
-   },
-   {
-    "sha": "83f4323",
-    "data": "2026-12-30",
-    "assunto": "chore(auditoria): registra auditoria técnica de 25/12 com nota 5,3 e plano de ação (#930)"
    }
   ],
-  "arquivos_mudados_7d": 632,
+  "arquivos_mudados_7d": 634,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 62
+    "mudancas": 61
    },
    {
     "pasta": "docs/edge-functions/README.md",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "src/components/admin",
@@ -278,6 +278,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "supabase/functions/analyze-sentiment/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/ocr-virtual-fax/index.ts",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2564,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 233959,
+  "linhas_codigo": 233973,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50008
+   "linhas": 50013
   },
   "src/contexts": {
    "arquivos": 7,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27751
+   "linhas": 27760
   },
   "src/routes": {
    "arquivos": 5,
@@ -537,16 +537,16 @@
    "linhas": 444
   },
   {
+   "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+   "linhas": 441
+  },
+  {
    "arquivo": "src/hooks/useContacts.ts",
    "linhas": 441
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "linhas": 439
-  },
-  {
-   "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
-   "linhas": 436
   },
   {
    "arquivo": "src/pages/Inbox.tsx",
@@ -557,12 +557,12 @@
    "linhas": 420
   },
   {
-   "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",
-   "linhas": 410
+   "arquivo": "src/pages/PhoneDialer.tsx",
+   "linhas": 412
   },
   {
-   "arquivo": "src/pages/PhoneDialer.tsx",
-   "linhas": 403
+   "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",
+   "linhas": 410
   },
   {
    "arquivo": "scripts/ci/check-contratos-edge.mjs",
