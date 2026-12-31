@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c778c02dabfd22db43fedb257e4aa316d5396a4b",
+  "commit": "c73a95ecd3f163c96dcc57b565773a22eadafd9b",
   "branch": "main",
-  "data_commit": "2026-12-31T06:28:09-03:00",
+  "data_commit": "2026-12-31T06:41:46-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "c73a95e",
+    "data": "2026-12-31",
+    "assunto": "fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)"
+   },
    {
     "sha": "c778c02",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "9f813e7",
     "data": "2026-12-30",
     "assunto": "fix(ci): ws sem vulnerabilidade e teste de 30 dias no fuso local (#1022)"
-   },
-   {
-    "sha": "2bcad58",
-    "data": "2026-12-30",
-    "assunto": "feat(banco): historico antigo do agendador vai para arquivo em vez de ser apagado (#1017)"
    }
   ],
-  "arquivos_mudados_7d": 679,
+  "arquivos_mudados_7d": 680,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "pasta": "src/components/ui",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "pasta": "src/components/compliance",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2567,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234260,
+  "linhas_codigo": 234261,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50109
+   "linhas": 50110
   },
   "src/contexts": {
    "arquivos": 7,

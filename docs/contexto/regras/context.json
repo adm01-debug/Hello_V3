@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c778c02dabfd22db43fedb257e4aa316d5396a4b",
+  "sha": "c73a95ecd3f163c96dcc57b565773a22eadafd9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 09:30 UTC",
+  "generated_at": "2026-12-31 09:43 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290663
+  "code_lines": 290664
  },
  "version": "1.3.2",
- "facts_hash": "e2e33204cc6e6e93",
+ "facts_hash": "bacfe50186d29d85",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47754,7 +47754,7 @@
   {
    "module": "src/components",
    "files": 424,
-   "lines": 50109,
+   "lines": 50110,
    "tables": [
     "accounts",
     "agent_goals",
@@ -130607,7 +130607,7 @@
   },
   "src/components/conversation-intelligence/KeyMomentsTimeline.tsx": {
    "path": "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
-   "lines": 114,
+   "lines": 115,
    "exports": [
     "function KeyMomentsTimeline"
    ]
@@ -171753,10 +171753,20 @@
   }
  },
  "git": {
-  "sha": "c778c02dabfd22db43fedb257e4aa316d5396a4b",
+  "sha": "c73a95ecd3f163c96dcc57b565773a22eadafd9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c73a95e",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): reduzir movimento alcanca as animacoes do Tailwind e momento-chave responde a Espaco (E527 42/43) (#1044)",
+    "files": [
+     "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
+     "src/index.css"
+    ]
+   },
    {
     "sha": "c778c02",
     "date": "2026-12-31",
@@ -172165,15 +172175,6 @@
      "supabase/functions/voip-executive-narrative/__tests__/contrato.test.ts",
      "supabase/functions/voip-executive-narrative/index.ts"
     ]
-   },
-   {
-    "sha": "50a0925",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "docs(garimpo): inventario das 6 fontes do Hello_V3 — 288 itens com veredito (#1010)",
-    "files": [
-     "docs/garimpo/INVENTARIO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -172190,8 +172191,8 @@
     3
    ],
    [
-    "docs/garimpo/INVENTARIO.md",
-    3
+    "src/index.css",
+    2
    ],
    [
     "src/components/layout/AppSidebar.tsx",
@@ -172246,15 +172247,15 @@
     2
    ],
    [
+    "docs/garimpo/INVENTARIO.md",
+    2
+   ],
+   [
     "supabase/migrations/manifest.json",
     2
    ],
    [
-    "src/components/calls/ActiveCallsIndicator.tsx",
-    1
-   ],
-   [
-    "src/components/layout/OnboardingWizard.tsx",
+    "src/components/conversation-intelligence/KeyMomentsTimeline.tsx",
     1
    ]
   ]
