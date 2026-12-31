@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "dd10b04295ad0d996d163d10c316f6baddd64506",
+  "sha": "c778c02dabfd22db43fedb257e4aa316d5396a4b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 09:28 UTC",
+  "generated_at": "2026-12-31 09:30 UTC",
   "files_total": 2614,
   "code_files": 2325,
   "code_lines": 290663
@@ -171753,10 +171753,23 @@
   }
  },
  "git": {
-  "sha": "dd10b04295ad0d996d163d10c316f6baddd64506",
+  "sha": "c778c02dabfd22db43fedb257e4aa316d5396a4b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "c778c02",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(marca-toque): aba do navegador e menu dizem CallCenter Pro e acoes de chamada comecam a caber no dedo (E527 40/41) (#1043)",
+    "files": [
+     "src/components/calls/ActiveCallsIndicator.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/OnboardingWizard.tsx",
+     "src/hooks/__tests__/usePageTitle.coverage.test.tsx",
+     "src/hooks/usePageTitle.ts"
+    ]
+   },
    {
     "sha": "dd10b04",
     "date": "2026-12-31",
@@ -172161,16 +172174,6 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "112b07c",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "test(banco): recupera a prova das RPCs de status diario e contact insights (garimpo #514 #515) (#1012)",
-    "files": [
-     "supabase/tests/etapa_239_contact_insights_test.sql",
-     "supabase/tests/etapa_240_status_diario_publico_test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -172189,6 +172192,10 @@
    [
     "docs/garimpo/INVENTARIO.md",
     3
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    2
    ],
    [
     "src/components/admin/ldap/LDAPConfigTab.tsx",
@@ -172243,15 +172250,11 @@
     2
    ],
    [
-    "index.html",
+    "src/components/calls/ActiveCallsIndicator.tsx",
     1
    ],
    [
-    "public/apple-touch-icon.png",
-    1
-   ],
-   [
-    "public/icon-192.png",
+    "src/components/layout/OnboardingWizard.tsx",
     1
    ]
   ]
