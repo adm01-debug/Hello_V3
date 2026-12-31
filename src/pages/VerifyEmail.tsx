@@ -180,7 +180,7 @@ export default function VerifyEmail() {
             </div>
             <div className="w-full space-y-2">
               <Button asChild className="w-full">
-                <Link to="/register">Criar Nova Conta</Link>
+                <Link to="/login">Voltar ao login</Link>
               </Button>
               <Button asChild variant="outline" className="w-full">
                 <Link to="/login">Ir para Login</Link>
