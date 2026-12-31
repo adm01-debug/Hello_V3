@@ -29,7 +29,7 @@ begin
 
   return v_in_dnc;
 end;
-$function$
+$function$;
 
 CREATE OR REPLACE FUNCTION public.add_to_dnc(p_phone text, p_reason text DEFAULT 'manual'::text, p_source text DEFAULT 'manual'::text, p_notes text DEFAULT NULL::text, p_expires_at timestamp with time zone DEFAULT NULL::timestamp with time zone)
  RETURNS uuid
@@ -62,7 +62,7 @@ BEGIN
   
   RETURN v_id;
 END;
-$function$
+$function$;
 
 revoke all on function public.check_dnc(text) from public, anon;
 grant execute on function public.check_dnc(text) to authenticated, service_role;
