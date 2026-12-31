@@ -3,14 +3,18 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge as BadgeType, AgentBadge } from '@/hooks/useGamification';
 import { BadgeCard } from './BadgeCard';
+import { EmptyErrorState } from '@/components/ui/empty-state';
 
 interface BadgesShowcaseProps {
   badges: BadgeType[];
   agentBadges: AgentBadge[];
   isLoading?: boolean;
+  /** A consulta de medalhas falhou: nenhum numero aqui e confiavel (E527-21). */
+  falhaAoConsultar?: boolean;
+  onTentarDeNovo?: () => void;
 }
 
-export function BadgesShowcase({ badges, agentBadges, isLoading = false }: BadgesShowcaseProps) {
+export function BadgesShowcase({ badges, agentBadges, isLoading = false, falhaAoConsultar = false, onTentarDeNovo }: BadgesShowcaseProps) {
   const earnedBadgeIds = new Set(agentBadges.map(ab => ab.badge_id));
   
   const categories = [
@@ -59,6 +63,12 @@ export function BadgesShowcase({ badges, agentBadges, isLoading = false }: Badge
               <div key={i} className="h-24 animate-pulse rounded-lg bg-muted" />
             ))}
           </div>
+        ) : falhaAoConsultar ? (
+          <EmptyErrorState
+            title="Nao foi possivel conferir as medalhas"
+            description="A leitura das conquistas falhou, entao o total aqui nao e confiavel. Tente de novo."
+            onRetry={onTentarDeNovo}
+          />
         ) : totalCount === 0 ? (
           <p className="text-muted-foreground text-center py-8">
             Nenhum badge cadastrado no momento.

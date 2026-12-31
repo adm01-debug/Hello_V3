@@ -16,7 +16,7 @@ export function GamificationDashboard() {
   const [agenteId, setAgenteId] = useState<string>();
   // Muda a cada "Atualizar": ranking e metas buscam os proprios dados ao montar.
   const [rodada, setRodada] = useState(0);
-  const { badges, agentBadges, isLoading, refetch, awardBadge, revokeBadge } = useGamification(agenteId);
+  const { badges, agentBadges, isLoading, falhaAoConsultar, refetch, awardBadge, revokeBadge } = useGamification(agenteId);
 
   useEffect(() => {
     if (currentAgent?.id) setAgenteId((atual) => atual ?? currentAgent.id);
@@ -77,8 +77,14 @@ export function GamificationDashboard() {
         <TabsContent value="badges">
           {agenteId ? (
             <div className="space-y-4">
-              <BadgesShowcase badges={badges} agentBadges={agentBadges} isLoading={isLoading} />
-              {!isLoading && badges.length > 0 && (
+              <BadgesShowcase
+                badges={badges}
+                agentBadges={agentBadges}
+                isLoading={isLoading}
+                falhaAoConsultar={falhaAoConsultar}
+                onTentarDeNovo={() => { void refetch(); }}
+              />
+              {!isLoading && !falhaAoConsultar && badges.length > 0 && (
                 <GerenciarMedalhas
                   key={agenteId}
                   badges={badges}

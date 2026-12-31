@@ -66,6 +66,7 @@ describe('Knowledge — leitura do artigo (etapa 153)', () => {
     render(<Knowledge />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Ler artigo Como faturar' }));
+    expect(screen.getByRole('heading', { name: 'Como faturar' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Editar artigo' }));
 
     expect(screen.getByRole('heading', { name: 'Editar artigo' })).toBeInTheDocument();

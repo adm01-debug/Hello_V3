@@ -7,6 +7,9 @@ import { logger } from '@/lib/logger';
 import { safeParseInt } from '@/lib/safe-number';
 
 import { safeFormatDate, safeFormatDatePtBR } from "@/lib/safe-date";
+/** Achado 46: teto de linhas lidas de uma vez (a tela pagina em 50). */
+const TETO_DE_LINHAS = 500;
+
 export interface BlockedLog {
   id: string;
   ip_address: string;
@@ -87,10 +90,14 @@ export function useBlockedAccessLogs() {
   const fetchLogs = useCallback(async () => {
     setLoading(true);
     try {
-      const startDate = subDays(new Date(), safeParseInt(dateRange, { min: 1, max: 365, fallback: 7 }));
+      const dias = safeParseInt(dateRange, { min: 1, max: 365, fallback: 7 });
+      const startDate = subDays(new Date(), dias);
       const { data, error } = await supabase
         .from('blocked_access_logs')
+        // Achado 46: um ano de log nao cabe numa pagina de 50 linhas. A tela
+        // mostra no maximo isso; os contadores por pais vem das mesmas linhas.
         .select('*')
+        .limit(TETO_DE_LINHAS)
         .gte('created_at', startOfDay(startDate).toISOString())
         .lte('created_at', endOfDay(new Date()).toISOString())
         .order('created_at', { ascending: false });
