@@ -3,10 +3,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useCallVolumeData } from '@/hooks/useDashboardData';
 import { Skeleton } from '@/components/ui/skeleton';
  import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
- import { EmptyState } from '@/components/ui/empty-state';
+ import { EmptyErrorState, EmptyState } from '@/components/ui/empty-state';
 
 export const CallVolumeChart = memo(function CallVolumeChart() {
-   const { data: volumeData, isLoading, isFetching } = useCallVolumeData();
+   const { data: volumeData, isLoading, isFetching, error } = useCallVolumeData();
    
    const hasData = volumeData?.some(d => d.incoming > 0 || d.outgoing > 0);
 
@@ -22,6 +22,14 @@ export const CallVolumeChart = memo(function CallVolumeChart() {
              <div className="flex justify-between">
                {[1, 2, 3, 4, 5].map(i => <Skeleton key={i} className="h-4 w-12" />)}
              </div>
+           </div>
+         ) : error ? (
+           <div className="h-[300px] flex items-center justify-center">
+             <EmptyErrorState
+               title="Nao foi possivel carregar o volume de chamadas"
+               description={error instanceof Error ? error.message : String(error)}
+               hint={'Grafico vazio nao significa "nenhuma chamada": a leitura falhou.'}
+             />
            </div>
          ) : !hasData ? (
            <div className="h-[300px] flex items-center justify-center">
