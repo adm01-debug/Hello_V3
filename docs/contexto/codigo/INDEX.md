@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b8d68ec2c11b8e6f64bdc5f1fe9e829db4bccc05` (2026-12-31T09:02:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `30fcdd1dffdd70c0988af4775e792d9f54d75fe5` (2026-12-31T10:07:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -402,16 +402,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15069 nós · 37154 arestas · 1309 comunidades · grafo do commit `b8d68ec2`
+- 15069 nós · 37154 arestas · 1309 comunidades · grafo do commit `30fcdd1d`
 - comunidades maiores: comBackendFalso (337), badge.tsx (330), lucide-react (310), card.tsx (301), vitest (282), supabase/client.ts (275), buildCorsHeaders (270), 5. Em uso por rota (223), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (190), react (175), @tanstack/react-query (173), validator.ts (147)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (73)
+- docs/qa/05-PROGRESSO.md (72)
 - docs/edge-functions/README.md (48)
 - supabase/migrations/manifest.json (37)
-- docs/audits/auditoria-pendencias-2026-12-05.md (25)
+- docs/audits/auditoria-pendencias-2026-12-05.md (24)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (13)
@@ -473,6 +473,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `30fcdd1` docs(agentes): corrige a regra de proteção da main e do merge (#1062)
 - 2026-12-31 `b8d68ec` docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1059)
 - 2026-12-31 `0cb2499` fix(ux): respiro do container e 404 sem recarregar o app (E527 54/55) (#1049)
 - 2026-12-31 `5e4038d` fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)
@@ -487,7 +488,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `d162079` fix(a11y): nome acessivel nos 42 switches e texto secundario legivel no tema escuro (#1039)
 - 2026-12-31 `a457f42` fix(desempenho): quatro consultas do painel em paralelo e assistente de voz sob demanda (E527 48/49) (#1046)
 - 2026-12-31 `120138e` fix(auth): grant de reautenticacao sem assinatura real deixa de ser aceito (E527 51) (#1047)
-- 2026-12-31 `c11b1e9` fix(diagnostico): heatmap sempre alinhado as 24 horas e botao de historico avisa quando nao abre (E527 44/45) (#1045)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

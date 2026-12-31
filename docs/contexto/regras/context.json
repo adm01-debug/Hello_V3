@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b8d68ec2c11b8e6f64bdc5f1fe9e829db4bccc05",
+  "sha": "30fcdd1dffdd70c0988af4775e792d9f54d75fe5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 12:30 UTC",
+  "generated_at": "2026-12-31 13:59 UTC",
   "files_total": 2617,
   "code_files": 2327,
   "code_lines": 291049
@@ -171836,10 +171836,20 @@
   }
  },
  "git": {
-  "sha": "b8d68ec2c11b8e6f64bdc5f1fe9e829db4bccc05",
+  "sha": "30fcdd1dffdd70c0988af4775e792d9f54d75fe5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "30fcdd1",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): corrige a regra de proteção da main e do merge (#1062)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/github-ci.md"
+    ]
+   },
    {
     "sha": "b8d68ec",
     "date": "2026-12-31",
@@ -172466,16 +172476,6 @@
     "subject": "docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)",
     "files": [
      "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md"
-    ]
-   },
-   {
-    "sha": "158681f",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)",
-    "files": [
-     ".env.example",
-     "docs/agentes/edge-functions.md"
     ]
    }
   ],

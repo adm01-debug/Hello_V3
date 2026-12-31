@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(agentes): corrige a regra de proteção da main e do merge (#1062)",
    "docs(auditoria): registra a auditoria de branches de 31/12/2026 (#1059)",
    "fix(ux): respiro do container e 404 sem recarregar o app (E527 54/55) (#1049)",
    "fix(telas): confirmar exclusao de regra e painel de IA caber no celular (E527 35, 38) (#1058)",
-   "fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)",
-   "fix(ia): edges analyze-call e voice-transcribe usam o token do usuario (E527 31) (#1056)"
+   "fix(seguranca): segredo do webhook de alertas sai do localStorage (E527 32) (#1057)"
   ]
  },
  "pr_template": null,

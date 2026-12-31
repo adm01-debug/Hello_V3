@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b8d68ec2c11b8e6f64bdc5f1fe9e829db4bccc05",
+  "commit": "30fcdd1dffdd70c0988af4775e792d9f54d75fe5",
   "branch": "main",
-  "data_commit": "2026-12-31T09:02:37-03:00",
+  "data_commit": "2026-12-31T10:07:02-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "30fcdd1",
+    "data": "2026-12-31",
+    "assunto": "docs(agentes): corrige a regra de proteção da main e do merge (#1062)"
+   },
    {
     "sha": "b8d68ec",
     "data": "2026-12-31",
@@ -126,18 +131,13 @@
     "sha": "d4384a8",
     "data": "2026-12-31",
     "assunto": "fix(voz): comando de voz executado uma vez, nao a cada segundo (#1035)"
-   },
-   {
-    "sha": "8c64387",
-    "data": "2026-12-31",
-    "assunto": "fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)"
    }
   ],
-  "arquivos_mudados_7d": 892,
+  "arquivos_mudados_7d": 894,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 274
+    "mudancas": 273
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "pasta": "src/pages/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/network",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/pages/admin",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 73
+    "mudancas": 72
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
