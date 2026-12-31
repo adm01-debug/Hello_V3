@@ -193,14 +193,13 @@ export default function Knowledge() {
                 variant="ghost"
                 size="sm"
                 className="mt-2 w-full justify-start gap-1 text-xs"
-                aria-label={isEditor ? `Editar artigo ${a.title}` : `Ler artigo ${a.title}`}
+                aria-label={`Ler artigo ${a.title}`}
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (isEditor) setEditing(a);
-                  else setViewingId(a.id);
+                  setViewingId(a.id);
                 }}
               >
-                <Eye className="h-3 w-3" /> {isEditor ? 'Editar artigo' : 'Ler artigo'}
+                <Eye className="h-3 w-3" /> Ler artigo
               </Button>
             </Card>
           ))}
