@@ -71,23 +71,42 @@ describe('useHoldReminder (coverage)', () => {
     act(() => result.current.initAudio());
   });
 
-  it('triggers warning then critical alerts as hold time crosses thresholds', async () => {
+  it('triggers warning then critical alerts as hold time crosses thresholds', () => {
     vi.useFakeTimers();
     const warningCall = makeCall({ id: 'w', totalHoldTime: 70 });
     const { result, rerender } = renderHook((calls: CallSession[]) => useHoldReminder(calls), {
       initialProps: [warningCall],
     });
-    // Advance the interval synchronously under fake timers (an async `act` would
-    // deadlock because its flush relies on a faked setTimeout that never fires).
+    // Avanca o intervalo de forma sincrona: um `act` assincrono aqui travaria,
+    // porque o flush depende de um setTimeout que o relogio falso controla.
     act(() => { vi.advanceTimersByTime(1100); });
-    vi.useRealTimers();
-    await waitFor(() => expect(result.current.activeAlerts.some(a => a.severity === 'warning')).toBe(true));
+    expect(result.current.activeAlerts.some(a => a.severity === 'warning')).toBe(true);
 
-    vi.useFakeTimers();
     rerender([makeCall({ id: 'w', totalHoldTime: 200 })]);
+    // O intervalo de 1 s agora e criado uma unica vez (era recriado a cada tick
+    // porque as dependencias mudavam a cada render), entao cada bloco avancado
+    // roda um tick: dois blocos garantem que o tick viu a chamada de 200 s.
     act(() => { vi.advanceTimersByTime(1100); });
-    vi.useRealTimers();
-    await waitFor(() => expect(result.current.activeAlerts.some(a => a.severity === 'critical')).toBe(true));
+    act(() => { vi.advanceTimersByTime(1100); });
+    expect(result.current.activeAlerts.some(a => a.severity === 'critical')).toBe(true);
+  });
+
+  it('mantem o mesmo intervalo de 1 s quando as chamadas em espera mudam de estado', () => {
+    vi.useFakeTimers();
+    const setIntervalSpy = vi.spyOn(window, 'setInterval');
+    const clearIntervalSpy = vi.spyOn(window, 'clearInterval');
+    const { rerender } = renderHook((calls: CallSession[]) => useHoldReminder(calls), {
+      initialProps: [makeCall({ id: 'w', totalHoldTime: 10 })],
+    });
+    const criados = setIntervalSpy.mock.calls.length;
+
+    rerender([makeCall({ id: 'w', totalHoldTime: 11 })]);
+    rerender([makeCall({ id: 'w', totalHoldTime: 12 })]);
+
+    expect(setIntervalSpy.mock.calls.length).toBe(criados);
+    expect(clearIntervalSpy).not.toHaveBeenCalled();
+    setIntervalSpy.mockRestore();
+    clearIntervalSpy.mockRestore();
   });
 
   it('requestBrowserNotifications resolves to granted', async () => {

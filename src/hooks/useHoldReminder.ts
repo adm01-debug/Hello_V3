@@ -132,10 +132,23 @@ export function useHoldReminder(activeCalls: CallSession[]) {
     if (shouldNotify) { try { playSoundRef.current?.(); } catch { /* ignore audio playback errors */ } showVisualNotification(callsOnHold); }
   }, [activeCalls, isEnabled, initAudio, intervalMs, showVisualNotification]);
 
+  // As duas funcoes dependem de activeCalls, que e um array novo a cada tick dos
+  // cronometros da chamada: como deps do efeito, o intervalo de 1 s era limpo e
+  // recriado a cada tick e quase nunca completava, entao o alerta de espera nao
+  // disparava. Refs mantem o efeito estavel sem perder o estado atual (E527-18).
+  // Espelhado na renderizacao (nao em efeito): quem toca o intervalo precisa da
+  // versao do MESMO render que a tela. Com efeito, o navegador pode rodar o tick
+  // uma vez com o estado anterior quando o relogio avanca varios segundos de uma
+  // vez (aba em segundo plano) ? e o limiar critico se perdia.
+  const playHoldReminderRef = useRef(playHoldReminder);
+  playHoldReminderRef.current = playHoldReminder;
+  const checkHoldAlertsRef = useRef(checkHoldAlerts);
+  checkHoldAlertsRef.current = checkHoldAlerts;
+
   useEffect(() => {
-    intervalRef.current = window.setInterval(() => { playHoldReminder(); checkHoldAlerts(); }, 1000);
+    intervalRef.current = window.setInterval(() => { playHoldReminderRef.current(); checkHoldAlertsRef.current(); }, 1000);
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [playHoldReminder, checkHoldAlerts]);
+  }, []);
 
   useEffect(() => {
     const ids = new Set(activeCalls.map(c => c.id));
