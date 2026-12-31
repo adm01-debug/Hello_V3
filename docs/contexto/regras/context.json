@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8c6438759d2dd17e26524acac67b79a4fbf32b06",
+  "sha": "d4384a84e13bc2d39667f11bd8de92d88a8c137f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 06:43 UTC",
+  "generated_at": "2026-12-31 06:51 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290415
+  "code_lines": 290426
  },
  "version": "1.3.2",
- "facts_hash": "eaa1119cefa96ce4",
+ "facts_hash": "4998675bd3c1a97d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -47754,7 +47754,7 @@
   {
    "module": "src/components",
    "files": 424,
-   "lines": 50013,
+   "lines": 50024,
    "tables": [
     "accounts",
     "agent_goals",
@@ -133801,7 +133801,7 @@
   },
   "src/components/voice/VoiceAssistantDialog.tsx": {
    "path": "src/components/voice/VoiceAssistantDialog.tsx",
-   "lines": 632,
+   "lines": 643,
    "exports": [
     "function VoiceAssistantDialog"
    ],
@@ -171453,10 +171453,19 @@
   }
  },
  "git": {
-  "sha": "8c6438759d2dd17e26524acac67b79a4fbf32b06",
+  "sha": "d4384a84e13bc2d39667f11bd8de92d88a8c137f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d4384a8",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(voz): comando de voz executado uma vez, nao a cada segundo (#1035)",
+    "files": [
+     "src/components/voice/VoiceAssistantDialog.tsx"
+    ]
+   },
    {
     "sha": "8c64387",
     "date": "2026-12-31",
@@ -171834,17 +171843,6 @@
      "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
      "supabase/voltas/20261230_lead_captado_numero_desconhecido.sql"
     ]
-   },
-   {
-    "sha": "c7e8107",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)",
-    "files": [
-     "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
-     "supabase/tests/rh_espelho_so_gestao_rls_test.sql",
-     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -171885,6 +171883,10 @@
     2
    ],
    [
+    "src/components/voice/VoiceAssistantDialog.tsx",
+    1
+   ],
+   [
     "src/hooks/useBlockedAccessLogs.ts",
     1
    ],
@@ -171922,10 +171924,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/01-onda-1-a.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-b.md",
     1
    ]
   ]

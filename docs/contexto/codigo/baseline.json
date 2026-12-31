@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8c6438759d2dd17e26524acac67b79a4fbf32b06",
+  "commit": "d4384a84e13bc2d39667f11bd8de92d88a8c137f",
   "branch": "main",
-  "data_commit": "2026-12-31T03:42:50-03:00",
+  "data_commit": "2026-12-31T03:50:04-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d4384a8",
+    "data": "2026-12-31",
+    "assunto": "fix(voz): comando de voz executado uma vez, nao a cada segundo (#1035)"
+   },
    {
     "sha": "8c64387",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "8bb0c69",
     "data": "2026-12-30",
     "assunto": "test(banco): recupera o teste da formula unica de abandono (etapa 104/114) (#1011)"
-   },
-   {
-    "sha": "d812354",
-    "data": "2026-12-30",
-    "assunto": "feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)"
    }
   ],
-  "arquivos_mudados_7d": 635,
+  "arquivos_mudados_7d": 636,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 96
+    "mudancas": 95
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "pasta": "src/components/calls",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 96
+    "mudancas": 95
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 55
+    "mudancas": 54
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2564,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 234012,
+  "linhas_codigo": 234023,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50013
+   "linhas": 50024
   },
   "src/contexts": {
    "arquivos": 7,
@@ -501,12 +501,12 @@
    "linhas": 956
   },
   {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "linhas": 641
+   "arquivo": "src/components/voice/VoiceAssistantDialog.tsx",
+   "linhas": 643
   },
   {
-   "arquivo": "src/components/voice/VoiceAssistantDialog.tsx",
-   "linhas": 632
+   "arquivo": "src/components/ui/sidebar.tsx",
+   "linhas": 641
   },
   {
    "arquivo": "src/components/ai/AICallAnalysis.tsx",

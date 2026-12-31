@@ -5123,7 +5123,7 @@
     "VoiceAssistantDialog"
    ],
    "export_default": null,
-   "linhas": 632,
+   "linhas": 643,
    "dominio": "components/voice",
    "hooks_locais": [
     "usePhaseColors",
