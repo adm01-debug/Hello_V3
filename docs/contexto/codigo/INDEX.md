@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `441e2bfe6e7ca98bded059ff1596792ed2e16aaa` (2026-12-31T00:47:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `158681fa086cacfb4a72c09d0b321aa63105c992` (2026-12-31T01:42:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1695), SQL (566), Markdown (162), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
+- linguagens: TypeScript (1695), SQL (566), Markdown (189), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2536 |
+| arquivos_total | 2564 |
 | arquivos_codigo | 1758 |
 | linhas_codigo | 233944 |
 | rotas | 109 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 762 |
 | workflows | 12 |
 | scripts | 56 |
-| docs_md | 162 |
+| docs_md | 189 |
 
 ## Onde ficam as coisas
 - telas: src/pages (108), src/routes (1)
@@ -376,7 +376,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: Supabase, react-query, zod
 - hosts mais citados: test.invalid, hello-v3.vercel.app, cfmlmcdyjuotqobjapng.supabase.co, mock.supabase.co, lovable.dev, api.deepseek.com, banco.invalid, exemplo.invalid, exemplo.test, openrouter.ai, api.elevenlabs.io, api.resend.com, x.supabase.co, ex.com, exemplo.com
 - webhooks recebidos: approve-password-reset, auto-scorecard, chat-widget-session, check-queue-metrics, cleanup-lock-conflicts, cleanup-recordings, data-lake-flush, dialer-pacing-tick, eventos-despachante, fuzz-test-runner, generate-coaching-track, health-check, ldap-sync, login-attempt, request-password-reset, sync-crm-queue, webauthn-authenticate, webauthn-challenge, webhook-handler, whatsapp-inbound
-- env de integração (só nomes): BITRIX_WEBHOOK_URL, CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DEEPSEEK_API_KEY, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, PROMO_EVENTOS_CRON_SECRET, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE
+- env de integração (só nomes): CLEANUP_CRON_TOKEN, COACHING_CRON_TOKEN, DATA_LAKE_CRON_TOKEN, DEEPSEEK_API_KEY, DIALER_CRON_TOKEN, ELEVENLABS_AGENT_ID, ELEVENLABS_API_KEY, EMAIL_WEBHOOK_SECRET, FAILOVER_NOTIFY_TOKEN, IP_API_KEY, MS_CLIENT_ID, MS_CLIENT_SECRET, OPENROUTER_API_KEY, PROMO_EVENTOS_CRON_SECRET, QUEUE_METRICS_CRON_TOKEN, RECORDINGS_CRON_TOKEN, RESEND_API_KEY, SUPABASE_ACCESS_TOKEN, TESTE_CRON_TOKEN, TURN_SHARED_SECRET, WAVOIP_TOKEN, WAVOIP_WEBHOOK_SECRET, WEBHOOK_ENFORCE_EMAIL_INBOUND_SIGNATURE
 
 ## Permissões / papéis
 - papéis no código: admin (44), agent (36), user (24), alert (23), system (17), button (14), supervisor (11), status (7), viewer (7), group (6), img (5), dialog (4), article (3), authenticated (3), customer (2), navigation (2), region (2), string (2), tab (2), checkbox (1), combobox (1), god (1), link (1), log (1), menuitem (1), owner (1), progressbar (1), radio (1), searchbox (1), switch (1), tablist (1)
@@ -402,26 +402,26 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 14790 nós · 36790 arestas · 1349 comunidades · grafo do commit `441e2bfe`
-- comunidades maiores: comBackendFalso (370), supabase/client.ts (345), lucide-react (305), vitest (221), buildCorsHeaders (213), cn (207), checkRateLimitDB (190), react (190), A-283 — Extração de campos CRM sem gatilho manual (188), usePageTitle (167), 5. Em uso por rota (150), useAuthContext (145)
+- 15054 nós · 37071 arestas · 1348 comunidades · grafo do commit `158681fa`
+- comunidades maiores: comBackendFalso (381), supabase/client.ts (322), lucide-react (318), vitest (240), cn (238), buildCorsHeaders (231), 5. Em uso por rota (229), react (228), protectedRoutes.tsx (207), logger.ts (187), checkRateLimitDB (182), badge.tsx (164)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (101)
-- docs/edge-functions/README.md (60)
-- docs/audits/auditoria-pendencias-2026-12-05.md (39)
+- docs/qa/05-PROGRESSO.md (99)
+- docs/edge-functions/README.md (58)
+- docs/audits/auditoria-pendencias-2026-12-05.md (37)
 - supabase/migrations/manifest.json (37)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (13)
 - src/integrations/supabase/types.ts (13)
 - package.json (12)
+- docs/agentes/edge-functions.md (10)
+- .env.example (9)
 - bun.lock (9)
 - docs/agentes/banco.md (9)
-- docs/agentes/edge-functions.md (9)
 - src/pages/Recordings.tsx (9)
-- .env.example (8)
 - .github/workflows/deploy-edge.yml (8)
 
 ## Workflows
@@ -468,10 +468,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/LEVANTA_FUNCIONALIDADES_SISTEMA.md` — 📊 Inventário Exaustivo de Funcionalidades e Roadmap - VoIP Enterprise (84 linhas)
 - `docs/bitrix-mapeamento-champions-singu.md` — Hello_V3 — Mapeamento Bitrix24 → Champions + Singu (291 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/audit (5), docs/auditoria-design (4), docs/runbooks (3), docs/contexto (2), docs/analises (1), docs/arquivo (1), docs/banco (1), docs/contratos (1), docs/edge-functions (1), docs/garimpo (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/adr (53), docs/plano-execucao-2026-12-25 (27), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/audit (5), docs/auditoria-design (4), docs/runbooks (3), docs/contexto (2), docs/analises (1), docs/arquivo (1), docs/banco (1), docs/contratos (1), docs/edge-functions (1), docs/garimpo (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-31 `158681f` chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)
+- 2026-12-31 `903401b` docs: plano de 200 etapas do que foi planejado e não executado (#1029)
 - 2026-12-31 `441e2bf` feat(gravacoes): escuta por papel resgatada da PR fechada #943 (#1027)
 - 2026-12-30 `f86b7d9` fix(provisionamento): QR do ramal fica na tela, sem sair em arquivo (#1025)
 - 2026-12-30 `c0a3787` docs(garimpo): registra os vereditos medidos da onda 2 (#1024)
@@ -485,8 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `27d16f9` docs(garimpo): vereditos medidos de 7 itens C (#1016)
 - 2026-12-30 `70aabe6` feat: ligacao de entrada sem contato publica lead.captado para o Singu (#1014)
 - 2026-12-30 `26673d5` fix: retornos mostram falha de leitura em vez de lista vazia (#1015)
-- 2026-12-30 `c82523f` fix(ia): teto de requisicoes nas 11 edges que pagavam IA sem limite (G140) (#1013)
-- 2026-12-30 `50a0925` docs(garimpo): inventario das 6 fontes do Hello_V3 — 288 itens com veredito (#1010)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

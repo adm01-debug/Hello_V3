@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1695)",
    "SQL (566)",
-   "Markdown (162)",
+   "Markdown (189)",
    "JavaScript (55)",
    "JSON (16)",
    "YAML (13)",
@@ -546,6 +546,10 @@
    "arquivos_md": 53
   },
   {
+   "pasta": "docs/plano-execucao-2026-12-25",
+   "arquivos_md": 27
+  },
+  {
    "pasta": "docs/qa",
    "arquivos_md": 20
   },
@@ -624,7 +628,6 @@
    "AI_CONTEXT_ROOT",
    "ALLOW_LOAD_TEST",
    "APP_SITE_URL",
-   "BITRIX_WEBHOOK_URL",
    "CLAUDE_MD_BASE",
    "CLEANUP_CRON_TOKEN",
    "COACHING_CRON_TOKEN",
@@ -977,7 +980,6 @@
    }
   ],
   "env_de_integracao": [
-   "BITRIX_WEBHOOK_URL",
    "CLEANUP_CRON_TOKEN",
    "COACHING_CRON_TOKEN",
    "DATA_LAKE_CRON_TOKEN",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "441e2bfe6e7ca98bded059ff1596792ed2e16aaa",
+  "commit": "158681fa086cacfb4a72c09d0b321aa63105c992",
   "branch": "main",
-  "data_commit": "2026-12-31T00:47:21-03:00",
+  "data_commit": "2026-12-31T01:42:02-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "158681f",
+    "data": "2026-12-31",
+    "assunto": "chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)"
+   },
+   {
+    "sha": "903401b",
+    "data": "2026-12-31",
+    "assunto": "docs: plano de 200 etapas do que foi planejado e não executado (#1029)"
+   },
    {
     "sha": "441e2bf",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "c7e8107",
     "data": "2026-12-30",
     "assunto": "fix(e196): espelho de colaboradores do DP passa a ser leitura só da gestão (#1003)"
-   },
-   {
-    "sha": "b6e0bfe",
-    "data": "2026-12-30",
-    "assunto": "chore(banco): pausa a copia diaria em arquivo (E163) (#1009)"
-   },
-   {
-    "sha": "1c233e5",
-    "data": "2026-12-30",
-    "assunto": "chore(deps-dev): bump @types/react-dom from 18.3.7 to 19.3.0 (#939)"
    }
   ],
-  "arquivos_mudados_7d": 603,
+  "arquivos_mudados_7d": 631,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 143
+    "mudancas": 141
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 101
+    "mudancas": 99
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 60
+    "mudancas": 58
    },
    {
     "pasta": "src/components/calls",
@@ -172,12 +172,12 @@
     "mudancas": 43
    },
    {
-    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 39
-   },
-   {
     "pasta": "src/pages/admin",
     "mudancas": 38
+   },
+   {
+    "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
+    "mudancas": 37
    },
    {
     "pasta": "supabase/migrations/manifest.json",
@@ -192,22 +192,22 @@
     "mudancas": 26
    },
    {
-    "pasta": "src/components/compliance",
+    "pasta": "docs/plano-execucao-2026-12-25/etapas",
     "mudancas": 25
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 101
+    "mudancas": 99
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 60
+    "mudancas": 58
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 39
+    "mudancas": 37
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -234,6 +234,14 @@
     "mudancas": 12
    },
    {
+    "arquivo": "docs/agentes/edge-functions.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 9
+   },
+   {
     "arquivo": "bun.lock",
     "mudancas": 9
    },
@@ -242,16 +250,8 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/edge-functions.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/Recordings.tsx",
     "mudancas": 9
-   },
-   {
-    "arquivo": ".env.example",
-    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2536,
+  "arquivos_total": 2564,
   "arquivos_codigo": 1758,
   "linhas_codigo": 233944,
   "rotas": 109,
@@ -331,7 +331,7 @@
   "testes": 762,
   "workflows": 12,
   "scripts": 56,
-  "docs_md": 162
+  "docs_md": 189
  },
  "por_pasta": {
   "eslint.config.js": {

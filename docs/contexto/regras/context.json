@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "441e2bfe6e7ca98bded059ff1596792ed2e16aaa",
+  "sha": "158681fa086cacfb4a72c09d0b321aa63105c992",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 03:47 UTC",
-  "files_total": 2586,
+  "generated_at": "2026-12-31 04:42 UTC",
+  "files_total": 2614,
   "code_files": 2325,
   "code_lines": 290510
  },
@@ -171455,10 +171455,56 @@
   }
  },
  "git": {
-  "sha": "441e2bfe6e7ca98bded059ff1596792ed2e16aaa",
+  "sha": "158681fa086cacfb4a72c09d0b321aa63105c992",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "158681f",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)",
+    "files": [
+     ".env.example",
+     "docs/agentes/edge-functions.md"
+    ]
+   },
+   {
+    "sha": "903401b",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs: plano de 200 etapas do que foi planejado e não executado (#1029)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+     "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md",
+     "docs/plano-execucao-2026-12-25/etapas/01-onda-1-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/01-onda-1-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/01-onda-1-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/01-onda-1-d.md",
+     "docs/plano-execucao-2026-12-25/etapas/01-onda-1-e.md",
+     "docs/plano-execucao-2026-12-25/etapas/02-onda-2-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/02-onda-2-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/02-onda-2-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/03-onda-3-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/03-onda-3-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/04-onda-4-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/04-onda-4-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/04-onda-4-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/05-onda-5-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/05-onda-5-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/05-onda-5-c.md",
+     "docs/plano-execucao-2026-12-25/etapas/05-onda-5-d.md",
+     "docs/plano-execucao-2026-12-25/etapas/06-onda-6-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/06-onda-6-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/07-onda-7-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/07-onda-7-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/08-onda-8-a.md",
+     "docs/plano-execucao-2026-12-25/etapas/08-onda-8-b.md",
+     "docs/plano-execucao-2026-12-25/etapas/09-fechamento.md",
+     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "441e2bf",
     "date": "2026-12-31",
@@ -171794,27 +171840,6 @@
      ".github/workflows/ci.yml",
      "scripts/guard-edge-servico.mjs"
     ]
-   },
-   {
-    "sha": "7bd3267",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(deploy): base da publicacao e a execucao que publicou, nao a so verde (#1004)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/deploy-edge.yml",
-     "scripts/ci/__tests__/base-publicada.test.mjs"
-    ]
-   },
-   {
-    "sha": "476ee87",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(deps): framer-motion 12 para 15 (#1006)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -171824,10 +171849,6 @@
    ],
    [
     "docs/garimpo/INVENTARIO.md",
-    3
-   ],
-   [
-    "package.json",
     3
    ],
    [
@@ -171843,59 +171864,63 @@
     2
    ],
    [
-    "bun.lock",
+    "package.json",
     2
    ],
    [
-    ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "src/lib/recordings/__tests__/escuta.test.ts",
+    ".env.example",
     1
    ],
    [
-    "src/lib/recordings/escuta.ts",
+    "docs/agentes/edge-functions.md",
     1
    ],
    [
-    "src/pages/__tests__/Recordings.escutaPorPapel.test.tsx",
+    "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
     1
    ],
    [
-    "src/pages/QRProvisioning.tsx",
+    "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md",
     1
    ],
    [
-    "src/pages/__tests__/QRProvisioning.sem-download.test.tsx",
+    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-a.md",
     1
    ],
    [
-    "docs/agentes/telefonia-voip.md",
+    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-b.md",
     1
    ],
    [
-    "src/components/admin/extensions/VinculosPessoas.tsx",
+    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-c.md",
     1
    ],
    [
-    "src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx",
+    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-d.md",
     1
    ],
    [
-    "src/hooks/useVinculosPessoas.ts",
+    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-e.md",
     1
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/plano-execucao-2026-12-25/etapas/02-onda-2-a.md",
     1
    ],
    [
-    "src/pages/admin/ExtensionsAdmin.tsx",
+    "docs/plano-execucao-2026-12-25/etapas/02-onda-2-b.md",
     1
    ],
    [
-    "supabase/migrations/20261227012000_vinculo_login_ramal_pessoa.sql",
+    "docs/plano-execucao-2026-12-25/etapas/02-onda-2-c.md",
+    1
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/etapas/03-onda-3-a.md",
+    1
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/etapas/03-onda-3-b.md",
     1
    ]
   ]
