@@ -29,6 +29,7 @@ function makeBuilder(table: string) {
   builder.eq = vi.fn(chain);
   builder.gte = vi.fn(chain);
   builder.lte = vi.fn(chain);
+  builder.delete = vi.fn(() => { writes.push(table); return chain(); });
   builder.update = vi.fn(() => { writes.push(table); return chain(); });
   builder.insert = vi.fn(() => {
     writes.push(table);
@@ -68,6 +69,7 @@ vi.mock('@/lib/logger', () => ({
   },
 }));
 
+import { toast } from 'sonner';
 import { useGamification } from '../useGamification';
 
 function setResults(map: Record<string, QueryResult[]>) {
@@ -151,6 +153,28 @@ describe('useGamification', () => {
 
     setResults({ agent_badges: [{ data: null, error: { code: 'XXX', message: 'fail' } }] });
     await act(async () => { await result.current.awardBadge('err'); });
+  });
+
+  it('avisa quem nao e gestor direto, ao dar e ao tirar', async () => {
+    const { result } = renderHook(() => useGamification('a1'));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    vi.mocked(toast.error).mockClear();
+
+    setResults({ agent_badges: [{ data: null, error: { code: '42501' } }] });
+    await act(async () => { expect(await result.current.awardBadge('b1')).toBe(false); });
+    setResults({ agent_badges: [{ data: [], error: null }] });
+    await act(async () => { expect(await result.current.revokeBadge('b1')).toBe(false); });
+
+    expect(toast.error).toHaveBeenCalledTimes(2);
+    expect(toast.error).toHaveBeenLastCalledWith(expect.stringContaining('gestor direto'));
+  });
+
+  it('tira a medalha', async () => {
+    const { result } = renderHook(() => useGamification('a1'));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    setResults({ agent_badges: [{ data: [{ id: 'ab1' }], error: null }] });
+    await act(async () => { expect(await result.current.revokeBadge('b1')).toBe(true); });
+    expect(writes).toContain('agent_badges');
   });
 
   it('awardBadge returns early without agentId', async () => {
