@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BadgesShowcase } from "./BadgesShowcase";
+import { GerenciarMedalhas } from "./GerenciarMedalhas";
 import { WeeklyRanking } from "./WeeklyRanking";
 import { AgentGoalsProgress } from "./AgentGoalsProgress";
 import { Trophy, Target, Medal, RefreshCw } from "lucide-react";
@@ -15,7 +16,7 @@ export function GamificationDashboard() {
   const [agenteId, setAgenteId] = useState<string>();
   // Muda a cada "Atualizar": ranking e metas buscam os proprios dados ao montar.
   const [rodada, setRodada] = useState(0);
-  const { badges, agentBadges, isLoading, refetch } = useGamification(agenteId);
+  const { badges, agentBadges, isLoading, refetch, awardBadge, revokeBadge } = useGamification(agenteId);
 
   useEffect(() => {
     if (currentAgent?.id) setAgenteId((atual) => atual ?? currentAgent.id);
@@ -75,7 +76,19 @@ export function GamificationDashboard() {
 
         <TabsContent value="badges">
           {agenteId ? (
-            <BadgesShowcase badges={badges} agentBadges={agentBadges} isLoading={isLoading} />
+            <div className="space-y-4">
+              <BadgesShowcase badges={badges} agentBadges={agentBadges} isLoading={isLoading} />
+              {!isLoading && badges.length > 0 && (
+                <GerenciarMedalhas
+                  key={agenteId}
+                  badges={badges}
+                  agentBadges={agentBadges}
+                  nomeDoAgente={agents.find((a) => a.id === agenteId)?.name ?? currentAgent?.name ?? "esta pessoa"}
+                  onDar={awardBadge}
+                  onTirar={revokeBadge}
+                />
+              )}
+            </div>
           ) : (
             <p className="py-8 text-center text-muted-foreground">Escolha um agente para ver as conquistas.</p>
           )}
