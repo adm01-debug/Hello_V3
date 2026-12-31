@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1110,
- "arestas": 4300,
+ "arestas": 4301,
  "hubs": [
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/components/ui/empty-state.tsx",
-   "importado_por": 35
+   "importado_por": 36
   },
   {
    "arquivo": "src/components/ui/table.tsx",

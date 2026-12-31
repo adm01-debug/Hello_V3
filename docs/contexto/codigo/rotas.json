@@ -2455,8 +2455,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 15
+   "papeis": [
+    "status"
+   ],
+   "arquivos_puxados": 17
   },
   {
    "protegida": false,

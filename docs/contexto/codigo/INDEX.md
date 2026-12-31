@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c3d638e7c3f588937be31f9d0f25204ec24f2e5` (2026-12-31T03:10:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8c6438759d2dd17e26524acac67b79a4fbf32b06` (2026-12-31T03:42:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2564 |
 | arquivos_codigo | 1758 |
-| linhas_codigo | 233973 |
+| linhas_codigo | 234012 |
 | rotas | 109 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -402,16 +402,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15051 nós · 37068 arestas · 1365 comunidades · grafo do commit `7c3d638e`
+- 15051 nós · 37071 arestas · 1365 comunidades · grafo do commit `8c643875`
 - comunidades maiores: comBackendFalso (356), lucide-react (302), buildCorsHeaders (276), supabase/client.ts (243), vitest (239), react (213), cn (205), supabase (202), protectedRoutes.tsx (199), 5. Em uso por rota (162), A-283 — Extração de campos CRM sem gatilho manual (138), react-router-dom (138)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts), withTrace() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (97)
-- docs/edge-functions/README.md (56)
+- docs/qa/05-PROGRESSO.md (96)
+- docs/edge-functions/README.md (55)
 - supabase/migrations/manifest.json (37)
-- docs/audits/auditoria-pendencias-2026-12-05.md (36)
+- docs/audits/auditoria-pendencias-2026-12-05.md (35)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (13)
@@ -472,6 +472,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `8c64387` fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)
 - 2026-12-31 `7c3d638` chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)
 - 2026-12-31 `81025c6` fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)
 - 2026-12-31 `9c21920` fix(realtime): nome de canal unico por instancia (achados 2, 3 e 4 da auditoria 933) (#1032)
@@ -486,7 +487,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `c016d36` feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)
 - 2026-12-30 `42cbf4c` fix: tela nao baixa arquivo (E163) em tres telas (#1021)
 - 2026-12-30 `34dcc67` fix: barramento fora do ar nao derruba ligacao nem contato (#1020)
-- 2026-12-30 `9f813e7` fix(ci): ws sem vulnerabilidade e teste de 30 dias no fuso local (#1022)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

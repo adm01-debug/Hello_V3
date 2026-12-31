@@ -1318,7 +1318,7 @@
    "hooks_exportados": [
     "useBlockedAccessLogs"
    ],
-   "linhas": 128,
+   "linhas": 133,
    "dominio": "hooks",
    "tabelas": [
     "blocked_access_logs"

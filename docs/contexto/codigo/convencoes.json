@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)",
    "chore(voltas): desfazer da discagem decidida no banco (etapa 424) (#1031)",
    "fix(sip): chamada de saida vira 'active' e entra no historico (auditoria 933, achado 5) (#1033)",
    "fix(realtime): nome de canal unico por instancia (achados 2, 3 e 4 da auditoria 933) (#1032)",
-   "docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)",
-   "chore(crm): retira BITRIX_WEBHOOK_URL orfa do .env.example e dos docs (#1028)"
+   "docs: registra na E004 que o site não publica na Vercel desde 27/12 (#1030)"
   ]
  },
  "pr_template": null,

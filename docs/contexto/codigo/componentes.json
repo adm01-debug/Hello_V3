@@ -4576,7 +4576,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -5728,7 +5728,7 @@
     "BlockedAccessLogs"
    ],
    "export_default": "BlockedAccessLogs",
-   "linhas": 255,
+   "linhas": 266,
    "dominio": "pages",
    "hooks_locais": [
     "useBlockedAccessLogs",
@@ -6181,7 +6181,7 @@
     "FinancialImpact"
    ],
    "export_default": "FinancialImpact",
-   "linhas": 131,
+   "linhas": 154,
    "dominio": "pages",
    "hooks_locais": [
     "useFinancialImpact",

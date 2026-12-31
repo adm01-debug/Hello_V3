@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7c3d638e7c3f588937be31f9d0f25204ec24f2e5",
+  "sha": "8c6438759d2dd17e26524acac67b79a4fbf32b06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 06:14 UTC",
+  "generated_at": "2026-12-31 06:43 UTC",
   "files_total": 2614,
   "code_files": 2325,
-  "code_lines": 290376
+  "code_lines": 290415
  },
  "version": "1.3.2",
- "facts_hash": "19ef3d4164ced99c",
+ "facts_hash": "eaa1119cefa96ce4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42718,7 +42718,7 @@
     "rpc_transitive": [
      "get_agent_financial_leaderboard"
     ],
-    "deps_count": 15
+    "deps_count": 17
    },
    {
     "path": "",
@@ -48023,7 +48023,7 @@
   {
    "module": "src/hooks",
    "files": 415,
-   "lines": 54370,
+   "lines": 54375,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48522,7 +48522,7 @@
   {
    "module": "src/pages",
    "files": 179,
-   "lines": 27760,
+   "lines": 27794,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -58480,6 +58480,10 @@
    {
     "file": "src/hooks/useAuth.ts",
     "text": "autenticada ate a proxima consulta falhar. Reagimos apenas a remocao do"
+   },
+   {
+    "file": "src/hooks/useBlockedAccessLogs.ts",
+    "text": "Erro exposto: a tela de seguranca nao pode dizer \"0 bloqueios\" quando a"
    },
    {
     "file": "src/hooks/useCadences.ts",
@@ -135331,7 +135335,7 @@
   },
   "src/hooks/useBlockedAccessLogs.ts": {
    "path": "src/hooks/useBlockedAccessLogs.ts",
-   "lines": 128,
+   "lines": 133,
    "exports": [
     "interface BlockedLog",
     "interface DailyStats",
@@ -135352,6 +135356,9 @@
    },
    "errors": [
     "Erro ao carregar histórico de bloqueios"
+   ],
+   "rule_comments": [
+    "Erro exposto: a tela de seguranca nao pode dizer \"0 bloqueios\" quando a"
    ],
    "hooks": [
     "useBlockedAccessLogs"
@@ -152039,7 +152046,7 @@
   },
   "src/pages/BlockedAccessLogs.tsx": {
    "path": "src/pages/BlockedAccessLogs.tsx",
-   "lines": 255,
+   "lines": 266,
    "exports": [
     "default BlockedAccessLogs"
    ]
@@ -152451,7 +152458,7 @@
   },
   "src/pages/FinancialImpact.tsx": {
    "path": "src/pages/FinancialImpact.tsx",
-   "lines": 131,
+   "lines": 154,
    "exports": [
     "function FinancialImpact"
    ]
@@ -171446,10 +171453,21 @@
   }
  },
  "git": {
-  "sha": "7c3d638e7c3f588937be31f9d0f25204ec24f2e5",
+  "sha": "8c6438759d2dd17e26524acac67b79a4fbf32b06",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "8c64387",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)",
+    "files": [
+     "src/hooks/useBlockedAccessLogs.ts",
+     "src/pages/BlockedAccessLogs.tsx",
+     "src/pages/FinancialImpact.tsx"
+    ]
+   },
    {
     "sha": "7c3d638",
     "date": "2026-12-31",
@@ -171827,13 +171845,6 @@
      "supabase/tests/rh_espelho_so_gestao_rls_test.sql",
      "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
     ]
-   },
-   {
-    "sha": "b6e0bfe",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(banco): pausa a copia diaria em arquivo (E163) (#1009)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -171844,6 +171855,10 @@
    [
     "docs/garimpo/INVENTARIO.md",
     3
+   ],
+   [
+    "src/pages/FinancialImpact.tsx",
+    2
    ],
    [
     "supabase/voltas/20261229_discagem_decidida_no_banco.sql",
@@ -171868,6 +171883,14 @@
    [
     "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
     2
+   ],
+   [
+    "src/hooks/useBlockedAccessLogs.ts",
+    1
+   ],
+   [
+    "src/pages/BlockedAccessLogs.tsx",
+    1
    ],
    [
     "src/components/calls/UnifiedSoftphone.tsx",
@@ -171903,18 +171926,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/01-onda-1-b.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-c.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-d.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/01-onda-1-e.md",
     1
    ]
   ]

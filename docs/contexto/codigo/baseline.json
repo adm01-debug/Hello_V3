@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7c3d638e7c3f588937be31f9d0f25204ec24f2e5",
+  "commit": "8c6438759d2dd17e26524acac67b79a4fbf32b06",
   "branch": "main",
-  "data_commit": "2026-12-31T03:10:51-03:00",
+  "data_commit": "2026-12-31T03:42:50-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "8c64387",
+    "data": "2026-12-31",
+    "assunto": "fix(telas): erro de leitura nao vira zero em impacto financeiro e bloqueios (#1034)"
+   },
    {
     "sha": "7c3d638",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "d812354",
     "data": "2026-12-30",
     "assunto": "feat(indicadores): porta indicadores-360 no main atual (resolve conflito da #986) (#993)"
-   },
-   {
-    "sha": "7f82696",
-    "data": "2026-12-30",
-    "assunto": "fix: normaliza o 55 na lista de nao-perturbe da discagem (#996)"
    }
   ],
-  "arquivos_mudados_7d": 634,
+  "arquivos_mudados_7d": 635,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 97
+    "mudancas": 96
    },
    {
     "pasta": "src/lib/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "pasta": "src/components/calls",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "pasta": "src/components/network",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 97
+    "mudancas": 96
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 56
+    "mudancas": 55
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 36
+    "mudancas": 35
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2564,
   "arquivos_codigo": 1758,
-  "linhas_codigo": 233973,
+  "linhas_codigo": 234012,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 415,
-   "linhas": 54370
+   "linhas": 54375
   },
   "src/integrations": {
    "arquivos": 4,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27760
+   "linhas": 27794
   },
   "src/routes": {
    "arquivos": 5,

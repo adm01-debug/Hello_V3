@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c3d638e7c` · branch `main` · 2026-12-31 06:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `8c6438759d` · branch `main` · 2026-12-31 06:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3778,6 +3778,7 @@ _nenhum item encontrado_
 | ').is('ended_at', null).order('started_at', { ascending: false }).limit(ACTIVE_ROWS_LIMIT); | `src/hooks/useActiveCallsRealtime.ts` |
 | Falha de leitura nao pode virar "nenhum alerta": a tela diria zero quando na verdade nao conseguiu ler. | `src/hooks/useAlerts.ts` |
 | autenticada ate a proxima consulta falhar. Reagimos apenas a remocao do | `src/hooks/useAuth.ts` |
+| Erro exposto: a tela de seguranca nao pode dizer "0 bloqueios" quando a | `src/hooks/useBlockedAccessLogs.ts` |
 | A-102 / etapa 156: sem limite a lista de inscricoes cresce indefinidamente na tela. | `src/hooks/useCadences.ts` |
 | trocar o filtro durante um "carregar mais" nao pode anexar a pagina antiga na lista nova. | `src/hooks/useCallHistory.ts` |
 | ').order('recorded_at', { ascending: false }).limit(RECORDINGS_LIMIT); | `src/hooks/useCallRecording.ts` |
@@ -4048,5 +4049,4 @@ _nenhum item encontrado_
 | Rate-limit: uma trilha aberta por agente (evita duplicar). | `supabase/functions/generate-coaching-track/index.ts` |
 | Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
 | que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
-| 1. limite de pedidos por endereco; | `supabase/functions/login-attempt/index.ts` |
-| … +81 linhas — lista completa em `context.json` | |
+| … +82 linhas — lista completa em `context.json` | |
