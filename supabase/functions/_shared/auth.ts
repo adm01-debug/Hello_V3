@@ -6,7 +6,7 @@
  * tres casos que as funcoes realmente precisam: usuario logado, usuario logado
  * com papel especifico e chamador de cron com token dedicado.
  *
- * O cliente que as funcoes recebem e criado com `SUPABASE_ANON_KEY` + o
+ * O cliente que as funcoes recebem e criado com a chave publica (ver `chaves.ts`) + o
  * `Authorization` do chamador, de proposito: e ele que faz a RLS valer.
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -14,6 +14,7 @@ import type { SupabaseClient, User } from "https://esm.sh/@supabase/supabase-js@
 import { buildCorsHeaders } from "./cors.ts";
 import { createErrorResponse } from "./validator.ts";
 import { mesmaString } from "./constant-time.ts";
+import { chavePublicaOuNula } from "./chaves.ts";
 
 export type AuthContext = {
   user: User;
@@ -32,7 +33,7 @@ export async function requireUser(req: Request): Promise<AuthContext | Response>
   if (!authHeader.startsWith('Bearer ')) return unauthorized(req);
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const anonKey = Deno.env.get('SUPABASE_ANON_KEY');
+  const anonKey = chavePublicaOuNula();
   if (!supabaseUrl || !anonKey) {
     return createErrorResponse('Autenticação indisponível', 'AUTH_UNAVAILABLE', undefined, 500, buildCorsHeaders(req));
   }

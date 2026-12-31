@@ -9,8 +9,9 @@ import { GENERIC_INTERNAL_MESSAGE, getCorrelationId, internalErrorResponse } fro
 import { LdapSyncBodySchema } from "../_shared/numeric-body-schemas.ts";
 import { validateBody } from "../_shared/validator.ts";
 import { requireRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
-const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+const SERVICE_KEY = chaveServico() ?? "";
 const SETTINGS_KEY = "ldap_config";
 const MAX_ENTRIES = 5000;
 const LDAP_TIMEOUT_MS = 15000;

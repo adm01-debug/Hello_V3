@@ -3,6 +3,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { type SearchCallsBody, SearchCallsBodySchema } from "./schema.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -19,7 +20,7 @@ export async function handler(req: Request): Promise<Response> {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
     // Cliente com a chave anonima + o JWT do chamador: a RLS volta a valer, e a
     // busca passa a devolver apenas as chamadas que aquele agente pode ver.
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    const supabase = createClient(supabaseUrl, chavePublica()!, {
       global: { headers: { Authorization: authHeader } },
     });
 

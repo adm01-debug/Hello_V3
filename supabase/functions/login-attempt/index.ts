@@ -5,6 +5,7 @@ import { checkRateLimitDB } from "../_shared/rate-limit.ts";
 import { getCorrelationId, internalErrorResponse } from "../_shared/errors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { LoginAttemptBodySchema } from "./schema.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 // Login pelo servidor, no mesmo desenho do Zapp e do DP:
 //   1. limite de pedidos por endereco;
@@ -68,7 +69,7 @@ Deno.serve(async (req) => {
 
     const url = Deno.env.get("SUPABASE_URL")!;
     const semSessao = { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } };
-    const servidor = createClient(url, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, semSessao);
+    const servidor = createClient(url, chaveServico()!, semSessao);
     /** Erro do banco para o login: sem reserva, nao se tenta a senha. */
     const chamar = async (nome: string, args: Record<string, unknown>): Promise<Resposta> => {
       const { data, error } = await servidor.rpc(nome, args);
@@ -88,7 +89,7 @@ Deno.serve(async (req) => {
     const concluir = (situacao: "certa" | "errada" | "indisponivel") =>
       chamar("login_concluir", { p_reserva: vaga.reserva, p_situacao: situacao });
 
-    const visitante = createClient(url, Deno.env.get("SUPABASE_ANON_KEY")!, semSessao);
+    const visitante = createClient(url, chavePublica()!, semSessao);
     const { data: entrada, error: recusa } = await visitante.auth.signInWithPassword({ email, password: password! })
       .catch((erro) => ({ data: { session: null }, error: { status: 0, name: String(erro?.name) } as { status: number; name: string; code?: string } }));
 

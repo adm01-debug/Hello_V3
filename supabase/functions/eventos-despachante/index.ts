@@ -10,6 +10,7 @@
 // Deploy com verify_jwt = false (a autenticação é o x-cron-secret).
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { criarFilaSupabase, criarHandlerDespachante } from '../_shared/promo-tarefas/eventos.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 // Só nomes com o prefixo do kit podem ser lidos como segredo de destino.
 const daEnv = (nome: string) => (nome.startsWith('PROMO_EVENTOS_') ? Deno.env.get(nome) : undefined);
@@ -17,7 +18,7 @@ const daEnv = (nome: string) => (nome.startsWith('PROMO_EVENTOS_') ? Deno.env.ge
 // Dentro do guarda: assim o módulo pode ser importado em teste sem subir porta
 // nem exigir SUPABASE_URL (EX-03).
 if (import.meta.main) {
-  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, chaveServico()!, {
     auth: { persistSession: false },
   });
 

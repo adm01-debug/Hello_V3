@@ -14,6 +14,7 @@ import { EnrollVoiceBodySchema } from "./schema.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { averageEmbeddings } from "../_shared/voice-utils.ts";
 import { requireOwnerOrRole } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -59,7 +60,7 @@ export async function handler(req: Request): Promise<Response> {
     const summary = (parsed.data.summary && typeof parsed.data.summary === 'object') ? parsed.data.summary : null;
     const label = parsed.data.label ?? 'primary';
 
-    const adminClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+    const adminClient = createClient(supabaseUrl, chaveServico()!);
 
     // Upsert por (user_id, label)
     const { data: existing } = await adminClient.from('voice_prints')

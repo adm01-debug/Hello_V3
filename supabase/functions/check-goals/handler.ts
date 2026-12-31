@@ -3,6 +3,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { serviceLevel as calcularServiceLevel, DEFAULT_SERVICE_LEVEL_THRESHOLD } from '../_shared/queue-metrics.ts';
 import { requireUser } from "../_shared/auth.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 
 interface DashboardGoal {
@@ -37,7 +38,7 @@ export async function handler(req: Request) {
     const acesso = await requireUser(req);
     if (acesso instanceof Response) return acesso;
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const supabaseServiceKey = chaveServico()!;
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     // Fetch active goals

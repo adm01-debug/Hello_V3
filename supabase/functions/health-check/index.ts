@@ -7,6 +7,7 @@ import { budget } from './slo-budget.ts';
 import { decidirAlerta, type AlertaSlo } from './slo-alerta.ts';
 import { avisarOperacao } from './slo-alerta-entrega.ts';
 import { GENERIC_INTERNAL_MESSAGE, getCorrelationId } from '../_shared/errors.ts';
+import { chaveServico } from "../_shared/chaves.ts";
 
 /**
  * Meta unica do SLO. O contrato publico (`src/pages/Status.tsx` anuncia
@@ -29,7 +30,7 @@ export const handler = async (req: Request): Promise<Response> => {
   try {
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      chaveServico()!,
     );
 
     const since = new Date(Date.now() - SLO_TARGETS.window_minutes * 60 * 1000).toISOString();

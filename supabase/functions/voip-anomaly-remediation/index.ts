@@ -7,6 +7,7 @@ import { buildCorsHeaders } from '../_shared/cors.ts';
 import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
 import { VoipAnomalyRemediationBodySchema } from './schema.ts';
 import { internalErrorResponse } from '../_shared/errors.ts';
+import { chavePublica } from "../_shared/chaves.ts";
 
 export type AnomalyKind = 'spike' | 'drift' | 'outage';
 export type AnomalyMetric = 'mos' | 'jitter' | 'volume';
@@ -145,7 +146,7 @@ Deno.serve(async (req) => {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_ANON_KEY')!,
+      chavePublica()!,
       { global: { headers: { Authorization: auth } } },
     );
 

@@ -10,6 +10,7 @@ import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { AnalyzeSentimentBodySchema } from "./schema.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 export async function handler(req: Request): Promise<Response> {
   const cors = buildCorsHeaders(req);
@@ -22,7 +23,7 @@ export async function handler(req: Request): Promise<Response> {
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabase = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    const supabase = createClient(supabaseUrl, chavePublica()!, {
       global: { headers: { Authorization: authHeader } }
     });
 
@@ -81,7 +82,7 @@ export async function handler(req: Request): Promise<Response> {
     } catch { result = { overall_sentiment: 'neutral', sentiment_score: 0, customer_satisfaction_estimate: 5 }; }
 
     if (callSessionId) {
-      const supabaseAdmin = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+      const supabaseAdmin = createClient(supabaseUrl, chaveServico()!);
       const { error: summaryErr } = await supabaseAdmin.from('call_summaries').upsert({
         call_session_id: callSessionId,
         overall_sentiment: result.overall_sentiment,

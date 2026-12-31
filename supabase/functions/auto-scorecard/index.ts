@@ -10,6 +10,7 @@ import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { createErrorResponse } from "../_shared/validator.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
 import { AutoScorecardBodySchema } from "./schema.ts";
+import { chaveServico } from "../_shared/chaves.ts";
 
 /**
  * Chamador aceito: trigger via pg_net (`AUTO_SCORECARD_CRON_TOKEN`) ou supervisor/admin logado.
@@ -83,7 +84,7 @@ function json(payload: unknown, status = 200): Response {
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      chaveServico()!,
     );
 
     // Idempotência: se já existe scorecard IA para essa sessão, retorna

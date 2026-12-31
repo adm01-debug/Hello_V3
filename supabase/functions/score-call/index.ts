@@ -6,6 +6,7 @@ import { ScoreCallBodySchema } from "../_shared/ai-body-schemas.ts";
 import { computeScore } from "../_shared/scorecard.ts";
 import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
+import { chavePublica, chaveServico } from "../_shared/chaves.ts";
 
 Deno.serve(async (req) => {
   const corsHeaders = buildCorsHeaders(req);
@@ -21,7 +22,7 @@ function json(b: unknown, status = 200) {
     if (!authHeader) return json({ error: "Missing auth" }, 401);
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+    const serviceKey = chaveServico()!;
 
     // Valida o JWT de fato. Checar so a presenca do header permitia que
     // qualquer string passasse e a funcao operasse com service_role,
@@ -38,7 +39,7 @@ function json(b: unknown, status = 200) {
     const supabase = createClient(supabaseUrl, serviceKey);
     // Ligacao, transcricao e resumo sao lidos com a sessao de quem pede: as regras das tabelas decidem
     // o que ela enxerga. A chave de servico fica para a rubrica e para guardar a avaliacao.
-    const comoUsuario = createClient(supabaseUrl, Deno.env.get("SUPABASE_ANON_KEY")!, {
+    const comoUsuario = createClient(supabaseUrl, chavePublica()!, {
       global: { headers: { Authorization: authHeader } },
     });
 
