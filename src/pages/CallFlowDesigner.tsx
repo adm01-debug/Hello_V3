@@ -322,6 +322,7 @@ export default function CallFlowDesigner() {
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2">
                     <Switch
+                      aria-label={\Ativar ou desativar o fluxo \}
                       checked={activeFlow.is_active}
                       onCheckedChange={(checked) => updateFlow.mutate({ id: activeFlow.id, data: { is_active: checked } })}
                     />

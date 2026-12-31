@@ -211,6 +211,7 @@ export function ParkOrbitFormDialog({
               </p>
             </div>
             <Switch
+              aria-label="park-orbit-form-dialog"
               id="orbit-announce"
               checked={draft.announce_slot}
               onCheckedChange={(checked) => setDraft({ ...draft, announce_slot: checked })}
@@ -225,6 +226,7 @@ export function ParkOrbitFormDialog({
               </p>
             </div>
             <Switch
+              aria-label="park-orbit-form-dialog"
               id="orbit-active"
               checked={draft.is_active}
               onCheckedChange={(checked) => setDraft({ ...draft, is_active: checked })}

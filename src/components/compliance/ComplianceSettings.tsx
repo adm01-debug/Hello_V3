@@ -67,6 +67,7 @@ export function ComplianceSettings() {
               </p>
             </div>
             <Switch
+              aria-label="compliance-settings"
               checked={getSettingValue('dnc_enabled', true)}
               onCheckedChange={() => handleToggleSetting('dnc_enabled')}
             />
@@ -84,6 +85,7 @@ export function ComplianceSettings() {
               </p>
             </div>
             <Switch
+              aria-label="compliance-settings"
               checked={getSettingValue('calling_hours_enabled', true)}
               onCheckedChange={() => handleToggleSetting('calling_hours_enabled')}
             />
@@ -102,6 +104,7 @@ export function ComplianceSettings() {
               </p>
             </div>
             <Switch
+              aria-label="compliance-settings"
               checked={getSettingValue('lgpd_consent_required', true)}
               onCheckedChange={() => handleToggleSetting('lgpd_consent_required')}
             />
@@ -119,6 +122,7 @@ export function ComplianceSettings() {
               </p>
             </div>
             <Switch
+              aria-label="compliance-settings"
               checked={getSettingValue('auto_add_complaint_to_dnc', true)}
               onCheckedChange={() => handleToggleSetting('auto_add_complaint_to_dnc')}
             />

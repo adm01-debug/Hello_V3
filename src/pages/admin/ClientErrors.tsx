@@ -102,6 +102,7 @@ export default function ClientErrors() {
             </div>
             <div className="flex items-center gap-2">
               <Switch
+                aria-label="client-errors"
                 id="only-open"
                 checked={onlyOpen}
                 onCheckedChange={(v) => {

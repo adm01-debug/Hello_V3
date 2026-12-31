@@ -49,6 +49,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
               <Mail className="h-4 w-4" /> E-mail
             </Label>
             <Switch
+              aria-label="preferences-panel"
               checked={emailEnabled}
               onCheckedChange={(v) => onUpdate({ email_enabled: v })}
             />
@@ -58,6 +59,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
               <Bell className="h-4 w-4" /> Push (Navegador)
             </Label>
             <Switch
+              aria-label="preferences-panel"
               checked={pushEnabled}
               onCheckedChange={(v) => onUpdate({ push_enabled: v })}
             />
@@ -67,6 +69,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
               <Volume2 className="h-4 w-4" /> Som
             </Label>
             <Switch
+              aria-label="preferences-panel"
               checked={soundEnabled}
               onCheckedChange={(v) => onUpdate({ sound_enabled: v })}
             />
@@ -85,6 +88,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
           <div className="flex items-center justify-between">
             <Label>Ativar horário silencioso</Label>
             <Switch
+              id="preferences-panel-ativar-horario-silencioso"
               checked={quietHoursEnabled}
               onCheckedChange={(v) => onUpdate({ quiet_hours_enabled: v })}
             />
@@ -123,6 +127,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
           <div className="flex items-center justify-between">
             <Label>Ativar digest</Label>
             <Switch
+              id="preferences-panel-ativar-digest"
               checked={digestEnabled}
               onCheckedChange={(v) => onUpdate({ digest_enabled: v })}
             />
@@ -164,6 +169,7 @@ export function PreferencesPanel({ preferences, onUpdate }: Props) {
                   <CatIcon className="h-4 w-4" /> {label}
                 </Label>
                 <Switch
+                  aria-label="preferences-panel"
                   checked={categories[key] !== false}
                   onCheckedChange={(v) =>
                     onUpdate({ categories: { ...categories, [key]: v } })

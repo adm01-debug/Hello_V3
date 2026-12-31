@@ -198,6 +198,7 @@ export const RegionFormDialog = ({
             <div className="flex items-center justify-between">
               <Label className="text-base font-medium">Domingo</Label>
               <Switch
+                id="region-form-dialog-domingo"
                 checked={draft.sunday_allowed}
                 onCheckedChange={(v) =>
                   setDraft((d) => ({
@@ -243,6 +244,7 @@ export const RegionFormDialog = ({
               </p>
             </div>
             <Switch
+              aria-label="region-form-dialog"
               checked={draft.holidays_allowed}
               onCheckedChange={(v) => patch('holidays_allowed', v)}
             />
@@ -256,6 +258,7 @@ export const RegionFormDialog = ({
               </p>
             </div>
             <Switch
+              aria-label="region-form-dialog"
               checked={draft.is_active}
               onCheckedChange={(v) => patch('is_active', v)}
             />

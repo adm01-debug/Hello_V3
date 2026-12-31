@@ -282,6 +282,7 @@ const Settings = () => {
                       </p>
                     </div>
                     <Switch
+                      aria-label="settings"
                       checked={notifications.incomingCalls}
                       onCheckedChange={(checked) =>
                         setNotifications((prev) => ({ ...prev, incomingCalls: checked }))
@@ -297,6 +298,7 @@ const Settings = () => {
                       </p>
                     </div>
                     <Switch
+                      aria-label="settings"
                       checked={notifications.missedCalls}
                       onCheckedChange={(checked) =>
                         setNotifications((prev) => ({ ...prev, missedCalls: checked }))
@@ -312,6 +314,7 @@ const Settings = () => {
                       </p>
                     </div>
                     <Switch
+                      aria-label="settings"
                       checked={notifications.voicemail}
                       onCheckedChange={(checked) =>
                         setNotifications((prev) => ({ ...prev, voicemail: checked }))
@@ -327,6 +330,7 @@ const Settings = () => {
                       </p>
                     </div>
                     <Switch
+                      aria-label="settings"
                       checked={notifications.sound}
                       onCheckedChange={(checked) =>
                         setNotifications((prev) => ({ ...prev, sound: checked }))
@@ -403,6 +407,7 @@ const Settings = () => {
                       <p className="text-sm text-muted-foreground">Reduz eco durante chamadas</p>
                     </div>
                     <Switch
+                      aria-label="settings"
                       checked={audio.echoCancellation}
                       onCheckedChange={(checked) =>
                         setAudio((prev) => ({ ...prev, echoCancellation: checked }))
@@ -416,6 +421,7 @@ const Settings = () => {
                       <p className="text-sm text-muted-foreground">Remove ruídos de fundo</p>
                     </div>
                     <Switch
+                      aria-label="settings"
                       checked={audio.noiseSuppression}
                       onCheckedChange={(checked) =>
                         setAudio((prev) => ({ ...prev, noiseSuppression: checked }))
@@ -429,6 +435,7 @@ const Settings = () => {
                       <p className="text-sm text-muted-foreground">Ajusta volume automaticamente</p>
                     </div>
                     <Switch
+                      aria-label="settings"
                       checked={audio.autoGainControl}
                       onCheckedChange={(checked) =>
                         setAudio((prev) => ({ ...prev, autoGainControl: checked }))

@@ -138,7 +138,7 @@ export function VoipTrunkFormDrawer({ open, onOpenChange, trunk }: Props) {
 
           <div className="flex items-center justify-between rounded-lg border p-3">
             <Label>Linha ativa</Label>
-            <Switch checked={form.is_active} onCheckedChange={(c) => setForm({ ...form, is_active: c })} />
+            <Switch id="voip-trunk-form-drawer-linha-ativa" checked={form.is_active} onCheckedChange={(c) => setForm({ ...form, is_active: c })} />
           </div>
         </div>
 

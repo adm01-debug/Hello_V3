@@ -87,6 +87,7 @@ export function LDAPConfigTab({ config, setConfig, testing, loading, saving, onT
               <Label>Usar TLS/SSL (LDAPS)</Label>
             </div>
             <Switch
+              aria-label="ldapconfig-tab"
               checked={config.useTLS}
               disabled={loading}
               onCheckedChange={(v) => setConfig(p => ({ ...p, useTLS: v, port: v ? '636' : '389' }))}

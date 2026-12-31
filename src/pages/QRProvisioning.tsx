@@ -225,6 +225,7 @@ export default function QRProvisioning() {
                     <Label>SRTP (Criptografia de Mídia)</Label>
                   </div>
                   <Switch
+                    aria-label="qrprovisioning"
                     checked={config.srtp}
                     onCheckedChange={(v) => setConfig(p => ({ ...p, srtp: v }))}
                   />

@@ -136,6 +136,7 @@ interface HoldAlertSettings {
                 </p>
               </div>
               <Switch
+                aria-label="hold-alert-settings"
                 checked={settings.enabled}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, enabled: checked })
@@ -151,6 +152,7 @@ interface HoldAlertSettings {
                 </p>
               </div>
               <Switch
+                aria-label="hold-alert-settings"
                 checked={settings.notify_on_warning}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, notify_on_warning: checked })
@@ -166,6 +168,7 @@ interface HoldAlertSettings {
                 </p>
               </div>
               <Switch
+                aria-label="hold-alert-settings"
                 checked={settings.notify_on_critical}
                 onCheckedChange={(checked) =>
                   setSettings({ ...settings, notify_on_critical: checked })
