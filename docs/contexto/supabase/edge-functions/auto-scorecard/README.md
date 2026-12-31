@@ -4,7 +4,7 @@
 |---|---|
 | nome | auto-scorecard |
 | status | ACTIVE |
-| versão | 26 |
+| versão | 27 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/auto-scorecard/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | ouvir-gravacao |
 | status | ACTIVE |
-| versão | 3 |
+| versão | 4 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ouvir-gravacao/index.ts |
 | import_map |  |

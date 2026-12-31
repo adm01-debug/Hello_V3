@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 18:56 UTC
+
+- **edge functions** alterado (100): `analyze-call`, `analyze-contact-profile`, `analyze-live-utterance`, `analyze-sentiment`, `analyze-talk-ratio`, `approve-password-reset`, `auto-scorecard`, `chat-widget-session`, `chatbot-respond`, `check-alerts`, `check-calling-hours`, `check-contact-alerts`, `check-dnc`, `check-goals`, `check-hold-alerts`, `check-queue-metrics`, `cleanup-lock-conflicts`, `cleanup-recordings`, `compute-account-health`, `compute-adherence`, `compute-best-time`, `compute-deal-health`, `data-lake-flush`, `database-backup`, `database-cleanup`, `detect-churn-risk`, `detect-key-moments`, `dialer-pacing-tick`, `elevenlabs-conversation-token`, `embed-kb-article`, `enforce-sla`, `enroll-voice`, `eventos-despachante`, `export-data-lake`, `extract-crm-fields`, `forecast-call-volume`, `forecast-deals`, `fuzz-test-runner`, `generate-coaching`, `generate-coaching-plan` … (+60)
+
 ## 2026-12-31 17:38 UTC
 
 - **edge functions** alterado (16): `analyze-call`, `analyze-contact-profile`, `analyze-live-utterance`, `analyze-sentiment`, `auto-scorecard`, `chatbot-respond`, `detect-key-moments`, `extract-crm-fields`, `generate-coaching`, `generate-meeting-summary`, `generate-summary`, `realtime-analysis`, `score-call`, `voip-diagnostic-voice-qa`, `voip-executive-narrative`, `whatsapp-rewrite`

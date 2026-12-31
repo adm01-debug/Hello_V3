@@ -4,7 +4,7 @@
 |---|---|
 | nome | cleanup-lock-conflicts |
 | status | ACTIVE |
-| versão | 72 |
+| versão | 73 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/cleanup-lock-conflicts/index.ts |
 | import_map |  |

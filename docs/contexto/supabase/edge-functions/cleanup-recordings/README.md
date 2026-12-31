@@ -4,7 +4,7 @@
 |---|---|
 | nome | cleanup-recordings |
 | status | ACTIVE |
-| versão | 53 |
+| versão | 54 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/cleanup-recordings/index.ts |
 | import_map |  |

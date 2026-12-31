@@ -4,7 +4,7 @@
 |---|---|
 | nome | chatbot-respond |
 | status | ACTIVE |
-| versão | 27 |
+| versão | 28 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/chatbot-respond/index.ts |
 | import_map |  |

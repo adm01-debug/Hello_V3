@@ -4,7 +4,7 @@
 |---|---|
 | nome | enforce-sla |
 | status | ACTIVE |
-| versão | 24 |
+| versão | 25 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/enforce-sla/index.ts |
 | import_map |  |

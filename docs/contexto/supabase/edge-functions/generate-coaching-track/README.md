@@ -4,7 +4,7 @@
 |---|---|
 | nome | generate-coaching-track |
 | status | ACTIVE |
-| versão | 25 |
+| versão | 26 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching-track/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | approve-password-reset |
 | status | ACTIVE |
-| versão | 25 |
+| versão | 26 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/approve-password-reset/index.ts |
 | import_map |  |

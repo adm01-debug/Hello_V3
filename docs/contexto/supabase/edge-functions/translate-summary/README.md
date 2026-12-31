@@ -4,7 +4,7 @@
 |---|---|
 | nome | translate-summary |
 | status | ACTIVE |
-| versão | 28 |
+| versão | 29 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/translate-summary/index.ts |
 | import_map |  |

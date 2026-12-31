@@ -4,7 +4,7 @@
 |---|---|
 | nome | sip-config |
 | status | ACTIVE |
-| versão | 26 |
+| versão | 27 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/sip-config/index.ts |
 | import_map |  |

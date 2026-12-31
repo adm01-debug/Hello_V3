@@ -4,7 +4,7 @@
 |---|---|
 | nome | dialer-pacing-tick |
 | status | ACTIVE |
-| versão | 66 |
+| versão | 67 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/dialer-pacing-tick/index.ts |
 | import_map |  |

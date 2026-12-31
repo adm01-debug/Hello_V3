@@ -4,7 +4,7 @@
 |---|---|
 | nome | voip-anomaly-detector |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 22 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-anomaly-detector/index.ts |
 | import_map |  |

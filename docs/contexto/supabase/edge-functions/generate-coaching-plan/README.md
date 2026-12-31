@@ -4,7 +4,7 @@
 |---|---|
 | nome | generate-coaching-plan |
 | status | ACTIVE |
-| versão | 21 |
+| versão | 22 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/generate-coaching-plan/index.ts |
 | import_map |  |

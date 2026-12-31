@@ -4,7 +4,7 @@
 |---|---|
 | nome | check-dnc |
 | status | ACTIVE |
-| versão | 10 |
+| versão | 11 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/check-dnc/index.ts |
 | import_map |  |
