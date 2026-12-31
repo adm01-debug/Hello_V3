@@ -922,7 +922,7 @@
     "ScheduledCallbacksList"
    ],
    "export_default": null,
-   "linhas": 410,
+   "linhas": 411,
    "dominio": "components/callbacks",
    "hooks_locais": [
     "useLockedWrite",
@@ -939,11 +939,12 @@
     "ActiveCallBar"
    ],
    "export_default": null,
-   "linhas": 398,
+   "linhas": 400,
    "dominio": "components/calls",
    "hooks_locais": [
     "useCallContext",
     "useContacts",
+    "useDuracaoDaChamada",
     "useLiveAssist",
     "useLiveVoiceVerification"
    ],
@@ -1021,9 +1022,11 @@
     "ConferenceSection"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 86,
    "dominio": "components/calls",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDuracaoDaChamada"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3285,10 +3288,10 @@
     "UnifiedNotificationDropdown"
    ],
    "export_default": null,
-   "linhas": 306,
+   "linhas": 307,
    "dominio": "components/notifications",
    "hooks_locais": [
-    "useAlerts",
+    "useAlertasDoPainel",
     "useNotifications",
     "useRealtimeHoldAlerts"
    ],
@@ -6093,7 +6096,7 @@
     "Contacts"
    ],
    "export_default": "Contacts",
-   "linhas": 420,
+   "linhas": 421,
    "dominio": "pages",
    "hooks_locais": [
     "useContacts",
@@ -6286,7 +6289,7 @@
     "HoldMetrics"
    ],
    "export_default": "HoldMetrics",
-   "linhas": 195,
+   "linhas": 197,
    "dominio": "pages",
    "hooks_locais": [
     "useHoldMetrics",
@@ -6751,7 +6754,7 @@
     "PhoneDialer"
    ],
    "export_default": "PhoneDialer",
-   "linhas": 421,
+   "linhas": 428,
    "dominio": "pages",
    "hooks_locais": [
     "useAtalhosChamada",
@@ -6759,6 +6762,7 @@
     "useCallHistory",
     "useDNCCompliance",
     "useDialerFavorites",
+    "useDuracaoDaChamada",
     "usePageTitle",
     "useSipContext"
    ],

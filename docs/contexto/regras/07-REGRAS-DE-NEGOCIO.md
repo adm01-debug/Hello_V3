@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `36057a836d` · branch `main` · 2026-12-31 11:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `70e21e2931` · branch `main` · 2026-12-31 11:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3286,7 +3286,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5482 testes em 636 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5483 testes em 636 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3830,6 +3830,7 @@ _nenhum item encontrado_
 | * Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`, | `src/hooks/useMultiChannelCall.ts` |
 | nao a regra. Sem agente configurado, vale o teto. | `src/hooks/useMultiChannelCall.ts` |
 | Etapa 118: limite do agente logado, recarregado quando ele troca. | `src/hooks/useMultiChannelCall.ts` |
+| A lista entregue ao contexto troca somente quando um campo que nao seja o | `src/hooks/useMultiChannelCall.ts` |
 | Autoplay bloqueado pelo navegador nao pode quebrar o painel: o som e acessorio. | `src/hooks/useNotifications.ts` |
 | Troca de usuario no mesmo navegador nao pode herdar o progresso do anterior. | `src/hooks/useOnboardingProgress.ts` |
 | Devolve `null` quando a discagem foi bloqueada (compliance, limite de | `src/hooks/usePredictiveDialer.ts` |
@@ -4078,5 +4079,4 @@ _nenhum item encontrado_
 | Somente supervisor/admin podem disparar geracao em massa. | `supabase/functions/generate-coaching-track/index.ts` |
 | Rate-limit: uma trilha aberta por agente (evita duplicar). | `supabase/functions/generate-coaching-track/index.ts` |
 | Budget esgotado alerta mesmo com status ainda dentro do limite: e o sinal | `supabase/functions/health-check/index.ts` |
-| que uma tendencia: burn_rate de 1 e o alvo, nao o limite. | `supabase/functions/health-check/slo-budget.ts` |
-| … +82 linhas — lista completa em `context.json` | |
+| … +83 linhas — lista completa em `context.json` | |

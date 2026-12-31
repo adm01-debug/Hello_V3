@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "36057a836d270c0c5958462a3e8b136152088c33",
+  "commit": "70e21e2931700698030ebb5216fbe6718c85f7c1",
   "branch": "main",
-  "data_commit": "2026-12-31T08:18:58-03:00",
+  "data_commit": "2026-12-31T08:20:15-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "70e21e2",
+    "data": "2026-12-31",
+    "assunto": "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)"
+   },
+   {
+    "sha": "720a6a0",
+    "data": "2026-12-31",
+    "assunto": "fix(seguranca): auto-discar sai da URL e vira estado da navegacao (E527 52) (#1052)"
+   },
+   {
+    "sha": "7cb02ae",
+    "data": "2026-12-31",
+    "assunto": "perf(hooks): bloqueios e espera derivam em useMemo (E527 46 e 47) (#1051)"
+   },
+   {
+    "sha": "bcf1a0c",
+    "data": "2026-12-31",
+    "assunto": "fix(chamada): relogio da duracao sai do estado global (E527 50) (#1050)"
+   },
    {
     "sha": "36057a8",
     "data": "2026-12-31",
@@ -111,33 +131,13 @@
     "sha": "903401b",
     "data": "2026-12-31",
     "assunto": "docs: plano de 200 etapas do que foi planejado e não executado (#1029)"
-   },
-   {
-    "sha": "441e2bf",
-    "data": "2026-12-31",
-    "assunto": "feat(gravacoes): escuta por papel resgatada da PR fechada #943 (#1027)"
-   },
-   {
-    "sha": "f86b7d9",
-    "data": "2026-12-30",
-    "assunto": "fix(provisionamento): QR do ramal fica na tela, sem sair em arquivo (#1025)"
-   },
-   {
-    "sha": "c0a3787",
-    "data": "2026-12-30",
-    "assunto": "docs(garimpo): registra os vereditos medidos da onda 2 (#1024)"
-   },
-   {
-    "sha": "ab35e75",
-    "data": "2026-12-30",
-    "assunto": "feat(vinculos): termina a tela que liga login, ramal e pessoa do DP (#1023)"
    }
   ],
-  "arquivos_mudados_7d": 876,
+  "arquivos_mudados_7d": 884,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 276
+    "mudancas": 277
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 82
+    "mudancas": 78
    },
    {
     "pasta": "src/components/ui",
@@ -157,19 +157,19 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 72
-   },
-   {
-    "pasta": "src/components/admin",
-    "mudancas": 62
+    "mudancas": 74
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 62
+    "mudancas": 63
+   },
+   {
+    "pasta": "src/components/admin",
+    "mudancas": 61
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "pasta": "src/components/network",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/compliance",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 82
+    "mudancas": 78
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 49
+    "mudancas": 48
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -211,7 +211,7 @@
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
-    "mudancas": 31
+    "mudancas": 28
    },
    {
     "arquivo": "docs/qa/04-PLANO.md",
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/Cadences.tsx",
+    "arquivo": "src/hooks/useMultiChannelCall.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/CallFlowDesigner.tsx",
+    "arquivo": "src/pages/Cadences.tsx",
     "mudancas": 6
    }
   ],
@@ -314,16 +314,16 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2567,
-  "arquivos_codigo": 1758,
-  "linhas_codigo": 234350,
+  "arquivos_total": 2568,
+  "arquivos_codigo": 1759,
+  "linhas_codigo": 234524,
   "rotas": 109,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 104,
   "modulos": 88,
   "componentes": 465,
-  "hooks": 220,
+  "hooks": 221,
   "edge_functions": 100,
   "tabelas": 191,
   "migrations": 410,
@@ -420,7 +420,7 @@
   },
   "src/components": {
    "arquivos": 424,
-   "linhas": 50119
+   "linhas": 50136
   },
   "src/contexts": {
    "arquivos": 7,
@@ -431,8 +431,8 @@
    "linhas": 312
   },
   "src/hooks": {
-   "arquivos": 415,
-   "linhas": 54442
+   "arquivos": 416,
+   "linhas": 54545
   },
   "src/integrations": {
    "arquivos": 4,
@@ -440,7 +440,7 @@
   },
   "src/lib": {
    "arquivos": 191,
-   "linhas": 21849
+   "linhas": 21869
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 179,
-   "linhas": 27935
+   "linhas": 27969
   },
   "src/routes": {
    "arquivos": 5,
@@ -530,7 +530,7 @@
   },
   {
    "arquivo": "src/hooks/useMultiChannelCall.ts",
-   "linhas": 450
+   "linhas": 466
   },
   {
    "arquivo": "src/hooks/useDNCCompliance.ts",
@@ -549,20 +549,20 @@
    "linhas": 439
   },
   {
+   "arquivo": "src/pages/PhoneDialer.tsx",
+   "linhas": 428
+  },
+  {
    "arquivo": "src/pages/Inbox.tsx",
    "linhas": 426
   },
   {
-   "arquivo": "src/pages/PhoneDialer.tsx",
+   "arquivo": "src/pages/Contacts.tsx",
    "linhas": 421
   },
   {
-   "arquivo": "src/pages/Contacts.tsx",
-   "linhas": 420
-  },
-  {
    "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",
-   "linhas": 410
+   "linhas": 411
   },
   {
    "arquivo": "src/components/layout/AppSidebar.tsx",
@@ -573,12 +573,12 @@
    "linhas": 400
   },
   {
-   "arquivo": "supabase/functions/_shared/routing-rules.ts",
+   "arquivo": "src/components/calls/ActiveCallBar.tsx",
    "linhas": 400
   },
   {
-   "arquivo": "src/components/calls/ActiveCallBar.tsx",
-   "linhas": 398
+   "arquivo": "supabase/functions/_shared/routing-rules.ts",
+   "linhas": 400
   }
  ],
  "qualidade": {

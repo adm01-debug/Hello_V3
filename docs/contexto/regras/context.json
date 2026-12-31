@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "36057a836d270c0c5958462a3e8b136152088c33",
+  "sha": "70e21e2931700698030ebb5216fbe6718c85f7c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 11:24 UTC",
-  "files_total": 2614,
-  "code_files": 2325,
-  "code_lines": 290753
+  "generated_at": "2026-12-31 11:26 UTC",
+  "files_total": 2615,
+  "code_files": 2326,
+  "code_lines": 290927
  },
  "version": "1.3.2",
- "facts_hash": "6f4e59090bddd2aa",
+ "facts_hash": "95fc488bc280a147",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,7 +219,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 915,
+   ".ts": 916,
    ".tsx": 780,
    ".sql": 566,
    ".mjs": 53,
@@ -42485,7 +42485,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 84
+    "deps_count": 85
    },
    {
     "path": "",
@@ -42804,7 +42804,7 @@
     "rpc_transitive": [
      "hold_events_orfaos"
     ],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -43179,7 +43179,7 @@
      "record_trunk_usage",
      "reorder_dialer_favorites"
     ],
-    "deps_count": 75
+    "deps_count": 76
    },
    {
     "path": "",
@@ -46578,6 +46578,10 @@
     "file": "src/hooks/useAlerts.ts"
    },
    {
+    "name": "useAlertasDoPainel",
+    "file": "src/hooks/useAlerts.ts"
+   },
+   {
     "name": "useAnimatedCounter",
     "file": "src/hooks/useAnimatedCounter.ts"
    },
@@ -46864,6 +46868,10 @@
    {
     "name": "useDialerFavorites",
     "file": "src/hooks/useDialerFavorites.ts"
+   },
+   {
+    "name": "useDuracaoDaChamada",
+    "file": "src/hooks/useDuracaoDaChamada.ts"
    },
    {
     "name": "useExecutiveDashboardData",
@@ -47752,7 +47760,7 @@
   {
    "module": "src/components",
    "files": 424,
-   "lines": 50119,
+   "lines": 50136,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48020,8 +48028,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 415,
-   "lines": 54442,
+   "files": 416,
+   "lines": 54545,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48177,7 +48185,7 @@
     "useAgentStatus.ts: useAgentStatus",
     "useAlertHistory.ts: AlertItem, AlertStats, useAlertHistory",
     "useAlertPresets.ts: useAlertPresets",
-    "useAlerts.ts: CallAlert, ContactAlert, useAlerts",
+    "useAlerts.ts: CallAlert, ContactAlert, useAlerts, useAlertasDoPainel",
     "useAnimatedCounter.ts: useAnimatedCounter",
     "useAnomalyRemediation.ts: RemediationPlan, useAnomalyRemediation",
     "useAnomalyRemediationHistory.ts: RemediationRecord, RemediationHistory, useAnomalyRemediationHistory",
@@ -48310,12 +48318,12 @@
     "src/hooks/useDeviceDetection.ts",
     "src/hooks/useDeviceLabel.ts",
     "src/hooks/useDialerFavorites.ts",
+    "src/hooks/useDuracaoDaChamada.ts",
     "src/hooks/useExecutiveDashboard.ts",
     "src/hooks/useExtensionAudit.ts",
     "src/hooks/useExtensionAuditHistory.ts",
     "src/hooks/useExtensionsAdmin.ts",
-    "src/hooks/useExtensionsOverview.ts",
-    "src/hooks/useFinancialImpact.ts"
+    "src/hooks/useExtensionsOverview.ts"
    ]
   },
   {
@@ -48350,7 +48358,7 @@
   {
    "module": "src/lib",
    "files": 191,
-   "lines": 21849,
+   "lines": 21869,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48371,7 +48379,7 @@
     "dialer-favorite-tags.ts: MAX_TAG_LENGTH, TAG_PRESETS, UNTAGGED_LABEL, TaggedItem, FavoriteGroup, normalizeTag",
     "dialer-favorites-order.ts: OrderableFavorite, moveItem, normalizePositions, diffPositions, reorderFavorites",
     "dialer-filter-storage.ts: FilterStorageLike, buildFilterStorageKey, sanitizeStoredFilter, loadTagFilter, saveTagFilter",
-    "dialerLink.ts: dialerUrl",
+    "dialerLink.ts: DialerTarget, dialerTarget, dialerUrl",
     "edgeError.ts: EdgeErrorKind, EdgeErrorField, ParsedEdgeError, kindFromStatus, parseEdgeErrorResponse, parseEdgeErrorFromContext",
     "elevenlabs-stub.ts: useConversation",
     "entrar.ts: SituacaoDaConta, lerSituacao, LoginRecusado, entrar",
@@ -48520,7 +48528,7 @@
   {
    "module": "src/pages",
    "files": 179,
-   "lines": 27935,
+   "lines": 27969,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -58719,6 +58727,10 @@
    {
     "file": "src/hooks/useMultiChannelCall.ts",
     "text": "Etapa 118: limite do agente logado, recarregado quando ele troca."
+   },
+   {
+    "file": "src/hooks/useMultiChannelCall.ts",
+    "text": "A lista entregue ao contexto troca somente quando um campo que nao seja o"
    },
    {
     "file": "src/hooks/useNotifications.ts",
@@ -91709,7 +91721,11 @@
    },
    {
     "file": "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx",
-    "name": "disca sozinho quando a URL pede (auto=1)"
+    "name": "disca sozinho quando a navegacao interna pede (state.autoDial)"
+   },
+   {
+    "file": "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx",
+    "name": "link forjado com auto=1 na URL NAO disca sozinho (achado 52)"
    },
    {
     "file": "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx",
@@ -129078,7 +129094,7 @@
   },
   "src/components/callbacks/ScheduledCallbacksList.tsx": {
    "path": "src/components/callbacks/ScheduledCallbacksList.tsx",
-   "lines": 410,
+   "lines": 411,
    "exports": [
     "function ScheduledCallbacksList"
    ],
@@ -129179,7 +129195,7 @@
   },
   "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx": {
    "path": "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
-   "lines": 75,
+   "lines": 85,
    "is_test": true,
    "tests": [
     "ScheduledCallbacksList - Ligar agora",
@@ -129188,7 +129204,7 @@
   },
   "src/components/calls/ActiveCallBar.tsx": {
    "path": "src/components/calls/ActiveCallBar.tsx",
-   "lines": 398,
+   "lines": 400,
    "exports": [
     "function ActiveCallBar"
    ],
@@ -129297,7 +129313,7 @@
   },
   "src/components/calls/ConferenceSection.tsx": {
    "path": "src/components/calls/ConferenceSection.tsx",
-   "lines": 83,
+   "lines": 86,
    "exports": [
     "function ConferenceSection"
    ]
@@ -132535,7 +132551,7 @@
   },
   "src/components/notifications/UnifiedNotificationDropdown.tsx": {
    "path": "src/components/notifications/UnifiedNotificationDropdown.tsx",
-   "lines": 306,
+   "lines": 307,
    "navigates": [
     "/contacts",
     "/notifications"
@@ -135123,13 +135139,22 @@
   },
   "src/hooks/useAlerts.ts": {
    "path": "src/hooks/useAlerts.ts",
-   "lines": 307,
+   "lines": 339,
    "exports": [
     "interface CallAlert",
     "interface ContactAlert",
-    "function useAlerts"
+    "function useAlerts",
+    "function useAlertasDoPainel"
    ],
    "tables": [
+    {
+     "table": "call_alerts",
+     "op": "select"
+    },
+    {
+     "table": "contact_alerts",
+     "op": "select"
+    },
     {
      "table": "call_alerts",
      "op": "select"
@@ -135193,7 +135218,8 @@
      "is_read"
     ],
     "contact_alerts": [
-     "id"
+     "id",
+     "is_read"
     ],
     "call_sessions": [
      "id"
@@ -135223,7 +135249,8 @@
     "Falha de leitura nao pode virar \"nenhum alerta\": a tela diria zero quando na verdade nao conseguiu ler."
    ],
    "hooks": [
-    "useAlerts"
+    "useAlerts",
+    "useAlertasDoPainel"
    ],
    "side_effects": [
     "invoke("
@@ -135566,7 +135593,7 @@
   },
   "src/hooks/useBlockedAccessLogs.ts": {
    "path": "src/hooks/useBlockedAccessLogs.ts",
-   "lines": 133,
+   "lines": 145,
    "exports": [
     "interface BlockedLog",
     "interface DailyStats",
@@ -137811,6 +137838,16 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/hooks/useDuracaoDaChamada.ts": {
+   "path": "src/hooks/useDuracaoDaChamada.ts",
+   "lines": 28,
+   "exports": [
+    "function useDuracaoDaChamada"
+   ],
+   "hooks": [
+    "useDuracaoDaChamada"
+   ]
+  },
   "src/hooks/useExecutiveDashboard.ts": {
    "path": "src/hooks/useExecutiveDashboard.ts",
    "lines": 278,
@@ -138441,7 +138478,7 @@
   },
   "src/hooks/useHoldMetrics.ts": {
    "path": "src/hooks/useHoldMetrics.ts",
-   "lines": 111,
+   "lines": 124,
    "exports": [
     "interface AgentHoldMetrics",
     "interface DailyMetrics",
@@ -139263,7 +139300,7 @@
   },
   "src/hooks/useMultiChannelCall.ts": {
    "path": "src/hooks/useMultiChannelCall.ts",
-   "lines": 450,
+   "lines": 466,
    "exports": [
     "type CallChannel",
     "type CallStatus",
@@ -139482,7 +139519,8 @@
    "rule_comments": [
     "* Etapa 118 (A-035): o limite real vem do agente (`agents.max_concurrent_calls`,",
     "nao a regra. Sem agente configurado, vale o teto.",
-    "Etapa 118: limite do agente logado, recarregado quando ele troca."
+    "Etapa 118: limite do agente logado, recarregado quando ele troca.",
+    "A lista entregue ao contexto troca somente quando um campo que nao seja o"
    ],
    "hooks": [
     "useMultiChannelCall"
@@ -145282,7 +145320,7 @@
   },
   "src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx",
-   "lines": 365,
+   "lines": 367,
    "is_test": true,
    "rule_comments": [
     "Hit the max limit -> returns null"
@@ -147583,11 +147621,12 @@
   },
   "src/lib/dialerLink.ts": {
    "path": "src/lib/dialerLink.ts",
-   "lines": 17,
+   "lines": 37,
    "exports": [
+    "interface DialerTarget",
+    "function dialerTarget",
     "function dialerUrl"
-   ],
-   "doc": "URL do discador (rota \"/\") com o numero ja preenchido. O audio da chamada so existe na instancia de SIP montada pelo discador, entao qualquer tela que \"liga\" navega para la em vez de abrir um estado de chamada sem audio. `autoDial` faz o discador disparar a chamada ao abrir."
+   ]
   },
   "src/lib/edgeError.ts": {
    "path": "src/lib/edgeError.ts",
@@ -152653,7 +152692,7 @@
   },
   "src/pages/Contacts.tsx": {
    "path": "src/pages/Contacts.tsx",
-   "lines": 420,
+   "lines": 421,
    "exports": [
     "default Contacts"
    ],
@@ -152851,7 +152890,7 @@
   },
   "src/pages/HoldMetrics.tsx": {
    "path": "src/pages/HoldMetrics.tsx",
-   "lines": 195,
+   "lines": 197,
    "exports": [
     "function HoldMetrics"
    ],
@@ -153368,7 +153407,7 @@
   },
   "src/pages/PhoneDialer.tsx": {
    "path": "src/pages/PhoneDialer.tsx",
-   "lines": 421,
+   "lines": 428,
    "exports": [
     "default PhoneDialer"
    ],
@@ -154522,7 +154561,7 @@
   },
   "src/pages/__tests__/Contacts.ligar.test.tsx": {
    "path": "src/pages/__tests__/Contacts.ligar.test.tsx",
-   "lines": 96,
+   "lines": 104,
    "is_test": true,
    "tests": [
     "Contacts - Ligar",
@@ -154638,14 +154677,15 @@
   },
   "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx": {
    "path": "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx",
-   "lines": 109,
+   "lines": 125,
    "is_test": true,
    "errors": [
     ", () => ({\n  ensureNotificationPermission: vi.fn(() => Promise.resolve()),\n  startIncomingCallAlert: vi.fn(),\n}));\nvi.mock("
    ],
    "tests": [
     "PhoneDialer - discagem pedida por outra tela",
-    "disca sozinho quando a URL pede (auto=1)",
+    "disca sozinho quando a navegacao interna pede (state.autoDial)",
+    "link forjado com auto=1 na URL NAO disca sozinho (achado 52)",
     "apenas preenche o numero quando a URL nao pede discagem",
     "limpa os parametros da URL depois de consumir"
    ]
@@ -171769,10 +171809,60 @@
   }
  },
  "git": {
-  "sha": "36057a836d270c0c5958462a3e8b136152088c33",
+  "sha": "70e21e2931700698030ebb5216fbe6718c85f7c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "70e21e2",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "perf(alertas): sino conta no banco em vez de baixar as tabelas (E527 26) (#1054)",
+    "files": [
+     "src/components/notifications/UnifiedNotificationDropdown.tsx",
+     "src/hooks/useAlerts.ts"
+    ]
+   },
+   {
+    "sha": "720a6a0",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): auto-discar sai da URL e vira estado da navegacao (E527 52) (#1052)",
+    "files": [
+     "src/components/callbacks/ScheduledCallbacksList.tsx",
+     "src/components/callbacks/__tests__/ScheduledCallbacksList.ligarAgora.test.tsx",
+     "src/lib/dialerLink.ts",
+     "src/pages/Contacts.tsx",
+     "src/pages/PhoneDialer.tsx",
+     "src/pages/__tests__/Contacts.ligar.test.tsx",
+     "src/pages/__tests__/PhoneDialer.discagemExterna.test.tsx"
+    ]
+   },
+   {
+    "sha": "7cb02ae",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "perf(hooks): bloqueios e espera derivam em useMemo (E527 46 e 47) (#1051)",
+    "files": [
+     "src/hooks/useBlockedAccessLogs.ts",
+     "src/hooks/useHoldMetrics.ts",
+     "src/pages/HoldMetrics.tsx"
+    ]
+   },
+   {
+    "sha": "bcf1a0c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(chamada): relogio da duracao sai do estado global (E527 50) (#1050)",
+    "files": [
+     "src/components/calls/ActiveCallBar.tsx",
+     "src/components/calls/ConferenceSection.tsx",
+     "src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx",
+     "src/hooks/useDuracaoDaChamada.ts",
+     "src/hooks/useMultiChannelCall.ts",
+     "src/pages/PhoneDialer.tsx"
+    ]
+   },
    {
     "sha": "36057a8",
     "date": "2026-12-31",
@@ -172392,52 +172482,6 @@
      "supabase/tests/lead_captado_numero_desconhecido_rls_test.sql",
      "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql"
     ]
-   },
-   {
-    "sha": "c016d36",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "feat: tela para ler o texto das ligacoes antigas do Bitrix (#1019)",
-    "files": [
-     "src/components/recordings/TextoAntigo.tsx",
-     "src/components/recordings/TranscriptionDialog.tsx",
-     "src/components/recordings/__tests__/TextoAntigo.test.tsx",
-     "src/pages/Recordings.tsx"
-    ]
-   },
-   {
-    "sha": "42cbf4c",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix: tela nao baixa arquivo (E163) em tres telas (#1021)",
-    "files": [
-     "src/components/financial/AgentFinancialLeaderboard.tsx",
-     "src/components/network/ExecutiveSummaryDialog.tsx",
-     "src/components/network/__tests__/ExecutiveSummaryDialog.formato.test.tsx",
-     "src/pages/FinancialImpact.tsx"
-    ]
-   },
-   {
-    "sha": "34dcc67",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix: barramento fora do ar nao derruba ligacao nem contato (#1020)",
-    "files": [
-     "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
-     "supabase/tests/barramento_nao_derruba_gravacao_test.sql",
-     "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql"
-    ]
-   },
-   {
-    "sha": "9f813e7",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "fix(ci): ws sem vulnerabilidade e teste de 30 dias no fuso local (#1022)",
-    "files": [
-     "bun.lock",
-     "package.json",
-     "src/hooks/__tests__/useSecurityAlertNotifications.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -172446,8 +172490,20 @@
     5
    ],
    [
+    "src/pages/PhoneDialer.tsx",
+    4
+   ],
+   [
     "src/pages/CallFlowDesigner.tsx",
     4
+   ],
+   [
+    "src/pages/HoldMetrics.tsx",
+    3
+   ],
+   [
+    "src/components/calls/ActiveCallBar.tsx",
+    3
    ],
    [
     "src/pages/VideoConference.tsx",
@@ -172466,10 +172522,6 @@
     3
    ],
    [
-    "src/components/financial/AgentFinancialLeaderboard.tsx",
-    3
-   ],
-   [
     "src/components/layout/AppSidebar.tsx",
     3
    ],
@@ -172478,15 +172530,7 @@
     3
    ],
    [
-    "src/pages/FinancialImpact.tsx",
-    3
-   ],
-   [
     "src/pages/MultiDeviceRing.tsx",
-    3
-   ],
-   [
-    "src/pages/Recordings.tsx",
     3
    ],
    [
@@ -172498,27 +172542,27 @@
     3
    ],
    [
+    "src/components/notifications/UnifiedNotificationDropdown.tsx",
+    2
+   ],
+   [
+    "src/components/callbacks/ScheduledCallbacksList.tsx",
+    2
+   ],
+   [
+    "src/pages/Contacts.tsx",
+    2
+   ],
+   [
+    "src/hooks/useBlockedAccessLogs.ts",
+    2
+   ],
+   [
+    "src/hooks/useHoldMetrics.ts",
+    2
+   ],
+   [
     "src/components/accounts/ChurnSignalsPanel.tsx",
-    2
-   ],
-   [
-    "src/components/admin/voip/TrunkAssignmentsTab.tsx",
-    2
-   ],
-   [
-    "src/components/calls/ActiveCallBar.tsx",
-    2
-   ],
-   [
-    "src/components/calls/ActiveCallsIndicator.tsx",
-    2
-   ],
-   [
-    "src/components/compliance/ComplianceRulesPanel.tsx",
-    2
-   ],
-   [
-    "src/components/compliance/ComplianceSettings.tsx",
     2
    ]
   ]

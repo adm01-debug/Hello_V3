@@ -39,9 +39,11 @@
     "useDNCCompliance",
     "useDeviceLabel",
     "useDialerFavorites",
+    "useDuracaoDaChamada",
     "useEffect",
     "useId",
     "useLayoutEffect",
+    "useLocation",
     "useMemo",
     "useMultiChannelCall",
     "useMutation",
@@ -82,6 +84,7 @@
     "useDNCCompliance",
     "useDeviceLabel",
     "useDialerFavorites",
+    "useDuracaoDaChamada",
     "useMultiChannelCall",
     "usePageTitle",
     "usePersistedTagFilter",
@@ -147,7 +150,7 @@
     "tab",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": false,
@@ -808,6 +811,7 @@
    "arquivo": "src/pages/Alerts.tsx",
    "definida_em": "src/routes/protectedRoutes.tsx",
    "hooks": [
+    "useAlertasDoPainel",
     "useAlerts",
     "useAuth",
     "useAuthActions",
@@ -822,6 +826,7 @@
     "useState"
    ],
    "hooks_locais": [
+    "useAlertasDoPainel",
     "useAlerts",
     "useAuth",
     "useAuthActions",
@@ -1027,6 +1032,7 @@
     "useBlockedAccessLogs",
     "useCallback",
     "useEffect",
+    "useMemo",
     "usePageTitle",
     "useState"
    ],
@@ -1505,6 +1511,7 @@
     "useCulturalHints",
     "useDNCCompliance",
     "useDeepLinkTelefone",
+    "useDuracaoDaChamada",
     "useEffect",
     "useHoldReminder",
     "useLayoutEffect",
@@ -1552,6 +1559,7 @@
     "useCulturalHints",
     "useDNCCompliance",
     "useDeepLinkTelefone",
+    "useDuracaoDaChamada",
     "useHoldReminder",
     "useLiveSentiment",
     "useLiveTranslation",
@@ -1619,7 +1627,7 @@
     "button",
     "user"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 91
   },
   {
    "protegida": false,
@@ -2733,6 +2741,7 @@
     "useEffect",
     "useHoldEventsOrfaos",
     "useHoldMetrics",
+    "useMemo",
     "usePageTitle",
     "useQuery"
    ],
@@ -2755,7 +2764,7 @@
    "papeis": [
     "status"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "protegida": false,

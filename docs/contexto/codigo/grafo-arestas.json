@@ -466,6 +466,7 @@
    "src/components/ui/button.tsx",
    "src/contexts/CallContext.tsx",
    "src/hooks/useContacts.ts",
+   "src/hooks/useDuracaoDaChamada.ts",
    "src/hooks/useLiveAssist.ts",
    "src/hooks/useVoiceBiometrics.ts",
    "src/integrations/supabase/client.ts",
@@ -501,6 +502,7 @@
   "src/components/calls/ConferenceSection.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/hooks/useDuracaoDaChamada.ts",
    "src/hooks/useMultiChannelCall.ts",
    "src/lib/utils.ts"
   ],
@@ -2769,7 +2771,8 @@
    "src/lib/safe-number.ts"
   ],
   "src/hooks/useHoldMetrics.ts": [
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/safe-date.ts"
   ],
   "src/hooks/useHoldReminder.ts": [
    "src/hooks/useMultiChannelCall.ts",
@@ -4233,6 +4236,7 @@
    "src/hooks/useCallHistory.ts",
    "src/hooks/useDNCCompliance.ts",
    "src/hooks/useDialerFavorites.ts",
+   "src/hooks/useDuracaoDaChamada.ts",
    "src/hooks/useMultiChannelCall.ts",
    "src/hooks/usePageTitle.ts",
    "src/lib/incoming-call-alert.ts",

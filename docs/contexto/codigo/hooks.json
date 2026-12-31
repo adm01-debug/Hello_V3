@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 220,
+ "total": 221,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -973,9 +973,10 @@
   {
    "arquivo": "src/hooks/useAlerts.ts",
    "hooks_exportados": [
+    "useAlertasDoPainel",
     "useAlerts"
    ],
-   "linhas": 307,
+   "linhas": 339,
    "dominio": "hooks",
    "tabelas": [
     "call_alerts",
@@ -987,6 +988,7 @@
     "check-contact-alerts"
    ],
    "hooks_internos": [
+    "useCallback",
     "useEffect",
     "useState"
    ],
@@ -1318,7 +1320,7 @@
    "hooks_exportados": [
     "useBlockedAccessLogs"
    ],
-   "linhas": 133,
+   "linhas": 145,
    "dominio": "hooks",
    "tabelas": [
     "blocked_access_logs"
@@ -1328,6 +1330,7 @@
    "hooks_internos": [
     "useCallback",
     "useEffect",
+    "useMemo",
     "useState"
    ],
    "canais_realtime": [],
@@ -2568,6 +2571,29 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useDuracaoDaChamada.ts",
+   "hooks_exportados": [
+    "useDuracaoDaChamada"
+   ],
+   "linhas": 28,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 3,
+   "usado_por_arquivos": [
+    "src/components/calls/ActiveCallBar.tsx",
+    "src/components/calls/ConferenceSection.tsx",
+    "src/pages/PhoneDialer.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useExecutiveDashboard.ts",
    "hooks_exportados": [
     "useExecutiveDashboardData"
@@ -2889,7 +2915,7 @@
    "hooks_exportados": [
     "useHoldMetrics"
    ],
-   "linhas": 111,
+   "linhas": 124,
    "dominio": "hooks",
    "tabelas": [
     "agents",
@@ -2899,6 +2925,7 @@
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useMemo",
     "useQuery"
    ],
    "canais_realtime": [],
@@ -3358,7 +3385,7 @@
    "hooks_exportados": [
     "useMultiChannelCall"
    ],
-   "linhas": 450,
+   "linhas": 466,
    "dominio": "hooks",
    "tabelas": [
     "agents",
@@ -3374,6 +3401,7 @@
     "useCallTransfer",
     "useCallback",
     "useEffect",
+    "useMemo",
     "useState"
    ],
    "canais_realtime": [],
