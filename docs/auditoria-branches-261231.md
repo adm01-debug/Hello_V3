@@ -44,3 +44,22 @@ Resíduo: `supabase/migrations/20261123030000_hold_time_from_events.sql` (47 lin
 
 - `AGENTS.md` diz que `delete_branch_on_merge` é `false` e que a `main` não tem proteção. Hoje a API responde `delete_branch_on_merge: true` e `protected: true`.
 - Três branches apontam para o mesmo commit da #1049. Quando ela entrar e passarem 24 h, `copilot/fix-padding-404-261231-1830` e `res-1049` devem cair no passo 1 ou 2.
+
+## Varredura dos descartes
+
+**Medido em:** 31/12/2026, 12:50 UTC, contra a `main` em `b8d68ec2`. Pergunta: algum trabalho de outro agente, mesmo parcial, foi descartado sem entrar na `main`?
+
+**Universo, 571 pontas:** 163 PRs fechadas sem merge (`gh api repos/adm01-debug/Hello_V3/pulls?state=closed`), 47 branches apagadas cuja ponta não é a de nenhuma PR e 361 pontas sobrescritas por `push --force` (`gh api repos/adm01-debug/Hello_V3/activity`). As 407 que já não tinham ref no clone foram recuperadas do GitHub: nenhuma foi destruída.
+
+**Método:** cada linha de código acrescentada foi procurada na árvore da `main` e em todo o histórico dela. Em 401 pontas não falta nenhuma. As outras 170 foram lidas, inclusive os itens `C` da F1 em `docs/garimpo/INVENTARIO.md`.
+
+**Resultado: dois trabalhos perdidos.**
+
+| Trabalho | Onde estava | O que faltava na `main` | Resgate |
+|---|---|---|---|
+| Reserva e teto do dia na IA | `claude/feat-ia-com-reserva-nas-13-261227-1350` (`48ebf637`), `...-nas-avaliacoes-261227-1430` (`6ac5cfac`), `...-analise-261227-1430` (`7d373568`, contém as outras) | 16 funções chamando só a DeepSeek, sem reserva nem teto | #1064 |
+| Atalho "Ligar a uma pessoa" | #951, resgatada pela metade na #1023 | O item no menu e no detalhe do ramal | #1065 |
+
+**Correção sobre a branch excluída acima:** em 27/12 o coordenador pediu na #921 "em rascunho, ramo intacto. Não entra antes do meu aviso", e a auditoria não citou isso. O descarte continua certo, porque o plano de 31/12 manda fechar a PR sem merge e o SQL está em `docs/banco/aplicadas-sem-arquivo/`. O comando de restauração está na seção dela.
+
+**Funções que sumiram da `main` desde 20/12:** só remoções decididas e documentadas (#908, #923, #983, #989, #1013).
