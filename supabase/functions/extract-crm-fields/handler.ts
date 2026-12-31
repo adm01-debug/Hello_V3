@@ -3,8 +3,7 @@ import { buildCorsHeaders } from "../_shared/cors.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { fetchComPrazo } from "../_shared/resilience.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { ExtractCrmFieldsBodySchema } from "./schema.ts";
 
 // Corpo separado de `index.ts` so para ser testavel: `index.ts` chama `serve(...)`
@@ -38,13 +37,6 @@ export async function handler(req: Request): Promise<Response> {
     if (!rl.allowed) {
       return new Response(JSON.stringify({ code: "RATE_LIMITED", error: 'Limite excedido' }), {
         status: 429, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
-
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!DEEPSEEK_API_KEY) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), {
-        status: 503, headers: { ...cors, 'Content-Type': 'application/json' },
       });
     }
 
@@ -108,30 +100,18 @@ export async function handler(req: Request): Promise<Response> {
     }];
 
     let aiResp: Response;
-    try { aiResp = await fetchComPrazo(AI_CHAT_URL, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    try {
+      ({ resposta: aiResp } = await conversarComIa('extract-crm-fields', {
         messages: [
           { role: 'system', content: 'Você extrai informações estruturadas para CRM a partir de transcrições de chamadas em português brasileiro. Só inclua campos com evidência clara na transcrição. confidence ∈ [0,1]. source_quote = trecho literal.' },
           { role: 'user', content: `Contato atual:\n${JSON.stringify(currentContact)}\n\nTranscrição:\n${transcript.slice(0, 30000)}` },
         ],
         tools,
         tool_choice: { type: 'function', function: { name: 'extract_crm_fields' } },
-      }),
-    }); } catch (err) {
-      console.error('[extract-crm-fields] IA sem resposta no prazo:', err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), {
-        status: 503, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
-    }
-
-    if (!aiResp.ok) {
-      console.error('[extract-crm-fields] AI gateway error', aiResp.status);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível' }), {
-        status: 503, headers: { ...cors, 'Content-Type': 'application/json' },
-      });
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const aiJson = await aiResp.json();

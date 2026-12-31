@@ -9,6 +9,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { logger } from '@/lib/logger';
+import { motivoDaEdge } from '@/lib/edgeError';
 import { useVoipDiagnosticVoiceQA, type VoiceQAResult } from '@/hooks/useVoipDiagnosticVoiceQA';
 
 const log = logger.create('VoipVoiceQAPanel');
@@ -75,8 +76,7 @@ export const VoipVoiceQAPanel = () => {
       saveHistory({ question: q.trim(), answer: r.answer, at: new Date().toISOString() });
       setQuestion('');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
-      toast.error('Falha ao consultar IA', { description: msg });
+      toast.error('Falha ao consultar IA', ...(await motivoDaEdge(err)));
     }
   };
 

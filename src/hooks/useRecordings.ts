@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import { useAuditLog } from '@/hooks/useAuditLog';
 import { logger } from '@/lib/logger';
 import { carregarGravacao } from '@/lib/recordings/ouvirGravacao';
-import { parseEdgeErrorFromContext } from '@/lib/edgeError';
+import { motivoDaEdge, parseEdgeErrorFromContext } from '@/lib/edgeError';
 
 /**
  * Linha da view `gravacoes_lista` (contrato da tarefa 151). O banco já devolve
@@ -242,7 +242,7 @@ export function useRecordings() {
         setCurrentTranscription(prev => prev ? { ...prev, sentiment: { overall_sentiment: data.overall_sentiment, sentiment_score: data.sentiment_score, emotions: data.emotions, key_moments: data.key_moments, summary: data.summary, customer_satisfaction_estimate: data.customer_satisfaction_estimate } } : null);
         toast.success('Análise de sentimento concluída!');
       } else throw new Error(data.error || 'Erro desconhecido');
-    } catch (error) { logger.error('Sentiment analysis error:', error); toast.error('Erro ao analisar sentimento'); }
+    } catch (error) { logger.error('Sentiment analysis error:', error); toast.error('Erro ao analisar sentimento', ...(await motivoDaEdge(error))); }
     finally { setAnalyzingSentiment(false); }
   };
 

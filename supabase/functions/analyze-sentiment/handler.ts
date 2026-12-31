@@ -8,7 +8,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { buildCorsHeaders } from "../_shared/cors.ts";
 import { invalidJsonResponse, parseContract } from "../_shared/contract.ts";
 import { checkRateLimitDB, getClientIp } from "../_shared/rate-limit.ts";
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from "../_shared/ai-gateway.ts";
+import { conversarComIa, IaIndisponivelError } from "../_shared/ai-chat.ts";
 import { AnalyzeSentimentBodySchema } from "./schema.ts";
 
 export async function handler(req: Request): Promise<Response> {
@@ -57,29 +57,20 @@ export async function handler(req: Request): Promise<Response> {
       }
     }
 
-    const DEEPSEEK_API_KEY = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!DEEPSEEK_API_KEY) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
-    }
-
     const transcription = parsed.data.transcription as string;
     const callSessionId = parsed.data.callSessionId as string | undefined;
 
-    const { resilientFetch } = await import('../_shared/resilience.ts');
-    const response = await resilientFetch('ai-gateway-sentiment', AI_CHAT_URL, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${DEEPSEEK_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    let response: Response;
+    try {
+      ({ resposta: response } = await conversarComIa('analyze-sentiment', {
         messages: [{
           role: 'user',
           content: `Analise o sentimento desta transcrição:\n${transcription.slice(0, 5000)}\n\nRetorne JSON: {"overall_sentiment":"positive|negative|neutral","sentiment_score":-1 a 1,"customer_satisfaction_estimate":1-10,"summary":""}`
         }],
-      }),
-    }, { retry: { retries: 2, baseDelayMs: 400 }, breaker: { failureThreshold: 5, openDurationMs: 30_000 } });
-
-    if (!response.ok) {
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço indisponível' }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
+      }, { insistir: true }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message }), { status: 503, headers: { ...cors, 'Content-Type': 'application/json' } });
     }
 
     const data = await response.json();

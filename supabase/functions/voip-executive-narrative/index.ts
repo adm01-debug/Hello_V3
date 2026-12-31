@@ -5,9 +5,8 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0';
 import { buildCorsHeaders } from '../_shared/cors.ts';
 import { invalidJsonResponse, parseContract } from '../_shared/contract.ts';
 import { VoipExecutiveNarrativeBodySchema } from './schema.ts';
-import { fetchComPrazo } from "../_shared/resilience.ts";
 import { getCorrelationId, internalErrorResponse } from '../_shared/errors.ts';
-import { AI_CHAT_DEFAULTS, AI_CHAT_URL } from '../_shared/ai-gateway.ts';
+import { conversarComIa, IaIndisponivelError } from '../_shared/ai-chat.ts';
 import { checkRateLimitDB, getClientIp } from '../_shared/rate-limit.ts';
 
 const PERIOD_DAYS: Record<string, number> = { week: 7, month: 30 };
@@ -137,11 +136,6 @@ Deno.serve(async (req) => {
       criticalAlerts, appliedActions, effectivenessPct,
     };
 
-    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
-    if (!apiKey) {
-      return new Response(JSON.stringify({ code: "INTERNAL_ERROR", error: 'AI gateway não configurado', requestId }), { status: 500, headers });
-    }
-
     const kpiBlock = [
       `Período: ${period === 'week' ? 'última semana' : 'último mês'} (desde ${since})`,
       `MOS médio: ${mosAvg !== null ? mosAvg : 'sem dados'} de 5.0`,
@@ -153,25 +147,16 @@ Deno.serve(async (req) => {
     ].filter(Boolean).join('\n');
 
     let aiRes: Response;
-    try { aiRes = await fetchComPrazo(AI_CHAT_URL, {
-      method: 'POST',
-      headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...AI_CHAT_DEFAULTS,
+    try {
+      ({ resposta: aiRes } = await conversarComIa('voip-executive-narrative', {
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
           { role: 'user', content: `<kpis>\n${kpiBlock}\n</kpis>\n\nGere o resumo executivo agora.` },
         ],
-      }),
-    }); } catch (err) {
-      console.error('[voip-executive-narrative] IA sem resposta no prazo:', err);
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível', requestId }), { status: 503, headers });
-    }
-
-    if (!aiRes.ok) {
-      const text = await aiRes.text().catch(() => '');
-      console.error('[voip-executive-narrative] AI gateway error', aiRes.status, text.slice(0, 200));
-      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Serviço de IA indisponível', requestId }), { status: 503, headers });
+      }));
+    } catch (err) {
+      if (!(err instanceof IaIndisponivelError)) throw err;
+      return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: err.message, requestId }), { status: 503, headers });
     }
 
     const aiJson = await aiRes.json();

@@ -26,6 +26,7 @@ import { buildRecentContext } from '@/lib/agent-assist-utils';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { logger } from '@/lib/logger';
+import { motivoDaEdge } from '@/lib/edgeError';
 
 interface TranscriptEntry {
   id: string;
@@ -139,7 +140,7 @@ export function ActiveCallBar() {
 
           if (error) {
             logger.error('Error generating summary:', error);
-            toast.error('Erro ao gerar resumo, salvando sem resumo');
+            toast.error('Erro ao gerar resumo, salvando sem resumo', ...(await motivoDaEdge(error)));
           } else if (data && !data.error) {
             summary = {
               summary: data.summary,

@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { traceHeaders, withTrace } from '@/lib/tracing';
 import { logger } from '@/lib/logger';
+import { motivoDaEdge } from '@/lib/edgeError';
 
 const log = logger.create('useVoipExecutiveNarrative');
 
@@ -40,7 +41,8 @@ export function useVoipExecutiveNarrative(period: NarrativePeriod, format: Narra
         });
         if (error) {
           log.error('Falha no resumo executivo IA', error);
-          throw error;
+          const [motivo] = await motivoDaEdge(error);
+          throw motivo ? new Error(motivo.description, { cause: error }) : error;
         }
         return data as ExecutiveNarrativeResult;
       });

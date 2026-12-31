@@ -15,6 +15,7 @@ import { ContactProfileTab } from './ContactProfileTab';
 import { ContactHistoryTab } from './ContactHistoryTab';
 import { useAuditLog } from '@/hooks/useAuditLog';
 import { logger } from '@/lib/logger';
+import { motivoDaEdge } from '@/lib/edgeError';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
 interface PersonalityProfile {
@@ -58,7 +59,7 @@ export function ContactDetailSheet({ contact, open, onOpenChange, onEdit, onDele
       setProfile(data.profile);
       toast.success('Análise de perfil concluída', { description: `${data.interactions_analyzed} interações analisadas` });
       fetchContacts();
-    } catch (err) { logger.error('Error analyzing profile:', err); toast.error('Erro ao analisar perfil'); }
+    } catch (err) { logger.error('Error analyzing profile:', err); toast.error('Erro ao analisar perfil', ...(await motivoDaEdge(err))); }
     finally { setIsAnalyzing(false); }
   }, [contact, fetchContacts]);
 
