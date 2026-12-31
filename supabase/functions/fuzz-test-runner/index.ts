@@ -110,7 +110,10 @@ serve(async (req) => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${anonKey}`
+          // O alvo roda com verify_jwt=true e a chave do projeto nao e JWT: o
+          // gateway le o apikey, e o alvo recebe o token de quem pediu o teste.
+          'apikey': serviceKey,
+          'Authorization': authHeader,
         },
         body: JSON.stringify(payload)
       })

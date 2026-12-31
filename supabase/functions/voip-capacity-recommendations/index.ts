@@ -160,7 +160,11 @@ Deno.serve(async (req) => {
     const forecastUrl = `${Deno.env.get('SUPABASE_URL')}/functions/v1/voip-quality-forecast?horizon=${horizon}`;
     let fcResp: Response;
     try {
-      fcResp = await fetchComPrazo(forecastUrl, { headers: { Authorization: auth } }, 10_000);
+      fcResp = await fetchComPrazo(forecastUrl, {
+        // `auth` e o token da sessao de quem pediu; a previsao le a pessoa,
+        // nao o papel, e o gateway recusa chave daqui para frente.
+        headers: { Authorization: auth },
+      }, 10_000);
     } catch (err) {
       console.error('[voip-capacity-recommendations] previsao sem resposta no prazo:', err);
       return new Response(JSON.stringify({ code: "UPSTREAM_UNAVAILABLE", error: 'Servico de previsao indisponivel', request_id: requestId }), {
