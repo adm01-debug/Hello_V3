@@ -102,3 +102,38 @@ describe('VideoConference - encerrar reuniao (fluxo completo)', () => {
     expect(screen.queryByRole('button', { name: 'Encerrar' })).toBeNull();
   });
 });
+describe('VideoConference - link da reuniao (achado 53)', () => {
+  it('nao abre link ativo com esquema perigoso e avisa o usuario', async () => {
+    const { toast } = await import('sonner');
+    h.state.rows = [{
+      id: 'conf-9',
+      title: 'Falsa',
+      status: 'active',
+      meeting_url: 'javascript:alert(1)',
+      started_at: new Date().toISOString(),
+      participants: [],
+    }];
+    montar();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Entrar' }));
+
+    expect(window.open).not.toHaveBeenCalled();
+    expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/Link da reuniao invalido/));
+  });
+
+  it('abre normalmente o link https legitimo', async () => {
+    h.state.rows = [{
+      id: 'conf-10',
+      title: 'Real',
+      status: 'active',
+      meeting_url: 'https://meet.jit.si/Real-conf-10',
+      started_at: new Date().toISOString(),
+      participants: [],
+    }];
+    montar();
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Entrar' }));
+
+    expect(window.open).toHaveBeenCalledWith('https://meet.jit.si/Real-conf-10', '_blank', 'noopener,noreferrer');
+  });
+});

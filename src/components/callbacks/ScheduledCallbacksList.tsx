@@ -24,7 +24,7 @@ import { ptBR } from 'date-fns/locale';
 import { useScheduledCallbacks, ScheduledCallback } from '@/hooks/useScheduledCallbacks';
 import { useLockedWrite } from '@/hooks/useLockedWrite';
 import { useNavigate } from 'react-router-dom';
-import { dialerUrl } from '@/lib/dialerLink';
+import { dialerTarget } from '@/lib/dialerLink';
 import { ScheduleCallbackDialog } from './ScheduleCallbackDialog';
 import { toast } from 'sonner';
 import { safeFormatDatePtBR, safeFormatDistanceToNow } from "@/lib/safe-date";
@@ -106,7 +106,8 @@ export function ScheduledCallbacksList() {
   const handleCall = (callback: ScheduledCallback) => {
     // Sem audio fora do discador: leva o numero para a rota "/" e ja disca la,
     // onde o pre-dial check de DNC/horario roda antes de qualquer sessao SIP.
-    navigate(dialerUrl(callback.caller_phone, callback.caller_name, { autoDial: true }));
+    const destino = dialerTarget(callback.caller_phone, callback.caller_name, { autoDial: true });
+    navigate(destino.to, { state: destino.state });
   };
 
   const handleComplete = (callback: ScheduledCallback) =>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -26,6 +26,8 @@ export default function HoldMetrics() {
     totalCallsOverall, holdRateOverall,
     bestPerformer, worstPerformer, isLoading, error,
   } = useHoldMetrics(dateRange);
+  // Achado 47: array estavel para o recharts nao recalcular por identidade nova.
+  const agentesComEspera = useMemo(() => agentMetrics.filter(a => a.holdCount > 0), [agentMetrics]);
   const erro = error ? (error instanceof Error ? error.message : String(error)) : null;
 
   return (
@@ -106,7 +108,7 @@ export default function HoldMetrics() {
               : agentMetrics.length === 0 ? <div className="h-80 flex items-center justify-center text-muted-foreground">Nenhum dado disponível para o período</div>
               : (
                 <ResponsiveContainer width="100%" height={350}>
-                  <BarChart data={agentMetrics.filter(a => a.holdCount > 0)}>
+                  <BarChart data={agentesComEspera}>
                     <CartesianGrid strokeDasharray="3 3" className="stroke-muted" /><XAxis dataKey="agentName" className="text-xs" /><YAxis className="text-xs" />
                      <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--card))', border: '1px solid hsl(var(--border))', borderRadius: '8px' }} formatter={((value: number) => [formatDurationFriendly(value), ''] as [string, string]) as unknown as Formatter} />
                     <Bar dataKey="totalHoldTime" name="Tempo Total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />

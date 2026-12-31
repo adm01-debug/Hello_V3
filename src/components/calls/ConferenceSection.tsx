@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
  import { cn, formatDuration } from '@/lib/utils';
 import { CallSession, ConferenceCall } from '@/hooks/useMultiChannelCall';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { useDuracaoDaChamada } from '@/hooks/useDuracaoDaChamada';
 
 interface ConferenceSectionProps {
   conference: ConferenceCall;
@@ -18,6 +19,8 @@ export function ConferenceSection({
   conference, callsInConference, callsNotInConference,
   onRemoveFromConference, onAddToConference, onEndConference, onToggleConferenceRecording
 }: ConferenceSectionProps) {
+  // Achado 50: o relogio da conferencia vive aqui, nao no estado global.
+  const duracao = useDuracaoDaChamada(conference.startedAt);
   return (
     <div className="p-3 bg-success/10 border border-success/30 rounded-md space-y-2">
       <div className="flex items-center justify-between">
@@ -27,7 +30,7 @@ export function ConferenceSection({
           </div>
           <div>
             <p className="text-sm font-medium">Conferência Ativa</p>
-            <p className="text-xs text-muted-foreground">{callsInConference.length} participantes • {formatDuration(conference.duration)}</p>
+            <p className="text-xs text-muted-foreground">{callsInConference.length} participantes • {formatDuration(duracao)}</p>
           </div>
         </div>
         <div className="flex items-center gap-1">

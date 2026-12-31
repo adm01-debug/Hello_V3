@@ -98,18 +98,35 @@ export function saveWebhookUrl(url: string): void {
 export function loadWebhookSecret(): string {
   if (typeof window === "undefined") return "";
   try {
-    return window.localStorage.getItem(SECRET_KEY) ?? "";
+    // Descarta copia antiga deixada em localStorage por versao anterior.
+    window.localStorage.removeItem(SECRET_KEY);
+  } catch {
+    /* ignore */
+  }
+  try {
+    return window.sessionStorage.getItem(SECRET_KEY) ?? "";
   } catch {
     return "";
   }
 }
 
+/**
+ * Segredo do HMAC so vale para a aba aberta (sessionStorage). Antes ele era
+ * gravado em localStorage em texto puro: quem usasse a mesma maquina depois
+ * lia o segredo e podia forjar alertas assinados. Fechar a aba apaga.
+ */
 export function saveWebhookSecret(secret: string): void {
   if (typeof window === "undefined") return;
   const trimmed = secret.trim();
   try {
-    if (!trimmed) window.localStorage.removeItem(SECRET_KEY);
-    else window.localStorage.setItem(SECRET_KEY, trimmed);
+    // A copia em localStorage era da versao antiga: sai na primeira gravacao.
+    window.localStorage.removeItem(SECRET_KEY);
+  } catch {
+    /* ignore */
+  }
+  try {
+    if (!trimmed) window.sessionStorage.removeItem(SECRET_KEY);
+    else window.sessionStorage.setItem(SECRET_KEY, trimmed);
   } catch {
     /* ignore */
   }

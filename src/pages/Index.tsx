@@ -5,12 +5,10 @@ import { lazy, Suspense, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
 import { StatsCard } from '@/components/dashboard/StatsCard';
-import { CallVolumeChart } from '@/components/dashboard/CallVolumeChart';
 import { RecentCalls } from '@/components/dashboard/RecentCalls';
 import { AgentsList } from '@/components/dashboard/AgentsList';
 import { QueueStatus } from '@/components/dashboard/QueueStatus';
 import { ActiveCallsRealtime } from '@/components/dashboard/ActiveCallsRealtime';
-import { HoldTrendChart } from '@/components/dashboard/HoldTrendChart';
 import { WhisperNotification } from '@/components/agent/WhisperNotification';
 import { BargeInNotification } from '@/components/agent/BargeInNotification';
 import { ScheduledCallbacksList } from '@/components/callbacks/ScheduledCallbacksList';
@@ -27,6 +25,14 @@ import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 import { safeToLocaleTimeString } from "@/lib/safe-date";
+
+// Achado 25: carregar os graficos sob demanda evita baixar recharts quando o widget esta desligado.
+const CallVolumeChart = lazy(() =>
+  import('@/components/dashboard/CallVolumeChart').then((m) => ({ default: m.CallVolumeChart })));
+const HoldTrendChart = lazy(() =>
+  import('@/components/dashboard/HoldTrendChart').then((m) => ({ default: m.HoldTrendChart })));
+
+// Achado 27: o painel de supervisao so faz sentido para supervisor e admin.
 const SupervisorPanel = lazy(() =>
   import('@/components/supervisor/SupervisorPanel').then((m) => ({ default: m.SupervisorPanel })),
 );
@@ -141,7 +147,9 @@ const Index = () => {
                   <SectionBoundary section="Chamadas Ativas">
                     <section className="relative grid gap-4 lg:grid-cols-2" aria-label="Chamadas ativas e tendência de espera">
                       <ActiveCallsRealtime />
-                      <HoldTrendChart />
+                      <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                        <HoldTrendChart />
+                      </Suspense>
                     </section>
                   </SectionBoundary>
                 )}
@@ -150,7 +158,9 @@ const Index = () => {
                   <SectionBoundary section="Volume e Fila">
                     <section className="relative grid gap-4 lg:grid-cols-3" aria-label="Volume de chamadas e fila de atendimento">
                       <div className="lg:col-span-2">
-                        <CallVolumeChart />
+                        <Suspense fallback={<Skeleton className="h-[300px] rounded-xl" />}>
+                          <CallVolumeChart />
+                        </Suspense>
                       </div>
                       <QueueStatus />
                     </section>

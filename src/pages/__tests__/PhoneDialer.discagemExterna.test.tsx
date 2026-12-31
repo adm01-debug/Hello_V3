@@ -62,7 +62,7 @@ vi.mock('@/components/voice/VoiceAssistantDialog', () => ({ VoiceAssistantDialog
 vi.mock('@/components/voice/VoiceAssistantOrb', () => ({ VoiceAssistantOrb: () => null }));
 
 import PhoneDialer from '../PhoneDialer';
-import { dialerUrl } from '@/lib/dialerLink';
+import { dialerTarget, dialerUrl } from '@/lib/dialerLink';
 
 const LocationProbe = () => {
   const location = useLocation();
@@ -83,14 +83,30 @@ describe('PhoneDialer - discagem pedida por outra tela', () => {
     mocks.preDialCheck.mockResolvedValue({ canDial: true, reasons: [] });
   });
 
-  it('disca sozinho quando a URL pede (auto=1)', async () => {
-    renderAt(dialerUrl('+5511988887777', 'Ana', { autoDial: true }));
+  const renderComNavegacao = (to: string, state?: { autoDial: true }) =>
+    render(
+      <MemoryRouter initialEntries={[{ pathname: '/', search: to.slice(1), state }]}>
+        <PhoneDialer />
+        <LocationProbe />
+      </MemoryRouter>,
+    );
+
+  it('disca sozinho quando a navegacao interna pede (state.autoDial)', async () => {
+    renderComNavegacao(dialerTarget('+5511988887777', 'Ana', { autoDial: true }).to, { autoDial: true });
 
     await waitFor(() => expect(mocks.sipStartCall).toHaveBeenCalledTimes(1));
     expect(mocks.sipStartCall.mock.calls[0][0]).toContain('5511988887777');
     expect(mocks.initiateCall).toHaveBeenCalledTimes(1);
     expect(mocks.initiateCall.mock.calls[0][1]).toContain('5511988887777');
     expect(mocks.initiateCall.mock.calls[0][2]).toBe('Ana');
+  });
+
+  it('link forjado com auto=1 na URL NAO disca sozinho (achado 52)', async () => {
+    renderAt('/?number=%2B5511988887777&nome=Ana&auto=1');
+
+    await waitFor(() => expect(screen.getByTestId('discado').textContent).toContain('5511988887777'));
+    expect(mocks.sipStartCall).not.toHaveBeenCalled();
+    expect(mocks.initiateCall).not.toHaveBeenCalled();
   });
 
   it('apenas preenche o numero quando a URL nao pede discagem', async () => {

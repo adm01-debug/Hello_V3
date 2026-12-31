@@ -6,6 +6,8 @@ import {
   saveWebhookUrl,
   loadWebhookMaxAttempts,
   saveWebhookMaxAttempts,
+  loadWebhookSecret,
+  saveWebhookSecret,
   WEBHOOK_MAX_ATTEMPTS_MAX,
   type WebhookExportPayload,
 } from "@/lib/security-alerts-webhook";
@@ -209,5 +211,31 @@ describe("security-alerts-webhook", () => {
       const headers = (fetchMock.mock.calls[0][1] as RequestInit).headers as Record<string, string>;
       expect(headers["X-Lovable-Signature"]).toBeUndefined();
     });
+  });
+});
+
+describe("segredo do webhook nao fica no localStorage", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.sessionStorage.clear();
+  });
+
+  it("grava so na aba (sessionStorage) e limpa a copia antiga do localStorage", () => {
+    window.localStorage.setItem("security-alerts:webhook-secret", "antigo");
+
+    saveWebhookSecret("  segredo-novo  ");
+    expect(window.sessionStorage.getItem("security-alerts:webhook-secret")).toBe("segredo-novo");
+    expect(window.localStorage.getItem("security-alerts:webhook-secret")).toBeNull();
+
+    window.localStorage.setItem("security-alerts:webhook-secret", "antigo2");
+    expect(loadWebhookSecret()).toBe("segredo-novo");
+    expect(window.localStorage.getItem("security-alerts:webhook-secret")).toBeNull();
+  });
+
+  it("apagar o segredo limpa a aba", () => {
+    saveWebhookSecret("x");
+    saveWebhookSecret("   ");
+    expect(window.sessionStorage.getItem("security-alerts:webhook-secret")).toBeNull();
+    expect(loadWebhookSecret()).toBe("");
   });
 });

@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { format, subDays, startOfDay, endOfDay, eachDayOfInterval } from 'date-fns';
@@ -47,8 +48,14 @@ export function useBlockedAccessLogs() {
   const [reasonStats, setReasonStats] = useState<ReasonStats[]>([]);
   const [countryStats, setCountryStats] = useState<CountryStats[]>([]);
 
-  const uniqueCountriesList = Array.from(new Set(logs.map(l => l.country).filter(Boolean))) as string[];
-  const uniqueReasonsList = Array.from(new Set(logs.map(l => l.reason).filter(Boolean))) as string[];
+  const uniqueCountriesList = useMemo(
+    () => Array.from(new Set(logs.map(l => l.country).filter(Boolean))) as string[],
+    [logs],
+  );
+  const uniqueReasonsList = useMemo(
+    () => Array.from(new Set(logs.map(l => l.reason).filter(Boolean))) as string[],
+    [logs],
+  );
 
   const processStats = useCallback((data: BlockedLog[], startDate: Date) => {
     const days = eachDayOfInterval({ start: startDate, end: new Date() });
@@ -102,7 +109,10 @@ export function useBlockedAccessLogs() {
 
   useEffect(() => { fetchLogs(); }, [fetchLogs]);
 
-  const filteredLogs = logs.filter(log => {
+  // Achado 46: o filtro e os contadores percorriam o array inteiro a cada
+  // render (inclusive a cada letra digitada na busca). Agora so recalculam
+  // quando o dado ou o filtro muda.
+  const filteredLogs = useMemo(() => logs.filter(log => {
     const searchLower = searchTerm.toLowerCase();
     const matchesSearch = !searchTerm || (
       log.ip_address?.toLowerCase().includes(searchLower) ||
@@ -114,13 +124,15 @@ export function useBlockedAccessLogs() {
     const matchesCountry = countryFilter === 'all' || log.country === countryFilter;
     const matchesReason = reasonFilter === 'all' || log.reason === reasonFilter;
     return matchesSearch && matchesCountry && matchesReason;
-  });
+  }), [logs, searchTerm, countryFilter, reasonFilter]);
 
   const clearFilters = () => { setSearchTerm(''); setCountryFilter('all'); setReasonFilter('all'); };
   const hasActiveFilters = searchTerm || countryFilter !== 'all' || reasonFilter !== 'all';
-  const totalBlocks = logs.length;
-  const uniqueIPs = new Set(logs.map(l => l.ip_address)).size;
-  const uniqueCountries = new Set(logs.map(l => l.country).filter(Boolean)).size;
+  const { totalBlocks, uniqueIPs, uniqueCountries } = useMemo(() => ({
+    totalBlocks: logs.length,
+    uniqueIPs: new Set(logs.map(l => l.ip_address)).size,
+    uniqueCountries: new Set(logs.map(l => l.country).filter(Boolean)).size,
+  }), [logs]);
 
   return {
     logs, loading, erro, searchTerm, setSearchTerm, dateRange, setDateRange,

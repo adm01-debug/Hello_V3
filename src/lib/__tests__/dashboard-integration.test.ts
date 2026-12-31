@@ -23,8 +23,9 @@ describe('Dashboard Integration: All improvements present in Index.tsx', () => {
     expect(content).toContain("import { StatsCard } from '@/components/dashboard/StatsCard'");
   });
 
-  it('imports memoized CallVolumeChart', () => {
-    expect(content).toContain("import { CallVolumeChart } from '@/components/dashboard/CallVolumeChart'");
+  it('loads memoized CallVolumeChart on demand', () => {
+    expect(content).toMatch(/const CallVolumeChart = lazy\(\(\) =>\s*import\('@\/components\/dashboard\/CallVolumeChart'\)\.then\(\(m\) => \(\{ default: m\.CallVolumeChart \}\)\)\)/);
+    expect(readSrc('src/components/dashboard/CallVolumeChart.tsx')).toMatch(/export const CallVolumeChart = memo\(/);
   });
 
   // Error Boundaries
