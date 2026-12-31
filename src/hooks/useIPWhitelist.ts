@@ -47,10 +47,19 @@ export function useIPWhitelist(isAdmin: boolean) {
   const fetchData = async () => {
     setLoading(true);
     try {
-      const { data: ips, error: ipsError } = await supabase.from('ip_whitelist').select('*').order('created_at', { ascending: false });
-      const { data: userProfiles, error: usersError } = await supabase.from('user_profiles').select('id, email, full_name');
-      const { data: restrictions, error: restrictionsError } = await supabase.from('user_ip_restrictions').select('*');
-      const { data: logs, error: logsError } = await supabase.from('blocked_access_logs').select('*').order('created_at', { ascending: false }).limit(100);
+      // Achado 48: as quatro leituras sao independentes; em serie custavam
+      // quatro tempos de rede para montar uma tela so.
+      const [
+        { data: ips, error: ipsError },
+        { data: userProfiles, error: usersError },
+        { data: restrictions, error: restrictionsError },
+        { data: logs, error: logsError },
+      ] = await Promise.all([
+        supabase.from('ip_whitelist').select('*').order('created_at', { ascending: false }),
+        supabase.from('user_profiles').select('id, email, full_name'),
+        supabase.from('user_ip_restrictions').select('*'),
+        supabase.from('blocked_access_logs').select('*').order('created_at', { ascending: false }).limit(100),
+      ]);
 
       // Lista de IPs vazia por falha de consulta faz o admin concluir que nao
       // existe restricao configurada — a acao dele e o oposto do caso real.

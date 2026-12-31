@@ -50,9 +50,17 @@ export function useSecurityDashboard(userId: string | undefined) {
     if (!userId) return;
     setIsLoading(true);
     try {
-      const { data: ipRestriction, error: ipError } = await supabase.from('user_ip_restrictions').select('enabled').eq('user_id', userId).maybeSingle();
-      const { data: alerts, error: alertsError } = await supabase.from('security_alerts').select('*').order('created_at', { ascending: false }).limit(5);
-      const { count, error: blockedError } = await supabase.from('blocked_access_logs').select('*', { count: 'exact', head: true }).eq('user_id', userId);
+      // Achado 48: as tres leituras sao independentes; em serie custavam tres
+      // tempos de rede antes de mostrar qualquer coisa da seguranca.
+      const [
+        { data: ipRestriction, error: ipError },
+        { data: alerts, error: alertsError },
+        { count, error: blockedError },
+      ] = await Promise.all([
+        supabase.from('user_ip_restrictions').select('enabled').eq('user_id', userId).maybeSingle(),
+        supabase.from('security_alerts').select('*').order('created_at', { ascending: false }).limit(5),
+        supabase.from('blocked_access_logs').select('*', { count: 'exact', head: true }).eq('user_id', userId),
+      ]);
 
       // Sem leitura confiavel nao existe pontuacao: um score 0/100 "Fraco" por
       // consulta falhando e pior que nao mostrar score nenhum.
