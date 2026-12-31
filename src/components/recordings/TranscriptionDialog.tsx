@@ -16,7 +16,8 @@ interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   transcription: { text: string; segments: TranscriptionSegment[]; recording: Recording | null; sentiment?: SentimentAnalysis | null } | null;
-  onAnalyzeSentiment: () => void;
+  /** Omitido quando a leitura nao pode gerar analise paga: o botao nao aparece. */
+  onAnalyzeSentiment?: () => void;
   analyzingSentiment: boolean;
 }
 
@@ -80,7 +81,7 @@ interface Props {
                 <div className="flex items-center gap-1"><Calendar className="h-4 w-4" />{safeFormatDatePtBR(transcription.recording.iniciada_em, "dd/MM/yyyy 'às' HH:mm")}</div>
                 {transcription.recording.duracao_segundos && <div className="flex items-center gap-1"><Clock className="h-4 w-4" />{formatDuration(transcription.recording.duracao_segundos)}</div>}
               </div>
-              {!transcription.sentiment && (
+              {!transcription.sentiment && onAnalyzeSentiment && (
                 <Button onClick={onAnalyzeSentiment} disabled={analyzingSentiment} variant="outline" size="sm">
                   {analyzingSentiment ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Brain className="h-4 w-4 mr-2" />} Analisar Sentimento
                 </Button>
