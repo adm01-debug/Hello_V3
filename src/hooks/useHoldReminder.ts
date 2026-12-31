@@ -136,6 +136,10 @@ export function useHoldReminder(activeCalls: CallSession[]) {
   // cronometros da chamada: como deps do efeito, o intervalo de 1 s era limpo e
   // recriado a cada tick e quase nunca completava, entao o alerta de espera nao
   // disparava. Refs mantem o efeito estavel sem perder o estado atual (E527-18).
+  // Espelhado na renderizacao (nao em efeito): quem toca o intervalo precisa da
+  // versao do MESMO render que a tela. Com efeito, o navegador pode rodar o tick
+  // uma vez com o estado anterior quando o relogio avanca varios segundos de uma
+  // vez (aba em segundo plano) ? e o limiar critico se perdia.
   const playHoldReminderRef = useRef(playHoldReminder);
   playHoldReminderRef.current = playHoldReminder;
   const checkHoldAlertsRef = useRef(checkHoldAlerts);

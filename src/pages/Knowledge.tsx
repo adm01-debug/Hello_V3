@@ -157,7 +157,7 @@ export default function Knowledge() {
                role="button"
                tabIndex={0}
                onKeyDown={activateOnKey}
-               aria-label={isEditor ? `Editar artigo ${a.title}` : `Ler artigo ${a.title}`}
+               aria-label={`Ler artigo ${a.title}`}
                className="p-4"
                onClick={() => (isEditor ? setEditing(a) : setViewingId(a.id))}
              >
