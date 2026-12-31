@@ -38,9 +38,10 @@
     --destructive-foreground: 0 0% 100%;
     --destructive-muted: 350 50% 93%;
 
-    --success: 160 100% 40%;
+    /* Verde de estado: no tema claro fica escuro para o branco de dentro ser legivel (5.35:1). */
+    --success: 160 100% 24%;
     --success-foreground: 0 0% 100%;
-    --success-muted: 160 50% 90%;
+    --success-muted: 160 50% 85%;
     --success-text: 160 100% 24%;
 
     --warning: 45 100% 50%;
