@@ -108,12 +108,20 @@ comment on function public.ligacao_nomes_visiveis() is
 -- ---------------------------------------------------------------------------
 -- 2. A leitura de call_sessions segue dono e papel
 -- ---------------------------------------------------------------------------
-drop policy if exists "Strict isolation: Agents view own sessions"     on public.call_sessions;
-drop policy if exists "Admins have full access to call_sessions"       on public.call_sessions;
-drop policy if exists ligacoes_historico_por_equipe                    on public.call_sessions;
+-- A porta de leitura. `call_sessions` ficou so com policies restritivas de SELECT: uma tabela assim
+-- nao devolve linha nenhuma a ninguem, por mais que cada restritiva seja verdadeira. A permissiva aqui
+-- e o "pode ler"; quem filtra e o que fica (dono, equipe, administrador) sao as restritivas abaixo.
+drop policy if exists ligacoes_leitura_por_papel on public.call_sessions;
+create policy ligacoes_leitura_por_papel on public.call_sessions
+  for select to authenticated using (true);
+
+comment on policy ligacoes_leitura_por_papel on public.call_sessions is
+  'E039: porta de leitura do historico. O filtro fica nas restrictivas ligacoes_historico_por_equipe e historico_por_equipe.';
+
+drop policy if exists ligacoes_historico_por_equipe on public.call_sessions;
 
 create policy ligacoes_historico_por_equipe on public.call_sessions
-  for select to authenticated
+  as restrictive for select to authenticated
   using (
     (select public.ligacao_ve_tudo())
     or atendente_ref = (select public.ligacao_minha_ref())

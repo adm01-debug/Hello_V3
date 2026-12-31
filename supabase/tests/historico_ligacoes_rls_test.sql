@@ -81,7 +81,9 @@ begin
   insert into public.user_profiles (id, email, full_name)
   select pg_temp.id(p), 'histtest-' || p || '@teste.local', initcap(p) || ' Histtest'
     from unnest(array['ana','beto','caio','gil','duda','vera','nilo','edu','ivo']) p
-  on conflict (id) do update set full_name = excluded.full_name, agent_id = null, colaborador_origem_id = null;
+  on conflict (id) do update set full_name = excluded.full_name;
+  update public.user_profiles set agent_id = null, colaborador_origem_id = null
+   where id in (select id from t_ids);
 
   insert into public.rh_colaboradores_espelho (origem_id, nome, cargo, email, status, supervisor_origem_id)
   values (pg_temp.id('c_gil'),  'Gil Histtest',  'x', 'histtest-rh-gil@teste.local',  'ativo', null),
@@ -116,6 +118,8 @@ begin
   insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, started_at, status, duration_seconds)
   values (pg_temp.id('s_nome'), 'Cliente ficticio', '5511900000002', 'Ana Histtest', null, now(), 'completed', 30);
 
+  perform pg_temp.entrar('ana');
+
   -- ---- tabela e tela contam a mesma coisa --------------------------------
   for v_pessoa, v_espera in
     select * from (values
@@ -142,6 +146,7 @@ begin
   perform pg_temp.cobrar('nome do proprio aparece', 
     (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000002')) h
       where (h->>'id')::uuid = pg_temp.id('s_nome')), 1::bigint);
+  perform set_config('role', 'none', true);
   perform pg_temp.entrar('beto');
   perform pg_temp.cobrar('nome de outro nao aparece',
     (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000002')) h
