@@ -26,7 +26,7 @@ const buttonVariants = cva(
         
         // Neon variants
         gradient: "bg-gradient-to-r from-primary to-primary-glow text-primary-foreground shadow-[0_0_20px_hsl(var(--primary)/0.3)] hover:shadow-[0_0_30px_hsl(var(--primary)/0.4)] active:scale-[0.98]",
-        neon: "bg-primary/10 text-primary-text border border-primary/30 hover:bg-primary/20 hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)] active:scale-[0.98]",
+        neon: "btn-neon border border-primary/30 text-primary-text hover:brightness-110 hover:shadow-[0_0_20px_hsl(var(--primary)/0.2)] active:scale-[0.98]",
         subtle: "bg-primary/10 text-primary-text hover:bg-primary/20 active:scale-[0.98]",
         "subtle-destructive": "bg-destructive/10 text-destructive hover:bg-destructive/20 active:scale-[0.98]",
         "subtle-success": "bg-success/10 text-success-text hover:bg-success/20 active:scale-[0.98]",

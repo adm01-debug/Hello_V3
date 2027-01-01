@@ -206,9 +206,6 @@ export default function RoutingRules() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </NeonPageLayout>
-  );
-
       <AlertDialog open={!!aExcluir} onOpenChange={(o) => { if (!o) setAExcluir(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -228,4 +225,6 @@ export default function RoutingRules() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </NeonPageLayout>
+  );
 }

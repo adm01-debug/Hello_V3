@@ -76,7 +76,7 @@ const Index = () => {
   };
 
   return (
-    <div className="space-y-6 relative stagger-section" aria-label="Dashboard principal">
+    <div className="space-y-6 relative stagger-section">
       <div className="fixed inset-0 pointer-events-none gradient-mesh-intense opacity-40" aria-hidden="true" />
       <NeonPageHeader
         title="Dashboard"

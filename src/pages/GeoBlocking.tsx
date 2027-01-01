@@ -148,9 +148,6 @@ export default function GeoBlocking() {
           </CardContent>
         </Card>
       )}
-    </div>
-  );
-
       <AlertDialog open={!!paisAExcluir} onOpenChange={(o) => { if (!o) setPaisAExcluir(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -170,4 +167,6 @@ export default function GeoBlocking() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </div>
+  );
 }
