@@ -17,7 +17,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { useQueueAudioPrompts, type QueueAudioPrompt } from '@/hooks/useQueueAudioPrompts';
+import { useQueueAudioPrompts } from '@/hooks/useQueueAudioPrompts';
 import { useCallMediaInjection } from '@/hooks/useCallMediaInjection';
 import { useSipContext } from '@/contexts/SipContext';
 import {
@@ -28,6 +28,7 @@ import {
   validateAudioFile,
   type AudioPromptKind,
 } from '@/lib/queue-audio';
+import type { QueueAudioPrompt } from '@/lib/queue-audio';
 
 /**
  * Lê a duração do arquivo no navegador. Falhas (codec exótico, metadata
