@@ -101,7 +101,7 @@ export const StatsCard = memo(function StatsCard({
                   'inline-flex items-center gap-0.5 text-xs font-semibold px-2 py-0.5 rounded-full',
                   isPositive 
                     ? 'text-success-text bg-success/10' 
-                    : 'text-destructive bg-destructive/10'
+                    : 'text-destructive dark:text-destructive-foreground bg-destructive/10'
                 )} aria-label={`${isPositive ? 'Aumento' : 'Redução'} de ${Math.abs(change)}%`}>
                   {isPositive ? (
                     <TrendingUp className="h-3 w-3" aria-hidden="true" />

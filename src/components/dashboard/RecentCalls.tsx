@@ -29,7 +29,7 @@ export function RecentCalls() {
     switch (status) {
       case 'missed':
       case 'abandoned':
-        return 'text-destructive bg-destructive/10';
+        return 'text-destructive dark:text-destructive-foreground bg-destructive/10';
       case 'completed':
         return 'text-success-text bg-success/10';
       case 'active':

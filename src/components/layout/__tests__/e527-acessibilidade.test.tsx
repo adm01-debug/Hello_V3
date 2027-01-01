@@ -32,7 +32,14 @@ describe('Contraste das telas (E527)', () => {
 
   it('badge destrutivo escurece no tema escuro para atingir AA', () => {
     const badge = read('src/components/ui/badge.tsx');
-    expect(badge).toMatch(/destructive:.*dark:bg-\[hsl\(350_85%_37%\)\]/);
+    const css = read('src/index.css');
+    expect(css.split('.dark {')[0]).toMatch(/--destructive-foreground: 0 0% 100%/);
+    expect(css.split('.dark {')[1]).toMatch(/--destructive-foreground: 0 0% 6%/);
+    expect(badge).toMatch(/destructive:.*dark:text-destructive-foreground/);
+    expect(read('src/components/dashboard/StatsCard.tsx')).toContain("text-destructive dark:text-destructive-foreground bg-destructive/10");
+    expect(read('src/components/dashboard/RecentCalls.tsx')).toContain("text-destructive dark:text-destructive-foreground bg-destructive/10");
+    expect(badge).toMatch(/subtle-destructive.*dark:text-foreground/);
+    expect(badge).toMatch(/warning:.*dark:bg-\[hsl\(45_100%_38%\)\]/);
   });
 });
 
