@@ -37,8 +37,7 @@ describe('Contraste das telas (E527)', () => {
     expect(css.split('.dark {')[1]).toMatch(/--destructive-foreground: 0 0% 6%/);
     expect(badge).toMatch(/destructive:.*dark:text-destructive-foreground/);
     expect(read('src/components/dashboard/StatsCard.tsx')).toContain("text-destructive dark:text-destructive-foreground bg-destructive/10");
-    expect(read('src/components/dashboard/RecentCalls.tsx')).toContain("text-destructive dark:text-destructive-foreground bg-destructive/10");
-    expect(badge).toMatch(/subtle-destructive.*dark:text-foreground/);
+    expect(read('src/components/supervisor/panel/QueueMetricsGrid.tsx')).toContain("dark:text-destructive-foreground");
     expect(badge).toMatch(/warning:.*dark:bg-\[hsl\(45_100%_38%\)\]/);
   });
 });

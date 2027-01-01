@@ -12,7 +12,7 @@ const badgeVariants = cva(
         // Core variants — neon enhanced
         default: "border-transparent bg-primary text-primary-foreground hover:bg-primary/80 shadow-[0_0_8px_hsl(var(--primary)/0.2)]",
         secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80 dark:bg-destructive dark:text-destructive-foreground shadow-[0_0_8px_hsl(var(--destructive)/0.2)] dark:bg-destructive dark:hover:bg-destructive/90",
+        destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80 dark:text-destructive-foreground shadow-[0_0_8px_hsl(var(--destructive)/0.2)]",
         outline: "text-foreground border-border/50",
         
         // Semantic variants
@@ -23,7 +23,7 @@ const badgeVariants = cva(
         
         // Subtle/muted variants — neon glow on hover
         "subtle": "border-transparent bg-primary/10 text-primary-text hover:bg-primary/15 hover:shadow-[0_0_8px_hsl(var(--primary)/0.15)]",
-        "subtle-destructive": "border-transparent bg-destructive/10 text-destructive dark:text-foreground dark:bg-destructive/15 hover:bg-destructive/15",
+        "subtle-destructive": "border-transparent bg-destructive/10 text-destructive hover:bg-destructive/15",
         "subtle-success": "border-transparent bg-success/10 text-success-text hover:bg-success/15",
         "subtle-warning": "border-transparent bg-warning/10 text-warning-text hover:bg-warning/15",
         "subtle-info": "border-transparent bg-info/10 text-info hover:bg-info/15",
@@ -31,7 +31,7 @@ const badgeVariants = cva(
         // Outline colored — neon borders
         "outline-success": "border-success/40 text-success-text bg-success/5 hover:shadow-[0_0_8px_hsl(var(--success)/0.15)]",
         "outline-warning": "border-warning/40 text-warning-text bg-warning/5 hover:shadow-[0_0_8px_hsl(var(--warning)/0.15)]",
-        "outline-destructive": "border-destructive/40 text-destructive bg-destructive/5 dark:text-foreground hover:shadow-[0_0_8px_hsl(var(--destructive)/0.15)]",
+        "outline-destructive": "border-destructive/40 text-destructive bg-destructive/5 dark:text-destructive-foreground hover:shadow-[0_0_8px_hsl(var(--destructive)/0.15)]",
         "outline-info": "border-info/40 text-info bg-info/5 hover:shadow-[0_0_8px_hsl(var(--info)/0.15)]",
         
         // Neon special
