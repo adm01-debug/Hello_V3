@@ -6774,7 +6774,7 @@
     "Permissions"
    ],
    "export_default": "Permissions",
-   "linhas": 311,
+   "linhas": 341,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d978a11405e71b7c77ec9554fdc4875d7d850bf",
+  "commit": "5781609e6f14af424f2df8b228af8c753f09aff0",
   "branch": "main",
-  "data_commit": "2027-01-01T06:36:22-03:00",
+  "data_commit": "2027-01-01T07:23:20-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "5781609",
+    "data": "2027-01-01",
+    "assunto": "fix(permissoes): separador fora do uuid e conferencia de linhas gravadas (E196/AUTZ-4) (#1100)"
+   },
    {
     "sha": "3d978a1",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "906b6b4",
     "data": "2026-12-31",
     "assunto": "feat(retornos): aviso no cabecalho quando chega a hora de ligar de volta (#1080)"
-   },
-   {
-    "sha": "b5c64be",
-    "data": "2026-12-31",
-    "assunto": "fix(gamificacao): conquistas por agente, metas da semana e ranking no domingo (#1077)"
    }
   ],
-  "arquivos_mudados_7d": 1028,
+  "arquivos_mudados_7d": 1029,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "pasta": "src/components/admin",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2606,
-  "arquivos_codigo": 1789,
-  "linhas_codigo": 238047,
+  "arquivos_total": 2607,
+  "arquivos_codigo": 1790,
+  "linhas_codigo": 238226,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 412,
   "cron_jobs": 36,
-  "testes": 785,
+  "testes": 786,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -447,8 +447,8 @@
    "linhas": 47
   },
   "src/pages": {
-   "arquivos": 181,
-   "linhas": 28194
+   "arquivos": 182,
+   "linhas": 28373
   },
   "src/routes": {
    "arquivos": 6,

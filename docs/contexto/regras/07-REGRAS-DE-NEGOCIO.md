@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d978a1140` · branch `main` · 2027-01-01 09:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5781609e6f` · branch `main` · 2027-01-01 10:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3259,7 +3259,7 @@ _nenhum item encontrado_
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
-| … +305 linhas — lista completa em `context.json` | |
+| … +306 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3315,7 +3315,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5590 testes em 656 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5595 testes em 657 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3619,7 +3619,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useGoalViolations.coverage.test.tsx` | 7 | useGoalViolations · fetches violations and processes chart data · subscribes to realtime channel and cleans up · handles fetch error … |
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
-| … +356 linhas — lista completa em `context.json` | | |
+| … +357 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3982,6 +3982,7 @@ _nenhum item encontrado_
 | Motivo: selecao inicial do agente: incluir `selectedAgentId` reexecutaria o efeito apenas para reafirmar o mesmo valor. | `src/pages/AgentRanking.tsx` |
 | So quem abre a lista de arquivadas baixa a lista: a tela ja esta no limite de tamanho. | `src/pages/CallHistory.tsx` |
 | * Fica fora do AppLayout de propósito: dentro de um iframe o cliente não deve ver | `src/pages/ChatWidget.tsx` |
+| * Chave do checkbox. Separador que nao existe em uuid: a permissao tem hifens, | `src/pages/Permissions.tsx` |
 | (etapa 091). Editar permissao de um papel que ninguem tem cria expectativa falsa. | `src/pages/Permissions.tsx` |
 | Gesto do usuário: momento válido para pedir permissão de notificação. | `src/pages/PhoneDialer.tsx` |
 | ').order('created_at', { ascending: false }).limit(100); | `src/pages/SecurityMonitoring.tsx` |
@@ -4108,5 +4109,4 @@ _nenhum item encontrado_
 | fechada nao desfaz o prazo que ja passou. | `supabase/functions/enforce-sla/handler.ts` |
 | Sem configuração ativa, `business_hours_only` cai no prazo por tempo | `supabase/functions/enforce-sla/handler.ts` |
 | depois do prazo violou o SLA. Resolucao ATE o prazo nao viola. | `supabase/functions/enforce-sla/handler.ts` |
-| * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e | `supabase/functions/enforce-sla/handler.ts` |
-| … +96 linhas — lista completa em `context.json` | |
+| … +97 linhas — lista completa em `context.json` | |
