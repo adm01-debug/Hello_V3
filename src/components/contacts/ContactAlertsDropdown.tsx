@@ -14,6 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import {
   Popover,
   PopoverContent,
@@ -27,7 +28,9 @@ import { useNavigate } from 'react-router-dom';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
 import { activateOnKey } from "../../lib/a11y-clickable";
+
 export function ContactAlertsDropdown() {
+  const [alertToDelete, setAlertToDelete] = useState<ContactAlert | null>(null);
   const navigate = useNavigate();
   const { 
     alerts, 
@@ -227,7 +230,7 @@ export function ContactAlertsDropdown() {
                         className="h-6 w-6 max-md:h-11 max-md:w-11 text-destructive"
                         onClick={(e) => {
                           e.stopPropagation();
-                          deleteAlert(alert.id);
+                          setAlertToDelete(alert);
                         }}
                       >
                         <Trash2 className="h-3 w-3" />
@@ -254,6 +257,22 @@ export function ContactAlertsDropdown() {
           </Button>
         </div>
       </PopoverContent>
+      <AlertDialog open={alertToDelete !== null} onOpenChange={(open) => { if (!open) setAlertToDelete(null); }}>
+        <AlertDialogContent onClick={(e) => e.stopPropagation()}>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir o alerta?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O alerta &quot;{alertToDelete?.title}&quot; será excluído permanentemente.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction className="h-9" onClick={(e) => { e.stopPropagation(); if (alertToDelete) deleteAlert(alertToDelete.id); setAlertToDelete(null); }}>
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Popover>
   );
 }

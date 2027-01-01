@@ -10,6 +10,16 @@ import {
 import { NeonPageHeader } from '@/components/layout/NeonPageHeader';
 import { SearchInput } from '@/components/ui/search-input';
 import { EmptyState } from '@/components/ui/empty-state';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -195,11 +205,17 @@ const Contacts = () => {
     setShowCreateDialog(true);
   };
 
+  const [contatoAExcluir, setContatoAExcluir] = useState<Contact | null>(null);
+
   const handleDelete = async (contact: Contact) => {
-    if (confirm(`Remover ${contact.name}?`)) {
-      await deleteContact(contact.id);
-      setShowDetail(false);
-    }
+    setContatoAExcluir(contact);
+  };
+
+  const confirmarExclusao = async () => {
+    if (!contatoAExcluir) return;
+    await deleteContact(contatoAExcluir.id);
+    setContatoAExcluir(null);
+    setShowDetail(false);
   };
 
   const gridProps = {
@@ -413,6 +429,26 @@ const Contacts = () => {
       </Suspense>
     </div>
   );
+
+      <AlertDialog open={!!contatoAExcluir} onOpenChange={(o) => { if (!o) setContatoAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remover o contato?</AlertDialogTitle>
+            <AlertDialogDescription>
+              <strong>{contatoAExcluir?.name}</strong> sai da lista de contatos. Esta ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => void confirmarExclusao()}
+            >
+              Remover
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 };
 
 export default Contacts;

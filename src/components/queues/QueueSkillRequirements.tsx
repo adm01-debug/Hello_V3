@@ -12,6 +12,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { AlertTriangle, Loader2, Plus, Trash2 } from 'lucide-react';
 import {
   MIN_PROFICIENCY_RANGE,
@@ -113,14 +114,25 @@ export function QueueSkillRequirements({
                   <div className="flex items-center gap-2">
                     <Badge variant="secondary">{requirement.min_proficiency}/5</Badge>
                     {canManage && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label={`Remover requisito de ${skill?.name ?? 'habilidade'}`}
-                        onClick={() => onRemove(requirement.id)}
-                      >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </Button>
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                          <Button variant="ghost" size="sm" aria-label={`Remover requisito de ${skill?.name ?? 'habilidade'}`}>
+                            <Trash2 className="h-4 w-4" aria-hidden="true" />
+                          </Button>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Remover requisito de habilidade?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              O requisito de {skill?.name ?? 'habilidade'} deixará de ser exigido na fila {queueName}.
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+                            <AlertDialogAction className="h-9" onClick={() => onRemove(requirement.id)}>Remover</AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
                     )}
                   </div>
                 </li>

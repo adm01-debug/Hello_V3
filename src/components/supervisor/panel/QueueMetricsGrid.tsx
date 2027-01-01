@@ -28,7 +28,7 @@ function Metric({ label, value, icon, tooltip, tone = 'default' }: MetricProps) 
               <span className={textCls}>{icon}</span>
               <span className="text-xs">{label}</span>
             </div>
-            <p className={`text-lg font-bold ${textCls}`}>{value}</p>
+            <p className={`text-lg font-bold ${textCls} ${tone === 'destructive' ? 'dark:text-foreground' : ''}`}>{value}</p>
           </div>
         </TooltipTrigger>
         <TooltipContent><p>{tooltip}</p></TooltipContent>

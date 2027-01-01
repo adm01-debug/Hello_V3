@@ -19,6 +19,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { isPast, isToday, isTomorrow, differenceInMinutes } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useScheduledCallbacks, ScheduledCallback } from '@/hooks/useScheduledCallbacks';
@@ -118,6 +119,7 @@ export function ScheduledCallbacksList() {
 
   const handleDelete = (callback: ScheduledCallback) =>
     runLocked(callback.id, () => deleteCallback(callback.id));
+  const [callbackAExcluir, setCallbackAExcluir] = useState<ScheduledCallback | null>(null);
 
   const handleEdit = (callback: ScheduledCallback) => {
     setEditing(callback);
@@ -244,7 +246,7 @@ export function ScheduledCallbacksList() {
                       onCall={handleCall}
                       onComplete={handleComplete}
                       onCancel={handleCancel}
-                      onDelete={handleDelete}
+                      onDelete={setCallbackAExcluir}
                       onEdit={handleEdit}
                       getPriorityColor={getPriorityColor}
                       getPriorityLabel={getPriorityLabel}
@@ -267,6 +269,27 @@ export function ScheduledCallbacksList() {
           onScheduled={() => fetchCallbacks(activeTab === 'all' ? undefined : activeTab)}
         />
       )}
+      <AlertDialog open={callbackAExcluir !== null} onOpenChange={(aberto) => { if (!aberto) setCallbackAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir este callback?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {callbackAExcluir
+                ? `O ligar para ${callbackAExcluir.caller_name || callbackAExcluir.caller_phone} sai da fila de callbacks e nao pode ser recuperado.`
+                : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => { if (callbackAExcluir) handleDelete(callbackAExcluir); setCallbackAExcluir(null); }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }

@@ -1,5 +1,16 @@
+import { useState } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Archive, CheckCircle2, Trash2 } from 'lucide-react';
@@ -38,6 +49,8 @@ export function NotificationList({
   onArchive,
   onDelete,
 }: Props) {
+  const [aExcluir, setAExcluir] = useState<NotificationRow | null>(null);
+
   if (isLoading) {
     return <div className="text-center py-12 text-muted-foreground">Carregando...</div>;
   }
@@ -50,6 +63,7 @@ export function NotificationList({
   }
 
   return (
+    <>
     <ScrollArea className="h-[calc(100vh-300px)]">
       <div className="space-y-2">
         {notifications.map((n) => {
@@ -126,7 +140,7 @@ export function NotificationList({
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8 text-destructive"
-                      onClick={() => onDelete(n.id)}
+                      onClick={() => setAExcluir(n)}
                       title="Excluir"
                     >
                       <Trash2 className="h-4 w-4" />
@@ -139,5 +153,25 @@ export function NotificationList({
         })}
       </div>
     </ScrollArea>
+    <AlertDialog open={!!aExcluir} onOpenChange={(o) => { if (!o) setAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir a notificação?</AlertDialogTitle>
+            <AlertDialogDescription>
+              <strong>{aExcluir?.title}</strong> sai da sua lista. Esta ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => { if (aExcluir) onDelete(aExcluir.id); setAExcluir(null); }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

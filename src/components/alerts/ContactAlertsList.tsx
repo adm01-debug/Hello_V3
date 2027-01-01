@@ -1,5 +1,16 @@
+import { useState } from 'react';
 import { AlertTriangle, AlertCircle, Info, Check, Trash2, Users, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -55,6 +66,9 @@ const getTypeBadge = (type: string) => {
 
 export function ContactAlertsList({ alerts }: Props) {
   const { filteredContactAlerts, selectedContactAlerts, isLoading } = alerts;
+  const [alertaAExcluir, setAlertaAExcluir] = useState<string | null>(null);
+  const [excluirEmLote, setExcluirEmLote] = useState(false);
+  const tituloAExcluir = filteredContactAlerts.find((a) => a.id === alertaAExcluir)?.title;
 
   return (
     <Card>
@@ -70,7 +84,7 @@ export function ContactAlertsList({ alerts }: Props) {
                 <Button variant="outline" size="sm" onClick={alerts.batchMarkContactAlertsAsActioned}>
                   <CheckCircle2 className="h-4 w-4 mr-1" />Resolver ({selectedContactAlerts.size})
                 </Button>
-                <Button variant="destructive" size="sm" onClick={alerts.batchDeleteContactAlerts}>
+                <Button variant="destructive" size="sm" onClick={() => setExcluirEmLote(true)}>
                   <Trash2 className="h-4 w-4 mr-1" />Excluir ({selectedContactAlerts.size})
                 </Button>
               </>
@@ -146,7 +160,7 @@ export function ContactAlertsList({ alerts }: Props) {
                             <CheckCircle2 className="h-4 w-4 text-success-text" />
                           </Button>
                         )}
-                        <Button variant="ghost" size="sm" onClick={() => alerts.deleteContactAlert(alert.id)} title="Excluir">
+                        <Button variant="ghost" size="sm" aria-label={`Excluir o alerta ${alert.title}`} onClick={() => setAlertaAExcluir(alert.id)} title="Excluir">
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       </div>
@@ -160,4 +174,34 @@ export function ContactAlertsList({ alerts }: Props) {
       </CardContent>
     </Card>
   );
+
+      <AlertDialog
+        open={!!alertaAExcluir || excluirEmLote}
+        onOpenChange={(o) => { if (!o) { setAlertaAExcluir(null); setExcluirEmLote(false); } }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{excluirEmLote ? 'Excluir os alertas selecionados?' : 'Excluir o alerta?'}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {excluirEmLote
+                ? `${selectedContactAlerts.size} alerta(s) selecionado(s) saem da lista. Esta ação não pode ser desfeita.`
+                : <><strong>{tituloAExcluir}</strong> sai da lista de alertas de contatos. Esta ação não pode ser desfeita.</>}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (alertaAExcluir) alerts.deleteContactAlert(alertaAExcluir);
+                if (excluirEmLote) alerts.batchDeleteContactAlerts();
+                setAlertaAExcluir(null);
+                setExcluirEmLote(false);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 }

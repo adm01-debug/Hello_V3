@@ -76,7 +76,7 @@ const Index = () => {
   };
 
   return (
-    <main className="space-y-6 relative stagger-section" aria-label="Dashboard principal">
+    <div className="space-y-6 relative stagger-section" aria-label="Dashboard principal">
       <div className="fixed inset-0 pointer-events-none gradient-mesh-intense opacity-40" aria-hidden="true" />
       <NeonPageHeader
         title="Dashboard"
@@ -89,7 +89,7 @@ const Index = () => {
               <span className="text-[10px] font-bold text-primary-text uppercase tracking-wider">Ativo</span>
             </div>
             {dataUpdatedAt > 0 && (
-              <div className="flex items-center gap-2 text-muted-foreground/60">
+              <div className="flex items-center gap-2 text-muted-foreground">
                 <Clock className="h-3 w-3" />
                 <span className="text-[10px] font-medium">Sincronizado {safeToLocaleTimeString(dataUpdatedAt, 'pt-BR')}</span>
               </div>
@@ -193,7 +193,7 @@ const Index = () => {
           <BargeInNotification agentName={profile.full_name} />
         </>
       )}
-    </main>
+    </div>
   );
 };
 export default Index;

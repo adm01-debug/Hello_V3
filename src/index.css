@@ -130,7 +130,7 @@
     --accent-foreground: 270 80% 70%;
 
     --destructive: 350 85% 55%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive-foreground: 0 0% 6%;
     --destructive-muted: 350 40% 12%;
 
     --success: 160 100% 45%;
@@ -156,7 +156,7 @@
     --ring: 185 100% 50%;
 
     --sidebar-background: 232 40% 4%;
-    --sidebar-foreground: 230 15% 55%;
+    --sidebar-foreground: 230 15% 74%;
     --sidebar-primary: 185 100% 50%;
     --sidebar-primary-foreground: 232 40% 4%;
     --sidebar-accent: 232 30% 10%;
