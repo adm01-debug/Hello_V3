@@ -19,6 +19,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useCoaching } from '@/hooks/useCoaching';
 import { useAgentStatus } from '@/hooks/useAgentStatus';
@@ -52,6 +53,7 @@ export function CoachingPanel() {
   const { logCoachingAccess, logAgentProfileAccess } = useAuditLog();
   const [selectedAgentId, setSelectedAgentId] = useState<string | undefined>(currentAgent?.id);
   const [filterStatus, setFilterStatus] = useState<string>('all');
+  const [recommendationToDelete, setRecommendationToDelete] = useState<{ id: string; title: string } | null>(null);
 
   const { 
     recommendations, 
@@ -360,7 +362,8 @@ export function CoachingPanel() {
                       <Button 
                         size="sm" 
                         variant="ghost"
-                        onClick={() => deleteRecommendation(rec.id)}
+                        aria-label={`Excluir recomendação ${rec.title}`}
+                        onClick={() => setRecommendationToDelete({ id: rec.id, title: rec.title })}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>
@@ -372,6 +375,24 @@ export function CoachingPanel() {
           })}
         </Accordion>
       )}
+
+      <AlertDialog open={recommendationToDelete !== null} onOpenChange={(open) => { if (!open) setRecommendationToDelete(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir recomendação?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A recomendação &quot;{recommendationToDelete?.title}&quot; será excluída permanentemente.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction className="h-9" onClick={() => { if (recommendationToDelete) deleteRecommendation(recommendationToDelete.id); setRecommendationToDelete(null); }}>
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
     </div>
   );
 }

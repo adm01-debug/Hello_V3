@@ -42,7 +42,10 @@ describe('Dashboard Integration: All improvements present in Index.tsx', () => {
 
   // Accessibility
   it('uses semantic <main> element', () => {
-    expect(content).toMatch(/<main\s/);
+    const layout = readSrc('src/components/layout/AppLayout.tsx');
+    expect(layout).toMatch(/<main\s/);
+    expect(content).not.toMatch(/<main[\s>]/);
+    expect(content).not.toContain('SidebarInset');
   });
 
   it('all sections have aria-label', () => {

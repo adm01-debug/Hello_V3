@@ -87,7 +87,10 @@ describe('SavedFiltersBar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Definir Singu como padrão' }));
     expect(hookState.setDefaultFilter).toHaveBeenCalledWith('f1');
 
+    expect(hookState.deleteFilter).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole('button', { name: 'Remover filtro Singu' }));
+    expect(hookState.deleteFilter).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Remover' }));
     expect(hookState.deleteFilter).toHaveBeenCalledWith('f1');
   });
 

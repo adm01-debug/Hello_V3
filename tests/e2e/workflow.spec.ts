@@ -14,7 +14,7 @@ test.describe('Complete User Workflow', () => {
     }
 
     // 2. Check for critical elements
-    const stats = page.locator('main[aria-label="Dashboard principal"]');
+    const stats = page.locator('main#main-content');
     await expect(stats).toBeVisible();
     const statCards = page.locator('[role="article"]');
     await expect(statCards.first()).toBeVisible();

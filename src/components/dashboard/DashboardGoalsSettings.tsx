@@ -1,4 +1,15 @@
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -26,6 +37,7 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
     fetchGoals, handleOpenDialog, handleSave, handleDelete, handleToggleActive,
     getMetricLabel, formatValue,
   } = useDashboardGoals(onGoalsChange);
+  const [metaAExcluir, setMetaAExcluir] = useState<DashboardGoal | null>(null);
 
   return (
     <Card className="glass">
@@ -81,7 +93,7 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
                     <div className="flex items-center gap-2">
                       <Switch aria-label="Crítico: formatValue(goal.critical_threshold, goal.metric_type)" checked={goal.is_active} onCheckedChange={() => handleToggleActive(goal)} />
                       <Button aria-label="Editar esta meta" variant="ghost" size="icon" onClick={() => handleOpenDialog(goal)}><Pencil className="h-4 w-4" /></Button>
-                      <Button aria-label="Excluir esta meta" variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => handleDelete(goal.id)}><Trash2 className="h-4 w-4" /></Button>
+                      <Button aria-label="Excluir esta meta" variant="ghost" size="icon" className="text-destructive hover:text-destructive" onClick={() => setMetaAExcluir(goal)}><Trash2 className="h-4 w-4" /></Button>
                     </div>
                   </div>
                 </div>
@@ -91,6 +103,26 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
       </CardContent>
     </Card>
   );
+
+      <AlertDialog open={!!metaAExcluir} onOpenChange={(o) => { if (!o) setMetaAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir esta meta?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A meta <strong>{metaAExcluir?.name}</strong> para {getMetricLabel(metaAExcluir?.metric_type ?? '')} sai do painel. Os alertas dela deixam de disparar.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => { if (metaAExcluir) void handleDelete(metaAExcluir.id); setMetaAExcluir(null); }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 };
 
 export default DashboardGoalsSettings;

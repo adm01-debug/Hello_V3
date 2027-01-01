@@ -366,7 +366,7 @@ export default function CallFlowDesigner() {
               <div className="text-center">
                 <GitBranch className="h-16 w-16 mx-auto mb-4 text-muted-foreground/30" />
                 <p className="text-lg font-medium text-muted-foreground">Selecione ou crie um fluxo</p>
-                <p className="text-sm text-muted-foreground/60">Use o painel à esquerda para gerenciar seus fluxos de chamada</p>
+                <p className="text-sm text-muted-foreground">Use o painel à esquerda para gerenciar seus fluxos de chamada</p>
               </div>
             </Card>
           )}

@@ -50,8 +50,11 @@ describe('Accessibility: Dashboard page (Index.tsx)', () => {
     expect(content).toContain('aria-hidden="true"');
   });
 
-  it('uses semantic <main> element', () => {
-    expect(content).toMatch(/<main\s/);
+  it('delega o landmark <main> ao AppLayout sem aninhar outro <main>', () => {
+    const layout = readSrc('src/components/layout/AppLayout.tsx');
+    expect(layout).toMatch(/<main\s/);
+    expect(content).not.toMatch(/<main[\s>]/);
+    expect(content).not.toContain('SidebarInset');
   });
 
   it('uses semantic <section> elements', () => {
@@ -189,7 +192,9 @@ describe('Accessibility: General patterns across components', () => {
 
   it('Index.tsx uses semantic HTML structure', () => {
     const content = readSrc('src/pages/Index.tsx');
-    expect(content).toMatch(/<main/);
+    const layout = readSrc('src/components/layout/AppLayout.tsx');
+    expect(layout).toMatch(/<main\s/);
+    expect(content).not.toMatch(/<main/);
     expect(content).toMatch(/<section/);
     // h1 is rendered via NeonPageHeader component
     expect(content).toContain('NeonPageHeader');

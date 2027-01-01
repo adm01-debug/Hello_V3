@@ -1,4 +1,15 @@
+import { useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -23,6 +34,7 @@ export default function GeoBlocking() {
   } = useGeoBlocking();
 
   const isBlocklist = mode === 'blocklist';
+  const [paisAExcluir, setPaisAExcluir] = useState<{ id: string; country_name: string } | null>(null);
 
   if (settingsLoading || restrictionsLoading) {
     return (<div className="flex items-center justify-center h-64"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" /></div>);
@@ -99,7 +111,7 @@ export default function GeoBlocking() {
           ) : (
             <Table><TableHeader><TableRow><TableHead>País</TableHead><TableHead>Código</TableHead><TableHead>Motivo</TableHead><TableHead>Adicionado em</TableHead><TableHead className="w-[80px]">Ações</TableHead></TableRow></TableHeader>
               <TableBody>{modeCountries.map(c => (
-                <TableRow key={c.id}><TableCell className="font-medium">{c.country_name}</TableCell><TableCell><Badge variant="secondary">{c.country_code}</Badge></TableCell><TableCell className="text-muted-foreground">{c.reason || '-'}</TableCell><TableCell className="text-muted-foreground">{safeToLocaleDateString(c.created_at, 'pt-BR')}</TableCell><TableCell><Button aria-label="Remover o país da lista" variant="ghost" size="icon" onClick={() => removeCountry.mutate(c.id)} disabled={removeCountry.isPending}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell></TableRow>
+                <TableRow key={c.id}><TableCell className="font-medium">{c.country_name}</TableCell><TableCell><Badge variant="secondary">{c.country_code}</Badge></TableCell><TableCell className="text-muted-foreground">{c.reason || '-'}</TableCell><TableCell className="text-muted-foreground">{safeToLocaleDateString(c.created_at, 'pt-BR')}</TableCell><TableCell><Button aria-label={`Remover ${c.country_name} da lista`} variant="ghost" size="icon" onClick={() => setPaisAExcluir({ id: c.id, country_name: c.country_name })} disabled={removeCountry.isPending}><Trash2 className="h-4 w-4 text-destructive" /></Button></TableCell></TableRow>
               ))}</TableBody></Table>
           )}
         </CardContent>
@@ -138,4 +150,24 @@ export default function GeoBlocking() {
       )}
     </div>
   );
+
+      <AlertDialog open={!!paisAExcluir} onOpenChange={(o) => { if (!o) setPaisAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remover o país da lista?</AlertDialogTitle>
+            <AlertDialogDescription>
+              <strong>{paisAExcluir?.country_name}</strong> sai da lista {isBlocklist ? 'de países bloqueados' : 'de países permitidos'}. A regra de acesso deixa de valer para ele.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => { if (paisAExcluir) removeCountry.mutate(paisAExcluir.id); setPaisAExcluir(null); }}
+            >
+              Remover
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 }

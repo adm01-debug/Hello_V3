@@ -127,7 +127,7 @@ export default function HoldMetrics() {
                     <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary-text font-semibold">{agent.agentName.split(' ').map(n => n[0]).join('').slice(0, 2)}</div>
                     <div className="flex-1 space-y-1">
                       <div className="flex items-center justify-between"><span className="font-medium">{agent.agentName}</span><div className="flex items-center gap-2"><Badge variant="outline" className="text-xs">{agent.totalCalls} chamadas</Badge><Badge variant="secondary" className="text-xs">{agent.holdCount} holds</Badge></div></div>
-                       <div className="flex items-center gap-2"><Progress value={agent.holdPercentage} className="flex-1 h-2" /><span className="text-xs text-muted-foreground w-16 text-right">{formatDurationFriendly(agent.avgHoldTime)} avg</span></div>
+                       <div className="flex items-center gap-2"><Progress value={agent.holdPercentage} aria-label={`Tempo em espera de ${agent.agentName}: ${Math.round(agent.holdPercentage)}%`} className="flex-1 h-2" /><span className="text-xs text-muted-foreground w-16 text-right">{formatDurationFriendly(agent.avgHoldTime)} avg</span></div>
                     </div>
                   </div>
                 ))}

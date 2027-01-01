@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 import { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useQueueAudioPrompts } from '@/hooks/useQueueAudioPrompts';
@@ -27,6 +28,7 @@ import {
   validateAudioFile,
   type AudioPromptKind,
 } from '@/lib/queue-audio';
+import type { QueueAudioPrompt } from '@/lib/queue-audio';
 
 /**
  * Lê a duração do arquivo no navegador. Falhas (codec exótico, metadata
@@ -83,6 +85,7 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
   const [errors, setErrors] = useState<string[]>([]);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [audioAExcluir, setAudioAExcluir] = useState<QueueAudioPrompt | null>(null);
 
   const grouped = useMemo(() => {
     return AUDIO_PROMPT_KINDS.map((entry) => ({
@@ -298,7 +301,7 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
                         <Button
                           variant="ghost"
                           size="sm"
-                          onClick={() => deletePrompt.mutate(prompt)}
+                          onClick={() => setAudioAExcluir(prompt)}
                           aria-label={`Remover ${prompt.name}`}
                         >
                           <Trash2 className="h-4 w-4 text-destructive" aria-hidden="true" />
@@ -318,6 +321,27 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
           </div>
         ))}
       </CardContent>
+      <AlertDialog open={audioAExcluir !== null} onOpenChange={(aberto) => { if (!aberto) setAudioAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remover este audio da biblioteca?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {audioAExcluir
+                ? `O audio "${audioAExcluir.name}" e o arquivo correspondente saem da biblioteca e nao podem ser recuperados.`
+                : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => { if (audioAExcluir) deletePrompt.mutate(audioAExcluir); setAudioAExcluir(null); }}
+            >
+              Remover
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Card>
   );
 }

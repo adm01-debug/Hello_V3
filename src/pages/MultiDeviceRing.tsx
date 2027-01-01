@@ -14,6 +14,7 @@ import {
   Wifi, Settings2, AlertTriangle
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useMultiDeviceRing } from '@/hooks/useMultiDeviceRing';
 
@@ -127,7 +128,11 @@ const MultiDeviceRing = () => {
                         </div>
                       </div>
                       <Switch aria-label="Atraso: device.ring_delay_secondss" checked={device.is_enabled} onCheckedChange={(enabled) => toggleDevice.mutate({ id: device.id, enabled })} />
-                      <Button aria-label="Remover este dispositivo" variant="ghost" size="icon" className="text-destructive" onClick={() => deleteDevice.mutate(device.id)}><Trash2 className="h-4 w-4" /></Button>
+                      <AlertDialog>
+                        <AlertDialogTrigger asChild><Button aria-label={`Remover dispositivo ${device.device_name}`} variant="ghost" size="icon" className="text-destructive"><Trash2 className="h-4 w-4" /></Button></AlertDialogTrigger>
+                        <AlertDialogContent><AlertDialogHeader><AlertDialogTitle>Remover dispositivo?</AlertDialogTitle><AlertDialogDescription>O dispositivo "{device.device_name}" deixará de tocar nas chamadas recebidas. Esta ação não pode ser desfeita.</AlertDialogDescription></AlertDialogHeader>
+                          <AlertDialogFooter><AlertDialogCancel>Cancelar</AlertDialogCancel><AlertDialogAction className="h-9" onClick={() => deleteDevice.mutate(device.id)}>Remover</AlertDialogAction></AlertDialogFooter></AlertDialogContent>
+                      </AlertDialog>
                     </div>
                   );
                 })}

@@ -14,7 +14,7 @@ test.describe('Dashboard Performance and Lists', () => {
     }
 
     // Check if virtualized list is present (if applicable)
-    const list = page.locator('main[aria-label="Dashboard principal"]');
+    const list = page.locator('main#main-content');
     await expect(list).toBeVisible();
     
     // Measure time to first meaningful paint or similar

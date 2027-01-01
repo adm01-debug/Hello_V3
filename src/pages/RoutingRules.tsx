@@ -10,6 +10,16 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/empty-state';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useRoutingRules, useUpsertRoutingRule, useDeleteRoutingRule, type RoutingRule } from '@/hooks/useRoutingRules';
 
@@ -21,6 +31,7 @@ export default function RoutingRules() {
   const upsert = useUpsertRoutingRule();
   const remove = useDeleteRoutingRule();
   const [editing, setEditing] = useState<Partial<RoutingRule> | null>(null);
+  const [aExcluir, setAExcluir] = useState<RoutingRule | null>(null);
 
   const handleSave = () => {
     if (!editing?.name) return;
@@ -95,7 +106,12 @@ export default function RoutingRules() {
                   <Button size="sm" variant="ghost" onClick={() => setEditing(r)}>
                     Editar
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => remove.mutate(r.id)}>
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    aria-label={`Excluir a regra ${r.name}`}
+                    onClick={() => setAExcluir(r)}
+                  >
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </div>
@@ -192,4 +208,24 @@ export default function RoutingRules() {
       </Dialog>
     </NeonPageLayout>
   );
+
+      <AlertDialog open={!!aExcluir} onOpenChange={(o) => { if (!o) setAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir a regra de roteamento?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A regra <strong>{aExcluir?.name}</strong> deixa de encaminhar chamadas. Esta ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => { if (aExcluir) remove.mutate(aExcluir.id); setAExcluir(null); }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 }

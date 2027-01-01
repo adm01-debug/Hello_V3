@@ -12,12 +12,12 @@ const badgeVariants = cva(
         // Core variants — neon enhanced
         default: "border-transparent bg-primary text-primary-foreground hover:bg-primary/80 shadow-[0_0_8px_hsl(var(--primary)/0.2)]",
         secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80 shadow-[0_0_8px_hsl(var(--destructive)/0.2)]",
+        destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80 dark:text-destructive-foreground shadow-[0_0_8px_hsl(var(--destructive)/0.2)]",
         outline: "text-foreground border-border/50",
         
         // Semantic variants
         success: "border-transparent bg-success text-success-foreground hover:bg-success/80 shadow-[0_0_8px_hsl(var(--success)/0.2)]",
-        warning: "border-transparent bg-warning text-warning-foreground hover:bg-warning/80 shadow-[0_0_8px_hsl(var(--warning)/0.2)]",
+        warning: "border-transparent bg-warning text-warning-foreground hover:bg-warning/80 dark:bg-[hsl(45_100%_38%)] shadow-[0_0_8px_hsl(var(--warning)/0.2)]",
         info: "border-transparent bg-info text-info-foreground hover:bg-info/80 shadow-[0_0_8px_hsl(var(--info)/0.2)]",
         pending: "border-transparent bg-pending text-pending-foreground hover:bg-pending/80 shadow-[0_0_8px_hsl(var(--pending)/0.2)]",
         
@@ -31,7 +31,7 @@ const badgeVariants = cva(
         // Outline colored — neon borders
         "outline-success": "border-success/40 text-success-text bg-success/5 hover:shadow-[0_0_8px_hsl(var(--success)/0.15)]",
         "outline-warning": "border-warning/40 text-warning-text bg-warning/5 hover:shadow-[0_0_8px_hsl(var(--warning)/0.15)]",
-        "outline-destructive": "border-destructive/40 text-destructive bg-destructive/5 hover:shadow-[0_0_8px_hsl(var(--destructive)/0.15)]",
+        "outline-destructive": "border-destructive/40 text-destructive bg-destructive/5 dark:text-foreground hover:shadow-[0_0_8px_hsl(var(--destructive)/0.15)]",
         "outline-info": "border-info/40 text-info bg-info/5 hover:shadow-[0_0_8px_hsl(var(--info)/0.15)]",
         
         // Neon special
