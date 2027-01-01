@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
+import { useState } from 'react';
 import type { ReactElement } from 'react';
 
 /**
@@ -391,8 +392,8 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
 
     await cancelarEConfirmar(
       'Excluir recomendacao?',
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomendacao Reduzir tempo de espera' })),
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomendacao Reduzir tempo de espera' })),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomenda\u00e7\u00e3o Reduzir tempo de espera' })),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomenda\u00e7\u00e3o Reduzir tempo de espera' })),
     );
     fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
