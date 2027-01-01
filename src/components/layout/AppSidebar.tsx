@@ -174,7 +174,7 @@ function NavGroup({ label, items, collapsed, defaultOpen = false, favorites, onT
   return (
     <Collapsible open={open} onOpenChange={setOpen}>
       <SidebarGroup>
-        <CollapsibleTrigger className="flex w-full items-center justify-between px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-sidebar-foreground/80 hover:text-sidebar-primary transition-colors">
+        <CollapsibleTrigger className="flex w-full items-center justify-between px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.15em] text-sidebar-foreground hover:text-sidebar-primary transition-colors">
           {label}
           <ChevronDown className={cn(
             "h-3 w-3 transition-transform duration-300",
@@ -332,7 +332,7 @@ export function AppSidebar() {
                <span className="text-base font-bold text-sidebar-foreground text-display tracking-wider" aria-hidden="true">
                 CallCenter Pro
               </span>
-               <span className="text-[10px] uppercase tracking-widest text-sidebar-primary/60" aria-hidden="true">
+               <span className="text-[10px] uppercase tracking-widest text-sidebar-primary" aria-hidden="true">
                 Central de Atendimento
               </span>
             </div>
@@ -390,7 +390,7 @@ export function AppSidebar() {
               <span className="text-sm font-medium text-sidebar-foreground">
                 {profile?.full_name || profile?.email || 'Usuário'}
               </span>
-              <span className="text-[10px] uppercase tracking-wider text-sidebar-primary/60">
+              <span className="text-[10px] uppercase tracking-wider text-sidebar-primary">
                 {profile?.role || 'agent'}
               </span>
             </div>
