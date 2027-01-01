@@ -1,6 +1,12 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+
+// Radix (Popover/AlertDialog) chama APIs de ponteiro que o jsdom nao implementa.
+Object.defineProperty(Element.prototype, 'hasPointerCapture', { configurable: true, value: () => false });
+Object.defineProperty(Element.prototype, 'setPointerCapture', { configurable: true, value: () => {} });
+Object.defineProperty(Element.prototype, 'releasePointerCapture', { configurable: true, value: () => {} });
+Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, value: () => {} });
 import { MemoryRouter } from 'react-router-dom';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
@@ -305,6 +311,7 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
   it('alertas do contato no sino do topo', async () => {
     render(comRota(<ContactAlertsDropdown />));
     await userEvent.click(screen.getByRole('button', { name: 'Alertas de contatos' }));
+    await screen.findByText('Excluir o alerta?');
 
     await cancelarEConfirmar(
       'Excluir o alerta?',
