@@ -15,17 +15,20 @@
 --   * ligacao sem atendente (nulo): so administrador.
 -- As policies de insercao, alteracao e arquivamento continuam como estavam.
 --
--- `get_call_history_with_summaries` passa a ser SECURITY INVOKER (era DEFINER, e por isso furava a
--- RLS) e e reescrita para ler as mesmas colunas de antes, sem mudar o formato da resposta JSON.
+-- `get_call_history_with_summaries` continua exatamente como esta no ar: corpo e SECURITY INVOKER
+-- (o INVOKER que a 20261227010000 gravou), com o `search_path` de hoje. A entrega so troca o que a funcao
+-- enxerga, pela RLS de call_sessions. A versao anterior desta migration repetia o texto antigo da
+-- 20260507210614 -- `security definer`, `set search_path = public` -- e, aplicada, devolvia a funcao a
+-- DEFINER e furava a RLS de novo.
 --
 -- Producao em 31/12/2026: 0 ligacoes do Hello (as antigas do Bitrix nao entram na tabela, ja
 -- fechadas pela 20261227010000). Roda igual com ou sem a migration anterior aplicada.
 --
 -- Corpo de `get_call_history_with_summaries` abaixo: identico, linha a linha, ao que ja esta no ar
--- (pg_get_functiondef deste banco apos a 20261227010000: SEM `security definer`, o que faz a funcao
--- seguir a SECURITY INVOKER que a 20261227010000 ja tinha gravado, e com `set search_path = ''`).
--- A versao anterior desta migration repetia o texto antigo da 20260507210614 e, aplicada, devolvia a
--- funcao a SECURITY DEFINER.
+-- (pg_get_functiondef deste banco apos a 20261227010000: SEM `security definer`, porque a
+-- 20261227010000 gravou `alter function ... security invoker`; o search_path real do ar e
+-- `SET search_path TO 'public'`, conforme a leitura de producao de 31/12).
+--
 -- Volta: supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql (devolve o corpo
 -- do ar letra por letra; este repositorio nao tem `migration_status` que registre a troca).
 begin;
@@ -55,28 +58,25 @@ as $fn$
       left join public.agents a on a.id = p.agent_id
      where p.id = auth.uid()
   ), gente as (
-    select ag.id
+    select 'agente:' || ag.id::text as ref
       from public.agents ag
      where ag.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())
     union
-    select b.id::uuid
+    select 'bitrix:' || b.id
       from public.bitrix_users b
      where b.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())
     union
-    select ag.id
+    select 'agente:' || ag.id::text
       from eu
       join public.agents ag on ag.colaborador_origem_id = eu.colaborador
      where eu.colaborador is not null
     union
-    select eu.agent_id
+    select 'agente:' || eu.agent_id::text
       from eu
      where eu.agent_id is not null
        and public.gravacao_papel() is not null
   )
-  select 'agente:' || id::text from gente
-   where public.gravacao_papel() is not null
-  union
-  select 'bitrix:' || id::text from gente
+  select ref from gente
    where public.gravacao_papel() is not null
 $fn$;
 
@@ -177,7 +177,7 @@ create policy ligacoes_leitura_por_papel on public.call_sessions
   for select to authenticated using (true);
 
 comment on policy ligacoes_leitura_por_papel on public.call_sessions is
-  'E039: porta de leitura do historico. O filtro fica nas restrictivas historico_por_equipe e ligacoes_historico_por_equipe.';
+  'E039: porta de leitura do historico. O filtro fica na restrictiva historico_por_equipe.';
 
 -- A regra de leitura de call_sessions e UMA restrictiva so (a tabela ja tinha outras de
 -- `origem_sistema` e `arquivada_em`, que continuam): `historico_por_equipe`, que e FOR ALL e tem
@@ -191,7 +191,8 @@ comment on policy ligacoes_leitura_por_papel on public.call_sessions is
 --   * administrador: tudo (`ligacao_ve_tudo`);
 --   * dono da ligacao: `atendente_ref` na lista `ligacao_meus_vinculos()`, que e a propria pessoa,
 --     o proprio colaborador e a equipe do DP abaixo dele (gravacao_colaboradores_visiveis);
---   * quem registrou: `criada_por in logins_visiveis()`;
+--   * quem registrou: `criada_por = auth.uid()`, mas so com papel ativo (`gravacao_papel()` nao nulo):
+--     o desligado nao le a ligacao que ele mesmo registrou (ela continua na base);
 --   * ligacao antiga gravada so com o nome do atendente (`atendente_ref` nulo): pelo nome que a
 --     pessoa enxerga (`ligacao_nomes_visiveis`).
 --
@@ -213,9 +214,9 @@ create policy historico_por_equipe on public.call_sessions
         atendente_ref = (select public.ligacao_minha_ref())
         or atendente_ref in (select public.ligacao_meus_vinculos())
         or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
+        or criada_por = auth.uid()
       )
     )
-    or criada_por = auth.uid()
   )
   with check (true);
 
@@ -277,6 +278,7 @@ revoke all on function public.get_call_history_with_summaries(integer, integer, 
 grant execute on function public.get_call_history_with_summaries(integer, integer, text, text, text) to authenticated, service_role;
 
 revoke all on function public.ligacao_meus_vinculos()          from public, anon;
+revoke all on function public.ligacao_ve_tudo()                from public, anon;
 revoke all on function public.ligacao_ve_equipe()              from public, anon;
 revoke all on function public.ligacao_minha_ref()              from public, anon;
 revoke all on function public.ligacao_nomes_visiveis()         from public, anon;

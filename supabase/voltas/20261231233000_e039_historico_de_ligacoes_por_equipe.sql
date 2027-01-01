@@ -3,8 +3,10 @@
 -- Devolve call_sessions e get_call_history_with_summaries ao estado do ar antes desta entrega:
 --   * policies: so as da 20261227040000 e da 20261227010000 (a permissiva ligacoes_leitura_por_papel sai;
 --     historico_por_equipe volta ao texto original);
---   * funcao: corpo copiado letra por letra do que o banco tinha (pg_get_functiondef do ar), inclusive
---     o `SECURITY DEFINER` + `search_path = public` que estao no catalogo hoje;
+--   * funcao: corpo copiado letra por letra do que o banco tinha (pg_get_functiondef do ar),
+--     SECURITY INVOKER e `set search_path to 'public'` (o texto de hoje: a 20261227010000 gravou
+--     `alter function ... security invoker`, e o que esta no ar tem `SET search_path TO 'public'`);
+--     o GRANT fica para authenticated e service_role, como no ar;
 --   * helpers ligacao_ve_tudo, ligacao_ve_equipe, ligacao_minha_ref, ligacao_nomes_visiveis e
 --     ligacao_meus_vinculos: nao existem no estado do ar, sao apagados.
 --
@@ -28,22 +30,18 @@ create policy historico_por_equipe on public.call_sessions
   )
   with check (true);
 
--- Funcao: corpo do ar (pg_get_functiondef). `SECURITY DEFINER` + `search_path = public` ficam escritos
--- aqui porque e assim, caractere por caracter, que a funcao esta no ar: a 20261227010000 rodou
--- `alter function ... security invoker`, mas a 20260507210614 reescreveu a definicao inteira com
--- `security definer` e o catalogo ficou DEFINER. A entrega nao toca nisso (o corpo fica identico ao
--- do ar), entao a volta tambem nao; mudar a security e entrega propria.
+-- Funcao: texto de hoje do ar (pg_get_functiondef), com SECURITY INVOKER e search_path 'public'.
+-- Corpo copiado caractere por caractere do ar: maiusculas, indentacao e `public.` nas tabelas.
 create or replace function public.get_call_history_with_summaries(p_limit integer default 100, p_offset integer default 0, p_search text default null::text, p_status text default null::text, p_sentiment text default null::text)
-returns json
-language plpgsql
-security definer
-set search_path = public
+ returns json
+ language plpgsql
+ set search_path to 'public'
 as $function$
-declare
+DECLARE
     result json;
-begin
-    with history as (
-        select
+BEGIN
+    WITH history AS (
+        SELECT 
             s.id,
             s.caller_name,
             s.caller_phone,
@@ -56,28 +54,27 @@ begin
             cs.overall_sentiment,
             cs.main_topics,
             cs.customer_satisfaction
-        from public.call_sessions s
-        left join public.call_summaries cs on s.id = cs.call_session_id
-        where
-            (p_search is null or p_search = ''
-             or s.caller_name ilike '%' || p_search || '%'
-             or s.caller_phone ilike '%' || p_search || '%'
-             or s.agent_name ilike '%' || p_search || '%')
-            and (p_status is null or p_status = 'all' or s.status = p_status)
-            and (p_sentiment is null or p_sentiment = 'all' or cs.overall_sentiment = p_sentiment)
-        order by s.started_at desc
-        limit p_limit
-        offset p_offset
+        FROM public.call_sessions s
+        LEFT JOIN public.call_summaries cs ON s.id = cs.call_session_id
+        WHERE 
+            (p_search IS NULL OR p_search = '' OR 
+             s.caller_name ILIKE '%' || p_search || '%' OR 
+             s.caller_phone ILIKE '%' || p_search || '%' OR 
+             s.agent_name ILIKE '%' || p_search || '%')
+            AND (p_status IS NULL OR p_status = 'all' OR s.status = p_status)
+            AND (p_sentiment IS NULL OR p_sentiment = 'all' OR cs.overall_sentiment = p_sentiment)
+        ORDER BY s.started_at DESC
+        LIMIT p_limit
+        OFFSET p_offset
     )
-    select json_agg(h) into result from history h;
-
-    return coalesce(result, '[]'::json);
-end;
+    SELECT json_agg(h) INTO result FROM history h;
+    
+    RETURN COALESCE(result, '[]'::json);
+END;
 $function$;
 
-
 revoke all on function public.get_call_history_with_summaries(integer, integer, text, text, text) from public, anon;
-grant execute on function public.get_call_history_with_summaries(integer, integer, text, text, text) to authenticated;
+grant execute on function public.get_call_history_with_summaries(integer, integer, text, text, text) to authenticated, service_role;
 
 drop function if exists public.ligacao_meus_vinculos();
 drop function if exists public.ligacao_nomes_visiveis();
