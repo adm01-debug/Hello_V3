@@ -43072,9 +43072,13 @@
             {
               "file": "supabase/migrations/20261229100000_numeros_e_segredos.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.get_agents_with_active_calls",
@@ -43164,9 +43168,13 @@
             {
               "file": "supabase/migrations/20261227040000_historico_por_equipe.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.gravacao_atendentes_visiveis",
@@ -43331,9 +43339,13 @@
             {
               "file": "supabase/migrations/20261229110000_pontos_medalhas_e_metas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.gravacao_atendentes_visiveis",
@@ -43504,9 +43516,13 @@
             {
               "file": "supabase/migrations/20261229111000_atendente_por_codigo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.get_agents_with_active_calls",
@@ -45580,9 +45596,13 @@
             {
               "file": "supabase/migrations/20261227040000_historico_por_equipe.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.get_agents_with_active_calls"

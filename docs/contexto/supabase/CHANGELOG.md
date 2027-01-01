@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 04:14 UTC
+
+- **functions** alterado (5): `public.gravacao_atendentes_visiveis()`, `public.gravacao_colaboradores_visiveis()`, `public.gravacao_papel()`, `public.gravacao_ve_todas()`, `public.logins_visiveis()`
+
 ## 2027-01-01 01:13 UTC
 
 - **edge functions** alterado (2): `login-attempt`, `webauthn-authenticate`
