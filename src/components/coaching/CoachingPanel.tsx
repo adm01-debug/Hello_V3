@@ -376,8 +376,6 @@ export function CoachingPanel() {
         </Accordion>
       )}
 
-
-
       <AlertDialog open={recommendationToDelete !== null} onOpenChange={(open) => { if (!open) setRecommendationToDelete(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -394,6 +392,7 @@ export function CoachingPanel() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
     </div>
   );
 }

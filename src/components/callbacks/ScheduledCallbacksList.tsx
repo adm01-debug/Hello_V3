@@ -269,7 +269,6 @@ export function ScheduledCallbacksList() {
           onScheduled={() => fetchCallbacks(activeTab === 'all' ? undefined : activeTab)}
         />
       )}
-
       <AlertDialog open={callbackAExcluir !== null} onOpenChange={(aberto) => { if (!aberto) setCallbackAExcluir(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>

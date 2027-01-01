@@ -148,26 +148,25 @@ export default function GeoBlocking() {
           </CardContent>
         </Card>
       )}
-      <AlertDialog open={!!paisAExcluir} onOpenChange={(o) => { if (!o) setPaisAExcluir(null); }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Remover o país da lista?</AlertDialogTitle>
-            <AlertDialogDescription>
-              <strong>{paisAExcluir?.country_name}</strong> sai da lista {isBlocklist ? 'de países bloqueados' : 'de países permitidos'}. A regra de acesso deixa de valer para ele.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={() => { if (paisAExcluir) removeCountry.mutate(paisAExcluir.id); setPaisAExcluir(null); }}
-            >
-              Remover
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        <AlertDialog open={!!paisAExcluir} onOpenChange={(o) => { if (!o) setPaisAExcluir(null); }}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Remover o país da lista?</AlertDialogTitle>
+              <AlertDialogDescription>
+                <strong>{paisAExcluir?.country_name}</strong> sai da lista {isBlocklist ? 'de países bloqueados' : 'de países permitidos'}. A regra de acesso deixa de valer para ele.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogAction
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                onClick={() => { if (paisAExcluir) removeCountry.mutate(paisAExcluir.id); setPaisAExcluir(null); }}
+              >
+                Remover
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
     </div>
   );
-
 }

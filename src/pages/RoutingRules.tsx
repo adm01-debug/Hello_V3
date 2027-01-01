@@ -206,26 +206,25 @@ export default function RoutingRules() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-      <AlertDialog open={!!aExcluir} onOpenChange={(o) => { if (!o) setAExcluir(null); }}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Excluir a regra de roteamento?</AlertDialogTitle>
-            <AlertDialogDescription>
-              A regra <strong>{aExcluir?.name}</strong> deixa de encaminhar chamadas. Esta ação não pode ser desfeita.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancelar</AlertDialogCancel>
-            <AlertDialogAction
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-              onClick={() => { if (aExcluir) remove.mutate(aExcluir.id); setAExcluir(null); }}
-            >
-              Excluir
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
+        <AlertDialog open={!!aExcluir} onOpenChange={(o) => { if (!o) setAExcluir(null); }}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Excluir a regra de roteamento?</AlertDialogTitle>
+              <AlertDialogDescription>
+                A regra <strong>{aExcluir?.name}</strong> deixa de encaminhar chamadas. Esta ação não pode ser desfeita.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogAction
+                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                onClick={() => { if (aExcluir) remove.mutate(aExcluir.id); setAExcluir(null); }}
+              >
+                Excluir
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
     </NeonPageLayout>
   );
-
 }

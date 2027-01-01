@@ -359,7 +359,7 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
     render(<AlertsWrapper />);
     await cancelarEConfirmar(
       'Excluir o alerta?',
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta?'.replace('?','') + ' Sinal de compra' })),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta Sinal de compra' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta Sinal de compra' })),
     );
     await waitFor(() => expect(spies.deleteContactAlert).toHaveBeenCalledWith('ca-1'));

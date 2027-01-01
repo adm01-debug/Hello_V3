@@ -257,7 +257,6 @@ export function ContactAlertsDropdown() {
           </Button>
         </div>
       </PopoverContent>
-
       <AlertDialog open={alertToDelete !== null} onOpenChange={(open) => { if (!open) setAlertToDelete(null); }}>
         <AlertDialogContent onClick={(e) => e.stopPropagation()}>
           <AlertDialogHeader>
