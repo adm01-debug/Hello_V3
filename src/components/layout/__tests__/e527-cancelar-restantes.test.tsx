@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 // Radix (Popover/AlertDialog) chama APIs de ponteiro que o jsdom nao implementa.
@@ -295,12 +295,16 @@ const cancelarEConfirmar = async (titulo: string, cancelar: () => void, confirma
 
   confirmar();
   await screen.findByText(titulo);
+  // O rotulo do Action pode variar ("Excluir", "Excluir selecionados", "Remover")
+  // ou ser o aria-label do gatilho. Clicar no ultimo botao do dialogo e o caminho
+  // que o usuario faz no navegador.
+  const dialogo = await screen.findByRole('alertdialog');
   await waitFor(() => {
-    const botoes = screen.getAllByRole('button').filter((b) => /^(Excluir|Remover)$/.test(b.textContent ?? ''));
-    expect(botoes.length).toBeGreaterThan(0);
+    const acoes = within(dialogo).getAllByRole('button');
+    expect(acoes.length).toBeGreaterThanOrEqual(2);
   });
-  const botoes = screen.getAllByRole('button').filter((b) => /^(Excluir|Remover)$/.test(b.textContent ?? ''));
-  fireEvent.click(botoes[botoes.length - 1]);
+  const acoesVisiveis = within(dialogo).queryAllByRole('button');
+  fireEvent.click(acoesVisiveis[acoesVisiveis.length - 1]);
 };
 
 beforeEach(() => {
@@ -311,14 +315,16 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
   it('alertas do contato no sino do topo', async () => {
     render(comRota(<ContactAlertsDropdown />));
     await userEvent.click(screen.getByRole('button', { name: 'Alertas de contatos' }));
-    await screen.findByText('Excluir o alerta?');
-
     await cancelarEConfirmar(
       'Excluir o alerta?',
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta' })),
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta' })),
+      () => fireEvent.click(screen.getAllByRole('button', { name: 'Excluir o alerta' })[0]),
+      () => {
+        if (screen.queryAllByRole('button', { name: 'Excluir o alerta' }).length === 0) {
+          fireEvent.click(screen.getByRole('button', { name: 'Alertas de contatos' }));
+        }
+        fireEvent.click(screen.getAllByRole('button', { name: 'Excluir o alerta' })[0]);
+      },
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
     await waitFor(() => expect(spies.deleteAlert).toHaveBeenCalledWith('al-1'));
   });
@@ -355,7 +361,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => abrirDialogo?.(),
       () => abrirDialogo?.(),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
     await waitFor(() => expect(spies.deleteContactAlert).toHaveBeenCalledWith('ca-1'));
     naoDeveChamar(spies.batchDeleteContactAlerts);
   });
@@ -392,7 +397,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => abrirDialogo?.(),
       () => abrirDialogo?.(),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
     await waitFor(() => expect(spies.deleteContactAlert).toHaveBeenCalledWith('ca-1'));
     naoDeveChamar(spies.batchDeleteContactAlerts);
   });
@@ -406,7 +410,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomenda\u00e7\u00e3o Reduzir tempo de espera' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomenda\u00e7\u00e3o Reduzir tempo de espera' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
     await waitFor(() => expect(spies.deleteRecommendation).toHaveBeenCalledWith('rec-1'));
   });
@@ -419,7 +422,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Mais opcoes do retorno de Maria Souza' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Mais opcoes do retorno de Maria Souza' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
     await waitFor(() => expect(spies.deleteCallback).toHaveBeenCalledWith('cb-1'));
   });
@@ -460,7 +462,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir a regra' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir a regra' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
     await waitFor(() => expect(spies.removeRule).toHaveBeenCalledWith('r1'));
   });
@@ -473,7 +474,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir esta meta' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir esta meta' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
     await waitFor(() => expect(spies.handleDeleteGoal).toHaveBeenCalledWith('g1'));
   });
@@ -486,7 +486,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
     await waitFor(() => expect(spies.deleteGroup.mock.calls[0][0]).toBe('rg-1'));
   });
@@ -499,7 +498,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir a regra Vendas WhatsApp' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir a regra Vendas WhatsApp' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
     await waitFor(() => expect(spies.deleteRoutingRule).toHaveBeenCalledWith('rr-1'));
   });
