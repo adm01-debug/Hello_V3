@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5c99f4ae3` · branch `main` · 2027-01-01 00:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6160ace611` · branch `main` · 2027-01-01 04:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -10,7 +10,7 @@
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`, `call_queue_members`, `ring_group_members`
 - Colunas de perfil: `user_profiles.role` (string not null), `user_roles.role` (public.app_role NOT NULL DEFAULT 'agent'), `role_permissions.role` (app_role NOT NULL), `gravacao_escutas.papel` (text), `acesso_papeis.papel` (text not null), `tarefa_papeis_vagos.papel` (text not null)
 - Claims do JWT usados em políticas/funções: `email`, `role`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `can_access_agent_data`, `get_user_agent_id`, `get_user_agent_name`, `get_user_role`, `gravacao_atendentes_visiveis`, `gravacao_papel`, `gravacao_ve_todas`, `has_role`, `is_active_agent`, `is_admin`, `is_admin_or_supervisor`, `is_admin_user`, `is_own_call_session`, `is_supervisor`, `ligacao_ouvivel`, `pessoa_visivel`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `06`): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `can_access_agent_data`, `get_user_agent_id`, `get_user_agent_name`, `get_user_role`, `gravacao_atendentes_visiveis`, `gravacao_papel`, `gravacao_ve_todas`, `has_role`, `is_active_agent`, `is_admin`, `is_admin_or_supervisor`, `is_admin_user`, `is_own_call_session`, `is_supervisor`, `ligacao_ouvivel`, `logins_visiveis`, `pessoa_visivel`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -65,7 +65,7 @@
 | `call_recordings` | enabled | public: true<br>authenticated: (select public.gravacao_ve_todas()) or atendente_ref = any (array(select public.gravacao_atendentes_visiveis())) | public: true<br>authenticated: public.is_admin_or_supervisor() or exists ( select 1 from public.call_sessions cs where cs.id = call_recordings.call_session_ | — | public: true |
 | `call_records` | enabled | authenticated: public.is_admin_or_supervisor()<br>authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() | authenticated: public.is_admin_or_supervisor() |
 | `call_scorecards` | enabled | public: agent_name = get_user_agent_name() OR is_admin_or_supervisor()<br>public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() | public: is_admin_or_supervisor() |
-| `call_sessions` | enabled | authenticated: public.is_admin()<br>public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()<br>authenticated: origem_sistema is distinct from 'bitrix'<br>authenticated: arquivada_em is null | authenticated: is_admin_or_supervisor() OR is_active_agent(agent_name)<br>authenticated: public.is_admin()<br>authenticated: origem_sistema is distinct from 'bitrix' | public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()<br>authenticated: public.is_admin()<br>authenticated: origem_sistema is distinct from 'bitrix' | authenticated: public.is_admin() |
+| `call_sessions` | enabled | authenticated: public.is_admin()<br>public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()<br>authenticated: origem_sistema is distinct from 'bitrix'<br>authenticated: arquivada_em is null<br>authenticated: (select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (sele | authenticated: is_admin_or_supervisor() OR is_active_agent(agent_name)<br>authenticated: public.is_admin()<br>authenticated: origem_sistema is distinct from 'bitrix'<br>authenticated: (select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (sele | public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()<br>authenticated: public.is_admin()<br>authenticated: origem_sistema is distinct from 'bitrix'<br>authenticated: (select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (sele | authenticated: public.is_admin()<br>authenticated: (select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (sele |
 | `call_summaries` | enabled | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_session_id AND cs.agent_name = get_use | public: public.is_admin_or_supervisor() | public: public.is_admin_or_supervisor() |
 | `call_transcriptions` | enabled | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_<br>authenticated: case when gravacao_id is not null then exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravac<br>authenticated: gravacao_id is not null and exists (select 1 from public.call_recordings r where r.id = call_transcriptions.gravacao_id)<br>authenticated: gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id  | public: public.is_admin_or_supervisor()<br>public: is_admin_or_supervisor() OR (EXISTS ( SELECT 1 FROM call_sessions cs WHERE cs.id = call_transcriptions.call_session_id AND cs.agent_<br>authenticated: gravacao_id is null<br>authenticated: gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id  | public: public.is_admin_or_supervisor()<br>authenticated: gravacao_id is null and exists ( select 1 from public.call_sessions cs where cs.id = call_transcriptions.call_session_id and <br>authenticated: gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id  | public: public.is_admin_or_supervisor()<br>authenticated: gravacao_id is not null or (select public.gravacao_ve_todas()) or exists ( select 1 from public.call_sessions cs where cs.id  |
 | `call_transcripts_searchable` | não encontrado | public: is_admin_or_supervisor() OR can_access_agent_data(agent_name) | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_transcripts_searchable.call_ses | authenticated: is_admin_or_supervisor() OR EXISTS ( SELECT 1 FROM public.call_sessions cs WHERE cs.id = call_transcripts_searchable.call_ses | sem RLS |
@@ -248,7 +248,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 266 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 268 arquivo(s)
 
 - `docs/banco/aplicadas-sem-arquivo/20261127140000_create_geo_tables_retroativo.sql`
 - `docs/banco/aplicadas-sem-arquivo/20261205090000_hold_events_orfaos.sql`
@@ -400,7 +400,7 @@
 - `supabase/migrations/20260712220353_071b40cb-ca2f-4b91-9f14-1f1baf77d987.sql`
 - `supabase/migrations/20260713105943_b2f9b04c-7571-47f3-8b80-5a4fc5e40844.sql`
 - `supabase/migrations/20260715185447_78833799-0540-48b7-9640-44ce0237af8d.sql`
-- … +116 (lista completa em `context.json`)
+- … +118 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -478,7 +478,6 @@
 - `get_agent_quality_ranking`
 - `get_agents_with_active_calls`
 - `get_auth_agent_id`
-- `get_call_history_with_summaries`
 - `get_call_queues_overview`
 - `get_call_volume_stats`
 - `get_contact_interaction_metrics`
@@ -693,13 +692,13 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated | update, truncate | `agent_badges` |
 | grant | authenticated | execute | `log_audit_event`, `get_dashboard_stats`, `get_queue_stats`, `log_audit_event`, `get_agent_performance`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_agents_with_active_calls`, `check_all_tables_rls_status`, `has_role`, `has_permission`, `get_user_role`, `get_user_agent_name`, `get_auth_agent_id`, `get_user_agent_id` … +36 |
 | grant | authenticated | insert | `client_errors` |
-| grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs`, `retencao_execucoes`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `agent_status_history`, `agent_status_history`, `call_summaries`, `call_control_audit_logs`, `tarefa_feriados`, `tarefa_motivos_cancelamento`, `tarefas`, `tarefa_eventos` … +7 |
+| grant | authenticated | select | `financial_impact_daily`, `index_drop_audit`, `deal_pipeline_snapshots`, `cadence_step_runs`, `retencao_execucoes`, `rh_colaboradores_espelho`, `rh_colaboradores_espelho_estado`, `agent_status_history`, `agent_status_history`, `call_summaries`, `call_control_audit_logs`, `tarefa_feriados`, `tarefa_motivos_cancelamento`, `tarefas`, `tarefa_eventos` … +8 |
 | grant | authenticated | select, insert | `webhook_flush_metrics`, `call_recordings`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `ai_call_triage`, `call_transcriptions`, `parked_calls` |
 | grant | authenticated | select, insert, update, delete | `deal_revenue_snapshots`, `shift_swap_suggestions`, `data_lake_exports`, `dialer_favorites`, `call_queues`, `call_queue_members`, `ring_groups`, `ring_group_members`, `queue_audio_prompts`, `call_park_orbits`, `parked_calls`, `user_preferences`, `queue_skill_requirements`, `bitrix_users`, `virtual_fax` |
 | grant | authenticated | select, update | `client_errors` |
 | grant | authenticated | update, delete | `rate_limit_logs` |
-| grant | authenticated, service_role | execute | `get_agent_financial_leaderboard`, `calculate_predictive_pace`, `recalc_deal_health`, `expire_parked_calls`, `calculate_predictive_pace`, `check_all_tables_rls_status`, `check_idle_indexes`, `expire_parked_calls`, `get_agent_financial_leaderboard`, `get_agent_performance`, `get_agents_with_active_calls`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_dashboard_stats`, `get_database_health_snapshot` … +81 |
+| grant | authenticated, service_role | execute | `get_agent_financial_leaderboard`, `calculate_predictive_pace`, `recalc_deal_health`, `expire_parked_calls`, `calculate_predictive_pace`, `check_all_tables_rls_status`, `check_idle_indexes`, `expire_parked_calls`, `get_agent_financial_leaderboard`, `get_agent_performance`, `get_agents_with_active_calls`, `get_call_history_with_summaries`, `get_call_volume_stats`, `get_dashboard_stats`, `get_database_health_snapshot` … +88 |
 | grant | authenticated, service_role | select | `gravacao_escutas`, `gravacoes_lista`, `ia_uso_diario` |
 | grant | optimistic_lock_writer | insert | `optimistic_lock_conflicts` |
 | grant | postgres | all privileges | `cron` |
@@ -731,7 +730,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated | insert, update, delete, truncate, references, trigger | `cadence_step_runs` |
 | revoke | authenticated | update | `acesso_usuario` |
 | revoke | public | all | `get_agent_financial_leaderboard`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar`, `tarefas_modelo_aviso_aprovar`, `tarefas_modelo_aviso_ligar` |
-| revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete`, `ldap_bind_password_upsert`, `ldap_bind_password_read`, `hold_events_orfaos`, `hold_events_marcar_orfaos`, `check_idle_indexes`, `get_index_usage`, `gravacao_papel`, `gravacao_ve_todas`, `gravacao_atendentes_visiveis`, `gravacao_caminho_valido` … +41 |
+| revoke | public, anon | all | `claim_next_dialer_contact`, `assert_voip_trunk_admin`, `voip_trunk_secret_upsert`, `voip_trunk_secret_read`, `voip_trunk_secret_delete`, `ldap_bind_password_upsert`, `ldap_bind_password_read`, `hold_events_orfaos`, `hold_events_marcar_orfaos`, `check_idle_indexes`, `get_index_usage`, `gravacao_papel`, `gravacao_ve_todas`, `gravacao_atendentes_visiveis`, `gravacao_caminho_valido` … +48 |
 | revoke | public, anon | execute | `increment_weekly_stats`, `is_own_call_session` |
 | revoke | public, anon, authenticated | all | `cadence_tick`, `voip_trunk_senha_pendente_total`, `exec_sql`, `registrar_mudanca_status_agente`, `recalc_hold_time_from_events`, `webhook_inbox_touch`, `reorder_dialer_favorites`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `eventos_republicar_sem_destino` … +114 |
 | revoke | public, anon, authenticated | execute | `dnc_track_removal`, `retencao_apagar_lote`, `retencao_limpar_cron_detalhes` |

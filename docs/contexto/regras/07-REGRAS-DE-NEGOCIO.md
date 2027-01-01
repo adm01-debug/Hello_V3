@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5c99f4ae3` · branch `main` · 2027-01-01 00:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6160ace611` · branch `main` · 2027-01-01 04:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -311,7 +311,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `customer_journey_stages` | Admin/supervisor manage journey stages | ALL | authenticated | permissive | `is_admin_or_supervisor()` | `is_admin_or_supervisor()` |
 | `account_journey_history` | Admin/supervisor view all journey history | SELECT | authenticated | permissive | `is_admin_or_supervisor()` |  |
 | `account_journey_history` | CSM views history for their accounts | SELECT | authenticated | permissive | `EXISTS ( SELECT 1 FROM public.accounts a WHERE a.id = account_journey_history.account_id AND a.csm_agent_name = get_user_agent_name() )` |  |
-| … +287 linhas — lista completa em `context.json` | | | | | | |
+| … +288 linhas — lista completa em `context.json` | | | | | | |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 

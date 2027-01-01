@@ -9,7 +9,7 @@
   "supabase/migrations",
   "typeorm"
  ],
- "migrations": 411,
+ "migrations": 412,
  "seeds": [],
  "avisos": [
   "61 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -182,9 +182,14 @@
   "ligacao_arquivo_auditado",
   "ligacao_arquivo_fixo",
   "ligacao_define_atendente",
+  "ligacao_meus_vinculos",
+  "ligacao_minha_ref",
   "ligacao_mudar_arquivo",
+  "ligacao_nomes_visiveis",
   "ligacao_ouvivel",
   "ligacao_reabrir",
+  "ligacao_ve_equipe",
+  "ligacao_ve_tudo",
   "ligacoes_arquivadas",
   "ligacoes_com_texto",
   "log_audit_event",
@@ -6804,6 +6809,12 @@
      "tipo": "permissive"
     },
     {
+     "nome": "historico_por_equipe",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    },
+    {
      "nome": "ligacoes_antigas_sem_insert",
      "comando": "insert",
      "para": "authenticated",
@@ -6826,6 +6837,12 @@
      "comando": "select",
      "para": "authenticated",
      "tipo": "restrictive"
+    },
+    {
+     "nome": "ligacoes_leitura_por_papel",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
     },
     {
      "nome": "Role-based update call_sessions",

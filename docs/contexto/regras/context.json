@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f5c99f4ae3605328ceeecda00894807770fb5441",
+  "sha": "6160ace611f7b2ec5f4af2f28e5d6fce28c2e165",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2027-01-01 00:36 UTC",
-  "files_total": 2647,
-  "code_files": 2357,
-  "code_lines": 294240
+  "generated_at": "2027-01-01 04:09 UTC",
+  "files_total": 2650,
+  "code_files": 2360,
+  "code_lines": 294835
  },
  "version": "1.3.2",
- "facts_hash": "9093f2f3de06eee1",
+ "facts_hash": "4651093a3c13b399",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 927,
    ".tsx": 797,
-   ".sql": 569,
+   ".sql": 572,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -24600,6 +24600,16 @@
     "src": "supabase/voltas/20261227_gravacoes.sql"
    },
    {
+    "name": "historico_por_equipe",
+    "table": "call_sessions",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (select public.logins_visiveis())",
+    "check": "true",
+    "src": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
     "name": "Equipe ve o espelho de colaboradores",
     "table": "rh_colaboradores_espelho",
     "cmd": "SELECT",
@@ -26706,11 +26716,11 @@
     ]
    },
    "get_call_history_with_summaries": {
-    "args": "p_limit integer DEFAULT 100, p_offset integer DEFAULT 0, p_search text DEFAULT NULL, p_status text DEFAULT NULL, p_sentiment text DEFAULT NULL",
+    "args": "p_limit integer default 100, p_offset integer default 0, p_search text default null::text, p_status text default null::text, p_sentiment text default null::text",
     "returns": "json",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260507210614_dd491d22-0316-4bcd-bc79-f62325aa845e.sql",
-    "security_definer": true,
+    "src": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+    "security_definer": false,
     "search_path": true,
     "body": "DECLARE result json; BEGIN WITH history AS ( SELECT s.id, s.caller_name, s.caller_phone, s.agent_name, s.started_at, s.ended_at, s.duration_seconds, s.status, s.direction, cs.overall_sentiment, cs.main_topics, cs.customer_satisfaction FROM public.call_sessions s LEFT JOIN public.call_summaries cs ON s.id = cs.call_session_id WHERE (p_search IS NULL OR p_search = '' OR s.caller_name ILIKE '%' || p_search || '%' OR s.caller_phone ILIKE '%' || p_search || '%' OR s.agent_name ILIKE '%' || p_search || '%') AND (p_status IS NULL OR p_status = 'all' OR s.status = p_status) AND (p_sentiment IS NULL OR p_sentiment = 'all' OR cs.overall_sentiment = p_sentiment) ORDER BY s.started_at DESC LIMIT p_limit …",
     "raises": [],
@@ -30318,6 +30328,20 @@
     "raises": [],
     "tables": []
    },
+   "ve": {
+    "args": "p_quem uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_quem, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_quem::text, true); perform set_config('role', 'authenticated', true); select string_agg(distinct details ->> 'table', ',' order by details ->> 'table') into v from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' in ('audit_logs', 'security_alerts', 'account_lockouts', 'call_control_audit_logs'); perform set_config('role', 'none', true); return coalesce(v, '-'); end",
+    "raises": [],
+    "tables": [
+     "call_control_audit_logs",
+     "v"
+    ]
+   },
    "como": {
     "args": "p text, p_sql text",
     "returns": "text",
@@ -30379,20 +30403,6 @@
     "raises": [],
     "tables": [
      "call_control_audit_logs"
-    ]
-   },
-   "ve": {
-    "args": "p_quem uuid",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_quem, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_quem::text, true); perform set_config('role', 'authenticated', true); select string_agg(distinct details ->> 'table', ',' order by details ->> 'table') into v from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' in ('audit_logs', 'security_alerts', 'account_lockouts', 'call_control_audit_logs'); perform set_config('role', 'none', true); return coalesce(v, '-'); end",
-    "raises": [],
-    "tables": [
-     "call_control_audit_logs",
-     "v"
     ]
    },
    "contar": {
@@ -35422,6 +35432,7 @@
    "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql",
+   "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35487,6 +35498,7 @@
    "supabase/tests/goals_achieved_notification_rls_test.sql",
    "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
    "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
+   "supabase/tests/historico_ligacoes_rls_test.sql",
    "supabase/tests/historico_por_equipe_rls_test.sql",
    "supabase/tests/hold_events_orfaos_rls_test.sql",
    "supabase/tests/hold_events_write_rls_test.sql",
@@ -35572,6 +35584,7 @@
    "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
    "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
    "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
+   "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "src/integrations/supabase/types.ts"
   ],
@@ -39558,6 +39571,102 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "get_call_history_with_summaries",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_call_history_with_summaries",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_meus_vinculos",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_ve_tudo",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_ve_equipe",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_minha_ref",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_nomes_visiveis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_ve_tudo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_ve_equipe",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_minha_ref",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_nomes_visiveis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_meus_vinculos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -41081,6 +41190,14 @@
     "object": "t_ids",
     "objkind": "table",
     "roles": "authenticated",
+    "src": "supabase/tests/historico_ligacoes_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
     "src": "supabase/tests/historico_por_equipe_rls_test.sql"
    },
    {
@@ -41250,6 +41367,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_call_history_with_summaries",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_call_history_with_summaries",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
    }
   ],
   "raises": [
@@ -48981,8 +49114,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 411,
-   "lines": 33557,
+   "files": 412,
+   "lines": 33849,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49103,8 +49236,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 115,
-   "lines": 14588,
+   "files": 116,
+   "lines": 14805,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49170,6 +49303,7 @@
     "supabase/tests/goals_achieved_notification_rls_test.sql",
     "supabase/tests/gravacoes_acesso_por_papel_rls_test.sql",
     "supabase/tests/guard_ultimo_admin_acl_rls_test.sql",
+    "supabase/tests/historico_ligacoes_rls_test.sql",
     "supabase/tests/historico_por_equipe_rls_test.sql",
     "supabase/tests/hold_events_orfaos_rls_test.sql",
     "supabase/tests/hold_events_write_rls_test.sql",
@@ -49189,14 +49323,13 @@
     "supabase/tests/policies_to_authenticated_restante_rls_test.sql",
     "supabase/tests/polymorphic_pointer_comments_rls_test.sql",
     "supabase/tests/porta_indicadores_360_hello_rls_test.sql",
-    "supabase/tests/probe_065_101_rls_test.sql",
-    "supabase/tests/probe_083_crm_queue_rls_test.sql"
+    "supabase/tests/probe_065_101_rls_test.sql"
    ]
   },
   {
    "module": "supabase/voltas",
-   "files": 30,
-   "lines": 1322,
+   "files": 31,
+   "lines": 1408,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49232,6 +49365,7 @@
     "supabase/voltas/20261230_lead_captado_numero_desconhecido_texto_anterior.sql",
     "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
     "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
+    "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
     "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
    ]
   },
@@ -105875,6 +106009,16 @@
     "src": "supabase/voltas/20261227_gravacoes.sql"
    },
    {
+    "name": "historico_por_equipe",
+    "table": "call_sessions",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "(select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (select public.logins_visiveis())",
+    "check": "true",
+    "src": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
     "name": "Equipe ve o espelho de colaboradores",
     "table": "rh_colaboradores_espelho",
     "cmd": "SELECT",
@@ -107981,11 +108125,11 @@
     ]
    },
    "get_call_history_with_summaries": {
-    "args": "p_limit integer DEFAULT 100, p_offset integer DEFAULT 0, p_search text DEFAULT NULL, p_status text DEFAULT NULL, p_sentiment text DEFAULT NULL",
+    "args": "p_limit integer default 100, p_offset integer default 0, p_search text default null::text, p_status text default null::text, p_sentiment text default null::text",
     "returns": "json",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260507210614_dd491d22-0316-4bcd-bc79-f62325aa845e.sql",
-    "security_definer": true,
+    "src": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+    "security_definer": false,
     "search_path": true,
     "body": "DECLARE result json; BEGIN WITH history AS ( SELECT s.id, s.caller_name, s.caller_phone, s.agent_name, s.started_at, s.ended_at, s.duration_seconds, s.status, s.direction, cs.overall_sentiment, cs.main_topics, cs.customer_satisfaction FROM public.call_sessions s LEFT JOIN public.call_summaries cs ON s.id = cs.call_session_id WHERE (p_search IS NULL OR p_search = '' OR s.caller_name ILIKE '%' || p_search || '%' OR s.caller_phone ILIKE '%' || p_search || '%' OR s.agent_name ILIKE '%' || p_search || '%') AND (p_status IS NULL OR p_status = 'all' OR s.status = p_status) AND (p_sentiment IS NULL OR p_sentiment = 'all' OR cs.overall_sentiment = p_sentiment) ORDER BY s.started_at DESC LIMIT p_limit …",
     "raises": [],
@@ -111593,6 +111737,20 @@
     "raises": [],
     "tables": []
    },
+   "ve": {
+    "args": "p_quem uuid",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_quem, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_quem::text, true); perform set_config('role', 'authenticated', true); select string_agg(distinct details ->> 'table', ',' order by details ->> 'table') into v from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' in ('audit_logs', 'security_alerts', 'account_lockouts', 'call_control_audit_logs'); perform set_config('role', 'none', true); return coalesce(v, '-'); end",
+    "raises": [],
+    "tables": [
+     "call_control_audit_logs",
+     "v"
+    ]
+   },
    "como": {
     "args": "p text, p_sql text",
     "returns": "text",
@@ -111654,20 +111812,6 @@
     "raises": [],
     "tables": [
      "call_control_audit_logs"
-    ]
-   },
-   "ve": {
-    "args": "p_quem uuid",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/tests/registro_guarda_anterior_rls_test.sql",
-    "security_definer": false,
-    "search_path": false,
-    "body": "declare v text; begin perform set_config('request.jwt.claims', json_build_object('sub', p_quem, 'role', 'authenticated')::text, true); perform set_config('request.jwt.claim.sub', p_quem::text, true); perform set_config('role', 'authenticated', true); select string_agg(distinct details ->> 'table', ',' order by details ->> 'table') into v from public.call_control_audit_logs where event_type = 'table_modification' and details ->> 'table' in ('audit_logs', 'security_alerts', 'account_lockouts', 'call_control_audit_logs'); perform set_config('role', 'none', true); return coalesce(v, '-'); end",
-    "raises": [],
-    "tables": [
-     "call_control_audit_logs",
-     "v"
     ]
    },
    "contar": {
@@ -115132,6 +115276,7 @@
    "is_own_call_session",
    "is_supervisor",
    "ligacao_ouvivel",
+   "logins_visiveis",
    "pessoa_visivel",
    "tarefas_meu_colaborador_id",
    "tarefas_pode",
@@ -115864,20 +116009,24 @@
      "authenticated: public.is_admin()",
      "public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()",
      "authenticated: origem_sistema is distinct from 'bitrix'",
-     "authenticated: arquivada_em is null"
+     "authenticated: arquivada_em is null",
+     "authenticated: (select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (sele"
     ],
     "INSERT": [
      "authenticated: is_admin_or_supervisor() OR is_active_agent(agent_name)",
      "authenticated: public.is_admin()",
-     "authenticated: origem_sistema is distinct from 'bitrix'"
+     "authenticated: origem_sistema is distinct from 'bitrix'",
+     "authenticated: (select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (sele"
     ],
     "UPDATE": [
      "public: is_admin_or_supervisor() OR agent_name = get_user_agent_name()",
      "authenticated: public.is_admin()",
-     "authenticated: origem_sistema is distinct from 'bitrix'"
+     "authenticated: origem_sistema is distinct from 'bitrix'",
+     "authenticated: (select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (sele"
     ],
     "DELETE": [
-     "authenticated: public.is_admin()"
+     "authenticated: public.is_admin()",
+     "authenticated: (select public.gravacao_ve_todas()) or atendente_ref in (select public.gravacao_atendentes_visiveis()) or criada_por in (sele"
     ]
    },
    "call_summaries": {
@@ -118607,6 +118756,7 @@
    "supabase/migrations/20261230230000_barramento_nao_derruba_gravacao.sql",
    "supabase/migrations/20261231033000_rh_espelho_so_gestao.sql",
    "supabase/migrations/20261231163000_e424_dnc_confere_normalizado.sql",
+   "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -118641,7 +118791,8 @@
    "supabase/voltas/20261227_retencao_parada.sql",
    "supabase/voltas/20261227_transcricao_automatica.sql",
    "supabase/voltas/20261230_barramento_nao_derruba_gravacao.sql",
-   "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
+   "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
   ],
   "security_definer_fns": [
    "acesso_auditar",
@@ -118718,7 +118869,6 @@
    "get_agent_quality_ranking",
    "get_agents_with_active_calls",
    "get_auth_agent_id",
-   "get_call_history_with_summaries",
    "get_call_queues_overview",
    "get_call_volume_stats",
    "get_contact_interaction_metrics",
@@ -122682,6 +122832,102 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "get_call_history_with_summaries",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_call_history_with_summaries",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_meus_vinculos",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_ve_tudo",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_ve_equipe",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_minha_ref",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ligacao_nomes_visiveis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_ve_tudo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_ve_equipe",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_minha_ref",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_nomes_visiveis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ligacao_meus_vinculos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -124205,6 +124451,14 @@
     "object": "t_ids",
     "objkind": "table",
     "roles": "authenticated",
+    "src": "supabase/tests/historico_ligacoes_rls_test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "t_ids",
+    "objkind": "table",
+    "roles": "authenticated",
     "src": "supabase/tests/historico_por_equipe_rls_test.sql"
    },
    {
@@ -124374,6 +124628,22 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/voltas/20261231163000_dnc_confere_normalizado.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "get_call_history_with_summaries",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "get_call_history_with_summaries",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
    }
   ],
   "guards": [
@@ -171511,6 +171781,11 @@
    "lines": 87,
    "uses_service_role": true
   },
+  "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql": {
+   "path": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+   "lines": 292,
+   "uses_service_role": true
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183,
@@ -171966,6 +172241,11 @@
    "lines": 123,
    "is_test": true,
    "uses_service_role": true
+  },
+  "supabase/tests/historico_ligacoes_rls_test.sql": {
+   "path": "supabase/tests/historico_ligacoes_rls_test.sql",
+   "lines": 217,
+   "is_test": true
   },
   "supabase/tests/historico_por_equipe_rls_test.sql": {
    "path": "supabase/tests/historico_por_equipe_rls_test.sql",
@@ -172486,6 +172766,11 @@
    "lines": 73,
    "uses_service_role": true
   },
+  "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql": {
+   "path": "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+   "lines": 86,
+   "uses_service_role": true
+  },
   "supabase/voltas/20261231_rh_espelho_so_gestao.sql": {
    "path": "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "lines": 10
@@ -172797,10 +173082,21 @@
   }
  },
  "git": {
-  "sha": "f5c99f4ae3605328ceeecda00894807770fb5441",
+  "sha": "6160ace611f7b2ec5f4af2f28e5d6fce28c2e165",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "6160ace",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e039): historico de ligacoes segue a equipe das gravacoes (#1096)",
+    "files": [
+     "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+     "supabase/tests/historico_ligacoes_rls_test.sql",
+     "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql"
+    ]
+   },
    {
     "sha": "f5c99f4",
     "date": "2026-12-31",
@@ -173322,18 +173618,6 @@
      "src/pages/VoiceSecurity.tsx",
      "src/pages/__tests__/Scheduling.confirmarRemocao.test.tsx"
     ]
-   },
-   {
-    "sha": "8ee73f5",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "perf(dashboard): supervisao por papel, executivo em uma rodada, historico virtualizado (E527 27, 28, 30) (#1055)",
-    "files": [
-     "src/hooks/useAlertHistory.ts",
-     "src/hooks/useExecutiveDashboard.ts",
-     "src/pages/AlertHistory.tsx",
-     "src/pages/Index.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -173343,10 +173627,6 @@
    ],
    [
     "src/components/gamification/GamificationDashboard.tsx",
-    3
-   ],
-   [
-    "src/hooks/useExecutiveDashboard.ts",
     3
    ],
    [
@@ -173374,11 +173654,7 @@
     2
    ],
    [
-    "src/hooks/useAlertHistory.ts",
-    2
-   ],
-   [
-    "src/pages/AlertHistory.tsx",
+    "src/hooks/useExecutiveDashboard.ts",
     2
    ],
    [
@@ -173415,6 +173691,14 @@
    ],
    [
     "supabase/functions/generate-coaching/handler.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-meeting-summary/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/generate-summary/handler.ts",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f5c99f4ae3605328ceeecda00894807770fb5441",
+  "commit": "6160ace611f7b2ec5f4af2f28e5d6fce28c2e165",
   "branch": "main",
-  "data_commit": "2026-12-31T21:35:28-03:00",
+  "data_commit": "2027-01-01T01:08:59-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "6160ace",
+    "data": "2027-01-01",
+    "assunto": "fix(e039): historico de ligacoes segue a equipe das gravacoes (#1096)"
+   },
    {
     "sha": "f5c99f4",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "e6172aa",
     "data": "2026-12-31",
     "assunto": "fix(chamadas): tempo na lista de chamadas e historico filtrado ate as mais antigas (#1075)"
-   },
-   {
-    "sha": "753a436",
-    "data": "2026-12-31",
-    "assunto": "fix(discador): contato ja atendido nao volta para a fila (#1074)"
    }
   ],
-  "arquivos_mudados_7d": 1018,
+  "arquivos_mudados_7d": 1021,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2600,
+  "arquivos_total": 2603,
   "arquivos_codigo": 1787,
   "linhas_codigo": 237554,
   "rotas": 110,
@@ -326,9 +326,9 @@
   "hooks": 221,
   "edge_functions": 100,
   "tabelas": 191,
-  "migrations": 411,
+  "migrations": 412,
   "cron_jobs": 36,
-  "testes": 781,
+  "testes": 782,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
