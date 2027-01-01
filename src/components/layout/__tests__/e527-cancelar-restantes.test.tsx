@@ -405,6 +405,9 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
   it('recomendacao do coaching', async () => {
     const { CoachingPanel } = await import('@/components/coaching/CoachingPanel');
     render(<CoachingPanel />);
+    // O botao de excluir fica dentro do acordeao: abre o item antes de clicar.
+    fireEvent.click(screen.getByRole('button', { name: /Reduzir tempo de espera Alta Pendente/ }));
+    await screen.findByRole('button', { name: 'Excluir recomenda\u00e7\u00e3o Reduzir tempo de espera' });
 
     await cancelarEConfirmar(
       'Excluir recomenda\u00e7\u00e3o?',
