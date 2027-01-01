@@ -304,6 +304,7 @@ const cancelarEConfirmar = async (titulo: string, cancelar: () => void, confirma
     expect(acoes.length).toBeGreaterThanOrEqual(2);
   });
   const acoesVisiveis = within(dialogo).queryAllByRole('button');
+  const acaoConf = acoesVisiveis[acoesVisiveis.length-1];
   fireEvent.click(acoesVisiveis[acoesVisiveis.length - 1]);
 };
 
@@ -358,8 +359,8 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
     render(<AlertsWrapper />);
     await cancelarEConfirmar(
       'Excluir o alerta?',
-      () => abrirDialogo?.(),
-      () => abrirDialogo?.(),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta?'.replace('?','') + ' Sinal de compra' })),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta Sinal de compra' })),
     );
     await waitFor(() => expect(spies.deleteContactAlert).toHaveBeenCalledWith('ca-1'));
     naoDeveChamar(spies.batchDeleteContactAlerts);
@@ -394,8 +395,8 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
     render(<AlertsWrapper />);
     await cancelarEConfirmar(
       'Excluir o alerta?',
-      () => abrirDialogo?.(),
-      () => abrirDialogo?.(),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta Sinal de compra' })),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta Sinal de compra' })),
     );
     await waitFor(() => expect(spies.deleteContactAlert).toHaveBeenCalledWith('ca-1'));
     naoDeveChamar(spies.batchDeleteContactAlerts);
@@ -406,7 +407,7 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
     render(<CoachingPanel />);
 
     await cancelarEConfirmar(
-      'Excluir recomendacao?',
+      'Excluir recomenda\u00e7\u00e3o?',
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomenda\u00e7\u00e3o Reduzir tempo de espera' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomenda\u00e7\u00e3o Reduzir tempo de espera' })),
     );
@@ -419,8 +420,8 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
 
     await cancelarEConfirmar(
       'Excluir este callback?',
-      () => fireEvent.click(screen.getByRole('button', { name: 'Mais opcoes do retorno de Maria Souza' })),
-      () => fireEvent.click(screen.getByRole('button', { name: 'Mais opcoes do retorno de Maria Souza' })),
+      () => { fireEvent.pointerDown(screen.getByRole('button', { name: 'Mais op\u00e7\u00f5es do retorno de Maria Souza' })); fireEvent.click(screen.getByRole('menuitem', { name: 'Excluir' })); },
+      () => { fireEvent.pointerDown(screen.getByRole('button', { name: 'Mais op\u00e7\u00f5es do retorno de Maria Souza' })); fireEvent.click(screen.getByRole('menuitem', { name: 'Excluir' })); },
     );
 
     await waitFor(() => expect(spies.deleteCallback).toHaveBeenCalledWith('cb-1'));
@@ -434,7 +435,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Remover Jazz suave' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Remover Jazz suave' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Remover' }).pop());
 
     await waitFor(() =>
       expect(spies.deletePrompt).toHaveBeenCalledWith(expect.objectContaining({ id: 'a1' })),
@@ -449,7 +449,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Remover China da lista' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Remover China da lista' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Remover' }).pop());
 
     await waitFor(() => expect(spies.removeGeoCountry).toHaveBeenCalledWith('pais-1'));
   });
@@ -514,7 +513,6 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir contato Joao Lima' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Excluir contato Joao Lima' })),
     );
-    fireEvent.click(screen.getAllByRole('button', { name: 'Remover' }).pop());
 
     await waitFor(() => expect(spies.deleteContact).toHaveBeenCalledWith('c-1'));
   });
