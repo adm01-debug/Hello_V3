@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6160ace611f7b2ec5f4af2f28e5d6fce28c2e165",
+  "commit": "cda64b510c6d007d3775cbf4cb00bf8a677dae33",
   "branch": "main",
-  "data_commit": "2027-01-01T01:08:59-03:00",
+  "data_commit": "2027-01-01T02:54:55-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "cda64b5",
+    "data": "2027-01-01",
+    "assunto": "test(e424): cobre consentimento, adiamento, falha e concorrencia na fila da campanha (#1098)"
+   },
    {
     "sha": "6160ace",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "07c64b6",
     "data": "2026-12-31",
     "assunto": "fix(contatos): jornada do cliente volta a mostrar alertas, resumo e assuntos (#1078)"
-   },
-   {
-    "sha": "e6172aa",
-    "data": "2026-12-31",
-    "assunto": "fix(chamadas): tempo na lista de chamadas e historico filtrado ate as mais antigas (#1075)"
    }
   ],
-  "arquivos_mudados_7d": 1021,
+  "arquivos_mudados_7d": 1022,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 63
+    "mudancas": 62
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2603,
+  "arquivos_total": 2604,
   "arquivos_codigo": 1787,
   "linhas_codigo": 237554,
   "rotas": 110,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 412,
   "cron_jobs": 36,
-  "testes": 782,
+  "testes": 783,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
