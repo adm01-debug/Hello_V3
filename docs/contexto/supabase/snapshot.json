@@ -851,9 +851,9 @@
         "name": "login-attempt",
         "slug": "login-attempt",
         "status": "ACTIVE",
-        "updated_at": 1798743124226,
+        "updated_at": 1798763699148,
         "verify_jwt": false,
-        "version": 8
+        "version": 9
       },
       {
         "created_at": 1785928545315,
@@ -1439,9 +1439,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798743212331,
+        "updated_at": 1798763700959,
         "verify_jwt": false,
-        "version": 22
+        "version": 23
       },
       {
         "created_at": 1795332753483,

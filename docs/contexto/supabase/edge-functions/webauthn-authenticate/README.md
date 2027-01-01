@@ -4,7 +4,7 @@
 |---|---|
 | nome | webauthn-authenticate |
 | status | ACTIVE |
-| versão | 22 |
+| versão | 23 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-authenticate/index.ts |
 | import_map |  |

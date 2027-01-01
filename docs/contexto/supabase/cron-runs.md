@@ -16,27 +16,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 00:30:00 | succeeded | 0.01 | 0 rows |
-| 2027-01-01 00:25:00 | succeeded | 0.03 | 0 rows |
-| 2027-01-01 00:20:00 | succeeded | 0.03 | 0 rows |
+| 2027-01-01 01:10:00 | succeeded | 0.02 | 0 rows |
+| 2027-01-01 01:05:00 | succeeded | 0.04 | 0 rows |
+| 2027-01-01 01:00:00 | succeeded | 0.03 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 01:00:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 00:45:00 | succeeded | 0.06 | 1 row |
 | 2027-01-01 00:30:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 00:15:00 | succeeded | 0.07 | 1 row |
-| 2027-01-01 00:00:00 | succeeded | 0.06 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 01:05:00 | succeeded | 4.05 | 1 row |
 | 2027-01-01 00:05:00 | succeeded | 4.28 | 1 row |
 | 2026-12-31 23:05:00 | succeeded | 4.01 | 1 row |
-| 2026-12-31 22:05:00 | succeeded | 4.12 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
@@ -52,9 +52,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 00:30:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 00:25:00 | succeeded | 0.01 | 1 row |
-| 2027-01-01 00:20:00 | succeeded | 0.01 | 1 row |
+| 2027-01-01 01:10:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 01:05:00 | succeeded | 0.04 | 1 row |
+| 2027-01-01 01:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
@@ -79,18 +79,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 00:30:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 00:20:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 00:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 01:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 01:00:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 00:50:00 | succeeded | 0.02 | 1 row |
 
 
 ## 91 · voip-trunks-healthcheck
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 00:30:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 00:25:00 | succeeded | 0.01 | 1 row |
-| 2027-01-01 00:20:00 | succeeded | 0.01 | 1 row |
+| 2027-01-01 01:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 01:05:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 01:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 92 · retencao_logs_diaria
@@ -113,9 +113,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 00:33:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 00:32:00 | succeeded | 0.06 | 1 row |
-| 2027-01-01 00:31:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 01:13:00 | succeeded | 0.08 | 1 row |
+| 2027-01-01 01:12:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 01:11:00 | succeeded | 0.02 | 1 row |
 
 
 ## 96 · generate-coaching-tracks-daily
@@ -263,15 +263,15 @@ _nenhum_
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 00:33:00 | succeeded | 0.01 | 0 rows |
-| 2027-01-01 00:32:00 | succeeded | 0.06 | 0 rows |
-| 2027-01-01 00:31:00 | succeeded | 0.01 | 0 rows |
+| 2027-01-01 01:13:00 | succeeded | 0.04 | 0 rows |
+| 2027-01-01 01:12:00 | succeeded | 0.01 | 0 rows |
+| 2027-01-01 01:11:00 | succeeded | 0.01 | 0 rows |
 
 
 ## 151 · transcrever-novas
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 00:30:00 | succeeded | 0.05 | 0 rows |
-| 2027-01-01 00:25:00 | succeeded | 0.13 | 0 rows |
-| 2027-01-01 00:20:00 | succeeded | 0.08 | 0 rows |
+| 2027-01-01 01:10:00 | succeeded | 0.10 | 0 rows |
+| 2027-01-01 01:05:00 | succeeded | 0.19 | 0 rows |
+| 2027-01-01 01:00:00 | succeeded | 0.14 | 0 rows |

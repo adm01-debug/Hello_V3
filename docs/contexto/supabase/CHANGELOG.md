@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 01:13 UTC
+
+- **edge functions** alterado (2): `login-attempt`, `webauthn-authenticate`
+
 ## 2026-12-31 22:13 UTC
 
 - **functions** alterado (3): `public.add_to_dnc(p_phone text, p_reason text, p_source text, p_notes text, p_expires_at timestamp with time zone)`, `public.check_dnc(p_phone text)`, `public.telefone_normalizado(p_phone text)`

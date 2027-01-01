@@ -50,7 +50,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | global-load-test | global-load-test | ACTIVE | 24 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/global-load-test/index.ts |
 | health-check | health-check | ACTIVE | 26 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/health-check/index.ts |
 | ldap-sync | ldap-sync | ACTIVE | 18 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ldap-sync/index.ts |
-| login-attempt | login-attempt | ACTIVE | 8 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/login-attempt/index.ts |
+| login-attempt | login-attempt | ACTIVE | 9 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/login-attempt/index.ts |
 | notify-blocked-ip | notify-blocked-ip | ACTIVE | 27 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/notify-blocked-ip/index.ts |
 | notify-new-device | notify-new-device | ACTIVE | 27 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/notify-new-device/index.ts |
 | ocr-virtual-fax | ocr-virtual-fax | ACTIVE | 27 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/ocr-virtual-fax/index.ts |
@@ -99,7 +99,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | voip-trunks-healthcheck | voip-trunks-healthcheck | ACTIVE | 29 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-trunks-healthcheck/index.ts |
 | voip-trunks-manage | voip-trunks-manage | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-trunks-manage/index.ts |
 | wavoip-call | wavoip-call | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/wavoip-call/index.ts |
-| webauthn-authenticate | webauthn-authenticate | ACTIVE | 22 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-authenticate/index.ts |
+| webauthn-authenticate | webauthn-authenticate | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-authenticate/index.ts |
 | webauthn-challenge | webauthn-challenge | ACTIVE | 10 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-challenge/index.ts |
 | webhook-handler | webhook-handler | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webhook-handler/index.ts |
 | whatsapp-inbound | whatsapp-inbound | ACTIVE | 25 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-inbound/index.ts |
