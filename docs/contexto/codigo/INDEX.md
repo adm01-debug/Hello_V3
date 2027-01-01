@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cac01e6ca264f54015743cc7ac80a9c1aea1b3d2` (2026-12-31T21:22:43Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1267c9cf65c667ba6c86d83568f06469cd534cfc` (2026-12-31T21:34:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1721), SQL (569), Markdown (190), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
+- linguagens: TypeScript (1724), SQL (569), Markdown (190), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2597 |
-| arquivos_codigo | 1784 |
-| linhas_codigo | 236896 |
+| arquivos_total | 2600 |
+| arquivos_codigo | 1787 |
+| linhas_codigo | 237554 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 191 |
 | migrations | 411 |
 | cron_jobs | 36 |
-| testes | 780 |
+| testes | 781 |
 | workflows | 12 |
 | scripts | 56 |
 | docs_md | 190 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (327), src/pages (132), src/contexts (6)
 - hooks: src/hooks (200), src/components (12), src/contexts (6)
 - servicos_logica: src/lib (94), src/integrations (3), scripts/carga-ligacoes-bitrix (2)
-- testes: co-localizado (__tests__) (624), tests/ (19), co-localizado (*.test) (16)
+- testes: co-localizado (__tests__) (625), tests/ (19), co-localizado (*.test) (16)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (18), scripts/diagnostico (12), scripts/inventario (7)
@@ -403,8 +403,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15194 nós · 37849 arestas · 1295 comunidades · grafo do commit `cac01e6c`
-- comunidades maiores: comBackendFalso (386), vitest (370), buildCorsHeaders (321), lucide-react (321), supabase/client.ts (300), 5. Em uso por rota (237), useAuthContext (233), react (231), protectedRoutes.tsx (215), @tanstack/react-query (166), usePageTitle (159), safeFormatDistanceToNow (152)
+- 15220 nós · 37930 arestas · 1280 comunidades · grafo do commit `1267c9cf`
+- comunidades maiores: comBackendFalso (376), lucide-react (310), vitest (308), supabase/client.ts (301), buildCorsHeaders (278), react (255), usePageTitle (232), cn (205), traceHeaders (184), badge.tsx (178), @tanstack/react-query (149), ref_https (138)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), chaveServico() (supabase/functions/_shared/chaves.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -415,14 +415,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (14)
-- docs/agentes/telefonia-voip.md (13)
+- docs/agentes/telefonia-voip.md (12)
 - package.json (12)
 - src/integrations/supabase/types.ts (11)
 - src/pages/Recordings.tsx (10)
 - .env.example (9)
 - bun.lock (9)
 - docs/agentes/banco.md (9)
-- docs/agentes/edge-functions.md (9)
+- docs/agentes/edge-functions.md (8)
 - .github/workflows/deploy-edge.yml (7)
 
 ## Workflows
@@ -474,6 +474,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `1267c9c` fix(edge): trava de IP e pais no login antes de emitir o token (#1095)
 - 2026-12-31 `cac01e6` fix(e424): numero bloqueado com formatacao diferente deixa de ser discado (#1094)
 - 2026-12-31 `4bef5c0` fix(e527): rotulo do codigo SMS e teto de linhas no historico de bloqueios (#1093)
 - 2026-12-31 `26f3432` fix(e527): dashboard executivo filtra resumos no banco e historico de alertas mostra erro de leitura (#1092)
@@ -488,7 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `64394d6` fix(realtime): canal nomeado por instancia para o hook nao colidir quando monta duas vezes (E527 2, 3 e 4) (#1070)
 - 2026-12-31 `4e3c891` fix(layout): botões do topo de Contatos cabem na tela do celular (#1071)
 - 2026-12-31 `d60b815` fix(seo): landing na raiz e o teste E2E mede a sessao em tela interna (achado 39) (#1061)
-- 2026-12-31 `40a0de2` fix(paineis): metas, espera, webhook e limite voltam a mostrar o que perderam (#1076)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

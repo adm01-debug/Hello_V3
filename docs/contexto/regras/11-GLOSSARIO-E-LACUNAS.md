@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cac01e6ca2` · branch `main` · 2026-12-31 21:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1267c9cf65` · branch `main` · 2027-01-01 00:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `VoipProvider` (TS) | nvoip \| directcall \| totalvoice \| generic \| wavoip |  | `src/hooks/useVoipTrunks.ts` |
 | `WavoipStatus` (TS) | disconnected \| connecting \| connected \| calling \| active \| error |  | `src/hooks/useWavoipCall.ts` |
 | `WEBHOOK_SECRETS_QUERY_KEY` (TS) | 'webhook-secrets' |  | `src/hooks/useWebhookSecrets.ts` |
-| … +63 linhas — lista completa em `context.json` | | | |
+| … +64 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

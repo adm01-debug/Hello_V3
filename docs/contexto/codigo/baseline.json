@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cac01e6ca264f54015743cc7ac80a9c1aea1b3d2",
+  "commit": "1267c9cf65c667ba6c86d83568f06469cd534cfc",
   "branch": "main",
-  "data_commit": "2026-12-31T21:22:43Z",
+  "data_commit": "2026-12-31T21:34:22-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "1267c9c",
+    "data": "2026-12-31",
+    "assunto": "fix(edge): trava de IP e pais no login antes de emitir o token (#1095)"
+   },
    {
     "sha": "cac01e6",
     "data": "2026-12-31",
@@ -126,22 +131,17 @@
     "sha": "c3765f6",
     "data": "2026-12-31",
     "assunto": "fix(chamadas): transferir volta a listar os colegas e seus ramais (#1073)"
-   },
-   {
-    "sha": "bd5fc17",
-    "data": "2026-12-31",
-    "assunto": "docs(banco): marca a medicao de 30/12 como historica e registra a fila zerada (#1072)"
    }
   ],
-  "arquivos_mudados_7d": 1014,
+  "arquivos_mudados_7d": 1018,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 287
+    "mudancas": 286
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 147
+    "mudancas": 149
    },
    {
     "pasta": "src/lib/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 82
+    "mudancas": 81
    },
    {
     "pasta": "src/components/ui",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "package.json",
@@ -251,7 +251,7 @@
    },
    {
     "arquivo": "docs/agentes/edge-functions.md",
-    "mudancas": 9
+    "mudancas": 8
    },
    {
     "arquivo": ".github/workflows/deploy-edge.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2597,
-  "arquivos_codigo": 1784,
-  "linhas_codigo": 236896,
+  "arquivos_total": 2600,
+  "arquivos_codigo": 1787,
+  "linhas_codigo": 237554,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 411,
   "cron_jobs": 36,
-  "testes": 780,
+  "testes": 781,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -459,8 +459,8 @@
    "linhas": 170
   },
   "supabase/functions": {
-   "arquivos": 444,
-   "linhas": 53065
+   "arquivos": 447,
+   "linhas": 53723
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -582,7 +582,7 @@
   }
  ],
  "qualidade": {
-  "any": 146,
+  "any": 147,
   "console_log": 200,
   "ts_ignore": 0,
   "eslint_disable": 1,

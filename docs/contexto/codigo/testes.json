@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 780,
+ "total": 781,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 642
+  "unit": 643
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 624
+   "arquivos": 625
   },
   {
    "padrao": "tests/",
@@ -4365,6 +4365,17 @@
    "casos": 0
   },
   {
+   "arquivo": "supabase/functions/__tests__/acesso-login.test.ts",
+   "tipo": "unit",
+   "linhas": 160,
+   "testa": [
+    "supabase/functions/_shared/acesso-login.ts",
+    "supabase/functions/_shared/acesso-por-ip.ts",
+    "supabase/functions/_shared/ip-range.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/__tests__/geo-decision.test.ts",
    "tipo": "unit",
    "linhas": 68,
@@ -5337,11 +5348,11 @@
   {
    "arquivo": "supabase/functions/login-attempt/__tests__/login.test.ts",
    "tipo": "unit",
-   "linhas": 166,
+   "linhas": 261,
    "testa": [
     "supabase/functions/login-attempt/index.ts"
    ],
-   "casos": 12
+   "casos": 21
   },
   {
    "arquivo": "supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts",
@@ -6034,7 +6045,7 @@
   {
    "arquivo": "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
    "tipo": "unit",
-   "linhas": 231,
+   "linhas": 246,
    "testa": [
     "supabase/functions/webauthn-authenticate/index.ts"
    ],
@@ -6844,6 +6855,8 @@
   "src/routes/CallHistoryAlias.tsx": 2,
   "src/routes/protectedRoutes.tsx": 3,
   "src/routes/publicRoutes.tsx": 1,
+  "supabase/functions/_shared/acesso-login.ts": 1,
+  "supabase/functions/_shared/acesso-por-ip.ts": 1,
   "supabase/functions/_shared/ai-body-schemas.ts": 12,
   "supabase/functions/_shared/allowed-hosts.ts": 1,
   "supabase/functions/_shared/auth.ts": 2,
@@ -6853,6 +6866,7 @@
   "supabase/functions/_shared/cors.ts": 2,
   "supabase/functions/_shared/cron-db-token.ts": 1,
   "supabase/functions/_shared/gravacao.ts": 1,
+  "supabase/functions/_shared/ip-range.ts": 1,
   "supabase/functions/_shared/numeric-body-schemas.ts": 12,
   "supabase/functions/_shared/promo-tarefas/api.ts": 2,
   "supabase/functions/_shared/promo-tarefas/assinatura.ts": 7,

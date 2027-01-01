@@ -46,6 +46,8 @@
   "supabase/functions/_shared/__tests__/validate-schema_test.ts",
   "supabase/functions/_shared/__tests__/validate.fuzz.test.ts",
   "supabase/functions/_shared/__tests__/webhook-signature_test.ts",
+  "supabase/functions/_shared/acesso-login.ts",
+  "supabase/functions/_shared/acesso-por-ip.ts",
   "supabase/functions/_shared/adherence.ts",
   "supabase/functions/_shared/adherence_test.ts",
   "supabase/functions/_shared/ai-body-schemas.ts",
@@ -1778,7 +1780,7 @@
    "nome": "login-attempt",
    "entrada": "supabase/functions/login-attempt/index.ts",
    "arquivos": 2,
-   "linhas": 155,
+   "linhas": 217,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -1786,12 +1788,14 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
+    "IP_API_KEY",
     "SUPABASE_URL"
    ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "acesso-login.ts",
     "chaves.ts",
     "client-ip.ts",
     "contract.ts",
@@ -3545,7 +3549,7 @@
    "nome": "webauthn-authenticate",
    "entrada": "supabase/functions/webauthn-authenticate/index.ts",
    "arquivos": 2,
-   "linhas": 406,
+   "linhas": 438,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3557,6 +3561,7 @@
    ],
    "rpcs": [],
    "env": [
+    "IP_API_KEY",
     "SUPABASE_URL",
     "WEBAUTHN_ALLOWED_ORIGINS"
    ],
@@ -3567,7 +3572,9 @@
     "lalamove.app"
    ],
    "usa_shared": [
+    "acesso-login.ts",
     "chaves.ts",
+    "client-ip.ts",
     "cors.ts",
     "numeric-body-schemas.ts",
     "rate-limit.ts",

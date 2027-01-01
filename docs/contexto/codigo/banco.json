@@ -4166,6 +4166,7 @@
    "criada_em": "20251225193248_4613adbc-ca55-48c4-94aa-3aec14e8d9de.sql",
    "usada_no_front": 3,
    "usada_em_edges": [
+    "_shared",
     "validate-ip"
    ],
    "triggers": [],
@@ -12613,6 +12614,7 @@
    "criada_em": "20260315143858_create_geo_tables_retroativo.sql",
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "validate-geo"
    ],
    "triggers": [],
@@ -12704,6 +12706,7 @@
    "criada_em": "20260315143858_create_geo_tables_retroativo.sql",
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "validate-geo"
    ],
    "triggers": [
@@ -12785,6 +12788,7 @@
    "criada_em": "20260315143858_create_geo_tables_retroativo.sql",
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "validate-geo"
    ],
    "triggers": [
@@ -13789,6 +13793,7 @@
    "criada_em": "20251225193248_4613adbc-ca55-48c4-94aa-3aec14e8d9de.sql",
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "validate-ip"
    ],
    "triggers": [],
@@ -19341,6 +19346,7 @@
    "criada_em": "20251225192806_31f73fb3-ef04-442d-b4bd-cc6cce94cdb8.sql",
    "usada_no_front": 2,
    "usada_em_edges": [
+    "_shared",
     "request-password-reset",
     "validate-geo"
    ],
@@ -21434,6 +21440,7 @@
    "criada_em": "20251225193248_4613adbc-ca55-48c4-94aa-3aec14e8d9de.sql",
    "usada_no_front": 1,
    "usada_em_edges": [
+    "_shared",
     "validate-ip"
    ],
    "triggers": [],
@@ -21506,6 +21513,7 @@
    "criada_em": "20251225193248_4613adbc-ca55-48c4-94aa-3aec14e8d9de.sql",
    "usada_no_front": 2,
    "usada_em_edges": [
+    "_shared",
     "validate-ip"
    ],
    "triggers": [

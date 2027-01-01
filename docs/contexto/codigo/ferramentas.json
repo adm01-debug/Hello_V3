@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1721)",
+   "TypeScript (1724)",
    "SQL (569)",
    "Markdown (190)",
    "JavaScript (55)",
@@ -866,6 +866,10 @@
     "arquivos": 2
    },
    {
+    "host": "pro.ip-api.com",
+    "arquivos": 2
+   },
+   {
     "host": "a.com",
     "arquivos": 1
    },
@@ -955,10 +959,6 @@
    },
    {
     "host": "outro.exemplo.com",
-    "arquivos": 1
-   },
-   {
-    "host": "pro.ip-api.com",
     "arquivos": 1
    },
    {

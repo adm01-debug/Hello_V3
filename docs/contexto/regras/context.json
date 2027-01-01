@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cac01e6ca264f54015743cc7ac80a9c1aea1b3d2",
+  "sha": "1267c9cf65c667ba6c86d83568f06469cd534cfc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2026-12-31 21:31 UTC",
-  "files_total": 2644,
-  "code_files": 2354,
-  "code_lines": 293582
+  "generated_at": "2027-01-01 00:35 UTC",
+  "files_total": 2647,
+  "code_files": 2357,
+  "code_lines": 294240
  },
  "version": "1.3.2",
- "facts_hash": "a9269698842d8c47",
+ "facts_hash": "bce6811c932280e0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,7 +219,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 924,
+   ".ts": 927,
    ".tsx": 797,
    ".sql": 569,
    ".mjs": 53,
@@ -44856,9 +44856,18 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
-     "rate_limit_logs"
+     "blocked_access_logs",
+     "geo_access_logs",
+     "geo_restrictions",
+     "geo_settings",
+     "ip_whitelist",
+     "rate_limit_logs",
+     "security_alerts",
+     "user_allowed_ips",
+     "user_ip_restrictions"
     ],
     "env": [
+     "IP_API_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
@@ -45971,11 +45980,20 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
+     "blocked_access_logs",
+     "geo_access_logs",
+     "geo_restrictions",
+     "geo_settings",
+     "ip_whitelist",
      "rate_limit_logs",
+     "security_alerts",
+     "user_allowed_ips",
+     "user_ip_restrictions",
      "user_passkeys",
      "webauthn_challenges"
     ],
     "env": [
+     "IP_API_KEY",
      "SUPABASE_URL",
      "WEBAUTHN_ALLOWED_ORIGINS"
     ],
@@ -48731,8 +48749,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 444,
-   "lines": 53065,
+   "files": 447,
+   "lines": 53723,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48824,6 +48842,8 @@
     "webhook_secrets"
    ],
    "exports": [
+    "acesso-login.ts: ClienteLogin, MotivoRecusaLogin, LeituraLogin, DecisaoLogin, paisDaBorda, paisPorProvedor",
+    "acesso-por-ip.ts: ResultadoIp, decidirAcessoPorIp, restricaoLigada",
     "adherence.ts: ADHERENCE_PRESENT_STATUSES, ADHERENCE_AWAY_TOLERANCE_MINUTES, ADHERENCE_OFFLINE_TOLERANCE_MINUTES, AdherenceShift, AdherenceStatusPoint, AdherenceDeviation",
     "ai-body-schemas.ts: PROMPT_TEXT_MAX, UTTERANCE_TEXT_MAX, VOICE_COMMAND_TEXT_MAX, ID_MAX, STORAGE_PATH_MAX, ScoreCallBodySchema",
     "ai-chat.ts: IaIndisponivelError, OpcoesDoChat, conversarComIa",
@@ -48861,17 +48881,15 @@
     "validate-schema.ts: string, uuid, number, boolean, optional, array",
     "validator.ts: ValidationError, StandardErrorResponse, createErrorResponse, validateBody",
     "voice-utils.ts: VoiceFeatures, cosineSimilarity, averageEmbeddings, verifyVerdict, REDACTION_PATTERNS, RedactionMatch",
-    "webhook-signature.ts: HmacResult, verifyHmac, hmacHex",
-    "banco-por-acesso.ts: Cenario, chamar",
-    "capture-handler.ts: capturarHandler"
+    "webhook-signature.ts: HmacResult, verifyHmac, hmacHex"
    ],
    "docs": [
+    "acesso-login.test.ts: Decisao pura de acesso (achado 9 da E527): IP e pais no servidor, antes do token. Espelha as regras do validate-ip e do validate-geo, que passam a valer na entrada.",
     "geo-decision.test.ts: Etapa 141: as quatro combinacoes modo x pais + os casos de borda que nao podem ficar silenciosos (modo desconhecido, lista vazia, pais ausente).",
     "optimistic-lock.test.ts: Guarda de contrato do trigger enforce_optimistic_lock. O trigger vive em SQL e e aplicado pelo banco, nao por codigo TypeScript, entao nao ha como exercita-lo sem uma conexao Postgres real. A versao anterior deste arquivo simulava o teste (runSql devolvia `{ sql }` e a assercao era `typeof result == …",
+    "acesso-por-ip.ts: Regra de acesso por IP, a mesma do `validate-ip`, sem precisar de sessao. O `validate-ip` exige um usuario autenticado: ate entao a trava de IP so valia para quem passava pela tela de login, depois de a senha ja ter aberto a sessao. Aqui fica a decisao pura, para ser aplicada antes de a sessao exist …",
     "adherence.ts: Etapa 296 - Aderencia a escala calculada de historico real. `compute-adherence` lia `agent_status_history` (tabela inexistente), `statusHistory` vinha nulo e o codigo caia em \"assume aderencia total\": 100% para todo agente, todo dia. A tabela passou a existir com gatilho em `agents.status` (migratio …",
-    "ai-chat.ts: Chat de IA com reserva: tenta os provedores na ordem configurada e pula o que nao tem chave. AI_CHAT_PROVEDORES (opcional) muda a ordem ou desliga um deles: 'deepseek,openrouter' e o padrao. AI_CHAT_MODELO_RESERVA (opcional) troca o modelo do OpenRouter sem publicar: ele retira modelos de circulacao …",
-    "ai-chat_test.ts: Escolha do provedor de IA: ordem por configuracao, reserva quando falta chave ou resposta, e mensagem clara.",
-    "ai-gateway.ts: Ponto unico do chat de IA das edge functions: DeepSeek, com o segredo DEEPSEEK_API_KEY. Embeddings e PDF embutido na mensagem o DeepSeek nao oferece: seguem no OpenRouter, com OPENROUTER_API_KEY. A lista dessas edges esta em `ai-gateway_test.ts`."
+    "ai-chat.ts: Chat de IA com reserva: tenta os provedores na ordem configurada e pula o que nao tem chave. AI_CHAT_PROVEDORES (opcional) muda a ordem ou desliga um deles: 'deepseek,openrouter' e o padrao. AI_CHAT_MODELO_RESERVA (opcional) troca o modelo do OpenRouter sem publicar: ele retira modelos de circulacao …"
    ],
    "deps": [
     "https:",
@@ -48880,8 +48898,11 @@
    ],
    "imports_modules": [],
    "file_list": [
+    "supabase/functions/__tests__/acesso-login.test.ts",
     "supabase/functions/__tests__/geo-decision.test.ts",
     "supabase/functions/__tests__/optimistic-lock.test.ts",
+    "supabase/functions/_shared/acesso-login.ts",
+    "supabase/functions/_shared/acesso-por-ip.ts",
     "supabase/functions/_shared/adherence.ts",
     "supabase/functions/_shared/adherence_test.ts",
     "supabase/functions/_shared/ai-body-schemas.ts",
@@ -48956,10 +48977,7 @@
     "supabase/functions/_shared/__tests__/cron-db-token_test.ts",
     "supabase/functions/_shared/__tests__/descontinuacao-contrato.test.ts",
     "supabase/functions/_shared/__tests__/gravacao.test.ts",
-    "supabase/functions/_shared/__tests__/local-supabase.ts",
-    "supabase/functions/_shared/__tests__/rate-limit-fecha_test.ts",
-    "supabase/functions/_shared/__tests__/rate-limit.test.ts",
-    "supabase/functions/_shared/__tests__/resilience.test.ts"
+    "supabase/functions/_shared/__tests__/local-supabase.ts"
    ]
   },
   {
@@ -49531,6 +49549,7 @@
      "src/hooks/useSecurityDashboard.ts"
     ],
     "insert": [
+     "supabase/functions/_shared/acesso-login.ts",
      "supabase/functions/validate-ip/handler.ts"
     ]
    },
@@ -50263,12 +50282,14 @@
      "src/hooks/useGeoBlocking.ts"
     ],
     "insert": [
+     "supabase/functions/_shared/acesso-login.ts",
      "supabase/functions/validate-geo/index.ts"
     ]
    },
    "geo_restrictions": {
     "select": [
      "src/hooks/useGeoBlocking.ts",
+     "supabase/functions/_shared/acesso-login.ts",
      "supabase/functions/validate-geo/index.ts"
     ],
     "insert": [
@@ -50281,6 +50302,7 @@
    "geo_settings": {
     "select": [
      "src/hooks/useGeoBlocking.ts",
+     "supabase/functions/_shared/acesso-login.ts",
      "supabase/functions/validate-geo/index.ts"
     ],
     "insert": [
@@ -50368,6 +50390,7 @@
    "ip_whitelist": {
     "select": [
      "src/hooks/useIPWhitelist.ts",
+     "supabase/functions/_shared/acesso-login.ts",
      "supabase/functions/validate-ip/handler.ts"
     ],
     "insert": [
@@ -50822,6 +50845,7 @@
      "src/hooks/useSecurityMonitoringData.ts"
     ],
     "insert": [
+     "supabase/functions/_shared/acesso-login.ts",
      "supabase/functions/request-password-reset/index.ts",
      "supabase/functions/validate-geo/index.ts"
     ]
@@ -50999,6 +51023,7 @@
    "user_allowed_ips": {
     "select": [
      "src/hooks/useIPWhitelist.ts",
+     "supabase/functions/_shared/acesso-login.ts",
      "supabase/functions/validate-ip/handler.ts"
     ],
     "insert": [
@@ -51012,6 +51037,7 @@
     "select": [
      "src/hooks/useIPWhitelist.ts",
      "src/hooks/useSecurityDashboard.ts",
+     "supabase/functions/_shared/acesso-login.ts",
      "supabase/functions/validate-ip/handler.ts"
     ],
     "update": [
@@ -51754,7 +51780,11 @@
     "restriction_type"
    ],
    "geo_settings": [
-    "id"
+    "enabled",
+    "id",
+    "log_blocked_attempts",
+    "mode",
+    "notify_on_block"
    ],
    "gravacao_transcricoes": [
     "gravacao_id",
@@ -52375,7 +52405,9 @@
     "scripts/inventario/gerar-banco.mjs"
    ],
    "IP_API_KEY": [
-    "supabase/functions/validate-geo/index.ts"
+    "supabase/functions/login-attempt/index.ts",
+    "supabase/functions/validate-geo/index.ts",
+    "supabase/functions/webauthn-authenticate/index.ts"
    ],
    "LDAP_ALLOW_SELF_SIGNED": [
     "supabase/functions/ldap-sync/handler.ts"
@@ -55603,6 +55635,11 @@
     "file": "src/pages/roles/types.ts",
     "name": "ROLES_ATRIBUIVEIS",
     "values": "'admin', 'supervisor', 'agent'"
+   },
+   {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "name": "MotivoRecusaLogin",
+    "values": "GEO_BLOCKED | IP_BLOCKED | ACCESS_CHECK_UNAVAILABLE"
    },
    {
     "file": "supabase/functions/_shared/contract.ts",
@@ -59123,6 +59160,26 @@
     "text": "consumidor -- ela nao pode receber grant direto para `authenticated` porque le"
    },
    {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "text": "* Cliente minimo de leitura/escrita nas tabelas usadas aqui. O"
+   },
+   {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "text": "* Regra de pais: as mesmas tabelas e a mesma funcao pura do `validate-geo`. */"
+   },
+   {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "text": "* Regra de IP: as mesmas tabelas e o mesmo casamento do `validate-ip`. */"
+   },
+   {
+    "file": "supabase/functions/_shared/acesso-por-ip.ts",
+    "text": "* Regra de acesso por IP, a mesma do `validate-ip`, sem precisar de sessao."
+   },
+   {
+    "file": "supabase/functions/_shared/acesso-por-ip.ts",
+    "text": "recusado, e a lista do usuario nao fura isso (regra do validate-ip)."
+   },
+   {
     "file": "supabase/functions/_shared/adherence.ts",
     "text": "* Historico deve vir ordenado por `changed_at` e pode incluir o ultimo ponto"
    },
@@ -59633,6 +59690,10 @@
    {
     "file": "supabase/functions/login-attempt/index.ts",
     "text": "por conta e por endereco (login_reservar): pedidos ao mesmo tempo nao passam do limite;"
+   },
+   {
+    "file": "supabase/functions/login-attempt/index.ts",
+    "text": "Login barrado por politica nao e erro de senha: nao pode alimentar o"
    },
    {
     "file": "supabase/functions/login-attempt/schema.ts",
@@ -73844,6 +73905,12 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/_shared/adherence.ts",
     "field": "type",
     "value": "away_too_long",
@@ -75710,6 +75777,18 @@
     "name": "computeUptime",
     "params": "samples: DailySample[]",
     "body": "let ok = 0; let total = 0; for (const s of samples) { ok += s.ok; total += s.total; } if (!total) return null; return Math.round((ok / total) * 10000) / 100;"
+   },
+   {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "name": "paisDaBorda",
+    "params": "headers: Headers",
+    "body": "const bruto = (headers.get(\"x-vercel-ip-country\") || headers.get(\"cf-ipcountry\") || \"\").toUpperCase(); return /^[A-Z]{2}$/.test(bruto) ? bruto : null;"
+   },
+   {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "name": "paisPorProvedor",
+    "params": "ip: string | null, chave: string | undefined",
+    "body": "pais: string; nome: string; regiao: string; cidade: string"
    },
    {
     "file": "supabase/functions/_shared/adherence.ts",
@@ -92638,6 +92717,34 @@
     "name": "serve a landing na raiz"
    },
    {
+    "file": "supabase/functions/__tests__/acesso-login.test.ts",
+    "name": "acesso-login: restricao desligada ou sem linha libera tudo"
+   },
+   {
+    "file": "supabase/functions/__tests__/acesso-login.test.ts",
+    "name": "acesso-login: IP da lista global (CIDR ou literal) ou da lista do usuario passa; fora barra"
+   },
+   {
+    "file": "supabase/functions/__tests__/acesso-login.test.ts",
+    "name": "acesso-login: pais da borda e validado (Vercel ou Cloudflare, nunca lixo)"
+   },
+   {
+    "file": "supabase/functions/__tests__/acesso-login.test.ts",
+    "name": "acesso-login: allowlist e blocklist decidem pelo pais; invalido ou erro fecha"
+   },
+   {
+    "file": "supabase/functions/__tests__/acesso-login.test.ts",
+    "name": "acesso-login: registro grava bloqueio de IP, geo e alerta conforme a configuracao"
+   },
+   {
+    "file": "supabase/functions/__tests__/acesso-login.test.ts",
+    "name": "acesso-login: mensagem unica ao cliente nao revela IP, pais nem configuracao"
+   },
+   {
+    "file": "supabase/functions/__tests__/acesso-login.test.ts",
+    "name": "acesso-login: fails closed quando a leitura da trava falha"
+   },
+   {
     "file": "supabase/functions/__tests__/geo-decision.test.ts",
     "name": "allowlist: pais listado e permitido"
    },
@@ -96194,6 +96301,42 @@
     "name": "check, e fail e success da tela antiga: so dizem a situacao de quem pergunta"
    },
    {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "IP barrado: 403 IP_BLOCKED, nenhum token, reserva nao conta como senha errada"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "IP liberado pela lista global (inclusive CIDR) ou pela lista do usuario"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "IP barrado: a tentativa fica em blocked_access_logs"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "IP fora da lista com a restricao DESLIGADA passa"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "pais fora do allowlist: 403 GEO_BLOCKED antes do token, com log e alerta"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "pais no allowlist passa e registra allowed; pais desconhecido nao bloqueia"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "blocklist: pais listado e barrado; fora dela passa"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "geo desligado: pais fora nao bloqueia"
+   },
+   {
+    "file": "supabase/functions/login-attempt/__tests__/login.test.ts",
+    "name": "erro ao ler a trava: 503 ACCESS_CHECK_UNAVAILABLE, sem token"
+   },
+   {
     "file": "supabase/functions/notify-blocked-ip/__tests__/contrato.test.ts",
     "name": "notify-blocked-ip: payload valido passa no schema"
    },
@@ -99667,6 +99810,10 @@
    {
     "file": "src/pages/admin/SloDashboard.tsx",
     "call": "invoke("
+   },
+   {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "call": "notify_on_block"
    },
    {
     "file": "supabase/functions/_shared/ai-chat.ts",
@@ -112903,6 +113050,10 @@
     "limit": "500"
    },
    {
+    "file": "supabase/functions/_shared/acesso-login.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/analyze-contact-profile/handler.ts",
     "limit": "50"
    },
@@ -113850,6 +114001,7 @@
       "compara:src/components/admin/ldap/LDAPLogsTab.tsx",
       "compara:src/components/settings/FilaCrmStatus.tsx",
       "compara:src/pages/VerifyEmail.tsx",
+      "compara:supabase/functions/_shared/acesso-login.ts",
       "compara:supabase/functions/validate-geo/index.ts",
       "escreve:src/components/admin/ldap/types.ts",
       "escreve:supabase/functions/ldap-sync/handler.ts"
@@ -156589,6 +156741,28 @@
     "const mockSupabase"
    ]
   },
+  "supabase/functions/__tests__/acesso-login.test.ts": {
+   "path": "supabase/functions/__tests__/acesso-login.test.ts",
+   "lines": 160,
+   "is_test": true,
+   "rule_comments": [
+    "teste nao empresta o matcher que a regra usa.",
+    "* Cliente falso minimo: cada consulta devolve a resposta configurada para a tabela. */"
+   ],
+   "doc": "Decisao pura de acesso (achado 9 da E527): IP e pais no servidor, antes do token. Espelha as regras do validate-ip e do validate-geo, que passam a valer na entrada.",
+   "tests": [
+    "acesso-login: restricao desligada ou sem linha libera tudo",
+    "acesso-login: IP da lista global (CIDR ou literal) ou da lista do usuario passa; fora barra",
+    "acesso-login: pais da borda e validado (Vercel ou Cloudflare, nunca lixo)",
+    "acesso-login: allowlist e blocklist decidem pelo pais; invalido ou erro fecha",
+    "acesso-login: registro grava bloqueio de IP, geo e alerta conforme a configuracao",
+    "acesso-login: mensagem unica ao cliente nao revela IP, pais nem configuracao",
+    "acesso-login: fails closed quando a leitura da trava falha"
+   ],
+   "side_effects": [
+    "notify_on_block"
+   ]
+  },
   "supabase/functions/__tests__/geo-decision.test.ts": {
    "path": "supabase/functions/__tests__/geo-decision.test.ts",
    "lines": 68,
@@ -156619,6 +156793,136 @@
     "optimistic-lock: falha na auditoria nao bloqueia o fluxo principal",
     "optimistic-lock: trigger aplicado em deals e contacts"
    ]
+  },
+  "supabase/functions/_shared/acesso-login.ts": {
+   "path": "supabase/functions/_shared/acesso-login.ts",
+   "lines": 250,
+   "exports": [
+    "type ClienteLogin",
+    "type MotivoRecusaLogin",
+    "interface LeituraLogin",
+    "interface DecisaoLogin",
+    "function paisDaBorda",
+    "function paisPorProvedor",
+    "function decidirPaisNoLogin",
+    "function decidirIpNoLogin",
+    "function decidirAcessoDoLogin",
+    "function registrarAcessoDoLogin",
+    "function mensagemRecusaLogin"
+   ],
+   "tables": [
+    {
+     "table": "geo_settings",
+     "op": "select"
+    },
+    {
+     "table": "geo_restrictions",
+     "op": "select"
+    },
+    {
+     "table": "user_ip_restrictions",
+     "op": "select"
+    },
+    {
+     "table": "ip_whitelist",
+     "op": "select"
+    },
+    {
+     "table": "user_allowed_ips",
+     "op": "select"
+    },
+    {
+     "table": "blocked_access_logs",
+     "op": "insert"
+    },
+    {
+     "table": "geo_settings",
+     "op": "select"
+    },
+    {
+     "table": "geo_access_logs",
+     "op": "insert"
+    },
+    {
+     "table": "security_alerts",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "geo_settings": [
+     "enabled",
+     "log_blocked_attempts",
+     "mode",
+     "notify_on_block"
+    ],
+    "geo_restrictions": [
+     "country_code",
+     "restriction_type"
+    ],
+    "user_ip_restrictions": [
+     "enabled",
+     "user_id"
+    ],
+    "ip_whitelist": [
+     "ip_address",
+     "is_cidr"
+    ],
+    "user_allowed_ips": [
+     "ip_address",
+     "is_cidr",
+     "user_id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "MotivoRecusaLogin",
+     "values": "GEO_BLOCKED | IP_BLOCKED | ACCESS_CHECK_UNAVAILABLE"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "success",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* Cliente minimo de leitura/escrita nas tabelas usadas aqui. O",
+    "* Regra de pais: as mesmas tabelas e a mesma funcao pura do `validate-geo`. */",
+    "* Regra de IP: as mesmas tabelas e o mesmo casamento do `validate-ip`. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "paisDaBorda",
+     "params": "headers: Headers",
+     "body": "const bruto = (headers.get(\"x-vercel-ip-country\") || headers.get(\"cf-ipcountry\") || \"\").toUpperCase(); return /^[A-Z]{2}$/.test(bruto) ? bruto : null;"
+    },
+    {
+     "name": "paisPorProvedor",
+     "params": "ip: string | null, chave: string | undefined",
+     "body": "pais: string; nome: string; regiao: string; cidade: string"
+    }
+   ],
+   "side_effects": [
+    "notify_on_block"
+   ],
+   "pagination": [
+    "1"
+   ]
+  },
+  "supabase/functions/_shared/acesso-por-ip.ts": {
+   "path": "supabase/functions/_shared/acesso-por-ip.ts",
+   "lines": 44,
+   "exports": [
+    "interface ResultadoIp",
+    "function decidirAcessoPorIp",
+    "function restricaoLigada"
+   ],
+   "rule_comments": [
+    "* Regra de acesso por IP, a mesma do `validate-ip`, sem precisar de sessao.",
+    "recusado, e a lista do usuario nao fura isso (regra do validate-ip)."
+   ],
+   "doc": "Regra de acesso por IP, a mesma do `validate-ip`, sem precisar de sessao. O `validate-ip` exige um usuario autenticado: ate entao a trava de IP so valia para quem passava pela tela de login, depois de a senha ja ter aberto a sessao. Aqui fica a decisao pura, para ser aplicada antes de a sessao exist …"
   },
   "supabase/functions/_shared/adherence.ts": {
    "path": "supabase/functions/_shared/adherence.ts",
@@ -164130,8 +164434,9 @@
   },
   "supabase/functions/login-attempt/index.ts": {
    "path": "supabase/functions/login-attempt/index.ts",
-   "lines": 115,
+   "lines": 177,
    "env": [
+    "IP_API_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
@@ -164146,7 +164451,8 @@
    ],
    "rule_comments": [
     "1. limite de pedidos por endereco;",
-    "por conta e por endereco (login_reservar): pedidos ao mesmo tempo nao passam do limite;"
+    "por conta e por endereco (login_reservar): pedidos ao mesmo tempo nao passam do limite;",
+    "Login barrado por politica nao e erro de senha: nao pode alimentar o"
    ]
   },
   "supabase/functions/login-attempt/schema.ts": {
@@ -164208,11 +164514,14 @@
   },
   "supabase/functions/login-attempt/__tests__/login.test.ts": {
    "path": "supabase/functions/login-attempt/__tests__/login.test.ts",
-   "lines": 166,
+   "lines": 261,
    "is_test": true,
    "errors": [
     "Invalid API key",
     "invalid_grant"
+   ],
+   "rule_comments": [
+    "errada, nao pode alimentar o bloqueio por tentativas) e o motivo vai no corpo."
    ],
    "doc": "Login pelo servidor: quem confere a senha e registra o resultado e a funcao. Handler real, com banco e Auth falsos.",
    "temporal": [
@@ -164230,7 +164539,19 @@
     "Auth fora do ar ou mal configurado: 503, e a reserva deixa de contar",
     "banco fora: sem reserva, nao tenta a senha",
     "sem senha, ou longa demais: 422 no campo, sem chegar ao banco",
-    "check, e fail e success da tela antiga: so dizem a situacao de quem pergunta"
+    "check, e fail e success da tela antiga: so dizem a situacao de quem pergunta",
+    "IP barrado: 403 IP_BLOCKED, nenhum token, reserva nao conta como senha errada",
+    "IP liberado pela lista global (inclusive CIDR) ou pela lista do usuario",
+    "IP barrado: a tentativa fica em blocked_access_logs",
+    "IP fora da lista com a restricao DESLIGADA passa",
+    "pais fora do allowlist: 403 GEO_BLOCKED antes do token, com log e alerta",
+    "pais no allowlist passa e registra allowed; pais desconhecido nao bloqueia",
+    "blocklist: pais listado e barrado; fora dela passa",
+    "geo desligado: pais fora nao bloqueia",
+    "erro ao ler a trava: 503 ACCESS_CHECK_UNAVAILABLE, sem token"
+   ],
+   "side_effects": [
+    "notify_on_block"
    ],
    "uses_service_role": true
   },
@@ -168346,7 +168667,7 @@
   },
   "supabase/functions/webauthn-authenticate/index.ts": {
    "path": "supabase/functions/webauthn-authenticate/index.ts",
-   "lines": 233,
+   "lines": 265,
    "tables": [
     {
      "table": "user_passkeys",
@@ -168390,6 +168711,7 @@
     ]
    },
    "env": [
+    "IP_API_KEY",
     "SUPABASE_URL",
     "WEBAUTHN_ALLOWED_ORIGINS"
    ],
@@ -168456,7 +168778,7 @@
   },
   "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts": {
    "path": "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
-   "lines": 231,
+   "lines": 246,
    "is_test": true,
    "env": [
     "SUPABASE_URL"
@@ -168476,6 +168798,9 @@
     "webauthn-authenticate: contador que avanca e gravado e o login segue (200)",
     "webauthn-authenticate: autenticador que sempre devolve zero nao e recusado",
     "webauthn-authenticate: rate limit bloqueado devolve 429 antes de tocar a passkey"
+   ],
+   "side_effects": [
+    "notify_on_block"
    ],
    "uses_service_role": true
   },
@@ -172474,10 +172799,26 @@
   }
  },
  "git": {
-  "sha": "cac01e6ca264f54015743cc7ac80a9c1aea1b3d2",
+  "sha": "1267c9cf65c667ba6c86d83568f06469cd534cfc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "1267c9c",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(edge): trava de IP e pais no login antes de emitir o token (#1095)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "supabase/functions/__tests__/acesso-login.test.ts",
+     "supabase/functions/_shared/acesso-login.ts",
+     "supabase/functions/_shared/acesso-por-ip.ts",
+     "supabase/functions/login-attempt/__tests__/login.test.ts",
+     "supabase/functions/login-attempt/index.ts",
+     "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
+     "supabase/functions/webauthn-authenticate/index.ts"
+    ]
+   },
    {
     "sha": "cac01e6",
     "date": "2026-12-31",
@@ -172994,19 +173335,13 @@
      "src/components/ui/__tests__/dialog.altura.test.tsx",
      "src/components/ui/dialog.tsx"
     ]
-   },
-   {
-    "sha": "3c26622",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): registra a varredura dos descartes e corrige o G139 (#1066)",
-    "files": [
-     "docs/auditoria-branches-261231.md",
-     "docs/garimpo/INVENTARIO.md"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/edge-functions/README.md",
+    3
+   ],
    [
     "src/components/gamification/GamificationDashboard.tsx",
     3
@@ -173016,8 +173351,12 @@
     3
    ],
    [
-    "docs/auditoria-branches-261231.md",
-    3
+    "supabase/functions/login-attempt/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/webauthn-authenticate/index.ts",
+    2
    ],
    [
     "src/hooks/__tests__/useGamification.coverage.test.tsx",
@@ -173037,10 +173376,6 @@
    ],
    [
     "src/pages/AlertHistory.tsx",
-    2
-   ],
-   [
-    "docs/edge-functions/README.md",
     2
    ],
    [
@@ -173081,10 +173416,6 @@
    ],
    [
     "supabase/functions/generate-meeting-summary/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/generate-summary/handler.ts",
     2
    ]
   ]

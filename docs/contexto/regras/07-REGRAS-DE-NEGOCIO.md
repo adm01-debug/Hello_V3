@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cac01e6ca2` · branch `main` · 2026-12-31 21:31 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1267c9cf65` · branch `main` · 2027-01-01 00:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1109,7 +1109,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `status` | `soon` | compara, escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `string` | compara | `src/lib/conversations/transitions.ts`<br>`src/lib/scorecardTransitions.ts` |
 | `status` | `submitted` | compara | `src/pages/Scorecards.tsx` |
-| `status` | `success` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/admin/ldap/types.ts`<br>`src/components/settings/FilaCrmStatus.tsx`<br>`src/pages/VerifyEmail.tsx`<br>`supabase/functions/ldap-sync/handler.ts`<br>… +1 |
+| `status` | `success` | compara, escreve | `src/components/admin/ldap/LDAPLogsTab.tsx`<br>`src/components/admin/ldap/types.ts`<br>`src/components/settings/FilaCrmStatus.tsx`<br>`src/pages/VerifyEmail.tsx`<br>`supabase/functions/_shared/acesso-login.ts`<br>… +2 |
 | `status` | `system` | escreve | `supabase/functions/check-goals/handler.ts` |
 | `status` | `today` | escreve | `src/components/callbacks/ScheduledCallbacksList.tsx` |
 | `status` | `todos` | compara | `src/pages/Colaboradores.tsx` |
@@ -1356,6 +1356,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | EscopoEscuta | proprias \| equipe \| todas \| nenhuma | `src/lib/recordings/escuta.ts` |
 | ErroEscutaCodigo | UNAUTHORIZED \| SEM_PERMISSAO \| NAO_ENCONTRADA \| SEM_AUDIO \| OUTRO | `src/lib/recordings/ouvirGravacao.ts` |
 | ROLES_ATRIBUIVEIS | 'admin', 'supervisor', 'agent' | `src/pages/roles/types.ts` |
+| MotivoRecusaLogin | GEO_BLOCKED \| IP_BLOCKED \| ACCESS_CHECK_UNAVAILABLE | `supabase/functions/_shared/acesso-login.ts` |
 | ContractVersionFonte | query \| header \| default | `supabase/functions/_shared/contract.ts` |
 | CONTRACT_VERSIONS | "v1", "v2" | `supabase/functions/_shared/contract.ts` |
 | MosLabel | poor \| fair \| good \| excellent \| unknown | `supabase/functions/_shared/mos.ts` |
@@ -2195,6 +2196,14 @@ _nenhum item encontrado_
   ```
   let ok = 0; let total = 0; for (const s of samples) { ok += s.ok; total += s.total; } if (!total) return null; return Math.round((ok / total) * 10000) / 100;
   ```
+- **paisDaBorda(headers: Headers)** — `supabase/functions/_shared/acesso-login.ts`
+  ```
+  const bruto = (headers.get("x-vercel-ip-country") || headers.get("cf-ipcountry") || "").toUpperCase(); return /^[A-Z]{2}$/.test(bruto) ? bruto : null;
+  ```
+- **paisPorProvedor(ip: string | null, chave: string | undefined)** — `supabase/functions/_shared/acesso-login.ts`
+  ```
+  pais: string; nome: string; regiao: string; cidade: string
+  ```
 - **computeShiftAdherence(shift: AdherenceShift, history: AdherenceStatusPoint[], now: Date,)** — `supabase/functions/_shared/adherence.ts`
   ```
   const { from, to, inProgress } = shiftWindow(shift, now); const totalShiftMinutes = minutesBetween(new Date(shift.start_time).getTime(), new Date(shift.end_time).getTime()); const windowMinutes = minutesBetween(from, to); const breakMinutes = Math.max(0, shift.break_minutes ?? 0); const breakShare = totalShiftMinutes > 0 ? breakMinutes * (windowMinutes / totalShiftMinutes) : 0; const scheduledMinutes = Math.max(0, Math.round(windowMinutes - breakShare)); const points = [...history] .filter((p) = …
@@ -2891,6 +2900,7 @@ _nenhum item encontrado_
 | 20 | `src/pages/admin/DatabaseHealth.tsx` |
 | 200 | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | 500 | `src/pages/admin/VoiceQuality.tsx` |
+| 1 | `supabase/functions/_shared/acesso-login.ts` |
 | 50 | `supabase/functions/analyze-contact-profile/handler.ts` |
 | 30 | `supabase/functions/analyze-live-utterance/handler.ts` |
 | 50 | `supabase/functions/analyze-live-utterance/handler.ts` |
@@ -3305,7 +3315,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5559 testes em 653 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5575 testes em 654 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3343,6 +3353,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/blf.test.ts` | 21 | blf: helpers puros · safeText normaliza tipos inesperados · agentKey ignora acentos, caixa e espaços múltiplos · maskPhone preserva no máximo os 4 últimos dígitos … |
 | `src/lib/__tests__/error-tracking.test.ts` | 21 | Error Tracking Module · Module exports · exports initErrorTracking function · exports getErrorReports function … |
 | `supabase/functions/ldap-sync/__tests__/contrato.test.ts` | 21 | ldap-sync: payload valido passa no schema · ldap-sync (handler): action get-config responde 200 com a configuracao · ldap-sync (handler): action save-config com config aninhada responde 200 · ldap-sync: chave extra dentro de config segue aceita (passthrough, A-129) … |
+| `supabase/functions/login-attempt/__tests__/login.test.ts` | 21 | senha certa: devolve a sessao, sem guardar em cache, e conclui a reserva · o endereco e o que o Cloudflare viu, e nao o que o cliente escreveu · senha errada: 401 com quantas faltam · conta inexistente, nao confirmada ou suspensa respondem igual a senha errada … |
 | `supabase/functions/transcribe-recording/__tests__/transcricao.test.ts` | 21 | com permissao: registra o pedido, usa o arquivo do banco e guarda o texto · gravacao sem ligacao tambem fica guardada · sem permissao: 403, e o audio nao e baixado nem enviado · publicada antes da migration: 500, sem ler, enviar nem guardar nada … |
 | `src/hooks/__tests__/useSipCall.coverage.test.tsx` | 20 | useSipCall (coverage) · initial state is disconnected · connect succeeds and registers · connect with failover shows warning … |
 | `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
@@ -3442,7 +3453,6 @@ _nenhum item encontrado_
 | `supabase/functions/compute-best-time/__tests__/contrato.test.ts` | 12 | compute-best-time: payload valido passa no schema · compute-best-time: payload valido nao cai em 422 · compute-best-time: corpo {} segue valido (nenhum campo e obrigatorio) · compute-best-time: contact_id numero devolve 422 … |
 | `supabase/functions/extract-crm-fields/__tests__/contrato.test.ts` | 12 | extract-crm-fields: payload valido passa no schema · extract-crm-fields: opcional ausente, null e chave extra seguem aceitos · extract-crm-fields: payload valido nao cai em 422 · extract-crm-fields: corpo vazio devolve 422 apontando os obrigatorios … |
 | `supabase/functions/generate-meeting-summary/__tests__/contrato.test.ts` | 12 | generate-meeting-summary: payload valido passa no schema · generate-meeting-summary (handler): payload valido responde 200 com o resumo salvo · generate-meeting-summary: callSessionId ausente devolve 400 BAD_REQUEST, nao 422 · generate-meeting-summary: callSessionId vazio cai no mesmo 400 BAD_REQUEST … |
-| `supabase/functions/login-attempt/__tests__/login.test.ts` | 12 | senha certa: devolve a sessao, sem guardar em cache, e conclui a reserva · o endereco e o que o Cloudflare viu, e nao o que o cliente escreveu · senha errada: 401 com quantas faltam · conta inexistente, nao confirmada ou suspensa respondem igual a senha errada … |
 | `supabase/functions/ocr-virtual-fax/__tests__/contrato.test.ts` | 12 | ocr-virtual-fax: payload valido passa no schema · ocr-virtual-fax (handler): payload valido responde 200 com o fax e a contagem · ocr-virtual-fax: corpo vazio passa no schema e para no guard 400 da edge · ocr-virtual-fax: fax_id de tipo errado devolve 422 … |
 | `supabase/functions/record-consent/__tests__/contrato.test.ts` | 12 | record-consent: payload valido passa no schema · record-consent: opcional ausente, null e chave extra seguem aceitos · record-consent: payload valido nao cai em 422 · record-consent: corpo vazio devolve 422 apontando channel e consent_type … |
 | `supabase/functions/request-password-reset/__tests__/contrato.test.ts` | 12 | request-password-reset: payload valido passa no schema e normaliza · request-password-reset: payload valido nao cai em 422 · request-password-reset: email ausente devolve 422 apontando email · request-password-reset: email numero devolve 422 … |
@@ -3609,7 +3619,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
 | `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| … +353 linhas — lista completa em `context.json` | | |
+| … +354 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3741,6 +3751,7 @@ _nenhum item encontrado_
 | `notify_voicemail` | `src/pages/Settings.tsx` |
 | `invoke(` | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | `invoke(` | `src/pages/admin/SloDashboard.tsx` |
+| `notify_on_block` | `supabase/functions/_shared/acesso-login.ts` |
 | `.add('sem_resposta'` | `supabase/functions/_shared/ai-chat.ts` |
 | `notify_on_critical` | `supabase/functions/check-goals/handler.ts` |
 | `notify_on_warning` | `supabase/functions/check-goals/handler.ts` |
@@ -3980,6 +3991,11 @@ _nenhum item encontrado_
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | ').order('created_at', { ascending: false }).limit(200), | `src/pages/admin/SecurityAuditDashboard.tsx` |
 | consumidor -- ela nao pode receber grant direto para `authenticated` porque le | `src/pages/admin/database-health/IndexUsageCard.tsx` |
+| * Cliente minimo de leitura/escrita nas tabelas usadas aqui. O | `supabase/functions/_shared/acesso-login.ts` |
+| * Regra de pais: as mesmas tabelas e a mesma funcao pura do `validate-geo`. */ | `supabase/functions/_shared/acesso-login.ts` |
+| * Regra de IP: as mesmas tabelas e o mesmo casamento do `validate-ip`. */ | `supabase/functions/_shared/acesso-login.ts` |
+| * Regra de acesso por IP, a mesma do `validate-ip`, sem precisar de sessao. | `supabase/functions/_shared/acesso-por-ip.ts` |
+| recusado, e a lista do usuario nao fura isso (regra do validate-ip). | `supabase/functions/_shared/acesso-por-ip.ts` |
 | * Historico deve vir ordenado por `changed_at` e pode incluir o ultimo ponto | `supabase/functions/_shared/adherence.ts` |
 | * Prazo de cada envio, em milissegundos. */ | `supabase/functions/_shared/ai-chat.ts` |
 | * Regra: nenhum `fetch` com URL derivada de dado do usuário ou de configuração | `supabase/functions/_shared/allowed-hosts.ts` |
@@ -4093,9 +4109,4 @@ _nenhum item encontrado_
 | Sem configuração ativa, `business_hours_only` cai no prazo por tempo | `supabase/functions/enforce-sla/handler.ts` |
 | depois do prazo violou o SLA. Resolucao ATE o prazo nao viola. | `supabase/functions/enforce-sla/handler.ts` |
 | * Situacoes em que o prazo de SLA corre e precisa ser avaliado (etapas 112 e | `supabase/functions/enforce-sla/handler.ts` |
-| 2026-12-07). Ficam de fora apenas as que ainda nao comecaram a contar para o | `supabase/functions/enforce-sla/handler.ts` |
-| * `resolved` entrou depois: a conversa resolvida DEPOIS do prazo nao era | `supabase/functions/enforce-sla/handler.ts` |
-| `sla_breached` e a conformidade subia sozinha. Quem resolveu no prazo continua | `supabase/functions/enforce-sla/handler.ts` |
-| protegido por `resolvidaNoPrazo`, que compara `resolved_at` com o vencimento. | `supabase/functions/enforce-sla/handler.ts` |
-| (o `serve()` no topo do modulo nao pode ser importado sem subir uma porta). | `supabase/functions/enforce-sla/index.ts` |
-| … +90 linhas — lista completa em `context.json` | |
+| … +96 linhas — lista completa em `context.json` | |
