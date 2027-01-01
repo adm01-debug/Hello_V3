@@ -10,7 +10,10 @@ select set_config('teste.hoje', (
        where c.region_code = 'BR' and c.is_active limit 1), 'America/Sao_Paulo')
   )::date::text), true);
 
-delete from public.holidays where date = current_setting('teste.hoje')::date;
+delete from public.holidays where date = current_setting('teste.hoje')::date
+   or (recurring
+       and extract(month from date) = extract(month from current_setting('teste.hoje')::date)
+       and extract(day from date) = extract(day from current_setting('teste.hoje')::date));
 update public.calling_hours_config set holidays_allowed = false where region_code = 'BR';
 
 -- ---------------------------------------------------------------------------
