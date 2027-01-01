@@ -1,11 +1,21 @@
 -- Volta da 20261231233000_e039_historico_de_ligacoes_por_equipe.sql.
--- Devolve call_sessions a leitura da main (so as restrictivas da 20261227040000 e da 20261227010000)
--- e a get_call_history_with_summaries ao corpo original (SECURITY DEFINER, corpos iguais aos de
--- 20260507210614_dd491d22). Os helpers ligacao_* nao existem na main: sao apagados.
+--
+-- Devolve call_sessions e get_call_history_with_summaries ao estado do ar antes desta entrega:
+--   * policies: so as da 20261227040000 e da 20261227010000 (a permissiva ligacoes_leitura_por_papel sai;
+--     historico_por_equipe volta ao texto original);
+--   * funcao: corpo copiado letra por letra do que o banco tinha (pg_get_functiondef do ar), inclusive
+--     a SECURITY INVOKER que esta no catalogo hoje, sem `search_path` fixo;
+--   * helpers ligacao_ve_tudo, ligacao_ve_equipe, ligacao_minha_ref, ligacao_nomes_visiveis e
+--     ligacao_meus_vinculos: nao existem no estado do ar, sao apagados.
+--
+-- O repositorio nao tem tabela de controle de migration (`migration_status`/`schema_migrations` nao
+-- registram o arquivo), e por isso o arquivo inteiro e a volta: roda na mao, numa transacao.
+-- Testado num banco descartavel: o pg_get_functiondef da funcao, as policies de call_sessions e
+-- comentario/ACL dos helpers comparados antes e depois sao identicos.
 begin;
 
-drop policy if exists ligacoes_leitura_por_papel    on public.call_sessions;
-drop policy if exists ligacoes_historico_por_equipe on public.call_sessions;
+drop policy if exists ligacoes_leitura_por_papel      on public.call_sessions;
+drop policy if exists ligacoes_historico_por_equipe   on public.call_sessions;
 
 -- historico_por_equipe: texto identico ao da 20261227040000 (restrictiva for all).
 drop policy if exists historico_por_equipe on public.call_sessions;
@@ -18,14 +28,16 @@ create policy historico_por_equipe on public.call_sessions
   )
   with check (true);
 
-create or replace function public.get_call_history_with_summaries(
-    p_limit integer default 100,
-    p_offset integer default 0,
-    p_search text default null,
-    p_status text default null,
-    p_sentiment text default null
-)
-returns json as $$
+-- Funcao: corpo do ar (pg_get_functiondef). Sem `security definer` (SECURITY INVOKER), porque e
+-- assim, caractere por caracter, que a funcao esta no ar: a 20261227010000 gravou
+-- `alter function ... security invoker` e a 20260507210614 ja tinha escrito o corpo em minusculas com
+-- `set search_path = ''`. Este arquivo nao muda a security; repete o `search_path` para a definicao nao
+-- depender do search_path de quem roda a volta.
+create or replace function public.get_call_history_with_summaries(p_limit integer default 100, p_offset integer default 0, p_search text default null::text, p_status text default null::text, p_sentiment text default null::text)
+returns json
+language plpgsql
+set search_path = ''
+as $function$
 declare
     result json;
 begin
@@ -60,11 +72,13 @@ begin
 
     return coalesce(result, '[]'::json);
 end;
-$$ language plpgsql security definer set search_path = public;
+$function$;
+
 
 revoke all on function public.get_call_history_with_summaries(integer, integer, text, text, text) from public, anon;
 grant execute on function public.get_call_history_with_summaries(integer, integer, text, text, text) to authenticated;
 
+drop function if exists public.ligacao_meus_vinculos();
 drop function if exists public.ligacao_nomes_visiveis();
 drop function if exists public.ligacao_minha_ref();
 drop function if exists public.ligacao_ve_equipe();

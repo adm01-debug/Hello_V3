@@ -15,12 +15,75 @@
 --   * ligacao sem atendente (nulo): so administrador.
 -- As policies de insercao, alteracao e arquivamento continuam como estavam.
 --
--- `get_call_history_with_summaries` passa a ser SECURITY INVOKER (era DEFINER, e por isso furava a
--- RLS) e e reescrita para ler as mesmas colunas de antes, sem mudar o formato da resposta JSON.
+-- `get_call_history_with_summaries` continua exatamente como esta no ar: corpo e SECURITY INVOKER
+-- (o INVOKER que a 20261227010000 gravou), sem `search_path` fixo. A entrega so troca o que a funcao
+-- enxerga, pela RLS de call_sessions. A versao anterior desta migration repetia o texto antigo da
+-- 20260507210614 -- `security definer`, `set search_path = public` -- e, aplicada, devolvia a funcao a
+-- DEFINER e furava a RLS de novo.
 --
 -- Producao em 31/12/2026: 0 ligacoes do Hello (as antigas do Bitrix nao entram na tabela, ja
 -- fechadas pela 20261227010000). Roda igual com ou sem a migration anterior aplicada.
--- Volta: supabase/voltas/20261231_e039_historico_de_ligacoes_por_equipe.sql.
+--
+-- Corpo de `get_call_history_with_summaries` abaixo: identico, linha a linha, ao que ja esta no ar
+-- (pg_get_functiondef deste banco apos a 20261227010000: SEM `security definer`, porque a
+-- 20261227010000 gravou `alter function ... security invoker`, e com `set search_path = ''`).
+--
+-- Volta: supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql (devolve o corpo
+-- do ar letra por letra; este repositorio nao tem `migration_status` que registre a troca).
+begin;
+
+-- Roda dentro de transacao: o banco nao tem tabela de controle de migration, entao o apply so pode
+-- deixar o banco num dos dois estados (com ou sem esta entrega), nunca no meio.
+
+-- Quem pode ser dono de uma ligacao que EU enxergo, pela equipe do DP.
+--
+-- `gravacao_atendentes_visiveis()` sozinha devolve so a equipe (quem esta abaixo de mim), e nao o
+-- proprio atendente quando ele nao tem ninguem abaixo. `gravacao_colaboradores_visiveis()` inclui o
+-- meu colaborador, entao a equipe aqui soma: a equipe do DP, o meu colaborador e a propria pessoa.
+-- Reaproveita `gravacao_colaboradores_visiveis()` e o mesmo papel das gravacoes (`gravacao_papel()`
+-- nulo = desligado, nao ve nada). O proprio atendente entra sempre que a pessoa tem papel ativo, o
+-- que garante a entrada da propria ligacao; desligado nao tem papel e nao entra.
+create or replace function public.ligacao_meus_vinculos()
+returns setof text
+language sql
+stable
+security definer
+set search_path = ''
+as $fn$
+  with eu as (
+    select p.agent_id,
+           coalesce(p.colaborador_origem_id, a.colaborador_origem_id) as colaborador
+      from public.user_profiles p
+      left join public.agents a on a.id = p.agent_id
+     where p.id = auth.uid()
+  ), gente as (
+    select ag.id
+      from public.agents ag
+     where ag.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())
+    union
+    select b.id::uuid
+      from public.bitrix_users b
+     where b.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())
+    union
+    select ag.id
+      from eu
+      join public.agents ag on ag.colaborador_origem_id = eu.colaborador
+     where eu.colaborador is not null
+    union
+    select eu.agent_id
+      from eu
+     where eu.agent_id is not null
+       and public.gravacao_papel() is not null
+  )
+  select 'agente:' || id::text from gente
+   where public.gravacao_papel() is not null
+  union
+  select 'bitrix:' || id::text from gente
+   where public.gravacao_papel() is not null
+$fn$;
+
+comment on function public.ligacao_meus_vinculos() is
+  'E039: atendentes cujas ligacoes eu enxergo (eu, meu colaborador e a equipe do DP abaixo dele). Vazio para desligado (gravacao_papel nulo).';
 
 -- ---------------------------------------------------------------------------
 -- 1. Quem e quem: a pessoa logada e o nome dela em `agents`
@@ -116,39 +179,49 @@ create policy ligacoes_leitura_por_papel on public.call_sessions
   for select to authenticated using (true);
 
 comment on policy ligacoes_leitura_por_papel on public.call_sessions is
-  'E039: porta de leitura do historico. O filtro fica nas restrictivas ligacoes_historico_por_equipe e historico_por_equipe.';
+  'E039: porta de leitura do historico. O filtro fica nas restrictivas historico_por_equipe e ligacoes_historico_por_equipe.';
 
--- A regra da 20261227040000 (restritiva `historico_por_equipe`) so olhava `atendente_ref` e
--- `criada_por`. A ligacao antiga gravada so com o nome do atendente (`atendente_ref` nulo) era
--- escondida de todos, inclusive do proprio dono. Aqui a mesma restritiva passa a aceitar tambem a
--- ligacao antiga sem id, pelo nome que a pessoa enxerga (os mesmos `ligacao_nomes_visiveis`).
+-- A regra de leitura de call_sessions e UMA restrictiva so (a tabela ja tinha outras de
+-- `origem_sistema` e `arquivada_em`, que continuam): `historico_por_equipe`, que e FOR ALL e tem
+-- `with check (true)`. O `with check` e explicito porque o Postgres usa o USING de uma restrictiva
+-- de SELECT tambem como WITH CHECK do INSERT -- e uma restrictiva de SELECT nao aceita
+-- `with check` ("only USING expression allowed for SELECT, DELETE", testado). Ou seja: o filtro de
+-- leitura nao pode morar em restritiva de SELECT, senao recusa a entrada da ligacao de quem nao
+-- esta no filtro de `criada_por` (a gestora sem vinculo no DP registra a propria ligacao pela tela).
+--
+-- O que a regra ve, na leitura:
+--   * administrador: tudo (`ligacao_ve_tudo`);
+--   * dono da ligacao: `atendente_ref` na lista `ligacao_meus_vinculos()`, que e a propria pessoa,
+--     o proprio colaborador e a equipe do DP abaixo dele (gravacao_colaboradores_visiveis);
+--   * quem registrou: `criada_por in logins_visiveis()`;
+--   * ligacao antiga gravada so com o nome do atendente (`atendente_ref` nulo): pelo nome que a
+--     pessoa enxerga (`ligacao_nomes_visiveis`).
+--
+-- O que a regra ve na entrada (WITH CHECK): qualquer linha. Quem registra a ligacao e a tela do
+-- atendente; `criada_por` e `atendente_ref` sao preenchidos pelos triggers `preenche_criada_por` e
+-- `ligacao_atendente_entrada`. As permissoes de INSERT/UPDATE continuam nas policies antigas
+-- (`Agents can insert own call sessions`, `Role-based update call_sessions`).
+--
+-- Desligado no DP: `gravacao_papel()` fica nulo, `ligacao_meus_vinculos()` volta vazio e
+-- `logins_visiveis()` tambem -- nao ve mais nada, nem a propria (a ligacao continua na base).
 drop policy if exists historico_por_equipe on public.call_sessions;
 create policy historico_por_equipe on public.call_sessions
   as restrictive for all to authenticated
   using (
-    (select public.gravacao_ve_todas())
-    or atendente_ref in (select public.gravacao_atendentes_visiveis())
-    or criada_por in (select public.logins_visiveis())
-    or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
+    (select public.ligacao_ve_tudo())
+    or (
+      (select public.gravacao_papel()) is not null
+      and (
+        atendente_ref = (select public.ligacao_minha_ref())
+        or atendente_ref in (select public.ligacao_meus_vinculos())
+        or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
+      )
+    )
+    or criada_por = auth.uid()
   )
   with check (true);
 
-drop policy if exists ligacoes_historico_por_equipe on public.call_sessions;
-
-create policy ligacoes_historico_por_equipe on public.call_sessions
-  as restrictive for select to authenticated
-  using (
-    (select public.ligacao_ve_tudo())
-    or atendente_ref = (select public.ligacao_minha_ref())
-    or (atendente_ref is null and agent_name in (select public.ligacao_nomes_visiveis()))
-    or (
-      atendente_ref is not null
-      and atendente_ref in (select public.gravacao_atendentes_visiveis())
-    )
-  );
-
-comment on policy ligacoes_historico_por_equipe on public.call_sessions is
-  'E039: administrador tudo; gestor a propria equipe; atendente o que e seu. Mesma equipe das gravacoes.';
+drop policy if exists ligacoes_equipe_leitura on public.call_sessions;
 
 -- ---------------------------------------------------------------------------
 -- 3. A funcao que a tela de historico chama
@@ -162,7 +235,6 @@ create or replace function public.get_call_history_with_summaries(
 )
 returns json
 language plpgsql
-security invoker
 set search_path = ''
 as $fn$
 declare
@@ -201,12 +273,12 @@ begin
 end;
 $fn$;
 
-comment on function public.get_call_history_with_summaries(integer, integer, text, text, text) is
-  'Historico da tela. SECURITY INVOKER: devolve o que a RLS de call_sessions deixa a pessoa ver.';
+comment on function public.get_call_history_with_summaries(integer, integer, text, text, text) is null;
 
 revoke all on function public.get_call_history_with_summaries(integer, integer, text, text, text) from public, anon;
 grant execute on function public.get_call_history_with_summaries(integer, integer, text, text, text) to authenticated, service_role;
 
+revoke all on function public.ligacao_meus_vinculos()          from public, anon;
 revoke all on function public.ligacao_ve_tudo()                from public, anon;
 revoke all on function public.ligacao_ve_equipe()              from public, anon;
 revoke all on function public.ligacao_minha_ref()              from public, anon;
@@ -215,3 +287,6 @@ grant execute on function public.ligacao_ve_tudo()             to authenticated,
 grant execute on function public.ligacao_ve_equipe()           to authenticated, service_role;
 grant execute on function public.ligacao_minha_ref()           to authenticated, service_role;
 grant execute on function public.ligacao_nomes_visiveis()      to authenticated, service_role;
+grant execute on function public.ligacao_meus_vinculos()       to authenticated, service_role;
+
+commit;
