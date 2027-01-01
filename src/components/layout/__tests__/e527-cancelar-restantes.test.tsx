@@ -39,7 +39,7 @@ vi.mock('@/contexts/AuthContext', () => ({
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ hasRole: () => true }) }));
 vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: () => undefined }));
 vi.mock('@/hooks/useDebouncedSearchParam', () => ({
-  useDebouncedSearchParam: () => ({ search: '', searchInput: '', setSearchInput: vi.fn(), setSearch: vi.fn(), debouncedSearch: '' }),
+  useDebouncedSearchParam: () => ({ inputValue: '', debouncedValue: '', setValue: vi.fn(), search: '', searchInput: '', setSearchInput: vi.fn(), setSearch: vi.fn(), debouncedSearch: '' }),
 }));
 vi.mock('@/components/contacts/useContatosSync', () => ({
   useContatosSync: () => ({ sincronizarComRede: vi.fn(), isSyncing: false, carregandoRede: false }),
@@ -289,6 +289,10 @@ const cancelarEConfirmar = async (titulo: string, cancelar: () => void, confirma
 
   confirmar();
   await screen.findByText(titulo);
+  await waitFor(() => {
+    const botoes = screen.getAllByRole('button').filter((b) => /^(Excluir|Remover)$/.test(b.textContent ?? ''));
+    expect(botoes.length).toBeGreaterThan(0);
+  });
   const botoes = screen.getAllByRole('button').filter((b) => /^(Excluir|Remover)$/.test(b.textContent ?? ''));
   fireEvent.click(botoes[botoes.length - 1]);
 };
