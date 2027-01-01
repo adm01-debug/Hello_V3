@@ -96,6 +96,10 @@ begin
   insert into public.agents (id, name, extension, colaborador_origem_id)
   select pg_temp.id('a_' || p), initcap(p) || ' Histtest', 'histtest-' || p, pg_temp.id('c_' || p)
     from unnest(array['ana','beto','caio','gil','edu']) p;
+  insert into public.bitrix_users (id, name, colaborador_origem_id)
+  values ('histtest-ana', 'Ana Histtest', pg_temp.id('c_ana')),
+         (pg_temp.id('a_beto')::text, 'Ana Histtest', pg_temp.id('c_ana')),
+         ('histtest-beto', 'Beto Histtest', pg_temp.id('c_beto'));
   update public.user_profiles set agent_id = pg_temp.id('a_' || p)
     from unnest(array['ana','beto','caio','gil','edu']) p where id = pg_temp.id(p);
   update public.user_profiles set colaborador_origem_id = pg_temp.id('c_ivo') where id = pg_temp.id('ivo');
@@ -155,6 +159,15 @@ begin
   perform pg_temp.cobrar('nome da equipe aparece para a gestora',
     (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000002')) h
       where (h->>'id')::uuid = pg_temp.id('s_nome')), 1::bigint);
+  perform set_config('role', 'none', true);
+
+  perform pg_temp.entrar('ana');
+  perform pg_temp.cobrar('vinculo Bitrix textual proprio',
+    'bitrix:histtest-ana' in (select public.ligacao_meus_vinculos()), true);
+  perform pg_temp.cobrar('vinculo Bitrix de outra equipe',
+    'bitrix:histtest-beto' in (select public.ligacao_meus_vinculos()), false);
+  perform pg_temp.cobrar('id Bitrix nao vira id de outro agente',
+    ('agente:' || pg_temp.id('a_beto')) in (select public.ligacao_meus_vinculos()), false);
   perform set_config('role', 'none', true);
 
   -- ---- muda a equipe no DP: a visao do gestor muda junto -----------------

@@ -57,28 +57,25 @@ as $fn$
       left join public.agents a on a.id = p.agent_id
      where p.id = auth.uid()
   ), gente as (
-    select ag.id
+    select 'agente:' || ag.id::text as ref
       from public.agents ag
      where ag.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())
     union
-    select b.id::uuid
+    select 'bitrix:' || b.id
       from public.bitrix_users b
      where b.colaborador_origem_id in (select public.gravacao_colaboradores_visiveis())
     union
-    select ag.id
+    select 'agente:' || ag.id::text
       from eu
       join public.agents ag on ag.colaborador_origem_id = eu.colaborador
      where eu.colaborador is not null
     union
-    select eu.agent_id
+    select 'agente:' || eu.agent_id::text
       from eu
      where eu.agent_id is not null
        and public.gravacao_papel() is not null
   )
-  select 'agente:' || id::text from gente
-   where public.gravacao_papel() is not null
-  union
-  select 'bitrix:' || id::text from gente
+  select ref from gente
    where public.gravacao_papel() is not null
 $fn$;
 
