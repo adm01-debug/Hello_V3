@@ -19,7 +19,10 @@ describe('Accessibility: Dashboard page (Index.tsx)', () => {
   });
 
   it('main element has aria-label', () => {
-    expect(content).toContain('aria-label="Dashboard principal"');
+    // E527: aria-label em div sem papel e proibido pelo ARIA (axe aria-prohibited-attr);
+    // o rotulo do dashboard passou para o elemento de titulo da pagina.
+    expect(content).toContain('title="Dashboard"');
+    expect(content).not.toMatch(/<div[^>]*aria-label="Dashboard principal"/);
   });
 
   it('stats section has aria-label for metrics', () => {

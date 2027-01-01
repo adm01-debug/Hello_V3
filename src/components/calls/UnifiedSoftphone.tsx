@@ -296,8 +296,8 @@ export function UnifiedSoftphone({ onCallStart, onCallEnd, onTranscript, telefon
     <TooltipProvider>
       <Card className="w-full max-w-md mx-auto overflow-hidden">
         <CardHeader className="pb-3 border-b">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex min-w-0 items-center gap-2">
               <ChannelIcon className={cn("h-5 w-5", channelColors[activeChannel])} />
               <div>
                 <CardTitle className="text-lg">Softphone</CardTitle>

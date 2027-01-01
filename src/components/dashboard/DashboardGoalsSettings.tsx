@@ -101,9 +101,6 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
             </div>)}
         </ScrollArea>
       </CardContent>
-    </Card>
-  );
-
       <AlertDialog open={!!metaAExcluir} onOpenChange={(o) => { if (!o) setMetaAExcluir(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -123,6 +120,7 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-};
-
+    </Card>
+  );
+}
 export default DashboardGoalsSettings;
