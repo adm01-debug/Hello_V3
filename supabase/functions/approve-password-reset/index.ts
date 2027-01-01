@@ -78,18 +78,30 @@ export async function handler(req: Request): Promise<Response> {
       );
     }
 
-    // Generate password reset link
-    const { data: linkData, error: linkError } = await supabase.auth.admin.generateLink({
-      type: 'recovery',
-      email: resetRequest.user_email,
-      options: {
-        redirectTo: urlResetSenha(siteUrl)
-      }
-    });
+    // AUT-4: gerar o link com `generateLink` nao ENTREGA nada — o `action_link`
+    // voltava na resposta HTTP e o pedido era marcado como aprovado sem e-mail
+    // sair. `resetPasswordForEmail` entrega por e-mail (o Auth usa o template
+    // de recuperacao); o link nunca volta no corpo da resposta.
+    const { error: envioError } = await supabase.auth.resetPasswordForEmail(
+      resetRequest.user_email,
+      { redirectTo: urlResetSenha(siteUrl) }
+    );
 
-    if (linkError) {
-      console.error('Error generating reset link:', linkError);
-      return internalErrorResponse(linkError, getCorrelationId(req), buildCorsHeaders(req), { edge: 'approve-password-reset' });
+    if (envioError) {
+      // O pedido continua `pending`: a tela mostra o erro e o admin tenta de
+      // novo. Marcar como aprovado aqui faria o painel mentir sobre a entrega.
+      // 502 com mensagem propria (o `errors.internal` do supabase-js tambem tem
+      // `.message`, entao a tela saberia exibir), sem expor o detalhe do Auth.
+      console.error('approve-password-reset: falha ao enviar o e-mail de redefinicao', envioError);
+      const correlationId = getCorrelationId(req);
+      return new Response(
+        JSON.stringify({
+          code: 'EMAIL_NAO_ENVIADO',
+          message: 'Nao foi possivel enviar o e-mail de redefinicao. O pedido continua pendente; tente de novo.',
+          correlation_id: correlationId,
+        }),
+        { status: 502, headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json', 'x-correlation-id': correlationId } }
+      );
     }
 
     // Update request status
@@ -124,7 +136,7 @@ export async function handler(req: Request): Promise<Response> {
     return new Response(
       JSON.stringify({
         success: true,
-        message: 'Pedido aprovado e link de redefinição gerado'
+        message: 'Pedido aprovado e e-mail de redefinição enviado'
       }),
       { headers: { ...buildCorsHeaders(req), 'Content-Type': 'application/json' } }
     );

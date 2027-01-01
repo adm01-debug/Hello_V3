@@ -36,7 +36,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `analyze-live-utterance` | — | autenticado | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 285 |
 | `analyze-sentiment` | `Deno.serve`, e nao o `serve` do std: o teste de acesso pega o handler por `capturarHandler`. | autenticado | — | sim | sim | src 1 / mig 0 / edge 0 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 139 |
 | `analyze-talk-ratio` | — | publico | — | sim | — | src 3 / mig 0 / edge 0 / e2e 0 | — | 181 |
-| `approve-password-reset` | — | publico | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `APP_SITE_URL` | 138 |
+| `approve-password-reset` | — | publico | — | sim | — | src 1 / mig 0 / edge 0 / e2e 0 | `APP_SITE_URL` | 150 |
 | `auto-scorecard` | Auto-Scorecard — Gera scorecard automático via IA para chamadas com resumo | publico | — | sim | sim | src 0 / mig 2 / edge 3 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 283 |
 | `chat-widget-session` | — | publico | — | sim | sim | src 2 / mig 0 / edge 2 / e2e 0 | — | 253 |
 | `chatbot-respond` | — | publico | — | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | `DEEPSEEK_API_KEY`, `OPENROUTER_API_KEY` | 289 |
@@ -126,7 +126,7 @@ Conferir se está atualizado: `node scripts/inventario/gerar-catalogo-edges.mjs 
 | `voip-trunks-healthcheck` | — | header-only | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | `FAILOVER_NOTIFY_TOKEN` | 393 |
 | `voip-trunks-manage` | — | publico | — | sim | — | src 2 / mig 0 / edge 0 / e2e 0 | — | 205 |
 | `wavoip-call` | edge-stub-ok: NÃO implementa a API Wavoip — e não finge que implementa. | autenticado | — | — | — | src 1 / mig 0 / edge 0 / e2e 0 | — | 66 |
-| `webauthn-authenticate` | — | publico | — | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | `IP_API_KEY`, `WEBAUTHN_ALLOWED_ORIGINS` | 265 |
+| `webauthn-authenticate` | — | publico | — | sim | sim | src 2 / mig 0 / edge 1 / e2e 0 | `IP_API_KEY`, `WEBAUTHN_ALLOWED_ORIGINS` | 267 |
 | `webauthn-challenge` | Emite o desafio de autenticacao WebAuthn para um login SEM sessao ativa. | publico | — | sim | sim | src 2 / mig 0 / edge 0 / e2e 0 | — | 138 |
 | `webhook-handler` | — | publico | — | sim | — | src 2 / mig 0 / edge 2 / e2e 0 | — | 239 |
 | `whatsapp-inbound` | edge-public-ok — webhook do provedor de WhatsApp; autenticidade provada por HMAC | publico | — | sim | — | src 0 / mig 0 / edge 3 / e2e 0 | — | 311 |

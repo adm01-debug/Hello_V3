@@ -83,8 +83,7 @@ export async function startRegistration(options: RegistrationOptions): Promise<{
       displayName: options.userDisplayName,
     },
     pubKeyCredParams: [
-      { type: 'public-key', alg: -7 },   // ES256
-      { type: 'public-key', alg: -257 }, // RS256
+      { type: 'public-key', alg: -7 },   // ES256, a unica que a verificacao aceita (P-256)
     ],
     authenticatorSelection: {
       authenticatorAttachment: 'platform',

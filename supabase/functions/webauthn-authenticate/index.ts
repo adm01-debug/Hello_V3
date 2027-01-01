@@ -84,8 +84,10 @@ Deno.serve(async (req) => {
       throw new Error('Challenge expirado. Tente novamente.');
     }
 
+    // Lista padrao so com o dominio desta aplicacao: `https://lalamove.app`
+    // e o site de outro produto e nao tem por que aceitar passkey desta conta.
     const origensPermitidas = (Deno.env.get('WEBAUTHN_ALLOWED_ORIGINS') ??
-      'https://hello-v3.vercel.app,https://lalamove.app')
+      'https://hello-v3.vercel.app')
       .split(',')
       .map((o) => o.trim())
       .filter(Boolean);

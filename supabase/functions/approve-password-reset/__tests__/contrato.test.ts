@@ -18,7 +18,7 @@
 
 import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { capturarHandler } from "../../_shared/__tests__/capture-handler.ts";
-import { comBackendFalso } from "../../_shared/testing/backend-falso.ts";
+import { comBackendFalso, chamadasDe, type Registro } from "../../_shared/testing/backend-falso.ts";
 import {
   INVALID_JSON_CODE,
   INVALID_JSON_MESSAGE,
@@ -210,4 +210,66 @@ Deno.test("approve-password-reset (handler): corpo ausente devolve 400 INVALID_J
   const res = await chamar();
   assertEquals(res.status, 400);
   assertEquals((await res.json()).code, INVALID_JSON_CODE);
+});
+// ---------------------------------------------------------------------------
+// AUT-4: o pedido aprovado tem de ENTREGAR o e-mail.
+//
+// Antes so `admin.generateLink({type:'recovery'})` rodava: o `action_link`
+// voltava na resposta HTTP e o pedido era marcado `approved` sem nenhum e-mail
+// sair. A prova aqui e a chamada POST /auth/v1/recover (resetPasswordForEmail),
+// que e o unico caminho que dispara o envio pelo Auth.
+// ---------------------------------------------------------------------------
+
+Deno.test("approve-password-reset (AUT-4): aprovar envia o e-mail de redefinicao (POST /auth/v1/recover)", async () => {
+  let registro: Registro[] = [];
+  const res = await comBackendFalso(CENARIO, (r) => {
+    registro = r;
+    return handler(
+      new Request(URL_FN, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: "Bearer token-de-teste" },
+        body: JSON.stringify(VALIDO),
+      }),
+    ) as Promise<Response>;
+  });
+
+  assertEquals(res.status, 200);
+  const envio = chamadasDe(registro, "/auth/v1/recover");
+  assertEquals(envio.length, 1, "resetPasswordForEmail nao foi chamado (nenhum e-mail sairia)");
+  assertEquals(envio[0].metodo, "POST");
+  assertEquals(JSON.parse(envio[0].corpo ?? "{}").email, "alvo@exemplo.com");
+});
+
+Deno.test("approve-password-reset (AUT-4): o link de redefinicao nao volta mais no corpo da resposta", async () => {
+  const res = await chamar(VALIDO);
+  assertEquals(res.status, 200);
+  const corpo = await res.json();
+  assertEquals(JSON.stringify(corpo).includes("action_link"), false);
+  assertEquals(JSON.stringify(corpo).includes("token_hash"), false);
+});
+
+Deno.test("approve-password-reset (AUT-4): se o envio falha, nao marca aprovado e responde 502 EMAIL_NAO_ENVIADO", async () => {
+  let registro: Registro[] = [];
+  const res = await comBackendFalso(
+    { ...CENARIO, falhas: [{ contem: "/auth/v1/recover", status: 500, body: { error_code: "unexpected_failure" } }] },
+    (r) => {
+      registro = r;
+      return handler(
+        new Request(URL_FN, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: "Bearer token-de-teste" },
+          body: JSON.stringify(VALIDO),
+        }),
+      ) as Promise<Response>;
+    },
+  );
+
+  assertEquals(res.status, 502);
+  const corpo = await res.json();
+  assertEquals(corpo.code, "EMAIL_NAO_ENVIADO");
+  // O pedido tem de continuar `pending` para o admin tentar de novo.
+  const marcarAprovado = registro.filter(
+    (r) => r.metodo === "PATCH" && (r.corpo ?? "").includes('"approved"'),
+  );
+  assertEquals(marcarAprovado.length, 0, "pedido foi marcado aprovado mesmo sem e-mail enviado");
 });

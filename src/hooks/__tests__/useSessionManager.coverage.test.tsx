@@ -103,6 +103,30 @@ describe('useSessionManager', () => {
     }));
   });
 
+  it('AUT-5: encerrar outras sessoes pede ao Auth para derrubar os outros navegadores na hora', async () => {
+    signOutMock.mockClear();
+    const { result } = renderHook(() => useSessionManager());
+    await waitFor(() => expect(result.current.currentSessionId).toBe('sess1'));
+    await act(async () => { await result.current.revokeAllOtherSessions(); });
+    // Vai primeiro pelo GoTrue: sem isso o outro navegador so cai no proximo refresh (ate 1 hora).
+    expect(signOutMock).toHaveBeenCalledWith({ scope: 'others' });
+    const { toast } = await import('sonner');
+    expect(toast.success).toHaveBeenCalledWith('1 sessão encerrada', expect.objectContaining({
+      description: 'Os outros aparelhos foram desconectados.',
+    }));
+  });
+
+  it('AUT-5: se o Auth falhar, ainda apaga as linhas para o outro aparelho cair no proximo acesso', async () => {
+    signOutMock.mockResolvedValueOnce({ error: { message: 'network' } });
+    const { result } = renderHook(() => useSessionManager());
+    await waitFor(() => expect(result.current.currentSessionId).toBe('sess1'));
+    await act(async () => { await result.current.revokeAllOtherSessions(); });
+    const { toast } = await import('sonner');
+    expect(toast.success).toHaveBeenCalledWith('1 sessão encerrada', expect.objectContaining({
+      description: expect.stringContaining('próximo acesso'),
+    }));
+  });
+
   it('refreshes sessions on demand', async () => {
     const { result } = renderHook(() => useSessionManager());
     await waitFor(() => expect(result.current.isLoading).toBe(false));
