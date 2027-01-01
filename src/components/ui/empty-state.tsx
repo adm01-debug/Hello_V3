@@ -191,7 +191,7 @@ const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
           )}
           {hint && (
             <p className={cn(
-              "text-muted-foreground/80",
+              "text-muted-foreground",
               size === "sm" ? "text-[11px]" : "text-xs"
             )}>
               {hint}

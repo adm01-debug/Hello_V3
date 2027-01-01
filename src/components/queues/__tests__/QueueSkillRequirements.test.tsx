@@ -46,6 +46,12 @@ describe('QueueSkillRequirements', () => {
     expect(screen.getByText('Ingles')).toBeInTheDocument();
     expect(screen.getByText(/proficiencia minima 4\/5/)).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText('Remover requisito de Ingles'));
+    expect(onRemove).not.toHaveBeenCalled();
+    expect(screen.getByRole('alertdialog')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(onRemove).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByLabelText('Remover requisito de Ingles'));
+    fireEvent.click(screen.getByRole('button', { name: 'Remover' }));
     expect(onRemove).toHaveBeenCalledWith('r1');
   });
 

@@ -12,7 +12,7 @@ const badgeVariants = cva(
         // Core variants — neon enhanced
         default: "border-transparent bg-primary text-primary-foreground hover:bg-primary/80 shadow-[0_0_8px_hsl(var(--primary)/0.2)]",
         secondary: "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80 shadow-[0_0_8px_hsl(var(--destructive)/0.2)]",
+        destructive: "border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80 shadow-[0_0_8px_hsl(var(--destructive)/0.2)] dark:bg-[hsl(350_85%_37%)]",
         outline: "text-foreground border-border/50",
         
         // Semantic variants

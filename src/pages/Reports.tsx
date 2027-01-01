@@ -103,7 +103,7 @@ import { usePageTitle } from '@/hooks/usePageTitle';
         
         <div className="flex items-center gap-3">
           <Select value={period} onValueChange={(value) => setPeriod(value as ReportPeriod)}>
-            <SelectTrigger className="w-[180px]">
+            <SelectTrigger aria-label="Período do relatório" className="w-[180px]">
               <Calendar className="mr-2 h-4 w-4" />
               <SelectValue placeholder="Período" />
             </SelectTrigger>

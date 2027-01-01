@@ -15,6 +15,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import { useSavedFilters } from '@/hooks/useSavedFilters';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog';
 
 interface Props<T> {
   entityType: string;
@@ -32,6 +33,7 @@ export const SavedFiltersBar = <T,>({ entityType, current, onApply }: Props<T>) 
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [name, setName] = useState('');
   const [makeDefault, setMakeDefault] = useState(false);
+  const [filterToDelete, setFilterToDelete] = useState<{ id: string; name: string } | null>(null);
   const appliedDefault = useRef(false);
 
   useEffect(() => {
@@ -96,7 +98,7 @@ export const SavedFiltersBar = <T,>({ entityType, current, onApply }: Props<T>) 
             size="icon"
             className="h-7 w-7 rounded-l-none border-l-0"
             aria-label={`Remover filtro ${preset.name}`}
-            onClick={() => void deleteFilter(preset.id)}
+            onClick={() => setFilterToDelete({ id: preset.id, name: preset.name })}
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           </Button>
@@ -150,6 +152,22 @@ export const SavedFiltersBar = <T,>({ entityType, current, onApply }: Props<T>) 
         </DialogContent>
       </Dialog>
 
+      <AlertDialog open={filterToDelete !== null} onOpenChange={(open) => { if (!open) setFilterToDelete(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remover filtro salvo?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O filtro &quot;{filterToDelete?.name}&quot; será removido da sua lista de filtros salvos.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction className="h-9" onClick={() => { if (filterToDelete) void deleteFilter(filterToDelete.id); setFilterToDelete(null); }}>
+              Remover
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       {error ? (
         <p role="alert" className="text-xs text-destructive">
           {error}
@@ -158,3 +176,4 @@ export const SavedFiltersBar = <T,>({ entityType, current, onApply }: Props<T>) 
     </div>
   );
 };
+
