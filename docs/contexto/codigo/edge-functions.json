@@ -319,7 +319,7 @@
    "nome": "approve-password-reset",
    "entrada": "supabase/functions/approve-password-reset/index.ts",
    "arquivos": 2,
-   "linhas": 181,
+   "linhas": 193,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3549,7 +3549,7 @@
    "nome": "webauthn-authenticate",
    "entrada": "supabase/functions/webauthn-authenticate/index.ts",
    "arquivos": 2,
-   "linhas": 438,
+   "linhas": 517,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
@@ -3568,8 +3568,7 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "hello-v3.vercel.app",
-    "lalamove.app"
+    "hello-v3.vercel.app"
    ],
    "usa_shared": [
     "acesso-login.ts",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5781609e6f14af424f2df8b228af8c753f09aff0",
+  "commit": "13240852235a15aeccc026ec6694a52cc7c75220",
   "branch": "main",
-  "data_commit": "2027-01-01T07:23:20-03:00",
+  "data_commit": "2027-01-01T08:52:44-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "1324085",
+    "data": "2027-01-01",
+    "assunto": "fix(auth): passkey aceita a assinatura real do aparelho (E195/AUT-3) (#1097)"
+   },
    {
     "sha": "5781609",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "f30a668",
     "data": "2026-12-31",
     "assunto": "fix(supervisor): tendencia do dia por hora e escolha dos sons de alerta (#1079)"
-   },
-   {
-    "sha": "906b6b4",
-    "data": "2026-12-31",
-    "assunto": "feat(retornos): aviso no cabecalho quando chega a hora de ligar de volta (#1080)"
    }
   ],
-  "arquivos_mudados_7d": 1029,
+  "arquivos_mudados_7d": 1034,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "pasta": "src/components/admin",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/compliance",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/pages/Recordings.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2607,
+  "arquivos_total": 2609,
   "arquivos_codigo": 1790,
-  "linhas_codigo": 238226,
+  "linhas_codigo": 238535,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -432,7 +432,7 @@
   },
   "src/hooks": {
    "arquivos": 416,
-   "linhas": 54908
+   "linhas": 54946
   },
   "src/integrations": {
    "arquivos": 4,
@@ -440,7 +440,7 @@
   },
   "src/lib": {
    "arquivos": 195,
-   "linhas": 22037
+   "linhas": 22036
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -460,7 +460,7 @@
   },
   "supabase/functions": {
    "arquivos": 447,
-   "linhas": 53723
+   "linhas": 53995
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -586,7 +586,7 @@
   "console_log": 200,
   "ts_ignore": 0,
   "eslint_disable": 1,
-  "todos": 6,
+  "todos": 7,
   "arquivos_acima_500_linhas": 10
  },
  "todos": [
@@ -619,6 +619,12 @@
    "linha": 87,
    "tipo": "TODO",
    "texto": "o texto do documento fornecido em português. Preserve quebras de linha. Sem comentários.' },"
+  },
+  {
+   "arquivo": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
+   "linha": 189,
+   "tipo": "TODO",
+   "texto": "login por passkey de aparelho"
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

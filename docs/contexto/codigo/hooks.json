@@ -4423,7 +4423,7 @@
    "hooks_exportados": [
     "useSessionManager"
    ],
-   "linhas": 281,
+   "linhas": 295,
    "dominio": "hooks",
    "tabelas": [
     "active_sessions"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5781609e6f14af424f2df8b228af8c753f09aff0",
+  "sha": "13240852235a15aeccc026ec6694a52cc7c75220",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2027-01-01 10:23 UTC",
-  "files_total": 2654,
-  "code_files": 2364,
-  "code_lines": 295868
+  "generated_at": "2027-01-01 11:53 UTC",
+  "files_total": 2656,
+  "code_files": 2366,
+  "code_lines": 296212
  },
  "version": "1.3.2",
- "facts_hash": "cfcf3ab8e687c4d5",
+ "facts_hash": "320d628a552cf348",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -221,7 +221,7 @@
   "languages": {
    ".ts": 927,
    ".tsx": 800,
-   ".sql": 573,
+   ".sql": 575,
    ".mjs": 53,
    ".py": 9,
    ".js": 2
@@ -35587,6 +35587,8 @@
    "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
    "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
+   "supabase/voltas/20270101_e195_aut3_passkey.sql",
+   "supabase/voltas/20270101_e195_aut4_email_reset.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -48142,7 +48144,7 @@
   {
    "module": "src/hooks",
    "files": 416,
-   "lines": 54908,
+   "lines": 54946,
    "tables": [
     "account_journey_history",
     "accounts",
@@ -48471,7 +48473,7 @@
   {
    "module": "src/lib",
    "files": 195,
-   "lines": 22037,
+   "lines": 22036,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48883,7 +48885,7 @@
   {
    "module": "supabase/functions",
    "files": 447,
-   "lines": 53723,
+   "lines": 53995,
    "tables": [
     "accounts",
     "agent_goals",
@@ -49329,8 +49331,8 @@
   },
   {
    "module": "supabase/voltas",
-   "files": 31,
-   "lines": 1408,
+   "files": 33,
+   "lines": 1443,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49367,7 +49369,9 @@
     "supabase/voltas/20261230_sessao_revogada_de_verdade.sql",
     "supabase/voltas/20261231163000_dnc_confere_normalizado.sql",
     "supabase/voltas/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
-    "supabase/voltas/20261231_rh_espelho_so_gestao.sql"
+    "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
+    "supabase/voltas/20270101_e195_aut3_passkey.sql",
+    "supabase/voltas/20270101_e195_aut4_email_reset.sql"
    ]
   },
   {
@@ -58315,6 +58319,10 @@
    },
    {
     "file": "supabase/functions/webauthn-authenticate/verify.ts",
+    "msg": "assinatura nao esta em DER"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/verify.ts",
     "msg": "authenticatorData truncado"
    },
    {
@@ -58339,6 +58347,18 @@
    },
    {
     "file": "supabase/functions/webauthn-authenticate/verify.ts",
+    "msg": "inteiro da assinatura ausente"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/verify.ts",
+    "msg": "inteiro da assinatura maior que P-256"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/verify.ts",
+    "msg": "inteiro da assinatura truncado"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/verify.ts",
     "msg": "origem malformada: ${origem}"
    },
    {
@@ -58352,6 +58372,18 @@
    {
     "file": "supabase/functions/webauthn-authenticate/verify.ts",
     "msg": "rpIdHash nao corresponde"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/verify.ts",
+    "msg": "sobra dado na assinatura"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/verify.ts",
+    "msg": "tamanho da assinatura ilegivel"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/verify.ts",
+    "msg": "tamanho da assinatura nao confere"
    },
    {
     "file": "supabase/functions/webauthn-authenticate/verify.ts",
@@ -69879,6 +69911,11 @@
     "value": "\"runtime sem UDP (Deno.listenDatagram indisponivel)\""
    },
    {
+    "file": "supabase/functions/webauthn-authenticate/verify.ts",
+    "name": "TAMANHO_HALVE",
+    "value": "32"
+   },
+   {
     "file": "supabase/functions/whatsapp-inbound/hmac_test.ts",
     "name": "SEGREDO",
     "value": "'segredo'"
@@ -72983,12 +73020,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/lib/webauthn/webauthn-utils.ts",
-    "field": "type",
-    "value": "public-key",
-    "kind": "escreve"
-   },
-   {
     "file": "src/pages/BlfBoard.tsx",
     "field": "state",
     "value": "all",
@@ -74304,12 +74335,6 @@
    },
    {
     "file": "supabase/functions/approve-password-reset/index.ts",
-    "field": "type",
-    "value": "recovery",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/approve-password-reset/index.ts",
     "field": "status",
     "value": "approved",
     "kind": "escreve"
@@ -75567,6 +75592,12 @@
     "field": "status",
     "value": "inactive",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/voltas/20270101_e195_aut4_email_reset.sql",
+    "field": "type",
+    "value": "recovery",
+    "kind": "escreve"
    }
   ],
   "calc_fns": [
@@ -84681,6 +84712,14 @@
    {
     "file": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
     "name": "revokes all other sessions"
+   },
+   {
+    "file": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
+    "name": "AUT-5: encerrar outras sessoes pede ao Auth para derrubar os outros navegadores na hora"
+   },
+   {
+    "file": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
+    "name": "AUT-5: se o Auth falhar, ainda apaga as linhas para o outro aparelho cair no proximo acesso"
    },
    {
     "file": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
@@ -94787,6 +94826,18 @@
     "name": "approve-password-reset (handler): corpo ausente devolve 400 INVALID_JSON"
    },
    {
+    "file": "supabase/functions/approve-password-reset/__tests__/contrato.test.ts",
+    "name": "approve-password-reset (AUT-4): aprovar envia o e-mail de redefinicao (POST /auth/v1/recover)"
+   },
+   {
+    "file": "supabase/functions/approve-password-reset/__tests__/contrato.test.ts",
+    "name": "approve-password-reset (AUT-4): o link de redefinicao nao volta mais no corpo da resposta"
+   },
+   {
+    "file": "supabase/functions/approve-password-reset/__tests__/contrato.test.ts",
+    "name": "approve-password-reset (AUT-4): se o envio falha, nao marca aprovado e responde 502 EMAIL_NAO_ENVIADO"
+   },
+   {
     "file": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
     "name": "approve-password-reset: pedido inexistente"
    },
@@ -98861,6 +98912,22 @@
    {
     "file": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
     "name": "verify: chave publica ilegivel e rejeitada"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
+    "name": "verify: assinatura em DER, como o aparelho real manda, e aceita"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
+    "name": "verify: assinatura em DER de outra chave e rejeitada"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
+    "name": "derParaCru: assinatura que nao e DER e recusada"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
+    "name": "derParaCru: zero de sinal e tamanho menor que 32 sao normalizados"
    },
    {
     "file": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
@@ -115013,9 +115080,6 @@
      "inbound": [
       "escreve:supabase/functions/analyze-call/analyze-call_test.ts"
      ],
-     "recovery": [
-      "escreve:supabase/functions/approve-password-reset/index.ts"
-     ],
      "json_object": [
       "escreve:supabase/functions/auto-scorecard/index.ts",
       "escreve:supabase/functions/detect-key-moments/index.ts",
@@ -115084,6 +115148,9 @@
      ],
      "image": [
       "escreve:supabase/functions/whatsapp-inbound/schema_test.ts"
+     ],
+     "recovery": [
+      "escreve:supabase/voltas/20270101_e195_aut4_email_reset.sql"
      ]
     },
     "state": {
@@ -142581,7 +142648,7 @@
   },
   "src/hooks/useSessionManager.ts": {
    "path": "src/hooks/useSessionManager.ts",
-   "lines": 281,
+   "lines": 295,
    "exports": [
     "function useSessionManager"
    ],
@@ -147353,7 +147420,7 @@
   },
   "src/hooks/__tests__/useSessionManager.coverage.test.tsx": {
    "path": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
-   "lines": 150,
+   "lines": 174,
    "is_test": true,
    "tests": [
     "useSessionManager",
@@ -147361,6 +147428,8 @@
     "revokes a non-current session",
     "revokes the current session and signs out",
     "revokes all other sessions",
+    "AUT-5: encerrar outras sessoes pede ao Auth para derrubar os outros navegadores na hora",
+    "AUT-5: se o Auth falhar, ainda apaga as linhas para o outro aparelho cair no proximo acesso",
     "refreshes sessions on demand",
     "triggers session refresh when near expiry via interval",
     "returns null behavior when there is no user",
@@ -153415,7 +153484,7 @@
   },
   "src/lib/webauthn/webauthn-utils.ts": {
    "path": "src/lib/webauthn/webauthn-utils.ts",
-   "lines": 159,
+   "lines": 158,
    "exports": [
     "function generateChallenge",
     "function bufferToBase64Url",
@@ -153432,11 +153501,6 @@
     "Failed to get credential"
    ],
    "status_values": [
-    {
-     "field": "type",
-     "value": "public-key",
-     "kind": "escreve"
-    },
     {
      "field": "type",
      "value": "public-key",
@@ -160891,7 +160955,7 @@
   },
   "supabase/functions/approve-password-reset/index.ts": {
    "path": "supabase/functions/approve-password-reset/index.ts",
-   "lines": 138,
+   "lines": 150,
    "exports": [
     "function handler"
    ],
@@ -160926,11 +160990,6 @@
     {
      "field": "status",
      "value": "expired",
-     "kind": "escreve"
-    },
-    {
-     "field": "type",
-     "value": "recovery",
      "kind": "escreve"
     },
     {
@@ -160971,7 +161030,7 @@
   },
   "supabase/functions/approve-password-reset/__tests__/contrato.test.ts": {
    "path": "supabase/functions/approve-password-reset/__tests__/contrato.test.ts",
-   "lines": 214,
+   "lines": 276,
    "is_test": true,
    "rule_comments": [
     "// A validacao acontece em index.ts:58 (`validateBody` com",
@@ -160994,7 +161053,10 @@
     "approve-password-reset (handler): action acima de 20 caracteres devolve 422",
     "approve-password-reset (handler): corpo nao-objeto devolve 422 em _body",
     "approve-password-reset (handler): corpo nao-JSON devolve 400 INVALID_JSON, nao 500",
-    "approve-password-reset (handler): corpo ausente devolve 400 INVALID_JSON"
+    "approve-password-reset (handler): corpo ausente devolve 400 INVALID_JSON",
+    "approve-password-reset (AUT-4): aprovar envia o e-mail de redefinicao (POST /auth/v1/recover)",
+    "approve-password-reset (AUT-4): o link de redefinicao nao volta mais no corpo da resposta",
+    "approve-password-reset (AUT-4): se o envio falha, nao marca aprovado e responde 502 EMAIL_NAO_ENVIADO"
    ],
    "uses_service_role": true
   },
@@ -169056,7 +169118,7 @@
   },
   "supabase/functions/webauthn-authenticate/index.ts": {
    "path": "supabase/functions/webauthn-authenticate/index.ts",
-   "lines": 265,
+   "lines": 267,
    "tables": [
     {
      "table": "user_passkeys",
@@ -169136,28 +169198,42 @@
   },
   "supabase/functions/webauthn-authenticate/verify.ts": {
    "path": "supabase/functions/webauthn-authenticate/verify.ts",
-   "lines": 173,
+   "lines": 250,
    "exports": [
     "class WebAuthnError",
     "function base64UrlToBytes",
     "interface AssertionInput",
     "interface AssertionResultado",
-    "function verificarAssercao"
+    "function verificarAssercao",
+    "function derParaCru"
    ],
    "errors": [
     "assinatura invalida",
+    "assinatura nao esta em DER",
     "authenticatorData truncado",
     "chave publica ilegivel",
     "chave publica nao e P-256/SPKI",
     "chave publica vazia",
     "clientDataJSON invalido",
     "desafio nao corresponde",
+    "inteiro da assinatura ausente",
+    "inteiro da assinatura maior que P-256",
+    "inteiro da assinatura truncado",
     "origem malformada: ${origem}",
     "origem nao permitida: ${origem}",
     "presenca do usuario nao confirmada",
     "rpIdHash nao corresponde",
+    "sobra dado na assinatura",
+    "tamanho da assinatura ilegivel",
+    "tamanho da assinatura nao confere",
     "tipo de cerimonia inesperado: ${clientData.type}",
     "verificacao do usuario nao confirmada"
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_HALVE",
+     "value": "32"
+    }
    ],
    "rule_comments": [
     "* Antes desta correcao a edge apenas conferia se o `credential_id` existia",
@@ -169250,7 +169326,7 @@
   },
   "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts": {
    "path": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
-   "lines": 189,
+   "lines": 308,
    "is_test": true,
    "params": [
     {
@@ -169272,6 +169348,10 @@
     "verify: tipo de cerimonia errado e rejeitado",
     "verify: authenticatorData truncado e rejeitado",
     "verify: chave publica ilegivel e rejeitada",
+    "verify: assinatura em DER, como o aparelho real manda, e aceita",
+    "verify: assinatura em DER de outra chave e rejeitada",
+    "derParaCru: assinatura que nao e DER e recusada",
+    "derParaCru: zero de sinal e tamanho menor que 32 sao normalizados",
     "verify: base64url decodifica corretamente"
    ]
   },
@@ -172907,6 +172987,21 @@
    "path": "supabase/voltas/20261231_rh_espelho_so_gestao.sql",
    "lines": 10
   },
+  "supabase/voltas/20270101_e195_aut3_passkey.sql": {
+   "path": "supabase/voltas/20270101_e195_aut3_passkey.sql",
+   "lines": 16
+  },
+  "supabase/voltas/20270101_e195_aut4_email_reset.sql": {
+   "path": "supabase/voltas/20270101_e195_aut4_email_reset.sql",
+   "lines": 19,
+   "status_values": [
+    {
+     "field": "type",
+     "value": "recovery",
+     "kind": "escreve"
+    }
+   ]
+  },
   "tests/e2e/auth.spec.ts": {
    "path": "tests/e2e/auth.spec.ts",
    "lines": 49,
@@ -173214,10 +173309,29 @@
   }
  },
  "git": {
-  "sha": "5781609e6f14af424f2df8b228af8c753f09aff0",
+  "sha": "13240852235a15aeccc026ec6694a52cc7c75220",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "1324085",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(auth): passkey aceita a assinatura real do aparelho (E195/AUT-3) (#1097)",
+    "files": [
+     "docs/edge-functions/README.md",
+     "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
+     "src/hooks/useSessionManager.ts",
+     "src/lib/webauthn/webauthn-utils.ts",
+     "supabase/functions/approve-password-reset/__tests__/contrato.test.ts",
+     "supabase/functions/approve-password-reset/index.ts",
+     "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
+     "supabase/functions/webauthn-authenticate/index.ts",
+     "supabase/functions/webauthn-authenticate/verify.ts",
+     "supabase/voltas/20270101_e195_aut3_passkey.sql",
+     "supabase/voltas/20270101_e195_aut4_email_reset.sql"
+    ]
+   },
    {
     "sha": "5781609",
     "date": "2027-01-01",
@@ -173771,26 +173885,24 @@
      "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
      "src/hooks/usePredictiveDialer.ts"
     ]
-   },
-   {
-    "sha": "c3765f6",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(chamadas): transferir volta a listar os colegas e seus ramais (#1073)",
-    "files": [
-     "src/components/calls/TransferCallDialog.tsx",
-     "src/components/calls/__tests__/TransferCallDialog.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/edge-functions/README.md",
+    4
+   ],
+   [
+    "supabase/functions/webauthn-authenticate/index.ts",
     3
    ],
    [
     "src/components/gamification/GamificationDashboard.tsx",
     3
+   ],
+   [
+    "supabase/functions/approve-password-reset/index.ts",
+    2
    ],
    [
     "src/components/layout/AppSidebar.tsx",
@@ -173818,10 +173930,6 @@
    ],
    [
     "supabase/functions/login-attempt/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/webauthn-authenticate/index.ts",
     2
    ],
    [
@@ -173858,10 +173966,6 @@
    ],
    [
     "supabase/functions/auto-scorecard/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/chatbot-respond/index.ts",
     2
    ]
   ]

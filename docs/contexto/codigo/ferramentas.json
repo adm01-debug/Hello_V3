@@ -4,7 +4,7 @@
  "stack": {
   "linguagens": [
    "TypeScript (1727)",
-   "SQL (573)",
+   "SQL (575)",
    "Markdown (190)",
    "JavaScript (55)",
    "JSON (16)",
@@ -937,10 +937,6 @@
    },
    {
     "host": "hook.site",
-    "arquivos": 1
-   },
-   {
-    "host": "lalamove.app",
     "arquivos": 1
    },
    {

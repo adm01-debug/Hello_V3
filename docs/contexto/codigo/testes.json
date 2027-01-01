@@ -2455,11 +2455,11 @@
   {
    "arquivo": "src/hooks/__tests__/useSessionManager.coverage.test.tsx",
    "tipo": "unit",
-   "linhas": 150,
+   "linhas": 174,
    "testa": [
     "src/hooks/useSessionManager.ts"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useShifts.coverage.test.tsx",
@@ -4822,14 +4822,14 @@
   {
    "arquivo": "supabase/functions/approve-password-reset/__tests__/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 214,
+   "linhas": 276,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/numeric-body-schemas.ts",
     "supabase/functions/_shared/testing/backend-falso.ts",
     "supabase/functions/approve-password-reset/index.ts"
    ],
-   "casos": 14
+   "casos": 17
   },
   {
    "arquivo": "supabase/functions/approve-password-reset/__tests__/index.test.ts",
@@ -6100,11 +6100,11 @@
   {
    "arquivo": "supabase/functions/webauthn-authenticate/__tests__/verify.test.ts",
    "tipo": "unit",
-   "linhas": 189,
+   "linhas": 308,
    "testa": [
     "supabase/functions/webauthn-authenticate/verify.ts"
    ],
-   "casos": 9
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/webauthn-challenge/__tests__/contrato.test.ts",

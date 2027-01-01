@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5781609e6f14af424f2df8b228af8c753f09aff0` (2027-01-01T07:23:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `13240852235a15aeccc026ec6694a52cc7c75220` (2027-01-01T08:52:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1727), SQL (573), Markdown (190), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
+- linguagens: TypeScript (1727), SQL (575), Markdown (190), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2607 |
+| arquivos_total | 2609 |
 | arquivos_codigo | 1790 |
-| linhas_codigo | 238226 |
+| linhas_codigo | 238535 |
 | rotas | 110 |
 | rotas_http_backend | 11 |
 | vistas_por_id | 0 |
@@ -403,21 +403,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15259 nós · 38105 arestas · 1367 comunidades · grafo do commit `5781609e`
-- comunidades maiores: comBackendFalso (346), lucide-react (308), buildCorsHeaders (300), vitest (278), safe-date.ts (208), react (204), cn (195), usePageTitle (149), ref_https (143), 5. Em uso por rota (140), badge.tsx (128), usePageTitle.ts (126)
+- 15264 nós · 38116 arestas · 1286 comunidades · grafo do commit `13240852`
+- comunidades maiores: comBackendFalso (363), vitest (356), lucide-react (351), supabase/client.ts (325), buildCorsHeaders (284), cn (269), usePageTitle (244), react (224), traceHeaders (206), @tanstack/react-query (180), ref_https (149), safe-date.ts (138)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), chaveServico() (supabase/functions/_shared/chaves.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (59)
-- docs/edge-functions/README.md (45)
+- docs/edge-functions/README.md (46)
 - supabase/migrations/manifest.json (31)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (12)
 - package.json (12)
-- src/integrations/supabase/types.ts (11)
+- src/integrations/supabase/types.ts (10)
 - src/pages/Recordings.tsx (10)
 - .env.example (9)
 - bun.lock (9)
@@ -474,6 +474,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `1324085` fix(auth): passkey aceita a assinatura real do aparelho (E195/AUT-3) (#1097)
 - 2027-01-01 `5781609` fix(permissoes): separador fora do uuid e conferencia de linhas gravadas (E196/AUTZ-4) (#1100)
 - 2027-01-01 `3d978a1` fix(a11y): fechamento da E527, contraste, foco, celular e confirmacao de exclusao (#1099)
 - 2027-01-01 `cda64b5` test(e424): cobre consentimento, adiamento, falha e concorrencia na fila da campanha (#1098)
@@ -488,7 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `3dd2f1e` feat(gamificacao): gestor direto e administrador dao e tiram medalha na tela (#1088)
 - 2026-12-31 `f1bf19d` fix(cadastro): criar conta vira pedido de acesso ao administrador (#1086)
 - 2026-12-31 `e9c6014` docs(auditoria): corrige para que servia o webhook de seguranca (#1084)
-- 2026-12-31 `54d86f3` fix(seguranca): lista de decisoes volta ao relatorio (#1085)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

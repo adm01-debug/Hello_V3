@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5781609e6f` · branch `main` · 2027-01-01 10:23 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1324085223` · branch `main` · 2027-01-01 11:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1191,7 +1191,7 @@ _nenhum mapa explícito encontrado — transições só existem implicitamente n
 | `type` | `queue` | escreve | `src/pages/CallFlowDesigner.tsx` |
 | `type` | `react-component` | escreve | `src/components/error-boundary/ErrorBoundary.tsx` |
 | `type` | `recommendation` | escreve | `src/hooks/useVoipDiagnosticVoiceQA.ts`<br>`supabase/functions/voip-diagnostic-voice-qa/index.ts` |
-| `type` | `recovery` | escreve | `supabase/functions/approve-password-reset/index.ts` |
+| `type` | `recovery` | escreve | `supabase/voltas/20270101_e195_aut4_email_reset.sql` |
 | `type` | `registration` | escreve | `src/hooks/useWebAuthn.ts` |
 | `type` | `remote-inbound-rtp` | compara | `src/hooks/useCallMediaInfo.ts`<br>`src/hooks/useVoipQualityMonitor.ts` |
 | `type` | `ring_group` | escreve | `src/pages/CallFlowDesigner.tsx` |
@@ -2606,6 +2606,7 @@ _nenhum item encontrado_
 | `EFFECTIVENESS_WINDOW_MS` | `2` | `supabase/functions/voip-recommendation-insights/index.ts` |
 | `BASELINE_DAYS` | `7` | `supabase/functions/voip-recommendation-simulate/index.ts` |
 | `MOTIVO_SEM_UDP` | `"runtime sem UDP (Deno.listenDatagram indisponivel)"` | `supabase/functions/voip-trunks-healthcheck/index.ts` |
+| `TAMANHO_HALVE` | `32` | `supabase/functions/webauthn-authenticate/verify.ts` |
 | `SEGREDO` | `'segredo'` | `supabase/functions/whatsapp-inbound/hmac_test.ts` |
 
 ### H.2 Prazos, expirações e janelas de tempo
@@ -3259,7 +3260,7 @@ _nenhum item encontrado_
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
 | Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
-| … +306 linhas — lista completa em `context.json` | |
+| … +313 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3315,7 +3316,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5595 testes em 657 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5604 testes em 657 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3373,6 +3374,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useClientErrors.test.tsx` | 17 | clientErrorTypeLabel · traduz os tipos conhecidos · tipo desconhecido aparece cru · useClientErrors … |
 | `src/hooks/__tests__/useExtensionsAdmin.test.tsx` | 17 | useExtensionsAdmin · sem filtro devolve todos os ramais · repassa o estado de carregamento · estatisticas separam online, sem trunk e media de saude … |
 | `src/lib/__tests__/softphone-utils.test.ts` | 17 | formatCallDuration · formats 0 seconds · formats under a minute · formats exact minutes … |
+| `supabase/functions/approve-password-reset/__tests__/contrato.test.ts` | 17 | approve-password-reset: payload valido passa no schema · approve-password-reset (handler): payload valido aprova e responde 200 · approve-password-reset: schema nao tem campo obrigatorio (os dois sao optional) · approve-password-reset (handler): corpo vazio nao e 422, e o 400 BAD_REQUEST de index.ts:63 … |
 | `src/hooks/__tests__/useLDAPSync.test.tsx` | 16 | useLDAPSync · comeca carregando e monta com a configuracao padrao · hidrata a configuracao e o historico da edge · nunca expoe a senha guardada no Vault … |
 | `src/hooks/__tests__/useLoginLockout.test.ts` | 16 | useLoginLockout · check_login_lockout RPC · returns unlocked for unknown email · returns locked after 5 failed attempts … |
 | `src/hooks/__tests__/useRecordings.coverage.test.tsx` | 16 | useRecordings (view gravacoes_lista) · lê a view sem filtro de papel e busca no banco, não só no que está na tela · resposta atrasada de uma busca antiga não substitui a atual · traz telefone, cliente, atendente, data, duração e origem, inclusive sem áudio … |
@@ -3409,7 +3411,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/webhook-health-utils.test.ts` | 14 | ratioColor · retorna muted quando attempts=0 · classifica faixas por ratio · aggregateEndpoints … |
 | `src/lib/notifications/__tests__/index.coverage.test.ts` | 14 | notifications · sendNotification · returns success when edge function succeeds · returns error when edge function returns error … |
 | `supabase/functions/analyze-sentiment/__tests__/contrato.test.ts` | 14 | analyze-sentiment: payload valido passa no schema · analyze-sentiment: callSessionId ausente ou null segue aceito · analyze-sentiment: callSessionId null nao vira 422 no handler · analyze-sentiment: chave extra continua ignorada … |
-| `supabase/functions/approve-password-reset/__tests__/contrato.test.ts` | 14 | approve-password-reset: payload valido passa no schema · approve-password-reset (handler): payload valido aprova e responde 200 · approve-password-reset: schema nao tem campo obrigatorio (os dois sao optional) · approve-password-reset (handler): corpo vazio nao e 422, e o 400 BAD_REQUEST de index.ts:63 … |
 | `supabase/functions/data-lake-flush/__tests__/contrato.test.ts` | 14 | data-lake-flush: payload valido passa no schema · data-lake-flush (handler): payload valido responde 200 so com o dataset pedido · data-lake-flush (handler): corpo vazio nao vira 422 — exporta os tres datasets · data-lake-flush (handler): datasets que nao e lista devolve 422 … |
 | `supabase/functions/detect-key-moments/__tests__/contrato.test.ts` | 14 | detect-key-moments: payload valido passa no schema · detect-key-moments: persist ausente ou null segue aceito · detect-key-moments: persist booleano continua recusado · detect-key-moments: chave extra continua ignorada … |
 | `supabase/functions/elevenlabs-conversation-token/__tests__/contrato.test.ts` | 14 | elevenlabs-conversation-token: payload valido passa no schema · elevenlabs-conversation-token (handler): payload valido responde 200 com a URL assinada · elevenlabs-conversation-token (handler): useDefaultAgent usa o agente padrao do ambiente · elevenlabs-conversation-token: schema nao tem campo obrigatorio (os dois sao optional) … |
@@ -3437,10 +3438,12 @@ _nenhum item encontrado_
 | `supabase/functions/voip-executive-summary/__tests__/index.test.ts` | 13 | computeHealthScore — perfeito = 100 · computeHealthScore — fórmula ponderada correta · computeHealthScore — cobre só as dimensões medidas · computeHealthScore — cobertura < 2 devolve null … |
 | `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts` | 13 | voip-failover-notifier: sem token o corpo invalido ainda devolve 401, nao 422 · voip-failover-notifier: payload valido passa no schema · voip-failover-notifier (handler): payload valido responde 200 e notifica os agentes · voip-failover-notifier: corpo vazio passa pela validacao e responde 200 … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
+| `supabase/functions/webauthn-authenticate/__tests__/verify.test.ts` | 13 | verify: assercao legitima e aceita e devolve signCount · verify: assinatura de OUTRA chave e rejeitada · verify: desafio diferente e rejeitado (replay) · verify: origem estranha e rejeitada (phishing) … |
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 12 | useAlerts · mostra a falha de leitura em vez de dizer que nao ha alerta · loads alerts and computes counts · applies filters … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 12 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
+| `src/hooks/__tests__/useSessionManager.coverage.test.tsx` | 12 | useSessionManager · loads sessions and creates current session · revokes a non-current session · revokes the current session and signs out … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
 | `src/hooks/__tests__/useWebhookSecrets.test.tsx` | 12 | useWebhookSecrets · lista os segredos ordenados por provedor · cadastra provedor normalizado e invalida o cache · distingue rotação de cadastro na mensagem de sucesso … |
 | `src/lib/__tests__/call-audio.test.ts` | 12 | findAudioSender · prefere o sender com trilha de audio · cai para o primeiro sender quando nao ha trilha de audio · devolve null sem senders … |
@@ -3501,7 +3504,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useLiveTranslation.coverage.test.tsx` | 10 | useLiveTranslation · returns initial state · does nothing without callSessionId or empty text · queues short utterances below minWords without invoking … |
 | `src/hooks/__tests__/useMeetingSummary.coverage.test.tsx` | 10 | useMeetingSummary · loads summary and runs generate/update/share · disabled when no callSessionId · generate handles skipped response … |
 | `src/hooks/__tests__/useReauth.grant.test.tsx` | 10 | Reauth grant persistido (HMAC) · grava grant assinado no sessionStorage apos verificar · rehidrata lastVerified em nova montagem (nao exige reauth) · descarta grant com assinatura invalida … |
-| `src/hooks/__tests__/useSessionManager.coverage.test.tsx` | 10 | useSessionManager · loads sessions and creates current session · revokes a non-current session · revokes the current session and signs out … |
 | `src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx` | 10 | useVoipQualityMonitor · returns unknown state when no peer connection · collects stats and computes MOS for a good connection · uses candidate-pair RTT fallback and tolerates packet loss … |
 | `src/lib/__tests__/dialing-gate.test.ts` | 10 | dialing-gate (etapa 297) · normaliza o numero para digitos · reconhece os numeros de emergencia · emergencia disca sem consultar nada … |
 | `src/lib/__tests__/hash-endpoint.test.ts` | 10 | hashEndpoint · gera hash de exatamente 12 caracteres hexadecimais · é determinístico (mesma URL → mesmo hash) · diferencia URLs quase idênticas (path) … |
@@ -3557,7 +3559,6 @@ _nenhum item encontrado_
 | `supabase/functions/compute-adherence/__tests__/contrato.test.ts` | 9 | compute-adherence: payload valido responde 200 com a aderencia do dia · compute-adherence: corpo {} usa a data de hoje e responde 200 · compute-adherence: date de tipo errado devolve 422 · compute-adherence: date acima de 40 caracteres devolve 422 … |
 | `supabase/functions/compute-deal-health/__tests__/index.test.ts` | 9 | compute-deal-health: recencyScore decresce 5 pts/dia, mín 0 · compute-deal-health: recencyScore = 100 quando hoje · compute-deal-health: sentimentScore neutro = 50 · compute-deal-health: sentimentScore 100% positivo = 100 … |
 | `supabase/functions/forecast-deals/__tests__/contrato.test.ts` | 9 | forecast-deals: payload valido responde 200 com o forecast · forecast-deals: corpo {} usa o default  · forecast-deals: period de tipo errado devolve 422 · forecast-deals: period acima de 20 caracteres devolve 422 … |
-| `supabase/functions/webauthn-authenticate/__tests__/verify.test.ts` | 9 | verify: assercao legitima e aceita e devolve signCount · verify: assinatura de OUTRA chave e rejeitada · verify: desafio diferente e rejeitado (replay) · verify: origem estranha e rejeitada (phishing) … |
 | `supabase/functions/whatsapp-inbound/__tests__/descontinuacao.test.ts` | 9 | descontinuacao: payload v1 responde o MESMO 200 de antes, so ganhando os cabecalhos · descontinuacao: a mensagem continua sendo GRAVADA com a v1 descontinuada · descontinuacao: 422 de payload v1 invalido segue no formato unico e leva os cabecalhos · descontinuacao: 400 INVALID_JSON do v1 tambem leva os cabecalhos … |
 | `scripts/ci/__tests__/verificar-schema.test.mjs` | 8 | objeto existe -> presente · constraint so vale se a definicao contem os valores exigidos · migration com objeto ausente vira veredito ausente e lista o objeto · migration sem objeto conferivel nao conta como falha … |
 | `src/components/admin/extensions/__tests__/VinculosPessoas.test.tsx` | 8 | Pessoas: login, ramal e colaborador do DP · mostra a situação de cada login e quantas pessoas vieram do DP · o ramal traz a pessoa que já tinha, e as três pontas vão juntas ao banco · não oferece ramal ou pessoa de outro login, nem quem foi desligado … |
