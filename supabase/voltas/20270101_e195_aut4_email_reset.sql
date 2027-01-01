@@ -1,0 +1,19 @@
+-- -----------------------------------------------------------------------------
+-- E195 / AUT-4 -- Desfazer: o pedido aprovado ENTREGA o e-mail de redefinicao.
+--
+-- O que a entrega mudou (so codigo, em supabase/functions/approve-password-reset):
+--   * `index.ts`: no lugar de `admin.generateLink({type:'recovery'})` -- que
+--     devolvia o `action_link` na resposta HTTP sem nenhum e-mail sair -- passa a
+--     chamar `auth.resetPasswordForEmail(email, { redirectTo })`, que e o caminho
+--     que dispara o envio pelo Auth;
+--   * `index.ts`: o pedido so vira `approved` DEPOIS do envio dar certo. Se o
+--     envio falhar, responde 502 `EMAIL_NAO_ENVIADO` e o pedido continua `pending`;
+--   * a mensagem de sucesso deixou de dizer "link gerado" e diz "e-mail enviado".
+--
+-- Nada disso e esquema de banco: nao ha tabela, coluna, funcao ou policy a
+-- reverter (a tabela `password_reset_requests` e anterior e fica como esta).
+-- O desfazer e pelo codigo (git revert do commit) e pelo redeploy da edge; este
+-- arquivo existe para o conferente registrar que nao ha SQL pendente.
+--
+-- Efeito colateral conhecido do desfazer: os pedidos voltam a ser marcados
+-- aprovados sem e-mail, que e exatamente o defeito que o AUT-4 corrige.
