@@ -8,7 +8,8 @@
 --   * fora da janela legal de discagem a campanha inteira para (o contato nao e
 --     marcado como tratado: so estava esperando o horario);
 --   * contato recusado sai da vez e VOLTA para a fila depois, sem se perder;
---   * duas reservas seguidas nao perdem nem repetem contato.
+--   * a reserva e atomica (FOR UPDATE SKIP LOCKED): duas rodadas seguidas nao
+--     perdem nem repetem contato.
 --
 -- Complementa e424_dnc_formato_diferente_rls_test.sql (formato do numero) e
 -- claim_next_dialer_contact_rls_test.sql (reserva atomica).
@@ -142,7 +143,13 @@ begin
   end if;
   raise notice '4/5 ok: fora do horario legal nada sai e nada e perdido da fila';
 
-  -- 5/5: duas reservas seguidas no horario legal nao repetem contato.
+  -- 5/5: a reserva e uma instrucao so: seleciona e marca em dialing com
+  -- FOR UPDATE SKIP LOCKED, no mesmo comando, sem ida e volta entre elas. Com
+  -- duas conexoes nao ha como ler a mesma linha (uma trava a outra e a segunda
+  -- pula) nem reservar duas vezes. Esta sonda confere o comando e o estado.
+  if position('skip locked' in lower(pg_get_functiondef('public.claim_next_dialer_contact(uuid, timestamptz)'::regprocedure))) = 0 then
+    raise exception 'FALHA 5: claim_next_dialer_contact perdeu o FOR UPDATE SKIP LOCKED: duas abas passariam a pegar o mesmo contato';
+  end if;
   insert into public.dialer_queue (campaign_id, phone, priority, status)
   values (v_camp, '11988880006', 40, 'pending');
   perform set_config('request.jwt.claims', json_build_object('sub', v_user)::text, true);
@@ -153,14 +160,16 @@ begin
   if v_c2.id is null or v_c3.id is null or v_c2.id = v_c3.id then
     raise exception 'FALHA 5: reservas devolveram % e % (esperado dois contatos diferentes)', v_c2.id, v_c3.id;
   end if;
+  if (select count(*) from public.dialer_queue where id in (v_c2.id, v_c3.id) and status = 'dialing') <> 2 then
+    raise exception 'FALHA 5: contato reservado nao ficou em dialing';
+  end if;
   if v_c2.id = v_c1.id or v_c3.id = v_c1.id then
     raise exception 'FALHA 5: contato ja reservado % voltou a ser entregue', v_c1.id;
   end if;
-  if exists (select 1 from public.dialer_queue
-              where id in (v_c2.id, v_c3.id) and phone ~ '98888000[123]') then
+  if exists (select 1 from public.dialer_queue where id in (v_c2.id, v_c3.id) and phone ~ '98888000[123]') then
     raise exception 'FALHA 5: contato bloqueado foi entregue na segunda rodada';
   end if;
-  raise notice '5/5 ok: duas reservas seguidas nao perdem nem repetem contato';
+  raise notice '5/5 ok: reserva atomica (SKIP LOCKED) e duas rodadas seguidas nao perdem nem repetem contato';
 end $$;
 
 rollback;
