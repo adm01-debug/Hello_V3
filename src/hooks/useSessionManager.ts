@@ -186,6 +186,16 @@ export function useSessionManager() {
     if (!user || !currentSessionId) return;
 
     try {
+      // AUT-5: a saida das outras sessoes vai primeiro pelo Auth
+      // (`signOut({ scope: 'others' })`), que invalida os refresh tokens no
+      // GoTrue e derruba o segundo navegador na hora. Antes so as linhas de
+      // `active_sessions` eram apagadas, e o gatilho do banco derruba no proximo
+      // refresh (ate 1 hora). Se o Auth falhar, seguimos pelo caminho antigo em
+      // vez de deixar a sessao viva.
+      const { error: authError } = (await supabase.auth.signOut({ scope: 'others' })) ?? {};
+      if (authError) logger.warn('Auth nao encerrou as outras sessoes; caindo para active_sessions', authError);
+
+      // So as linhas DESTE usuario saem (a coluna e `user_id`).
       const { data, error } = await supabase
         .from('active_sessions')
         .delete()
@@ -195,12 +205,16 @@ export function useSessionManager() {
 
       if (error) throw error;
 
-      const encerradas = data?.length ?? 0;
-      if (encerradas === 0) {
+      const linhas = data?.length ?? 0;
+      const peloAuth = !authError && linhas === 0;
+      if (linhas === 0 && !peloAuth) {
         toast.info('Nenhum outro aparelho estava conectado');
       } else {
+        const encerradas = peloAuth ? 1 : linhas;
         toast.success(`${encerradas} ${encerradas === 1 ? 'sessão encerrada' : 'sessões encerradas'}`, {
-          description: 'Os outros aparelhos foram desconectados.',
+          description: authError
+            ? 'Os outros aparelhos foram desconectados e caem no próximo acesso (até 1 hora).'
+            : 'Os outros aparelhos foram desconectados.',
         });
       }
       await loadSessions();
