@@ -321,6 +321,7 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
           </div>
         ))}
       </CardContent>
+    </Card>
       <AlertDialog open={audioAExcluir !== null} onOpenChange={(aberto) => { if (!aberto) setAudioAExcluir(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -342,6 +343,5 @@ export function QueueAudioLibrary({ className, canManage }: QueueAudioLibraryPro
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </Card>
   );
 }
