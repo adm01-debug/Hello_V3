@@ -9,7 +9,7 @@
       "section": "api.custom_hostname"
     }
   ],
-  "gerado_em": "2027-01-01T10:12:02Z",
+  "gerado_em": "2027-01-01T12:16:50Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

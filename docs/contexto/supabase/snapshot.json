@@ -359,9 +359,9 @@
         "name": "approve-password-reset",
         "slug": "approve-password-reset",
         "status": "ACTIVE",
-        "updated_at": 1798743051070,
+        "updated_at": 1798804400204,
         "verify_jwt": false,
-        "version": 26
+        "version": 27
       },
       {
         "created_at": 1785928545315,
@@ -1439,9 +1439,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798763700959,
+        "updated_at": 1798804402280,
         "verify_jwt": false,
-        "version": 23
+        "version": 24
       },
       {
         "created_at": 1795332753483,

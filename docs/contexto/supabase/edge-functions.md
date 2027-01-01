@@ -9,7 +9,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | analyze-live-utterance | analyze-live-utterance | ACTIVE | 27 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-live-utterance/index.ts |
 | analyze-sentiment | analyze-sentiment | ACTIVE | 28 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-sentiment/index.ts |
 | analyze-talk-ratio | analyze-talk-ratio | ACTIVE | 23 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/analyze-talk-ratio/index.ts |
-| approve-password-reset | approve-password-reset | ACTIVE | 26 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/approve-password-reset/index.ts |
+| approve-password-reset | approve-password-reset | ACTIVE | 27 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/approve-password-reset/index.ts |
 | auto-scorecard | auto-scorecard | ACTIVE | 27 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/auto-scorecard/index.ts |
 | chat-widget-session | chat-widget-session | ACTIVE | 24 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/chat-widget-session/index.ts |
 | chatbot-respond | chatbot-respond | ACTIVE | 28 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/chatbot-respond/index.ts |
@@ -99,7 +99,7 @@ URL base: `https://cfmlmcdyjuotqobjapng.supabase.co/functions/v1/<slug>`. Metada
 | voip-trunks-healthcheck | voip-trunks-healthcheck | ACTIVE | 29 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-trunks-healthcheck/index.ts |
 | voip-trunks-manage | voip-trunks-manage | ACTIVE | 25 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/voip-trunks-manage/index.ts |
 | wavoip-call | wavoip-call | ACTIVE | 22 | sim | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/wavoip-call/index.ts |
-| webauthn-authenticate | webauthn-authenticate | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-authenticate/index.ts |
+| webauthn-authenticate | webauthn-authenticate | ACTIVE | 24 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-authenticate/index.ts |
 | webauthn-challenge | webauthn-challenge | ACTIVE | 10 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webauthn-challenge/index.ts |
 | webhook-handler | webhook-handler | ACTIVE | 23 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/webhook-handler/index.ts |
 | whatsapp-inbound | whatsapp-inbound | ACTIVE | 25 | não | file:///home/runner/work/Hello_V3/Hello_V3/supabase/functions/whatsapp-inbound/index.ts |

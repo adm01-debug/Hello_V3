@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 12:16 UTC
+
+- **edge functions** alterado (2): `approve-password-reset`, `webauthn-authenticate`
+
 ## 2027-01-01 05:12 UTC
 
 - **functions** adicionado (5): `public.ligacao_meus_vinculos()`, `public.ligacao_minha_ref()`, `public.ligacao_nomes_visiveis()`, `public.ligacao_ve_equipe()`, `public.ligacao_ve_tudo()`
