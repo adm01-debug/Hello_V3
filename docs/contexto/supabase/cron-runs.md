@@ -16,27 +16,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 18:10:00 | succeeded | 0.03 | 0 rows |
-| 2027-01-01 18:05:00 | succeeded | 0.03 | 0 rows |
-| 2027-01-01 18:00:00 | succeeded | 0.03 | 0 rows |
+| 2027-01-01 20:10:00 | succeeded | 0.03 | 0 rows |
+| 2027-01-01 20:05:00 | succeeded | 0.03 | 0 rows |
+| 2027-01-01 20:00:00 | succeeded | 0.04 | 0 rows |
 
 
 ## 68 · cadence-tick
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 18:00:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 17:45:00 | succeeded | 0.05 | 1 row |
-| 2027-01-01 17:30:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 20:00:00 | succeeded | 0.06 | 1 row |
+| 2027-01-01 19:45:00 | succeeded | 0.07 | 1 row |
+| 2027-01-01 19:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 80 · cron-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 20:05:00 | succeeded | 3.91 | 1 row |
+| 2027-01-01 19:05:00 | succeeded | 4.88 | 1 row |
 | 2027-01-01 18:05:00 | succeeded | 4.41 | 1 row |
-| 2027-01-01 17:05:00 | succeeded | 4.20 | 1 row |
-| 2027-01-01 16:05:00 | succeeded | 4.06 | 1 row |
 
 
 ## 83 · purge-webhook-inbox
@@ -51,9 +51,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 18:10:00 | succeeded | 0.01 | 1 row |
-| 2027-01-01 18:05:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 18:00:00 | succeeded | 0.01 | 1 row |
+| 2027-01-01 20:10:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 20:05:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 20:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 86 · retencao-logs-diaria
@@ -77,18 +77,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 18:10:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 18:00:00 | succeeded | 0.01 | 1 row |
-| 2027-01-01 17:50:00 | succeeded | 0.01 | 1 row |
+| 2027-01-01 20:10:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 20:00:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 19:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 91 · voip-trunks-healthcheck
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 18:10:00 | succeeded | 0.02 | 1 row |
-| 2027-01-01 18:05:00 | succeeded | 0.01 | 1 row |
-| 2027-01-01 18:00:00 | succeeded | 0.01 | 1 row |
+| 2027-01-01 20:10:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 20:05:00 | succeeded | 0.01 | 1 row |
+| 2027-01-01 20:00:00 | succeeded | 0.05 | 1 row |
 
 
 ## 92 · retencao_logs_diaria
@@ -110,9 +110,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 18:13:00 | succeeded | 0.03 | 1 row |
-| 2027-01-01 18:12:00 | succeeded | 0.11 | 1 row |
-| 2027-01-01 18:11:00 | succeeded | 0.02 | 1 row |
+| 2027-01-01 20:11:00 | succeeded | 0.09 | 1 row |
+| 2027-01-01 20:10:00 | succeeded | 0.03 | 1 row |
+| 2027-01-01 20:09:00 | succeeded | 0.01 | 1 row |
 
 
 ## 96 · generate-coaching-tracks-daily
@@ -128,9 +128,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 19:25:00 | succeeded | 0.01 | DELETE 0 |
+| 2027-01-01 18:25:00 | succeeded | 0.01 | DELETE 0 |
 | 2027-01-01 17:25:00 | succeeded | 0.01 | DELETE 0 |
-| 2027-01-01 16:25:00 | succeeded | 0.01 | DELETE 0 |
-| 2027-01-01 15:25:00 | succeeded | 0.01 | DELETE 0 |
 
 
 ## 131 · daily-cleanup-old-logs
@@ -252,24 +252,24 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2027-01-01 19:20:00 | succeeded | 0.35 | 1 row |
+| 2027-01-01 18:20:00 | succeeded | 0.37 | 1 row |
 | 2027-01-01 17:20:00 | succeeded | 0.35 | 1 row |
-| 2027-01-01 16:20:00 | succeeded | 0.33 | 1 row |
-| 2027-01-01 15:20:00 | succeeded | 0.33 | 1 row |
 
 
 ## 150 · hello-eventos-despachante-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 18:13:00 | succeeded | 0.01 | 0 rows |
-| 2027-01-01 18:12:00 | succeeded | 0.10 | 0 rows |
-| 2027-01-01 18:11:00 | succeeded | 0.01 | 0 rows |
+| 2027-01-01 20:11:00 | succeeded | 0.08 | 0 rows |
+| 2027-01-01 20:10:00 | succeeded | 0.01 | 0 rows |
+| 2027-01-01 20:09:00 | succeeded | 0.00 | 0 rows |
 
 
 ## 151 · transcrever-novas
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2027-01-01 18:10:00 | succeeded | 0.09 | 0 rows |
-| 2027-01-01 18:05:00 | succeeded | 0.19 | 0 rows |
-| 2027-01-01 18:00:00 | succeeded | 0.06 | 0 rows |
+| 2027-01-01 20:10:00 | succeeded | 0.14 | 0 rows |
+| 2027-01-01 20:05:00 | succeeded | 0.11 | 0 rows |
+| 2027-01-01 20:00:00 | succeeded | 0.14 | 0 rows |
