@@ -426,25 +426,27 @@ const Contacts = () => {
             onSuccess={() => fetchContacts()}
           />
         )}
-        <AlertDialog open={!!contatoAExcluir} onOpenChange={(o) => { if (!o) setContatoAExcluir(null); }}>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Remover o contato?</AlertDialogTitle>
-              <AlertDialogDescription>
-                <strong>{contatoAExcluir?.name}</strong> sai da lista de contatos. Esta ação não pode ser desfeita.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                onClick={() => void confirmarExclusao()}
-              >
-                Remover
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
       </Suspense>
+      <AlertDialog open={!!contatoAExcluir} onOpenChange={(o) => { if (!o) setContatoAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Remover o contato?</AlertDialogTitle>
+            <AlertDialogDescription>
+              <strong>{contatoAExcluir?.name}</strong> sai da lista de contatos. Esta ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => void confirmarExclusao()}
+            >
+              Remover
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </div>
   );
 }
+export default Contacts;

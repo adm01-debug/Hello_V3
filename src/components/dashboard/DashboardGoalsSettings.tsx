@@ -100,25 +100,27 @@ export const DashboardGoalsSettings = ({ onGoalsChange }: DashboardGoalsSettings
               ))}
             </div>)}
         </ScrollArea>
-        <AlertDialog open={!!metaAExcluir} onOpenChange={(o) => { if (!o) setMetaAExcluir(null); }}>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Excluir esta meta?</AlertDialogTitle>
-              <AlertDialogDescription>
-                A meta <strong>{metaAExcluir?.name}</strong> para {getMetricLabel(metaAExcluir?.metric_type ?? '')} sai do painel. Os alertas dela deixam de disparar.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                onClick={() => { if (metaAExcluir) void handleDelete(metaAExcluir.id); setMetaAExcluir(null); }}
-              >
-                Excluir
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
       </CardContent>
+      <AlertDialog open={!!metaAExcluir} onOpenChange={(o) => { if (!o) setMetaAExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir esta meta?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A meta <strong>{metaAExcluir?.name}</strong> para {getMetricLabel(metaAExcluir?.metric_type ?? '')} sai do painel. Os alertas dela deixam de disparar.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => { if (metaAExcluir) void handleDelete(metaAExcluir.id); setMetaAExcluir(null); }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </Card>
   );
 }
+export default DashboardGoalsSettings;
