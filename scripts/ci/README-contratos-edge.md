@@ -87,9 +87,8 @@ node scripts/ci/check-contratos-edge.mjs --check   # --check e o padrao
 
 Sai `0` em sucesso, `1` em falha. Sem dependencia externa (Node puro, `node:fs`).
 
-Ainda **nao esta registrado no CI** (`grep -rn check-contratos-edge .github/` nao
-devolve nada): a linha a adicionar esta no fim deste arquivo; mexer em
-`.github/workflows/` exige aprovacao do dono.
+Registrado no CI: passo "Guard • Edge que lê corpo sem schema de contrato" do job
+de qualidade em `.github/workflows/ci.yml`.
 
 ## Quando ele falha
 
@@ -223,17 +222,3 @@ resta **um**:
   `INVALID_JSON`. Codigo morto, nao divergencia alcancavel — por isso nao entra na
   `ALLOWLIST`, que e para edge que le corpo **sem** schema de contrato.
 
-## Linha para o dono registrar no CI
-
-Em `.github/workflows/ci.yml`, **depois da linha 75** (`run: bun scripts/audit-edge-functions.ts`;
-inserir depois da 74 partiria aquele passo em dois e o workflow ficaria invalido)
-(`        run: bun scripts/audit-edge-functions.ts`), inserir:
-
-```yaml
-
-      - name: Guard • Edge que lê corpo sem schema de contrato
-        run: node scripts/ci/check-contratos-edge.mjs --check
-```
-
-(6 espacos antes do `- name:`, 8 antes do `run:`, separador `•`, igual aos outros
-guards do job.) Nenhum arquivo de `.github/` foi alterado por este trabalho.

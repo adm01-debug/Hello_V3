@@ -76,6 +76,12 @@ jobs:
       - name: Guard • Edge com chave de serviço diz quem a chama (E196)
         run: node scripts/guard-edge-servico.mjs --check
 
+      - name: Guard • Edge que lê corpo sem schema de contrato
+        run: node scripts/ci/check-contratos-edge.mjs --check
+
+      - name: Guard • Toda edge function declara verify_jwt
+        run: node scripts/ci/check-verify-jwt.mjs
+
       - name: Guard • .env.example reflete o código
         run: node scripts/ci/check-env-example.mjs
 
