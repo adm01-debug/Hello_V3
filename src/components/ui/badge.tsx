@@ -31,7 +31,7 @@ const badgeVariants = cva(
         // Outline colored — neon borders
         "outline-success": "border-success/40 text-success-text bg-success/5 hover:shadow-[0_0_8px_hsl(var(--success)/0.15)]",
         "outline-warning": "border-warning/40 text-warning-text bg-warning/5 hover:shadow-[0_0_8px_hsl(var(--warning)/0.15)]",
-        "outline-destructive": "border-destructive/40 text-destructive bg-destructive/5 dark:text-destructive-foreground hover:shadow-[0_0_8px_hsl(var(--destructive)/0.15)]",
+        "outline-destructive": "border-destructive/40 text-destructive bg-destructive/5 dark:text-foreground hover:shadow-[0_0_8px_hsl(var(--destructive)/0.15)]",
         "outline-info": "border-info/40 text-info bg-info/5 hover:shadow-[0_0_8px_hsl(var(--info)/0.15)]",
         
         // Neon special
