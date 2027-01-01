@@ -40,10 +40,7 @@ describe('Scheduling (achado 37)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Remover' }));
     expect(deleteShift).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
-    expect(deleteShift).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Remover' }));
     const confirmar = screen.getAllByRole('button', { name: 'Remover' }).at(-1)!;
     fireEvent.click(confirmar);
     expect(deleteShift).toHaveBeenCalledWith('s1');

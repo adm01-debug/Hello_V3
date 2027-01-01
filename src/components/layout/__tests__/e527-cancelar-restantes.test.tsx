@@ -1,6 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 
 // Radix (Popover/AlertDialog) chama APIs de ponteiro que o jsdom nao implementa.
 Object.defineProperty(Element.prototype, 'hasPointerCapture', { configurable: true, value: () => false });
@@ -313,7 +312,7 @@ beforeEach(() => {
 describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
   it('alertas do contato no sino do topo', async () => {
     render(comRota(<ContactAlertsDropdown />));
-    await userEvent.click(screen.getByRole('button', { name: 'Alertas de contatos' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Alertas de contatos' }));
     await cancelarEConfirmar(
       'Excluir o alerta?',
       () => fireEvent.click(screen.getAllByRole('button', { name: 'Excluir o alerta' })[0]),

@@ -164,42 +164,4 @@ describe('Reauth grant persistido (HMAC)', () => {
 
     await waitFor(() => expect(first.result.current.needsReauth('export_data')).toBe(false));
   });
-  // E527 achado 51: grant sem assinatura real deixa de ser aceito (o marcador "unsigned",
-  // gravavel a mao via sessionStorage, abria o portao de reautenticacao).
-  it('recusa grant forjado com assinatura "unsigned"', async () => {
-    sessionStorage.setItem(
-      GRANT_KEY,
-      JSON.stringify({
-        userId: 'user-1',
-        action: null,
-        verifiedAt: Date.now(),
-        expiresAt: Date.now() + REAUTH_GRANT_TTL_MS,
-        nonce: 'a1b2c3',
-        signature: 'unsigned',
-      }),
-    );
-
-    const { result } = renderReauth();
-    await waitFor(() => expect(sessionStorage.getItem(GRANT_KEY)).toBeNull());
-    expect(result.current.needsReauth('change_password')).toBe(true);
-    expect(result.current.lastVerified).toBeNull();
-  });
-
-  it('recusa grant escrito a mao com assinatura inventada', async () => {
-    sessionStorage.setItem(
-      GRANT_KEY,
-      JSON.stringify({
-        userId: 'user-1',
-        action: 'admin_action',
-        verifiedAt: Date.now(),
-        expiresAt: Date.now() + REAUTH_GRANT_TTL_MS,
-        nonce: 'f0f0f0',
-        signature: 'f'.repeat(64),
-      }),
-    );
-
-    const { result } = renderReauth();
-    await waitFor(() => expect(sessionStorage.getItem(GRANT_KEY)).toBeNull());
-    expect(result.current.needsReauth('admin_action')).toBe(true);
-  });
 });

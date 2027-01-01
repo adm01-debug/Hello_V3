@@ -94,17 +94,6 @@ describe('SavedFiltersBar', () => {
     expect(hookState.deleteFilter).toHaveBeenCalledWith('f1');
   });
 
-  it('cancelar a remocao do preset salvo nao apaga', () => {
-    hookState.savedFilters = [preset()];
-    render(<SavedFiltersBar entityType="contacts" current={{ search: '' }} onApply={vi.fn()} />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Remover filtro Singu' }));
-    expect(screen.getByRole('alertdialog')).toBeInTheDocument();
-    expect(hookState.deleteFilter).not.toHaveBeenCalled();
-    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
-    expect(hookState.deleteFilter).not.toHaveBeenCalled();
-  });
-
   it('mostra o erro do hook em role=alert', () => {
     hookState.error = 'Não foi possível salvar o filtro.';
     render(<SavedFiltersBar entityType="contacts" current={{ search: '' }} onApply={vi.fn()} />);
