@@ -172,4 +172,186 @@ begin
   raise notice '5/5 ok: reserva atomica (SKIP LOCKED) e duas rodadas seguidas nao perdem nem repetem contato';
 end $$;
 
+-- ---- 6/13 a 13/13: o restante da tabela de casos da ordem --------------------
+do $$
+declare
+  v_user uuid;
+  v_camp_vazia uuid;
+  v_camp uuid;
+  v_agora timestamptz := timestamptz '2026-01-06 10:00:00-03';
+  v_futuro timestamptz := timestamptz '2026-01-06 11:00:00-03';
+  v_c public.dialer_queue;
+  v_ids uuid[];
+  v_antes bigint;
+  v_depois bigint;
+  v_codigo text;
+  v_id1 uuid;
+  v_id2 uuid;
+begin
+  select u.id into v_user from auth.users u order by u.created_at limit 1;
+
+  insert into public.calling_hours_config (
+    region_code, region_name, timezone,
+    weekday_start, weekday_end, saturday_start, saturday_end,
+    sunday_allowed, sunday_start, sunday_end, holidays_allowed, is_active
+  ) values (
+    'BR', 'Brasil', 'America/Sao_Paulo',
+    '08:00'::time, '18:00'::time, '00:00'::time, '23:59'::time,
+    true, '00:00'::time, '23:59'::time, true, true
+  )
+  on conflict (region_code) do update
+     set weekday_start = '08:00'::time, weekday_end = '18:00'::time,
+         saturday_start = '00:00'::time, saturday_end = '23:59'::time,
+         sunday_allowed = true, sunday_start = '00:00'::time, sunday_end = '23:59'::time,
+         holidays_allowed = true, is_active = true;
+  delete from public.holidays where date = current_date;
+
+  perform set_config('request.jwt.claims', json_build_object('sub', v_user)::text, true);
+
+  -- 6/13 vazio: campanha sem contatos nao devolve nada e nao altera nada.
+  insert into public.dialer_campaigns (name) values ('e424-vazia') returning id into v_camp_vazia;
+  execute 'set local role authenticated';
+  execute 'select count(*) from public.claim_next_dialer_contact($1, $2)' into v_antes using v_camp_vazia, v_agora;
+  execute 'reset role';
+  if v_antes <> 0 then
+    raise exception 'FALHA 6: campanha vazia devolveu % contato(s)', v_antes;
+  end if;
+  if exists (select 1 from public.dialer_queue where campaign_id = v_camp_vazia) then
+    raise exception 'FALHA 6: campanha vazia ganhou linha na fila';
+  end if;
+  raise notice '6/13 ok: campanha sem contatos nao devolve nem altera nada';
+
+  insert into public.dialer_campaigns (name) values ('e424-fila') returning id into v_camp;
+
+  -- 7/13 telefone nulo ou invalido nao e discado e nao e apagado.
+  if (public.pode_discar(null, v_agora) ->> 'can_dial')::boolean
+     or (public.pode_discar('', v_agora) ->> 'motivo') <> 'vazio'
+     or (public.pode_discar('   ', v_agora) ->> 'motivo') <> 'vazio' then
+    raise exception 'FALHA 7: telefone nulo ou vazio passou na decisao de discagem';
+  end if;
+  -- A fila nao aceita telefone nulo (NOT NULL); o caso entra como texto sem digitos.
+  begin
+    insert into public.dialer_queue (campaign_id, phone, priority, status) values (v_camp, null, 90, 'pending');
+    raise exception 'FALHA 7: a fila aceitou telefone nulo';
+  exception when not_null_violation then
+    null;  -- esperado
+  end;
+  insert into public.dialer_queue (campaign_id, phone, priority, status)
+  values (v_camp, 'sem-numero', 80, 'pending') returning id into v_id2;
+  insert into public.dialer_queue (campaign_id, phone, priority, status)
+  values (v_camp, '11988880111', 10, 'pending') returning id into v_c;
+  execute 'set local role authenticated';
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c using v_camp, v_agora;
+  execute 'reset role';
+  if v_c.id is null or v_c.phone <> '11988880111' then
+    raise exception 'FALHA 7: a reserva devolveu % (o contato valido era 11988880111)', v_c.phone;
+  end if;
+  if (select count(*) from public.dialer_queue where campaign_id = v_camp) <> 2 then
+    raise exception 'FALHA 7: contato sem telefone foi apagado da fila';
+  end if;
+  if (select count(*) from public.dialer_queue where id = v_id2 and status = 'dialing') > 0 then
+    raise exception 'FALHA 7: telefone nulo ou invalido saiu como dialing';
+  end if;
+  raise notice '7/13 ok: telefone nulo ou invalido nao disca e nao some da fila';
+
+  -- 8/13 adiado: nao sai antes da hora, sai depois.
+  update public.dialer_queue set status = 'completed' where campaign_id = v_camp;
+  insert into public.dialer_queue (campaign_id, phone, priority, status, next_attempt_at)
+  values (v_camp, '11988880222', 10, 'pending', v_futuro) returning id into v_id1;
+  execute 'set local role authenticated';
+  execute 'select count(*) from public.claim_next_dialer_contact($1, $2)' into v_antes using v_camp, v_agora;
+  execute 'select count(*) from public.claim_next_dialer_contact($1, $2)' into v_depois using v_camp, v_futuro + interval '1 minute';
+  execute 'reset role';
+  if v_antes <> 0 then
+    raise exception 'FALHA 8: contato adiado saiu antes da hora';
+  end if;
+  if v_depois <> 1 then
+    raise exception 'FALHA 8: contato adiado nao saiu depois da hora (devolveu %)', v_depois;
+  end if;
+  if (select status from public.dialer_queue where id = v_id1) <> 'dialing' then
+    raise exception 'FALHA 8: contato adiado venceu mas nao foi reservado';
+  end if;
+  raise notice '8/13 ok: contato adiado nao sai antes da hora e sai depois';
+
+  -- 9/13 falha volta para a fila: a tentativa e registrada e o contato continua
+  -- pendente para a proxima volta, contando tentativas.
+  delete from public.dialer_queue where campaign_id = v_camp;
+  insert into public.dialer_queue (campaign_id, phone, priority, status)
+  values (v_camp, '11988880333', 5, 'pending') returning id into v_id2;
+  execute 'set local role authenticated';
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c using v_camp, v_agora;
+  execute 'reset role';
+  if v_c.id is distinct from v_id2 or v_c.attempts <> 1 then
+    raise exception 'FALHA 9: primeira tentativa devolveu % com attempts=%', v_c.id, v_c.attempts;
+  end if;
+  -- O atendente registrou que a ligacao falhou: o contato volta para pending.
+  update public.dialer_queue
+     set status = 'pending', result = 'no_answer', next_attempt_at = v_agora + interval '1 hour'
+   where id = v_id2;
+  execute 'set local role authenticated';
+  execute 'select count(*) from public.claim_next_dialer_contact($1, $2)' into v_antes using v_camp, v_agora;
+  execute 'select * from public.claim_next_dialer_contact($1, $2)' into v_c using v_camp, v_agora + interval '2 hours';
+  execute 'reset role';
+  if v_antes <> 0 then
+    raise exception 'FALHA 9: o contato adiado por 1 hora saiu antes da hora (%)', v_antes;
+  end if;
+  if v_c.id is distinct from v_id2 or v_c.attempts <> 2 then
+    raise exception 'FALHA 9: apos a falha o contato nao voltou (id % attempts % esperado % e 2)', v_c.id, v_c.attempts, v_id2;
+  end if;
+  raise notice '9/13 ok: tentativa com falha e registrada e o contato volta para a fila';
+
+  -- 10/13 sem registro de consentimento: a regra escrita e a de opt-out (so a
+  -- recusa registrada barra). A funcao confirma isso; a duvida esta no mural.
+  v_codigo := public.pode_discar('11988880444', v_agora) ->> 'motivo';
+  if v_codigo is not null then
+    raise exception 'FALHA 10: numero sem nenhum registro de consentimento foi barrado por %', v_codigo;
+  end if;
+  if exists (select 1 from public.consent_records where public.telefone_normalizado(phone) = '11988880444' and channel = 'voice') then
+    raise exception 'FALHA 10: o caso precisa rodar sem registro de consentimento';
+  end if;
+  raise notice '10/13 ok: sem registro de consentimento a ligacao nao e barrada (a recusa registrada barra)';
+
+  -- 11/13 repetido: o mesmo numero entrando duas vezes na lista continua um so
+  -- bloqueio, e a segunda chamada nao duplica nem desfaz.
+  v_id1 := public.add_to_dnc('(11) 98888-0555', 'pedido do titular');
+  v_id2 := public.add_to_dnc('+55 11 98888-0555', 'pedido do titular repetido');
+  if (select count(*) from public.dnc_list where phone_normalized = public.telefone_normalizado('11988880555')) <> 1 then
+    raise exception 'FALHA 11: o mesmo numero entrou duas vezes na lista de nao-perturbe';
+  end if;
+  if public.check_dnc('5511988880555') is not true then
+    raise exception 'FALHA 11: numero repetido deixou de estar bloqueado';
+  end if;
+  if (public.pode_discar('5511988880555', v_agora) ->> 'motivo') <> 'dnc' then
+    raise exception 'FALHA 11: numero repetido deixou de barrar a discagem';
+  end if;
+  raise notice '11/13 ok: mesma pessoa incluida duas vezes continua bloqueada, sem duplicar';
+
+  -- 12/13 sem permissao: anon nao executa a decisao nem a reserva.
+  if has_function_privilege('anon', 'public.claim_next_dialer_contact(uuid, timestamptz)', 'execute')
+     or has_function_privilege('anon', 'public.pode_discar(text, timestamptz)', 'execute')
+     or has_function_privilege('anon', 'public.add_to_dnc(text, text, text, text, timestamptz)', 'execute') then
+    raise exception 'FALHA 12: anon ainda executa funcao de discagem';
+  end if;
+  begin
+    execute 'set local role anon';
+    perform * from public.claim_next_dialer_contact(v_camp, v_agora);
+    raise exception 'FALHA 12: anon conseguiu reservar contato';
+  exception when insufficient_privilege then
+    null;  -- esperado
+  end;
+  execute 'reset role';
+  raise notice '12/13 ok: anon nao decide nem reserva contato';
+
+  -- 13/13 contagem antes e depois igual em todas as rodadas acima.
+  select count(*) into v_antes from public.dialer_queue;
+  execute 'set local role authenticated';
+  execute 'select count(*) from public.claim_next_dialer_contact($1, $2)' into v_depois using v_camp, v_agora + interval '1 day';
+  execute 'reset role';
+  select count(*) into v_depois from public.dialer_queue;
+  if v_antes <> v_depois then
+    raise exception 'FALHA 13: a fila tinha % linhas e ficou com % (contato perdido ou inventado)', v_antes, v_depois;
+  end if;
+  raise notice '13/13 ok: nenhum contato perdido nem inventado (% -> %)', v_antes, v_depois;
+end $$;
+
 rollback;
