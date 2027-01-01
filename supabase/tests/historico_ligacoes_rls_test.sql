@@ -73,7 +73,7 @@ begin
   select unnest(array['ana','beto','caio','gil','duda','vera','nilo','edu','ivo',
                       'c_ana','c_beto','c_caio','c_gil','c_edu','c_ivo',
                       'a_ana','a_beto','a_caio','a_gil','a_edu',
-                      's_ana','s_beto','s_caio','s_edu','s_sem','s_nome']);
+                      's_ana','s_beto','s_caio','s_edu','s_sem','s_nome','s_edu_criada']);
 
   insert into auth.users (id, email, aud, role)
   select pg_temp.id(p), 'histtest-' || p || '@teste.local', 'authenticated', 'authenticated'
@@ -121,6 +121,10 @@ begin
   values (pg_temp.id('s_sem'), 'Cliente ficticio', '5511900000002', null, null, now(), 'completed', 30);
   insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, started_at, status, duration_seconds)
   values (pg_temp.id('s_nome'), 'Cliente ficticio', '5511900000002', 'Ana Histtest', null, now(), 'completed', 30);
+  -- Ligacao registrada pelo edu (desligado no DP) so pelo criada_por: sem atendente_ref nem nome.
+  -- So o ramo criada_por = auth.uid() o enxergaria; ele fica dentro do bloco com papel.
+  insert into public.call_sessions (id, caller_name, caller_phone, agent_name, atendente_ref, criada_por, started_at, status, duration_seconds)
+  values (pg_temp.id('s_edu_criada'), 'Cliente ficticio', '5511900000002', null, null, pg_temp.id('edu'), now(), 'completed', 30);
 
   perform pg_temp.entrar('ana');
 
@@ -131,7 +135,7 @@ begin
       ('caio', 1::bigint),   -- a dele
       ('beto', 1::bigint),   -- a dele
       ('gil',  3::bigint),   -- ana + caio (abaixo da ana) + a antiga so com o nome da ana
-      ('duda', 6::bigint),   -- todas: 4 com dono, a sem dono e a que so tem o nome
+      ('duda', 7::bigint),   -- todas: 4 com dono, a sem dono, a que so tem o nome e a criada pelo edu
       ('vera', 0::bigint),
       ('nilo', 0::bigint),
       ('ivo',  0::bigint)) x(p, n)
@@ -144,6 +148,15 @@ begin
   perform pg_temp.cobrar('desligado no DP: historico', pg_temp.ve('edu', 'historico'), 0::bigint);
   perform pg_temp.cobrar('desligado no DP: a ligacao continua na base',
     (select count(*) from public.call_sessions where id = pg_temp.id('s_edu')), 1::bigint);
+  perform pg_temp.entrar('edu');
+  perform pg_temp.cobrar('desligado no DP nao ve a ligacao que ele registrou: historico',
+    (select count(*) from json_array_elements(public.get_call_history_with_summaries(1000, 0, '5511900000002')) h
+      where (h->>'id')::uuid = pg_temp.id('s_edu_criada')), 0::bigint);
+  perform pg_temp.cobrar('desligado no DP nao ve a ligacao que ele registrou: tabela',
+    (select count(*) from public.call_sessions where id = pg_temp.id('s_edu_criada')), 0::bigint);
+  perform set_config('role', 'none', true);
+  perform pg_temp.cobrar('desligado no DP: a ligacao que ele registrou continua na base',
+    (select count(*) from public.call_sessions where id = pg_temp.id('s_edu_criada')), 1::bigint);
 
   -- ---- ligacao antiga sem id: so pelo nome, e o nome do proprio e o da equipe --------
   perform pg_temp.entrar('ana');
