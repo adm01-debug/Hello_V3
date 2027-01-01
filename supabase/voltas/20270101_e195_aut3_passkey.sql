@@ -1,0 +1,15 @@
+-- -----------------------------------------------------------------------------
+-- E195 / AUT-3 -- Desfazer: passkey aceita a assinatura real do aparelho.
+--
+-- O que a entrega mudou:
+--   * `webauthn-authenticate/verify.ts`: `derParaCru` converte a assinatura
+--     ECDSA em DER (o que o aparelho manda) para o formato cru r||s que o
+--     crypto.subtle verifica; a forma crua continua aceita;
+--   * `webauthn-authenticate/index.ts`: a lista padrao de origens perdeu
+--     `https://lalamove.app` e ficou so com `https://hello-v3.vercel.app`;
+--   * `src/lib/webauthn/webauthn-utils.ts`: a oferta de criacao deixou de pedir
+--     RS256 (-257) e pede so ES256 (-7), a unica que a verificacao aceita.
+--
+-- Nada disso e esquema de banco: nao ha tabela, coluna, funcao ou policy a
+-- reverter. O desfazer e pelo codigo (git revert do commit), e este arquivo
+-- existe para o conferente registrar que nao ha SQL pendente.
