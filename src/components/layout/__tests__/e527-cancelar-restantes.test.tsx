@@ -296,7 +296,7 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-describe('E527 achado 61 Ã¢â‚¬â€ Cancelar nao exclui (listas restantes)', () => {
+describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
   it('alertas do contato no sino do topo', async () => {
     render(comRota(<ContactAlertsDropdown />));
     await userEvent.click(screen.getByRole('button', { name: 'Alertas de contatos' }));
@@ -353,9 +353,9 @@ describe('E527 achado 61 Ã¢â‚¬â€ Cancelar nao exclui (listas restante
     render(<CoachingPanel />);
 
     await cancelarEConfirmar(
-      'Excluir recomendaÃƒÂ§ÃƒÂ£o?',
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomendaÃƒÂ§ÃƒÂ£o Reduzir tempo de espera' })),
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomendaÃƒÂ§ÃƒÂ£o Reduzir tempo de espera' })),
+      'Excluir recomendacao?',
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomendacao Reduzir tempo de espera' })),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir recomendacao Reduzir tempo de espera' })),
     );
     fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
@@ -367,8 +367,8 @@ describe('E527 achado 61 Ã¢â‚¬â€ Cancelar nao exclui (listas restante
 
     await cancelarEConfirmar(
       'Excluir este callback?',
-      () => fireEvent.click(screen.getByRole('button', { name: 'Mais opÃƒÂ§ÃƒÂµes do retorno de Maria Souza' })),
-      () => fireEvent.click(screen.getByRole('button', { name: 'Mais opÃƒÂ§ÃƒÂµes do retorno de Maria Souza' })),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Mais opcoes do retorno de Maria Souza' })),
+      () => fireEvent.click(screen.getByRole('button', { name: 'Mais opcoes do retorno de Maria Souza' })),
     );
     fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
 
@@ -394,7 +394,7 @@ describe('E527 achado 61 Ã¢â‚¬â€ Cancelar nao exclui (listas restante
     render(<GeoBlocking />);
 
     await cancelarEConfirmar(
-      'Remover o paÃƒÂ­s da lista?',
+      'Remover o pa\u00eds da lista?',
       () => fireEvent.click(screen.getByRole('button', { name: 'Remover China da lista' })),
       () => fireEvent.click(screen.getByRole('button', { name: 'Remover China da lista' })),
     );

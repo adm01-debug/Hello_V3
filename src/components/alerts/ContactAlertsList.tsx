@@ -172,7 +172,6 @@ export function ContactAlertsList({ alerts }: Props) {
           </>
         )}
       </CardContent>
-    </Card>
       <AlertDialog
         open={!!alertaAExcluir || excluirEmLote}
         onOpenChange={(o) => { if (!o) { setAlertaAExcluir(null); setExcluirEmLote(false); } }}
@@ -202,6 +201,7 @@ export function ContactAlertsList({ alerts }: Props) {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </Card>
   );
 
 }

@@ -427,7 +427,6 @@ const Contacts = () => {
           />
         )}
       </Suspense>
-    </div>
       <AlertDialog open={!!contatoAExcluir} onOpenChange={(o) => { if (!o) setContatoAExcluir(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -447,6 +446,7 @@ const Contacts = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </div>
   );
 
 };
