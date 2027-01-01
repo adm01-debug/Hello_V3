@@ -36,7 +36,9 @@ describe('Contraste das telas (E527)', () => {
     expect(css.split('.dark {')[0]).toMatch(/--destructive-foreground: 0 0% 100%/);
     expect(css.split('.dark {')[1]).toMatch(/--destructive-foreground: 0 0% 6%/);
     expect(badge).toMatch(/destructive:.*dark:text-destructive-foreground/);
-    expect(read("src/components/dashboard/QueueStatus.tsx")).toContain("dark:text-destructive-foreground");
+    const qs = read('src/components/dashboard/QueueStatus.tsx');
+    expect(qs).toContain('(stats?.waiting ?? 0) > 5 ? "text-destructive dark:text-destructive-foreground"');
+    expect(qs).toContain('<div className="flex items-center gap-2 text-muted-foreground">\n              <CheckCircle className="h-4 w-4" />\n              <span className="text-xs">Abandonadas</span>');
     expect(read("src/components/dashboard/StatsCard.tsx")).toContain("dark:text-destructive-foreground bg-destructive/10");
     expect(read("src/components/supervisor/panel/QueueMetricsGrid.tsx")).toContain("dark:text-foreground");
     expect(badge).toMatch(/warning:.*dark:bg-\[hsl\(45_100%_38%\)\]/);

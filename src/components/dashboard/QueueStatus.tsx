@@ -102,7 +102,7 @@ export function QueueStatus() {
           </div>
 
           <div className="rounded-lg border border-border bg-accent/30 p-3">
-            <div className="flex items-center gap-2 text-destructive dark:text-destructive-foreground">
+            <div className="flex items-center gap-2 text-muted-foreground">
               <CheckCircle className="h-4 w-4" />
               <span className="text-xs">Abandonadas</span>
             </div>
