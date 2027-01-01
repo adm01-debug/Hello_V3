@@ -630,7 +630,7 @@
     "ContactAlertsList"
    ],
    "export_default": null,
-   "linhas": 164,
+   "linhas": 208,
    "dominio": "components/alerts",
    "hooks_locais": [],
    "tabelas": [],
@@ -938,7 +938,7 @@
     "ScheduledCallbacksList"
    ],
    "export_default": null,
-   "linhas": 411,
+   "linhas": 434,
    "dominio": "components/callbacks",
    "hooks_locais": [
     "useLockedWrite",
@@ -1379,7 +1379,7 @@
     "CoachingPanel"
    ],
    "export_default": null,
-   "linhas": 378,
+   "linhas": 399,
    "dominio": "components/coaching",
    "hooks_locais": [
     "useAgentStatus",
@@ -1638,7 +1638,7 @@
     "ContactAlertsDropdown"
    ],
    "export_default": null,
-   "linhas": 260,
+   "linhas": 279,
    "dominio": "components/contacts",
    "hooks_locais": [
     "useContactAlerts"
@@ -1789,7 +1789,7 @@
     "SavedFiltersBar"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 180,
    "dominio": "components/contacts",
    "hooks_locais": [],
    "tabelas": [],
@@ -1957,7 +1957,7 @@
     "DashboardGoalsSettings"
    ],
    "export_default": "DashboardGoalsSettings",
-   "linhas": 97,
+   "linhas": 129,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDashboardGoals"
@@ -3298,7 +3298,7 @@
     "NotificationList"
    ],
    "export_default": null,
-   "linhas": 144,
+   "linhas": 178,
    "dominio": "components/notification-center",
    "hooks_locais": [],
    "tabelas": [],
@@ -3602,7 +3602,7 @@
     "QueueAudioLibraryProps"
    ],
    "export_default": null,
-   "linhas": 324,
+   "linhas": 348,
    "dominio": "components/queues",
    "hooks_locais": [
     "useCallMediaInjection",
@@ -3700,7 +3700,7 @@
     "QueueSkillRequirementsProps"
    ],
    "export_default": null,
-   "linhas": 197,
+   "linhas": 209,
    "dominio": "components/queues",
    "hooks_locais": [],
    "tabelas": [],
@@ -4397,7 +4397,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -6135,7 +6135,7 @@
     "Contacts"
    ],
    "export_default": "Contacts",
-   "linhas": 419,
+   "linhas": 455,
    "dominio": "pages",
    "hooks_locais": [
     "useContacts",
@@ -6274,7 +6274,7 @@
     "GeoBlocking"
    ],
    "export_default": "GeoBlocking",
-   "linhas": 142,
+   "linhas": 174,
    "dominio": "pages",
    "hooks_locais": [
     "useGeoBlocking",
@@ -6589,7 +6589,7 @@
     "MultiDeviceRing"
    ],
    "export_default": "MultiDeviceRing",
-   "linhas": 144,
+   "linhas": 149,
    "dominio": "pages",
    "hooks_locais": [
     "useMultiDeviceRing",
@@ -7087,7 +7087,7 @@
     "RoutingRules"
    ],
    "export_default": "RoutingRules",
-   "linhas": 196,
+   "linhas": 232,
    "dominio": "pages",
    "hooks_locais": [
     "useDeleteRoutingRule",

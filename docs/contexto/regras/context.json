@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cda64b510c6d007d3775cbf4cb00bf8a677dae33",
+  "sha": "3d978a11405e71b7c77ec9554fdc4875d7d850bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2027-01-01 05:55 UTC",
-  "files_total": 2651,
-  "code_files": 2361,
-  "code_lines": 295196
+  "generated_at": "2027-01-01 09:36 UTC",
+  "files_total": 2653,
+  "code_files": 2363,
+  "code_lines": 295689
  },
  "version": "1.3.2",
- "facts_hash": "fc25b5a502fa290e",
+ "facts_hash": "0ceb9cde31b4409e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,7 +220,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 927,
-   ".tsx": 797,
+   ".tsx": 799,
    ".sql": 573,
    ".mjs": 53,
    ".py": 9,
@@ -42406,7 +42406,7 @@
      "login-attempt"
     ],
     "rpc_transitive": [],
-    "deps_count": 26
+    "deps_count": 27
    },
    {
     "path": "",
@@ -42641,7 +42641,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 27
+    "deps_count": 28
    },
    {
     "path": "",
@@ -42718,7 +42718,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 29
+    "deps_count": 30
    },
    {
     "path": "",
@@ -42806,7 +42806,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 35
+    "deps_count": 36
    },
    {
     "path": "",
@@ -42967,7 +42967,7 @@
      "validate-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -43082,7 +43082,7 @@
      "get_dashboard_stats",
      "get_queue_stats"
     ],
-    "deps_count": 58
+    "deps_count": 59
    },
    {
     "path": "",
@@ -43173,7 +43173,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 24
+    "deps_count": 25
    },
    {
     "path": "",
@@ -43226,7 +43226,7 @@
      "login-attempt"
     ],
     "rpc_transitive": [],
-    "deps_count": 28
+    "deps_count": 29
    },
    {
     "path": "",
@@ -43429,7 +43429,7 @@
      "check-goals"
     ],
     "rpc_transitive": [],
-    "deps_count": 32
+    "deps_count": 33
    },
    {
     "path": "",
@@ -43572,7 +43572,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 18
+    "deps_count": 19
    },
    {
     "path": "",
@@ -46544,7 +46544,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 439,
+  "components_count": 441,
   "hooks": [
    {
     "name": "useContacts",
@@ -47872,8 +47872,8 @@
   },
   {
    "module": "src/components",
-   "files": 439,
-   "lines": 51722,
+   "files": 441,
+   "lines": 52098,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48471,7 +48471,7 @@
   {
    "module": "src/lib",
    "files": 195,
-   "lines": 22029,
+   "lines": 22037,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48641,7 +48641,7 @@
   {
    "module": "src/pages",
    "files": 181,
-   "lines": 28085,
+   "lines": 28194,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -56454,16 +56454,8 @@
     "msg": "Erro ao salvar configurações"
    },
    {
-    "file": "src/components/queues/QueueAudioLibrary.tsx",
-    "msg": ";\nimport { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from "
-   },
-   {
     "file": "src/components/queues/QueueFormDialog.tsx",
     "msg": ";\nimport { AlertTriangle } from "
-   },
-   {
-    "file": "src/components/queues/QueueSkillRequirements.tsx",
-    "msg": ";\nimport { AlertTriangle, Loader2, Plus, Trash2 } from "
    },
    {
     "file": "src/components/ringgroups/RingGroupFormDialog.tsx",
@@ -78703,6 +78695,66 @@
     "name": "sem perfil carregado nao mostra item que exige papel"
    },
    {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "Landmarks da aplicacao (E527)"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "AppLayout expoe um unico <main> nativo e o Index nao aninha outro"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "Contraste das telas (E527)"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "sidebar usa o token cheio e o tema escuro sobe o foreground para 74%"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "textos de estado vazio e labels do dashboard nao usam opacidade reduzida"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "badge destrutivo escurece no tema escuro para atingir AA"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "Rotulos acessiveis de controles (E527)"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "select de periodo dos relatorios tem aria-label"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "barras de progresso de tempo em espera tem aria-label"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "Exclusoes com confirmacao (E527)"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "%s pede confirmacao antes de excluir"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
+    "name": "Exclusao no fluxo real da tela (E527)"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
+    "name": "notificacao: abrir exclusao e cancelar nao apaga"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
+    "name": "Toda exclusao de tela passa por AlertDialog (E527)"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
+    "name": "%s pede confirmacao antes de apagar"
+   },
+   {
     "file": "src/components/navigation/__tests__/RouteSuspenseFallback.test.tsx",
     "name": "RouteSuspenseFallback"
    },
@@ -86568,7 +86620,7 @@
    },
    {
     "file": "src/lib/__tests__/accessibility-improvements.test.ts",
-    "name": "uses semantic <main> element"
+    "name": "delega o landmark <main> ao AppLayout sem aninhar outro <main>"
    },
    {
     "file": "src/lib/__tests__/accessibility-improvements.test.ts",
@@ -129447,7 +129499,7 @@
   },
   "src/components/alerts/ContactAlertsList.tsx": {
    "path": "src/components/alerts/ContactAlertsList.tsx",
-   "lines": 164,
+   "lines": 208,
    "exports": [
     "function ContactAlertsList"
    ]
@@ -129933,7 +129985,7 @@
   },
   "src/components/callbacks/ScheduledCallbacksList.tsx": {
    "path": "src/components/callbacks/ScheduledCallbacksList.tsx",
-   "lines": 411,
+   "lines": 434,
    "exports": [
     "function ScheduledCallbacksList"
    ],
@@ -130912,7 +130964,7 @@
   },
   "src/components/coaching/CoachingPanel.tsx": {
    "path": "src/components/coaching/CoachingPanel.tsx",
-   "lines": 378,
+   "lines": 399,
    "exports": [
     "function CoachingPanel"
    ],
@@ -131318,7 +131370,7 @@
   },
   "src/components/contacts/ContactAlertsDropdown.tsx": {
    "path": "src/components/contacts/ContactAlertsDropdown.tsx",
-   "lines": 260,
+   "lines": 279,
    "exports": [
     "function ContactAlertsDropdown"
    ],
@@ -131456,7 +131508,7 @@
   },
   "src/components/contacts/SavedFiltersBar.tsx": {
    "path": "src/components/contacts/SavedFiltersBar.tsx",
-   "lines": 161,
+   "lines": 180,
    "exports": [
     "const SavedFiltersBar"
    ],
@@ -131548,7 +131600,7 @@
   },
   "src/components/contacts/__tests__/SavedFiltersBar.test.tsx": {
    "path": "src/components/contacts/__tests__/SavedFiltersBar.test.tsx",
-   "lines": 100,
+   "lines": 103,
    "is_test": true,
    "errors": [
     ").textContent).toContain(",
@@ -131726,7 +131778,7 @@
   },
   "src/components/dashboard/DashboardGoalsSettings.tsx": {
    "path": "src/components/dashboard/DashboardGoalsSettings.tsx",
-   "lines": 97,
+   "lines": 129,
    "exports": [
     "const DashboardGoalsSettings"
    ],
@@ -133056,6 +133108,35 @@
     "sem perfil carregado nao mostra item que exige papel"
    ]
   },
+  "src/components/layout/__tests__/e527-acessibilidade.test.tsx": {
+   "path": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+   "lines": 73,
+   "is_test": true,
+   "tests": [
+    "Landmarks da aplicacao (E527)",
+    "AppLayout expoe um unico <main> nativo e o Index nao aninha outro",
+    "Contraste das telas (E527)",
+    "sidebar usa o token cheio e o tema escuro sobe o foreground para 74%",
+    "textos de estado vazio e labels do dashboard nao usam opacidade reduzida",
+    "badge destrutivo escurece no tema escuro para atingir AA",
+    "Rotulos acessiveis de controles (E527)",
+    "select de periodo dos relatorios tem aria-label",
+    "barras de progresso de tempo em espera tem aria-label",
+    "Exclusoes com confirmacao (E527)",
+    "%s pede confirmacao antes de excluir"
+   ]
+  },
+  "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx": {
+   "path": "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
+   "lines": 66,
+   "is_test": true,
+   "tests": [
+    "Exclusao no fluxo real da tela (E527)",
+    "notificacao: abrir exclusao e cancelar nao apaga",
+    "Toda exclusao de tela passa por AlertDialog (E527)",
+    "%s pede confirmacao antes de apagar"
+   ]
+  },
   "src/components/navigation/BackButton.tsx": {
    "path": "src/components/navigation/BackButton.tsx",
    "lines": 43,
@@ -133500,7 +133581,7 @@
   },
   "src/components/notification-center/NotificationList.tsx": {
    "path": "src/components/notification-center/NotificationList.tsx",
-   "lines": 144,
+   "lines": 178,
    "exports": [
     "function NotificationList"
    ]
@@ -133955,13 +134036,10 @@
   },
   "src/components/queues/QueueAudioLibrary.tsx": {
    "path": "src/components/queues/QueueAudioLibrary.tsx",
-   "lines": 324,
+   "lines": 348,
    "exports": [
     "interface QueueAudioLibraryProps",
     "function QueueAudioLibrary"
-   ],
-   "errors": [
-    ";\nimport { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from "
    ],
    "html_constraints": [
     {
@@ -134074,13 +134152,10 @@
   },
   "src/components/queues/QueueSkillRequirements.tsx": {
    "path": "src/components/queues/QueueSkillRequirements.tsx",
-   "lines": 197,
+   "lines": 209,
    "exports": [
     "interface QueueSkillRequirementsProps",
     "function QueueSkillRequirements"
-   ],
-   "errors": [
-    ";\nimport { AlertTriangle, Loader2, Plus, Trash2 } from "
    ],
    "html_constraints": [
     {
@@ -134111,7 +134186,7 @@
   },
   "src/components/queues/__tests__/QueueSkillRequirements.test.tsx": {
    "path": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
-   "lines": 112,
+   "lines": 118,
    "is_test": true,
    "tests": [
     "QueueSkillRequirements",
@@ -150239,7 +150314,7 @@
   },
   "src/lib/__tests__/accessibility-improvements.test.ts": {
    "path": "src/lib/__tests__/accessibility-improvements.test.ts",
-   "lines": 198,
+   "lines": 203,
    "is_test": true,
    "errors": [
     "/g) || []).length;\n    expect(alertRoles).toBeGreaterThanOrEqual(2);\n  });\n\n  it("
@@ -150254,7 +150329,7 @@
     "recent calls section has aria-label",
     "system status indicator has aria-label",
     "decorative background has aria-hidden",
-    "uses semantic <main> element",
+    "delega o landmark <main> ao AppLayout sem aninhar outro <main>",
     "uses semantic <section> elements",
     "has proper heading hierarchy with h1 (via NeonPageHeader)",
     "Accessibility: StatsCard component",
@@ -150489,7 +150564,7 @@
   },
   "src/lib/__tests__/dashboard-integration.test.ts": {
    "path": "src/lib/__tests__/dashboard-integration.test.ts",
-   "lines": 187,
+   "lines": 190,
    "is_test": true,
    "tests": [
     "Dashboard Integration: All improvements present in Index.tsx",
@@ -153901,7 +153976,7 @@
   },
   "src/pages/Contacts.tsx": {
    "path": "src/pages/Contacts.tsx",
-   "lines": 419,
+   "lines": 455,
    "exports": [
     "default Contacts"
    ],
@@ -154023,7 +154098,7 @@
   },
   "src/pages/GeoBlocking.tsx": {
    "path": "src/pages/GeoBlocking.tsx",
-   "lines": 142,
+   "lines": 174,
    "exports": [
     "function GeoBlocking"
    ],
@@ -154345,7 +154420,7 @@
   },
   "src/pages/MultiDeviceRing.tsx": {
    "path": "src/pages/MultiDeviceRing.tsx",
-   "lines": 144,
+   "lines": 149,
    "exports": [
     "default MultiDeviceRing"
    ]
@@ -154897,7 +154972,7 @@
   },
   "src/pages/RoutingRules.tsx": {
    "path": "src/pages/RoutingRules.tsx",
-   "lines": 196,
+   "lines": 232,
    "exports": [
     "function RoutingRules"
    ]
@@ -173094,10 +173169,51 @@
   }
  },
  "git": {
-  "sha": "cda64b510c6d007d3775cbf4cb00bf8a677dae33",
+  "sha": "3d978a11405e71b7c77ec9554fdc4875d7d850bf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "3d978a1",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): fechamento da E527, contraste, foco, celular e confirmacao de exclusao (#1099)",
+    "files": [
+     "src/components/alerts/ContactAlertsList.tsx",
+     "src/components/callbacks/ScheduledCallbacksList.tsx",
+     "src/components/coaching/CoachingPanel.tsx",
+     "src/components/contacts/ContactAlertsDropdown.tsx",
+     "src/components/contacts/SavedFiltersBar.tsx",
+     "src/components/contacts/__tests__/SavedFiltersBar.test.tsx",
+     "src/components/dashboard/DashboardGoalsSettings.tsx",
+     "src/components/dashboard/QueueStatus.tsx",
+     "src/components/dashboard/StatsCard.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+     "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
+     "src/components/notification-center/NotificationList.tsx",
+     "src/components/queues/QueueAudioLibrary.tsx",
+     "src/components/queues/QueueSkillRequirements.tsx",
+     "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
+     "src/components/supervisor/panel/QueueMetricsGrid.tsx",
+     "src/components/ui/badge.tsx",
+     "src/components/ui/empty-state.tsx",
+     "src/components/ui/sidebar.tsx",
+     "src/index.css",
+     "src/lib/__tests__/accessibility-improvements.test.ts",
+     "src/lib/__tests__/dashboard-integration.test.ts",
+     "src/pages/CallFlowDesigner.tsx",
+     "src/pages/Contacts.tsx",
+     "src/pages/GeoBlocking.tsx",
+     "src/pages/HoldMetrics.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/MultiDeviceRing.tsx",
+     "src/pages/Reports.tsx",
+     "src/pages/RoutingRules.tsx",
+     "tests/e2e/performance.spec.ts",
+     "tests/e2e/workflow.spec.ts"
+    ]
+   },
    {
     "sha": "cda64b5",
     "date": "2027-01-01",
@@ -173619,16 +173735,6 @@
     "files": [
      "docs/BANCO-FORA-DO-AR.md"
     ]
-   },
-   {
-    "sha": "1dce616",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(menu): barra inferior do celular respeita o papel do usuario (E527 29) (#1068)",
-    "files": [
-     "src/components/layout/MobileBottomNav.tsx",
-     "src/components/layout/__tests__/MobileBottomNav.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -173639,6 +173745,26 @@
    [
     "src/components/gamification/GamificationDashboard.tsx",
     3
+   ],
+   [
+    "src/components/layout/AppSidebar.tsx",
+    2
+   ],
+   [
+    "src/components/supervisor/panel/QueueMetricsGrid.tsx",
+    2
+   ],
+   [
+    "src/pages/Contacts.tsx",
+    2
+   ],
+   [
+    "src/pages/HoldMetrics.tsx",
+    2
+   ],
+   [
+    "src/pages/Index.tsx",
+    2
    ],
    [
     "supabase/config.toml",
@@ -173690,26 +173816,6 @@
    ],
    [
     "supabase/functions/chatbot-respond/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/detect-key-moments/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/extract-crm-fields/handler.ts",
-    2
-   ],
-   [
-    "supabase/functions/generate-coaching/handler.ts",
-    2
-   ],
-   [
-    "supabase/functions/generate-meeting-summary/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/generate-summary/handler.ts",
     2
    ]
   ]

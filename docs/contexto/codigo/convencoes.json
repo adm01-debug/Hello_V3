@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (625)",
+   "co-localizado (__tests__) (627)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(a11y): fechamento da E527, contraste, foco, celular e confirmacao de exclusao (#1099)",
    "test(e424): cobre consentimento, adiamento, falha e concorrencia na fila da campanha (#1098)",
    "fix(e039): historico de ligacoes segue a equipe das gravacoes (#1096)",
    "ci(guards): liga as travas de contrato e de verify_jwt das edge functions (#1090)",
-   "fix(edge): trava de IP e pais no login antes de emitir o token (#1095)",
-   "fix(e424): numero bloqueado com formatacao diferente deixa de ser discado (#1094)"
+   "fix(edge): trava de IP e pais no login antes de emitir o token (#1095)"
   ]
  },
  "pr_template": null,

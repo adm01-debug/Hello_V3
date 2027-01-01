@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 783,
+ "total": 785,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 643
+  "unit": 645
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 625
+   "arquivos": 627
   },
   {
    "padrao": "tests/",
@@ -586,7 +586,7 @@
   {
    "arquivo": "src/components/contacts/__tests__/SavedFiltersBar.test.tsx",
    "tipo": "unit",
-   "linhas": 100,
+   "linhas": 103,
    "testa": [
     "src/components/contacts/SavedFiltersBar.tsx"
    ],
@@ -774,6 +774,22 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
+   "tipo": "unit",
+   "linhas": 66,
+   "testa": [
+    "src/components/notification-center/NotificationList.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
    "tipo": "unit",
    "linhas": 41,
@@ -877,7 +893,7 @@
   {
    "arquivo": "src/components/queues/__tests__/QueueSkillRequirements.test.tsx",
    "tipo": "unit",
-   "linhas": 112,
+   "linhas": 118,
    "testa": [
     "src/components/queues/QueueSkillRequirements.tsx"
    ],
@@ -2987,7 +3003,7 @@
   {
    "arquivo": "src/lib/__tests__/accessibility-improvements.test.ts",
    "tipo": "unit",
-   "linhas": 198,
+   "linhas": 203,
    "testa": [],
    "casos": 29
   },
@@ -3084,7 +3100,7 @@
   {
    "arquivo": "src/lib/__tests__/dashboard-integration.test.ts",
    "tipo": "unit",
-   "linhas": 187,
+   "linhas": 190,
    "testa": [
     "src/components/dashboard/StatsCard.tsx"
    ],
@@ -6512,6 +6528,7 @@
   "src/components/network/QualityForecastCard.tsx": 1,
   "src/components/network/RecommendationInsightsCard.tsx": 1,
   "src/components/network/VoipRecommendationsPanel.tsx": 1,
+  "src/components/notification-center/NotificationList.tsx": 1,
   "src/components/notification-center/useNotificationCenter.ts": 1,
   "src/components/notifications/UnifiedNotificationDropdown.tsx": 1,
   "src/components/queues/QueueAudioLibrary.tsx": 1,

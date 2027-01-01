@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cda64b510c6d007d3775cbf4cb00bf8a677dae33",
+  "commit": "3d978a11405e71b7c77ec9554fdc4875d7d850bf",
   "branch": "main",
-  "data_commit": "2027-01-01T02:54:55-03:00",
+  "data_commit": "2027-01-01T06:36:22-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "3d978a1",
+    "data": "2027-01-01",
+    "assunto": "fix(a11y): fechamento da E527, contraste, foco, celular e confirmacao de exclusao (#1099)"
+   },
    {
     "sha": "cda64b5",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "b5c64be",
     "data": "2026-12-31",
     "assunto": "fix(gamificacao): conquistas por agente, metas da semana e ranking no domingo (#1077)"
-   },
-   {
-    "sha": "07c64b6",
-    "data": "2026-12-31",
-    "assunto": "fix(contatos): jornada do cliente volta a mostrar alertas, resumo e assuntos (#1078)"
    }
   ],
-  "arquivos_mudados_7d": 1022,
+  "arquivos_mudados_7d": 1028,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 96
+    "mudancas": 98
+   },
+   {
+    "pasta": "src/components/ui",
+    "mudancas": 83
    },
    {
     "pasta": "src/components/calls",
     "mudancas": 81
-   },
-   {
-    "pasta": "src/components/ui",
-    "mudancas": 80
    },
    {
     "pasta": "src/pages/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "docs/edge-functions/README.md",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/compliance",
@@ -188,12 +188,12 @@
     "mudancas": 37
    },
    {
-    "pasta": "src/components/dialer",
-    "mudancas": 34
+    "pasta": "src/components/contacts",
+    "mudancas": 36
    },
    {
-    "pasta": "src/components/contacts",
-    "mudancas": 33
+    "pasta": "src/components/dashboard",
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/edge-functions/README.md",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
@@ -250,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/pages/HoldMetrics.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/deploy-edge.yml",
     "mudancas": 7
    },
@@ -266,7 +270,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/HoldMetrics.tsx",
+    "arquivo": "src/components/layout/AppSidebar.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/CallFlowDesigner.tsx",
     "mudancas": 7
    },
    {
@@ -288,14 +296,6 @@
    {
     "arquivo": "deno.lock",
     "mudancas": 6
-   },
-   {
-    "arquivo": "docs/audits/pendencias-2026-07.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/ci/README-contratos-edge.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2604,
-  "arquivos_codigo": 1787,
-  "linhas_codigo": 237554,
+  "arquivos_total": 2606,
+  "arquivos_codigo": 1789,
+  "linhas_codigo": 238047,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 412,
   "cron_jobs": 36,
-  "testes": 783,
+  "testes": 785,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -419,8 +419,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 439,
-   "linhas": 51722
+   "arquivos": 441,
+   "linhas": 52098
   },
   "src/contexts": {
    "arquivos": 7,
@@ -440,7 +440,7 @@
   },
   "src/lib": {
    "arquivos": 195,
-   "linhas": 22029
+   "linhas": 22037
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 181,
-   "linhas": 28085
+   "linhas": 28194
   },
   "src/routes": {
    "arquivos": 6,
@@ -533,6 +533,10 @@
    "linhas": 466
   },
   {
+   "arquivo": "src/pages/Contacts.tsx",
+   "linhas": 455
+  },
+  {
    "arquivo": "src/hooks/useDNCCompliance.ts",
    "linhas": 444
   },
@@ -549,20 +553,16 @@
    "linhas": 439
   },
   {
+   "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",
+   "linhas": 434
+  },
+  {
    "arquivo": "src/pages/PhoneDialer.tsx",
    "linhas": 428
   },
   {
    "arquivo": "src/pages/Inbox.tsx",
    "linhas": 426
-  },
-  {
-   "arquivo": "src/pages/Contacts.tsx",
-   "linhas": 419
-  },
-  {
-   "arquivo": "src/components/callbacks/ScheduledCallbacksList.tsx",
-   "linhas": 411
   },
   {
    "arquivo": "src/components/layout/AppSidebar.tsx",

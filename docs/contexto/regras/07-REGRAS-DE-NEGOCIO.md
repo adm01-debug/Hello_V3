@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cda64b510c` · branch `main` · 2027-01-01 05:55 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d978a1140` · branch `main` · 2027-01-01 09:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3088,9 +3088,7 @@ _nenhum item encontrado_
 | Erro ao carregar configurações | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
 | Erro ao inicializar configurações | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
 | Erro ao salvar configurações | `src/components/queue-alerts/useQueueMetricsSettings.ts` |
-| ; import { AlertTriangle, Headphones, Music, Play, Square, Trash2, Upload } from  | `src/components/queues/QueueAudioLibrary.tsx` |
 | ; import { AlertTriangle } from  | `src/components/queues/QueueFormDialog.tsx` |
-| ; import { AlertTriangle, Loader2, Plus, Trash2 } from  | `src/components/queues/QueueSkillRequirements.tsx` |
 | ; import {   Select,   SelectContent,   SelectItem,   SelectTrigger,   SelectValue, } from  | `src/components/ringgroups/RingGroupFormDialog.tsx` |
 | ; import { Button } from  | `src/components/security/NotificationPermissionBanner.tsx` |
 |                        className= | `src/components/security-alerts/VirtualTimeline.tsx` |
@@ -3259,7 +3257,9 @@ _nenhum item encontrado_
 | Not authenticated | `src/hooks/useNotificationPreferences.ts` |
 | Contato ${queueItem.name \|\| queueItem.phone} pulado | `src/hooks/usePredictiveDialer.ts` |
 | Discagem não iniciada para ${queueItem.name \|\| queueItem.phone} | `src/hooks/usePredictiveDialer.ts` |
-| … +307 linhas — lista completa em `context.json` | |
+| Erro ao adicionar à fila | `src/hooks/usePredictiveDialer.ts` |
+| Erro ao carregar campanhas | `src/hooks/usePredictiveDialer.ts` |
+| … +305 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3315,7 +3315,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5575 testes em 654 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5590 testes em 656 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3460,6 +3460,7 @@ _nenhum item encontrado_
 | `supabase/functions/voice-command/__tests__/contrato.test.ts` | 12 | voice-command: payload valido passa no schema · voice-command (handler): payload valido responde 200 com o comando interpretado · voice-command: corpo vazio passa no schema e para no guard 400 da edge · voice-command: audio de tipo errado devolve 422 … |
 | `supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts` | 12 | whatsapp-rewrite: payload valido passa no schema · whatsapp-rewrite: payload valido nao cai em 422 · whatsapp-rewrite: message ausente devolve 422 apontando message · whatsapp-rewrite: message numero devolve 422 … |
 | `scripts/ci/__tests__/prova-ramal.test.mjs` | 11 | prova do ramal · acha a senha solta no corpo · acha a senha aninhada na credencial · acha mesmo com outro nome … |
+| `src/components/layout/__tests__/e527-acessibilidade.test.tsx` | 11 | Landmarks da aplicacao (E527) · AppLayout expoe um unico <main> nativo e o Index nao aninha outro · Contraste das telas (E527) · sidebar usa o token cheio e o tema escuro sobe o foreground para 74% … |
 | `src/components/ui/__tests__/search-input.test.tsx` | 11 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 11 | useAccounts coverage · handles load error · create success · create error returns null … |
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 11 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
@@ -3618,8 +3619,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useGoalViolations.coverage.test.tsx` | 7 | useGoalViolations · fetches violations and processes chart data · subscribes to realtime channel and cleans up · handles fetch error … |
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
 | `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
-| `src/hooks/__tests__/useObjectionLibrary.coverage.test.tsx` | 7 | useObjectionLibrary (coverage) · loads objections · list error throws · upsert success and error … |
-| … +354 linhas — lista completa em `context.json` | | |
+| … +356 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
