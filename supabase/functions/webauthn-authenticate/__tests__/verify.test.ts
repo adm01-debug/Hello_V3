@@ -84,7 +84,8 @@ async function criarFixture(opts?: {
     assertion: {
       clientDataJSON: b64url(clientDataBytes),
       authenticatorData: b64url(authData),
-      signature: b64url(sig),
+      // O browser manda DER; o runtime de teste entrega o formato cru r||s.
+      signature: b64url(cruParaDer(new Uint8Array(sig))),
     },
   };
 }
@@ -207,7 +208,11 @@ function cruParaDer(cru: Uint8Array): Uint8Array {
 
 async function assinaturaDer(
   opts?: { origin?: string; challenge?: string },
-): Promise<{ publicKey: string; assertion: Record<string, string>; cru: Uint8Array }> {
+): Promise<{
+  publicKey: string;
+  assertion: { clientDataJSON: string; authenticatorData: string; signature: string };
+  cru: Uint8Array;
+}> {
   const par = await crypto.subtle.generateKey(
     { name: "ECDSA", namedCurve: "P-256" },
     true,
