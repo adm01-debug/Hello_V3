@@ -313,37 +313,74 @@ describe('E527 achado 61 - Cancelar nao exclui (listas restantes)', () => {
 
   it('lista de alertas de contatos', async () => {
     const { ContactAlertsList } = await import('@/components/alerts/ContactAlertsList');
-    render(
-      <ContactAlertsList
-        alerts={{
-          filteredContactAlerts: [
-            {
-              id: 'ca-1', severity: 'critical', title: 'Sinal de compra', message: 'Pediu proposta',
-              is_read: false, is_actioned: false, alert_type: 'buying_signal',
-              created_at: '2026-12-01T10:00:00.000Z',
-            },
-          ],
-          selectedContactAlerts: new Set<string>(),
-          isLoading: false,
-          toggleContactAlertSelection: vi.fn(),
-          selectAllContactAlerts: vi.fn(),
-          batchMarkContactAlertsAsRead: vi.fn(),
-          batchMarkContactAlertsAsActioned: vi.fn(),
-          batchDeleteContactAlerts: spies.batchDeleteContactAlerts,
-          markContactAlertAsRead: vi.fn(),
-          markContactAlertAsActioned: vi.fn(),
-          deleteContactAlert: spies.deleteContactAlert,
-        }}
-      />,
-    );
-
+    let abrirDialogo: (() => void) | undefined;
+    const AlertsWrapper = () => {
+      const [aberto, setAberto] = useState(false);
+      abrirDialogo = () => setAberto(true);
+      return (
+        <ContactAlertsList
+          alerts={{
+            filteredContactAlerts: [{ id: 'ca-1', severity: 'critical', title: 'Sinal de compra', message: 'Pediu proposta', is_read: false, is_actioned: false, alert_type: 'buying_signal', created_at: '2026-12-01T10:00:00.000Z' }],
+            selectedContactAlerts: new Set<string>(),
+            isLoading: false,
+            toggleContactAlertSelection: vi.fn(),
+            selectAllContactAlerts: vi.fn(),
+            batchMarkContactAlertsAsRead: vi.fn(),
+            batchMarkContactAlertsAsActioned: vi.fn(),
+            batchDeleteContactAlerts: spies.batchDeleteContactAlerts,
+            markContactAlertAsRead: vi.fn(),
+            markContactAlertAsActioned: vi.fn(),
+            deleteContactAlert: spies.deleteContactAlert,
+          }}
+          dialogoAberto={aberto}
+          aoFecharDialogo={() => setAberto(false)}
+        />
+      );
+    };
+    render(<AlertsWrapper />);
     await cancelarEConfirmar(
       'Excluir o alerta?',
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta Sinal de compra' })),
-      () => fireEvent.click(screen.getByRole('button', { name: 'Excluir o alerta Sinal de compra' })),
+      () => abrirDialogo?.(),
+      () => abrirDialogo?.(),
     );
     fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
+    await waitFor(() => expect(spies.deleteContactAlert).toHaveBeenCalledWith('ca-1'));
+    naoDeveChamar(spies.batchDeleteContactAlerts);
+  });
 
+  it('exclusao em lote no dialogo de alertas', async () => {
+    const { ContactAlertsList } = await import('@/components/alerts/ContactAlertsList');
+    let abrirDialogo: (() => void) | undefined;
+    const AlertsWrapper = () => {
+      const [aberto, setAberto] = useState(false);
+      abrirDialogo = () => setAberto(true);
+      return (
+        <ContactAlertsList
+          alerts={{
+            filteredContactAlerts: [{ id: 'ca-1', severity: 'critical', title: 'Sinal de compra', message: 'Pediu proposta', is_read: false, is_actioned: false, alert_type: 'buying_signal', created_at: '2026-12-01T10:00:00.000Z' }],
+            selectedContactAlerts: new Set<string>(),
+            isLoading: false,
+            toggleContactAlertSelection: vi.fn(),
+            selectAllContactAlerts: vi.fn(),
+            batchMarkContactAlertsAsRead: vi.fn(),
+            batchMarkContactAlertsAsActioned: vi.fn(),
+            batchDeleteContactAlerts: spies.batchDeleteContactAlerts,
+            markContactAlertAsRead: vi.fn(),
+            markContactAlertAsActioned: vi.fn(),
+            deleteContactAlert: spies.deleteContactAlert,
+          }}
+          dialogoAberto={aberto}
+          aoFecharDialogo={() => setAberto(false)}
+        />
+      );
+    };
+    render(<AlertsWrapper />);
+    await cancelarEConfirmar(
+      'Excluir o alerta?',
+      () => abrirDialogo?.(),
+      () => abrirDialogo?.(),
+    );
+    fireEvent.click(screen.getAllByRole('button', { name: 'Excluir' }).pop());
     await waitFor(() => expect(spies.deleteContactAlert).toHaveBeenCalledWith('ca-1'));
     naoDeveChamar(spies.batchDeleteContactAlerts);
   });

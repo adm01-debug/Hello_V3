@@ -64,7 +64,7 @@ const getTypeBadge = (type: string) => {
   return <Badge variant="outline" className="text-xs">{typeLabels[type] || type}</Badge>;
 };
 
-export function ContactAlertsList({ alerts }: Props) {
+export function ContactAlertsList({ alerts, dialogoAberto = false, aoFecharDialogo }: Props & { dialogoAberto?: boolean; aoFecharDialogo?: () => void }) {
   const { filteredContactAlerts, selectedContactAlerts, isLoading } = alerts;
   const [alertaAExcluir, setAlertaAExcluir] = useState<string | null>(null);
   const [excluirEmLote, setExcluirEmLote] = useState(false);
@@ -173,8 +173,8 @@ export function ContactAlertsList({ alerts }: Props) {
         )}
       </CardContent>
       <AlertDialog
-        open={!!alertaAExcluir || excluirEmLote}
-        onOpenChange={(o) => { if (!o) { setAlertaAExcluir(null); setExcluirEmLote(false); } }}
+        open={dialogoAberto || !!alertaAExcluir || excluirEmLote}
+        onOpenChange={(o) => { if (!o) { setAlertaAExcluir(null); setExcluirEmLote(false); aoFecharDialogo?.(); } }}
       >
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -194,6 +194,7 @@ export function ContactAlertsList({ alerts }: Props) {
                 if (excluirEmLote) alerts.batchDeleteContactAlerts();
                 setAlertaAExcluir(null);
                 setExcluirEmLote(false);
+                aoFecharDialogo?.();
               }}
             >
               Excluir
