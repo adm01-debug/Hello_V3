@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 05:12 UTC
+
+- **functions** adicionado (5): `public.ligacao_meus_vinculos()`, `public.ligacao_minha_ref()`, `public.ligacao_nomes_visiveis()`, `public.ligacao_ve_equipe()`, `public.ligacao_ve_tudo()`
+- **functions** alterado (4): `public.get_call_history_with_summaries(p_limit integer, p_offset integer, p_search text, p_status text, p_sentiment text)`, `public.gravacao_colaboradores_visiveis()`, `public.gravacao_papel()`, `public.gravacao_ve_todas()`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.call_sessions.historico_por_equipe`
+- **policies (RLS)** adicionado (1): `public.call_sessions.ligacoes_leitura_por_papel`
+- **policies (RLS)** alterado (1): `public.call_sessions.historico_por_equipe`
+
 ## 2027-01-01 04:14 UTC
 
 - **functions** alterado (5): `public.gravacao_atendentes_visiveis()`, `public.gravacao_colaboradores_visiveis()`, `public.gravacao_papel()`, `public.gravacao_ve_todas()`, `public.logins_visiveis()`

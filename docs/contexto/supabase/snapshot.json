@@ -42101,10 +42101,10 @@
         },
         "comment": null,
         "config": [
-          "search_path=public"
+          "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b693d509789784bf",
+        "definition_sha": "a558158f860c57b8",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43178,6 +43178,7 @@
           "cron": [],
           "db": [
             "public.gravacao_atendentes_visiveis",
+            "public.ligacao_meus_vinculos",
             "public.logins_visiveis",
             "public.minha_equipe",
             "public.pessoa_visivel"
@@ -43353,7 +43354,9 @@
             "public.gravacao_equipe_direta",
             "public.gravacao_registrar_escuta",
             "public.gravacao_ve_todas",
+            "public.ligacao_meus_vinculos",
             "public.ligacao_mudar_arquivo",
+            "public.ligacao_ve_equipe",
             "public.ligacoes_arquivadas",
             "public.logins_visiveis",
             "public.minha_equipe",
@@ -43531,6 +43534,7 @@
             "public.guard_identidade_atendente",
             "public.increment_weekly_stats",
             "public.ligacao_ouvivel",
+            "public.ligacao_ve_tudo",
             "public.ligacoes_arquivadas",
             "public.ligacoes_com_texto",
             "public.pessoa_visivel"
@@ -44996,6 +45000,76 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E039: atendentes cujas ligacoes eu enxergo (eu, meu colaborador e a equipe do DP abaixo dele). Vazio para desligado (gravacao_papel nulo).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "581fb6832c13ee18",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ligacao_meus_vinculos",
+        "owner": "postgres",
+        "returns": "SETOF text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "atendente_ref da pessoa logada: agents.id dela, no mesmo formato das gravacoes.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "0e79c6bfcc52fc6e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ligacao_minha_ref",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_ligacao uuid, p_motivo text, p_arquivar boolean",
         "callers": {
           "code": [
@@ -45032,6 +45106,41 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Nomes de `agents` que a pessoa logada enxerga no historico: os da propria equipe e o dela.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "8e3ecd6c151104c9",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ligacao_nomes_visiveis",
+        "owner": "postgres",
+        "returns": "SETOF text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_ligacao uuid",
@@ -45107,6 +45216,78 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.ligacao_nomes_visiveis"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Gestor (ou administrador) alcanca a propria equipe no historico de chamadas.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "9e5f29d60d8a893d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ligacao_ve_equipe",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231233000_e039_historico_de_ligacoes_por_equipe.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Administrador do Hello ve o historico inteiro. Reaproveita o papel que as gravacoes ja usam.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6e4982d1fdc698c9",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ligacao_ve_tudo",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -61390,6 +61571,12 @@
         "severity": "BAIXA"
       },
       {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.call_sessions.historico_por_equipe",
+        "severity": "BAIXA"
+      },
+      {
         "code": "realtime_replica_identity",
         "detail": "Publicada no Realtime sem REPLICA IDENTITY FULL: eventos de UPDATE/DELETE não trazem `old` completo.",
         "object": "public.agent_badges",
@@ -64696,7 +64883,7 @@
         ],
         "schema": "public",
         "table": "call_sessions",
-        "using": "(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (atendente_ref IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)) OR (criada_por IN ( SELECT logins_visiveis() AS logins_visiveis)))",
+        "using": "(( SELECT ligacao_ve_tudo() AS ligacao_ve_tudo) OR ((( SELECT gravacao_papel() AS gravacao_papel) IS NOT NULL) AND ((atendente_ref = ( SELECT ligacao_minha_ref() AS ligacao_minha_ref)) OR (atendente_ref IN ( SELECT ligacao_meus_vinculos() AS ligacao_meus_vinculos)) OR ((atendente_ref IS NULL) AND (agent_name IN ( SELECT ligacao_nomes_visiveis() AS ligacao_nomes_visiveis))) OR (criada_por = auth.uid()))))",
         "with_check": "true"
       },
       {
@@ -64745,6 +64932,18 @@
         "schema": "public",
         "table": "call_sessions",
         "using": "(arquivada_em IS NULL)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "ligacoes_leitura_por_papel",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "call_sessions",
+        "using": "true",
         "with_check": null
       },
       {

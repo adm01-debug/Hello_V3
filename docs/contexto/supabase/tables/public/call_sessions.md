@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 9 |
+| policies | 10 |
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
@@ -162,7 +162,7 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `(( SELECT gravacao_ve_todas() AS gravacao_ve_todas) OR (atendente_ref IN ( SELECT gravacao_atendentes_visiveis() AS gravacao_atendentes_visiveis)) OR (criada_por IN ( SELECT logins_visiveis() AS logins_visiveis)))` |
+| USING | `(( SELECT ligacao_ve_tudo() AS ligacao_ve_tudo) OR ((( SELECT gravacao_papel() AS gravacao_papel) IS NOT NULL) AND ((atendente_ref = ( SELECT ligacao_minha_ref() AS ligacao_minha_ref)) OR (atendente_ref IN ( SELECT ligacao_meus_vinculos() AS ligacao_meus_vinculos)) OR ((atendente_ref IS NULL) AND (agent_name IN ( SELECT ligacao_nomes_visiveis() AS ligacao_nomes_visiveis))) OR (criada_por = auth.uid()))))` |
 | WITH CHECK | `true` |
 
 ### `ligacoes_antigas_sem_insert`
@@ -203,6 +203,16 @@
 | tipo | RESTRICTIVE |
 | roles | authenticated |
 | USING | `(arquivada_em IS NULL)` |
+| WITH CHECK |  |
+
+### `ligacoes_leitura_por_papel`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `true` |
 | WITH CHECK |  |
 
 

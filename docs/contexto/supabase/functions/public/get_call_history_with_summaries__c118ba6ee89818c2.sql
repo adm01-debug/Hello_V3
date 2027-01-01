@@ -1,13 +1,13 @@
 CREATE OR REPLACE FUNCTION public.get_call_history_with_summaries(p_limit integer DEFAULT 100, p_offset integer DEFAULT 0, p_search text DEFAULT NULL::text, p_status text DEFAULT NULL::text, p_sentiment text DEFAULT NULL::text)
  RETURNS json
  LANGUAGE plpgsql
- SET search_path TO 'public'
+ SET search_path TO ''
 AS $function$
-DECLARE
+declare
     result json;
-BEGIN
-    WITH history AS (
-        SELECT 
+begin
+    with history as (
+        select
             s.id,
             s.caller_name,
             s.caller_phone,
@@ -20,21 +20,21 @@ BEGIN
             cs.overall_sentiment,
             cs.main_topics,
             cs.customer_satisfaction
-        FROM public.call_sessions s
-        LEFT JOIN public.call_summaries cs ON s.id = cs.call_session_id
-        WHERE 
-            (p_search IS NULL OR p_search = '' OR 
-             s.caller_name ILIKE '%' || p_search || '%' OR 
-             s.caller_phone ILIKE '%' || p_search || '%' OR 
-             s.agent_name ILIKE '%' || p_search || '%')
-            AND (p_status IS NULL OR p_status = 'all' OR s.status = p_status)
-            AND (p_sentiment IS NULL OR p_sentiment = 'all' OR cs.overall_sentiment = p_sentiment)
-        ORDER BY s.started_at DESC
-        LIMIT p_limit
-        OFFSET p_offset
+        from public.call_sessions s
+        left join public.call_summaries cs on s.id = cs.call_session_id
+        where
+            (p_search is null or p_search = ''
+             or s.caller_name ilike '%' || p_search || '%'
+             or s.caller_phone ilike '%' || p_search || '%'
+             or s.agent_name ilike '%' || p_search || '%')
+            and (p_status is null or p_status = 'all' or s.status = p_status)
+            and (p_sentiment is null or p_sentiment = 'all' or cs.overall_sentiment = p_sentiment)
+        order by s.started_at desc
+        limit p_limit
+        offset p_offset
     )
-    SELECT json_agg(h) INTO result FROM history h;
-    
-    RETURN COALESCE(result, '[]'::json);
-END;
+    select json_agg(h) into result from history h;
+
+    return coalesce(result, '[]'::json);
+end;
 $function$
