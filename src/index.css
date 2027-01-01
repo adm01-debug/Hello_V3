@@ -4,6 +4,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  /* E527: variante neon do botao. Antes: texto primary-text sobre primary a 10% transparente
+     (fundo real imprevisivel, medido 1.04:1). Agora: cartao opaco, primary a 10% e veu cartao a 88%,
+     texto primary-text; contraste calculado >= 9:1 (limite 4.5). */
+  .btn-neon {
+    background-color: hsl(var(--card));
+    background-image: linear-gradient(hsl(var(--card) / 0.88), hsl(var(--card) / 0.88)), linear-gradient(hsl(var(--primary) / 0.10), hsl(var(--primary) / 0.10));
+  }
+}
+
 @layer base {
   :root {
     /* Core Colors — Light Neon */

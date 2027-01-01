@@ -87,4 +87,20 @@ describe('IPWhitelist', () => {
     await waitFor(() => expect(screen.queryByText('Adicionar IP à Whitelist Global')).not.toBeInTheDocument());
     expect(addGlobalIP).toHaveBeenCalledTimes(1);
   });
+  it('remover IP global pede confirmacao e cancelar nao apaga', () => {
+    const removeGlobalIP = vi.fn();
+    vi.mocked(useIPWhitelist).mockReturnValue({
+      ...baseHook,
+      globalIPs: [{ id: 'ip-1', ip_address: '203.0.113.10' }],
+      removeGlobalIP,
+    } as unknown as ReturnType<typeof useIPWhitelist>);
+    render(<IPWhitelist />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remover o IP da lista global' }));
+    expect(screen.getByText('Remover o IP 203.0.113.10 da lista global?')).toBeInTheDocument();
+    expect(removeGlobalIP).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+    expect(removeGlobalIP).not.toHaveBeenCalled();
+  });
 });
