@@ -48,6 +48,24 @@ const ROLE_COLORS: Record<string, string> = {
   viewer: 'bg-muted-foreground',
 };
 
+/** Chave do checkbox. Separador que nao existe em uuid: a permissao tem hifens,
+ * entao dividir por '-' cortava o id e cada gravacao virava um id invalido. */
+const chavePermissao = (role: string, permissionId: string) => `${role}|${permissionId}`;
+
+/** Quantas linhas de fato mudaram; a recusa silenciosa vira erro na tela. */
+const conferirGravacao = (
+  resultado: { count: number | null; error: unknown },
+  esperado: number,
+  acao: string,
+) => {
+  if (resultado.error) throw resultado.error;
+  if (resultado.count !== esperado) {
+    throw new Error(
+      `${acao}: o banco confirmou ${resultado.count ?? 0} de ${esperado} linha(s). Recarregue a tela e tente de novo.`,
+    );
+  }
+};
+
 export default function Permissions() {
   usePageTitle('Permissões');
   const [isLoading, setIsLoading] = useState(true);
@@ -82,7 +100,7 @@ export default function Permissions() {
   };
 
   const hasPermission = (role: string, permissionId: string): boolean => {
-    const key = `${role}-${permissionId}`;
+    const key = chavePermissao(role, permissionId);
     if (changes.has(key)) {
       return changes.get(key)!;
     }
@@ -90,11 +108,20 @@ export default function Permissions() {
   };
 
   const togglePermission = (role: string, permissionId: string) => {
-    const key = `${role}-${permissionId}`;
+    const key = chavePermissao(role, permissionId);
     const currentValue = hasPermission(role, permissionId);
-    const newChanges = new Map(changes);
-    newChanges.set(key, !currentValue);
-    setChanges(newChanges);
+    // A volta ao estado que ja existe no banco tira a chave do mapa: pendencia
+    // zerada nao oferece "Salvar Alteracoes (0)".
+    const existing = rolePermissions.some(rp => rp.role === role && rp.permission_id === permissionId);
+    setChanges(prev => {
+      const next = new Map(prev);
+      if (!currentValue === existing) {
+        next.delete(key);
+      } else {
+        next.set(key, !currentValue);
+      }
+      return next;
+    });
   };
 
   const saveChanges = async () => {
@@ -104,7 +131,7 @@ export default function Permissions() {
       const toRemove: string[] = [];
 
       changes.forEach((newValue, key) => {
-        const [role, permissionId] = key.split('-');
+        const [role, permissionId] = key.split('|');
         const existingRp = rolePermissions.find(
           rp => rp.role === role && rp.permission_id === permissionId
         );
@@ -118,19 +145,21 @@ export default function Permissions() {
 
       // Adicionar novas permissões
       if (toAdd.length > 0) {
-        const { error } = await supabase
+        const resultado = await supabase
           .from('role_permissions')
-          .insert(toAdd as { role: Database['public']['Enums']['app_role']; permission_id: string }[]);
-        if (error) throw error;
+          .insert(toAdd as { role: Database['public']['Enums']['app_role']; permission_id: string }[])
+          .select('id');
+        conferirGravacao({ count: resultado.data?.length ?? 0, error: resultado.error }, toAdd.length, 'Gravar permissões');
       }
 
       // Remover permissões
       if (toRemove.length > 0) {
-        const { error } = await supabase
+        const resultado = await supabase
           .from('role_permissions')
           .delete()
-          .in('id', toRemove);
-        if (error) throw error;
+          .in('id', toRemove)
+          .select('id');
+        conferirGravacao({ count: resultado.data?.length ?? 0, error: resultado.error }, toRemove.length, 'Remover permissões');
       }
 
       toast.success('Permissões salvas com sucesso!');
@@ -247,13 +276,14 @@ export default function Permissions() {
                             </div>
                           </TableCell>
                           {roles.map(role => {
-                            const key = `${role}-${perm.id}`;
+                            const key = chavePermissao(role, perm.id);
                             const isChecked = hasPermission(role, perm.id);
                             const hasChange = changes.has(key);
                             
                             return (
                               <TableCell key={role} className="text-center">
                                 <Checkbox
+                                  aria-label={`${perm.name} para ${role}`}
                                   checked={isChecked}
                                   onCheckedChange={() => togglePermission(role, perm.id)}
                                   className={hasChange ? 'border-primary ring-2 ring-primary/20' : ''}
