@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1324085223` · branch `main` · 2027-01-01 11:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2ecda3528a` · branch `main` · 2027-01-01 16:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3316,7 +3316,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5604 testes em 657 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5617 testes em 658 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3422,6 +3422,7 @@ _nenhum item encontrado_
 | `supabase/functions/verify-voice/__tests__/contrato.test.ts` | 14 | verify-voice: payload valido passa no schema · verify-voice (handler): payload valido responde 200 com o veredito · verify-voice: corpo vazio passa no schema e para no guard 400 da edge · verify-voice: embedding vazio ou curto demais para no guard 400, nao em 422 … |
 | `supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts` | 14 | voip-diagnostic-voice-qa: payload valido passa no schema · voip-diagnostic-voice-qa: period ausente ou null segue opcional · voip-diagnostic-voice-qa: chave extra segue ignorada (schema nao-estrito) · voip-diagnostic-voice-qa (handler): payload valido responde 200, nao 422 … |
 | `supabase/functions/webhook-handler/__tests__/handler.test.ts` | 14 | handler: sem ?v= e corpo V1 valido nao cai em 422 (grava na inbox) · handler: ?v=v2 com corpo so de id+type devolve 422 apontando source/timestamp/data · handler: ?v=v2 com corpo V2 completo e aceito e grava o source como provider · handler: corpo V1 invalido (sem type) devolve 422 e nao grava na inbox … |
+| `src/components/layout/__tests__/e527-cancelar-restantes.test.tsx` | 13 | E527 achado 61 - Cancelar nao exclui (listas restantes) · alertas do contato no sino do topo · lista de alertas de contatos · exclusao em lote no dialogo de alertas … |
 | `src/hooks/__tests__/useCadences.crud.test.tsx` | 13 | useCadences: edicao e exclusao · updateCadence envia o patch junto com a version atual e recarrega · updateCadence alterna is_active mantendo a version do registro · updateCadence trata conflito de version recarregando a lista … |
 | `src/hooks/__tests__/useContacts.coverage.test.tsx` | 13 | useContacts (coverage) · fetches contacts on mount · fetchContacts with search filter · getContactByPhone success and not found … |
 | `src/hooks/__tests__/useDashboardData.coverage.test.tsx` | 13 | useDashboardData · useDashboardStats success · useDashboardStats error · useAgentsListData success returns data … |
@@ -3619,8 +3620,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useExtensionAudit.scenarios.test.ts` | 7 | useExtensionAudit — cenários (fire-and-forget) · envia RPC log_audit_event com payload correto · lida com erro do RPC sem lançar (fire-and-forget) · lida com exception do RPC sem propagar … |
 | `src/hooks/__tests__/useGoalViolations.coverage.test.tsx` | 7 | useGoalViolations · fetches violations and processes chart data · subscribes to realtime channel and cleans up · handles fetch error … |
 | `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
-| `src/hooks/__tests__/useKeyMoments.coverage.test.tsx` | 7 | useKeyMoments · fetches moments when callSessionId provided · does not fetch without id · handles fetch error … |
-| … +357 linhas — lista completa em `context.json` | | |
+| … +358 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

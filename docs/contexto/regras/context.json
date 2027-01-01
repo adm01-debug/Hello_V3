@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "13240852235a15aeccc026ec6694a52cc7c75220",
+  "sha": "2ecda3528a6486ccce25f2b0c9196276989b3014",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2027-01-01 11:53 UTC",
-  "files_total": 2656,
-  "code_files": 2366,
-  "code_lines": 296212
+  "generated_at": "2027-01-01 16:35 UTC",
+  "files_total": 2657,
+  "code_files": 2367,
+  "code_lines": 296706
  },
  "version": "1.3.2",
- "facts_hash": "320d628a552cf348",
+ "facts_hash": "5e0b74e27491df1e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -220,7 +220,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 927,
-   ".tsx": 800,
+   ".tsx": 801,
    ".sql": 575,
    ".mjs": 53,
    ".py": 9,
@@ -46546,7 +46546,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 441,
+  "components_count": 442,
   "hooks": [
    {
     "name": "useContacts",
@@ -47874,8 +47874,8 @@
   },
   {
    "module": "src/components",
-   "files": 441,
-   "lines": 52098,
+   "files": 442,
+   "lines": 52593,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48473,7 +48473,7 @@
   {
    "module": "src/lib",
    "files": 195,
-   "lines": 22036,
+   "lines": 22039,
    "tables": [
     "active_sessions",
     "audit_logs",
@@ -48643,7 +48643,7 @@
   {
    "module": "src/pages",
    "files": 182,
-   "lines": 28373,
+   "lines": 28369,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -78776,6 +78776,58 @@
    {
     "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
     "name": "%s pede confirmacao antes de excluir"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "E527 achado 61 - Cancelar nao exclui (listas restantes)"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "alertas do contato no sino do topo"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "lista de alertas de contatos"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "exclusao em lote no dialogo de alertas"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "recomendacao do coaching"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "callback agendado"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "audio da biblioteca"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "pais do bloqueio geografico"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "regra de compliance"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "meta do dashboard"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "grupo de toque"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "regra de roteamento"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+    "name": "contato"
    },
    {
     "file": "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
@@ -131873,7 +131925,7 @@
   },
   "src/components/dashboard/DashboardGoalsSettings.tsx": {
    "path": "src/components/dashboard/DashboardGoalsSettings.tsx",
-   "lines": 129,
+   "lines": 127,
    "exports": [
     "const DashboardGoalsSettings"
    ],
@@ -133219,6 +133271,34 @@
     "barras de progresso de tempo em espera tem aria-label",
     "Exclusoes com confirmacao (E527)",
     "%s pede confirmacao antes de excluir"
+   ]
+  },
+  "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx": {
+   "path": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+   "lines": 497,
+   "is_test": true,
+   "rule_comments": [
+    "Cancelar nao pode apagar nada. Cada caso clica em Cancelar e depois reabre a"
+   ],
+   "tests": [
+    "E527 achado 61 - Cancelar nao exclui (listas restantes)",
+    "alertas do contato no sino do topo",
+    "lista de alertas de contatos",
+    "exclusao em lote no dialogo de alertas",
+    "recomendacao do coaching",
+    "callback agendado",
+    "audio da biblioteca",
+    "pais do bloqueio geografico",
+    "regra de compliance",
+    "meta do dashboard",
+    "grupo de toque",
+    "regra de roteamento",
+    "contato"
+   ],
+   "side_effects": [
+    "notify_on_block",
+    "notify_on_critical",
+    "notify_on_warning"
    ]
   },
   "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx": {
@@ -150411,7 +150491,7 @@
   },
   "src/lib/__tests__/accessibility-improvements.test.ts": {
    "path": "src/lib/__tests__/accessibility-improvements.test.ts",
-   "lines": 203,
+   "lines": 206,
    "is_test": true,
    "errors": [
     "/g) || []).length;\n    expect(alertRoles).toBeGreaterThanOrEqual(2);\n  });\n\n  it("
@@ -154068,7 +154148,7 @@
   },
   "src/pages/Contacts.tsx": {
    "path": "src/pages/Contacts.tsx",
-   "lines": 455,
+   "lines": 453,
    "exports": [
     "default Contacts"
    ],
@@ -154190,7 +154270,7 @@
   },
   "src/pages/GeoBlocking.tsx": {
    "path": "src/pages/GeoBlocking.tsx",
-   "lines": 174,
+   "lines": 173,
    "exports": [
     "function GeoBlocking"
    ],
@@ -155066,7 +155146,7 @@
   },
   "src/pages/RoutingRules.tsx": {
    "path": "src/pages/RoutingRules.tsx",
-   "lines": 232,
+   "lines": 231,
    "exports": [
     "function RoutingRules"
    ]
@@ -173309,10 +173389,29 @@
   }
  },
  "git": {
-  "sha": "13240852235a15aeccc026ec6694a52cc7c75220",
+  "sha": "2ecda3528a6486ccce25f2b0c9196276989b3014",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "2ecda35",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e527): dialogo de confirmacao dentro da tela e ajustes de contraste e celular (#1102)",
+    "files": [
+     "src/components/alerts/ContactAlertsList.tsx",
+     "src/components/calls/UnifiedSoftphone.tsx",
+     "src/components/dashboard/DashboardGoalsSettings.tsx",
+     "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+     "src/components/ui/button.tsx",
+     "src/index.css",
+     "src/lib/__tests__/accessibility-improvements.test.ts",
+     "src/pages/Contacts.tsx",
+     "src/pages/GeoBlocking.tsx",
+     "src/pages/Index.tsx",
+     "src/pages/RoutingRules.tsx"
+    ]
+   },
    {
     "sha": "1324085",
     "date": "2027-01-01",
@@ -173875,16 +173974,6 @@
      "src/components/calls/ActiveCallsIndicator.tsx",
      "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx"
     ]
-   },
-   {
-    "sha": "753a436",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(discador): contato ja atendido nao volta para a fila (#1074)",
-    "files": [
-     "src/hooks/__tests__/usePredictiveDialer.coverage.test.tsx",
-     "src/hooks/usePredictiveDialer.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -173893,12 +173982,44 @@
     4
    ],
    [
+    "src/pages/Contacts.tsx",
+    3
+   ],
+   [
+    "src/pages/Index.tsx",
+    3
+   ],
+   [
     "supabase/functions/webauthn-authenticate/index.ts",
     3
    ],
    [
     "src/components/gamification/GamificationDashboard.tsx",
     3
+   ],
+   [
+    "src/components/alerts/ContactAlertsList.tsx",
+    2
+   ],
+   [
+    "src/components/dashboard/DashboardGoalsSettings.tsx",
+    2
+   ],
+   [
+    "src/index.css",
+    2
+   ],
+   [
+    "src/lib/__tests__/accessibility-improvements.test.ts",
+    2
+   ],
+   [
+    "src/pages/GeoBlocking.tsx",
+    2
+   ],
+   [
+    "src/pages/RoutingRules.tsx",
+    2
    ],
    [
     "supabase/functions/approve-password-reset/index.ts",
@@ -173913,15 +174034,7 @@
     2
    ],
    [
-    "src/pages/Contacts.tsx",
-    2
-   ],
-   [
     "src/pages/HoldMetrics.tsx",
-    2
-   ],
-   [
-    "src/pages/Index.tsx",
     2
    ],
    [
@@ -173942,30 +174055,6 @@
    ],
    [
     "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/useExecutiveDashboard.ts",
-    2
-   ],
-   [
-    "supabase/functions/analyze-call/handler.ts",
-    2
-   ],
-   [
-    "supabase/functions/analyze-contact-profile/handler.ts",
-    2
-   ],
-   [
-    "supabase/functions/analyze-live-utterance/handler.ts",
-    2
-   ],
-   [
-    "supabase/functions/analyze-sentiment/handler.ts",
-    2
-   ],
-   [
-    "supabase/functions/auto-scorecard/index.ts",
     2
    ]
   ]

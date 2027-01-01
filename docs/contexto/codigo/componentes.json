@@ -1957,7 +1957,7 @@
     "DashboardGoalsSettings"
    ],
    "export_default": "DashboardGoalsSettings",
-   "linhas": 129,
+   "linhas": 127,
    "dominio": "components/dashboard",
    "hooks_locais": [
     "useDashboardGoals"
@@ -6135,7 +6135,7 @@
     "Contacts"
    ],
    "export_default": "Contacts",
-   "linhas": 455,
+   "linhas": 453,
    "dominio": "pages",
    "hooks_locais": [
     "useContacts",
@@ -6274,7 +6274,7 @@
     "GeoBlocking"
    ],
    "export_default": "GeoBlocking",
-   "linhas": 174,
+   "linhas": 173,
    "dominio": "pages",
    "hooks_locais": [
     "useGeoBlocking",
@@ -7087,7 +7087,7 @@
     "RoutingRules"
    ],
    "export_default": "RoutingRules",
-   "linhas": 232,
+   "linhas": 231,
    "dominio": "pages",
    "hooks_locais": [
     "useDeleteRoutingRule",

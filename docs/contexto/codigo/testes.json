@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 786,
+ "total": 787,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 646
+  "unit": 647
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 628
+   "arquivos": 629
   },
   {
    "padrao": "tests/",
@@ -779,6 +779,25 @@
    "linhas": 73,
    "testa": [],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
+   "tipo": "unit",
+   "linhas": 497,
+   "testa": [
+    "src/components/alerts/ContactAlertsList.tsx",
+    "src/components/callbacks/ScheduledCallbacksList.tsx",
+    "src/components/coaching/CoachingPanel.tsx",
+    "src/components/compliance/ComplianceRulesPanel.tsx",
+    "src/components/contacts/ContactAlertsDropdown.tsx",
+    "src/components/dashboard/DashboardGoalsSettings.tsx",
+    "src/components/queues/QueueAudioLibrary.tsx",
+    "src/pages/Contacts.tsx",
+    "src/pages/GeoBlocking.tsx",
+    "src/pages/RingGroups.tsx",
+    "src/pages/RoutingRules.tsx"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/components/layout/__tests__/e527-exclusao-confirma.test.tsx",
@@ -3003,7 +3022,7 @@
   {
    "arquivo": "src/lib/__tests__/accessibility-improvements.test.ts",
    "tipo": "unit",
-   "linhas": 203,
+   "linhas": 206,
    "testa": [],
    "casos": 29
   },
@@ -6475,6 +6494,7 @@
   "src/components/admin/webhook-health/WebhookSecretsCard.tsx": 1,
   "src/components/ai/AICallAnalysis.tsx": 1,
   "src/components/alerts/CallAlertsList.tsx": 2,
+  "src/components/alerts/ContactAlertsList.tsx": 1,
   "src/components/auth/PermissionGate.tsx": 1,
   "src/components/auth/ProtectedRoute.tsx": 3,
   "src/components/auth/SessionExpiredDialog.tsx": 1,
@@ -6485,7 +6505,7 @@
   "src/components/call-library/SurveysPanel.tsx": 1,
   "src/components/callbacks/CallbackNotificationBadge.tsx": 1,
   "src/components/callbacks/ScheduleCallbackDialog.tsx": 2,
-  "src/components/callbacks/ScheduledCallbacksList.tsx": 1,
+  "src/components/callbacks/ScheduledCallbacksList.tsx": 2,
   "src/components/calls/ActiveCallBar.tsx": 2,
   "src/components/calls/ActiveCallsIndicator.tsx": 1,
   "src/components/calls/AudioOutputSelector.tsx": 1,
@@ -6503,16 +6523,20 @@
   "src/components/calls/softphone/TabContents.tsx": 1,
   "src/components/calls/softphone/constants.tsx": 1,
   "src/components/coaching/CoachingAssignmentsPanel.tsx": 1,
+  "src/components/coaching/CoachingPanel.tsx": 1,
+  "src/components/compliance/ComplianceRulesPanel.tsx": 1,
   "src/components/compliance/HolidaysManager.tsx": 1,
   "src/components/compliance/dnc/DNCTable.tsx": 1,
   "src/components/compliance/dnc/EditDNCDialog.tsx": 1,
   "src/components/compliance/dnc/ImportDNCDialog.tsx": 1,
   "src/components/compliance/dnc/ReconcileDNCDialog.tsx": 1,
+  "src/components/contacts/ContactAlertsDropdown.tsx": 1,
   "src/components/contacts/ContactCard.tsx": 1,
   "src/components/contacts/CustomerJourneyTimeline.tsx": 1,
   "src/components/contacts/SavedFiltersBar.tsx": 1,
   "src/components/conversation-intelligence/BattleCardAlert.tsx": 1,
   "src/components/dashboard/ActiveCallsRealtime.tsx": 1,
+  "src/components/dashboard/DashboardGoalsSettings.tsx": 1,
   "src/components/dashboard/HoldTrendChart.tsx": 1,
   "src/components/dashboard/RecentCalls.tsx": 1,
   "src/components/dashboard/StatsCard.tsx": 1,
@@ -6540,7 +6564,7 @@
   "src/components/notification-center/NotificationList.tsx": 1,
   "src/components/notification-center/useNotificationCenter.ts": 1,
   "src/components/notifications/UnifiedNotificationDropdown.tsx": 1,
-  "src/components/queues/QueueAudioLibrary.tsx": 1,
+  "src/components/queues/QueueAudioLibrary.tsx": 2,
   "src/components/queues/QueueSkillRequirements.tsx": 1,
   "src/components/recordings/MarcaDaTranscricao.tsx": 1,
   "src/components/recordings/TextoAntigo.tsx": 1,
@@ -6843,9 +6867,10 @@
   "src/pages/CallHistory.tsx": 1,
   "src/pages/CallPark.tsx": 1,
   "src/pages/ConcurrencyConflicts.tsx": 1,
-  "src/pages/Contacts.tsx": 1,
+  "src/pages/Contacts.tsx": 2,
   "src/pages/ExecutiveDashboard.tsx": 1,
   "src/pages/ExternalRecordingsImport.tsx": 1,
+  "src/pages/GeoBlocking.tsx": 1,
   "src/pages/IPWhitelist.tsx": 1,
   "src/pages/Knowledge.tsx": 3,
   "src/pages/Login.tsx": 3,
@@ -6859,6 +6884,8 @@
   "src/pages/Recordings.tsx": 2,
   "src/pages/Register.tsx": 1,
   "src/pages/Renewals.tsx": 1,
+  "src/pages/RingGroups.tsx": 1,
+  "src/pages/RoutingRules.tsx": 1,
   "src/pages/SLAPolicies.tsx": 1,
   "src/pages/Scheduling.tsx": 2,
   "src/pages/SecurityDashboard.tsx": 1,
@@ -7073,7 +7100,6 @@
    "src/pages/FinancialImpact.tsx",
    "src/pages/ForgotPassword.tsx",
    "src/pages/Gamification.tsx",
-   "src/pages/GeoBlocking.tsx",
    "src/pages/HoldAlertSettings.tsx",
    "src/pages/HoldAlerts.tsx",
    "src/pages/HoldMetrics.tsx",
@@ -7096,9 +7122,7 @@
    "src/pages/QueueMetricsAlertSettings.tsx",
    "src/pages/Reports.tsx",
    "src/pages/ResetPassword.tsx",
-   "src/pages/RingGroups.tsx",
    "src/pages/Roles.tsx",
-   "src/pages/RoutingRules.tsx",
    "src/pages/Scorecards.tsx",
    "src/pages/SessionManagement.tsx",
    "src/pages/ShiftSwapSuggestions.tsx",

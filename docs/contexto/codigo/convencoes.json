@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (628)",
+   "co-localizado (__tests__) (629)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(e527): dialogo de confirmacao dentro da tela e ajustes de contraste e celular (#1102)",
    "fix(auth): passkey aceita a assinatura real do aparelho (E195/AUT-3) (#1097)",
    "fix(permissoes): separador fora do uuid e conferencia de linhas gravadas (E196/AUTZ-4) (#1100)",
    "fix(a11y): fechamento da E527, contraste, foco, celular e confirmacao de exclusao (#1099)",
-   "test(e424): cobre consentimento, adiamento, falha e concorrencia na fila da campanha (#1098)",
-   "fix(e039): historico de ligacoes segue a equipe das gravacoes (#1096)"
+   "test(e424): cobre consentimento, adiamento, falha e concorrencia na fila da campanha (#1098)"
   ]
  },
  "pr_template": null,

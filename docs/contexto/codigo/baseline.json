@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "13240852235a15aeccc026ec6694a52cc7c75220",
+  "commit": "2ecda3528a6486ccce25f2b0c9196276989b3014",
   "branch": "main",
-  "data_commit": "2027-01-01T08:52:44-03:00",
+  "data_commit": "2027-01-01T13:35:27-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "2ecda35",
+    "data": "2027-01-01",
+    "assunto": "fix(e527): dialogo de confirmacao dentro da tela e ajustes de contraste e celular (#1102)"
+   },
    {
     "sha": "1324085",
     "data": "2027-01-01",
@@ -126,11 +131,6 @@
     "sha": "1c810a6",
     "data": "2026-12-31",
     "assunto": "docs(auditoria): segunda passada dos descartes (#1081)"
-   },
-   {
-    "sha": "f30a668",
-    "data": "2026-12-31",
-    "assunto": "fix(supervisor): tendencia do dia por hora e escolha dos sons de alerta (#1079)"
    }
   ],
   "arquivos_mudados_7d": 1034,
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 98
+    "mudancas": 99
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "src/pages/__tests__",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 35
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -222,12 +222,12 @@
     "mudancas": 15
    },
    {
-    "arquivo": "docs/agentes/telefonia-voip.md",
+    "arquivo": "package.json",
     "mudancas": 12
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 12
+    "arquivo": "docs/agentes/telefonia-voip.md",
+    "mudancas": 11
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -270,11 +270,23 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/calls/UnifiedSoftphone.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/components/layout/AppSidebar.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/CallFlowDesigner.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Contacts.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/Index.tsx",
     "mudancas": 7
    },
    {
@@ -284,18 +296,6 @@
    {
     "arquivo": "src/pages/QRProvisioning.tsx",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/voip-executive-narrative/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "deno.lock",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2609,
-  "arquivos_codigo": 1790,
-  "linhas_codigo": 238535,
+  "arquivos_total": 2610,
+  "arquivos_codigo": 1791,
+  "linhas_codigo": 239029,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 191,
   "migrations": 412,
   "cron_jobs": 36,
-  "testes": 786,
+  "testes": 787,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 190
@@ -419,8 +419,8 @@
    "linhas": 133
   },
   "src/components": {
-   "arquivos": 441,
-   "linhas": 52098
+   "arquivos": 442,
+   "linhas": 52593
   },
   "src/contexts": {
    "arquivos": 7,
@@ -440,7 +440,7 @@
   },
   "src/lib": {
    "arquivos": 195,
-   "linhas": 22036
+   "linhas": 22039
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -448,7 +448,7 @@
   },
   "src/pages": {
    "arquivos": 182,
-   "linhas": 28373
+   "linhas": 28369
   },
   "src/routes": {
    "arquivos": 6,
@@ -534,7 +534,7 @@
   },
   {
    "arquivo": "src/pages/Contacts.tsx",
-   "linhas": 455
+   "linhas": 453
   },
   {
    "arquivo": "src/hooks/useDNCCompliance.ts",
