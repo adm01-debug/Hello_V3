@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1267c9cf65c667ba6c86d83568f06469cd534cfc` (2026-12-31T21:34:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f5c99f4ae3605328ceeecda00894807770fb5441` (2026-12-31T21:35:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -403,8 +403,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15220 nós · 37930 arestas · 1280 comunidades · grafo do commit `1267c9cf`
-- comunidades maiores: comBackendFalso (376), lucide-react (310), vitest (308), supabase/client.ts (301), buildCorsHeaders (278), react (255), usePageTitle (232), cn (205), traceHeaders (184), badge.tsx (178), @tanstack/react-query (149), ref_https (138)
+- 15219 nós · 37929 arestas · 1290 comunidades · grafo do commit `f5c99f4a`
+- comunidades maiores: lucide-react (393), comBackendFalso (382), vitest (303), supabase/client.ts (269), buildCorsHeaders (245), react (241), cn (235), usePageTitle (217), 5. Em uso por rota (209), useAuthContext (200), safe-date.ts (162), Onda 4 — Funcionalidades incompletas (151–180, 30 etapas) (147)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), chaveServico() (supabase/functions/_shared/chaves.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -414,7 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/migrations/manifest.json (31)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - docs/qa/04-PLANO.md (17)
-- .github/workflows/ci.yml (14)
+- .github/workflows/ci.yml (15)
 - docs/agentes/telefonia-voip.md (12)
 - package.json (12)
 - src/integrations/supabase/types.ts (11)
@@ -422,8 +422,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .env.example (9)
 - bun.lock (9)
 - docs/agentes/banco.md (9)
-- docs/agentes/edge-functions.md (8)
 - .github/workflows/deploy-edge.yml (7)
+- docs/agentes/edge-functions.md (7)
 
 ## Workflows
 - `banco-virgem.yml` — Banco virgem (recriar do zero) (pull_request, workflow_dispatch)
@@ -474,6 +474,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `f5c99f4` ci(guards): liga as travas de contrato e de verify_jwt das edge functions (#1090)
 - 2026-12-31 `1267c9c` fix(edge): trava de IP e pais no login antes de emitir o token (#1095)
 - 2026-12-31 `cac01e6` fix(e424): numero bloqueado com formatacao diferente deixa de ser discado (#1094)
 - 2026-12-31 `4bef5c0` fix(e527): rotulo do codigo SMS e teto de linhas no historico de bloqueios (#1093)
@@ -488,7 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `0990304` fix(ia): liga a reserva e o teto do dia nas 16 funcoes que ficaram de fora (#1064)
 - 2026-12-31 `64394d6` fix(realtime): canal nomeado por instancia para o hook nao colidir quando monta duas vezes (E527 2, 3 e 4) (#1070)
 - 2026-12-31 `4e3c891` fix(layout): botões do topo de Contatos cabem na tela do celular (#1071)
-- 2026-12-31 `d60b815` fix(seo): landing na raiz e o teste E2E mede a sessao em tela interna (achado 39) (#1061)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

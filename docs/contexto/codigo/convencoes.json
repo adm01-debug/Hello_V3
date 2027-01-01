@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "ci(guards): liga as travas de contrato e de verify_jwt das edge functions (#1090)",
    "fix(edge): trava de IP e pais no login antes de emitir o token (#1095)",
    "fix(e424): numero bloqueado com formatacao diferente deixa de ser discado (#1094)",
    "fix(e527): rotulo do codigo SMS e teto de linhas no historico de bloqueios (#1093)",
-   "fix(e527): dashboard executivo filtra resumos no banco e historico de alertas mostra erro de leitura (#1092)",
-   "usar as chaves novas do Supabase (#1083)"
+   "fix(e527): dashboard executivo filtra resumos no banco e historico de alertas mostra erro de leitura (#1092)"
   ]
  },
  "pr_template": null,

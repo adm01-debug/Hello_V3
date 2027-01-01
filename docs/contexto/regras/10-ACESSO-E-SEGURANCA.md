@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1267c9cf65` · branch `main` · 2027-01-01 00:35 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f5c99f4ae3` · branch `main` · 2027-01-01 00:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -669,7 +669,6 @@
 - `webauthn-challenge`
 - `webhook-handler`
 - `whatsapp-inbound`
-- `sync-colaboradores-dp`
 
 ## Rotas protegidas no front
 

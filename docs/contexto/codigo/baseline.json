@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1267c9cf65c667ba6c86d83568f06469cd534cfc",
+  "commit": "f5c99f4ae3605328ceeecda00894807770fb5441",
   "branch": "main",
-  "data_commit": "2026-12-31T21:34:22-03:00",
+  "data_commit": "2026-12-31T21:35:28-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "f5c99f4",
+    "data": "2026-12-31",
+    "assunto": "ci(guards): liga as travas de contrato e de verify_jwt das edge functions (#1090)"
+   },
    {
     "sha": "1267c9c",
     "data": "2026-12-31",
@@ -126,11 +131,6 @@
     "sha": "753a436",
     "data": "2026-12-31",
     "assunto": "fix(discador): contato ja atendido nao volta para a fila (#1074)"
-   },
-   {
-    "sha": "c3765f6",
-    "data": "2026-12-31",
-    "assunto": "fix(chamadas): transferir volta a listar os colegas e seus ramais (#1073)"
    }
   ],
   "arquivos_mudados_7d": 1018,
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
@@ -250,11 +250,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/edge-functions.md",
-    "mudancas": 8
+    "arquivo": ".github/workflows/deploy-edge.yml",
+    "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/deploy-edge.yml",
+    "arquivo": "docs/agentes/edge-functions.md",
     "mudancas": 7
    },
    {
@@ -278,6 +278,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/voip-executive-narrative/index.ts",
     "mudancas": 7
    },
@@ -290,11 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/ci/apply-migrations.sh",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/calls/ActiveCallBar.tsx",
+    "arquivo": "scripts/ci/README-contratos-edge.md",
     "mudancas": 6
    }
   ],
