@@ -6,7 +6,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 
 | métrica | valor |
 |---|---|
-| tamanho | 237.2 MB |
+| tamanho | 237.5 MB |
 | schema public | 156.3 MB |
 
 
@@ -57,7 +57,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.playlist_items | 0 | 96.0 KB | 8.0 KB | 80.0 KB | 5 | ~50 | ~700 |  |
 | public.survey_responses | 0 | 96.0 KB | 8.0 KB | 80.0 KB | ~20 | ~60 | ~900 |  |
 | public.voip_quality_alerts | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~20 | ~1.2k | ~200 | 2026-12-23 |
-| public.voip_trunks | 2 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~27.8k | ~80 | 2026-12-22 |
+| public.voip_trunks | 2 | 96.0 KB | 8.0 KB | 48.0 KB | ~20 | ~27.9k | ~80 | 2026-12-22 |
 | public.webhook_inbox | 0 | 96.0 KB | 8.0 KB | 64.0 KB | ~50 | ~4.6k | ~960 | 2026-12-27 |
 | public.agent_weekly_stats | 4 | 88.0 KB | 8.0 KB | 48.0 KB | ~50 | ~2.7k | ~4.2k | 2026-12-27 |
 | public.cadence_step_runs | 0 | 88.0 KB | 0 B | 64.0 KB | 0 | ~350 | ~80 | 2026-12-27 |
@@ -74,7 +74,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.call_recordings | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 3 | ~1.2k | ~710 |  |
 | public.compliance_rules | 6 | 80.0 KB | 8.0 KB | 32.0 KB | ~20 | ~90 | 1 | 2026-12-27 |
 | public.crm_field_suggestions | 0 | 80.0 KB | 8.0 KB | 64.0 KB | 1 | ~50 | ~900 |  |
-| public.evento_publicacao_falha | 0 | 80.0 KB | 8.0 KB | 48.0 KB | 8 | ~50 | 3 | 2026-12-27 |
+| public.evento_publicacao_falha | 0 | 80.0 KB | 8.0 KB | 48.0 KB | 8 | ~60 | 3 | 2026-12-27 |
 | public.geo_restrictions | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~20 | ~80 | ~370 | 2026-12-21 |
 | public.holidays | ~10 | 80.0 KB | 8.0 KB | 32.0 KB | ~20 | ~4.7k | ~40 | 2026-12-27 |
 | public.redaction_log | 0 | 80.0 KB | 8.0 KB | 48.0 KB | ~50 | ~1.8k | 4 | 2026-12-12 |
@@ -91,11 +91,11 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.call_key_moments | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~3.8k | ~710 |  |
 | public.calling_hours_config | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~550 | ~53.9k |  |
 | public.churn_risk_signals | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~340 | ~7.5k |  |
-| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~61.2k | ~10.8k | 2026-12-27 |
+| public.dialer_campaigns | 0 | 64.0 KB | 8.0 KB | 32.0 KB | ~40 | ~61.3k | ~10.8k | 2026-12-27 |
 | public.geo_settings | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~8.7k | ~20 | 2026-12-22 |
 | public.kb_categories | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~60 | ~130 |  |
 | public.meeting_summaries | 0 | 64.0 KB | 0 B | 56.0 KB | 0 | ~360 | ~4.5k |  |
-| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~40 | ~30 | ~33.4k |  |
+| public.outbox_entregas | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~40 | ~30 | ~33.5k |  |
 | public.permissions | 0 | 64.0 KB | 8.0 KB | 32.0 KB | 0 | ~2.3k | ~250 | 2026-12-12 |
 | public.rh_colaboradores_espelho_estado | 1 | 64.0 KB | 8.0 KB | 16.0 KB | ~20 | ~40 | ~480 | 2026-12-31 |
 | public.scorecard_responses | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 3 | ~60 | 4 |  |
@@ -109,7 +109,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.agent_ring_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~60 | 0 |  |
 | public.cadences | 0 | 48.0 KB | 8.0 KB | 16.0 KB | ~40 | ~12.2k | ~420 | 2026-12-22 |
 | public.call_playlists | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 5 | ~70 | 7 |  |
-| public.call_summaries | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~4.3k | ~490k |  |
+| public.call_summaries | 0 | 48.0 KB | 8.0 KB | 32.0 KB | ~20 | ~4.3k | ~490.1k |  |
 | public.call_transcriptions | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~70 | ~1.6k |  |
 | public.compliance_settings | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~50 | ~48.5k |  |
 | public.contact_alerts | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~50 | ~78.9k |  |
@@ -134,7 +134,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.agent_devices | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~1.3k | 1 |  |
 | public.badges | 0 | 32.0 KB | 8.0 KB | 16.0 KB | ~20 | ~360 | ~10 |  |
 | public.battle_card_triggers | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 1 |  |
-| public.bitrix_users | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~290 | ~40 |  |
+| public.bitrix_users | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~300 | ~40 |  |
 | public.call_queue_members | 0 | 32.0 KB | 0 B | 32.0 KB | 0 | ~50 | ~1.2k |  |
 | public.call_records | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | ~200 |  |
 | public.coaching_timestamps | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~700 |  |
@@ -151,12 +151,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.scorecard_templates | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 1 | ~60 | 5 |  |
 | public.success_plans | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 1 |  |
 | public.surveys | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 6 | ~340 | ~20 |  |
-| public.system_settings | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~60 | ~960 |  |
+| public.system_settings | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~60 | ~970 |  |
 | public.toll_free_numbers | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 0 |  |
 | public.transcricao_gastos | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~1k | 0 |  |
 | public.user_allowed_ips | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~20 |  |
 | public.user_mfa_settings | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~52.1k |  |
-| public.virtual_fax | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | 0 |  |
+| public.virtual_fax | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~60 | 0 |  |
 | public.voice_prints | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~37.5k | ~20 |  |
 | public.webauthn_challenges | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~50 | ~20 |  |
 | public.account_journey_history | 0 | 24.0 KB | 0 B | 16.0 KB | 0 | ~60 | 2 |  |
@@ -239,21 +239,21 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| service_role | ~1.4k | ~1.1M | 776.63 | `WITH pgrst_source AS ( SELECT "public"."call_sessions"."id" FROM "public"."call_sessions" ORDER BY "public"."call_sessions"."created_at" DESC LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_result_set, pg_catalog.count(_` |
-| postgres | ~110 | ~741.8k | 6564.83 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
-| postgres | ~120 | ~413.9k | 3478.12 | `SELECT public.check_cron_health()` |
-| postgres | ~110 | ~296.9k | 2627.26 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~10.7k | ~174.1k | 16.35 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
+| service_role | ~1.4k | ~1.1M | 784.24 | `WITH pgrst_source AS ( SELECT "public"."call_sessions"."id" FROM "public"."call_sessions" ORDER BY "public"."call_sessions"."created_at" DESC LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_result_set, pg_catalog.count(_` |
+| postgres | ~110 | ~748.9k | 6569.20 | `SELECT schema, "table", column_name, grantee, string_agg(privilege_type, $1 ORDER BY privilege_type) AS privileges FROM ( SELECT n.nspname AS schema, c.relname AS "table", a.attname AS column_name, COALESCE(g.rolname, $2` |
+| postgres | ~120 | ~417.6k | 3479.88 | `SELECT public.check_cron_health()` |
+| postgres | ~110 | ~300.4k | 2635.13 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~10.7k | ~175.6k | 16.34 | `SELECT net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object( $2, $3, $4, $5 \|\| ( SELECT decrypted_secret FROM vault.decrypted_secrets WHERE name = $6 ) ), body := jsonb_build_object($7, $8) )` |
 | authenticated | ~3.5k | ~119.5k | 34.33 | `WITH pgrst_source AS (INSERT INTO "public"."performance_metrics"("metric_name", "metric_value", "navigation_type", "rating", "url", "user_agent", "user_id") SELECT "pgrst_body"."metric_name", "pgrst_body"."metric_value",` |
-| service_role | ~1.4k | ~114.3k | 80.47 | `WITH pgrst_source AS (UPDATE "public"."voip_trunks" SET "last_health_checked_at" = "pgrst_body"."last_health_checked_at", "last_health_latency_ms" = "pgrst_body"."last_health_latency_ms", "last_health_status" = "pgrst_bo` |
+| service_role | ~1.4k | ~115.2k | 80.47 | `WITH pgrst_source AS (UPDATE "public"."voip_trunks" SET "last_health_checked_at" = "pgrst_body"."last_health_checked_at", "last_health_latency_ms" = "pgrst_body"."last_health_latency_ms", "last_health_status" = "pgrst_bo` |
 | service_role | ~1.5k | ~79.6k | 52.46 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "_ip_address", "_endpoint", "_user_id" FROM json_to_record(pgrst_payload.json_data) AS _("_ip_address" tex` |
 | authenticated | ~40 | ~77.9k | 1730.13 | `WITH pgrst_source AS ( SELECT "public"."audit_logs".* FROM "public"."audit_logs" ORDER BY "public"."audit_logs"."created_at" DESC LIMIT $1 OFFSET $2 ) SELECT $3::bigint AS total_result_set, pg_catalog.count(_postgrest_t)` |
 | authenticated | ~280 | ~70.3k | 247.47 | `WITH pgrst_source AS (INSERT INTO "public"."client_errors"("correlation_id", "error_type", "message", "route", "stack", "user_agent", "user_id") SELECT "pgrst_body"."correlation_id", "pgrst_body"."error_type", "pgrst_bod` |
-| postgres | ~930 | ~68.1k | 73.04 | `select net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object($2, $3, $4, $5 \|\| ( select decrypted_secret from vault.decrypted_secrets where name = $6)), body := jsonb_build_object($7, $8)) whe` |
+| postgres | ~940 | ~69.1k | 73.15 | `select net.http_post( url := public.edge_function_url($1), headers := jsonb_build_object($2, $3, $4, $5 \|\| ( select decrypted_secret from vault.decrypted_secrets where name = $6)), body := jsonb_build_object($7, $8)) whe` |
 | postgres | 5 | ~54.2k | 10848.36 | `insert into public.call_quality_metrics (agent_name, mos_avg, quality_label, created_at) select $1 \|\| (g % $2), ($3 + (g % $4) * $5)::numeric(3,2), $6, now() - (g % $7) * interval $8 from generate_series($9, $10) g` |
-| postgres | ~110 | ~37.3k | 330.24 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| postgres | ~110 | ~34.9k | 308.56 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
-| postgres | ~930 | ~33k | 35.41 | `select public.transcricao_conferir_config()` |
+| postgres | ~110 | ~37.7k | 330.64 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
+| postgres | ~110 | ~35.2k | 308.59 | `SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o` |
+| postgres | ~940 | ~33.5k | 35.44 | `select public.transcricao_conferir_config()` |
 
 
 ## Conexões
@@ -296,8 +296,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
       "connected_cluster": 0,
       "db_connected": false,
       "healthy": true,
-      "node": "realtime@2600:1f18:67fc:ac01:8a59:8f0e:5e99:3a63",
-      "region": "us-east-1",
+      "node": "realtime@2600:1f1c:c90:ad01:2cdc:e4fd:ac8:7dee",
+      "region": "us-west-1",
       "replication_connected": false
     },
     "name": "realtime",
