@@ -25,6 +25,7 @@ import { DialerControlPanel } from './DialerControlPanel';
 import { toast } from 'sonner';
 
 import { safeFormatDistanceToNow } from "@/lib/safe-date";
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 const getStatusColor = (status: string) => {
   switch (status) {
     case 'active': return 'bg-success text-success-foreground';
@@ -70,6 +71,7 @@ const getProgressPercent = (c: DialerCampaign) => c.total_contacts ? Math.round(
 const getSuccessRate = (c: DialerCampaign) => c.completed_contacts ? Math.round((c.successful_contacts / c.completed_contacts) * 100) : 0;
 
 function QueueItemCard({ item, index, onRemove, onPrioritize, statusColor }: { item: DialerQueueItem; index: number; onRemove: () => void; onPrioritize: () => void; statusColor: string }) {
+  const [confirmando, setConfirmando] = useState(false);
   return (
     <div className="flex items-center justify-between rounded-lg border p-3">
       <div className="flex items-center gap-3">
@@ -84,9 +86,17 @@ function QueueItemCard({ item, index, onRemove, onPrioritize, statusColor }: { i
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={onPrioritize}><SkipForward className="h-4 w-4 mr-2" />Priorizar</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem className="text-destructive" onClick={onRemove}><Trash2 className="h-4 w-4 mr-2" />Remover</DropdownMenuItem>
+            <DropdownMenuItem className="text-destructive" onClick={() => setConfirmando(true)}><Trash2 className="h-4 w-4 mr-2" />Remover</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        <ConfirmarExclusao
+          open={confirmando}
+          onOpenChange={setConfirmando}
+          titulo="Remover o contato da fila?"
+          descricao={`${item.name || item.phone} sai da fila desta campanha.`}
+          acao="Remover"
+          onConfirm={onRemove}
+        />
       </div>
     </div>
   );

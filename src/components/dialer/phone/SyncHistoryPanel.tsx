@@ -9,6 +9,7 @@ import {
   formatSyncEntry,
   listSyncSubjects,
 } from '@/lib/sync-history';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 /**
  * Painel unificado com as últimas sincronizações de preferências
@@ -35,19 +36,25 @@ export function SyncHistoryPanel() {
           <History className="h-3 w-3" aria-hidden="true" /> Sincronizações recentes
         </span>
         <div className="flex items-center gap-1">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="h-6 w-6"
-          onClick={() => {
+        <ConfirmarExclusao
+          titulo="Limpar o histórico de sincronizações?"
+          descricao="Os registros desta lista são apagados."
+          acao="Limpar histórico"
+          onConfirm={() => {
             clear();
             setSubject(null);
           }}
-          aria-label="Limpar histórico de sincronizações"
         >
-          <Trash2 className="h-3 w-3" />
-        </Button>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            className="h-6 w-6"
+            aria-label="Limpar histórico de sincronizações"
+          >
+            <Trash2 className="h-3 w-3" />
+          </Button>
+        </ConfirmarExclusao>
         </div>
       </div>
 

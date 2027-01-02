@@ -86,6 +86,8 @@ function subirStub(opts: {
   counter: number;
   publicKey: string;
   rateLimited?: boolean;
+  /** Caminho -> resposta das travas de IP/pais; sem entrada, tudo liberado. */
+  travas?: Record<string, { body: unknown; status?: number }>;
 }): Stub {
   const chamadas: Chamada[] = [];
   const json = (body: unknown, status = 200) =>
@@ -100,6 +102,9 @@ function subirStub(opts: {
       const url = new URL(req.url);
       const body = await req.text();
       chamadas.push({ method: req.method, path: url.pathname, body });
+
+      const trava = req.method === "GET" ? opts.travas?.[url.pathname] : undefined;
+      if (trava) return json(trava.body, trava.status ?? 200);
 
       if (url.pathname === "/rest/v1/rpc/check_rate_limit") {
         return opts.rateLimited
@@ -166,7 +171,7 @@ function subirStub(opts: {
 }
 
 async function comStub(
-  opts: { counter: number; publicKey: string; rateLimited?: boolean },
+  opts: Parameters<typeof subirStub>[0],
   fn: (stub: Stub) => Promise<void>,
 ): Promise<void> {
   const stub = subirStub(opts);
@@ -180,10 +185,10 @@ async function comStub(
   }
 }
 
-function post(body: unknown): Request {
+function post(body: unknown, extras: Record<string, string> = {}): Request {
   return new Request(URL_FN, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...extras },
     body: JSON.stringify(body),
   });
 }
@@ -244,3 +249,34 @@ Deno.test("webauthn-authenticate: rate limit bloqueado devolve 429 antes de toca
     },
   );
 });
+// Achado 9 da E527 na porta da passkey: barrado nao leva token nenhum.
+const IP_LIGADO = { "/rest/v1/user_ip_restrictions": { body: [{ user_id: "user-1", enabled: true }] } };
+const PAIS_SO_BR = {
+  "/rest/v1/geo_settings": {
+    body: [{ enabled: true, mode: "allowlist", log_blocked_attempts: true, notify_on_block: false }],
+  },
+  "/rest/v1/geo_restrictions": { body: [{ country_code: "BR" }] },
+};
+const FALHA_DE_LEITURA = { "/rest/v1/geo_settings": { body: { message: "banco fora" }, status: 500 } };
+
+for (
+  const [nome, travas, status, code] of [
+    ["IP barrado", IP_LIGADO, 403, "IP_BLOCKED"],
+    ["pais barrado", PAIS_SO_BR, 403, "GEO_BLOCKED"],
+    ["falha ao ler a regra", FALHA_DE_LEITURA, 503, "ACCESS_CHECK_UNAVAILABLE"],
+  ] as const
+) {
+  Deno.test(`webauthn-authenticate: ${nome} responde ${status} ${code} sem token`, async () => {
+    const assercao = await criarAssercao(6);
+    await comStub({ counter: 5, publicKey: assercao.publicKey, travas }, async (stub) => {
+      const res = await handler(post(
+        { credentialId: "cred-1", ...assercao },
+        { "cf-connecting-ip": "192.0.2.7", "cf-ipcountry": "US" },
+      ));
+      const corpo = await res.json();
+      assertEquals([res.status, corpo.code], [status, code]);
+      assertEquals(["token" in corpo, "action_link" in corpo], [false, false]);
+      assertEquals(stub.doCaminho("/auth/v1/admin/generate_link").length, 0);
+    });
+  });
+}
