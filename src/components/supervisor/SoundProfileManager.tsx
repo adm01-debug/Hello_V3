@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { AlertSoundConfig } from '@/hooks/useCriticalAlertNotifications';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 interface SoundProfile {
   id: string;
@@ -115,15 +116,20 @@ export function SoundProfileManager({ currentConfig, onApplyProfile }: SoundProf
                   {ativo && <Check className="h-4 w-4 text-success-text" />}
                 </Button>
                 {salvos.includes(perfil) && (
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8"
-                    aria-label={`Excluir o perfil ${perfil.name}`}
-                    onClick={() => gravar(salvos.filter((p) => p.id !== perfil.id))}
+                  <ConfirmarExclusao
+                    titulo={`Excluir o perfil ${perfil.name}?`}
+                    descricao="O perfil de som salvo é apagado."
+                    onConfirm={() => gravar(salvos.filter((p) => p.id !== perfil.id))}
                   >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8"
+                      aria-label={`Excluir o perfil ${perfil.name}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </ConfirmarExclusao>
                 )}
               </div>
             );

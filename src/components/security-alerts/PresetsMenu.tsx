@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Bookmark, BookmarkPlus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,6 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import type { AlertFilterPreset } from "@/lib/security-alerts-presets";
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 interface PresetsMenuProps {
   presets: AlertFilterPreset[];
@@ -29,8 +31,11 @@ export function PresetsMenu({
   onRemove,
   onSave,
 }: PresetsMenuProps) {
+  const [aRemover, setARemover] = useState<Parameters<PresetsMenuProps['onRemove']>[0] | null>(null);
+  const [menuAberto, setMenuAberto] = useState(false);
   return (
-    <DropdownMenu>
+    <>
+    <DropdownMenu open={menuAberto} onOpenChange={setMenuAberto}>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm">
           <Bookmark className="w-4 h-4 mr-2" />
@@ -65,7 +70,7 @@ export function PresetsMenu({
                 variant="ghost"
                 size="icon"
                 className="h-7 w-7 shrink-0"
-                onClick={() => onRemove(p)}
+                onClick={() => { setMenuAberto(false); setARemover(p); }}
                 title="Remover preset"
               >
                 <Trash2 className="w-3.5 h-3.5 text-destructive" />
@@ -80,5 +85,14 @@ export function PresetsMenu({
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+    <ConfirmarExclusao
+      open={aRemover !== null}
+      onOpenChange={(aberto) => { if (!aberto) setARemover(null); }}
+      titulo="Remover este preset?"
+      descricao="O filtro salvo é apagado."
+      acao="Remover"
+      onConfirm={() => { if (aRemover) onRemove(aRemover); }}
+    />
+    </>
   );
 }

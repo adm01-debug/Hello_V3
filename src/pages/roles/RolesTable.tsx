@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { ROLE_LABELS, type UserRoleRow } from './types';
 
 import { safeToLocaleDateString } from "@/lib/safe-date";
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 interface Props {
   roles: UserRoleRow[];
   onToggle: (id: string, current: boolean) => void;
@@ -70,9 +71,15 @@ export function RolesTable({ roles, onToggle, onRemove }: Props) {
                   {role.expires_at ? safeToLocaleDateString(role.expires_at, 'pt-BR') : 'Permanente'}
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button aria-label="Excluir este papel" variant="ghost" size="icon" onClick={() => onRemove(role.id)}>
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  <ConfirmarExclusao
+                    titulo="Excluir este papel?"
+                    descricao="O usuário perde as permissões deste papel."
+                    onConfirm={() => onRemove(role.id)}
+                  >
+                    <Button aria-label="Excluir este papel" variant="ghost" size="icon">
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </ConfirmarExclusao>
                 </TableCell>
               </TableRow>
             );

@@ -29,6 +29,7 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 function getDeviceIcon(device?: string) {
   if (!device) return Monitor;
@@ -196,14 +197,20 @@ export default function SessionManagement() {
             </CardDescription>
           </div>
           {otherSessions.length > 0 && (
-            <Button 
-              variant="destructive" 
-              size="sm"
-              onClick={handleRevokeAll}
+            <ConfirmarExclusao
+              titulo="Encerrar todas as outras sessões?"
+              descricao="Os outros aparelhos saem do sistema e precisam entrar de novo."
+              acao="Encerrar todas"
+              onConfirm={handleRevokeAll}
             >
-              <AlertTriangle className="h-4 w-4 mr-1" />
-              Encerrar Todas
-            </Button>
+              <Button 
+                variant="destructive" 
+                size="sm"
+              >
+                <AlertTriangle className="h-4 w-4 mr-1" />
+                Encerrar Todas
+              </Button>
+            </ConfirmarExclusao>
           )}
         </CardHeader>
         <CardContent>
@@ -238,13 +245,20 @@ export default function SessionManagement() {
                           Última atividade: {formatRelativeTime(session.last_activity_at)}
                         </div>
                       </div>
-                      <Button 
-                        variant="ghost" 
-                        size="sm"
-                        onClick={() => handleRevokeSession(session.id)}
+                      <ConfirmarExclusao
+                        titulo="Encerrar esta sessão?"
+                        descricao="O aparelho sai do sistema e precisa entrar de novo."
+                        acao="Encerrar sessão"
+                        onConfirm={() => handleRevokeSession(session.id)}
                       >
-                        <LogOut className="h-4 w-4" />
-                      </Button>
+                        <Button 
+                          variant="ghost" 
+                          size="sm"
+                          aria-label="Encerrar sessão"
+                        >
+                          <LogOut className="h-4 w-4" />
+                        </Button>
+                      </ConfirmarExclusao>
                     </div>
                     <Separator className="mt-4" />
                   </div>

@@ -15,6 +15,7 @@ import { Plus, Phone, Voicemail, Users, Clock, ArrowRight, GitBranch, Trash2, Pl
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { activateOnKey } from '@/lib/a11y-clickable';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 interface FlowNode {
   id: string;
@@ -75,9 +76,15 @@ function FlowNodeCard({ node, onDelete, onConnect }: {
         <Button aria-label="Conectar este bloco" variant="ghost" size="icon" className="h-7 w-7" onClick={() => onConnect(node.id)}>
           <MoveRight className="h-3.5 w-3.5" />
         </Button>
-        <Button aria-label="Excluir este bloco" variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={() => onDelete(node.id)}>
-          <Trash2 className="h-3.5 w-3.5" />
-        </Button>
+        <ConfirmarExclusao
+          titulo="Excluir este bloco?"
+          descricao="O bloco e as conexões dele saem do fluxo."
+          onConfirm={() => onDelete(node.id)}
+        >
+          <Button aria-label="Excluir este bloco" variant="ghost" size="icon" className="h-7 w-7 text-destructive">
+            <Trash2 className="h-3.5 w-3.5" />
+          </Button>
+        </ConfirmarExclusao>
       </div>
     </div>
   );
@@ -161,9 +168,15 @@ function FlowCanvas({ flow, onUpdate }: { flow: CallFlow; onUpdate: (data: { nod
                 <div key={edge.id} className="flex items-center gap-2 ml-8 my-1">
                   <ArrowRight className="h-4 w-4 text-muted-foreground" />
                   <span className="text-xs text-muted-foreground">→ {targetNode?.label || 'Desconhecido'}</span>
-                  <Button aria-label="Excluir esta conexão" variant="ghost" size="icon" className="h-5 w-5" onClick={() => deleteEdge(edge.id)}>
-                    <Trash2 className="h-3 w-3" />
-                  </Button>
+                  <ConfirmarExclusao
+                    titulo="Excluir esta conexão?"
+                    descricao="Os blocos continuam no fluxo, sem a ligação entre eles."
+                    onConfirm={() => deleteEdge(edge.id)}
+                  >
+                    <Button aria-label="Excluir esta conexão" variant="ghost" size="icon" className="h-5 w-5">
+                      <Trash2 className="h-3 w-3" />
+                    </Button>
+                  </ConfirmarExclusao>
                 </div>
               );
             })}

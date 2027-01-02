@@ -9,6 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Plus, Trash2, Star, Loader2 } from 'lucide-react';
 import { useTrunkAssignments, useVoipTrunks, useSaveAssignment, useDeleteAssignment } from '@/hooks/useVoipTrunks';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 export function TrunkAssignmentsTab() {
   const { data: assignments = [], isLoading } = useTrunkAssignments();
@@ -101,9 +102,16 @@ export function TrunkAssignmentsTab() {
                   </div>
                   <div className="flex items-center gap-2">
                     {a.is_primary && <Badge variant="secondary">Primária</Badge>}
-                    <Button aria-label="Remover a atribuição deste ramal" variant="ghost" size="icon" onClick={() => del.mutate(a.id)} disabled={del.isPending}>
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
+                    <ConfirmarExclusao
+                      titulo="Remover a atribuição deste ramal?"
+                      descricao="O agente deixa de usar este tronco."
+                      acao="Remover"
+                      onConfirm={() => del.mutate(a.id)}
+                    >
+                      <Button aria-label="Remover a atribuição deste ramal" variant="ghost" size="icon" disabled={del.isPending}>
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    </ConfirmarExclusao>
                   </div>
                 </div>
               ))}

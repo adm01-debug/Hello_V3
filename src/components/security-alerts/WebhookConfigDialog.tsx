@@ -21,6 +21,7 @@ import {
 import type { WebhookHistoryEntry } from "@/lib/security-alerts-webhook-history";
 import { WebhookHistoryEntryRow } from "@/components/security-alerts/WebhookHistoryEntryRow";
 import { safeParseInt } from '@/lib/safe-number';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 
 
@@ -246,15 +247,21 @@ export function WebhookConfigDialog(props: WebhookConfigDialogProps) {
                   <RefreshCw className={`w-3 h-3 mr-1 ${isFlushingQueue ? "animate-spin" : ""}`} />
                   Reenviar agora
                 </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={onClearQueue}
-                  disabled={webhookPendingCount === 0}
-                  className="h-7 px-2"
+                <ConfirmarExclusao
+                  titulo="Limpar a fila de reenvio?"
+                  descricao="Os envios pendentes são descartados e não serão reenviados."
+                  acao="Limpar fila"
+                  onConfirm={onClearQueue}
                 >
-                  <Trash2 className="w-3 h-3 mr-1" /> Limpar fila
-                </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={webhookPendingCount === 0}
+                    className="h-7 px-2"
+                  >
+                    <Trash2 className="w-3 h-3 mr-1" /> Limpar fila
+                  </Button>
+                </ConfirmarExclusao>
               </div>
             </div>
           </div>
@@ -265,9 +272,16 @@ export function WebhookConfigDialog(props: WebhookConfigDialogProps) {
               </Label>
               {webhookHistory.length > 0 && (
                 <div className="flex items-center gap-1">
-                  <Button variant="ghost" size="sm" onClick={onClearHistory} className="h-7 px-2">
-                    <Trash2 className="w-3 h-3 mr-1" /> Limpar
-                  </Button>
+                  <ConfirmarExclusao
+                    titulo="Limpar o histórico do webhook?"
+                    descricao="Os registros de envio desta lista são apagados."
+                    acao="Limpar histórico"
+                    onConfirm={onClearHistory}
+                  >
+                    <Button variant="ghost" size="sm" className="h-7 px-2">
+                      <Trash2 className="w-3 h-3 mr-1" /> Limpar
+                    </Button>
+                  </ConfirmarExclusao>
                 </div>
               )}
             </div>

@@ -31,6 +31,7 @@ import {
   type RingGroupMember,
 } from '@/lib/ring-group';
 import type { RingGroupAgentOption } from '@/hooks/useRingGroups';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 export interface RingGroupCardProps {
   group: RingGroup;
@@ -210,15 +211,21 @@ export function RingGroupCard({
                       >
                         <ArrowDown className="h-4 w-4" aria-hidden="true" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 text-destructive"
-                        aria-label="Remover participante"
-                        onClick={() => onRemoveMember(member.id)}
+                      <ConfirmarExclusao
+                        titulo="Remover participante?"
+                        descricao="O participante deixa de receber as chamadas deste grupo."
+                        acao="Remover"
+                        onConfirm={() => onRemoveMember(member.id)}
                       >
-                        <Trash2 className="h-4 w-4" aria-hidden="true" />
-                      </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-destructive"
+                          aria-label="Remover participante"
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden="true" />
+                        </Button>
+                      </ConfirmarExclusao>
                     </>
                   )}
                 </li>

@@ -7,6 +7,7 @@
  import { useProfile } from '@/hooks/useProfile';
  import { useAvatar, AVATAR_ACCEPT } from '@/hooks/useAvatar';
  import { useRef, useState, useEffect } from 'react';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
  
  export function ProfileSettings() {
    const { profile, isLoading, updateProfile } = useProfile();
@@ -80,15 +81,21 @@
                Alterar foto
              </Button>
              {profile?.avatar_url && (
-               <Button
-                 variant="ghost"
-                 className="gap-2 text-destructive hover:text-destructive"
-                 onClick={handleRemovePhoto}
-                 disabled={uploading}
+               <ConfirmarExclusao
+                 titulo="Remover a foto de perfil?"
+                 descricao="A foto atual é apagada."
+                 acao="Remover"
+                 onConfirm={handleRemovePhoto}
                >
-                 <Trash2 className="h-4 w-4" />
-                 Remover
-               </Button>
+                 <Button
+                   variant="ghost"
+                   className="gap-2 text-destructive hover:text-destructive"
+                   disabled={uploading}
+                 >
+                   <Trash2 className="h-4 w-4" />
+                   Remover
+                 </Button>
+               </ConfirmarExclusao>
              )}
            </div>
          </div>

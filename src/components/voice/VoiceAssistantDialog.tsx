@@ -45,6 +45,7 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
   const [bootingTimedOut, setBootingTimedOut] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [confirmandoLimpeza, setConfirmandoLimpeza] = useState(false);
   const {
     ttsEnabled,
     ttsRate,
@@ -465,15 +466,34 @@ export function VoiceAssistantDialog({ open, onOpenChange, onIntent }: VoiceAssi
                         {history.length > 0 ? 'Comandos recentes' : 'Experimente dizer'}
                       </p>
                       {history.length > 0 && (
-                        <button
-                          type="button"
-                          onClick={clearHistory}
-                          className="text-white/20 transition-colors hover:text-white/60"
-                          aria-label="Limpar histórico de comandos"
-                          title="Limpar histórico"
-                        >
-                          <Trash2 className="h-3 w-3" />
-                        </button>
+                        confirmandoLimpeza ? (
+                          <span role="group" aria-label="Confirmar limpeza do histórico" className="flex items-center gap-2 text-xs">
+                            <span className="text-white/70">Apagar o histórico?</span>
+                            <button type="button" autoFocus onClick={() => setConfirmandoLimpeza(false)} className="text-white/70 underline hover:text-white">
+                              Cancelar
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                clearHistory();
+                                setConfirmandoLimpeza(false);
+                              }}
+                              className="font-semibold text-white underline"
+                            >
+                              Apagar
+                            </button>
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmandoLimpeza(true)}
+                            className="text-white/20 transition-colors hover:text-white/60"
+                            aria-label="Limpar histórico de comandos"
+                            title="Limpar histórico"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                          </button>
+                        )
                       )}
                     </div>
                     <div className="flex flex-wrap justify-center gap-2">
