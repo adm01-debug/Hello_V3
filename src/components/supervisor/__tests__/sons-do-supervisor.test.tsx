@@ -30,6 +30,9 @@ describe('sons do supervisor', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Noturno' }));
     expect(aplicar).toHaveBeenCalledWith(config);
     fireEvent.click(screen.getByLabelText('Excluir o perfil Noturno'));
+    // E527: o perfil so sai depois de confirmar.
+    expect(localStorage.getItem('supervisor-sound-profiles')).not.toBe('[]');
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
     expect(screen.queryByRole('button', { name: 'Noturno' })).toBeNull();
     expect(localStorage.getItem('supervisor-sound-profiles')).toBe('[]');
   });
