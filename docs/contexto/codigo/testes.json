@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 787,
+ "total": 790,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 647
+  "unit": 650
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 629
+   "arquivos": 632
   },
   {
    "padrao": "tests/",
@@ -143,6 +143,37 @@
    "linhas": 911,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "src/__tests__/e527-achados.test.tsx",
+   "tipo": "unit",
+   "linhas": 190,
+   "testa": [
+    "src/components/accounts/ChurnSignalsPanel.tsx",
+    "src/components/dashboard/AgentsList.tsx",
+    "src/components/dashboard/CallVolumeChart.tsx",
+    "src/components/dashboard/QueueStatus.tsx",
+    "src/components/financial/AgentFinancialLeaderboard.tsx",
+    "src/components/gamification/AchievementCelebration.tsx",
+    "src/components/voice/VoiceAssistantDialog.tsx",
+    "src/hooks/useAlerts.ts",
+    "src/hooks/usePredictiveDialer.ts",
+    "src/hooks/useScheduledCallbacks.ts",
+    "src/pages/AlertHistory.tsx",
+    "src/pages/BlockedAccessLogs.tsx",
+    "src/pages/FinancialImpact.tsx",
+    "src/pages/Voicemail.tsx"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "src/__tests__/e527-eslint-a11y.test.ts",
+   "tipo": "unit",
+   "linhas": 13,
+   "testa": [
+    "src/components/ui/label.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/accounts/__tests__/AccountJourneyControl.test.tsx",
@@ -363,13 +394,13 @@
   {
    "arquivo": "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx",
    "tipo": "unit",
-   "linhas": 39,
+   "linhas": 75,
    "testa": [
     "src/components/calls/ActiveCallsIndicator.tsx",
     "src/components/ui/tooltip.tsx",
     "src/hooks/useMultiChannelCall.ts"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/components/calls/__tests__/AudioOutputSelector.test.tsx",
@@ -428,11 +459,11 @@
   {
    "arquivo": "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
    "tipo": "unit",
-   "linhas": 162,
+   "linhas": 176,
    "testa": [
     "src/components/calls/UnifiedSoftphone.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
@@ -765,20 +796,20 @@
   {
    "arquivo": "src/components/layout/__tests__/AppSidebar.test.tsx",
    "tipo": "unit",
-   "linhas": 112,
+   "linhas": 130,
    "testa": [
     "src/components/layout/AppSidebar.tsx",
     "src/components/ui/sidebar.tsx",
     "src/routes/protectedRoutes.tsx"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 83,
    "testa": [],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
@@ -961,7 +992,7 @@
   {
    "arquivo": "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
    "tipo": "unit",
-   "linhas": 55,
+   "linhas": 58,
    "testa": [
     "src/components/supervisor/AlertSoundSettings.tsx",
     "src/components/supervisor/SoundProfileManager.tsx",
@@ -987,6 +1018,26 @@
     "src/components/ui/button.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+   "tipo": "unit",
+   "linhas": 353,
+   "testa": [
+    "src/components/admin/voip/TrunkAssignmentsTab.tsx",
+    "src/components/dialer/PredictiveDialerPanel.tsx",
+    "src/components/dialer/phone/SyncHistoryPanel.tsx",
+    "src/components/ringgroups/RingGroupCard.tsx",
+    "src/components/security-alerts/PresetsMenu.tsx",
+    "src/components/security-alerts/WebhookConfigDialog.tsx",
+    "src/components/settings/ProfileSettings.tsx",
+    "src/components/supervisor/SoundProfileManager.tsx",
+    "src/components/voice/VoiceAssistantDialog.tsx",
+    "src/pages/CallFlowDesigner.tsx",
+    "src/pages/SessionManagement.tsx",
+    "src/pages/roles/RolesTable.tsx"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/components/ui/__tests__/dialog.altura.test.tsx",
@@ -6089,11 +6140,11 @@
   {
    "arquivo": "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
    "tipo": "unit",
-   "linhas": 246,
+   "linhas": 283,
    "testa": [
     "supabase/functions/webauthn-authenticate/index.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/webauthn-authenticate/__tests__/contrato.test.ts",
@@ -6486,11 +6537,13 @@
   "scripts/ci/vigia-schema-producao.mjs": 1,
   "scripts/inventario/gerar-rotas.mjs": 1,
   "src/components/accounts/AccountJourneyControl.tsx": 1,
+  "src/components/accounts/ChurnSignalsPanel.tsx": 1,
   "src/components/admin/extensions/ExtensionDetailsDrawer.tsx": 1,
   "src/components/admin/extensions/ExtensionsTable.tsx": 2,
   "src/components/admin/extensions/HealthScoreBadge.tsx": 1,
   "src/components/admin/extensions/SeletorColaborador.tsx": 1,
   "src/components/admin/extensions/VinculosPessoas.tsx": 1,
+  "src/components/admin/voip/TrunkAssignmentsTab.tsx": 1,
   "src/components/admin/webhook-health/WebhookSecretsCard.tsx": 1,
   "src/components/ai/AICallAnalysis.tsx": 1,
   "src/components/alerts/CallAlertsList.tsx": 2,
@@ -6536,18 +6589,24 @@
   "src/components/contacts/SavedFiltersBar.tsx": 1,
   "src/components/conversation-intelligence/BattleCardAlert.tsx": 1,
   "src/components/dashboard/ActiveCallsRealtime.tsx": 1,
+  "src/components/dashboard/AgentsList.tsx": 1,
+  "src/components/dashboard/CallVolumeChart.tsx": 1,
   "src/components/dashboard/DashboardGoalsSettings.tsx": 1,
   "src/components/dashboard/HoldTrendChart.tsx": 1,
+  "src/components/dashboard/QueueStatus.tsx": 1,
   "src/components/dashboard/RecentCalls.tsx": 1,
   "src/components/dashboard/StatsCard.tsx": 1,
   "src/components/dialer/CreateCampaignDialog.tsx": 1,
   "src/components/dialer/DialerControlPanel.tsx": 1,
-  "src/components/dialer/PredictiveDialerPanel.tsx": 2,
+  "src/components/dialer/PredictiveDialerPanel.tsx": 3,
+  "src/components/dialer/phone/SyncHistoryPanel.tsx": 1,
   "src/components/dialer/phone/phone-utils.ts": 1,
   "src/components/error-boundary/ErrorBoundary.tsx": 2,
   "src/components/executive/ConversationIntelligenceCard.tsx": 1,
   "src/components/executive/DealPipelineTrendCard.tsx": 1,
   "src/components/executive/OmnichannelCard.tsx": 1,
+  "src/components/financial/AgentFinancialLeaderboard.tsx": 1,
+  "src/components/gamification/AchievementCelebration.tsx": 1,
   "src/components/gamification/AgentGoalsProgress.tsx": 1,
   "src/components/gamification/BadgeCard.tsx": 1,
   "src/components/gamification/GerenciarMedalhas.tsx": 1,
@@ -6570,16 +6629,22 @@
   "src/components/recordings/TextoAntigo.tsx": 1,
   "src/components/recordings/TranscriptionDialog.tsx": 1,
   "src/components/renewals/RenewalDialog.tsx": 1,
+  "src/components/ringgroups/RingGroupCard.tsx": 1,
+  "src/components/security-alerts/PresetsMenu.tsx": 1,
+  "src/components/security-alerts/WebhookConfigDialog.tsx": 1,
+  "src/components/settings/ProfileSettings.tsx": 1,
   "src/components/supervisor/AlertSoundSettings.tsx": 1,
-  "src/components/supervisor/SoundProfileManager.tsx": 1,
+  "src/components/supervisor/SoundProfileManager.tsx": 2,
   "src/components/supervisor/panel/TrendChartToggle.tsx": 1,
   "src/components/supervisor/panel/types.ts": 1,
   "src/components/ui/button.tsx": 1,
   "src/components/ui/dialog.tsx": 1,
+  "src/components/ui/label.tsx": 1,
   "src/components/ui/search-input.tsx": 1,
   "src/components/ui/sidebar.tsx": 1,
   "src/components/ui/tooltip.tsx": 6,
   "src/components/voice-security/RedactionLogCard.tsx": 1,
+  "src/components/voice/VoiceAssistantDialog.tsx": 2,
   "src/components/voice/voice-intent.ts": 1,
   "src/contexts/AuthContext.tsx": 1,
   "src/contexts/ReauthContext.tsx": 2,
@@ -6604,7 +6669,7 @@
   "src/hooks/useAgentStatus.ts": 1,
   "src/hooks/useAlertHistory.ts": 1,
   "src/hooks/useAlertPresets.ts": 1,
-  "src/hooks/useAlerts.ts": 1,
+  "src/hooks/useAlerts.ts": 2,
   "src/hooks/useAnimatedCounter.ts": 1,
   "src/hooks/useAnomalyRemediation.ts": 1,
   "src/hooks/useAnomalyRemediationHistory.ts": 1,
@@ -6703,7 +6768,7 @@
   "src/hooks/usePageVisibility.ts": 1,
   "src/hooks/usePermissions.ts": 1,
   "src/hooks/usePersistedTagFilter.ts": 1,
-  "src/hooks/usePredictiveDialer.ts": 2,
+  "src/hooks/usePredictiveDialer.ts": 3,
   "src/hooks/usePredictivePacing.ts": 1,
   "src/hooks/useProfile.ts": 1,
   "src/hooks/useQualityAlerts.ts": 1,
@@ -6723,7 +6788,7 @@
   "src/hooks/useRoutingRules.ts": 1,
   "src/hooks/useSLA.ts": 4,
   "src/hooks/useSavedFilters.ts": 1,
-  "src/hooks/useScheduledCallbacks.ts": 1,
+  "src/hooks/useScheduledCallbacks.ts": 2,
   "src/hooks/useScorecards.ts": 2,
   "src/hooks/useSecurityAlertNotifications.ts": 1,
   "src/hooks/useSecurityDashboard.ts": 1,
@@ -6863,13 +6928,17 @@
   "src/lib/webhook-health-utils.ts": 2,
   "src/lib/webrtc-config.ts": 1,
   "src/pages/AgentAssist.tsx": 1,
+  "src/pages/AlertHistory.tsx": 1,
+  "src/pages/BlockedAccessLogs.tsx": 1,
   "src/pages/Cadences.tsx": 1,
+  "src/pages/CallFlowDesigner.tsx": 1,
   "src/pages/CallHistory.tsx": 1,
   "src/pages/CallPark.tsx": 1,
   "src/pages/ConcurrencyConflicts.tsx": 1,
   "src/pages/Contacts.tsx": 2,
   "src/pages/ExecutiveDashboard.tsx": 1,
   "src/pages/ExternalRecordingsImport.tsx": 1,
+  "src/pages/FinancialImpact.tsx": 1,
   "src/pages/GeoBlocking.tsx": 1,
   "src/pages/IPWhitelist.tsx": 1,
   "src/pages/Knowledge.tsx": 3,
@@ -6891,6 +6960,7 @@
   "src/pages/SecurityDashboard.tsx": 1,
   "src/pages/SecurityMonitoring.tsx": 1,
   "src/pages/SecurityReport.tsx": 1,
+  "src/pages/SessionManagement.tsx": 1,
   "src/pages/Settings.tsx": 1,
   "src/pages/Skills.tsx": 1,
   "src/pages/SlaViolations.tsx": 1,
@@ -6900,12 +6970,14 @@
   "src/pages/TwoFactorAuth.tsx": 1,
   "src/pages/Unauthorized.tsx": 1,
   "src/pages/VideoConference.tsx": 1,
+  "src/pages/Voicemail.tsx": 1,
   "src/pages/admin/ClientErrors.tsx": 1,
   "src/pages/admin/SloDashboard.tsx": 1,
   "src/pages/admin/database-health/CronHealthCard.tsx": 1,
   "src/pages/admin/database-health/types.ts": 1,
   "src/pages/marketing/MarketingLayout.tsx": 1,
   "src/pages/roles/RoleStatsCards.tsx": 1,
+  "src/pages/roles/RolesTable.tsx": 1,
   "src/pages/roles/types.ts": 1,
   "src/pages/roles/useRoles.ts": 1,
   "src/routes/CallHistoryAlias.tsx": 2,
@@ -7078,14 +7150,11 @@
    "src/pages/AIAssistant.tsx",
    "src/pages/Accounts.tsx",
    "src/pages/AgentRanking.tsx",
-   "src/pages/AlertHistory.tsx",
    "src/pages/Alerts.tsx",
    "src/pages/AuditLogs.tsx",
    "src/pages/BattleCards.tsx",
    "src/pages/BlfBoard.tsx",
-   "src/pages/BlockedAccessLogs.tsx",
    "src/pages/CallAnalytics.tsx",
-   "src/pages/CallFlowDesigner.tsx",
    "src/pages/CallLibrary.tsx",
    "src/pages/CallQueues.tsx",
    "src/pages/Callbacks.tsx",
@@ -7097,7 +7166,6 @@
    "src/pages/ContactInsights.tsx",
    "src/pages/Deals.tsx",
    "src/pages/Dialer.tsx",
-   "src/pages/FinancialImpact.tsx",
    "src/pages/ForgotPassword.tsx",
    "src/pages/Gamification.tsx",
    "src/pages/HoldAlertSettings.tsx",
@@ -7124,7 +7192,6 @@
    "src/pages/ResetPassword.tsx",
    "src/pages/Roles.tsx",
    "src/pages/Scorecards.tsx",
-   "src/pages/SessionManagement.tsx",
    "src/pages/ShiftSwapSuggestions.tsx",
    "src/pages/TollFreeNumbers.tsx",
    "src/pages/TopicDetection.tsx",
@@ -7132,7 +7199,6 @@
    "src/pages/VerifyEmail.tsx",
    "src/pages/VirtualFax.tsx",
    "src/pages/VoiceSecurity.tsx",
-   "src/pages/Voicemail.tsx",
    "src/pages/admin/DatabaseHealth.tsx",
    "src/pages/admin/ExtensionsAdmin.tsx",
    "src/pages/admin/SecurityAlerts.tsx",

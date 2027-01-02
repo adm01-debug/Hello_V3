@@ -148,6 +148,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
@@ -494,6 +495,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/checkbox.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useDuracaoDaChamada.ts",
@@ -1164,6 +1166,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/scroll-area.tsx",
@@ -1230,6 +1233,7 @@
   ],
   "src/components/dialer/phone/SyncHistoryPanel.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/hooks/useAuth.ts",
    "src/hooks/useSyncHistory.ts",
    "src/lib/sync-history.ts",
@@ -1991,6 +1995,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/switch.tsx",
@@ -2049,6 +2054,7 @@
   ],
   "src/components/security-alerts/PresetsMenu.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/lib/security-alerts-presets.ts"
   ],
@@ -2063,6 +2069,7 @@
    "src/components/security-alerts/WebhookHistoryEntryRow.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -2107,6 +2114,7 @@
   "src/components/settings/ProfileSettings.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/separator.tsx",
@@ -2163,6 +2171,7 @@
   ],
   "src/components/supervisor/SoundProfileManager.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/popover.tsx",
    "src/hooks/useCriticalAlertNotifications.ts"
@@ -2270,6 +2279,9 @@
   "src/components/ui/command.tsx": [
    "src/components/ui/dialog.tsx",
    "src/lib/utils.ts"
+  ],
+  "src/components/ui/confirmar-exclusao.tsx": [
+   "src/components/ui/alert-dialog.tsx"
   ],
   "src/components/ui/dialog.tsx": [
    "src/lib/utils.ts"
@@ -3701,6 +3713,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -4579,6 +4592,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/separator.tsx",
    "src/hooks/usePageTitle.ts",
    "src/hooks/useReauth.ts",
@@ -5051,6 +5065,7 @@
   "src/pages/roles/RolesTable.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirmar-exclusao.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/table.tsx",
    "src/lib/safe-date.ts",

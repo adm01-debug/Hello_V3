@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dad74c1b4250770d66dc37b4c1c5f39bbec8678b",
+  "sha": "d90f607c9900e3b8b9b2d2dc4197f00e1ad02e25",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2027-01-02 00:27 UTC",
-  "files_total": 2658,
-  "code_files": 2367,
-  "code_lines": 296706
+  "generated_at": "2027-01-02 10:15 UTC",
+  "files_total": 2662,
+  "code_files": 2371,
+  "code_lines": 297574
  },
  "version": "1.3.2",
- "facts_hash": "5e0b74e27491df1e",
+ "facts_hash": "6010582ffa06a454",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -219,8 +219,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 927,
-   ".tsx": 801,
+   ".ts": 928,
+   ".tsx": 804,
    ".sql": 575,
    ".mjs": 53,
    ".py": 9,
@@ -42506,7 +42506,7 @@
      "charge"
     ],
     "rpc_transitive": [],
-    "deps_count": 17
+    "deps_count": 18
    },
    {
     "path": "",
@@ -42689,7 +42689,7 @@
      "check_dnc",
      "record_trunk_usage"
     ],
-    "deps_count": 86
+    "deps_count": 88
    },
    {
     "path": "",
@@ -42858,7 +42858,7 @@
      "check_dnc",
      "claim_next_dialer_contact"
     ],
-    "deps_count": 46
+    "deps_count": 47
    },
    {
     "path": "",
@@ -43377,7 +43377,7 @@
      "record_trunk_usage",
      "reorder_dialer_favorites"
     ],
-    "deps_count": 76
+    "deps_count": 78
    },
    {
     "path": "",
@@ -43545,7 +43545,7 @@
      "login-attempt"
     ],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -43561,7 +43561,7 @@
      "login-attempt"
     ],
     "rpc_transitive": [],
-    "deps_count": 31
+    "deps_count": 33
    },
    {
     "path": "",
@@ -43694,7 +43694,7 @@
      "validate-geo"
     ],
     "rpc_transitive": [],
-    "deps_count": 23
+    "deps_count": 24
    },
    {
     "path": "",
@@ -43715,7 +43715,7 @@
     "rpc_transitive": [
      "log_audit_event"
     ],
-    "deps_count": 37
+    "deps_count": 39
    },
    {
     "path": "",
@@ -46546,7 +46546,7 @@
     "file": ".github/workflows/migrations.yml"
    }
   ],
-  "components_count": 442,
+  "components_count": 444,
   "hooks": [
    {
     "name": "useContacts",
@@ -47873,9 +47873,34 @@
    ]
   },
   {
+   "module": "src/__tests__",
+   "files": 2,
+   "lines": 203,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [
+    "@tanstack/react-query",
+    "@testing-library/react",
+    "eslint",
+    "node:fs",
+    "node:path",
+    "react",
+    "react-router-dom",
+    "vitest"
+   ],
+   "imports_modules": [
+    "src/components"
+   ],
+   "file_list": [
+    "src/__tests__/e527-achados.test.tsx",
+    "src/__tests__/e527-eslint-a11y.test.ts"
+   ]
+  },
+  {
    "module": "src/components",
-   "files": 442,
-   "lines": 52593,
+   "files": 444,
+   "lines": 53187,
    "tables": [
     "accounts",
     "agent_goals",
@@ -48643,7 +48668,7 @@
   {
    "module": "src/pages",
    "files": 182,
-   "lines": 28369,
+   "lines": 28403,
    "tables": [
     "audit_logs",
     "battle_card_triggers",
@@ -48885,7 +48910,7 @@
   {
    "module": "supabase/functions",
    "files": 447,
-   "lines": 53995,
+   "lines": 54032,
    "tables": [
     "accounts",
     "agent_goals",
@@ -77438,6 +77463,70 @@
     "name": "so a pagina que nenhuma rota alcanca entra em paginas_orfas"
    },
    {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "canal realtime com nome por instancia (achados 2, 3 e 4)"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "26: o sino conta no banco sem baixar as tabelas"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "falha de leitura nao vira zero nem lista vazia"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achado 30: historico de alertas mostra o erro e usa lista virtualizada"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "teclado, foco e voz"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achado 6: o mesmo comando de voz executa uma vez, mesmo com novo render"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achado 15: o cartao de correio de voz entra no teclado"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achado 17: a celebracao e um dialogo e fecha com Escape"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "regras conferidas no codigo (o jsdom nao mede layout nem pacote)"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achado 1: nenhum Label solto, sem htmlFor, logo antes de um Input ou Textarea"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achado 11: todo Switch tem nome ou id ligado a um rotulo"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achado 29: jspdf so entra sob demanda"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achado 31: as edges de IA nao recebem a chave publica no lugar do usuario"
+   },
+   {
+    "file": "src/__tests__/e527-achados.test.tsx",
+    "name": "achados 33 e 38: barra de chamada quebra linha e a analise ao vivo cabe na tela"
+   },
+   {
+    "file": "src/__tests__/e527-eslint-a11y.test.ts",
+    "name": "auditoria, achado 12: o lint de acessibilidade enxerga Label/Input"
+   },
+   {
+    "file": "src/__tests__/e527-eslint-a11y.test.ts",
+    "name": "acusa rotulo sem campo associado"
+   },
+   {
     "file": "src/components/accounts/__tests__/AccountJourneyControl.test.tsx",
     "name": "AccountJourneyControl"
    },
@@ -77918,6 +78007,14 @@
     "name": "mostra o tempo de cada chamada e continua contando"
    },
    {
+    "file": "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx",
+    "name": "ActiveCallsIndicator — alvo de toque e desligar (auditoria, achado 41)"
+   },
+   {
+    "file": "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx",
+    "name": "encerrar pede confirmacao, nao troca de chamada e o alvo nao e o de 28 px"
+   },
+   {
     "file": "src/components/calls/__tests__/AudioOutputSelector.test.tsx",
     "name": "AudioOutputSelector"
    },
@@ -78072,6 +78169,14 @@
    {
     "file": "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
     "name": "nao mexe no audio do SIP quando a chamada e de outro canal"
+   },
+   {
+    "file": "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
+    "name": "UnifiedSoftphone — chamada de saida atendida (auditoria, achado 5)"
+   },
+   {
+    "file": "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
+    "name": "SIP ativo promove a chamada tocando para ativa"
    },
    {
     "file": "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx",
@@ -78718,6 +78823,14 @@
     "name": "nenhum item de menu aponta para rota inexistente nem se repete"
    },
    {
+    "file": "src/components/layout/__tests__/AppSidebar.test.tsx",
+    "name": "AppSidebar — recolhida e favoritar (auditoria, achados 10 e 16)"
+   },
+   {
+    "file": "src/components/layout/__tests__/AppSidebar.test.tsx",
+    "name": "recolhida, todo link segue com nome acessivel e nenhum botao fica dentro de link"
+   },
+   {
     "file": "src/components/layout/__tests__/MobileBottomNav.test.tsx",
     "name": "MobileBottomNav - papeis (E527 29)"
    },
@@ -78776,6 +78889,14 @@
    {
     "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
     "name": "%s pede confirmacao antes de excluir"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "E527 atalho de busca do topo"
+   },
+   {
+    "file": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    "name": "o texto do atalho usa a cor secundaria cheia (com /70 media 3,59:1)"
    },
    {
     "file": "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx",
@@ -79152,6 +79273,54 @@
    {
     "file": "src/components/ui/__tests__/button.test.tsx",
     "name": "entrega o filho como link real, com o texto visivel"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "E527: exclusao de um toque passa a pedir confirmacao"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "participante do grupo de toque"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "papel do usuario"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "contato da fila do discador"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "%s do desenho de fluxo"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "atribuicao de ramal ao tronco"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "perfil de som salvo"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "preset de filtro dos alertas de seguranca"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "webhook: %s"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "foto de perfil"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "historico de sincronizacoes"
+   },
+   {
+    "file": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+    "name": "historico do assistente de voz"
    },
    {
     "file": "src/components/ui/__tests__/dialog.altura.test.tsx",
@@ -98856,6 +99025,10 @@
    {
     "file": "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
     "name": "webauthn-authenticate: rate limit bloqueado devolve 429 antes de tocar a passkey"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
+    "name": "webauthn-authenticate: ${nome} responde ${status} ${code} sem token"
    },
    {
     "file": "supabase/functions/webauthn-authenticate/__tests__/contrato.test.ts",
@@ -128877,6 +129050,36 @@
    "lines": 2,
    "doc": "/ <reference types=\"vite/client\" />"
   },
+  "src/__tests__/e527-achados.test.tsx": {
+   "path": "src/__tests__/e527-achados.test.tsx",
+   "lines": 190,
+   "is_test": true,
+   "tests": [
+    "canal realtime com nome por instancia (achados 2, 3 e 4)",
+    "26: o sino conta no banco sem baixar as tabelas",
+    "falha de leitura nao vira zero nem lista vazia",
+    "achado 30: historico de alertas mostra o erro e usa lista virtualizada",
+    "teclado, foco e voz",
+    "achado 6: o mesmo comando de voz executa uma vez, mesmo com novo render",
+    "achado 15: o cartao de correio de voz entra no teclado",
+    "achado 17: a celebracao e um dialogo e fecha com Escape",
+    "regras conferidas no codigo (o jsdom nao mede layout nem pacote)",
+    "achado 1: nenhum Label solto, sem htmlFor, logo antes de um Input ou Textarea",
+    "achado 11: todo Switch tem nome ou id ligado a um rotulo",
+    "achado 29: jspdf so entra sob demanda",
+    "achado 31: as edges de IA nao recebem a chave publica no lugar do usuario",
+    "achados 33 e 38: barra de chamada quebra linha e a analise ao vivo cabe na tela"
+   ]
+  },
+  "src/__tests__/e527-eslint-a11y.test.ts": {
+   "path": "src/__tests__/e527-eslint-a11y.test.ts",
+   "lines": 13,
+   "is_test": true,
+   "tests": [
+    "auditoria, achado 12: o lint de acessibilidade enxerga Label/Input",
+    "acusa rotulo sem campo associado"
+   ]
+  },
   "src/components/accounts/AccountJourneyControl.tsx": {
    "path": "src/components/accounts/AccountJourneyControl.tsx",
    "lines": 140,
@@ -129283,7 +129486,7 @@
   },
   "src/components/admin/voip/TrunkAssignmentsTab.tsx": {
    "path": "src/components/admin/voip/TrunkAssignmentsTab.tsx",
-   "lines": 117,
+   "lines": 125,
    "exports": [
     "function TrunkAssignmentsTab"
    ],
@@ -130328,7 +130531,7 @@
   },
   "src/components/calls/ActiveCallsIndicator.tsx": {
    "path": "src/components/calls/ActiveCallsIndicator.tsx",
-   "lines": 187,
+   "lines": 197,
    "exports": [
     "function ActiveCallsIndicator"
    ]
@@ -130699,11 +130902,13 @@
   },
   "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx": {
    "path": "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx",
-   "lines": 39,
+   "lines": 75,
    "is_test": true,
    "tests": [
     "ActiveCallsIndicator",
-    "mostra o tempo de cada chamada e continua contando"
+    "mostra o tempo de cada chamada e continua contando",
+    "ActiveCallsIndicator — alvo de toque e desligar (auditoria, achado 41)",
+    "encerrar pede confirmacao, nao troca de chamada e o alvo nao e o de 28 px"
    ]
   },
   "src/components/calls/__tests__/AudioOutputSelector.test.tsx": {
@@ -130795,7 +131000,7 @@
   },
   "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx": {
    "path": "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
-   "lines": 162,
+   "lines": 176,
    "is_test": true,
    "tests": [
     "UnifiedSoftphone — estados de falha (etapa 233)",
@@ -130804,7 +131009,9 @@
     "repete o registro automaticamente com espera crescente",
     "instrui o agente quando o microfone e negado",
     "aplica no audio do SIP o mute pedido pelo estado da chamada",
-    "nao mexe no audio do SIP quando a chamada e de outro canal"
+    "nao mexe no audio do SIP quando a chamada e de outro canal",
+    "UnifiedSoftphone — chamada de saida atendida (auditoria, achado 5)",
+    "SIP ativo promove a chamada tocando para ativa"
    ]
   },
   "src/components/calls/__tests__/VoipQualityIndicator.naoPersiste.test.tsx": {
@@ -132211,7 +132418,7 @@
   },
   "src/components/dialer/PredictiveDialerPanel.tsx": {
    "path": "src/components/dialer/PredictiveDialerPanel.tsx",
-   "lines": 272,
+   "lines": 282,
    "exports": [
     "function PredictiveDialerPanel"
    ],
@@ -132412,7 +132619,7 @@
   },
   "src/components/dialer/phone/SyncHistoryPanel.tsx": {
    "path": "src/components/dialer/phone/SyncHistoryPanel.tsx",
-   "lines": 92,
+   "lines": 99,
    "exports": [
     "function SyncHistoryPanel"
    ]
@@ -133223,7 +133430,7 @@
   },
   "src/components/layout/__tests__/AppSidebar.test.tsx": {
    "path": "src/components/layout/__tests__/AppSidebar.test.tsx",
-   "lines": 112,
+   "lines": 130,
    "is_test": true,
    "role_checks": [
     "authMock"
@@ -133241,7 +133448,9 @@
     "cobertura de menu das rotas protegidas (E265)",
     "toda rota protegida tem item de menu, ou esta registrada como link direto",
     "os links diretos registrados continuam existindo como rota",
-    "nenhum item de menu aponta para rota inexistente nem se repete"
+    "nenhum item de menu aponta para rota inexistente nem se repete",
+    "AppSidebar — recolhida e favoritar (auditoria, achados 10 e 16)",
+    "recolhida, todo link segue com nome acessivel e nenhum botao fica dentro de link"
    ]
   },
   "src/components/layout/__tests__/MobileBottomNav.test.tsx": {
@@ -133257,7 +133466,7 @@
   },
   "src/components/layout/__tests__/e527-acessibilidade.test.tsx": {
    "path": "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
-   "lines": 73,
+   "lines": 83,
    "is_test": true,
    "tests": [
     "Landmarks da aplicacao (E527)",
@@ -133270,7 +133479,9 @@
     "select de periodo dos relatorios tem aria-label",
     "barras de progresso de tempo em espera tem aria-label",
     "Exclusoes com confirmacao (E527)",
-    "%s pede confirmacao antes de excluir"
+    "%s pede confirmacao antes de excluir",
+    "E527 atalho de busca do topo",
+    "o texto do atalho usa a cor secundaria cheia (com /70 media 3,59:1)"
    ]
   },
   "src/components/layout/__tests__/e527-cancelar-restantes.test.tsx": {
@@ -134556,7 +134767,7 @@
   },
   "src/components/ringgroups/RingGroupCard.tsx": {
    "path": "src/components/ringgroups/RingGroupCard.tsx",
-   "lines": 279,
+   "lines": 286,
    "exports": [
     "interface RingGroupCardProps",
     "function RingGroupCard"
@@ -134671,7 +134882,7 @@
   },
   "src/components/security-alerts/PresetsMenu.tsx": {
    "path": "src/components/security-alerts/PresetsMenu.tsx",
-   "lines": 85,
+   "lines": 99,
    "exports": [
     "function PresetsMenu"
    ]
@@ -134692,7 +134903,7 @@
   },
   "src/components/security-alerts/WebhookConfigDialog.tsx": {
    "path": "src/components/security-alerts/WebhookConfigDialog.tsx",
-   "lines": 328,
+   "lines": 342,
    "exports": [
     "interface WebhookConfigDialogProps",
     "function WebhookConfigDialog"
@@ -134861,7 +135072,7 @@
   },
   "src/components/settings/ProfileSettings.tsx": {
    "path": "src/components/settings/ProfileSettings.tsx",
-   "lines": 129,
+   "lines": 136,
    "html_constraints": [
     {
      "field": "email",
@@ -134988,7 +135199,7 @@
   },
   "src/components/supervisor/SoundProfileManager.tsx": {
    "path": "src/components/supervisor/SoundProfileManager.tsx",
-   "lines": 149,
+   "lines": 155,
    "exports": [
     "function SoundProfileManager"
    ],
@@ -135015,7 +135226,7 @@
   },
   "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx": {
    "path": "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
-   "lines": 55,
+   "lines": 58,
    "is_test": true,
    "tests": [
     "sons do supervisor",
@@ -135171,6 +135382,13 @@
   "src/components/ui/command.tsx": {
    "path": "src/components/ui/command.tsx",
    "lines": 133
+  },
+  "src/components/ui/confirmar-exclusao.tsx": {
+   "path": "src/components/ui/confirmar-exclusao.tsx",
+   "lines": 57,
+   "exports": [
+    "function ConfirmarExclusao"
+   ]
   },
   "src/components/ui/dialog.tsx": {
    "path": "src/components/ui/dialog.tsx",
@@ -135391,6 +135609,31 @@
     "entrega o filho como link real, com o texto visivel"
    ]
   },
+  "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx": {
+   "path": "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+   "lines": 353,
+   "is_test": true,
+   "transition_maps": [
+    {
+     "name": "fluxo",
+     "body": "id: 'f-1', name: 'Fluxo', description: null, is_active: false, created_at: '2026-12-01T00:00:00Z', flow_data: { nodes: [ { id: 'n1', type: 'greeting', label: 'Saudar', config: {} }, { id: 'n2', type: 'queue', label: 'Fila', config: {} }, ], edges: [{ id: 'e1', from: 'n1', to: 'n2' }], },"
+    }
+   ],
+   "tests": [
+    "E527: exclusao de um toque passa a pedir confirmacao",
+    "participante do grupo de toque",
+    "papel do usuario",
+    "contato da fila do discador",
+    "%s do desenho de fluxo",
+    "atribuicao de ramal ao tronco",
+    "perfil de som salvo",
+    "preset de filtro dos alertas de seguranca",
+    "webhook: %s",
+    "foto de perfil",
+    "historico de sincronizacoes",
+    "historico do assistente de voz"
+   ]
+  },
   "src/components/ui/__tests__/dialog.altura.test.tsx": {
    "path": "src/components/ui/__tests__/dialog.altura.test.tsx",
    "lines": 21,
@@ -135420,7 +135663,7 @@
   },
   "src/components/voice/VoiceAssistantDialog.tsx": {
    "path": "src/components/voice/VoiceAssistantDialog.tsx",
-   "lines": 643,
+   "lines": 663,
    "exports": [
     "function VoiceAssistantDialog"
    ],
@@ -153878,7 +154121,7 @@
   },
   "src/pages/CallFlowDesigner.tsx": {
    "path": "src/pages/CallFlowDesigner.tsx",
-   "lines": 378,
+   "lines": 391,
    "exports": [
     "function CallFlowDesigner"
    ],
@@ -155391,7 +155634,7 @@
   },
   "src/pages/SessionManagement.tsx": {
    "path": "src/pages/SessionManagement.tsx",
-   "lines": 265,
+   "lines": 279,
    "exports": [
     "function SessionManagement"
    ],
@@ -157006,7 +157249,7 @@
   },
   "src/pages/roles/RolesTable.tsx": {
    "path": "src/pages/roles/RolesTable.tsx",
-   "lines": 85,
+   "lines": 92,
    "exports": [
     "function RolesTable"
    ]
@@ -169323,7 +169566,7 @@
   },
   "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts": {
    "path": "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
-   "lines": 246,
+   "lines": 283,
    "is_test": true,
    "env": [
     "SUPABASE_URL"
@@ -169342,7 +169585,8 @@
     "webauthn-authenticate: contador que nao avanca e recusado (401) e nao grava nada",
     "webauthn-authenticate: contador que avanca e gravado e o login segue (200)",
     "webauthn-authenticate: autenticador que sempre devolve zero nao e recusado",
-    "webauthn-authenticate: rate limit bloqueado devolve 429 antes de tocar a passkey"
+    "webauthn-authenticate: rate limit bloqueado devolve 429 antes de tocar a passkey",
+    "webauthn-authenticate: ${nome} responde ${status} ${code} sem token"
    ],
    "side_effects": [
     "notify_on_block"
@@ -173389,10 +173633,42 @@
   }
  },
  "git": {
-  "sha": "dad74c1b4250770d66dc37b4c1c5f39bbec8678b",
+  "sha": "d90f607c9900e3b8b9b2d2dc4197f00e1ad02e25",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "d90f607",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "fix(e527): confirmação nas exclusões restantes, contraste do atalho e teste da passkey (#1104)",
+    "files": [
+     "src/__tests__/e527-achados.test.tsx",
+     "src/__tests__/e527-eslint-a11y.test.ts",
+     "src/components/admin/voip/TrunkAssignmentsTab.tsx",
+     "src/components/calls/ActiveCallsIndicator.tsx",
+     "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx",
+     "src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx",
+     "src/components/dialer/PredictiveDialerPanel.tsx",
+     "src/components/dialer/phone/SyncHistoryPanel.tsx",
+     "src/components/layout/AppLayout.tsx",
+     "src/components/layout/__tests__/AppSidebar.test.tsx",
+     "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+     "src/components/ringgroups/RingGroupCard.tsx",
+     "src/components/security-alerts/PresetsMenu.tsx",
+     "src/components/security-alerts/WebhookConfigDialog.tsx",
+     "src/components/settings/ProfileSettings.tsx",
+     "src/components/supervisor/SoundProfileManager.tsx",
+     "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
+     "src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx",
+     "src/components/ui/confirmar-exclusao.tsx",
+     "src/components/voice/VoiceAssistantDialog.tsx",
+     "src/pages/CallFlowDesigner.tsx",
+     "src/pages/SessionManagement.tsx",
+     "src/pages/roles/RolesTable.tsx",
+     "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts"
+    ]
+   },
    {
     "sha": "dad74c1",
     "date": "2027-01-01",
@@ -173961,16 +174237,6 @@
      "src/components/gamification/__tests__/WeeklyRanking.test.tsx",
      "src/lib/semana.ts"
     ]
-   },
-   {
-    "sha": "07c64b6",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(contatos): jornada do cliente volta a mostrar alertas, resumo e assuntos (#1078)",
-    "files": [
-     "src/components/contacts/CustomerJourneyTimeline.tsx",
-     "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -173993,6 +174259,30 @@
    [
     "src/components/gamification/GamificationDashboard.tsx",
     3
+   ],
+   [
+    "src/components/layout/AppLayout.tsx",
+    2
+   ],
+   [
+    "src/components/layout/__tests__/e527-acessibilidade.test.tsx",
+    2
+   ],
+   [
+    "src/components/supervisor/SoundProfileManager.tsx",
+    2
+   ],
+   [
+    "src/components/supervisor/__tests__/sons-do-supervisor.test.tsx",
+    2
+   ],
+   [
+    "src/pages/CallFlowDesigner.tsx",
+    2
+   ],
+   [
+    "supabase/functions/webauthn-authenticate/__tests__/contador.test.ts",
+    2
    ],
    [
     "src/components/alerts/ContactAlertsList.tsx",
@@ -174028,30 +174318,6 @@
    ],
    [
     "src/components/supervisor/panel/QueueMetricsGrid.tsx",
-    2
-   ],
-   [
-    "src/pages/HoldMetrics.tsx",
-    2
-   ],
-   [
-    "supabase/config.toml",
-    2
-   ],
-   [
-    "supabase/functions/login-attempt/index.ts",
-    2
-   ],
-   [
-    "src/hooks/__tests__/useGamification.coverage.test.tsx",
-    2
-   ],
-   [
-    "src/hooks/useGamification.ts",
-    2
-   ],
-   [
-    "src/hooks/__tests__/useExecutiveDashboard.coverage.test.tsx",
     2
    ]
   ]

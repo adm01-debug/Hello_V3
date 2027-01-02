@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dad74c1b42` · branch `main` · 2027-01-02 00:27 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d90f607c99` · branch `main` · 2027-01-02 10:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3316,7 +3316,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5617 testes em 658 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5654 testes em 661 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3399,6 +3399,7 @@ _nenhum item encontrado_
 | `supabase/functions/voip-recommendation-simulate/__tests__/contrato.test.ts` | 15 | voip-recommendation-simulate: payload valido passa no schema · voip-recommendation-simulate: deltas ausentes ou null contam como ausentes · voip-recommendation-simulate: string numerica segue aceita (criterio do number() legado) · voip-recommendation-simulate: chave extra segue ignorada (schema nao-estrito) … |
 | `supabase/functions/webauthn-authenticate/__tests__/contrato.test.ts` | 15 | webauthn-authenticate: payload valido passa no schema · webauthn-authenticate (handler): payload valido passa da validacao e chega a cripto · webauthn-authenticate: schema nao tem campo obrigatorio (os seis sao optional) · webauthn-authenticate (handler): corpo vazio nao e 422, e o 400  … |
 | `scripts/ci/__tests__/base-da-publicacao.test.mjs` | 14 | a do meio foi cancelada: parte da ultima publicada, e leva as duas · em dia: parte do envio anterior, que foi publicado · repetir uma execucao antiga nao traz a versao velha de volta · repetir a ultima publicada nao tem o que publicar … |
+| `src/__tests__/e527-achados.test.tsx` | 14 | canal realtime com nome por instancia (achados 2, 3 e 4) · 26: o sino conta no banco sem baixar as tabelas · falha de leitura nao vira zero nem lista vazia · achado 30: historico de alertas mostra o erro e usa lista virtualizada … |
 | `src/hooks/__tests__/useCallSession.coverage.test.tsx` | 14 | useCallSession · starts a session successfully · returns null on start error · addTranscript/addAnalysis no-op without session … |
 | `src/hooks/__tests__/useMultiChannelCall.coverage.test.tsx` | 14 | limite de chamadas simultaneas do agente (etapa 118) · respeita max_concurrent_calls = 1 do agente em vez do 3 do navegador · cai no teto de 3 quando o agente nao informa o limite · nao aceita limite acima do teto absoluto … |
 | `src/hooks/__tests__/useReauth.coverage.test.tsx` | 14 | useReauth · needsReauth true sem verificação prévia · requestReauth marca isRequired · verifyWithPassword sucesso atualiza lastVerified e dispensa reauth … |
@@ -3422,6 +3423,7 @@ _nenhum item encontrado_
 | `supabase/functions/verify-voice/__tests__/contrato.test.ts` | 14 | verify-voice: payload valido passa no schema · verify-voice (handler): payload valido responde 200 com o veredito · verify-voice: corpo vazio passa no schema e para no guard 400 da edge · verify-voice: embedding vazio ou curto demais para no guard 400, nao em 422 … |
 | `supabase/functions/voip-diagnostic-voice-qa/__tests__/contrato.test.ts` | 14 | voip-diagnostic-voice-qa: payload valido passa no schema · voip-diagnostic-voice-qa: period ausente ou null segue opcional · voip-diagnostic-voice-qa: chave extra segue ignorada (schema nao-estrito) · voip-diagnostic-voice-qa (handler): payload valido responde 200, nao 422 … |
 | `supabase/functions/webhook-handler/__tests__/handler.test.ts` | 14 | handler: sem ?v= e corpo V1 valido nao cai em 422 (grava na inbox) · handler: ?v=v2 com corpo so de id+type devolve 422 apontando source/timestamp/data · handler: ?v=v2 com corpo V2 completo e aceito e grava o source como provider · handler: corpo V1 invalido (sem type) devolve 422 e nao grava na inbox … |
+| `src/components/layout/__tests__/e527-acessibilidade.test.tsx` | 13 | Landmarks da aplicacao (E527) · AppLayout expoe um unico <main> nativo e o Index nao aninha outro · Contraste das telas (E527) · sidebar usa o token cheio e o tema escuro sobe o foreground para 74% … |
 | `src/components/layout/__tests__/e527-cancelar-restantes.test.tsx` | 13 | E527 achado 61 - Cancelar nao exclui (listas restantes) · alertas do contato no sino do topo · lista de alertas de contatos · exclusao em lote no dialogo de alertas … |
 | `src/hooks/__tests__/useCadences.crud.test.tsx` | 13 | useCadences: edicao e exclusao · updateCadence envia o patch junto com a version atual e recarrega · updateCadence alterna is_active mantendo a version do registro · updateCadence trata conflito de version recarregando a lista … |
 | `src/hooks/__tests__/useContacts.coverage.test.tsx` | 13 | useContacts (coverage) · fetches contacts on mount · fetchContacts with search filter · getContactByPhone success and not found … |
@@ -3440,6 +3442,8 @@ _nenhum item encontrado_
 | `supabase/functions/voip-failover-notifier/__tests__/contrato.test.ts` | 13 | voip-failover-notifier: sem token o corpo invalido ainda devolve 401, nao 422 · voip-failover-notifier: payload valido passa no schema · voip-failover-notifier (handler): payload valido responde 200 e notifica os agentes · voip-failover-notifier: corpo vazio passa pela validacao e responde 200 … |
 | `supabase/functions/voip-recommendation-insights/__tests__/index.test.ts` | 13 | rejeita requisição sem JWT · rejeita período inválido (validação oneOf) · buildHeatmap gera 7×24 = 168 buckets · buildHeatmap incrementa bucket correto … |
 | `supabase/functions/webauthn-authenticate/__tests__/verify.test.ts` | 13 | verify: assercao legitima e aceita e devolve signCount · verify: assinatura de OUTRA chave e rejeitada · verify: desafio diferente e rejeitado (replay) · verify: origem estranha e rejeitada (phishing) … |
+| `src/components/layout/__tests__/AppSidebar.test.tsx` | 12 | routeRoles (E088) · declara o papel em cada nivel da hierarquia (A-292 fechou as rotas sem papel) · AppSidebar — filtro por papel (E089) · agente não vê itens de rota com roles (Executivo, Logs de Auditoria) … |
+| `src/components/ui/__tests__/confirmar-exclusao.telas.test.tsx` | 12 | E527: exclusao de um toque passa a pedir confirmacao · participante do grupo de toque · papel do usuario · contato da fila do discador … |
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 12 | useAlerts · mostra a falha de leitura em vez de dizer que nao ha alerta · loads alerts and computes counts · applies filters … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 12 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
@@ -3464,7 +3468,6 @@ _nenhum item encontrado_
 | `supabase/functions/voice-command/__tests__/contrato.test.ts` | 12 | voice-command: payload valido passa no schema · voice-command (handler): payload valido responde 200 com o comando interpretado · voice-command: corpo vazio passa no schema e para no guard 400 da edge · voice-command: audio de tipo errado devolve 422 … |
 | `supabase/functions/whatsapp-rewrite/__tests__/contrato.test.ts` | 12 | whatsapp-rewrite: payload valido passa no schema · whatsapp-rewrite: payload valido nao cai em 422 · whatsapp-rewrite: message ausente devolve 422 apontando message · whatsapp-rewrite: message numero devolve 422 … |
 | `scripts/ci/__tests__/prova-ramal.test.mjs` | 11 | prova do ramal · acha a senha solta no corpo · acha a senha aninhada na credencial · acha mesmo com outro nome … |
-| `src/components/layout/__tests__/e527-acessibilidade.test.tsx` | 11 | Landmarks da aplicacao (E527) · AppLayout expoe um unico <main> nativo e o Index nao aninha outro · Contraste das telas (E527) · sidebar usa o token cheio e o tema escuro sobe o foreground para 74% … |
 | `src/components/ui/__tests__/search-input.test.tsx` | 11 | SearchInput · renderiza com placeholder e valor · chama onValueChange ao digitar · mostra botão limpar somente quando há valor … |
 | `src/hooks/__tests__/useAccounts.coverage.test.tsx` | 11 | useAccounts coverage · handles load error · create success · create error returns null … |
 | `src/hooks/__tests__/useAnomalyRemediation.coverage.test.tsx` | 11 | useAnomalyRemediation · applied success · idempotent_skip → info · dryRun → info … |
@@ -3493,7 +3496,6 @@ _nenhum item encontrado_
 | `src/components/admin/extensions/__tests__/SeletorColaborador.badge.test.tsx` | 10 | SeletorColaborador — badge de cargo e departamento · mostra cargo e departamento do colaborador vinculado · nao mostra badge nenhum quando o ramal nao tem vinculo · omite o departamento quando o DP nao preencheu … |
 | `src/components/admin/webhook-health/__tests__/WebhookSecretsCard.test.tsx` | 10 | WebhookSecretsCard · mostra estado vazio com chamada para cadastrar quando nao ha segredo · nunca renderiza o segredo completo antes de revelar · revela e copia o valor completo quando o admin pede … |
 | `src/components/dialer/phone/__tests__/phone-dialer.test.ts` | 10 | phone-utils · sanitiza entrada removendo caracteres inválidos · formata número BR no display · valida se o número é discável … |
-| `src/components/layout/__tests__/AppSidebar.test.tsx` | 10 | routeRoles (E088) · declara o papel em cada nivel da hierarquia (A-292 fechou as rotas sem papel) · AppSidebar — filtro por papel (E089) · agente não vê itens de rota com roles (Executivo, Logs de Auditoria) … |
 | `src/hooks/__tests__/useAccountJourney.coverage.test.tsx` | 10 | useAccountJourney · carrega as etapas ativas e traduz a chave para o nome · mantem a chave visivel quando a etapa nao esta cadastrada · expoe erro na tela quando a leitura das etapas falha … |
 | `src/hooks/__tests__/useAgentFinancialLeaderboard.test.tsx` | 10 | useAgentFinancialLeaderboard · consulta a funcao com a janela padrao de 30 dias · respeita a janela informada · resposta nula vira lista vazia … |
 | `src/hooks/__tests__/useCallPark.test.tsx` | 10 | useCallPark · carrega orbitas e chamadas estacionadas · agrupa as estacionadas por orbita · nextFreeSlot pula a vaga ocupada e devolve null para orbita inexistente … |
@@ -3524,6 +3526,7 @@ _nenhum item encontrado_
 | `supabase/functions/generate-coaching/__tests__/contrato.test.ts` | 10 | generate-coaching: payload valido passa no schema · generate-coaching (handler): payload valido responde 200 com as recomendacoes · generate-coaching: agentId ausente devolve 422 apontando agentId · generate-coaching: agentId de tipo errado devolve 422 … |
 | `supabase/functions/generate-coaching-plan/__tests__/contrato.test.ts` | 10 | generate-coaching-plan: payload valido passa no schema · generate-coaching-plan (handler): payload valido responde 200 com o plano · generate-coaching-plan: agent_name ausente devolve 400 proprio, nao 422 · generate-coaching-plan: agent_name vazio cai no mesmo 400 proprio … |
 | `supabase/functions/redact-sensitive-audio/__tests__/contrato.test.ts` | 10 | redact-sensitive-audio: payload valido passa no schema · redact-sensitive-audio: chave extra e id nao-UUID seguem aceitos · redact-sensitive-audio: payload valido nao cai em 422 · redact-sensitive-audio: callSessionId ausente devolve 422 apontando o campo … |
+| `src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx` | 9 | UnifiedSoftphone — estados de falha (etapa 233) · mostra o estado do registro SIP da propria linha no cabecalho · mostra o motivo da falha e tenta de novo quando o operador clica em Tentar agora · repete o registro automaticamente com espera crescente … |
 | `src/components/error-boundary/__tests__/ErrorBoundary.chunk.test.tsx` | 9 | ehFalhaDeChunk · reconhece os formatos de erro de chunk dos navegadores · não confunde erro comum de aplicação com falha de chunk · tentarRecarregarPorChunk … |
 | `src/components/voice-security/__tests__/RedactionLogCard.test.tsx` | 9 | RedactionLogCard · mostra o estado vazio quando nao ha execucao registrada · lista a execucao com sessao abreviada, padroes e ocorrencias · explica o total de ocorrencias no cabecalho … |
 | `src/contexts/__tests__/SipContext.test.tsx` | 9 | SipProvider · exp?e o motor compartilhado para os filhos · aplica mute pedido no estado da chamada SIP · aplica espera pedida no estado da chamada SIP … |
@@ -3601,7 +3604,6 @@ _nenhum item encontrado_
 | `src/components/accounts/__tests__/AccountJourneyControl.test.tsx` | 7 | AccountJourneyControl · mostra o nome da etapa, nao a chave crua · mantem a chave visivel quando a etapa nao esta cadastrada · confirma a troca com motivo e recarrega a lista … |
 | `src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx` | 7 | HealthScoreBadge — 100+ cenários · exibe ícone good (ShieldCheck) quando score >= 80 · exibe ícone warn (AlertTriangle) quando 50-79 · exibe ícone bad (Heart) quando < 50 … |
 | `src/components/calls/__tests__/ActiveCallBar.espera.test.tsx` | 7 | ActiveCallBar: botao de espera · pede a espera ao contexto da chamada, que e quem grava o hold_event · mostra o estado de espera vindo do contexto, nao de um estado local · ActiveCallBar: botao de microfone … |
-| `src/components/calls/__tests__/UnifiedSoftphone.falhas.test.tsx` | 7 | UnifiedSoftphone — estados de falha (etapa 233) · mostra o estado do registro SIP da propria linha no cabecalho · mostra o motivo da falha e tenta de novo quando o operador clica em Tentar agora · repete o registro automaticamente com espera crescente … |
 | `src/components/contacts/__tests__/ContactCard.test.tsx` | 7 | ContactCard - menu  · expõe o acionador  · o botão de e-mail aponta para mailto e não seleciona o cartão · clicar no cartão continua selecionando o contato … |
 | `src/components/gamification/__tests__/AgentGoalsProgress.test.tsx` | 7 | AgentGoalsProgress · deixa as ligações antigas fora da contagem das metas · conta as chamadas do agente no periodo em vez de mostrar zero fixo · conta so a semana corrente, a partir de segunda-feira … |
 | `src/components/queues/__tests__/QueueSkillRequirements.test.tsx` | 7 | QueueSkillRequirements · mostra o nome da habilidade e o vazio quando nao ha requisito · lista requisito com proficiencia e peso e remove pelo botao · nao deixa adicionar sem escolher habilidade … |
@@ -3618,9 +3620,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useDeviceDetection.coverage.test.tsx` | 7 | useDeviceDetection · returns device info helpers · detects new device when existing sessions and new IP · no notification when no existing sessions … |
 | `src/hooks/__tests__/useDeviceLabel.test.ts` | 7 | useDeviceLabel · hidrata com o valor local antes de qualquer rede · adota o apelido do perfil quando este dispositivo ainda usa o rotulo padrao · apelido local manual vence o perfil e e promovido para o perfil quando este esta vazio … |
 | `src/hooks/__tests__/useExtensionAudit.scenarios.test.ts` | 7 | useExtensionAudit — cenários (fire-and-forget) · envia RPC log_audit_event com payload correto · lida com erro do RPC sem lançar (fire-and-forget) · lida com exception do RPC sem propagar … |
-| `src/hooks/__tests__/useGoalViolations.coverage.test.tsx` | 7 | useGoalViolations · fetches violations and processes chart data · subscribes to realtime channel and cleans up · handles fetch error … |
-| `src/hooks/__tests__/useHealthCheck.coverage.test.tsx` | 7 | useHealthCheck · estado inicial: todos checking · runChecks com todos saudáveis => overall healthy · uma falha => degraded … |
-| … +358 linhas — lista completa em `context.json` | | |
+| … +361 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

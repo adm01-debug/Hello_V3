@@ -1005,7 +1005,7 @@
     "src/components/notifications/UnifiedNotificationDropdown.tsx",
     "src/pages/Alerts.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useAnimatedCounter.ts",
@@ -3766,7 +3766,7 @@
     "src/components/dialer/DialerControlPanel.tsx",
     "src/components/dialer/PredictiveDialerPanel.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/usePredictivePacing.ts",
@@ -4271,7 +4271,7 @@
     "src/components/callbacks/ScheduleCallbackDialog.tsx",
     "src/components/callbacks/ScheduledCallbacksList.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useScorecards.ts",

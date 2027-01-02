@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dad74c1b4250770d66dc37b4c1c5f39bbec8678b",
+  "commit": "d90f607c9900e3b8b9b2d2dc4197f00e1ad02e25",
   "branch": "main",
-  "data_commit": "2027-01-01T20:17:39-03:00",
+  "data_commit": "2027-01-02T07:14:35-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "d90f607",
+    "data": "2027-01-02",
+    "assunto": "fix(e527): confirmação nas exclusões restantes, contraste do atalho e teste da passkey (#1104)"
+   },
    {
     "sha": "dad74c1",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "40a0de2",
     "data": "2026-12-31",
     "assunto": "fix(paineis): metas, espera, webhook e limite voltam a mostrar o que perderam (#1076)"
-   },
-   {
-    "sha": "29cdcd4",
-    "data": "2026-12-31",
-    "assunto": "feat(ligacao): comando de voz silencia, reativa e encerra (#1082)"
    }
   ],
-  "arquivos_mudados_7d": 1035,
+  "arquivos_mudados_7d": 1044,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 84
+    "mudancas": 86
    },
    {
     "pasta": "src/components/calls",
-    "mudancas": 82
+    "mudancas": 85
    },
    {
     "pasta": "src/pages/__tests__",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/components/admin",
-    "mudancas": 62
+    "mudancas": 63
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "pasta": "src/components/network",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 59
+    "mudancas": 58
    },
    {
     "arquivo": "docs/edge-functions/README.md",
@@ -227,7 +227,7 @@
    },
    {
     "arquivo": "docs/agentes/telefonia-voip.md",
-    "mudancas": 11
+    "mudancas": 10
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -248,6 +248,10 @@
    {
     "arquivo": "docs/agentes/banco.md",
     "mudancas": 9
+   },
+   {
+    "arquivo": "src/pages/CallFlowDesigner.tsx",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/HoldMetrics.tsx",
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "src/components/layout/AppSidebar.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/CallFlowDesigner.tsx",
     "mudancas": 7
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2611,
-  "arquivos_codigo": 1791,
-  "linhas_codigo": 239029,
+  "arquivos_total": 2615,
+  "arquivos_codigo": 1795,
+  "linhas_codigo": 239897,
   "rotas": 110,
   "rotas_http_backend": 11,
   "vistas_por_id": 0,
   "itens_menu": 103,
-  "modulos": 88,
-  "componentes": 467,
+  "modulos": 89,
+  "componentes": 468,
   "hooks": 221,
   "edge_functions": 100,
   "tabelas": 191,
   "migrations": 412,
   "cron_jobs": 36,
-  "testes": 787,
+  "testes": 790,
   "workflows": 12,
   "scripts": 56,
   "docs_md": 191
@@ -418,9 +418,13 @@
    "arquivos": 1,
    "linhas": 133
   },
+  "src/__tests__": {
+   "arquivos": 2,
+   "linhas": 203
+  },
   "src/components": {
-   "arquivos": 442,
-   "linhas": 52593
+   "arquivos": 444,
+   "linhas": 53187
   },
   "src/contexts": {
    "arquivos": 7,
@@ -448,7 +452,7 @@
   },
   "src/pages": {
    "arquivos": 182,
-   "linhas": 28369
+   "linhas": 28403
   },
   "src/routes": {
    "arquivos": 6,
@@ -460,7 +464,7 @@
   },
   "supabase/functions": {
    "arquivos": 447,
-   "linhas": 53995
+   "linhas": 54032
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -502,7 +506,7 @@
   },
   {
    "arquivo": "src/components/voice/VoiceAssistantDialog.tsx",
-   "linhas": 643
+   "linhas": 663
   },
   {
    "arquivo": "src/components/ui/sidebar.tsx",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 467,
+ "total": 468,
  "orfaos": 0,
  "nomes_duplicados": {
   "KpiCards": [
@@ -301,7 +301,7 @@
     "TrunkAssignmentsTab"
    ],
    "export_default": null,
-   "linhas": 117,
+   "linhas": 125,
    "dominio": "components/admin",
    "hooks_locais": [
     "useDeleteAssignment",
@@ -978,7 +978,7 @@
     "ActiveCallsIndicator"
    ],
    "export_default": null,
-   "linhas": 187,
+   "linhas": 197,
    "dominio": "components/calls",
    "hooks_locais": [
     "useDuracaoDaChamada",
@@ -2282,7 +2282,7 @@
     "SyncHistoryPanel"
    ],
    "export_default": null,
-   "linhas": 92,
+   "linhas": 99,
    "dominio": "components/dialer",
    "hooks_locais": [
     "useAuth",
@@ -2315,7 +2315,7 @@
     "PredictiveDialerPanel"
    ],
    "export_default": null,
-   "linhas": 272,
+   "linhas": 282,
    "dominio": "components/dialer",
    "hooks_locais": [
     "useDNCCompliance",
@@ -3859,7 +3859,7 @@
     "RingGroupCardProps"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 286,
    "dominio": "components/ringgroups",
    "hooks_locais": [],
    "tabelas": [],
@@ -3989,7 +3989,7 @@
     "PresetsMenu"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 99,
    "dominio": "components/security-alerts",
    "hooks_locais": [],
    "tabelas": [],
@@ -4019,7 +4019,7 @@
     "WebhookConfigDialogProps"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 342,
    "dominio": "components/security-alerts",
    "hooks_locais": [],
    "tabelas": [],
@@ -4111,7 +4111,7 @@
     "ProfileSettings"
    ],
    "export_default": null,
-   "linhas": 129,
+   "linhas": 136,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAvatar",
@@ -4318,7 +4318,7 @@
     "SoundProfileManager"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 155,
    "dominio": "components/supervisor",
    "hooks_locais": [],
    "tabelas": [],
@@ -4397,7 +4397,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -4546,6 +4546,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ui/confirmar-exclusao.tsx",
+   "exports": [
+    "ConfirmarExclusao"
+   ],
+   "export_default": null,
+   "linhas": 57,
+   "dominio": "components/ui",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 12,
    "orfao": false
   },
   {
@@ -5165,7 +5179,7 @@
     "VoiceAssistantDialog"
    ],
    "export_default": null,
-   "linhas": 643,
+   "linhas": 663,
    "dominio": "components/voice",
    "hooks_locais": [
     "usePhaseColors",
@@ -5924,7 +5938,7 @@
     "CallFlowDesigner"
    ],
    "export_default": "CallFlowDesigner",
-   "linhas": 378,
+   "linhas": 391,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle"
@@ -7059,7 +7073,7 @@
     "RolesTable"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 92,
    "dominio": "pages/roles",
    "hooks_locais": [],
    "tabelas": [],
@@ -7199,7 +7213,7 @@
     "SessionManagement"
    ],
    "export_default": "SessionManagement",
-   "linhas": 265,
+   "linhas": 279,
    "dominio": "pages",
    "hooks_locais": [
     "usePageTitle",
