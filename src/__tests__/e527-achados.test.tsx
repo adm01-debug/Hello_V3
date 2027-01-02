@@ -160,6 +160,11 @@ describe('teclado, foco e voz', () => {
 });
 
 describe('regras conferidas no codigo (o jsdom nao mede layout nem pacote)', () => {
+  it('achado 1: nenhum Label solto, sem htmlFor, logo antes de um Input ou Textarea', () => {
+    const solto = /<Label(?![^>]*htmlFor)[^>]*>(?:(?!<\/?Label)[\s\S]){0,120}?<\/Label>\s*<(?:Input|Textarea)\b/g;
+    expect(fontes('src').flatMap((f) => (ler(f).match(solto) ?? []).map((t) => `${f}: ${t.slice(0, 60)}`))).toEqual([]);
+  });
+
   it('achado 11: todo Switch tem nome ou id ligado a um rotulo', () => {
     const semNome = fontes('src').flatMap((f) => (ler(f).match(/<Switch\b(?:=>|[^>])*>/g) ?? [])
       .filter((tag) => !/\b(id|aria-label|aria-labelledby)=|\{\.\.\./.test(tag)).map((tag) => `${f}: ${tag.slice(0, 60)}`));
