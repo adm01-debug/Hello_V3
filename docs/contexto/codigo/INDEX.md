@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2ecda3528a6486ccce25f2b0c9196276989b3014` (2027-01-01T13:35:27-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dad74c1b4250770d66dc37b4c1c5f39bbec8678b` (2027-01-01T20:17:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1728), SQL (575), Markdown (190), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
+- linguagens: TypeScript (1728), SQL (575), Markdown (191), JavaScript (55), JSON (16), YAML (13), Python (9), Shell (5)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2610 |
+| arquivos_total | 2611 |
 | arquivos_codigo | 1791 |
 | linhas_codigo | 239029 |
 | rotas | 110 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 787 |
 | workflows | 12 |
 | scripts | 56 |
-| docs_md | 190 |
+| docs_md | 191 |
 
 ## Onde ficam as coisas
 - telas: src/pages (108), src/routes (1)
@@ -403,15 +403,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 0
 
 ## Grafo de código (graphify)
-- 15270 nós · 38145 arestas · 1318 comunidades · grafo do commit `2ecda352`
-- comunidades maiores: comBackendFalso (397), vitest (357), lucide-react (353), supabase/client.ts (335), 5. Em uso por rota (317), usePageTitle (280), cn (269), react (246), buildCorsHeaders (237), traceHeaders (212), @tanstack/react-query (172), badge.tsx (157)
+- 15278 nós · 38152 arestas · 1296 comunidades · grafo do commit `dad74c1b`
+- comunidades maiores: comBackendFalso (390), lucide-react (353), vitest (310), usePageTitle (267), react (248), buildCorsHeaders (237), cn (210), supabase/client.ts (205), supabase (201), A-283 — Extração de campos CRM sem gatilho manual (171), Onda 6 — Performance (236–258, 23 etapas) (152), @tanstack/react-query (148)
 - símbolos mais chamados: cn() (src/lib/utils.ts), usePageTitle() (src/hooks/usePageTitle.ts), comBackendFalso() (supabase/functions/_shared/testing/backend-falso.ts), buildCorsHeaders() (supabase/functions/_shared/cors.ts), safeFormatDatePtBR() (src/lib/safe-date.ts), chaveServico() (supabase/functions/_shared/chaves.ts), useAuthContext() (src/contexts/AuthContext.tsx), getCorrelationId() (supabase/functions/_shared/errors.ts), q() (scripts/supabase_snapshot/snapshot.py), safeFormatDistanceToNow() (src/lib/safe-date.ts), internalErrorResponse() (supabase/functions/_shared/errors.ts), traceHeaders() (src/lib/tracing.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (59)
 - docs/edge-functions/README.md (46)
-- supabase/migrations/manifest.json (31)
+- supabase/migrations/manifest.json (30)
 - docs/audits/auditoria-pendencias-2026-12-05.md (20)
 - docs/qa/04-PLANO.md (17)
 - .github/workflows/ci.yml (15)
@@ -470,10 +470,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-branches-261231.md` — Auditoria de branches remotas: 31/12/2026 (106 linhas)
 - `docs/bitrix-mapeamento-champions-singu.md` — Hello_V3 — Mapeamento Bitrix24 → Champions + Singu (291 linhas)
 - `docs/prod-readiness.md` (97 linhas)
-- subpastas de docs/: docs/adr (53), docs/plano-execucao-2026-12-25 (27), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/audit (5), docs/auditoria-design (4), docs/runbooks (3), docs/contexto (2), docs/analises (1), docs/arquivo (1), docs/banco (1), docs/contratos (1), docs/edge-functions (1), docs/garimpo (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/adr (53), docs/plano-execucao-2026-12-25 (27), docs/qa (20), docs/estado (19), docs/pendencias (12), docs/agentes (8), docs/audits (7), docs/audit (5), docs/auditoria-design (4), docs/runbooks (3), docs/contexto (2), docs/analises (1), docs/arquivo (1), docs/banco (1), docs/contratos (1), docs/db (1), docs/edge-functions (1), docs/garimpo (1), docs/observabilidade (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2027-01-01 `dad74c1` docs(banco): conciliacao das 30 migrations da main com a producao (#1103)
 - 2027-01-01 `2ecda35` fix(e527): dialogo de confirmacao dentro da tela e ajustes de contraste e celular (#1102)
 - 2027-01-01 `1324085` fix(auth): passkey aceita a assinatura real do aparelho (E195/AUT-3) (#1097)
 - 2027-01-01 `5781609` fix(permissoes): separador fora do uuid e conferencia de linhas gravadas (E196/AUTZ-4) (#1100)
@@ -488,7 +489,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `384e695` usar as chaves novas do Supabase (#1083)
 - 2026-12-31 `c9b8737` fix(supervisor): sair da chamada, busca por origem e som das notificacoes (#1089)
 - 2026-12-31 `3dd2f1e` feat(gamificacao): gestor direto e administrador dao e tiram medalha na tela (#1088)
-- 2026-12-31 `f1bf19d` fix(cadastro): criar conta vira pedido de acesso ao administrador (#1086)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

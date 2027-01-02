@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "2ecda3528a6486ccce25f2b0c9196276989b3014",
+  "sha": "dad74c1b4250770d66dc37b4c1c5f39bbec8678b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
-  "generated_at": "2027-01-01 16:35 UTC",
-  "files_total": 2657,
+  "generated_at": "2027-01-02 00:27 UTC",
+  "files_total": 2658,
   "code_files": 2367,
   "code_lines": 296706
  },
@@ -173389,10 +173389,19 @@
   }
  },
  "git": {
-  "sha": "2ecda3528a6486ccce25f2b0c9196276989b3014",
+  "sha": "dad74c1b4250770d66dc37b4c1c5f39bbec8678b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "commits": [
+   {
+    "sha": "dad74c1",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "docs(banco): conciliacao das 30 migrations da main com a producao (#1103)",
+    "files": [
+     "docs/db/CONCILIACAO-2027-01-01.md"
+    ]
+   },
    {
     "sha": "2ecda35",
     "date": "2027-01-01",
@@ -173961,18 +173970,6 @@
     "files": [
      "src/components/contacts/CustomerJourneyTimeline.tsx",
      "src/components/contacts/__tests__/CustomerJourneyTimeline.test.tsx"
-    ]
-   },
-   {
-    "sha": "e6172aa",
-    "date": "2026-12-31",
-    "author": "adm01-debug",
-    "subject": "fix(chamadas): tempo na lista de chamadas e historico filtrado ate as mais antigas (#1075)",
-    "files": [
-     "src/components/call-history/CallSessionsList.tsx",
-     "src/components/call-history/__tests__/CallSessionsList.test.tsx",
-     "src/components/calls/ActiveCallsIndicator.tsx",
-     "src/components/calls/__tests__/ActiveCallsIndicator.duracao.test.tsx"
     ]
    }
   ],

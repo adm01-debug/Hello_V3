@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2ecda3528a6486ccce25f2b0c9196276989b3014",
+  "commit": "dad74c1b4250770d66dc37b4c1c5f39bbec8678b",
   "branch": "main",
-  "data_commit": "2027-01-01T13:35:27-03:00",
+  "data_commit": "2027-01-01T20:17:39-03:00",
   "remote": "https://github.com/adm01-debug/Hello_V3",
   "ultimos_commits": [
+   {
+    "sha": "dad74c1",
+    "data": "2027-01-01",
+    "assunto": "docs(banco): conciliacao das 30 migrations da main com a producao (#1103)"
+   },
    {
     "sha": "2ecda35",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "29cdcd4",
     "data": "2026-12-31",
     "assunto": "feat(ligacao): comando de voz silencia, reativa e encerra (#1082)"
-   },
-   {
-    "sha": "1c810a6",
-    "data": "2026-12-31",
-    "assunto": "docs(auditoria): segunda passada dos descartes (#1081)"
    }
   ],
-  "arquivos_mudados_7d": 1034,
+  "arquivos_mudados_7d": 1035,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/hooks/__tests__",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "supabase/migrations/manifest.json",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "docs/audits/auditoria-pendencias-2026-12-05.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2610,
+  "arquivos_total": 2611,
   "arquivos_codigo": 1791,
   "linhas_codigo": 239029,
   "rotas": 110,
@@ -331,7 +331,7 @@
   "testes": 787,
   "workflows": 12,
   "scripts": 56,
-  "docs_md": 190
+  "docs_md": 191
  },
  "por_pasta": {
   "eslint.config.js": {

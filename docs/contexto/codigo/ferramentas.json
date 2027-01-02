@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1728)",
    "SQL (575)",
-   "Markdown (190)",
+   "Markdown (191)",
    "JavaScript (55)",
    "JSON (16)",
    "YAML (13)",
@@ -606,6 +606,10 @@
   },
   {
    "pasta": "docs/contratos",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/db",
    "arquivos_md": 1
   },
   {
