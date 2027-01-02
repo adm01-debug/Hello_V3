@@ -43,7 +43,7 @@ vi.mock('@/contexts/CallContext', () => ({ useCallContext: () => ({ activeCalls:
 vi.mock('@/hooks/usePageTitle', () => ({ usePageTitle: () => undefined }));
 vi.mock('@/hooks/useFinancialImpact', () => ({ useFinancialImpact: () => m.falha }));
 vi.mock('@/hooks/useAgentFinancialLeaderboard', () => ({ useAgentFinancialLeaderboard: () => m.falha }));
-vi.mock('@/hooks/useDashboardData', () => ({ useAgentsListData: () => m.falha, useQueueStatsData: () => m.falha }));
+vi.mock('@/hooks/useDashboardData', () => ({ useAgentsListData: () => m.falha, useQueueStatsData: () => m.falha, useCallVolumeData: () => m.falha }));
 vi.mock('@/hooks/useChurnRisk', () => ({ useChurnRisk: () => ({ signals: [], loading: false, error: 'fora', refresh: vi.fn(), resolve: vi.fn() }) }));
 vi.mock('@/hooks/useBlockedAccessLogs', () => ({
   useBlockedAccessLogs: () => ({ logs: [], isLoading: false, loading: false, stats: null, filters: {}, setFilters: vi.fn(), fetchLogs: vi.fn(), erro: 'fora' }),
@@ -109,6 +109,7 @@ describe('falha de leitura nao vira zero nem lista vazia', () => {
     ['7 impacto financeiro', async () => (await import('@/pages/FinancialImpact')).default, /R\$\s*0,00/],
     ['8 bloqueios de acesso', async () => (await import('@/pages/BlockedAccessLogs')).default, /Nenhum bloqueio/i],
     ['19 fila de atendimento', async () => (await import('@/components/dashboard/QueueStatus')).QueueStatus, /Nenhuma fila/i],
+    ['20 volume de chamadas', async () => (await import('@/components/dashboard/CallVolumeChart')).CallVolumeChart, /N[aã]o h[aá] chamadas/i],
     ['21 lista de agentes', async () => (await import('@/components/dashboard/AgentsList')).AgentsList, /Não há agentes cadastrados/],
     ['23 ranking financeiro', async () => (await import('@/components/financial/AgentFinancialLeaderboard')).AgentFinancialLeaderboard, /Sem dados no per/i],
     ['24 risco de churn', async () => (await import('@/components/accounts/ChurnSignalsPanel')).ChurnSignalsPanel, /Nenhum sinal de churn ativo/i],

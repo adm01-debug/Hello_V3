@@ -109,3 +109,21 @@ describe('cobertura de menu das rotas protegidas (E265)', () => {
     expect(menuUrls.filter((url, i) => menuUrls.indexOf(url) !== i)).toEqual([]);
   });
 });
+
+describe('AppSidebar — recolhida e favoritar (auditoria, achados 10 e 16)', () => {
+  beforeEach(() => { authMock.profile = { role: 'admin' }; });
+
+  it('recolhida, todo link segue com nome acessivel e nenhum botao fica dentro de link', () => {
+    const { container } = render(
+      <SidebarProvider defaultOpen={false}>
+        <MemoryRouter>
+          <AppSidebar />
+        </MemoryRouter>
+      </SidebarProvider>
+    );
+    const links = screen.getAllByRole('link');
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) expect(link).toHaveAccessibleName();
+    expect(container.querySelector('a button, a [role="button"]')).toBeNull();
+  });
+});

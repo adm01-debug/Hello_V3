@@ -12,6 +12,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import { Checkbox } from '@/components/ui/checkbox';
 import { HoldReminderSettings } from './HoldReminderSettings';
 import { ConferenceSection } from './ConferenceSection';
+import { ConfirmarExclusao } from '@/components/ui/confirmar-exclusao';
 
 interface ActiveCallsIndicatorProps {
   activeCalls: CallSession[];
@@ -164,7 +165,16 @@ export function ActiveCallsIndicator({
                 <div className="flex items-center gap-1">
                   <Tooltip><TooltipTrigger asChild><Button variant="ghost" size="icon" className="h-9 w-9 md:h-7 md:w-7" onClick={(e) => { e.stopPropagation(); setTransferCallId(call.id); setTransferDialogOpen(true); }} disabled={call.isTransferring} aria-label="Transferir chamada"><PhoneForwarded className="h-3.5 w-3.5" aria-hidden="true" /></Button></TooltipTrigger><TooltipContent>Transferir</TooltipContent></Tooltip>
                   <Button variant="ghost" size="icon" className="h-9 w-9 md:h-7 md:w-7" aria-label={call.isOnHold ? 'Retomar a chamada' : 'Colocar a chamada em espera'} aria-pressed={call.isOnHold} onClick={(e) => { e.stopPropagation(); onToggleHold(call.id); }}>{call.isOnHold ? <Play className="h-3.5 w-3.5" aria-hidden="true" /> : <Pause className="h-3.5 w-3.5" aria-hidden="true" />}</Button>
-                  <Button variant="ghost" size="icon" className="h-9 w-9 md:h-7 md:w-7 text-destructive hover:text-destructive" aria-label="Encerrar a chamada" onClick={(e) => { e.stopPropagation(); onEndCall(call.id); }}><PhoneOff className="h-3.5 w-3.5" aria-hidden="true" /></Button>
+                  <span onClick={(e) => e.stopPropagation()}>
+                    <ConfirmarExclusao
+                      titulo="Encerrar a chamada?"
+                      descricao="A ligação com o cliente é desligada."
+                      acao="Encerrar"
+                      onConfirm={() => onEndCall(call.id)}
+                    >
+                      <Button variant="ghost" size="icon" className="h-9 w-9 md:h-7 md:w-7 text-destructive hover:text-destructive" aria-label="Encerrar a chamada" onClick={(e) => e.stopPropagation()}><PhoneOff className="h-3.5 w-3.5" aria-hidden="true" /></Button>
+                    </ConfirmarExclusao>
+                  </span>
                 </div>
               )}
               {call.isTransferring && (
