@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `d90f607c99` · branch `main` · 2027-01-02 10:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7e42e6a8d1` · branch `main` · 2027-01-02 10:16 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3316,7 +3316,7 @@ _nenhum item encontrado_
 | `admin` | `supabase/functions/data-lake-flush/index.ts` |
 | `admin` | `supabase/migrations/20261123000200_fix_has_role_oracle_and_debug_tables.sql` |
 
-## K. Testes como especificação (5654 testes em 661 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5660 testes em 662 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3447,6 +3447,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAlerts.coverage.test.tsx` | 12 | useAlerts · mostra a falha de leitura em vez de dizer que nao ha alerta · loads alerts and computes counts · applies filters … |
 | `src/hooks/__tests__/useGamification.coverage.test.tsx` | 12 | useGamification · loads data successfully and computes rankings · runs without agentId (skips agent-scoped fetches) · handles fetch errors on all tables … |
 | `src/hooks/__tests__/useLiveAssist.coverage.test.tsx` | 12 | useLiveAssist · is disabled (no fetch) without callSessionId · loads signals and subscribes to realtime when callSessionId present · analyze invokes edge function when throttle allows … |
+| `src/hooks/__tests__/useReauth.grant.test.tsx` | 12 | Reauth grant persistido (HMAC) · grava grant assinado no sessionStorage apos verificar · rehidrata lastVerified em nova montagem (nao exige reauth) · descarta grant com assinatura invalida … |
 | `src/hooks/__tests__/useRingGroups.test.tsx` | 12 | useRingGroups · carrega grupos, participantes e agentes · agrupa participantes por grupo · erro em grupos reprova o hook … |
 | `src/hooks/__tests__/useSessionManager.coverage.test.tsx` | 12 | useSessionManager · loads sessions and creates current session · revokes a non-current session · revokes the current session and signs out … |
 | `src/hooks/__tests__/useTestWebhook.test.tsx` | 12 | useTestWebhook · URL invalida barra antes de qualquer envio · URL vazia sem erro mostra o texto padrao de URL · segredo invalido barra o envio … |
@@ -3506,7 +3507,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useIPWhitelist.coverage.test.tsx` | 10 | useIPWhitelist · does not fetch when not admin · fetches data when admin · publishes the read error instead of an empty list … |
 | `src/hooks/__tests__/useLiveTranslation.coverage.test.tsx` | 10 | useLiveTranslation · returns initial state · does nothing without callSessionId or empty text · queues short utterances below minWords without invoking … |
 | `src/hooks/__tests__/useMeetingSummary.coverage.test.tsx` | 10 | useMeetingSummary · loads summary and runs generate/update/share · disabled when no callSessionId · generate handles skipped response … |
-| `src/hooks/__tests__/useReauth.grant.test.tsx` | 10 | Reauth grant persistido (HMAC) · grava grant assinado no sessionStorage apos verificar · rehidrata lastVerified em nova montagem (nao exige reauth) · descarta grant com assinatura invalida … |
 | `src/hooks/__tests__/useVoipQualityMonitor.coverage.test.tsx` | 10 | useVoipQualityMonitor · returns unknown state when no peer connection · collects stats and computes MOS for a good connection · uses candidate-pair RTT fallback and tolerates packet loss … |
 | `src/lib/__tests__/dialing-gate.test.ts` | 10 | dialing-gate (etapa 297) · normaliza o numero para digitos · reconhece os numeros de emergencia · emergencia disca sem consultar nada … |
 | `src/lib/__tests__/hash-endpoint.test.ts` | 10 | hashEndpoint · gera hash de exatamente 12 caracteres hexadecimais · é determinístico (mesma URL → mesmo hash) · diferencia URLs quase idênticas (path) … |
@@ -3605,6 +3605,7 @@ _nenhum item encontrado_
 | `src/components/admin/extensions/__tests__/HealthScoreBadge.test.tsx` | 7 | HealthScoreBadge — 100+ cenários · exibe ícone good (ShieldCheck) quando score >= 80 · exibe ícone warn (AlertTriangle) quando 50-79 · exibe ícone bad (Heart) quando < 50 … |
 | `src/components/calls/__tests__/ActiveCallBar.espera.test.tsx` | 7 | ActiveCallBar: botao de espera · pede a espera ao contexto da chamada, que e quem grava o hold_event · mostra o estado de espera vindo do contexto, nao de um estado local · ActiveCallBar: botao de microfone … |
 | `src/components/contacts/__tests__/ContactCard.test.tsx` | 7 | ContactCard - menu  · expõe o acionador  · o botão de e-mail aponta para mailto e não seleciona o cartão · clicar no cartão continua selecionando o contato … |
+| `src/components/contacts/__tests__/SavedFiltersBar.test.tsx` | 7 | SavedFiltersBar · avisa quando o usuário ainda não salvou nenhum filtro · aplica o preset clicado · aplica o filtro padrão uma única vez, mesmo com onApply trocando de identidade … |
 | `src/components/gamification/__tests__/AgentGoalsProgress.test.tsx` | 7 | AgentGoalsProgress · deixa as ligações antigas fora da contagem das metas · conta as chamadas do agente no periodo em vez de mostrar zero fixo · conta so a semana corrente, a partir de segunda-feira … |
 | `src/components/queues/__tests__/QueueSkillRequirements.test.tsx` | 7 | QueueSkillRequirements · mostra o nome da habilidade e o vazio quando nao ha requisito · lista requisito com proficiencia e peso e remove pelo botao · nao deixa adicionar sem escolher habilidade … |
 | `src/components/renewals/__tests__/RenewalDialog.test.tsx` | 7 | RenewalDialog · edita a partir da renovacao e envia o payload normalizado · status terminal preenche closed_at, porque o campo existia e nada o gravava · reabrir uma renovacao ja fechada limpa closed_at … |
@@ -3619,8 +3620,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useContactInteractionMetrics.test.tsx` | 7 | parseContactInteractionMetrics · converte o jsonb da RPC e ordena os mapas por quantidade · nao quebra com payload vazio, nulo ou com formato errado · useContactInteractionMetrics … |
 | `src/hooks/__tests__/useDeviceDetection.coverage.test.tsx` | 7 | useDeviceDetection · returns device info helpers · detects new device when existing sessions and new IP · no notification when no existing sessions … |
 | `src/hooks/__tests__/useDeviceLabel.test.ts` | 7 | useDeviceLabel · hidrata com o valor local antes de qualquer rede · adota o apelido do perfil quando este dispositivo ainda usa o rotulo padrao · apelido local manual vence o perfil e e promovido para o perfil quando este esta vazio … |
-| `src/hooks/__tests__/useExtensionAudit.scenarios.test.ts` | 7 | useExtensionAudit — cenários (fire-and-forget) · envia RPC log_audit_event com payload correto · lida com erro do RPC sem lançar (fire-and-forget) · lida com exception do RPC sem propagar … |
-| … +361 linhas — lista completa em `context.json` | | |
+| … +362 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

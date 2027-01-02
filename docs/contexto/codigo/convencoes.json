@@ -22,7 +22,7 @@
    "scripts/carga-ligacoes-bitrix (2)"
   ],
   "testes": [
-   "co-localizado (__tests__) (632)",
+   "co-localizado (__tests__) (633)",
    "tests/ (19)",
    "co-localizado (*.test) (16)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(404): voltar para a pagina inicial leva a raiz publica (#1101)",
    "fix(e527): confirmação nas exclusões restantes, contraste do atalho e teste da passkey (#1104)",
    "docs(banco): conciliacao das 30 migrations da main com a producao (#1103)",
    "fix(e527): dialogo de confirmacao dentro da tela e ajustes de contraste e celular (#1102)",
-   "fix(auth): passkey aceita a assinatura real do aparelho (E195/AUT-3) (#1097)",
-   "fix(permissoes): separador fora do uuid e conferencia de linhas gravadas (E196/AUTZ-4) (#1100)"
+   "fix(auth): passkey aceita a assinatura real do aparelho (E195/AUT-3) (#1097)"
   ]
  },
  "pr_template": null,

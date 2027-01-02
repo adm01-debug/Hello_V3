@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 790,
+ "total": 791,
  "por_tipo": {
   "contrato": 1,
   "e2e": 19,
   "pytest": 3,
-  "unit": 650
+  "unit": 651
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 632
+   "arquivos": 633
   },
   {
    "padrao": "tests/",
@@ -617,11 +617,11 @@
   {
    "arquivo": "src/components/contacts/__tests__/SavedFiltersBar.test.tsx",
    "tipo": "unit",
-   "linhas": 103,
+   "linhas": 114,
    "testa": [
     "src/components/contacts/SavedFiltersBar.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/components/conversation-intelligence/__tests__/BattleCardAlert.doubleClick.test.tsx",
@@ -2379,12 +2379,12 @@
   {
    "arquivo": "src/hooks/__tests__/useReauth.grant.test.tsx",
    "tipo": "unit",
-   "linhas": 167,
+   "linhas": 206,
    "testa": [
     "src/contexts/ReauthContext.tsx",
     "src/hooks/useReauth.ts"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/hooks/__tests__/useRecordings.coverage.test.tsx",
@@ -4062,13 +4062,13 @@
   {
    "arquivo": "src/pages/__tests__/IPWhitelist.test.tsx",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 107,
    "testa": [
     "src/contexts/AuthContext.tsx",
     "src/hooks/useIPWhitelist.ts",
     "src/pages/IPWhitelist.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/pages/__tests__/Knowledge.reader.test.tsx",
@@ -4106,6 +4106,15 @@
     "src/pages/Login.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/pages/__tests__/NotFound.voltarInicio.test.tsx",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [
+    "src/pages/NotFound.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/pages/__tests__/Onboarding.persistencia.test.tsx",
@@ -4220,7 +4229,7 @@
   {
    "arquivo": "src/pages/__tests__/Scheduling.confirmarRemocao.test.tsx",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 52,
    "testa": [
     "src/pages/Scheduling.tsx"
    ],
@@ -6943,6 +6952,7 @@
   "src/pages/IPWhitelist.tsx": 1,
   "src/pages/Knowledge.tsx": 3,
   "src/pages/Login.tsx": 3,
+  "src/pages/NotFound.tsx": 1,
   "src/pages/ObservabilityDashboard.tsx": 1,
   "src/pages/Onboarding.tsx": 1,
   "src/pages/Permissions.tsx": 1,
@@ -7180,7 +7190,6 @@
    "src/pages/MeetingSummaries.tsx",
    "src/pages/MultiDeviceRing.tsx",
    "src/pages/NetworkDiagnostics.tsx",
-   "src/pages/NotFound.tsx",
    "src/pages/NotificationCenter.tsx",
    "src/pages/NumberPorting.tsx",
    "src/pages/OutboundCompliance.tsx",
