@@ -160,3 +160,16 @@ describe('UnifiedSoftphone — estados de falha (etapa 233)', () => {
     expect(sipState.toggleMute).not.toHaveBeenCalled();
   });
 });
+describe('UnifiedSoftphone — chamada de saida atendida (auditoria, achado 5)', () => {
+  it('SIP ativo promove a chamada tocando para ativa', () => {
+    callContext.activeChannel = 'sip';
+    callContext.currentCall = { id: 'c1', channel: 'sip', status: 'ringing', direction: 'outbound' } as never;
+    sipState.status = 'active';
+    sipState.error = null;
+    callContext.updateCallStatus.mockClear();
+
+    render(<UnifiedSoftphone />);
+
+    expect(callContext.updateCallStatus).toHaveBeenCalledWith('active', 'c1');
+  });
+});
