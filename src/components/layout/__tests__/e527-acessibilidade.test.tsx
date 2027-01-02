@@ -71,3 +71,12 @@ describe('Exclusoes com confirmacao (E527)', () => {
     expect(source).toContain('<AlertDialogCancel>Cancelar</AlertDialogCancel>');
   });
 });
+describe('E527 atalho de busca do topo', () => {
+  it('o texto do atalho usa a cor secundaria cheia (com /70 media 3,59:1)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const layout = readFileSync('src/components/layout/AppLayout.tsx', 'utf8');
+    const kbd = layout.match(/<kbd className="([^"]+)"/)?.[1] ?? '';
+    expect(kbd).toContain('text-muted-foreground');
+    expect(kbd).not.toContain('text-muted-foreground/');
+  });
+});
